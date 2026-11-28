@@ -11,7 +11,7 @@ multiple projects within the archive.
 
 ## Cryptography migration status
 
-*Kept current. Last updated 2026-11-23.*
+*Kept current. Last updated 2026-11-28.*
 
 ### Why BSR2 was updated
 
