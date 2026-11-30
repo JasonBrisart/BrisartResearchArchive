@@ -11,7 +11,9 @@ Verify the command line through real run.py processes: an export works with --wo
   (an empty extension list, a path as a folder or file exclusion) fail with a clear message;
   no module other than run.py can start the program; the removed update flags are rejected; the first run after upgrading from
   v4.2.0 moves settings saved beside run.py into the per-user folder (and warns, keeping the
-  originals, when it cannot); and importing run.py (and with it cli.py)
+  originals, when it cannot); the first run after v4.3.0 adds the Brisart Custom Code file
+  types and folders to saved settings once, announces it on stderr, and applies them to a
+  --use-last-settings export; and importing run.py (and with it cli.py)
   loads no tkinter and
   no network module, which keeps command-line use safe for air-gapped machines.
 
@@ -48,6 +50,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 from support import APP_ROOT, IsolatedStateMixin
 
@@ -107,6 +110,30 @@ class CliTests(IsolatedStateMixin, unittest.TestCase):
         self.assertEqual(export.returncode, 0, export.stderr)
         self.assertTrue((state / "last_export_settings.json").exists())
         self.assertEqual(list(install.glob("*.json")), [])
+
+    def test_first_run_after_4_4_0_adds_the_bcc_lists_to_saved_settings(self):
+        from export.settings import BCC_GENERATED_DIRS, BCC_LANGUAGE_EXTENSIONS, BCC_RECORDED_EXTENSIONS
+        old = settings_for_profile("archive").to_jsonable()
+        old["include_extensions"] = sorted(set(old["include_extensions"]) - BCC_LANGUAGE_EXTENSIONS - BCC_RECORDED_EXTENSIONS | {".bcc"})
+        old["exclude_dirs"] = sorted(set(old["exclude_dirs"]) - BCC_GENERATED_DIRS)
+        self.state_dir.mkdir(parents=True)
+        (self.state_dir / "last_export_settings.json").write_text(json.dumps(old), encoding="utf-8")
+        (self.state_dir / "custom_profiles.json").write_text(json.dumps({"profiles": {"Lab": old}}), encoding="utf-8")
+        for name, text in (("notes.bccdoc", "title x\n"), ("t.expected", "ok\n"), ("keep.bcc", "show 1\n")):
+            (self.project / name).write_text(text, encoding="utf-8")
+        (self.project / ".bcc-runlog").mkdir()
+        (self.project / ".bcc-runlog" / "events.bcc").write_text("x\n", encoding="utf-8")
+        first = self.run_cli(str(self.project), "--use-last-settings", "--no-zip")
+        self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
+        self.assertIn("Added the Brisart Custom Code file types to saved settings (last-used settings, 1 custom profile).", first.stderr)
+        export = next((self.project / "PROJECT_CONTEXT_EXPORTS").iterdir())
+        manifest = json.loads((export / "PROJECT_MANIFEST.json").read_text(encoding="utf-8"))
+        included = {Path(r["relative_path"]).as_posix() for r in manifest["included_files"]}
+        self.assertEqual(included, {"sample.py", "notes.bccdoc", "t.expected", "keep.bcc"})
+        self.assertIn("excluded_directory:.bcc-runlog", [r["reason"] for r in manifest["skipped_files"]])
+        second = self.run_cli("--list-profiles")
+        self.assertIn("Lab", second.stdout)
+        self.assertNotIn("Added", second.stderr)
 
     def test_failed_migration_warns_and_keeps_originals(self):
         install, state, env = self.upgraded_install()

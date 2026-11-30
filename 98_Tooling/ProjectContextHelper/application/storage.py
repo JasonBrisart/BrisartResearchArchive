@@ -13,7 +13,7 @@ Own everything Project Context Helper remembers between runs: the window prefere
 Communication / relationships
 -----------------------------
 Imports application/identity.py (state file names, .pch- prefix) and export/settings.py (ScanSettings,
-  VALID_PROFILES for reserved names). BuildResult from export/pipeline.py is imported for type
+  VALID_PROFILES for reserved names, upgrade_saved_lists and its version marker). BuildResult from export/pipeline.py is imported for type
   annotations only, so loading storage never loads the scanner, renderer, or pipeline. Imported by cli.py
   (profiles, last settings, record_export), gui/state.py (preferences, last settings),
   gui/build_tab.py (last settings, record_export), and gui/extras_tab.py (profiles and
@@ -26,7 +26,9 @@ Files live in application_dir(): the PCH_STATE_DIR environment variable when set
   Context Helper on Windows, ~/Library/Application Support/... on macOS, and
   $XDG_CONFIG_HOME (or ~/.config)/... elsewhere. Every function also accepts an explicit
   app_dir. v4.2.0 and earlier kept the files beside run.py (legacy_state_dir());
-  migrate_legacy_state() moves them once, at startup, from cli.main. History keeps the newest MAX_HISTORY_ENTRIES (50). state_lock waits up to
+  migrate_legacy_state() moves them once, at startup, from cli.main. upgrade_saved_lists_once()
+  runs right after it and adds the Brisart Custom Code file types and generated folders to
+  settings saved by v4.3.0 or earlier. History keeps the newest MAX_HISTORY_ENTRIES (50). state_lock waits up to
   LOCK_TIMEOUT_SECONDS (5) and clears a lock older than STALE_LOCK_SECONDS (30).
 
 Edge cases
@@ -45,7 +47,12 @@ Migration never overwrites: if a file already exists in the new folder, the olde
 
 Known limitations
 -----------------
-On Windows, %APPDATA% is the roaming profile, which a domain can sync between computers;
+Last-used settings and each custom profile carry lists_version, the version of the built-in
+  lists they were saved with. Entries from v4.3.0 or earlier have none and are upgraded once,
+  which only adds names: a Brisart Custom Code name removed by hand from such an entry before
+  the upgrade is added back, and one removed after it stays removed. A corrupted
+  custom_profiles.json is skipped, not repaired.
+  On Windows, %APPDATA% is the roaming profile, which a domain can sync between computers;
   build_history.json holds this computer's paths. Set PCH_STATE_DIR to keep state elsewhere
   (for example beside the program on a USB drive); nothing else is portable-aware.
   Each file is replaced atomically, but there is no transaction across files. Locking is
@@ -93,7 +100,7 @@ from application.identity import (
     STATE_FILENAMES,
     STATE_VENDOR_DIRNAME,
 )
-from export.settings import VALID_PROFILES, ScanSettings
+from export.settings import SAVED_LISTS_KEY, SAVED_LISTS_VERSION, VALID_PROFILES, ScanSettings, upgrade_saved_lists
 
 if TYPE_CHECKING:
     from export.pipeline import BuildResult
@@ -192,6 +199,44 @@ def migrate_legacy_state(legacy_dir: Path | None = None) -> list[str]:
             except OSError:
                 pass
     return moved
+
+
+def upgrade_saved_lists_once(app_dir: Path | None = None) -> list[str]:
+    """
+    Add the built-in lists' newer entries (today: the Brisart Custom Code file types and
+    generated folders) to settings saved by an earlier release, once, and return what was
+    upgraded ("last-used settings" and/or "N custom profile(s)"). Each saved entry carries the
+    version of the lists it was saved with, so an entry is upgraded exactly once and a name
+    the person removes afterwards stays removed (see export.settings.upgrade_saved_lists).
+    Nothing is removed from any list, and nothing else in an entry changes. A file that is
+    missing, or cannot be read as JSON (a corrupted custom_profiles.json is never rewritten),
+    is skipped and tried again at the next start. Raises OSError or TimeoutError if the
+    settings folder cannot be written; the files are then unchanged.
+    """
+    target_dir = app_dir or application_dir()
+    last_path, profiles_file = last_settings_path(target_dir), profiles_path(target_dir)
+    if not last_path.is_file() and not profiles_file.is_file():
+        return []
+    upgraded: list[str] = []
+    with state_lock(target_dir):
+        if last_path.is_file():
+            try:
+                raw = json.loads(last_path.read_text(encoding="utf-8"))
+            except Exception:
+                raw = None
+            if upgrade_saved_lists(raw):
+                _atomic_write(last_path, json.dumps(raw, indent=2))
+                upgraded.append("last-used settings")
+        if profiles_file.is_file():
+            try:
+                profiles = _load_all_profiles(target_dir, strict=True)
+            except ValueError:
+                profiles = {}
+            changed = [name for name, entry in profiles.items() if upgrade_saved_lists(entry)]
+            if changed:
+                _save_all_profiles(profiles, target_dir)
+                upgraded.append(f"{len(changed)} custom profile{'s' if len(changed) != 1 else ''}")
+    return upgraded
 
 
 @contextmanager
@@ -320,7 +365,7 @@ def last_settings_path(app_dir: Path | None = None) -> Path:
 def save_last_settings(settings: ScanSettings, app_dir: Path | None = None) -> None:
     try:
         path = last_settings_path(app_dir)
-        _atomic_write(path, json.dumps(settings.to_jsonable(), indent=2))
+        _atomic_write(path, json.dumps({**settings.to_jsonable(), SAVED_LISTS_KEY: SAVED_LISTS_VERSION}, indent=2))
     except Exception:
         pass
 
@@ -413,7 +458,7 @@ def save_profile(
         raise ValueError(f"'{name}' is a built-in profile name and cannot be used for a custom profile.")
     with state_lock(app_dir):
         profiles = _load_all_profiles(app_dir, strict=True)
-        entry = settings.to_jsonable()
+        entry = {**settings.to_jsonable(), SAVED_LISTS_KEY: SAVED_LISTS_VERSION}
         if window is not None:
             entry[WINDOW_KEY] = {**_preferences_to_json(window.preferences), "project_folder": window.project_folder}
         elif isinstance(profiles.get(name), dict) and isinstance(profiles[name].get(WINDOW_KEY), dict):

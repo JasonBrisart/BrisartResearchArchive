@@ -35,7 +35,11 @@ Expected failures (bad settings, missing folder, completeness stop, filesystem e
   A failed --save-profile is reported without failing the finished export. On the first
   run after upgrading from v4.2.0 or earlier, saved settings are moved from beside run.py to
   the per-user folder before anything reads them; if that fails, a warning names both
-  folders and the originals are left in place. Settings that would silently do nothing fail
+  folders and the originals are left in place. On the first run after upgrading from v4.3.0
+  or earlier, last-used settings and custom profiles gain the Brisart Custom Code file types
+  and generated folders once (storage.upgrade_saved_lists_once) and a line on stderr says so;
+  if the settings folder cannot be written, a warning says so and the files are unchanged.
+  Settings that would silently do nothing fail
   with "Build failed: ..." instead: an empty extension list (--extensions ","), and a path
   given to --exclude-dir or --exclude-file, which take bare names because the scanner compares
   one folder or file name at a time. Without a project
@@ -221,10 +225,26 @@ def move_legacy_state() -> None:
         print(f"Moved saved settings ({', '.join(moved)}) to {storage.application_dir()}.", file=sys.stderr)
 
 
+def upgrade_saved_settings() -> None:
+    """Add the Brisart Custom Code lists to settings saved by v4.3.0 or earlier, once."""
+    try:
+        upgraded = storage.upgrade_saved_lists_once()
+    except (OSError, TimeoutError) as exc:
+        print(
+            f"Warning: could not add the Brisart Custom Code file types to saved settings in {storage.application_dir()}: {exc}\n"
+            f"Your saved settings were left untouched.",
+            file=sys.stderr,
+        )
+        return
+    if upgraded:
+        print(f"Added the Brisart Custom Code file types to saved settings ({', '.join(upgraded)}).", file=sys.stderr)
+
+
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
     move_legacy_state()
+    upgrade_saved_settings()
 
     if args.list_profiles:
         run_profile_list()

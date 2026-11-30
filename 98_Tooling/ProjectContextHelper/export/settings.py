@@ -62,11 +62,12 @@ validate_settings returns a validated deep copy and raises ValueError for an uns
 
 Known limitations
 -----------------
-Settings saved before v4.4.0 (last-used settings, custom profiles) keep their own extension and
-  folder lists, so they do not gain the BCC extensions on their own; Reset to Default Settings
-  on the Options tab (or picking a preset again) brings the current lists in. The command line
-  uses the preset unless --use-last-settings or --load-profile is given. A .bccpkg or other BCC
-  file is read as UTF-8 text for PROJECT_CONTEXT.md (invalid bytes become replacement
+Settings saved before v4.4.0 (last-used settings, custom profiles) hold their own lists, so at
+  the first start of v4.4.0 application/storage.py's upgrade_saved_lists_once adds the BCC names
+  to them once (upgrade_saved_lists here does the adding, and SAVED_LISTS_KEY marks an entry as
+  done). It only adds: archive entries get the language and recorded extensions, standard
+  entries only the language ones, every entry the generated folders; a name removed afterwards
+  stays removed. A .bccpkg or other BCC file is read as UTF-8 text for PROJECT_CONTEXT.md (invalid bytes become replacement
   characters); the ZIP and the hashes always hold the exact bytes.
 
 Raw ScanSettings() is not a preset: its extension and exclusion sets are empty, so it fails
@@ -116,6 +117,11 @@ BCC_RECORDED_EXTENSIONS = frozenset({".args", ".exit", ".expected", ".input", ".
 # Generated beside a BCC repository by bcc itself (the run log, revision history, leases, and
 # scratch files). Not source, and a record of one machine, so exports leave them out.
 BCC_GENERATED_DIRS = frozenset({".bcc-runlog", ".bcc-revisions", ".bcc-lease", ".bcc-tmp"})
+# Saved settings (last-used settings and custom profiles) carry the version of the built-in lists
+# they were saved with. Entries without it were saved before the BCC lists existed; upgrade_saved_lists
+# adds the BCC entries to them once.
+SAVED_LISTS_KEY = "lists_version"
+SAVED_LISTS_VERSION = 1
 STANDARD_EXTENSIONS = frozenset({
     ".py", ".json", ".csv", ".txt", ".md", ".toml", ".ini", ".cfg",
     ".yaml", ".yml", ".html", ".css", ".js", ".ts", ".tsx", ".jsx",
@@ -210,6 +216,32 @@ class ScanSettings:
             elif name == "workers" and (workers := _parse_workers(value)) is not None:
                 kept[name] = workers
         return cls(**kept)
+
+
+def upgrade_saved_lists(raw: Any) -> bool:
+    """
+    Bring one saved settings entry (the JSON of last-used settings or of a custom profile)
+    up to the current built-in lists, in place, and return whether anything changed. The
+    BCC language extensions and the generated BCC folders are added; the recorded BCC
+    extensions are added too when the entry was saved from the archive profile. Entries
+    only ever gain names, never lose one, and an entry already marked with
+    SAVED_LISTS_VERSION is left alone, so a name removed afterwards stays removed. A list
+    that is missing or is not a list of text is left as it is.
+    """
+    if not isinstance(raw, dict):
+        return False
+    marker = raw.get(SAVED_LISTS_KEY)
+    if isinstance(marker, int) and not isinstance(marker, bool) and marker >= SAVED_LISTS_VERSION:
+        return False
+    extensions = BCC_LANGUAGE_EXTENSIONS
+    if raw.get("profile") == PROFILE_ARCHIVE:
+        extensions = extensions | BCC_RECORDED_EXTENSIONS
+    for name, additions in (("include_extensions", extensions), ("exclude_dirs", BCC_GENERATED_DIRS)):
+        current = raw.get(name)
+        if isinstance(current, list) and all(isinstance(item, str) for item in current):
+            raw[name] = sorted(set(current) | additions)
+    raw[SAVED_LISTS_KEY] = SAVED_LISTS_VERSION
+    return True
 
 
 def _parse_int(value: Any) -> int | None:

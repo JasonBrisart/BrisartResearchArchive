@@ -5,7 +5,10 @@ Purpose
 -------
 Verify remembered state (application/storage.py): the window half of a custom profile (saved,
   restored, kept when the command line overwrites only the settings, tolerant of wrong types,
-  ignored by settings-only readers, absent from v4.2.0 profiles), Expert Mode (a real boolean,
+  ignored by settings-only readers, absent from v4.2.0 profiles), settings saved by v4.3.0 gaining
+  the Brisart Custom Code file types and folders exactly once (standard and archive entries,
+  last-used settings and profiles, nothing else changed, a name removed afterwards staying
+  removed, odd shapes and a corrupted file skipped, a busy folder raising and changing nothing), Expert Mode (a real boolean,
   off when missing or mistyped, kept in the window half), the per-user folder on each platform,
   one-time migration from beside run.py (every file moved once, nothing overwritten, a failed
   copy keeps the original, four processes released at the same instant move each file exactly once),
@@ -112,6 +115,98 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
         self.assertEqual(storage.load_preferences().hidden_sections, ())
         storage.save_preferences(storage.AppPreferences(hidden_sections=("b", "a", "b")))
         self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["hidden_sections"], ["a", "b"])
+
+    def v430_entry(self, profile):
+        """The JSON of settings saved by v4.3.0: the built-in lists without any Brisart Custom Code name, and no lists_version."""
+        from export.settings import BCC_GENERATED_DIRS, BCC_LANGUAGE_EXTENSIONS, BCC_RECORDED_EXTENSIONS
+        entry = settings_for_profile(profile).to_jsonable()
+        entry["include_extensions"] = sorted(set(entry["include_extensions"]) - BCC_LANGUAGE_EXTENSIONS - BCC_RECORDED_EXTENSIONS | {".bcc"})
+        entry["exclude_dirs"] = sorted(set(entry["exclude_dirs"]) - BCC_GENERATED_DIRS)
+        entry["include_extensions"] = sorted(set(entry["include_extensions"]) | {".zzz"})
+        self.assertNotIn("lists_version", entry)
+        return entry
+
+    def write_v430_state(self, last_profile="archive", profiles=None):
+        self.state_dir.mkdir(parents=True, exist_ok=True)
+        (self.state_dir / "last_export_settings.json").write_text(json.dumps(self.v430_entry(last_profile), indent=2), encoding="utf-8")
+        entries = {name: {**self.v430_entry(profile), "window": {"open_after_build": True, "hidden_sections": [], "project_folder": "/p"}}
+                   for name, profile in (profiles or {}).items()}
+        if entries:
+            (self.state_dir / "custom_profiles.json").write_text(json.dumps({"profiles": entries}, indent=2), encoding="utf-8")
+
+    def test_saved_archive_settings_gain_the_bcc_lists_once(self):
+        from export.settings import ARCHIVE_EXTENSIONS, BCC_GENERATED_DIRS
+        self.write_v430_state("archive", {"Lab": "archive"})
+        before = json.loads((self.state_dir / "last_export_settings.json").read_text(encoding="utf-8"))
+        self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings", "1 custom profile"])
+        last = json.loads((self.state_dir / "last_export_settings.json").read_text(encoding="utf-8"))
+        self.assertEqual(last["lists_version"], 1)
+        self.assertEqual(set(last["include_extensions"]), ARCHIVE_EXTENSIONS | {".zzz"})
+        self.assertEqual(set(last["exclude_dirs"]), set(before["exclude_dirs"]) | BCC_GENERATED_DIRS)
+        self.assertEqual({k: v for k, v in last.items() if k not in ("include_extensions", "exclude_dirs", "lists_version")},
+                         {k: v for k, v in before.items() if k not in ("include_extensions", "exclude_dirs")}, "nothing else changes")
+        loaded = storage.load_last_settings()
+        self.assertTrue({".bccdoc", ".args", ".sha256", ".zzz"} <= loaded.include_extensions and ".bcc-runlog" in loaded.exclude_dirs)
+        profile = json.loads((self.state_dir / "custom_profiles.json").read_text(encoding="utf-8"))["profiles"]["Lab"]
+        self.assertEqual(profile["window"], {"open_after_build": True, "hidden_sections": [], "project_folder": "/p"})
+        self.assertEqual(storage.load_profile("Lab").include_extensions, ARCHIVE_EXTENSIONS | {".zzz"})
+        files = {name: (self.state_dir / name).read_bytes() for name in ("last_export_settings.json", "custom_profiles.json")}
+        self.assertEqual(storage.upgrade_saved_lists_once(), [])
+        self.assertEqual(files, {name: (self.state_dir / name).read_bytes() for name in files}, "the second run changes nothing")
+
+    def test_saved_standard_settings_gain_only_the_language_extensions(self):
+        from export.settings import BCC_GENERATED_DIRS, BCC_LANGUAGE_EXTENSIONS, BCC_RECORDED_EXTENSIONS
+        self.write_v430_state("standard", {"Quick": "standard", "Deep": "archive"})
+        self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings", "2 custom profiles"])
+        quick = storage.load_profile("Quick")
+        self.assertTrue(BCC_LANGUAGE_EXTENSIONS <= quick.include_extensions and BCC_GENERATED_DIRS <= quick.exclude_dirs)
+        self.assertFalse(BCC_RECORDED_EXTENSIONS & quick.include_extensions)
+        self.assertFalse(BCC_RECORDED_EXTENSIONS & storage.load_last_settings().include_extensions)
+        self.assertTrue(BCC_RECORDED_EXTENSIONS <= storage.load_profile("Deep").include_extensions)
+
+    def test_a_name_removed_after_the_upgrade_stays_removed(self):
+        self.write_v430_state("archive", {"Lab": "archive"})
+        storage.upgrade_saved_lists_once()
+        trimmed = storage.load_profile("Lab")
+        trimmed.include_extensions.discard(".exit")
+        trimmed.exclude_dirs.discard(".bcc-tmp")
+        storage.save_profile("Lab", trimmed)
+        storage.save_last_settings(trimmed)
+        self.assertEqual(storage.upgrade_saved_lists_once(), [])
+        for loaded in (storage.load_profile("Lab"), storage.load_last_settings()):
+            self.assertNotIn(".exit", loaded.include_extensions)
+            self.assertNotIn(".bcc-tmp", loaded.exclude_dirs)
+        raw = json.loads((self.state_dir / "custom_profiles.json").read_text(encoding="utf-8"))["profiles"]["Lab"]
+        self.assertEqual(raw["lists_version"], 1)
+        self.assertNotIn("lists_version", settings_for_profile("archive").to_jsonable(), "the exported settings file has no marker")
+
+    def test_upgrade_skips_what_it_cannot_read_and_never_raises_on_bad_shapes(self):
+        self.state_dir.mkdir(parents=True)
+        self.assertEqual(storage.upgrade_saved_lists_once(), [])
+        (self.state_dir / "custom_profiles.json").write_text("{not json", encoding="utf-8")
+        (self.state_dir / "last_export_settings.json").write_text(json.dumps(self.v430_entry("archive")), encoding="utf-8")
+        self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings"])
+        self.assertEqual((self.state_dir / "custom_profiles.json").read_text(encoding="utf-8"), "{not json", "a corrupted file is not rewritten")
+        odd = {"Text": {**self.v430_entry("archive"), "include_extensions": ".py"}, "Number": 7,
+               "Mixed": {**self.v430_entry("archive"), "exclude_dirs": ["a", 3]}, "Marked": {**self.v430_entry("archive"), "lists_version": 1},
+               "Boolean": {**self.v430_entry("archive"), "lists_version": True}}
+        (self.state_dir / "custom_profiles.json").write_text(json.dumps({"profiles": odd}), encoding="utf-8")
+        self.assertEqual(storage.upgrade_saved_lists_once(), ["3 custom profiles"])
+        after = json.loads((self.state_dir / "custom_profiles.json").read_text(encoding="utf-8"))["profiles"]
+        self.assertEqual(after["Text"]["include_extensions"], ".py", "a list that is not a list is left alone")
+        self.assertEqual(after["Number"], 7)
+        self.assertEqual(after["Mixed"]["exclude_dirs"], ["a", 3])
+        self.assertNotIn(".bccdoc", after["Marked"]["include_extensions"], "an entry that already has its version is left alone")
+        self.assertIn(".bccdoc", after["Boolean"]["include_extensions"], "true is not a version")
+
+    def test_a_busy_settings_folder_raises_and_changes_nothing(self):
+        self.write_v430_state("archive", {"Lab": "archive"})
+        before = {name: (self.state_dir / name).read_bytes() for name in ("last_export_settings.json", "custom_profiles.json")}
+        with mock.patch.object(storage, "LOCK_TIMEOUT_SECONDS", 0.2):
+            (self.state_dir / storage.LOCK_FILENAME).write_text("held", encoding="utf-8")
+            with self.assertRaises(TimeoutError):
+                storage.upgrade_saved_lists_once()
+        self.assertEqual(before, {name: (self.state_dir / name).read_bytes() for name in before})
 
     def test_expert_mode_preference_requires_a_real_boolean_and_defaults_off(self):
         self.state_dir.mkdir(parents=True)
