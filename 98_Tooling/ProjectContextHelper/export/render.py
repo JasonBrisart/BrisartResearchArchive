@@ -27,7 +27,9 @@ Sections follow the ScanSettings toggles. File contents come from
   any line where password, token, secret, api_key, and similar keys are followed by : or =.
   For speed, one whole-text search decides whether any line can match, and ASCII text is
   searched lowercased with a case-sensitive copy of the pattern (has_secret); both give
-  exactly the line-by-line result. source_fence finds backtick runs with a regex.
+  exactly the line-by-line result. source_fence finds backtick runs with a regex. language_hint
+  fences .bcc, .bccdoc, .bccv, and .bccpkg as bcc, bccdoc, bccv, and bccpkg; the recorded BCC
+  files (.args, .exit, .expected, .input, .seal, .sha256) are plain text.
 
 Edge cases
 ----------
@@ -118,6 +120,7 @@ def language_hint(path: Path) -> str:
         ".cpp": "cpp", ".h": "c", ".hpp": "cpp", ".cs": "csharp", ".go": "go",
         ".rs": "rust", ".rb": "ruby", ".php": "php", ".swift": "swift",
         ".kt": "kotlin", ".kts": "kotlin", ".r": "r", ".pl": "perl", ".lua": "lua", ".bcc": "bcc",
+        ".bccdoc": "bccdoc", ".bccv": "bccv", ".bccpkg": "bccpkg",
     }
     if path.name.lower() in {".gitignore", ".dockerignore"}:
         return "text"

@@ -4,14 +4,17 @@ File: gui/state.py
 Purpose
 -------
 Hold the window's shared state (GuiState: the Tk variables behind every control, the build
-  runner, the detected CPU core count, and which optional sections are shown) and translate
+  runner, the detected CPU core count, which optional sections are shown, and whether Expert
+  Mode is on) and translate
   between it and ScanSettings in both directions. Every ScanSettings field has a control, so
   build_settings_from_state needs nothing but the window and a saved profile or last-used file
   restores everything. Also converts the window half of a custom profile (open-after-build,
-  View choices, project folder) in both directions, owns the list of hideable sections
-  (SECTIONS) and the helpers tabs use to show and hide them (bind_visibility,
-  optional_section, has_visible_sections), restores the preferences and last-used settings at
-  startup, and autosaves the preferences.
+  View choices, Expert Mode, project folder) in both directions, owns the list of hideable
+  sections (SECTIONS) and the helpers tabs use to show and hide them (bind_visibility,
+  optional_section, expert_section, has_visible_sections), owns the six Advanced filters
+  settings' comparison with, and reset to, the selected profile's defaults
+  (advanced_filters_differ, reset_advanced_filters), restores the preferences and last-used
+  settings at startup, and autosaves the preferences.
 
 Communication / relationships
 -----------------------------
@@ -30,11 +33,14 @@ Size fields are decimal MB (1 MB = 1000000 bytes) and convert with rounding, so 
   line-separated names (names_to_text / parse_names): extensions and suffixes are lowercased
   with a leading dot, folder and file names are kept as typed. The CPU Cores selector text is
   "Auto (N cores)", "1 core", or "N cores"; worker_choices lists Auto plus 1 through this
-  machine's limit (capped at 32). Open Export Folder After Build and every View checkbox
-  autosave to app_settings.json on every change. optional_section puts a section in a
-  permanent holder frame so it returns to its original place when shown again, and keeps a
-  1-pixel placeholder in the holder while the section is hidden, because Tk does not shrink a
-  frame whose last child was removed.
+  machine's limit (capped at 32). Open Export Folder After Build, Expert Mode, and every View
+  checkbox autosave to app_settings.json on every change. optional_section and expert_section
+  put a section in a permanent holder frame so it returns to its original place when shown
+  again, and keep a 1-pixel placeholder in the holder while the section is hidden, because Tk
+  does not shrink a frame whose last child was removed. The Advanced filters are the six
+  settings in ADVANCED_FILTER_VARS (included extensions, excluded folders, files, and
+  suffixes, required completeness, and the Git history limit); the box that holds them is
+  shown only while Expert Mode is on, and is not one of the View tab's SECTIONS.
 
 Edge cases
 ----------
@@ -44,9 +50,14 @@ Size fields reject non-numeric, infinite, NaN, and nonpositive values with a lab
   rejected because the scanner compares one entry name at a time. A saved worker count above
   this machine's limit is shown (and next saved) as the limit. Setting profile_var fires the
   Build tab's preset reset, so apply_custom_profile_to_state sets the profile first and then
-  reapplies the loaded values. apply_profile_window applies the saved View choices and
-  open-after-build, and sets the stored project folder only if it exists on this computer,
-  returning a note otherwise. The project folder is never restored at startup.
+  reapplies the loaded values. apply_profile_window applies the saved View choices,
+  open-after-build, and Expert Mode, and sets the stored project folder only if it exists on
+  this computer, returning a note otherwise. The project folder is never restored at startup.
+  advanced_filters_differ treats text that cannot be read as filters (a path in a folder
+  name, a non-numeric Git limit) as different from the defaults. reset_advanced_filters
+  changes only the six Advanced filters settings and nothing else, and the defaults it
+  restores are those of the profile selected on the Build tab. Hiding the Advanced filters
+  (Expert Mode off) never changes them: they still apply to every build.
 
 Known limitations
 -----------------
@@ -112,6 +123,7 @@ class GuiState:
     include_git_state_var: tk.BooleanVar
     timestamped_folder_var: tk.BooleanVar
     open_after_build_var: tk.BooleanVar
+    expert_mode_var: tk.BooleanVar
     extensions_var: tk.StringVar
     exclude_dirs_var: tk.StringVar
     exclude_files_var: tk.StringVar
@@ -129,13 +141,19 @@ class GuiState:
     section_vars: dict[str, tk.BooleanVar] = field(default_factory=dict)
 
 
+# The variables behind the six Advanced filters settings, which the Options tab shows only
+# while Expert Mode is on. Every one of them is a ScanSettings field with a default per profile.
+ADVANCED_FILTER_VARS: tuple[str, ...] = (
+    "extensions_var", "exclude_dirs_var", "exclude_files_var", "exclude_suffixes_var",
+    "require_complete_var", "git_limit_var",
+)
+
 # Optional parts of the window the View tab can hide: (key, tab, label). Hiding changes
 # only what is on screen; every setting behind a hidden section still applies to builds.
 SECTIONS: tuple[tuple[str, str, str], ...] = (
     ("build_profile_help", "Build", "Profile description"),
     ("build_outputs", "Build", "List of generated files"),
     ("options_help", "Options", "Option descriptions"),
-    ("options_advanced", "Options", "Advanced filters"),
     ("extras_git", "Extras", "Git State"),
     ("extras_performance", "Extras", "Performance (CPU cores)"),
     ("extras_profiles", "Extras", "Custom Profiles"),
@@ -148,9 +166,8 @@ def has_visible_sections(state: GuiState, tab: str) -> bool:
     return any(state.section_vars[key].get() for key, section_tab, _label in SECTIONS if section_tab == tab)
 
 
-def bind_visibility(state: GuiState, key: str, show: Callable[[], None], hide: Callable[[], None]) -> None:
-    """Call show or hide now and whenever the section's View checkbox changes."""
-    variable = state.section_vars[key]
+def follow_variable(variable: tk.BooleanVar, show: Callable[[], None], hide: Callable[[], None]) -> None:
+    """Call show or hide now, and again whenever the variable changes."""
 
     def apply(*_args) -> None:
         (show if variable.get() else hide)()
@@ -159,10 +176,25 @@ def bind_visibility(state: GuiState, key: str, show: Callable[[], None], hide: C
     apply()
 
 
+def bind_visibility(state: GuiState, key: str, show: Callable[[], None], hide: Callable[[], None]) -> None:
+    """Call show or hide now and whenever the section's View checkbox changes."""
+    follow_variable(state.section_vars[key], show, hide)
+
+
 def optional_section(state: GuiState, key: str, parent: tk.Widget, **pack_options) -> tk.Frame:
+    """A hideable section the View tab's checkbox for key shows and hides (see hideable_frame)."""
+    return hideable_frame(state.section_vars[key], parent, **pack_options)
+
+
+def expert_section(state: GuiState, parent: tk.Widget, **pack_options) -> tk.Frame:
+    """A section shown only while Expert Mode is on (see hideable_frame)."""
+    return hideable_frame(state.expert_mode_var, parent, **pack_options)
+
+
+def hideable_frame(variable: tk.BooleanVar, parent: tk.Widget, **pack_options) -> tk.Frame:
     """
-    Return a frame for an optional section. It sits in a permanent holder so it comes back
-    in its original place when shown again, and hiding it gives its space back.
+    Return a frame that is shown while the variable is true. It sits in a permanent holder so
+    it comes back in its original place when shown again, and hiding it gives its space back.
 
     Tk stops managing a frame's size the moment its last child is removed: the frame keeps
     its old height, which would leave an empty gap where the hidden section was (and a
@@ -184,7 +216,7 @@ def optional_section(state: GuiState, key: str, parent: tk.Widget, **pack_option
         placeholder.pack(fill="x")
         section.pack_forget()
 
-    bind_visibility(state, key, show, hide)
+    follow_variable(variable, show, hide)
     return section
 
 
@@ -232,6 +264,7 @@ def current_preferences(state: GuiState) -> storage.AppPreferences:
     return storage.AppPreferences(
         open_after_build=state.open_after_build_var.get(),
         hidden_sections=tuple(key for key, variable in state.section_vars.items() if not variable.get()),
+        expert_mode=state.expert_mode_var.get(),
     )
 
 
@@ -239,6 +272,7 @@ def wire_preference_autosave(state: GuiState) -> None:
     def persist(*_args) -> None:
         storage.save_preferences(current_preferences(state))
     state.open_after_build_var.trace_add("write", persist)
+    state.expert_mode_var.trace_add("write", persist)
     for variable in state.section_vars.values():
         variable.trace_add("write", persist)
 
@@ -289,6 +323,7 @@ def make_gui_state() -> GuiState:
         include_git_state_var=make_bool_var(active_settings.include_git_state),
         timestamped_folder_var=make_bool_var(active_settings.timestamped_export_folder),
         open_after_build_var=tk.BooleanVar(value=preferences.open_after_build),
+        expert_mode_var=tk.BooleanVar(value=preferences.expert_mode),
         extensions_var=tk.StringVar(value=names_to_text(active_settings.include_extensions)),
         exclude_dirs_var=tk.StringVar(value=names_to_text(active_settings.exclude_dirs)),
         exclude_files_var=tk.StringVar(value=names_to_text(active_settings.exclude_files)),
@@ -322,12 +357,48 @@ def apply_settings_to_state(state: GuiState, settings: ScanSettings) -> None:
     state.include_skipped_details_var.set(settings.include_skipped_details)
     state.include_git_state_var.set(settings.include_git_state)
     state.timestamped_folder_var.set(settings.timestamped_export_folder)
+    apply_advanced_filters(state, settings)
+
+
+def apply_advanced_filters(state: GuiState, settings: ScanSettings) -> None:
+    """Show the six Advanced filters settings of settings in their controls, and nothing else."""
     state.extensions_var.set(names_to_text(settings.include_extensions))
     state.exclude_dirs_var.set(names_to_text(settings.exclude_dirs))
     state.exclude_files_var.set(names_to_text(settings.exclude_files))
     state.exclude_suffixes_var.set(names_to_text(settings.exclude_suffixes))
     state.require_complete_var.set(settings.require_complete_source)
     state.git_limit_var.set(str(settings.git_state_commit_limit))
+
+
+def advanced_filters_differ(state: GuiState) -> bool:
+    """
+    True when the six Advanced filters settings are not the defaults of the selected profile.
+    Text that cannot be read as filters (a path in a folder name, a non-numeric Git limit)
+    counts as different, because it is not the default.
+    """
+    try:
+        defaults = settings_for_profile(state.profile_var.get())
+        shown = (
+            parse_names(state.extensions_var.get(), "Included extensions", "extension"),
+            parse_names(state.exclude_dirs_var.get(), "Excluded folders", "name"),
+            parse_names(state.exclude_files_var.get(), "Excluded files", "name"),
+            parse_names(state.exclude_suffixes_var.get(), "Excluded suffixes", "extension"),
+            state.require_complete_var.get(),
+            parse_nonnegative_int(state.git_limit_var.get(), "Git History Limit"),
+        )
+    except ValueError:
+        return True
+    return shown != (
+        defaults.include_extensions, defaults.exclude_dirs, defaults.exclude_files, defaults.exclude_suffixes,
+        defaults.require_complete_source, defaults.git_state_commit_limit,
+    )
+
+
+def reset_advanced_filters(state: GuiState) -> str:
+    """Put the Advanced filters back to the selected profile's defaults, change nothing else, and return the profile's name."""
+    profile = state.profile_var.get()
+    apply_advanced_filters(state, settings_for_profile(profile))
+    return profile
 
 
 def apply_profile_defaults(state: GuiState) -> None:
@@ -411,6 +482,7 @@ def apply_profile_window(state: GuiState, window: storage.ProfileWindow) -> list
     """
     notes: list[str] = []
     state.open_after_build_var.set(window.preferences.open_after_build)
+    state.expert_mode_var.set(window.preferences.expert_mode)
     hidden = set(window.preferences.hidden_sections)
     for key, variable in state.section_vars.items():
         variable.set(key not in hidden)

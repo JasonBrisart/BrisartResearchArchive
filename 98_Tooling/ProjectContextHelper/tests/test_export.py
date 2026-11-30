@@ -9,7 +9,10 @@ Verify the export engine end to end and the settings rules it depends on: output
   time the operating system cannot convert becoming 1980), compound-suffix and case-insensitive
   extension rules, settings that would silently do nothing being rejected, a file that cannot be
   staged being reported instead of aborting, Brisart Custom Code (.bcc) sources exported by both
-  profiles with a bcc fence hint while compiled .bccbin artifacts stay out, the fast line
+  profiles with a bcc fence hint while compiled .bccbin artifacts stay out, a whole BCC
+  repository (language files by both profiles; the recorded .args, .exit, .expected, .input,
+  .seal, and .sha256 files by archive only; seed/bcc.exe, build/, and the generated .bcc-
+  folders never), the fast line
   count and redaction matching their
   reference rules exactly, Git State pruning excluded folders, identical results with 1 or 8 threads, auto and
   clamped worker counts, single-read capture, Markdown-only redaction, completeness stops,
@@ -245,6 +248,66 @@ class EngineTests(IsolatedStateMixin, unittest.TestCase):
             self.assertEqual(included.get("app.bcc"), ".bcc", profile)
             self.assertEqual(skipped.get("app.bccbin"), "extension_not_included", profile)
             self.assertIn("```bcc\ndo greet(name: Text):", result.context_path.read_text(encoding="utf-8"))
+
+    def bcc_repository(self):
+        """A miniature BCC repository: the language's files, what it records beside them, and what bcc generates."""
+        files = {
+            "cli.bcc": "show 1\n", "version.bcc": "give 1\n", "docs/README.bccdoc": "title BCC\n",
+            "data/list.bccv": "[1, 2]\n", "examples/values.bccpkg": "BCC-PACKAGE-1\n",
+            "tests/commands/hello.bcc": "show 2\n", "tests/commands/hello.args": "--x\n", "tests/commands/hello.exit": "0\n",
+            "tests/commands/hello.expected": "2\n", "tests/commands/hello.input": "in\n", "tests/commands/Hello2.EXPECTED": "3\n",
+            "seed/bcc.exe": "MZ binary", "seed/bcc.exe.sha256": "abc  bcc.exe\n", "seed/bcc.exe.seal": "bcc.exe sealed abc\n",
+            "build/out.bccdoc": "generated\n", "app.bccbin": "compiled",
+            ".bcc-runlog/events.chain": "x", ".bcc-runlog/detail/000001.code": "x", ".bcc-revisions/cli.bcc.history": "x",
+            ".bcc-revisions/old.bcc": "stale copy\n", ".bcc-lease/a.bccv": "1\n", ".bcc-tmp/scratch.bcc": "show 9\n",
+        }
+        for name, text in files.items():
+            path = self.project / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+
+    def test_bcc_language_and_recorded_files_are_exported_by_archive(self):
+        self.bcc_repository()
+        result = self.build()
+        manifest = json.loads(result.manifest_path.read_text(encoding="utf-8"))
+        included = {Path(r["relative_path"]).as_posix() for r in manifest["included_files"]}
+        skipped = {Path(r["relative_path"]).as_posix(): r["reason"] for r in manifest["skipped_files"]}
+        self.assertEqual(
+            {name for name in included if name != "sample.py"},
+            {"cli.bcc", "version.bcc", "docs/README.bccdoc", "data/list.bccv", "examples/values.bccpkg", "tests/commands/hello.bcc",
+             "tests/commands/hello.args", "tests/commands/hello.exit", "tests/commands/hello.expected", "tests/commands/hello.input",
+             "tests/commands/Hello2.EXPECTED", "seed/bcc.exe.sha256", "seed/bcc.exe.seal"},
+        )
+        self.assertEqual(skipped["seed/bcc.exe"], "excluded_suffix:.exe")
+        self.assertEqual(skipped["app.bccbin"], "extension_not_included")
+        for folder in (".bcc-runlog", ".bcc-revisions", ".bcc-lease", ".bcc-tmp"):
+            self.assertEqual(skipped[folder], f"excluded_directory:{folder}")
+        self.assertEqual(manifest["source_completeness"]["status"], "PASS")
+        text = result.context_path.read_text(encoding="utf-8")
+        for fence in ("```bccdoc\ntitle BCC", "```bccv\n[1, 2]", "```bccpkg\nBCC-PACKAGE-1", "```text\n2\n", "```text\nabc  bcc.exe"):
+            self.assertIn(fence, text)
+        tree = text.split("## Folder Tree")[1].split("## File Index")[0]
+        for generated in (".bcc-", "build"):
+            self.assertNotIn(generated, tree)
+        for generated in ("stale copy", "scratch.bcc", "generated\n"):
+            self.assertNotIn(generated, text)
+        with zipfile.ZipFile(result.snapshot_path) as archive:
+            self.assertEqual(archive.read("project_files/tests/commands/hello.expected"), b"2\n")
+            self.assertNotIn("project_files/seed/bcc.exe", archive.namelist())
+
+    def test_standard_exports_the_bcc_language_but_not_the_recorded_files(self):
+        self.bcc_repository()
+        self.settings = settings_for_profile("standard")
+        manifest = json.loads(self.build().manifest_path.read_text(encoding="utf-8"))
+        included = {Path(r["relative_path"]).as_posix() for r in manifest["included_files"]}
+        skipped = {Path(r["relative_path"]).as_posix(): r["reason"] for r in manifest["skipped_files"]}
+        self.assertEqual(
+            {name for name in included if name != "sample.py"},
+            {"cli.bcc", "version.bcc", "docs/README.bccdoc", "data/list.bccv", "examples/values.bccpkg", "tests/commands/hello.bcc"},
+        )
+        for name in ("tests/commands/hello.args", "tests/commands/hello.exit", "tests/commands/hello.expected", "tests/commands/hello.input",
+                     "seed/bcc.exe.sha256", "seed/bcc.exe.seal"):
+            self.assertEqual(skipped[name], "extension_not_included", name)
 
     def test_zip_is_valid_ordered_and_parallel_safe(self):
         (self.project / "big.txt").write_bytes(b"block " * 300_000)

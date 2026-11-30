@@ -5,7 +5,8 @@ Purpose
 -------
 Verify remembered state (application/storage.py): the window half of a custom profile (saved,
   restored, kept when the command line overwrites only the settings, tolerant of wrong types,
-  ignored by settings-only readers, absent from v4.2.0 profiles), the per-user folder on each platform,
+  ignored by settings-only readers, absent from v4.2.0 profiles), Expert Mode (a real boolean,
+  off when missing or mistyped, kept in the window half), the per-user folder on each platform,
   one-time migration from beside run.py (every file moved once, nothing overwritten, a failed
   copy keeps the original, four processes released at the same instant move each file exactly once),
   simultaneous profile saves from threads and processes all survive,
@@ -112,6 +113,28 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
         storage.save_preferences(storage.AppPreferences(hidden_sections=("b", "a", "b")))
         self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["hidden_sections"], ["a", "b"])
 
+    def test_expert_mode_preference_requires_a_real_boolean_and_defaults_off(self):
+        self.state_dir.mkdir(parents=True)
+        path = self.state_dir / "app_settings.json"
+        path.write_text('{"expert_mode": "true"}', encoding="utf-8")
+        self.assertFalse(storage.load_preferences().expert_mode)
+        path.write_text('{"expert_mode": true, "check_updates_startup": true}', encoding="utf-8")
+        self.assertTrue(storage.load_preferences().expert_mode)
+        path.write_text('{"open_after_build": true}', encoding="utf-8")
+        self.assertEqual(storage.load_preferences(), storage.AppPreferences(open_after_build=True, expert_mode=False))
+        storage.save_preferences(storage.AppPreferences(expert_mode=True))
+        self.assertIs(json.loads(path.read_text(encoding="utf-8"))["expert_mode"], True)
+        self.assertTrue(storage.load_preferences().expert_mode)
+
+    def test_expert_mode_is_part_of_the_profile_window_half(self):
+        settings = settings_for_profile("archive")
+        storage.save_profile("Lab", settings, window=storage.ProfileWindow(storage.AppPreferences(False, (), True), "/labs"))
+        self.assertTrue(storage.load_profile_window("Lab").preferences.expert_mode)
+        entry = {**settings.to_jsonable(), "window": {"open_after_build": True, "hidden_sections": [], "project_folder": ""}}
+        (self.state_dir / "custom_profiles.json").write_text(json.dumps({"profiles": {"Old": entry}}), encoding="utf-8")
+        self.assertEqual(storage.load_profile_window("Old"), storage.ProfileWindow(storage.AppPreferences(True, (), False), ""))
+        self.assertEqual(storage.load_profile("Old"), settings)
+
     def test_profile_window_half_round_trips_and_survives_settings_only_saves(self):
         settings = settings_for_profile("archive")
         window = storage.ProfileWindow(storage.AppPreferences(True, ("options_help", "extras_git", "options_help")), "/labs/alice")
@@ -131,7 +154,7 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
 
     def test_profile_window_parsing_ignores_wrong_types(self):
         entry = settings_for_profile("archive").to_jsonable()
-        entry["window"] = {"open_after_build": "yes", "hidden_sections": ["a", 3, None], "project_folder": 7}
+        entry["window"] = {"open_after_build": "yes", "hidden_sections": ["a", 3, None], "expert_mode": "yes", "project_folder": 7}
         self.state_dir.mkdir(parents=True)
         (self.state_dir / "custom_profiles.json").write_text(json.dumps({"profiles": {"Odd": entry, "NotADict": {**entry, "window": [1]}}}), encoding="utf-8")
         self.assertEqual(storage.load_profile_window("Odd"), storage.ProfileWindow(storage.AppPreferences(False, ("a",)), ""))

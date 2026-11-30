@@ -31,7 +31,10 @@ Hiding a section never changes a setting: a hidden Git State checkbox that is on
 Known limitations
 -----------------
 Only optional sections can be hidden; the project folder, profile, Build button, export
-  settings, and the output-section checkboxes are always shown.
+  settings, and the output-section checkboxes are always shown. The Advanced Filters are not
+  here: they appear only while Expert Mode (a button on the Options tab) is on, so a second
+  switch for the same box could only disagree with it. A hidden_sections key written for them
+  by v4.2.0 or earlier is ignored.
 
 Examples
 --------

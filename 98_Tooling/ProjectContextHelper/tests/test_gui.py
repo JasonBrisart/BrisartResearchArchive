@@ -8,7 +8,10 @@ Verify the desktop window's behavior without a display: every control exists, Bu
   history), Performance and Recent Exports live on the Extras tab, the View tab hides and
   restores sections in place and remembers the choice without changing any setting, the
   layout reflows and a scrollbar exists only while a tab's content is taller than its
-  window, the Extras tab disappears (now and at the next launch) when every one of its
+  window, the Expert Mode button shows and hides the Advanced Filters (off by default,
+  remembered, saved in profiles, and the only switch for them), the note beside it says when
+  custom filters are hidden, Reset to Default Settings restores only the Advanced Filters to
+  the selected profile's defaults after asking, the Extras tab disappears (now and at the next launch) when every one of its
   sections is hidden, hiding a section gives its space back on every tab (in real Tk a frame
   whose last child is removed keeps its old height, and the stand-in's layout model copies that
   rule, so these tests measure the holder frames instead of recomputing heights), the About tab
@@ -19,7 +22,7 @@ Verify the desktop window's behavior without a display: every control exists, Bu
   export setting has a control (the Advanced Filters text boxes edit, validate, survive hiding,
   and are remembered), that size fields round-trip every byte count, and that a custom profile
   saves and restores everything: all settings, Open Export Folder After Build, the View choices,
-  and (optionally) the project folder, skipping a missing folder with a note and leaving the
+  Expert Mode, and (optionally) the project folder, skipping a missing folder with a note and leaving the
   window alone for a profile saved without a window half. Also verifies
   JobRunner results, errors, and refusing overlapping jobs.
 
@@ -209,11 +212,13 @@ class GuiTests(unittest.TestCase):
             state.exclude_dirs_var.set('keep_out')
             assert boxes[1].content == 'keep_out', boxes[1].content
             section = labelled('LabelFrame', 'Advanced Filters')[0].master
+            assert section.visible is False, 'the Advanced Filters are hidden until Expert Mode is on'
+            state.expert_mode_var.set(True)
             assert section.visible is True
-            state.section_vars['options_advanced'].set(False)
+            state.expert_mode_var.set(False)
             assert section.visible is False
             assert build_settings_from_state(state).exclude_dirs == {'keep_out'}
-            state.section_vars['options_advanced'].set(True)
+            state.expert_mode_var.set(True)
             assert section.visible is True
             for text, expected in ((' , ', 'cannot be empty'),):
                 boxes[0].user_edit(text)
@@ -248,6 +253,100 @@ class GuiTests(unittest.TestCase):
             assert restored.include_extensions == {'.py', '.custom'} and restored.exclude_dirs == {'scratch'}
             assert restored.require_complete_source is False
         ''')
+
+    def test_expert_mode_button_shows_the_advanced_filters_and_is_remembered(self):
+        self.run_scenario('''
+            from gui.state import current_preferences
+            section = labelled('LabelFrame', 'Advanced Filters')[0].master
+            button = fake_tk.buttons('Expert Mode: Off')[0]
+            assert inside(button, options_frame) and not inside(button, extras_frame)
+            assert state.expert_mode_var.get() is False and section.visible is False
+            assert not fake_tk.buttons('Expert Mode: On')
+            button.invoke()
+            assert state.expert_mode_var.get() is True and section.visible is True
+            assert button.options['text'] == 'Expert Mode: On'
+            assert storage.load_preferences().expert_mode is True
+            assert make_gui_state().expert_mode_var.get() is True, 'a new window remembers Expert Mode'
+            button.invoke()
+            assert state.expert_mode_var.get() is False and section.visible is False
+            assert button.options['text'] == 'Expert Mode: Off'
+            assert storage.load_preferences().expert_mode is False
+            storage.save_preferences(storage.AppPreferences(hidden_sections=('options_advanced', 'extras_git')))
+            fresh = make_gui_state()
+            assert 'options_advanced' not in fresh.section_vars and fresh.section_vars['extras_git'].get() is False
+            assert current_preferences(fresh).hidden_sections == ('extras_git',) and fresh.expert_mode_var.get() is False
+            view_labels = [w.options.get('text') for w in fake_tk.REGISTRY if w.kind == 'Checkbutton' and inside(w, view_frame)]
+            assert 'Advanced filters' not in view_labels, 'Expert Mode is the only switch for the Advanced Filters'
+        ''')
+
+    def test_expert_note_says_when_custom_filters_are_hidden(self):
+        self.run_scenario('''
+            from export.settings import settings_for_profile
+            from gui.options_tab import EXPERT_CUSTOM_NOTE, EXPERT_OFF_NOTE, EXPERT_ON_NOTE
+            from gui.state import names_to_text
+            assert labelled('Label', EXPERT_OFF_NOTE)
+            state.exclude_files_var.set('')
+            assert labelled('Label', EXPERT_CUSTOM_NOTE) and not labelled('Label', EXPERT_OFF_NOTE)
+            state.expert_mode_var.set(True)
+            assert labelled('Label', EXPERT_ON_NOTE) and not labelled('Label', EXPERT_CUSTOM_NOTE)
+            state.expert_mode_var.set(False)
+            assert labelled('Label', EXPERT_CUSTOM_NOTE)
+            state.profile_var.set('standard')
+            assert labelled('Label', EXPERT_OFF_NOTE), 'picking a profile restores its defaults'
+            state.extensions_var.set(names_to_text(settings_for_profile('archive').include_extensions))
+            assert labelled('Label', EXPERT_CUSTOM_NOTE), 'the defaults are the selected profile defaults, not archive defaults'
+            state.profile_var.set('archive')
+            state.exclude_dirs_var.set('a/b')
+            assert labelled('Label', EXPERT_CUSTOM_NOTE), 'text that is not valid filters is not the default'
+            state.exclude_dirs_var.set('')
+            state.git_limit_var.set('many')
+            assert labelled('Label', EXPERT_CUSTOM_NOTE)
+        ''')
+
+    def test_reset_to_default_settings_restores_only_the_advanced_filters(self):
+        self.run_scenario('''
+            from export.settings import settings_for_profile
+            from gui.state import advanced_filters_differ, names_to_text
+            reset = fake_tk.buttons('Reset to Default Settings')[0]
+            assert inside(reset, options_frame) and not inside(reset, extras_frame)
+            before = len(fake_tk.MESSAGES)
+            reset.invoke()
+            assert fake_tk.MESSAGES[-1][:2] == ('showinfo', 'Already Default') and len(fake_tk.MESSAGES) == before + 1
+            state.extensions_var.set('txt')
+            state.exclude_dirs_var.set('a/b')
+            state.exclude_files_var.set('')
+            state.exclude_suffixes_var.set('.png')
+            state.require_complete_var.set(False)
+            state.git_limit_var.set('many')
+            state.max_file_mb_var.set('0.5')
+            state.include_zip_var.set(False)
+            state.workers_var.set('2 cores')
+            state.include_git_state_var.set(True)
+            state.output_dir_var.set('elsewhere')
+            assert advanced_filters_differ(state)
+            fake_tk.ASK_ANSWER[0] = False
+            reset.invoke()
+            assert fake_tk.MESSAGES[-1][:2] == ('askyesno', 'Reset to Default Settings'), fake_tk.MESSAGES[-1]
+            assert state.extensions_var.get() == 'txt' and state.exclude_dirs_var.get() == 'a/b', 'declining changes nothing'
+            fake_tk.ASK_ANSWER[0] = True
+            reset.invoke()
+            wanted = settings_for_profile('archive')
+            settings = build_settings_from_state(state)
+            assert (settings.include_extensions, settings.exclude_dirs, settings.exclude_files, settings.exclude_suffixes) == (
+                wanted.include_extensions, wanted.exclude_dirs, wanted.exclude_files, wanted.exclude_suffixes)
+            assert settings.require_complete_source is True and settings.git_state_commit_limit == 5
+            assert not advanced_filters_differ(state)
+            assert state.status_text.get() == "Advanced Filters reset to the 'archive' defaults.", state.status_text.get()
+            assert (settings.max_file_bytes, settings.include_snapshot_zip, settings.workers, settings.include_git_state,
+                    settings.output_dir_name) == (500000, False, 2, True, 'elsewhere'), 'nothing outside the filters changes'
+            boxes = [w for w in fake_tk.REGISTRY if w.kind == 'Text' and inside(w, options_frame)]
+            assert boxes[0].content == names_to_text(wanted.include_extensions), 'the boxes show the reset values'
+            state.profile_var.set('standard')
+            state.extensions_var.set('txt')
+            reset.invoke()
+            assert build_settings_from_state(state).include_extensions == settings_for_profile('standard').include_extensions
+            assert state.status_text.get() == "Advanced Filters reset to the 'standard' defaults."
+        ''', cores=4)
 
     def test_cpu_selector_lists_only_this_machines_cores(self):
         self.run_scenario('''
@@ -310,18 +409,20 @@ class GuiTests(unittest.TestCase):
             state.include_git_state_var.set(True)
             state.workers_var.set('2 cores')
             state.open_after_build_var.set(True)
+            state.expert_mode_var.set(True)
             state.section_vars['extras_history'].set(False)
             state.section_vars['options_help'].set(False)
             before = build_settings_from_state(state)
             fake_tk.buttons('Save Current As')[0].invoke()
             entry = json.loads(storage.profiles_path().read_text(encoding='utf-8'))['profiles']['Alice']
             assert entry['window'] == {'open_after_build': True, 'hidden_sections': ['extras_history', 'options_help'],
-                                       'project_folder': str(project)}, entry['window']
+                                       'expert_mode': True, 'project_folder': str(project)}, entry['window']
             assert entry['max_file_bytes'] == 489 and entry['workers'] == 2
             # the next person changes everything
             state.profile_var.set('standard')
             state.selected_folder.set('')
             state.open_after_build_var.set(False)
+            state.expert_mode_var.set(False)
             for variable in state.section_vars.values():
                 variable.set(True)
             state.extensions_var.set('txt')
@@ -329,9 +430,11 @@ class GuiTests(unittest.TestCase):
             fake_tk.buttons('Load Selected')[0].invoke()
             assert build_settings_from_state(state) == before
             assert state.selected_folder.get() == str(project) and state.open_after_build_var.get() is True
+            assert state.expert_mode_var.get() is True and fake_tk.buttons('Expert Mode: On'), 'the profile turns Expert Mode back on'
             hidden = sorted(key for key, variable in state.section_vars.items() if not variable.get())
             assert hidden == ['extras_history', 'options_help'], hidden
             assert storage.load_preferences().hidden_sections == ('extras_history', 'options_help') and storage.load_preferences().open_after_build
+            assert storage.load_preferences().expert_mode is True
             assert fake_tk.MESSAGES[-1][:2] == ('showinfo', 'Profile Loaded'), fake_tk.MESSAGES[-1]
             fake_tk.buttons('Delete Selected')[0].invoke()
             assert storage.list_profiles() == []
@@ -384,7 +487,7 @@ class GuiTests(unittest.TestCase):
     def test_view_tab_hides_restores_and_remembers_sections(self):
         self.run_scenario('''
             boxes = {w.options['text']: w.options['variable'] for w in fake_tk.REGISTRY if w.kind == 'Checkbutton' and inside(w, view_frame)}
-            assert list(boxes) == ['Profile description', 'List of generated files', 'Option descriptions', 'Advanced filters',
+            assert list(boxes) == ['Profile description', 'List of generated files', 'Option descriptions',
                                    'Git State', 'Performance (CPU cores)', 'Custom Profiles', 'Recent Exports'], list(boxes)
             history = labelled('LabelFrame', 'Recent Exports')[0].master
             note = labelled('Label', 'Counts lines for included text files.')[0]
@@ -464,13 +567,14 @@ class GuiTests(unittest.TestCase):
                 return [c for c in canvas.calls if c[0] == 'create_window'][0][2]['window']
             outputs_label = [w for w in fake_tk.REGISTRY if w.kind == 'Label' and (w.options.get('text') or '').startswith('Generated outputs')][0]
             cases = [
-                ('build_outputs', outputs_label.master, build_frame),
-                ('options_advanced', labelled('LabelFrame', 'Advanced Filters')[0].master, options_content()),
-                ('extras_git', labelled('LabelFrame', 'Git State')[0].master, extras_content()),
-                ('extras_performance', labelled('LabelFrame', 'Performance')[0].master, extras_content()),
-                ('extras_profiles', labelled('LabelFrame', 'Custom Profiles')[0].master, extras_content()),
-                ('extras_history', labelled('LabelFrame', 'Recent Exports')[0].master, extras_content()),
+                (state.section_vars['build_outputs'], outputs_label.master, build_frame),
+                (state.expert_mode_var, labelled('LabelFrame', 'Advanced Filters')[0].master, options_content()),
+                (state.section_vars['extras_git'], labelled('LabelFrame', 'Git State')[0].master, extras_content()),
+                (state.section_vars['extras_performance'], labelled('LabelFrame', 'Performance')[0].master, extras_content()),
+                (state.section_vars['extras_profiles'], labelled('LabelFrame', 'Custom Profiles')[0].master, extras_content()),
+                (state.section_vars['extras_history'], labelled('LabelFrame', 'Recent Exports')[0].master, extras_content()),
             ]
+            state.expert_mode_var.set(True)
             quick = labelled('LabelFrame', 'Quick Export')[0]
             description = [w for w in fake_tk.REGISTRY if w.kind == 'Label' and inside(w, quick) and w.options.get('wraplength') == 700][0]
             with_text = quick.requested_height()
@@ -478,16 +582,16 @@ class GuiTests(unittest.TestCase):
             assert quick.requested_height() < with_text and description.visible is False, 'the profile description left its space behind'
             state.section_vars['build_profile_help'].set(True)
             assert quick.requested_height() == with_text
-            for key, section, tab in cases:
+            for number, (variable, section, tab) in enumerate(cases):
                 holder = section.master
                 shown_tab, shown_section = tab.winfo_reqheight(), section.requested_height()
-                assert shown_section >= 20, (key, shown_section)
-                state.section_vars[key].set(False)
+                assert shown_section >= 20, (number, shown_section)
+                variable.set(False)
                 gap = holder.requested_height()
-                assert gap <= 2, f'{key}: an empty {gap}px gap is left where the section was'
-                assert shown_tab - tab.winfo_reqheight() >= shown_section, (key, shown_tab, tab.winfo_reqheight(), shown_section)
-                state.section_vars[key].set(True)
-                assert tab.winfo_reqheight() == shown_tab, (key, 'showing it again must restore the layout exactly')
+                assert gap <= 2, f'section {number}: an empty {gap}px gap is left where the section was'
+                assert shown_tab - tab.winfo_reqheight() >= shown_section, (number, shown_tab, tab.winfo_reqheight(), shown_section)
+                variable.set(True)
+                assert tab.winfo_reqheight() == shown_tab, (number, 'showing it again must restore the layout exactly')
                 assert section.visible is True
         ''')
 

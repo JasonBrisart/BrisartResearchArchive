@@ -4,6 +4,77 @@ All notable changes to Project Context Helper are documented here.
 
 ---
 
+## [4.4.0] - 2026-11-30
+
+Project Context Helper now exports a whole Brisart Custom Code (BCC) repository. Before this release only `.bcc` was an included extension, so an export of a BCC repository left out its documents, value files, packages, the recorded command-test files, and the seed's hash and seal, and the Source Completeness Check still said PASS because those files were intentional exclusions, not failures. The language's own files are now in both profiles; the files a BCC repository records beside its source are in the archive profile; and the folders `bcc` generates beside a repository are never exported. Every other output format is unchanged.
+
+All 108 tests pass on Python 3.12 (Linux): the 106 from v4.3.0 plus 2 new. The tests build a miniature BCC repository (source, a document, a value file, a package, five kinds of recorded test file with an uppercase extension among them, the seed and its hash and seal, `build/`, a compiled `.bccbin`, and the four generated folders) and export it with both profiles. Seven deliberate breakages were applied to the finished tree one at a time and reverted, and each was caught: the recorded files missing from archive, the recorded files leaking into standard, the generated folders not excluded, `.bccdoc` or `.sha256` dropped from the lists, the fence hint missing, and `.exe` no longer excluded. This was not run against a real BCC repository, because the export of one that was available lacked these files; run it once on the repository root (the folder that contains `seed`) and read the Included files count.
+
+### Added
+- **BCC language files in both profiles** (`export/settings.py`, `export/render.py`). `BCC_LANGUAGE_EXTENSIONS` is `.bcc`, `.bccdoc` (documents), `.bccv` (value files), and `.bccpkg` (packages, which are plain text). They are part of `STANDARD_EXTENSIONS`, so archive inherits them, as it did `.bcc` in v4.2.0. `.bccdoc`, `.bccv`, and `.bccpkg` are fenced as `bccdoc`, `bccv`, and `bccpkg` in `PROJECT_CONTEXT.md`.
+- **BCC recorded files in the archive profile** (`export/settings.py`). `BCC_RECORDED_EXTENSIONS` is `.args`, `.input` (what a recorded command test runs and reads), `.expected`, `.exit` (what it must print and return), `.seal`, and `.sha256` (the seed's seal and hash, `seed/bcc.exe.seal` and `seed/bcc.exe.sha256`). They are archive only on purpose: `.input`, `.exit`, and `.sha256` also name files in projects that are not BCC, and the standard profile is the quick overview. They render as plain text.
+- **The folders `bcc` generates are excluded by default** (`export/settings.py`). `BCC_GENERATED_DIRS` is `.bcc-runlog` (the run log), `.bcc-revisions` (the revision history), `.bcc-lease`, and `.bcc-tmp`, added to `DEFAULT_EXCLUDE_DIRS`. They are one machine's records and scratch files, not source, and `bcc` itself treats a folder that starts with a dot as generated. Each is skipped as one folder record, and none appears in the folder tree or Git State.
+
+### Changed
+- **Presets are built from the new constants** (`export/settings.py`). `STANDARD_EXTENSIONS` and `ARCHIVE_EXTENSIONS` no longer list `.bcc` by hand; they include `BCC_LANGUAGE_EXTENSIONS` and `BCC_RECORDED_EXTENSIONS`.
+- **Documentation** (`docs/README.md`, and the headers of `export/settings.py`, `export/render.py`, and `tests/test_export.py`). The Profiles table has the two new rows, a Brisart Custom Code section says what is and is not exported and how to pick up the new lists, and the Troubleshooting table covers missing BCC files. `APP_VERSION` is now `4.4.0`.
+
+### Tests
+- `tests/test_export.py` (new):
+  - **Archive** exports all thirteen language and recorded files of the miniature repository, including `Hello2.EXPECTED` (extensions compare case-insensitively), with completeness PASS; skips `seed/bcc.exe` as `excluded_suffix:.exe`, `build/`, and `app.bccbin`; skips each generated folder as `excluded_directory:<name>` with nothing from inside it in the context, the tree, or the ZIP; fences the new types as `bccdoc`, `bccv`, `bccpkg`, and `text`; and the ZIP holds `hello.expected` byte for byte and no `bcc.exe`.
+  - **Standard** exports only the six language files and skips the six recorded files as `extension_not_included`.
+
+### Compatibility limits
+- **Exports of a BCC repository are larger.** Archive now includes the recorded test files and the seed's hash and seal. Nothing is removed from any export.
+- **Settings saved before v4.4.0 do not gain the BCC lists on their own.** The window restores last-used settings, and custom profiles hold their own extension and folder lists, so both keep the old ones. In the window, pick the profile on the Build tab and use Options, Expert Mode, Reset to Default Settings; custom profiles need to be re-saved afterwards. The command line uses the preset unless `--use-last-settings` or `--load-profile` is given.
+- **`seed/bcc.exe` is never exported.** `.exe` is an excluded suffix, so a snapshot of the repository carries the seed's hash and seal but not the program; keep the seed where you already keep it.
+- **BCC signing keys are not exported.** They are `.key` files in a keyring outside the repository (`BCC_KEYRING`, else `%USERPROFILE%\.bcc-keys`), and `.key` is an excluded suffix. A key copied into a repository under another name would be exported like any other file with an included extension; keep keys out of it.
+- **BCC's own repository check will object to the export folder.** `PROJECT_CONTEXT_EXPORTS` is not a folder that starts with a dot, so `bcc verify` counts it as a file of the repository; move it out first, as `tests/repository.bcc` says.
+- **Redaction is unchanged.** In the archive preset it hides lines in `PROJECT_CONTEXT.md` that look like a `key:` or `token=` assignment, which can also hide harmless BCC lines; the ZIP and the hashes hold the original bytes. `PROJECT_CONTEXT_SETTINGS.json` in an earlier export shows redaction off, so that export was not affected.
+- **No setting, command-line flag, manifest field, or other output changed.**
+
+---
+
+## [4.3.0] - 2026-11-30
+
+The Advanced Filters now sit behind an **Expert Mode** button on the Options tab, and they have a **Reset to Default Settings** button. Before this release the six settings that can silently change what an export contains (included extensions, excluded folders, files, and suffixes, required completeness, and the Git history limit) were always on screen, and the only way back from a bad edit was to pick a built-in profile again on the Build tab, which also reset every other setting. Expert Mode is off by default, so a new window shows the everyday options only. The Reset button restores just those six settings to the defaults of the profile selected on the Build tab, after asking.
+
+All 106 tests pass on Python 3.12 (Linux): the 101 from v4.2.0 (four of them updated for the new contract, see Tests) plus 5 new. The GUI was checked through the tkinter stand-in, not a real display, so the button's size, spacing, and the way the section appears need one manual look on Windows. Nine deliberate breakages were applied to the finished tree one at a time and reverted, and each was caught by at least one test: Reset also resetting every other setting, Expert Mode on by default, Expert Mode not saved, the difference check always answering "same", Reset not asking first, a profile dropping Expert Mode, the Advanced Filters ignoring Expert Mode, a string such as `"true"` accepted as the flag, and the difference check comparing with the archive defaults whatever profile is selected.
+
+### Added
+- **Expert Mode button** (`gui/options_tab.py`, `gui/state.py`, `application/storage.py`). One button under the output-section checkboxes reads `Expert Mode: Off` or `Expert Mode: On` and toggles `GuiState.expert_mode_var`. While it is on, the Advanced Filters box is shown under it; while it is off, the box is hidden and its space is given back. Expert Mode is a view choice: it never changes a setting, and the filters keep applying to every build while hidden (the same rule the View tab already follows).
+  - **Remembered.** `AppPreferences` gains `expert_mode` (default off), saved to `app_settings.json` on every change like the other window preferences. Only a real JSON boolean counts, so `"true"` is read as off.
+  - **Saved in profiles.** The window half of a custom profile (`ProfileWindow.preferences`) now carries it, so loading a profile that was saved with Expert Mode on turns it on and updates the button.
+  - **A note beside the button** says what it does. While Expert Mode is off and the six settings are not the selected profile's defaults, it says instead that custom filters are active and still apply, so a hidden edit (for example `.env` removed from Excluded files) is not forgotten. The note follows every filter control and the profile dropdown, so a loaded profile or a reset updates it.
+- **Reset to Default Settings button** (`gui/options_tab.py`, `gui/state.py`). It sits at the bottom of the Advanced Filters box.
+  - It restores the six settings (the four lists, required completeness, and the Git history limit) to the defaults of the profile selected on the Build tab: picking `standard` first gives the standard lists, `archive` the archive lists. Nothing else changes: sizes, output sections, the profile, CPU Cores, Git State, and the output folder stay as they were.
+  - It asks first ("Your changes to them will be lost"), and answers "already the defaults" instead of asking when nothing differs. After a reset the status bar says which profile's defaults were restored.
+  - Text that cannot be read as filters (a path in a folder name, a non-numeric Git limit) counts as different from the defaults, so a reset is offered for exactly the states that would fail validation.
+  - `advanced_filters_differ()` and `reset_advanced_filters()` live in `gui/state.py`, which already owns the conversion between the window and `ScanSettings`. `apply_advanced_filters()` is the one place that writes the six settings into their controls; `apply_settings_to_state()` now calls it instead of repeating those lines, so a preset and a reset cannot drift apart.
+
+### Changed
+- **The Advanced Filters are no longer a View-tab section** (`gui/state.py`, `gui/view_tab.py`). `options_advanced` is removed from `SECTIONS`: with Expert Mode controlling the same box, a second checkbox could only disagree with it. The View tab lists seven sections instead of eight.
+- **The hide-and-restore holder is shared** (`gui/state.py`). `optional_section()`'s holder logic (the permanent holder frame and the 1-pixel placeholder that stop Tk from leaving a gap or a scrollbar behind) moved to `hideable_frame(variable, ...)`, which `optional_section()` calls with a View checkbox's variable and the new `expert_section()` calls with `expert_mode_var`. `follow_variable()` is the one show-or-hide-on-change helper; `bind_visibility()` calls it. Behavior of every existing section is unchanged, and the existing space-giving-back test now covers the Expert Mode section too.
+- **Documentation** (`docs/README.md`, and the headers of `gui/options_tab.py`, `gui/state.py`, `gui/view_tab.py`, `gui/extras_tab.py`, `application/storage.py`, `tests/test_gui.py`, `tests/test_storage.py`). The Options, View, Custom profiles, Tests, and Troubleshooting sections describe Expert Mode and the Reset button; the Custom Profiles text in the window says a profile also saves Expert Mode. `APP_VERSION` is now `4.3.0`.
+
+### Tests
+- `tests/test_gui.py` (new):
+  - The Expert Mode button is on the Options tab, starts off, shows and hides the Advanced Filters, changes its own text, saves to `app_settings.json`, and a new window restores it. A `hidden_sections` list written by v4.2.0 that names `options_advanced` is ignored and dropped on the next save, and the View tab has no Advanced filters checkbox.
+  - The note beside the button is the plain one, the custom-filters one when a filter differs (including text that is not valid filters, and filters that equal the archive defaults while `standard` is selected), and the one for Expert Mode on.
+  - Reset to Default Settings says "already default" when nothing differs, does nothing when the question is declined, and when accepted restores exactly the selected profile's six settings (checked against `settings_for_profile` for both profiles, including the text boxes) while a changed size limit, ZIP option, CPU Cores choice, Git State, and output folder stay as they were.
+- `tests/test_storage.py` (new): `expert_mode` is read only from a real boolean, is off when missing (a file written by v4.2.0) or mistyped, is written as a JSON boolean, and travels in the window half of a profile (a v4.2.0 window half without it loads with Expert Mode off, and its settings are unchanged).
+- Four existing tests changed because their contract changed, not to make them pass: the Advanced Filters edit test and the space-giving-back test turn Expert Mode on instead of using a View checkbox (the Advanced Filters are now hidden at startup), the View tab test expects seven sections, and the profile round trip expects `expert_mode` in the stored window half and restores it.
+
+### Compatibility limits
+- **The Advanced Filters are hidden until Expert Mode is turned on.** A window that showed them in v4.2.0 shows the Expert Mode button instead. Nothing was lost: the filters, their values, and their effect on exports are unchanged, and the note beside the button says when they are not the defaults.
+- **Nothing an export reads or writes changed.** `ScanSettings`, the presets, the command line, the manifest, and every generated file are as in v4.2.0 apart from the version string. Expert Mode is not an export setting and is not in `PROJECT_CONTEXT_SETTINGS.json`.
+- **`app_settings.json` gains an `expert_mode` key.** v4.2.0 ignores it. A `hidden_sections` entry for the removed View section is ignored here and dropped on the next save.
+- **Profiles.** A profile saved by this release with Expert Mode on turns it on when loaded; a profile saved by v4.2.0 (a window half with no `expert_mode`) loads with it off, which is the default. A profile saved without a window half (the command line) leaves Expert Mode as it is.
+- **Reset restores the selected profile's defaults, not an earlier value.** It does not restore what a loaded custom profile or the last build held before the edit, and it cannot be undone; load the profile again for that.
+- **Not verified on a real display:** the button's width, the spacing of the Reset row, and how the box appears and disappears in a real Tk window (the stand-in measures space, not appearance).
+
+---
+
 ## [4.2.0] - 2026-11-21
 
 Exports are much faster, and the window is reorganized. On a 1,000-file, 21 MB test project the same archive export dropped from 17.6 s to 7.6 s on a machine with one usable CPU core. Producing the files ("rendering") went from 11.6 s to 1.5 s and folder discovery from 0.55 s to 0.07 s. Every output file is byte-for-byte identical to v4.1.0 apart from the version string, and every ZIP member has identical contents (member modification times are now the files' real ones, see Fixed). **Performance** and **Recent Exports** moved to the Extras tab, and a new **View** tab ("What do you want to see?") hides any optional section with a checkbox.

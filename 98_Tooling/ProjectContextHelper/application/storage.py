@@ -4,8 +4,8 @@ File: application/storage.py
 Purpose
 -------
 Own everything Project Context Helper remembers between runs: the window preferences
-  (app_settings.json: open the folder after a build, and which optional sections are
-  hidden), last-used export settings (last_export_settings.json), named
+  (app_settings.json: open the folder after a build, which optional sections are
+  hidden, and whether Expert Mode is on), last-used export settings (last_export_settings.json), named
   custom profiles (custom_profiles.json), and export history (build_history.json), including
   recording each finished export. All four files share one folder, one atomic writer, and one
   lock.
@@ -37,7 +37,8 @@ Migration never overwrites: if a file already exists in the new folder, the olde
   load as defaults/None, and failed saves of them are ignored, as is a failed record_export.
   Preferences accept only real JSON booleans, so the string "false" does not count as on;
   keys written by older versions (check_updates_startup, auto_install_updates) are ignored
-  and dropped on the next save. Profile and history writes raise (ValueError, OSError, or
+  and dropped on the next save, and a file or profile window half written before Expert Mode
+  existed loads with it off. Profile and history writes raise (ValueError, OSError, or
   TimeoutError when the folder is busy), and a corrupted custom_profiles.json is reported and
   left untouched. Profile names are trimmed and case-sensitive; standard and archive are
   reserved in any case. History items with the wrong shape are skipped.
@@ -264,6 +265,7 @@ def _atomic_write(path: Path, text: str) -> None:
 class AppPreferences:
     open_after_build: bool = False
     hidden_sections: tuple[str, ...] = ()
+    expert_mode: bool = False
 
 
 def app_settings_path(app_dir: Path | None = None) -> Path:
@@ -277,10 +279,12 @@ def _preferences_from_json(raw: object) -> AppPreferences:
         return defaults
     # Only real JSON booleans count; bool("false") would be True.
     open_after = raw.get("open_after_build", defaults.open_after_build)
+    expert = raw.get("expert_mode", defaults.expert_mode)
     hidden = raw.get("hidden_sections", [])
     return AppPreferences(
         open_after_build=open_after if isinstance(open_after, bool) else defaults.open_after_build,
         hidden_sections=tuple(item for item in hidden if isinstance(item, str)) if isinstance(hidden, list) else (),
+        expert_mode=expert if isinstance(expert, bool) else defaults.expert_mode,
     )
 
 
@@ -381,8 +385,8 @@ def list_profiles(app_dir: Path | None = None) -> list[str]:
 @dataclass(frozen=True, slots=True)
 class ProfileWindow:
     """
-    The window half of a custom profile: the two preferences the window remembers
-    (open the folder after a build, which View sections are hidden) and, when the person
+    The window half of a custom profile: the preferences the window remembers (open the
+    folder after a build, which View sections are hidden, Expert Mode) and, when the person
     saving chose to include it, the project folder ("" means none was stored).
     """
 

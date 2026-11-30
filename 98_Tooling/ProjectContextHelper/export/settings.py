@@ -30,6 +30,18 @@ workers is 'auto' or a whole number 1-MAX_WORKERS (32). 'auto' runs one thread p
   saved on a 16-core machine runs 4 threads on a 4-core one. The requested value is what gets
   saved; the resolved count is reported in each export.
 
+Brisart Custom Code (BCC) is supported by both presets. BCC_LANGUAGE_EXTENSIONS (.bcc source,
+  .bccdoc documents, .bccv value files, .bccpkg packages) are in standard and therefore in
+  archive. BCC_RECORDED_EXTENSIONS (.args, .exit, .expected, .input: what each recorded command
+  test runs and must print; .seal and .sha256: the seed's seal and hash) are archive only,
+  because those names also turn up in projects that are not BCC. The seed's bcc.exe itself is
+  never exported (.exe is an excluded suffix); seed/bcc.exe.sha256 and bcc.exe.seal record it.
+  BCC_GENERATED_DIRS (.bcc-runlog, .bcc-revisions, .bcc-lease, .bcc-tmp) are what bcc writes
+  beside a repository (the run log, revision history, leases, and scratch files) and are in
+  DEFAULT_EXCLUDE_DIRS. A compiled .bccbin is not an included extension. The BCC signing keys
+  live outside a repository (BCC_KEYRING, else %USERPROFILE%\\.bcc-keys) as .key files, and
+  .key is an excluded suffix, so an export of a repository holds no key.
+
 DEFAULT_EXCLUDE_DIRS keeps "updates": installs older than v4.0.1 kept self-update downloads and
   full application backups there, and exporting this tool's own folder must not pick them up.
 
@@ -50,6 +62,13 @@ validate_settings returns a validated deep copy and raises ValueError for an uns
 
 Known limitations
 -----------------
+Settings saved before v4.4.0 (last-used settings, custom profiles) keep their own extension and
+  folder lists, so they do not gain the BCC extensions on their own; Reset to Default Settings
+  on the Options tab (or picking a preset again) brings the current lists in. The command line
+  uses the preset unless --use-last-settings or --load-profile is given. A .bccpkg or other BCC
+  file is read as UTF-8 text for PROJECT_CONTEXT.md (invalid bytes become replacement
+  characters); the ZIP and the hashes always hold the exact bytes.
+
 Raw ScanSettings() is not a preset: its extension and exclusion sets are empty, so it fails
   validation. Use settings_for_profile. Validation does not lowercase extensions (the scanner
   compares case-insensitively) and does not check the output folder (export/pipeline.py does).
@@ -88,12 +107,21 @@ PROFILE_ARCHIVE = "archive"
 DEFAULT_PROFILE = PROFILE_ARCHIVE
 VALID_PROFILES = frozenset({PROFILE_STANDARD, PROFILE_ARCHIVE})
 
+# Brisart Custom Code (BCC). The language's own files are in both presets: source, documents,
+# value files, and packages. The files a BCC repository records beside its source (what each
+# command test runs, what it must print and return, the seed's hash and seal) are archive only,
+# because names such as .input, .exit, and .sha256 also turn up in projects that are not BCC.
+BCC_LANGUAGE_EXTENSIONS = frozenset({".bcc", ".bccdoc", ".bccv", ".bccpkg"})
+BCC_RECORDED_EXTENSIONS = frozenset({".args", ".exit", ".expected", ".input", ".seal", ".sha256"})
+# Generated beside a BCC repository by bcc itself (the run log, revision history, leases, and
+# scratch files). Not source, and a record of one machine, so exports leave them out.
+BCC_GENERATED_DIRS = frozenset({".bcc-runlog", ".bcc-revisions", ".bcc-lease", ".bcc-tmp"})
 STANDARD_EXTENSIONS = frozenset({
     ".py", ".json", ".csv", ".txt", ".md", ".toml", ".ini", ".cfg",
     ".yaml", ".yml", ".html", ".css", ".js", ".ts", ".tsx", ".jsx",
-    ".sql", ".xml", ".bat", ".ps1", ".sh", ".gitignore", ".dockerignore", ".bcc",
-})
-ARCHIVE_EXTENSIONS = STANDARD_EXTENSIONS | {
+    ".sql", ".xml", ".bat", ".ps1", ".sh", ".gitignore", ".dockerignore",
+}) | BCC_LANGUAGE_EXTENSIONS
+ARCHIVE_EXTENSIONS = STANDARD_EXTENSIONS | BCC_RECORDED_EXTENSIONS | {
     ".rst", ".log", ".env.example", ".sample", ".template", ".lock",
     ".java", ".c", ".cpp", ".h", ".hpp", ".cs", ".go", ".rs", ".rb",
     ".php", ".swift", ".kt", ".kts", ".r", ".m", ".mm", ".pl", ".lua",
@@ -101,7 +129,7 @@ ARCHIVE_EXTENSIONS = STANDARD_EXTENSIONS | {
 DEFAULT_EXCLUDE_DIRS = frozenset({
     ".git", ".venv", "venv", "env", "__pycache__", ".mypy_cache",
     ".pytest_cache", "node_modules", "build", "dist", ".idea",
-    ".vscode", "updates", EXPORTS_DIRNAME,
+    ".vscode", "updates", EXPORTS_DIRNAME, *BCC_GENERATED_DIRS,
 })
 DEFAULT_EXCLUDE_FILES = frozenset({
     *OUTPUT_FILENAMES, *STATE_FILENAMES,

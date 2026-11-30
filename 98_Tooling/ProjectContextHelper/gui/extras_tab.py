@@ -27,8 +27,8 @@ Section visibility keys: extras_git, extras_performance, extras_profiles, extras
   The meter uses the same resolve_workers rule as the scanner, so it always matches the
   count the export reports. A saved profile holds every ScanSettings field (including the
   Advanced Filters lists and the CPU Cores choice) and the window half: Open Export Folder
-  After Build, which View sections are hidden, and, when Include the project folder is ticked
-  (the default), the project folder. Loading applies all of it. Names are trimmed, and
+  After Build, which View sections are hidden, whether Expert Mode is on, and, when Include
+  the project folder is ticked (the default), the project folder. Loading applies all of it. Names are trimmed, and
   standard and archive are reserved in any case. Recent Exports shows the newest 20 history
   entries.
 
@@ -186,7 +186,7 @@ def create_profiles_section(parent: tk.Frame, state: GuiState) -> None:
         text=(
             "A profile saves everything: every export setting on the Build, Options, and Extras "
             "tabs, the Advanced Filters lists, Open Export Folder After Build, which sections the "
-            "View tab shows, and (if ticked below) the project folder. Give each person or purpose "
+            "View tab shows, whether Expert Mode is on, and (if ticked below) the project folder. Give each person or purpose "
             "its own name; loading one sets the whole window. Separate from the built-in 'standard' "
             "and 'archive' profiles, and from your automatically remembered last-used settings."
         ),
