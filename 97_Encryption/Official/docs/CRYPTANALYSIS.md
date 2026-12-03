@@ -105,7 +105,7 @@ Every one of those 23,139 pairs lifts to a pair of distinct full 1024-bit inputs
 | Pair | Required capacity (words 8–15) |
 |---|---|
 | `a` / `b` (from `0x0000` / `0xffff`) | `[0, 0, 0, 0, 0, 0, 0, RIC]` |
-| from `0x15f6` / `0x46ac` | `⟨FILL⟩` |
+| from `0x15f6` / `0x46ac` | `[0, 0, 0, 0, M, 0, 0, ~RIC]` |
 
 In every mode the capacity comes from a domain string, a key, or earlier output. If the function behaved randomly, the chance of hitting one specified 512-bit value would be about 2^-512 per attempt. That is a reference point only. §3.1 shows the function does not behave randomly, so it is not a security bound. Whether an attacker can steer the capacity into a colliding configuration is **not known**.
 
