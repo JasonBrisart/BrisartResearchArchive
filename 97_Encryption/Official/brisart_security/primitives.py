@@ -55,6 +55,10 @@ Known limitations
   brisart_security/kdf.py provides BSR2-MHF-1 for new work.
 * CPython integer arithmetic is not constant-time. ``constant_time_equal``
   avoids early exits but cannot promise side-channel resistance.
+* The "permutation" is not one-to-one: the nonlinear layer is not invertible,
+  so distinct states can leave a round equal and stay equal through every
+  later round (docs/CRYPTANALYSIS.md section 3 has explicit pairs). Changing
+  that changes every output and every known-answer vector.
 * No property here has been established by independent cryptanalysis.
 
 Examples

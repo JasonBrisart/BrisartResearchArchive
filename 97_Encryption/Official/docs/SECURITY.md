@@ -4,13 +4,7 @@
 
 BrisartSecurityResearch is custom cryptographic research. No independent cryptanalysis, formal verification, certification, or production security review has been done on any part of it.
 
-The first-pass empirical analysis (`CRYPTANALYSIS.md`, not part of this folder) covers the BSR2 permutation and the legacy rate-32 modes. It does **not** cover the constructions added in `0.4.0-alpha`:
-
-- BSR2-S64
-- Sealed message v3
-- BSR-STREAM-1
-- BSR2-MHF-1
-- Brisart Secure Archive
+[`CRYPTANALYSIS.md`](CRYPTANALYSIS.md) is the project's own first-pass analysis of 0.5.0. Its main finding is that the BSR2 "permutation" is not one-to-one: distinct inputs, including two that differ only in the BSR2-S64 rate, give identical outputs after all 32 rounds. No attack on any mode has been shown, but the generic sponge bounds quoted for BSR2-S64 assume an ideal permutation and do not apply. The constructions added in `0.4.0-alpha` (BSR2-S64, sealed message v3, BSR-STREAM-1, BSR2-MHF-1, and the Brisart Secure Archive) have had a statistical and structural review only.
 
 Passing the included tests does not establish cryptographic security.
 

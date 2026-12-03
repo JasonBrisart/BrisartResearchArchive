@@ -1,0 +1,78 @@
+# 97 | BSR2 Encryption | Regression Tests
+#
+# Purpose
+#   Byte-compiles and runs the unit suite of every 97_Encryption release
+#   folder (Official, v1, v2, v3, v4) on every push and pull request that
+#   touches 97_Encryption.
+#
+# Communication / relationships
+#   Each folder is a self-contained release with its own tests/ folder. The
+#   tests import the release's modules by top-level name (brisart_security,
+#   cli, version in Official; brisart_security_<name> in v1-v4), so each
+#   suite must run from inside its own folder. One job per folder, started
+#   with `python -m unittest discover -s tests`, which is how every release
+#   documents running its tests.
+#
+# Settings / parameters
+#   Python 3.14. One matrix entry per release folder. fail-fast is off so one
+#   failing release does not hide the result of the others.
+#
+# Edge cases
+#   The folders cannot be collected together (for example by running pytest
+#   from 97_Encryption): their test files share names such as
+#   test_known_answer_vectors.py and their modules share names such as
+#   brisart_security_primitives.py, so only one release can be importable at
+#   a time.
+#
+# Known limitations
+#   The GUI tests use tests/fake_tk.py, so the real window is never drawn
+#   here. Runs on Linux only.
+#
+# Examples
+#   Run one release locally the same way:
+#     cd 97_Encryption/Official
+#     python -m unittest discover -s tests
+
+name: "97 | BSR2 Encryption | Regression Tests"
+
+on:
+  push:
+    paths:
+      - "97_Encryption/**"
+      - ".github/workflows/97_encryption_tests.yml"
+  pull_request:
+    paths:
+      - "97_Encryption/**"
+      - ".github/workflows/97_encryption_tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: "Python 3.14 | ${{ matrix.release }} | Syntax and regression tests"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        release: [Official, v1, v2, v3, v4]
+    defaults:
+      run:
+        working-directory: 97_Encryption/${{ matrix.release }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Compile every Python file
+        run: python -m compileall -q .
+
+      - name: Run the unit suite
+        run: python -m unittest discover -s tests -v

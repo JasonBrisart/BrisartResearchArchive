@@ -110,7 +110,7 @@ class BrisartCipherResearchTests(unittest.TestCase):
                 elif mutation == "algorithm":
                     changed["algorithm"] = "other"
                 else:
-                    changed["version"] = 2
+                    changed["version"] = envelope_module.VERSION + 1
                 with self.assertRaises(BrisartEnvelopeError):
                     decrypt(self.master_key, changed, self.context)
 

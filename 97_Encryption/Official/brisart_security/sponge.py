@@ -40,8 +40,10 @@ Edge cases
 Known limitations
 -----------------
 * Rate 64 / capacity 512 is a design choice that has not been analysed. The
-  first-pass empirical analysis (CRYPTANALYSIS.md, not part of this folder)
-  covers the permutation and the legacy rate-32 modes only.
+  BSR2 permutation is not one-to-one (docs/CRYPTANALYSIS.md section 3): two
+  inputs that differ only in the rate collide after 32 rounds when the
+  capacity holds one specific value. No attack on these modes is known, but
+  the generic sponge bounds for an ideal permutation do not apply.
 * One permutation call per 64 bytes absorbed or squeezed, so throughput is the
   permutation's (about 0.65 ms per call on CPython 3.12 since 0.5.0, roughly
   95 KiB/s of keystream); this is research software, not a bulk cipher.

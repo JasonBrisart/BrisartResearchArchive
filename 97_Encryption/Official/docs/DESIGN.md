@@ -32,6 +32,8 @@ Each layer imports only from layers below it or from the entropy boundary. Layer
 - Rotations: `34, 5, 38, 37, 31, 50, 59, 17`. Word permutation: `6, 11, 12, 0, 5, 15, 2, 14, 3, 13, 4, 7, 10, 9, 8, 1`.
 - All parameters come from a public seed via `tools/generate_bsr2_parameters.py`.
 
+**Not one-to-one.** Despite its name, BSR2-P1024 is not a permutation. The nonlinear layer in step 4 is not invertible, so distinct inputs can leave a round equal and stay equal through all 32 rounds. Explicit pairs, including two that differ only in words 0–7, are in [`CRYPTANALYSIS.md`](CRYPTANALYSIS.md) §3. Fixing it changes every output and needs a new permutation and new formats.
+
 **0.4.0 implementation change.** The additive lane constant depends only on `r mod 192`, and every rotation index depends only on `r mod 8`. Both are now precomputed tables, and the round body is inlined. Output is bit-identical. Two things show this: the reference-equivalence test, which compares against the Alpha 3 loop for 1–40 and 200 rounds, and the frozen vectors. One call now takes about 0.9 ms instead of about 1.5 ms.
 
 ---
@@ -61,7 +63,7 @@ These modes stay because v2 envelopes and the DRBG depend on them. New work shou
 - `keystream64`: absorb key and nonce, then squeeze.
 - `derive_keys64`: a single `mac64` call, split into independent keys.
 
-**Rationale and risk.** A 512-bit capacity gives a generic bound of about 2^256 for an ideal permutation. Whether the BSR2 permutation behaves like an ideal permutation in this mode has **not** been analysed. The first-pass empirical analysis (`CRYPTANALYSIS.md`, not part of this folder) covers the permutation and the rate-32 modes only.
+**Rationale and risk.** A 512-bit capacity gives a generic bound of about 2^256 for an ideal permutation. BSR2-P1024 is not one-to-one (section 2), so it is not an ideal permutation and this bound does not apply as stated. [`CRYPTANALYSIS.md`](CRYPTANALYSIS.md) found no attack on this mode and no statistical defect in its output, and it analyses nothing beyond that.
 
 ---
 
@@ -104,7 +106,7 @@ The legacy KDF is time-hard only. BSR2-MHF-1 follows scrypt's ROMix:
 1. Fill a table of `m` 128-byte blocks, each produced by `F` applied to the previous block.
 2. Make `m·t` data-dependent passes that read a block, mix it, and **write the result back**.
 
-`F` is the BSR2 permutation reduced to 8 rounds with feed-forward. The reduced-round choice follows scrypt's Salsa20/8, and the first-pass analysis observed full diffusion by round 3. Text passwords are NFC-normalised. Parameters read from untrusted headers are bounded by caller-supplied ceilings before any memory is allocated.
+`F` is the BSR2 permutation reduced to 8 rounds with feed-forward. The reduced-round choice follows scrypt's Salsa20/8, and [`CRYPTANALYSIS.md`](CRYPTANALYSIS.md) §4 measured full diffusion by round 3. Text passwords are NFC-normalised. Parameters read from untrusted headers are bounded by caller-supplied ceilings before any memory is allocated.
 
 **Limitations.** Data-dependent addressing leaks access patterns to a co-resident cache-timing attacker, as scrypt does. In CPython the defender spends much more RAM and time than an attacker's native code would. The default (1 MiB, one pass, about 4.6 s) is modest by native standards.
 
@@ -185,7 +187,7 @@ This format is unchanged from Alpha 3. Salt and nonce are each a DRBG contributi
 
 ## 13. Unestablished Properties
 
-None of the following has been established for any construction here:
+BSR2-P1024 is known not to be a permutation ([`CRYPTANALYSIS.md`](CRYPTANALYSIS.md) §3). None of the following has been established for any construction here:
 
 - Collision or preimage resistance
 - Pseudorandomness or indistinguishability

@@ -3,7 +3,7 @@
 Pure-Python research into custom cryptographic constructions and a hardened, SQX-style secure archiver, built for offline and air-gapped environments. Part of the Brisart Research Archive (`97_Encryption`).
 
 > [!WARNING]
-> **This is experimental research software.** BSR2 is a custom construction. It has had no independent cryptanalysis, formal verification, certification, or production security review. The 0.4.0 modes (BSR2-S64, the v3 sealed format, BSR-STREAM-1, BSR2-MHF-1, and the archive) are newer than the first-pass empirical analysis of the permutation (`CRYPTANALYSIS.md`, not part of this folder) and have not been analysed at all. Passing tests does not show the code is secure. Do not use it as the only protection for credentials, personal data, recovery secrets, regulated data, or anything valuable.
+> **This is experimental research software.** BSR2 is a custom construction. It has had no independent cryptanalysis, formal verification, certification, or production security review. The project's own first-pass analysis ([`CRYPTANALYSIS.md`](CRYPTANALYSIS.md)) found that the BSR2 permutation is not one-to-one: different inputs can give the same output. No attack on the encryption formats has been shown, but nothing built on it has been analysed beyond statistical and structural checks. Passing tests does not show the code is secure. Do not use it as the only protection for credentials, personal data, recovery secrets, regulated data, or anything valuable.
 
 ## Current Status
 
@@ -261,9 +261,10 @@ The release machine is shared, and single runs of the same release differ by up 
 - [`FORMATS.md`](FORMATS.md): byte-level layouts for every format
 - [`TESTING.md`](TESTING.md): test layers, vector policy, release checks
 - [`SECURITY.md`](SECURITY.md): security posture and reporting
+- [`CRYPTANALYSIS.md`](CRYPTANALYSIS.md): what has been measured about BSR2, what was found, and what is unknown
 - [`CHANGELOG.md`](CHANGELOG.md): release history
 
-How the BSR2 parameters are generated is documented in the header of `tools/generate_bsr2_parameters.py`, and `tests/test_bsr2_parameters.py` checks that the embedded tables match it. The first-pass empirical analysis of the permutation (`CRYPTANALYSIS.md`) is not part of this folder.
+How the BSR2 parameters are generated is documented in the header of `tools/generate_bsr2_parameters.py`, and `tests/test_bsr2_parameters.py` checks that the embedded tables match it.
 
 ## Licensing
 
