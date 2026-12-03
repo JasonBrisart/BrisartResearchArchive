@@ -1,7 +1,7 @@
 {
   "profile_name": "bsr2-alpha4-default",
   "deterministic_seed": 20261022,
-  "output_directory": "results",
+  "output_directory": "research/results",
   "hash": {
     "avalanche_trials": 200,
     "message_sizes": [1, 16, 64, 200],

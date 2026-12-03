@@ -1,20 +1,22 @@
 """
-File: brisart_security_version.py
+File: version.py
 
 Purpose
 -------
 Single source of truth for the release identity of the Brisart Research Archive
-97_Encryption project (BrisartSecurityResearch). Every module, CLI banner,
-research report, and document that names a release reads it from here.
+97_Encryption project (BrisartSecurityResearch). The command line, the
+research reports, and the tests read the release from here, and the documents
+must agree with it. The brisart_security library does not import it.
 
 Communication / relationships
 -----------------------------
-Imported by brisart_security_cli.py (``info`` and ``--version``) and by
-research/run_research_suite.py (report provenance). No imports of its own.
+Imported by cli.py (``info`` and ``--version``), gui/window.py (the window
+title), research/run_research_suite.py (report provenance), and
+tests/test_entry_points.py. No imports of its own.
 
 Settings / parameters
 ---------------------
-PROJECT_RELEASE        Semantic project release string ("0.4.1-alpha").
+PROJECT_RELEASE        Semantic project release string ("0.5.0-alpha").
 RELEASE_NAME           Human release name ("BSR2 Alpha 4").
 PERMUTATION_ID         Identifier of the frozen BSR2 permutation.
 LEGACY_ENVELOPE_ID     Algorithm identifier of the JSON/hex version 2 envelope.
@@ -26,8 +28,10 @@ Edge cases
 ----------
 The release, the permutation, and each container format are versioned
 independently. Bumping PROJECT_RELEASE never changes a wire format by itself.
-0.4.1-alpha added Ed25519 signatures (brisart_security_signature.py); no format
-version changed, and RELEASE_NAME stays "BSR2 Alpha 4".
+0.4.1-alpha added Ed25519 signatures (brisart_security/signature.py), and
+0.5.0-alpha moved the modules into the brisart_security package, made
+encryption and decryption faster, fixed bugs, and added the window; neither
+changed a format version, and RELEASE_NAME stays "BSR2 Alpha 4".
 
 Known limitations
 -----------------
@@ -36,12 +40,12 @@ release checklist in docs/TESTING.md covers that.
 
 Examples
 --------
->>> from brisart_security_version import PROJECT_RELEASE
+>>> from version import PROJECT_RELEASE
 >>> PROJECT_RELEASE
-'0.4.1-alpha'
+'0.5.0-alpha'
 """
 
-PROJECT_RELEASE = "0.4.1-alpha"
+PROJECT_RELEASE = "0.5.0-alpha"
 RELEASE_NAME = "BSR2 Alpha 4"
 PERMUTATION_ID = "BSR2-P1024"
 LEGACY_ENVELOPE_ID = "BSR2-ARX-SPONGE-ETM"

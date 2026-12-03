@@ -1,5 +1,5 @@
 """
-File: brisart_security_signature.py
+File: brisart_security/signature.py
 
 Purpose
 -------
@@ -10,17 +10,17 @@ public key. This is the one public-key primitive in 97_Encryption.
 It is the published, widely reviewed Ed25519 algorithm, not a BSR2 research
 construction: the same keys and signatures interoperate with any other Ed25519
 implementation, and nothing here depends on the BSR2 permutation. Only the
-randomness for a new key comes from this project (brisart_security_entropy.py).
+randomness for a new key comes from this project (brisart_security/entropy.py).
 
 Communication / relationships
 -----------------------------
-Imports ``hashlib`` (SHA-512, standard library) and brisart_security_entropy.py
+Imports ``hashlib`` (SHA-512, standard library) and brisart_security/entropy.py
 (``system_entropy``, the project's only source of randomness). Imports nothing
 else from this project, so it can be used without the BSR2 modules.
 Used by 98_Tooling/Entitle: entitle/encryption.py links it, and entitle/signing.py
 is the only Entitle module that calls it (entitlements.py, revocation_list.py and
 checkpoints.py sign and verify through signing.py). Also used by
-tests/test_brisart_security_signature.py.
+tests/test_signature.py.
 
 Settings / parameters
 ---------------------
@@ -64,7 +64,7 @@ Known limitations
 
 Examples
 --------
->>> from brisart_security_signature import generate_seed, public_key, sign, verify
+>>> from brisart_security.signature import generate_seed, public_key, sign, verify
 >>> seed = generate_seed()
 >>> public = public_key(seed)
 >>> signature = sign(seed, b"message")
@@ -75,7 +75,7 @@ False
 """
 import hashlib
 
-from brisart_security_entropy import BrisartEntropyError, system_entropy
+from brisart_security.entropy import BrisartEntropyError, system_entropy
 
 ALGORITHM = "Ed25519"
 SEED_BYTES = 32
@@ -176,7 +176,7 @@ def _expand(seed: bytes) -> tuple[int, bytes]:
 
 
 def generate_seed() -> bytes:
-    """A new private key: 32 health-checked bytes from brisart_security_entropy."""
+    """A new private key: 32 health-checked bytes from brisart_security.entropy."""
     try:
         return system_entropy(SEED_BYTES)
     except BrisartEntropyError as exc:

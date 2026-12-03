@@ -3,14 +3,14 @@ File: tests/test_recovery.py
 
 Purpose
 -------
-Tests for BSRR-1 recovery records (brisart_security_recovery.py): single and
+Tests for BSRR-1 recovery records (brisart_security/recovery.py): single and
 burst damage repair through interleaved parity, truncation repair, refusal on
 two damaged chunks in one group, damaged parity handling, record integrity
 checks, and empty data.
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_recovery.py only (key-free by design).
+Imports brisart_security/recovery.py only (key-free by design).
 
 Settings / parameters
 ---------------------
@@ -28,12 +28,12 @@ XOR parity only; Reed-Solomon-class repair is not implemented.
 
 Examples
 --------
-    python -m unittest -v tests.test_recovery
+    python -m unittest discover -s tests -p test_recovery.py -v
 """
 import random
 import unittest
 
-from brisart_security_recovery import BrisartRecoveryError, build_recovery, parse_recovery, repair
+from brisart_security.recovery import BrisartRecoveryError, build_recovery, parse_recovery, repair
 
 DATA = bytes(random.Random(5).getrandbits(8) for _ in range(20_000))
 CHUNK = 256

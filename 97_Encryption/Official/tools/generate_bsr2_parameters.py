@@ -11,7 +11,7 @@ Python integer and byte operations, and print them as a Python block or JSON.
 Communication / relationships
 -----------------------------
 Standard library only (``argparse``, ``json``). Its output is embedded verbatim
-in brisart_security_primitives.py; tests/test_bsr2_parameters.py imports
+in brisart_security/primitives.py; tests/test_bsr2_parameters.py imports
 ``generate_parameters`` and ``PARAMETER_SEED`` and asserts exact equality.
 Documented in docs/BSR2_PARAMETER_GENERATION.md.
 

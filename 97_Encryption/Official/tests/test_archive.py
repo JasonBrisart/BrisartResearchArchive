@@ -3,16 +3,18 @@ File: tests/test_archive.py
 
 Purpose
 -------
-End-to-end tests for the Brisart Secure Archive (brisart_security_archive.py):
+End-to-end tests for the Brisart Secure Archive (brisart_security/archive.py):
 per-file and solid modes with every compression method, key-file and password
 modes, encrypted directory and comments, tamper and wrong-credential
 rejection, extraction safety (path traversal, reserved names, duplicates,
-symlinks, overwrite refusal), compression-bomb bounding, internal and external
-recovery with footer reconstruction, and multi-volume split/join.
+members that are also folders, symlinks, overwrite refusal, every target
+checked before anything is written), compression-bomb bounding, internal and
+external recovery with footer reconstruction (and refusal of another archive's
+record), and multi-volume split/join (with no partial set on refusal).
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_archive.py and brisart_security_kdf.py; writes only
+Imports brisart_security/archive.py and brisart_security/kdf.py; writes only
 inside ``tempfile.TemporaryDirectory`` folders.
 
 Settings / parameters
@@ -32,7 +34,7 @@ In-memory archives of a few KiB; large-archive performance is not measured.
 
 Examples
 --------
-    python -m unittest -v tests.test_archive
+    python -m unittest discover -s tests -p test_archive.py -v
 """
 import os
 import tempfile
@@ -40,8 +42,8 @@ import unittest
 import zlib
 from unittest.mock import patch
 
-import brisart_security_archive as archive_module
-from brisart_security_archive import (
+from brisart_security import archive as archive_module
+from brisart_security.archive import (
     COMPRESSION_METHODS,
     ArchiveReader,
     BrisartArchiveError,
@@ -54,7 +56,7 @@ from brisart_security_archive import (
     repair_archive,
     split_volumes,
 )
-from brisart_security_kdf import KdfParams
+from brisart_security.kdf import KdfParams
 
 KEY = bytes(range(32))
 FAST_KDF = KdfParams(memory_blocks=64, passes=1, salt=bytes(range(32)))
@@ -136,6 +138,33 @@ class ArchiveFormatTests(unittest.TestCase):
     def test_duplicate_names_including_case(self) -> None:
         with self.assertRaises(BrisartArchiveError):
             build_archive([("A.txt", b"1", 0, ""), ("a.txt", b"2", 0, "")], key=KEY)
+
+    def test_a_member_that_is_also_a_folder_is_refused(self) -> None:
+        # Regression (0.5.0): "a" and "a/b" were accepted; extraction wrote "a" and then
+        # stopped with a raw FileExistsError, leaving a partial extraction.
+        for names in (["a", "a/b"], ["a/b/c", "A/B"], ["x/y", "X"]):
+            with self.subTest(names=names), self.assertRaises(BrisartArchiveError):
+                build_archive([(name, b"1", 0, "") for name in names], key=KEY)
+        hostile = build_archive([("a", b"1", 0, ""), ("a/b", b"2", 0, "")], key=KEY, _validate_names=False)
+        with self.assertRaises(BrisartArchiveError):
+            ArchiveReader(hostile, key=KEY)
+        build_archive([("ab", b"1", 0, ""), ("a/b", b"2", 0, ""), ("a.txt", b"3", 0, "")], key=KEY)
+
+    def test_extraction_checks_every_target_before_writing(self) -> None:
+        # Regression (0.5.0): a file or folder already in a member's way was found only
+        # when that member was reached, after earlier members had been written.
+        reader = ArchiveReader(build_archive(MEMBERS, key=KEY), key=KEY)
+        for obstacle in ("data", "data/random.bin"):
+            with self.subTest(obstacle=obstacle), tempfile.TemporaryDirectory() as root:
+                path = os.path.join(root, *obstacle.split("/"))
+                if obstacle == "data":
+                    with open(path, "wb") as handle:
+                        handle.write(b"a file where a folder belongs")
+                else:
+                    os.makedirs(path)
+                with self.assertRaises(BrisartArchiveError):
+                    reader.extract(root, overwrite=True)
+                self.assertEqual(sorted(os.listdir(root)), ["data"], "nothing else was written")
 
     def test_extract_rejects_malicious_directory(self) -> None:
         for evil in ("../escape.txt", "/abs.txt", "ok/../../x"):
@@ -251,6 +280,30 @@ class ArchiveFileTests(unittest.TestCase):
         with self.assertRaises(BrisartArchiveError):
             repair_archive(damaged, os.path.join(self.root, "never.bsa"))
         self.assertFalse(os.path.exists(os.path.join(self.root, "never.bsa")))
+
+    def test_another_archives_record_is_named_as_the_cause(self) -> None:
+        # Regression (0.5.0): another archive's external record was applied and
+        # reported as unrepairable damage instead of as the wrong record.
+        other = os.path.join(self.root, "other.bsa")
+        create_archive(other, [self.source], key=KEY)
+        record = os.path.join(self.root, "other.bsrr")
+        create_external_record(other, record)
+        with self.assertRaisesRegex(BrisartArchiveError, "different archive"):
+            repair_archive(self.archive, os.path.join(self.root, "never.bsa"), external_record=record)
+        self.assertFalse(os.path.exists(os.path.join(self.root, "never.bsa")))
+
+    def test_a_refused_split_writes_no_volume(self) -> None:
+        # Regression (0.5.0): an existing later volume stopped the split only after
+        # the earlier volumes had been written, leaving a partial set.
+        with open(self.archive + ".002", "wb") as handle:
+            handle.write(b"someone else's file")
+        with self.assertRaises(BrisartArchiveError):
+            split_volumes(self.archive, 1024)
+        self.assertFalse(os.path.exists(self.archive + ".001"))
+        with open(self.archive + ".002", "rb") as handle:
+            self.assertEqual(handle.read(), b"someone else's file")
+        volumes = split_volumes(self.archive, 1024, overwrite=True)
+        self.assertIn(self.archive + ".002", volumes)
 
     def test_split_and_join(self) -> None:
         volumes = split_volumes(self.archive, 1024)

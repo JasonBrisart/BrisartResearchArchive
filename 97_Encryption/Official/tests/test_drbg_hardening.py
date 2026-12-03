@@ -10,7 +10,7 @@ additional input, while confirming that the frozen output is unchanged.
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_drbg.py; patches ``os.getpid`` inside that module to
+Imports brisart_security/drbg.py; patches ``os.getpid`` inside that module to
 simulate running in a forked child.
 
 Settings / parameters
@@ -29,15 +29,15 @@ test also runs on Windows.
 
 Examples
 --------
-    python -m unittest -v tests.test_drbg_hardening
+    python -m unittest discover -s tests -p test_drbg_hardening.py -v
 """
 import copy
 import pickle
 import unittest
 from unittest.mock import patch
 
-import brisart_security_drbg as drbg_module
-from brisart_security_drbg import (
+from brisart_security import drbg as drbg_module
+from brisart_security.drbg import (
     MAX_ADDITIONAL_INPUT_BYTES,
     MAX_PERSONALIZATION_BYTES,
     BrisartDRBG,

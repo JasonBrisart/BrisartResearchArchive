@@ -11,8 +11,8 @@ Any accidental change to a v3 wire format or derivation fails here.
 Communication / relationships
 -----------------------------
 Reads tests/v3_known_answer_vectors.json (written by
-tests/generate_v3_vectors.py); imports brisart_security_sponge.py,
-brisart_security_aead.py, brisart_security_stream.py and brisart_security_kdf.py.
+tools/generate_v3_vectors.py); imports brisart_security/sponge.py,
+brisart_security/aead.py, brisart_security/stream.py and brisart_security/kdf.py.
 
 Settings / parameters
 ---------------------
@@ -30,17 +30,17 @@ Regression only; not evidence of security.
 
 Examples
 --------
-    python -m unittest -v tests.test_v3_known_answers
+    python -m unittest discover -s tests -p test_v3_known_answers.py -v
 """
 import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import brisart_security_aead as aead_module
-import brisart_security_stream as stream_module
-from brisart_security_kdf import KdfParams, derive_key
-from brisart_security_sponge import derive_keys64, hash64, keystream64, mac64
+from brisart_security import aead as aead_module
+from brisart_security import stream as stream_module
+from brisart_security.kdf import KdfParams, derive_key
+from brisart_security.sponge import derive_keys64, hash64, keystream64, mac64
 
 
 class V3KnownAnswerTests(unittest.TestCase):

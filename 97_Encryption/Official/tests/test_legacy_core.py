@@ -1,5 +1,5 @@
 """
-File: tests/test_brisart_security.py
+File: tests/test_legacy_core.py
 
 Purpose
 -------
@@ -10,8 +10,8 @@ MAC, stream, XOR, framing, hex), and the BrisartDRBG lifecycle.
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_envelope.py, brisart_security_drbg.py and
-brisart_security_primitives.py. The v3 formats have their own suites
+Imports brisart_security/envelope.py, brisart_security/drbg.py and
+brisart_security/primitives.py. The v3 formats have their own suites
 (test_aead_v3.py, test_stream_v3.py, test_archive.py).
 
 Settings / parameters
@@ -34,22 +34,22 @@ only; they do not establish cryptographic security.
 
 Examples
 --------
-    python -m unittest -v tests.test_brisart_security
+    python -m unittest discover -s tests -p test_legacy_core.py -v
 """
 import copy
 import unittest
 from unittest.mock import patch
 
-import brisart_security_envelope as envelope_module
-from brisart_security_drbg import (
+from brisart_security import envelope as envelope_module
+from brisart_security.drbg import (
     MAX_BYTES_BEFORE_RESEED,
     MAX_REQUEST_BYTES,
     RESEED_INTERVAL,
     BrisartDRBG,
     BrisartDRBGError,
 )
-from brisart_security_envelope import BrisartEnvelopeError, decrypt, encrypt
-from brisart_security_primitives import (
+from brisart_security.envelope import BrisartEnvelopeError, decrypt, encrypt
+from brisart_security.primitives import (
     BrisartPrimitiveError,
     STATE_WORDS,
     derive_password_key,

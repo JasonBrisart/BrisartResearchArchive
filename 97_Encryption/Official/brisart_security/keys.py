@@ -1,5 +1,5 @@
 """
-File: brisart_security_keys.py
+File: brisart_security/keys.py
 
 Purpose
 -------
@@ -10,9 +10,10 @@ permissions.
 
 Communication / relationships
 -----------------------------
-Imports ``system_entropy`` (brisart_security_entropy.py), ``hash64``/``xor_into``
-(brisart_security_sponge.py), and hex helpers (brisart_security_primitives.py).
-Used by brisart_security_cli.py (``keygen``, ``fingerprint``, every
+Imports ``system_entropy`` (brisart_security/entropy.py), ``hash64``/``xor_into``
+(brisart_security/sponge.py), hex helpers (brisart_security/primitives.py), and
+``write_atomically`` (brisart_security/atomic_file.py).
+Used by cli.py (``keygen``, ``fingerprint``, every
 ``--key-file`` option) and tests/test_keys_and_cli.py.
 
 Settings / parameters
@@ -24,8 +25,12 @@ FINGERPRINT_BYTES 16, printed as eight dash-separated 4-hex-digit groups
 
 Edge cases
 ----------
-* Key files are created with O_CREAT | O_EXCL and mode 0600; an existing file
-  is never overwritten unless ``overwrite=True``.
+* Key files are written through brisart_security/atomic_file.py with mode
+  0600; an existing file is never overwritten unless ``overwrite=True``, and a
+  write that fails part way (disk full, interrupted) leaves the old key file as
+  it was. Before 0.5.0 ``overwrite=True`` truncated the existing key file
+  first, so a failed write destroyed the old key and everything encrypted
+  under it became unreadable.
 * Loading verifies format, version, canonical hex, key length, the stored
   fingerprint, and a checksum over every field, so a hand-edited or truncated
   file is rejected instead of silently producing a different key.
@@ -39,7 +44,7 @@ erase key copies from memory.
 
 Examples
 --------
->>> from brisart_security_keys import generate_key, fingerprint
+>>> from brisart_security.keys import generate_key, fingerprint
 >>> key = generate_key()
 >>> len(key), len(fingerprint(key))
 (32, 39)
@@ -48,9 +53,10 @@ import json
 import os
 import stat
 
-from brisart_security_entropy import system_entropy
-from brisart_security_primitives import BrisartPrimitiveError, constant_time_equal, hex_decode, hex_encode
-from brisart_security_sponge import hash64, xor_into
+from brisart_security.atomic_file import write_atomically
+from brisart_security.entropy import system_entropy
+from brisart_security.primitives import BrisartPrimitiveError, constant_time_equal, hex_decode, hex_encode
+from brisart_security.sponge import hash64, xor_into
 
 KEYFILE_FORMAT = "BSR2-KEYFILE"
 KEYFILE_VERSION = 1
@@ -107,18 +113,9 @@ def serialize_keyfile(key: bytes, *, label: str = "") -> bytes:
 
 
 def save_keyfile(path: str, key: bytes, *, label: str = "", overwrite: bool = False) -> str:
+    """Write a key file completely or not at all (brisart_security/atomic_file.py)."""
     data = serialize_keyfile(key, label=label)
-    path = os.fspath(path)
-    flags = os.O_WRONLY | os.O_CREAT | getattr(os, "O_BINARY", 0)
-    flags |= os.O_TRUNC if overwrite else os.O_EXCL
-    try:
-        fd = os.open(path, flags, 0o600)
-    except FileExistsError as exc:
-        raise BrisartKeyError(f"refusing to overwrite existing key file: {path}") from exc
-    with os.fdopen(fd, "wb") as handle:
-        handle.write(data)
-    if os.name == "posix":
-        os.chmod(path, 0o600)
+    write_atomically(path, data, overwrite=overwrite, refusal=BrisartKeyError)
     return fingerprint(key)
 
 

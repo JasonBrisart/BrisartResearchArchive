@@ -4,7 +4,7 @@
 
 BrisartSecurityResearch is custom cryptographic research. No independent cryptanalysis, formal verification, certification, or production security review has been done on any part of it.
 
-The first-pass empirical analysis in `docs/CRYPTANALYSIS.md` covers the BSR2 permutation and the legacy rate-32 modes. It does **not** cover the constructions added in `0.4.0-alpha`:
+The first-pass empirical analysis (`CRYPTANALYSIS.md`, not part of this folder) covers the BSR2 permutation and the legacy rate-32 modes. It does **not** cover the constructions added in `0.4.0-alpha`:
 
 - BSR2-S64
 - Sealed message v3
@@ -58,7 +58,7 @@ The project does not claim any of the following:
 - Side-channel resistance
 - Production suitability
 
-Ed25519 (`brisart_security_signature.py`, added in 0.4.1) is different in kind. It is the standard RFC 8032 algorithm, not a custom construction, and the list above concerns the custom BSR2 constructions. The project claims only that this implementation reproduces the RFC 8032 test vectors and agrees with an independent implementation on random inputs. It has not been independently reviewed, and it is not constant-time (see Out of scope).
+Ed25519 (`brisart_security/signature.py`, added in 0.4.1) is different in kind. It is the standard RFC 8032 algorithm, not a custom construction, and the list above concerns the custom BSR2 constructions. The project claims only that this implementation reproduces the RFC 8032 test vectors and agrees with an independent implementation on random inputs. It has not been independently reviewed, and it is not constant-time (see Out of scope).
 
 ## Reporting implementation issues
 
@@ -73,7 +73,7 @@ Please say which kind of issue you are reporting:
 A useful report includes:
 
 - The affected file and function
-- The exact release (`python brisart_security_cli.py info`) and revision
+- The exact release (`python run.py info`) and revision
 - Minimal reproduction steps
 - Expected and observed behaviour
 - Relevant test output

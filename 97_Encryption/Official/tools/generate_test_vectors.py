@@ -1,5 +1,5 @@
 """
-File: tests/generate_test_vectors.py
+File: tools/generate_test_vectors.py
 
 Purpose
 -------
@@ -11,9 +11,9 @@ rewritten as "expected".
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_envelope.py (patched ``system_entropy``),
-brisart_security_drbg.py and brisart_security_primitives.py. The v3 vectors
-have their own generator, tests/generate_v3_vectors.py.
+Imports brisart_security/envelope.py (patched ``system_entropy``),
+brisart_security/drbg.py and brisart_security/primitives.py. The v3 vectors
+have their own generator, tools/generate_v3_vectors.py.
 
 Settings / parameters
 ---------------------
@@ -33,7 +33,7 @@ this header (the committed JSON was verified, not regenerated).
 
 Examples
 --------
-    python tests/generate_test_vectors.py
+    python tools/generate_test_vectors.py
 """
 from __future__ import annotations
 
@@ -46,10 +46,10 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-import brisart_security_envelope as envelope_module  # noqa: E402
-from brisart_security_drbg import BrisartDRBG  # noqa: E402
-from brisart_security_envelope import decrypt, encrypt  # noqa: E402
-from brisart_security_primitives import keyed_mac, sponge_hash, stream_bytes  # noqa: E402
+from brisart_security import envelope as envelope_module  # noqa: E402
+from brisart_security.drbg import BrisartDRBG  # noqa: E402
+from brisart_security.envelope import decrypt, encrypt  # noqa: E402
+from brisart_security.primitives import keyed_mac, sponge_hash, stream_bytes  # noqa: E402
 
 
 def main() -> None:
@@ -92,7 +92,7 @@ def main() -> None:
             "value": envelope,
         },
     }
-    vector_path = Path(__file__).resolve().with_name("known_answer_vectors.json")
+    vector_path = REPOSITORY_ROOT / "tests" / "known_answer_vectors.json"
     vector_path.write_text(json.dumps(vectors, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {vector_path}")
 

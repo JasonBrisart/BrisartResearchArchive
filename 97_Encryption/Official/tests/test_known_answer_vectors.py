@@ -10,8 +10,8 @@ cache, and the big-integer XOR changed no output bit.
 
 Communication / relationships
 -----------------------------
-Reads tests/known_answer_vectors.json; imports brisart_security_primitives.py,
-brisart_security_drbg.py and brisart_security_envelope.py. The v3 formats are
+Reads tests/known_answer_vectors.json; imports brisart_security/primitives.py,
+brisart_security/drbg.py and brisart_security/envelope.py. The v3 formats are
 pinned separately by tests/test_v3_known_answers.py.
 
 Settings / parameters
@@ -29,17 +29,17 @@ Regression only. Matching vectors say nothing about security.
 
 Examples
 --------
-    python -m unittest -v tests.test_known_answer_vectors
+    python -m unittest discover -s tests -p test_known_answer_vectors.py -v
 """
 import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import brisart_security_envelope as envelope_module
-from brisart_security_drbg import BrisartDRBG
-from brisart_security_envelope import ALGORITHM, VERSION, decrypt, encrypt
-from brisart_security_primitives import keyed_mac, sponge_hash, stream_bytes
+from brisart_security import envelope as envelope_module
+from brisart_security.drbg import BrisartDRBG
+from brisart_security.envelope import ALGORITHM, VERSION, decrypt, encrypt
+from brisart_security.primitives import keyed_mac, sponge_hash, stream_bytes
 
 
 class KnownAnswerVectorTests(unittest.TestCase):

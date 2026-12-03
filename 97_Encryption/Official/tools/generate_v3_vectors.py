@@ -1,5 +1,5 @@
 """
-File: tests/generate_v3_vectors.py
+File: tools/generate_v3_vectors.py
 
 Purpose
 -------
@@ -10,8 +10,8 @@ legacy generator: run only when deliberately changing one of these formats.
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_sponge.py, brisart_security_aead.py,
-brisart_security_stream.py and brisart_security_kdf.py. Consumed by
+Imports brisart_security/sponge.py, brisart_security/aead.py,
+brisart_security/stream.py and brisart_security/kdf.py. Consumed by
 tests/test_v3_known_answers.py.
 
 Settings / parameters
@@ -29,7 +29,7 @@ Freezes behaviour; does not establish security.
 
 Examples
 --------
-    python tests/generate_v3_vectors.py
+    python tools/generate_v3_vectors.py
 """
 from __future__ import annotations
 
@@ -42,10 +42,10 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-import brisart_security_aead as aead_module  # noqa: E402
-import brisart_security_stream as stream_module  # noqa: E402
-from brisart_security_kdf import KdfParams, derive_key  # noqa: E402
-from brisart_security_sponge import derive_keys64, hash64, keystream64, mac64  # noqa: E402
+from brisart_security import aead as aead_module  # noqa: E402
+from brisart_security import stream as stream_module  # noqa: E402
+from brisart_security.kdf import KdfParams, derive_key  # noqa: E402
+from brisart_security.sponge import derive_keys64, hash64, keystream64, mac64  # noqa: E402
 
 FIXED_RANDOMIZER = bytes(range(100, 132))
 KEY = bytes(range(32))
@@ -86,7 +86,7 @@ def build() -> dict:
 
 
 def main() -> None:
-    path = Path(__file__).resolve().with_name("v3_known_answer_vectors.json")
+    path = REPOSITORY_ROOT / "tests" / "v3_known_answer_vectors.json"
     path.write_text(json.dumps(build(), indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {path}")
 

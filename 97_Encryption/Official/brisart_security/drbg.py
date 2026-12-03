@@ -1,5 +1,5 @@
 """
-File: brisart_security_drbg.py
+File: brisart_security/drbg.py
 
 Purpose
 -------
@@ -12,11 +12,11 @@ known-answer vector.
 
 Communication / relationships
 -----------------------------
-Imports ``frame`` and ``sponge_hash`` from brisart_security_primitives.py and
-``system_entropy`` from brisart_security_entropy.py (only for
+Imports ``frame`` and ``sponge_hash`` from brisart_security/primitives.py and
+``system_entropy`` from brisart_security/entropy.py (only for
 ``from_system_entropy``). Consumed as the caller-supplied ``rng`` by
-brisart_security_envelope.py, brisart_security_aead.py,
-brisart_security_stream.py, and brisart_security_archive.py.
+brisart_security/envelope.py, brisart_security/aead.py,
+brisart_security/stream.py, and brisart_security/archive.py.
 
 Settings / parameters
 ---------------------
@@ -46,14 +46,14 @@ seed. It has not been analysed against state-compromise extension attacks.
 
 Examples
 --------
->>> from brisart_security_drbg import BrisartDRBG
+>>> from brisart_security.drbg import BrisartDRBG
 >>> rng = BrisartDRBG.from_system_entropy(b"example personalization")
 >>> len(rng.generate(32, b"request"))
 32
 """
 import os
 
-from brisart_security_primitives import frame, sponge_hash
+from brisart_security.primitives import frame, sponge_hash
 
 MINIMUM_SEED_BYTES = 64
 MINIMUM_PERSONALIZATION_BYTES = 16
@@ -102,7 +102,7 @@ class BrisartDRBG:
     @classmethod
     def from_system_entropy(cls, personalization: bytes) -> "BrisartDRBG":
         """Instantiate from 64 fresh operating-system bytes."""
-        from brisart_security_entropy import system_entropy
+        from brisart_security.entropy import system_entropy
 
         return cls(system_entropy(MINIMUM_SEED_BYTES), personalization)
 

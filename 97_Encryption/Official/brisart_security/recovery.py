@@ -1,5 +1,5 @@
 """
-File: brisart_security_recovery.py
+File: brisart_security/recovery.py
 
 Purpose
 -------
@@ -14,7 +14,7 @@ group, can be rebuilt. Records can live inside an archive or as an external
 Communication / relationships
 -----------------------------
 Standard library only (``zlib`` for CRC-32 and Adler-32). Used by
-brisart_security_archive.py (internal records, ``repair``) and by the CLI
+brisart_security/archive.py (internal records, ``repair``) and by the CLI
 ``rr-create`` / ``rr-repair`` commands; covered by tests/test_recovery.py.
 
 Settings / parameters
@@ -44,7 +44,7 @@ Known limitations
 
 Examples
 --------
->>> from brisart_security_recovery import build_recovery, repair
+>>> from brisart_security.recovery import build_recovery, repair
 >>> data = bytes(range(256)) * 64
 >>> record = build_recovery(data, chunk_size=256, redundancy_percent=10)
 >>> damaged = bytearray(data); damaged[300] ^= 0xFF

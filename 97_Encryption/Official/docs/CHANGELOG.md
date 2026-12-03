@@ -1,28 +1,92 @@
 # Changelog
 
-This document records every notable project-level change to BrisartSecurityResearch (Brisart Research Archive, `97_Encryption`).
+All notable changes to BrisartSecurityResearch are recorded here.
 
-This repository contains experimental research software. A changelog entry records implementation history and design evolution. It does not imply cryptographic validation, certification, production approval, or security guarantees.
+This is experimental research software. A changelog entry records implementation history and design evolution. It does not imply cryptographic validation, certification, production approval, or security guarantees.
 
----
+## [0.5.0-alpha] - 2026-12-03 — A Window, Faster Encryption, and a Clean Layout
 
-## 0.4.1-alpha
+BrisartSecurityResearch now has a window. `python run.py`, or a double-click on `run.py`, opens it: choose a key file or type a password, then click Encrypt Files, Decrypt Files, Archive Folder, Extract Archive, or Check Archive and pick what to work on. The work runs in the background while the window lists each file as it finishes. The window and the command line call the same library functions, so they make and read the same files.
 
-### Ed25519 signatures
+Encryption and decryption are faster: sealing, streams, and archives by about 36 to 43 percent over 0.4.1, and password derivation takes about 28 percent less time. Nearly all of the toolkit's time is in the BSR2 permutation, which now runs as compiled straight-line code with bit-identical output. Eight bugs are fixed, among them a seal that always failed near the documented 16 MiB limit, a `keygen --overwrite` that could destroy the old key, command-line outputs that a power cut could empty, and archives whose extraction stopped half way. The folder has the layout every Brisart project uses: `run.py`, `cli.py`, and `version.py` at the top, the library as the `brisart_security` package, the window in `gui/`, and no `__init__.py` files. Every file format and every output file now has exactly one owner in the library.
 
-Release status:
+This entry is the whole of the work done on 2026-12-03, released together as one version. No algorithm, wire format, or known-answer vector changed.
 
-```text
-Current experimental release
-```
+Compatibility, read this first. Every file made by 0.4.1 opens in 0.5.0 and every file made by 0.5.0 opens in 0.4.1: sealed messages, encrypted files (key file or password), archives, recovery records, volumes, and key files. What changes is how the code is reached. Library imports change from `from brisart_security_aead import seal` to `from brisart_security.aead import seal`, and from `import brisart_security_signature as ed25519` to `from brisart_security import signature as ed25519`; `98_Tooling/Entitle` imports the signature module under its old name and must update that import. The command line is `python run.py <command>` instead of `python brisart_security_cli.py <command>`, and `python run.py` with no command now opens the window instead of printing usage. Tests are started with `python -m unittest discover -s tests` (add `-p test_x.py` for one file), not `python -m unittest tests.test_x`. `hash --length` accepts 1 to 1024. An archive holding both a member and another member below it as a folder (`a` and `a/b`) can no longer be opened; no release could extract one. Research reports go to `research/results/` instead of `results/`.
 
-### Release Overview
+### Added
+
+- **The window** (`gui/window.py`, `gui/actions.py`, new). A tkinter window, so nothing needs installing on Windows or macOS. **Protection** holds a key file (loaded when chosen, with its fingerprint shown; **New key file...** makes one and reminds you to keep a copy) or a password (typed twice; **Show** reveals it). **Encrypt files...** turns each chosen file into `<file>.bsrs` beside it; **Decrypt files...** turns `<file>.bsrs` back into `<file>` (or `<file>.decrypted` for other names); **Archive folder...** packs a folder into a `.bsa` archive; **Extract archive...** unpacks one into a chosen folder; **Check archive...** authenticates every member without writing anything. Nothing is replaced unless **Replace existing files** is ticked. The work runs on a worker thread: the buttons are disabled meanwhile, a progress bar runs, and the Activity log lists every file as it finishes, including the ones that failed and why, while the rest of a batch carries on. Decrypting offers both the loaded key and the typed password, because the file itself says which it needs. An unexpected error is shown and the window stays usable, closing during work asks first, and on Windows the window is DPI aware so text is sharp on scaled displays. `gui/actions.py` is what each button does, without any tkinter, and `gui/window.py` is the layout, dialogs, and worker thread.
+- **`python run.py` opens the window** (`run.py`). With a command it runs the command line as before. On a Python without tkinter (some minimal Linux installs), it says the window needs tkinter, points to `python run.py --help`, and exits with status 2.
+- **Encrypted files in the library** (`brisart_security/stream.py`). `encrypt_file` and `decrypt_file` turn a file into an encrypted file and back with a key or a password, writing the output completely or not at all; `file_needs_password` tells the two kinds apart; `FILE_CONTEXT` is the context every encrypted file is bound to. They were part of `cli.py` before, so only the command line could make or open these files; now the window and the command line both call them. `FILE_CONTEXT` keeps the value the command line always used, `"bsr2-cli:file"`, because a file decrypts only under the context it was encrypted with. `decrypt_file` names the missing credential ("this file is password protected", "this file was encrypted with a key file") before deriving anything or creating the output.
+- **One file writer** (`brisart_security/atomic_file.py`, new). `atomic_writer` and `write_atomically` write to a hidden `.<name>.<random>.partial` file beside the target, flush and fsync it, and rename it over the target; any failure removes the temporary file and leaves the old file as it was, a folder is never replaced, and new files are created owner-only. Key files, archives, recovery records, volumes, extracted members, encrypted files, and every command-line output go through it. It replaces three separate implementations in `keys.py`, `archive.py`, and `cli.py`, one of which (the command line's) did not flush to disk.
+- **`run.py`**, the one command to run: it checks for Python 3.10 or newer, puts the project folder on `sys.path`, and starts the window or the command line, from any working directory.
+- **`tools/benchmark.py`**, which measures the permutation, seal and unseal, stream encrypt and decrypt, archive build and read, and one default password derivation, and checks every round trip before it reports a speed.
+
+### Changed
+
+- **Folder layout.** The fourteen `brisart_security_*.py` modules at the top of the folder became the `brisart_security` package (`brisart_security/<name>.py` for aead, archive, drbg, entropy, envelope, kdf, keys, primitives, recovery, signature, sponge, and stream). `brisart_security_cli.py` is now `cli.py` and `brisart_security_version.py` is now `version.py`. The README moved to `docs/README.md`, so the top of the folder holds only `run.py`, `cli.py`, and `version.py`. The vector generators moved from `tests/` to `tools/`, next to the parameter generator and the benchmark. `tests/test_brisart_security.py` is now `tests/test_legacy_core.py` and `tests/test_brisart_security_signature.py` is now `tests/test_signature.py`, named for what they test. The research suite writes `research/results/`.
+- **No `__init__.py` files.** `brisart_security` and `gui` import as namespace packages. Tests are started with `discover -s tests`, which imports each file as a top-level module, because a dotted name such as `tests.test_recovery` can resolve to an unrelated installed package called `tests` (it did on the release machine). `tests/test_bsr2_parameters.py` loads `tools/generate_bsr2_parameters.py` by its path for the same reason.
+- **Every file format has one owner in the library.** The password-file format (`"BSRPW001"` | BSR2-MHF-1 parameter block | stream) moved from `cli.py` into `brisart_security/stream.py` as `encrypt_password_stream`, `read_password_header`, and `decrypt_password_stream`, with the byte layout unchanged; `read_password_header` refuses parameters above `max_memory_blocks` before any key derivation. `cli.py` now owns no file format and its `encrypt` and `decrypt` commands are a few lines each.
+- **The library depends on no front end.** Nothing in `brisart_security/` imports `cli.py`, `gui/`, or `version.py`, so it can be used on its own; a test holds that boundary.
+- **Documentation.** The README describes the window (Quick Start, What 0.5.0 Adds, the layout and architecture diagrams) and its Performance table compares 0.4.1 with 0.5.0. Links to `CRYPTANALYSIS.md` and `BSR2_PARAMETER_GENERATION.md`, which are not in this folder, now say so. `FORMATS.md` gains an Encrypted files section. `TESTING.md` lists the new suites, gains a Speed section, and its release checklist now asks for the benchmark against the previous release, a manual look at the real window, and one changelog entry per release in this format. Every touched file's header describes what it now does, and this changelog uses the `[version] - date — title` format.
+- **Cleanup.** `cli.py` no longer imports the unused `inspect_sealed`, `system_entropy`, `ENCODED_PARAMS_BYTES`, `read_password_header`, or `decrypt_password_stream`; `archive.py` no longer imports `io`; `archive._atomic_write`, `cli._atomic_output`, `cli._finish`, `cli.DEFAULT_FILE_CONTEXT`, and the writer inside `keys.save_keyfile` are gone.
+
+### Fixed
+
+- **Sealing near the 16 MiB limit always failed** (`brisart_security/sponge.py`). A sealed payload is the 8-byte length field plus the plaintext plus padding, but the sponge capped a keystream request at exactly 16 MiB, so plaintexts within 8 bytes of the limit (and with Padmé roughly 15.5 MiB and up) failed after the whole SIV pass, with an internal `BrisartPrimitiveError` that ended `seal` in a traceback. `MAX_S64_OUTPUT` is now 32 MiB; it is a guard, not part of any format.
+- **Replacing a key file could destroy the old key** (`brisart_security/keys.py`). `save_keyfile(..., overwrite=True)` (`keygen --overwrite`) truncated the existing file before writing the new one, so a failed write left no key. A replacement is now written beside the old file, flushed, and renamed over it; a failed new key file is removed.
+- **The command line rejected re-saved armor and crashed on bad input** (`cli.py`). An armored message saved again by Notepad (UTF-8 byte-order mark) or with leading blank lines was read as binary and rejected; it now unseals. Non-ASCII armor and `hash --length 0` (or a negative or huge length) crashed with tracebacks; they now fail with `error: ...` (exit 1) or a usage error (exit 2), and `--length` accepts 1 to 1024.
+- **Command-line outputs could be lost to a power cut** (`cli.py`). `encrypt`, `decrypt`, `seal`, and `unseal` wrote to a temporary file and renamed it over the output without flushing it to disk first. After a power loss just after a command finished, the rename could survive while the data had not reached the disk, leaving an empty or partial file under the final name; with `--overwrite` on the input itself (encrypting a file in place) that was the only copy. Every output now goes through `brisart_security/atomic_file.py`, which fsyncs before the rename. The temporary file is also now hidden (`.<name>.<random>.partial`, as the archive and key-file writers already did) instead of `<name>.<random>.partial`.
+- **A member that is also a folder broke extraction** (`brisart_security/archive.py`). `build_archive` accepted members such as `a` and `a/b` (or `x/y` and `X`). Extraction wrote `a` and then stopped with a raw `FileExistsError` when it needed `a` to be a folder, leaving a partial extraction. `_require_distinct_paths` now refuses such names (and case-insensitive duplicates, which were already refused) both when an archive is built and when a directory is read, so a hostile archive is refused before anything is extracted.
+- **Extraction found obstacles only part way through** (`brisart_security/archive.py`). A folder where a member's file goes, or a file where a member needs a folder, was found only when that member was reached, after earlier members had been written (and even with `overwrite=True`, a folder in the way failed with a raw OSError). Extraction now checks every target before writing anything and refuses with `BrisartArchiveError`, naming the member and the path in its way.
+- **Another archive's recovery record was reported as damage** (`brisart_security/archive.py`). A recovery record states the id of the archive it protects, but `repair_archive` never compared it, so an external record of a different archive was applied and the result reported as "N damaged chunk(s) cannot be repaired". It now compares the record's id with the ids the archive's intact preamble or footers state and refuses with "the external recovery record belongs to a different archive". A badly damaged archive whose preamble and both footers are unreadable is still repaired as before.
+- **A refused split left a partial volume set** (`brisart_security/archive.py`). `split_volumes` checked each volume name only as it wrote it, so an existing `.003` stopped the split after `.001` and `.002` had been written. It now checks every name first and writes nothing when one is refused.
+
+### Speed
+
+`tools/benchmark.py` on 0.4.1 and 0.5.0, run alternately twice on the same machine (CPython 3.12, Linux, 64 KiB of random data, best of 3 runs each, the better of the two runs shown). 0.4.1 was measured with the same benchmark, its imports changed to the old module names:
+
+| Operation | 0.4.1 | 0.5.0 | Change |
+|---|---|---|---|
+| Permutation (32 rounds) | 875 µs | 642 µs | 1.36× faster |
+| Seal (encrypt) | 33.4 KiB/s | 46.0 KiB/s | +38% |
+| Unseal (decrypt) | 32.9 KiB/s | 44.9 KiB/s | +36% |
+| Stream encrypt | 29.4 KiB/s | 40.2 KiB/s | +37% |
+| Stream decrypt | 30.5 KiB/s | 43.5 KiB/s | +43% |
+| Archive build (encrypt) | 31.8 KiB/s | 45.5 KiB/s | +43% |
+| Archive read (decrypt) | 31.8 KiB/s | 45.1 KiB/s | +42% |
+| BSR2-MHF-1 default (1 MiB) | 4.75 s | 3.40 s | 28% less time |
+
+The machine is shared and single runs of one release differ by up to 10 percent (one 0.5.0 run measured stream decrypt at 29.4 KiB/s), which is why the better of two runs is shown.
+
+- **The permutation as straight-line code** (`brisart_security/primitives.py`). CPython spent most of each round on list indexing and loop bookkeeping rather than on arithmetic. `_permutation_source(rounds)` writes the whole permutation for a round count as one function, with the sixteen words in local variables, every rotation amount, round constant, and lane addition as a literal, the word permutation as a renaming, and the rotation of the nonlinear step folded into the lane update. `_compiled_permutation` compiles it once per round count; `permute_unchecked` runs it for up to 64 rounds (`_UNROLL_LIMIT`) and the loop form, now `_permute_loop`, above that. The generated text holds only integer literals and fixed variable names, never input data. Four further rewrites were measured and dropped because they gained nothing: XOR with the mask in place of `~`, renaming the words across two variable banks, `(c | d) ^ c`, and `d & (c ^ mask)`.
+- **Absorb and squeeze** (`brisart_security/sponge.py`). Absorbing reads each 64-byte block with one precompiled `struct` unpack instead of eight `int.from_bytes` calls on memoryview slices; squeezing packs each block with one `struct` call and joins the blocks once.
+
+### Tests
+
+- **Unit suite: 235 tests, `OK`**, run with `python -m unittest discover -s tests` (the 193 of 0.4.1 plus 42 new).
+- **The window** (`tests/test_gui_window.py`, 7 tests; `tests/fake_tk.py`, a recording stand-in for tkinter, so they run with no display): every button with its file dialogs, a new and a loaded key file and a broken one refused, password encryption and a wrong password, a batch where one file is refused, archive, check, and extract, buttons disabled while work runs, an unexpected error shown with the window still working, and closing during work asking first. The work in these tests is real: real files, the real worker thread. The stand-in does not draw, so the real window has not been seen on a display here.
+- **What the buttons do** (`tests/test_gui_actions.py`, 9 tests): output names, batches with a failure, existing outputs, password files and the wrong credential, exactly one credential for anything new, archives from a folder, key files, and files made by the window opened by the command line and the other way round.
+- **Encrypted files** (`tests/test_stream_v3.py`): a file encrypted the way 0.4.1's command line did it decrypts with `decrypt_file`; password files round-trip; the missing credential is named and nothing is written; an existing output is refused unless `overwrite`. Password streams: round trip and layout, a key-file stream left where it started, a wrong password and downgraded parameters, and a hostile parameter header refused before any derivation.
+- **The file writer** (`tests/test_atomic_file.py`): a refused overwrite and a failure part way both leave the old file and no temporary; a folder is never replaced; data is fsynced before the rename; new files are private.
+- **Every bug above has a regression test** (in `test_aead_v3.py`, `test_keys_and_cli.py`, `test_archive.py`, and `test_atomic_file.py`); the archive ones fail against the code before the fixes (six failures and two errors).
+- **Entry points** (`tests/test_entry_points.py`): `python run.py <command>` works from an unrelated folder and passes on the exit status; with no arguments and no tkinter it explains and exits with 2 without a traceback; and no module in `brisart_security/` imports `cli`, `gui`, `version`, or `run`.
+- Both vector generators reproduce `tests/v3_known_answer_vectors.json` byte for byte and every value in `tests/known_answer_vectors.json`, so no output changed. The compiled permutation equals the loop form for every round count from 1 to 69 and for 200, on random, all-zero, and all-ones states, and the new sponge paths matched the 0.4.1 sponge on 300 random absorb/squeeze sequences.
+- 400 rounds of random damage to sealed messages, armor, streams, per-file and solid archives, KDF parameter blocks, and key files ended every time in the module's own error, never a Python exception.
+- Files made by 0.4.1 (password files, archives, sealed messages) open in 0.5.0, and the other way round.
+- `python run.py selftest`: 6 of 6 PASS. Every doctest in `version.py`, `cli.py`, `gui/actions.py`, and `brisart_security/` passes. Research suite, run from an unrelated folder: 19 of 19 checks PASS plus 3 benchmarks, and the report records the release as `0.5.0-alpha`.
+- Not run on Windows, and the window has not been opened on a real display.
+
+## [0.4.1-alpha] - date not recorded — Ed25519 Signatures
 
 This release adds the project's first public-key primitive, Ed25519 (RFC 8032), in one new module, `brisart_security_signature.py`. It exists so that a tool in the archive can prove who issued a file while the program that checks it holds only a public key and therefore cannot sign. The first consumer is `98_Tooling/Entitle`, which uses it for signed entitlements, revocation lists, and log checkpoints.
 
 It is a standard algorithm, not a BSR2 construction. No existing module, wire format, or known-answer vector changes, and the sealed, stream, and archive formats do not use it. The release identity moves from `0.4.0-alpha` to `0.4.1-alpha`; the release name stays "BSR2 Alpha 4" and no format version changes.
 
 An earlier revision of the module was already in the working tree. It drew randomness from `os.urandom`, named its error `SignatureError`, shipped pytest-only tests, and was not mentioned in any document, while four documents still said that no signatures exist. This entry records the module as it now stands and what the review changed.
+
+Compatibility, read this first. No wire format, vector file, or existing module changed, and every format version is unchanged. Two things differ: `PROJECT_RELEASE` moves from `0.4.0-alpha` to `0.4.1-alpha`, and a caller that caught `SignatureError` must catch `BrisartSignatureError`.
 
 Verification (CPython 3.12, Linux):
 
@@ -79,19 +143,7 @@ Relative to the earlier working-tree revision of the module:
 - About 20 ms per signature or verification, which suits licence files, revocation lists, and checkpoints, not bulk signing.
 - Linux and CPython 3.12 only; other platforms and Python versions were not run.
 
----
-
-## 0.4.0-alpha
-
-### BSR2 Alpha 4
-
-Release status:
-
-```text
-Historical experimental release
-```
-
-### Release Overview
+## [0.4.0-alpha] - date not recorded — BSR2 Alpha 4
 
 Alpha 4 turns BSR2 from a single-envelope experiment into a complete offline encryption toolkit. It also closes the residual risk that Alpha 3 documented.
 
@@ -108,6 +160,8 @@ The frozen BSR2 permutation now underpins a new rate-64 sponge (BSR2-S64). On to
 The existing core is hardened at the same time: stricter validation, fork-safe and clone-proof DRBG state, a corrected entropy health check, and a permutation that runs about 1.7× faster.
 
 The legacy rate-32 modes, the DRBG, and the v2 envelope produce bit-identical output. Every Alpha 2/3 envelope still decrypts.
+
+Compatibility, read this first. Every BSR2 v2 envelope from Alpha 2 or Alpha 3 still decrypts and the legacy rate-32 modes produce identical output, but the new formats (sealed v3, stream v1, archive v1, recovery v1, volumes, password files, and key files) cannot be read by Alpha 3 or earlier. Python 3.10 or newer is required, and BSR1 material remains incompatible.
 
 All verification below was run on CPython 3.12 (Linux):
 
@@ -312,17 +366,11 @@ The residual risk recorded in Alpha 3 was that a rollback replaying both the DRB
 - **Partial output from the stream API.** `decrypt_stream` used as a library writes each verified chunk before the end of the stream is known. Only the CLI guarantees all-or-nothing output.
 - **Unreviewed analysis document.** `docs/CRYPTANALYSIS.md` was not revised in this release. Two of its statements do not match the source: §6 mentions an envelope `signature` field that does not exist, and §8 says the legacy KDF's iteration count is "recorded and validated on read", but the legacy KDF has no header. They are noted here for a later documentation pass.
 
-## 0.3.0-alpha
-
-### BSR2 Alpha 3
-
-Release status:
-
-```text
-Historical experimental release
-```
+## [0.3.0-alpha] - date not recorded — BSR2 Alpha 3
 
 This release hardens BSR2 against the demonstrated deterministic-generator restart and state-reuse attack under normal operating-system conditions. It introduces an explicit operating-system entropy boundary while retaining the custom deterministic BSR2 construction.
+
+Compatibility, read this first. Existing BSR2 version 2 envelopes remain decryptable, because decryption uses the salt and nonce stored in each envelope; the algorithm identifier, envelope version, and field set are unchanged. BSR1 material remains incompatible.
 
 ### Added
 
@@ -500,17 +548,11 @@ Passing these tests does not establish:
 
 BSR2 has not undergone independent cryptanalysis, formal verification, third-party certification, or production-security review.
 
-## 0.2.0-alpha
-
-### BSR2 Alpha 2
-
-Release status:
-
-```text
-Historical experimental release
-```
+## [0.2.0-alpha] - date not recorded — BSR2 Alpha 2
 
 This release introduced the BSR2 implementation and replaced the historical BSR1 construction.
+
+Compatibility, read this first. BSR2 Alpha 2 is intentionally incompatible with BSR1 ciphertext, known-answer vectors, domain strings, fixed parameters, and envelope metadata.
 
 ### Added
 
@@ -591,15 +633,11 @@ BSR2 Alpha 2 is intentionally incompatible with:
 
 BSR2 Alpha 2 is superseded by BSR2 Alpha 3.
 
-## 0.1.0-alpha
+## [0.1.0-alpha] - date not recorded — BSR1 Alpha 1
 
-### BSR1 Alpha 1
+The first experiment: a custom BSR1 permutation with a sponge-style hash, a keyed authentication construction, a password-derived key, purpose-separated subkeys, a deterministic random-bit generator, counter-based stream generation, and the version 1 authenticated envelope, with behavioural, boundary, mutation, known-answer, statistical, and performance tests and Markdown, JSON, and CSV research reports.
 
-Release status:
-
-```text
-Historical experimental release
-```
+Compatibility, read this first. BSR1 was superseded by BSR2 Alpha 2, which is intentionally incompatible with it.
 
 ### Added
 

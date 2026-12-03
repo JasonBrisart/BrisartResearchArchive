@@ -10,7 +10,7 @@ and unchanged behaviour for valid envelopes.
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_envelope.py and brisart_security_drbg.py; patches
+Imports brisart_security/envelope.py and brisart_security/drbg.py; patches
 module limits and ``hex_decode`` to prove ordering of checks.
 
 Settings / parameters
@@ -29,14 +29,14 @@ Validates failure behaviour and limits only; not a security evaluation.
 
 Examples
 --------
-    python -m unittest -v tests.test_envelope_hardening
+    python -m unittest discover -s tests -p test_envelope_hardening.py -v
 """
 import unittest
 from unittest.mock import patch
 
-import brisart_security_envelope as envelope_module
-from brisart_security_drbg import BrisartDRBG
-from brisart_security_envelope import BrisartEnvelopeError, decrypt, encrypt
+from brisart_security import envelope as envelope_module
+from brisart_security.drbg import BrisartDRBG
+from brisart_security.envelope import BrisartEnvelopeError, decrypt, encrypt
 
 
 class FailingGenerator:

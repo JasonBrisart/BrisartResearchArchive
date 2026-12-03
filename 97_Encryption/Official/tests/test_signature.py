@@ -1,10 +1,10 @@
 """
-File: tests/test_brisart_security_signature.py
+File: tests/test_signature.py
 
 Purpose
 -------
 Behaviour tests for the Ed25519 signature module
-(brisart_security_signature.py): it reproduces the RFC 8032 section 7.1 test
+(brisart_security/signature.py): it reproduces the RFC 8032 section 7.1 test
 vectors byte for byte, round-trips random keys and messages, rejects every
 malformed, modified or malleated input without raising, takes new keys from the
 project's entropy source, and, when an independent implementation is installed,
@@ -12,7 +12,7 @@ agrees with it.
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_signature.py and brisart_security_entropy.py (patches
+Imports brisart_security/signature.py and brisart_security/entropy.py (patches
 ``system_entropy`` as the signature module sees it). The optional cross-check
 imports the third-party ``cryptography`` package only if it is installed; nothing
 else in this suite needs it, and the other tests need only the standard library.
@@ -41,7 +41,7 @@ when ``cryptography`` is installed.
 
 Examples
 --------
-    python -m unittest -v tests.test_brisart_security_signature
+    python -m unittest discover -s tests -p test_signature.py -v
     python -m unittest discover -s tests -p "test_*.py"
 """
 import hashlib
@@ -49,9 +49,9 @@ import random
 import unittest
 from unittest.mock import patch
 
-import brisart_security_signature as ed25519
-from brisart_security_entropy import BrisartEntropyError
-from brisart_security_signature import BrisartSignatureError
+from brisart_security import signature as ed25519
+from brisart_security.entropy import BrisartEntropyError
+from brisart_security.signature import BrisartSignatureError
 
 try:
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey

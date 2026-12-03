@@ -1,5 +1,5 @@
 """
-File: brisart_security_envelope.py
+File: brisart_security/envelope.py
 
 Purpose
 -------
@@ -7,12 +7,12 @@ The legacy BSR2 version 2 envelope (algorithm ``BSR2-ARX-SPONGE-ETM``): a JSON
 dictionary of canonical lowercase hex fields, encrypt-then-MAC over the
 rate-32 legacy stream and MAC. Kept fully supported for encryption and
 decryption so every Alpha 2/3 envelope stays readable; new work should use the
-binary sealed format in brisart_security_aead.py.
+binary sealed format in brisart_security/aead.py.
 
 Communication / relationships
 -----------------------------
-Imports the legacy primitives from brisart_security_primitives.py and
-``system_entropy`` from brisart_security_entropy.py. The caller supplies a
+Imports the legacy primitives from brisart_security/primitives.py and
+``system_entropy`` from brisart_security/entropy.py. The caller supplies a
 generator object with ``generate(length, additional_input)`` (normally
 BrisartDRBG). The frozen envelope known-answer vector exercises this module.
 
@@ -44,15 +44,15 @@ Known limitations
 
 Examples
 --------
->>> from brisart_security_drbg import BrisartDRBG
->>> from brisart_security_envelope import encrypt, decrypt
+>>> from brisart_security.drbg import BrisartDRBG
+>>> from brisart_security.envelope import encrypt, decrypt
 >>> rng = BrisartDRBG.from_system_entropy(b"envelope example")
 >>> key = bytes(range(32))
 >>> decrypt(key, encrypt(key, b"hi", "demo", rng), "demo")
 b'hi'
 """
-from brisart_security_entropy import BrisartEntropyError, system_entropy
-from brisart_security_primitives import (
+from brisart_security.entropy import BrisartEntropyError, system_entropy
+from brisart_security.primitives import (
     constant_time_equal,
     derive_subkey,
     frame,

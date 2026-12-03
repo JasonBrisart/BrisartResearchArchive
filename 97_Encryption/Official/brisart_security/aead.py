@@ -1,5 +1,5 @@
 """
-File: brisart_security_aead.py
+File: brisart_security/aead.py
 
 Purpose
 -------
@@ -7,9 +7,9 @@ Sealed-message format version 3 (suite ``BSR2-S64-SIV``): binary, key-committing
 nonce-misuse-resistant authenticated encryption with associated data and
 optional length-hiding padding. This is the recommended single-message format
 from release 0.4.0 onward; the legacy JSON envelope stays in
-brisart_security_envelope.py.
+brisart_security/envelope.py.
 
-Construction (all keyed calls are BSR2-S64, see brisart_security_sponge.py)::
+Construction (all keyed calls are BSR2-S64, see brisart_security/sponge.py)::
 
     prefix      = MAGIC | version | suite | flags | padding | randomizer(32)
     enc, mac, c = derive_keys64(key, "BSR2/v3/seal/keys", prefix[:8], randomizer)
@@ -25,9 +25,9 @@ inputs produce identical output.
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_sponge.py (keyed modes), brisart_security_primitives.py
-(``constant_time_equal``, hex helpers), and brisart_security_entropy.py.
-Used by brisart_security_archive.py (encrypted directory), the CLI
+Imports brisart_security/sponge.py (keyed modes), brisart_security/primitives.py
+(``constant_time_equal``, hex helpers), and brisart_security/entropy.py.
+Used by brisart_security/archive.py (encrypted directory), the CLI
 ``seal``/``unseal`` commands, and tests/test_aead_v3.py.
 
 Settings / parameters
@@ -47,6 +47,11 @@ Edge cases
 * Padding bytes must be zero and the padded size must be the canonical size
   for the declared length, so there is exactly one valid encoding per message.
 * Plaintext is never returned before the SIV verifies.
+* Every plaintext up to MAX_PLAINTEXT_BYTES seals under every padding policy:
+  the keystream for the largest padded payload (16.5 MiB with Padmé) is within
+  the sponge's MAX_S64_OUTPUT. Before 0.5.0 it was not, so plaintexts within 8
+  bytes of the limit (or within the Padmé margin) always failed, after the
+  whole SIV pass, with an internal sponge error instead of BrisartSealError.
 
 Known limitations
 -----------------
@@ -58,15 +63,15 @@ Known limitations
 
 Examples
 --------
->>> from brisart_security_aead import seal, unseal
+>>> from brisart_security.aead import seal, unseal
 >>> key = bytes(range(32))
 >>> blob = seal(key, b"secret", "notes:1", associated_data=b"hdr")
 >>> unseal(key, blob, "notes:1", associated_data=b"hdr")
 b'secret'
 """
-from brisart_security_entropy import BrisartEntropyError, system_entropy
-from brisart_security_primitives import BrisartPrimitiveError, constant_time_equal, hex_decode, hex_encode
-from brisart_security_sponge import derive_keys64, hash64, keystream64, mac64, xor_into
+from brisart_security.entropy import BrisartEntropyError, system_entropy
+from brisart_security.primitives import BrisartPrimitiveError, constant_time_equal, hex_decode, hex_encode
+from brisart_security.sponge import derive_keys64, hash64, keystream64, mac64, xor_into
 
 MAGIC = b"BSRE"
 FORMAT_VERSION = 3

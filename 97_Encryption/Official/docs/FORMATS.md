@@ -1,12 +1,12 @@
 # BSR2 Wire Formats
 
-This document gives the exact byte layout of every format produced by release `0.4.1-alpha`. Unless stated otherwise, integers are unsigned big-endian. `frame(x)` means `u64(len(x)) || x`. Each BSR2-S64 call names its domain string in quotes.
+This document gives the exact byte layout of every format produced by release `0.5.0-alpha`. Unless stated otherwise, integers are unsigned big-endian. `frame(x)` means `u64(len(x)) || x`. Each BSR2-S64 call names its domain string in quotes.
 
 Every format here is research material and has not been independently reviewed.
 
 ---
 
-## 1. BSR2-S64 sponge (`brisart_security_sponge.py`)
+## 1. BSR2-S64 sponge (`brisart_security/sponge.py`)
 
 | Property | Value |
 |---|---|
@@ -29,7 +29,7 @@ derive_keys64(k, D, ...) = mac64(k, D, ..., count·size) split into count keys
 
 ---
 
-## 2. Sealed message v3: `BSR2-S64-SIV` (`brisart_security_aead.py`)
+## 2. Sealed message v3: `BSR2-S64-SIV` (`brisart_security/aead.py`)
 
 ```text
 offset  size  field
@@ -74,7 +74,7 @@ The checksum detects transport damage. It is not a security mechanism.
 
 ---
 
-## 3. Stream v1: `BSR-STREAM-1` (`brisart_security_stream.py`)
+## 3. Stream v1: `BSR-STREAM-1` (`brisart_security/stream.py`)
 
 ```text
 header (108 bytes)
@@ -102,17 +102,21 @@ C_i              = P_i XOR keystream64(enc, tag_i | u64(i) | final_i, len(P_i), 
 
 The reader looks one record ahead to decide `final_i`. Because the final flag is authenticated, cutting the stream at a chunk boundary fails, and so does any byte after the final record.
 
-### CLI password files
+### Password-protected streams
 
 ```text
 "BSRPW001" | BSR2-MHF-1 parameter block (73 bytes) | BSR-STREAM-1 stream
 ```
 
-The stream's associated data is `"BSRPW001" | parameter block`, so editing the parameters (for example, downgrading the memory size) fails authentication.
+The stream's associated data is `"BSRPW001" | parameter block`, so editing the parameters (for example, downgrading the memory size) fails authentication. `encrypt_password_stream`, `read_password_header`, and `decrypt_password_stream` in `brisart_security/stream.py` write and read it; before 0.5.0 only `cli.py` could. The byte layout is unchanged.
+
+### Encrypted files (`.bsrs`)
+
+An encrypted file is one of the two streams above, alone in a file: a BSR-STREAM-1 stream (key file) or a password-protected stream (password). Both are bound to the context `"bsr2-cli:file"` (`FILE_CONTEXT` in `brisart_security/stream.py`). The name comes from the command line, which made these files before 0.5.0; it stays, because a file decrypts only under the context it was encrypted with. A reader tells the two apart by the first eight bytes: `"BSRPW001"` means a password, anything else a key. `encrypt_file` and `decrypt_file` write and read these files for both the command line and the window.
 
 ---
 
-## 4. BSR2-MHF-1 (`brisart_security_kdf.py`)
+## 4. BSR2-MHF-1 (`brisart_security/kdf.py`)
 
 Parameter block (73 bytes):
 
@@ -138,7 +142,7 @@ key  = S64("BSR2/v3/mhf/final").absorb(frame(X) | frame(pw) | frame(salt)).squee
 
 ---
 
-## 5. Recovery record: `BSRR-1` (`brisart_security_recovery.py`)
+## 5. Recovery record: `BSRR-1` (`brisart_security/recovery.py`)
 
 ```text
 0    8   magic "BSRR\x00\x01\r\n"
@@ -158,7 +162,7 @@ Data chunk `i` belongs to parity group `i mod P`. Each parity block is the XOR o
 
 ---
 
-## 6. Brisart Secure Archive v1 (`brisart_security_archive.py`)
+## 6. Brisart Secure Archive v1 (`brisart_security/archive.py`)
 
 ```text
 preamble (137 bytes)
@@ -232,7 +236,7 @@ Each volume file is named `<archive>.NNN`:
 
 ---
 
-## 7. Key file: `BSR2-KEYFILE` v1 (`brisart_security_keys.py`)
+## 7. Key file: `BSR2-KEYFILE` v1 (`brisart_security/keys.py`)
 
 ```json
 {
@@ -256,11 +260,11 @@ The file is created with mode `0600` and is never silently overwritten.
 
 ## 8. Legacy envelope v2: `BSR2-ARX-SPONGE-ETM`
 
-This format is unchanged. See `docs/DESIGN.md`, section "Legacy Envelope v2". The JSON field set is exactly `algorithm`, `version`, `salt`, `nonce`, `ciphertext`, and `tag`, with canonical lowercase hex.
+This format is unchanged. See `DESIGN.md`, section "Legacy Envelope v2". The JSON field set is exactly `algorithm`, `version`, `salt`, `nonce`, `ciphertext`, and `tag`, with canonical lowercase hex.
 
 ---
 
-## 9. Ed25519: `brisart_security_signature.py` (added in 0.4.1)
+## 9. Ed25519: `brisart_security/signature.py` (added in 0.4.1)
 
 This is a standard format, not a BSR2 format. There is no header, version field, or armor, and integers are little-endian, unlike sections 1 to 8. A caller defines its own container; Entitle's signed document, for example, is described in `98_Tooling/Entitle/entitle/signing.py`.
 
@@ -276,4 +280,4 @@ This is a standard format, not a BSR2 format. There is no header, version field,
 
 Verification accepts exactly one encoding of each valid signature: `y` must be below `p`, `S` must be below `L`, and the public key must not have small order (the last is stricter than the RFC).
 
-Known-answer evidence is RFC 8032 section 7.1 (TEST 1, TEST 2, TEST 3, and TEST SHA(abc)), embedded in `tests/test_brisart_security_signature.py`. These are published constants, so there is no generator and no frozen vector file for them.
+Known-answer evidence is RFC 8032 section 7.1 (TEST 1, TEST 2, TEST 3, and TEST SHA(abc)), embedded in `tests/test_signature.py`. These are published constants, so there is no generator and no frozen vector file for them.

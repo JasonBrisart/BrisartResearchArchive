@@ -13,17 +13,17 @@ Markdown, JSON and CSV reports with provenance.
 
 Communication / relationships
 -----------------------------
-Imports every brisart_security_* module it measures plus
-brisart_security_version.py for report provenance. Reads
+Imports every brisart_security module it measures plus
+version.py for report provenance. Reads
 research/research_test_config.json by default and writes to the configured
-output directory (``results/`` under the 97_Encryption root).
+output directory (``research/results/`` by default).
 Moved in 0.4.0 from tests/ to research/, which is where docs/TESTING.md and
 README.md always said it lived, and where its default configuration path
 already pointed.
 
 Settings / parameters
 ---------------------
-REPOSITORY_ROOT       97_Encryption root (parent of research/)
+REPOSITORY_ROOT       project folder that holds run.py (parent of research/)
 DEFAULT_CONFIG_PATH   research/research_test_config.json
 Config sections: hash, mac, stream, drbg, envelope, v3, performance.
 Status values: PASS, FAIL, ERROR, BENCHMARK (benchmarks excluded from counts).
@@ -71,15 +71,15 @@ DEFAULT_CONFIG_PATH = Path(__file__).resolve().with_name("research_test_config.j
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-import brisart_security_aead as aead_module  # noqa: E402
-from brisart_security_aead import BrisartSealError, HEADER_BYTES, seal, unseal  # noqa: E402
-from brisart_security_archive import ArchiveReader, build_archive  # noqa: E402
-from brisart_security_drbg import BrisartDRBG  # noqa: E402
-from brisart_security_envelope import BrisartEnvelopeError, decrypt, encrypt  # noqa: E402
-from brisart_security_primitives import keyed_mac, sponge_hash, stream_bytes  # noqa: E402
-from brisart_security_sponge import keystream64  # noqa: E402
-from brisart_security_stream import decrypt_bytes, encrypt_bytes  # noqa: E402
-from brisart_security_version import PROJECT_RELEASE, RELEASE_NAME  # noqa: E402
+from brisart_security import aead as aead_module  # noqa: E402
+from brisart_security.aead import BrisartSealError, HEADER_BYTES, seal, unseal  # noqa: E402
+from brisart_security.archive import ArchiveReader, build_archive  # noqa: E402
+from brisart_security.drbg import BrisartDRBG  # noqa: E402
+from brisart_security.envelope import BrisartEnvelopeError, decrypt, encrypt  # noqa: E402
+from brisart_security.primitives import keyed_mac, sponge_hash, stream_bytes  # noqa: E402
+from brisart_security.sponge import keystream64  # noqa: E402
+from brisart_security.stream import decrypt_bytes, encrypt_bytes  # noqa: E402
+from version import PROJECT_RELEASE, RELEASE_NAME  # noqa: E402
 
 
 @dataclass

@@ -1,5 +1,5 @@
 """
-File: brisart_security_stream.py
+File: brisart_security/stream.py
 
 Purpose
 -------
@@ -7,7 +7,11 @@ BSR-STREAM-1: chunked authenticated encryption for inputs of any size, built on
 BSR2-S64. Each chunk is sealed SIV-style with its index and a final-chunk flag
 bound into the tag, so reordering, dropping, duplicating, truncating, or
 extending chunks is detected (the STREAM construction pattern). Archive
-entries and the CLI ``encrypt``/``decrypt`` commands use this format.
+entries and encrypted files (.bsrs) use this format. A password-protected
+stream is the same stream behind a header that carries the BSR2-MHF-1
+parameters its key was derived with. ``encrypt_file`` and ``decrypt_file``
+turn a file into an encrypted file and back, with a key or a password; the
+command line and the window both call them, so both make the same files.
 
 Wire format::
 
@@ -18,18 +22,27 @@ Wire format::
     tag_i   = mac64(mac, "BSR2/v3/stream/chunk", u64(i)|final, header_tag, p_i)
     c_i     = p_i XOR keystream64(enc, tag_i | u64(i) | final)
 
+    password stream = "BSRPW001" | BSR2-MHF-1 parameter block (73 bytes) | stream
+                      (the stream's associated data is "BSRPW001" | block)
+
 Communication / relationships
 -----------------------------
-Imports brisart_security_sponge.py, brisart_security_primitives.py
-(``constant_time_equal``), and brisart_security_entropy.py. Used by
-brisart_security_archive.py and brisart_security_cli.py; covered by
-tests/test_stream_v3.py.
+Imports brisart_security/sponge.py, brisart_security/primitives.py
+(``constant_time_equal``), brisart_security/entropy.py, brisart_security/kdf.py
+(password streams), and brisart_security/atomic_file.py (encrypted files are
+written completely or not at all). Used by brisart_security/archive.py, cli.py
+(``encrypt``/``decrypt``), and gui/actions.py (Encrypt Files, Decrypt Files);
+covered by tests/test_stream_v3.py.
 
 Settings / parameters
 ---------------------
 DEFAULT_CHUNK_SIZE 65,536; MIN_CHUNK_SIZE 64; MAX_CHUNK_SIZE 16 MiB
 MAX_CHUNKS 2**40; HEADER_BYTES 108; TAG_BYTES 32
 MAX_CONTEXT_BYTES 4096; MAX_ASSOCIATED_DATA_BYTES 1 MiB
+PASSWORD_MAGIC b"BSRPW001"; ``read_password_header`` refuses parameters above
+``max_memory_blocks`` (default kdf.MAX_MEMORY_BLOCKS) before deriving anything.
+FILE_CONTEXT "bsr2-cli:file": the context of every encrypted file; fixed, since
+a file only decrypts under the context it was encrypted with.
 
 Edge cases
 ----------
@@ -39,18 +52,26 @@ Edge cases
   the tag makes a cut at a chunk boundary fail authentication.
 * ``decrypt_stream`` rejects a header chunk size above ``max_chunk_size`` before
   allocating anything, and rejects any byte after the final chunk.
+* A password stream binds its header as associated data, so editing the
+  parameters (downgrading the memory size, say) fails authentication. A stream
+  without the header is left where it started by ``read_password_header``.
+  Before 0.5.0 this format was written and read only inside cli.py.
+* ``decrypt_file`` reads the file's first bytes to decide between password and
+  key, and refuses with a message that names the one that is missing, before
+  deriving anything or creating the output. ``encrypt_file`` needs exactly one
+  of the two.
 
 Known limitations
 -----------------
 * ``decrypt_stream`` writes each chunk as soon as that chunk verifies. A
   truncated stream is reported at the end, after earlier chunks were written.
   Callers that need all-or-nothing output must write to a temporary file and
-  rename on success (the CLI does this).
+  rename on success; ``encrypt_file`` and ``decrypt_file`` do.
 * Unanalysed construction; research use only.
 
 Examples
 --------
->>> from brisart_security_stream import encrypt_bytes, decrypt_bytes
+>>> from brisart_security.stream import encrypt_bytes, decrypt_bytes
 >>> key = bytes(range(32))
 >>> blob = encrypt_bytes(key, b"x" * 1000, context="file:demo", chunk_size=256)
 >>> decrypt_bytes(key, blob, context="file:demo")[:3]
@@ -58,9 +79,11 @@ b'xxx'
 """
 import io
 
-from brisart_security_entropy import BrisartEntropyError, system_entropy
-from brisart_security_primitives import constant_time_equal
-from brisart_security_sponge import derive_keys64, keystream64, mac64, xor_into
+from brisart_security.atomic_file import atomic_writer
+from brisart_security.entropy import BrisartEntropyError, system_entropy
+from brisart_security.kdf import ENCODED_PARAMS_BYTES, MAX_MEMORY_BLOCKS, BrisartKdfError, KdfParams, derive_key, new_params
+from brisart_security.primitives import constant_time_equal
+from brisart_security.sponge import derive_keys64, keystream64, mac64, xor_into
 
 MAGIC = b"BSRS"
 FORMAT_VERSION = 1
@@ -76,6 +99,11 @@ MIN_KEY_BYTES = 32
 MAX_KEY_BYTES = 1024
 MAX_CONTEXT_BYTES = 4096
 MAX_ASSOCIATED_DATA_BYTES = 1024 * 1024
+PASSWORD_MAGIC = b"BSRPW001"
+# The context every encrypted file (.bsrs) is bound to. The name comes from the
+# command line, which owned file encryption before 0.5.0; changing it would make
+# every existing file unreadable.
+FILE_CONTEXT = "bsr2-cli:file"
 
 
 class BrisartStreamError(Exception):
@@ -274,3 +302,135 @@ def decrypt_bytes(key: bytes, blob: bytes, *, context: str, associated_data: byt
     output = io.BytesIO()
     decrypt_stream(key, source, output, context=context, associated_data=associated_data, max_plaintext_bytes=max_plaintext_bytes)
     return output.getvalue()
+
+
+# ---------------------------------------------------------------------------
+# Password-protected streams: "BSRPW001" | BSR2-MHF-1 parameter block | stream
+# ---------------------------------------------------------------------------
+
+def _password_header(params: KdfParams) -> bytes:
+    return PASSWORD_MAGIC + params.encode()
+
+
+def encrypt_password_stream(
+    password,
+    source,
+    destination,
+    *,
+    params: KdfParams,
+    context: str,
+    chunk_size: int = DEFAULT_CHUNK_SIZE,
+) -> int:
+    """Encrypt ``source`` under a key derived from ``password`` with ``params``.
+
+    Writes the password header and then a BSR-STREAM-1 stream whose associated
+    data is that header. Returns the number of plaintext bytes.
+    """
+    if not isinstance(params, KdfParams):
+        raise BrisartStreamError("params must be a KdfParams instance")
+    header = _password_header(params)
+    key = derive_key(password, params)
+    destination.write(header)
+    return encrypt_stream(key, source, destination, context=context, associated_data=header, chunk_size=chunk_size)
+
+
+def read_password_header(source, *, max_memory_blocks: int = MAX_MEMORY_BLOCKS) -> KdfParams | None:
+    """Return the KDF parameters of a password-protected stream, or None.
+
+    When ``source`` starts with a password header, the header is consumed and
+    its parameters returned (refused if they ask for more than
+    ``max_memory_blocks``). Otherwise ``source`` is moved back to where it
+    started, ready for ``decrypt_stream``; it must then be seekable.
+    """
+    start = source.tell()
+    head = _read_exact(source, len(PASSWORD_MAGIC))
+    if head != PASSWORD_MAGIC:
+        source.seek(start)
+        return None
+    block = _read_exact(source, ENCODED_PARAMS_BYTES)
+    try:
+        return KdfParams.decode(block, max_memory_blocks=max_memory_blocks)
+    except BrisartKdfError as exc:
+        raise BrisartStreamError(f"password header is invalid: {exc}") from exc
+
+
+def decrypt_password_stream(
+    password,
+    params: KdfParams,
+    source,
+    destination,
+    *,
+    context: str,
+    max_memory_blocks: int = MAX_MEMORY_BLOCKS,
+) -> int:
+    """Decrypt the stream that follows a header read by ``read_password_header``."""
+    key = derive_key(password, params, max_memory_blocks=max_memory_blocks)
+    return decrypt_stream(key, source, destination, context=context, associated_data=_password_header(params))
+
+
+# ---------------------------------------------------------------------------
+# Encrypted files (.bsrs): a stream or a password stream in a file of its own
+# ---------------------------------------------------------------------------
+
+def file_needs_password(path) -> bool:
+    """True when the encrypted file at ``path`` is password protected, False for a key-file one."""
+    with open(path, "rb") as handle:
+        return handle.read(len(PASSWORD_MAGIC)) == PASSWORD_MAGIC
+
+
+def encrypt_file(
+    input_path,
+    output_path,
+    *,
+    key: bytes | None = None,
+    password=None,
+    params: KdfParams | None = None,
+    context: str = FILE_CONTEXT,
+    chunk_size: int = DEFAULT_CHUNK_SIZE,
+    overwrite: bool = False,
+) -> int:
+    """Encrypt the file at ``input_path`` into ``output_path`` with a key or a password.
+
+    Exactly one of ``key`` and ``password`` is given; a password uses ``params``
+    (default: kdf.new_params()). The output is written completely or not at
+    all. Returns the number of plaintext bytes.
+    """
+    if (key is None) == (password is None):
+        raise BrisartStreamError("give exactly one of a key and a password")
+    with open(input_path, "rb") as source, atomic_writer(output_path, overwrite=overwrite, refusal=BrisartStreamError) as destination:
+        if key is not None:
+            return encrypt_stream(key, source, destination, context=context, chunk_size=chunk_size)
+        return encrypt_password_stream(
+            password, source, destination, params=params or new_params(), context=context, chunk_size=chunk_size,
+        )
+
+
+def decrypt_file(
+    input_path,
+    output_path,
+    *,
+    key: bytes | None = None,
+    password=None,
+    context: str = FILE_CONTEXT,
+    max_memory_blocks: int = MAX_MEMORY_BLOCKS,
+    overwrite: bool = False,
+) -> int:
+    """Decrypt the file at ``input_path`` into ``output_path``.
+
+    The file says whether it needs a password or a key; the matching one of
+    ``key`` and ``password`` must be given (passing both is allowed). Nothing
+    is written unless the whole file authenticates. Returns the number of
+    plaintext bytes.
+    """
+    with open(input_path, "rb") as source:
+        params = read_password_header(source, max_memory_blocks=max_memory_blocks)
+        if params is not None and password is None:
+            raise BrisartStreamError("this file is password protected: give its password")
+        if params is None and key is None:
+            raise BrisartStreamError("this file was encrypted with a key file: give that key")
+        with atomic_writer(output_path, overwrite=overwrite, refusal=BrisartStreamError) as destination:
+            if params is not None:
+                return decrypt_password_stream(
+                    password, params, source, destination, context=context, max_memory_blocks=max_memory_blocks,
+                )
+            return decrypt_stream(key, source, destination, context=context)

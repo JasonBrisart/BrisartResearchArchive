@@ -3,7 +3,7 @@ File: tests/test_entropy_hardening.py
 
 Purpose
 -------
-Verify the operating-system entropy boundary (brisart_security_entropy.py) and
+Verify the operating-system entropy boundary (brisart_security/entropy.py) and
 the Alpha 3 restart mitigation in the legacy v2 envelope: identical DRBG
 restarts no longer repeat envelopes, the known-plaintext XOR recovery fails,
 entropy failures stop encryption, and the health checks reject stuck sources.
@@ -12,8 +12,8 @@ fork handling of the previous-sample memory.
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_entropy.py, brisart_security_envelope.py and
-brisart_security_drbg.py; patches ``secrets.token_bytes``, ``os.getpid`` and
+Imports brisart_security/entropy.py, brisart_security/envelope.py and
+brisart_security/drbg.py; patches ``secrets.token_bytes``, ``os.getpid`` and
 ``envelope_module.system_entropy`` to simulate failures.
 
 Settings / parameters
@@ -34,16 +34,16 @@ operating-system generator.
 
 Examples
 --------
-    python -m unittest -v tests.test_entropy_hardening
+    python -m unittest discover -s tests -p test_entropy_hardening.py -v
 """
 import unittest
 from unittest.mock import patch
 
-import brisart_security_entropy as entropy_module
-import brisart_security_envelope as envelope_module
-from brisart_security_drbg import BrisartDRBG
-from brisart_security_entropy import BrisartEntropyError, system_entropy
-from brisart_security_envelope import BrisartEnvelopeError, decrypt, encrypt
+from brisart_security import entropy as entropy_module
+from brisart_security import envelope as envelope_module
+from brisart_security.drbg import BrisartDRBG
+from brisart_security.entropy import BrisartEntropyError, system_entropy
+from brisart_security.envelope import BrisartEnvelopeError, decrypt, encrypt
 
 
 class EntropyHardeningTests(unittest.TestCase):

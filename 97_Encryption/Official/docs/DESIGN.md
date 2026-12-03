@@ -1,6 +1,6 @@
 # BSR2 Design Notes
 
-Release: `0.4.1-alpha` (BSR2 Alpha 4)
+Release: `0.5.0-alpha` (BSR2 Alpha 4)
 
 This document explains what each construction does and why it was designed that way. Byte layouts are in [`FORMATS.md`](FORMATS.md). Nothing here is a security proof, a standard, or a recommendation for production use.
 
@@ -9,7 +9,8 @@ This document explains what each construction does and why it was designed that 
 ## 1. Layering
 
 ```text
-Layer 4  Applications   archive.py, keys.py, cli.py
+Front ends              cli.py (command line), gui/ (window); neither is imported by the library
+Layer 4  Applications   archive.py, keys.py, stream.py's encrypted files; atomic_file.py writes every output
 Layer 3  Formats        aead.py (sealed v3), stream.py, kdf.py, recovery.py, envelope.py (legacy v2)
 Layer 2  Modes          sponge.py (BSR2-S64)                 drbg.py (legacy rate-32 DRBG)
 Layer 1  Core           primitives.py (permutation + legacy rate-32 modes)
@@ -60,7 +61,7 @@ These modes stay because v2 envelopes and the DRBG depend on them. New work shou
 - `keystream64`: absorb key and nonce, then squeeze.
 - `derive_keys64`: a single `mac64` call, split into independent keys.
 
-**Rationale and risk.** A 512-bit capacity gives a generic bound of about 2^256 for an ideal permutation. Whether the BSR2 permutation behaves like an ideal permutation in this mode has **not** been analysed. `docs/CRYPTANALYSIS.md` covers the permutation and the rate-32 modes only.
+**Rationale and risk.** A 512-bit capacity gives a generic bound of about 2^256 for an ideal permutation. Whether the BSR2 permutation behaves like an ideal permutation in this mode has **not** been analysed. The first-pass empirical analysis (`CRYPTANALYSIS.md`, not part of this folder) covers the permutation and the rate-32 modes only.
 
 ---
 
@@ -141,7 +142,7 @@ Interleaving lets a contiguous burst of up to `P` damaged chunks be repaired. Re
 - Permission bits are limited to 0644/0755.
 - Decompression is bounded by the authenticated size plus one byte.
 
-**Not provided:** public-key signatures in the archive (SQX had them; the archive is shared-key only and does not use `brisart_security_signature.py`), encrypted recovery records, append/update of existing archives, or streaming (out-of-core) processing.
+**Not provided:** public-key signatures in the archive (SQX had them; the archive is shared-key only and does not use `brisart_security/signature.py`), encrypted recovery records, append/update of existing archives, or streaming (out-of-core) processing.
 
 ---
 
@@ -153,7 +154,7 @@ This format is unchanged from Alpha 3. Salt and nonce are each a DRBG contributi
 
 ## 11. Randomness
 
-`brisart_security_entropy.system_entropy` is the only non-deterministic source. In 0.4.0 it:
+`brisart_security.entropy.system_entropy` is the only non-deterministic source. In 0.4.0 it:
 
 - Always draws at least 32 bytes and runs its health checks on the full draw. Previously a 1-byte request failed 1 time in 256 because a zero byte was treated as an all-zero sample.
 - Rejects all-zero samples, constant samples, and immediate repeats.
@@ -169,14 +170,14 @@ This format is unchanged from Alpha 3. Salt and nonce are each a DRBG contributi
 
 ## 12. Ed25519 Signatures (standalone, not BSR2)
 
-`brisart_security_signature.py` (added in 0.4.1) is the one public-key primitive in the project.
+`brisart_security/signature.py` (added in 0.4.1) is the one public-key primitive in the project.
 
 **Design choices**
 
 - **Standard, not custom.** It implements Ed25519 (PureEdDSA over edwards25519 with SHA-512) exactly as RFC 8032 specifies, so keys and signatures interoperate with other implementations. BSR2 is deliberately not used: the value of a signature scheme is that others can check it, and an unreviewed construction cannot offer that.
-- **Deterministic signing.** The nonce is derived from the seed and the message (RFC 8032 section 5.1.6), so signing needs no randomness and a weak generator cannot leak the key. Only key generation uses entropy, and it takes it from `brisart_security_entropy.system_entropy` like every other module (section 11).
+- **Deterministic signing.** The nonce is derived from the seed and the message (RFC 8032 section 5.1.6), so signing needs no randomness and a weak generator cannot leak the key. Only key generation uses entropy, and it takes it from `brisart_security.entropy.system_entropy` like every other module (section 11).
 - **Strict verification.** `verify` refuses non-canonical point encodings, an S not below the group order (so each signature has exactly one valid encoding), and public keys of small order, and it returns `False` instead of raising for malformed input. Small-order keys are allowed by the RFC but let anyone compute a signature for any message, so a mistaken key file would otherwise trust everybody.
-- **Minimal dependencies.** `hashlib` and `brisart_security_entropy.py`; nothing from the BSR2 permutation.
+- **Minimal dependencies.** `hashlib` and `brisart_security/entropy.py`; nothing from the BSR2 permutation.
 
 **Not provided:** constant-time arithmetic, Ed25519ctx or Ed25519ph, batch verification, key files, password protection, a command-line interface, and any use inside the sealed, stream, or archive formats.
 

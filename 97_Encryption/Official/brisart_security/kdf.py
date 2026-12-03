@@ -1,11 +1,11 @@
 """
-File: brisart_security_kdf.py
+File: brisart_security/kdf.py
 
 Purpose
 -------
 BSR2-MHF-1, the memory-hard password key-derivation function introduced in
 release 0.4.0. It closes the "not memory-hard" limitation of the legacy
-iterated KDF (``derive_password_key`` in brisart_security_primitives.py) with a
+iterated KDF (``derive_password_key`` in brisart_security/primitives.py) with a
 scrypt-ROMix-style fill-then-mix over 128-byte blocks, using the BSR2
 permutation reduced to 8 rounds as the block function, plus a write-back so
 each pass mutates the table it reads.
@@ -20,9 +20,9 @@ Algorithm::
 
 Communication / relationships
 -----------------------------
-Imports ``permute_unchecked`` from brisart_security_primitives.py and
-``Sponge64`` from brisart_security_sponge.py. Used by
-brisart_security_archive.py (password-protected archives), the CLI
+Imports ``permute_unchecked`` from brisart_security/primitives.py and
+``Sponge64`` from brisart_security/sponge.py. Used by
+brisart_security/archive.py (password-protected archives), the CLI
 (``--password`` paths and ``kdf-bench``), and tests/test_kdf_mhf.py.
 ``KdfParams`` is the serialisable parameter record stored in archive headers.
 
@@ -57,7 +57,7 @@ Known limitations
 
 Examples
 --------
->>> from brisart_security_kdf import KdfParams, derive_key
+>>> from brisart_security.kdf import KdfParams, derive_key
 >>> params = KdfParams(memory_blocks=64, passes=1, salt=bytes(32))
 >>> len(derive_key("correct horse", params))
 32
@@ -65,8 +65,8 @@ Examples
 import unicodedata
 from dataclasses import dataclass
 
-from brisart_security_primitives import MASK64, permute_unchecked
-from brisart_security_sponge import Sponge64
+from brisart_security.primitives import MASK64, permute_unchecked
+from brisart_security.sponge import Sponge64
 
 KDF_NAME = "BSR2-MHF-1"
 KDF_ID = 1
@@ -214,7 +214,7 @@ def derive_key(
 def new_params(memory_blocks: int = DEFAULT_MEMORY_BLOCKS, passes: int = DEFAULT_PASSES, salt: bytes | None = None) -> KdfParams:
     """Create parameters with a fresh 32-byte operating-system salt."""
     if salt is None:
-        from brisart_security_entropy import system_entropy
+        from brisart_security.entropy import system_entropy
 
         salt = system_entropy(SALT_BYTES)
     params = KdfParams(memory_blocks=memory_blocks, passes=passes, salt=salt)

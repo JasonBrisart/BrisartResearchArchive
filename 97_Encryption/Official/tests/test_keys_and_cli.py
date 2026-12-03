@@ -3,15 +3,15 @@ File: tests/test_keys_and_cli.py
 
 Purpose
 -------
-Tests for key files (brisart_security_keys.py) and the command-line front end
-(brisart_security_cli.py): key generation and integrity checks, owner-only
+Tests for key files (brisart_security/keys.py) and the command-line front end
+(cli.py): key generation and integrity checks, owner-only
 permissions, every CLI command end to end in a temporary folder, password
 mode through ``--password-env``, atomic outputs that never appear on failure,
 overwrite refusal, and exit codes.
 
 Communication / relationships
 -----------------------------
-Calls ``brisart_security_cli.main(argv)`` in-process; stdout/stderr are
+Calls ``cli.main(argv)`` in-process; stdout/stderr are
 captured with ``contextlib.redirect_stdout``/``redirect_stderr``.
 
 Settings / parameters
@@ -30,7 +30,7 @@ Known limitations
 
 Examples
 --------
-    python -m unittest -v tests.test_keys_and_cli
+    python -m unittest discover -s tests -p test_keys_and_cli.py -v
 """
 import contextlib
 import io
@@ -40,8 +40,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import brisart_security_cli as cli
-from brisart_security_keys import (
+import cli
+from brisart_security.keys import (
     BrisartKeyError,
     fingerprint,
     generate_key,
@@ -71,6 +71,33 @@ class KeyFileTests(unittest.TestCase):
                 self.assertEqual(os.stat(path).st_mode & 0o777, 0o600)
             with self.assertRaises(BrisartKeyError):
                 save_keyfile(path, key)
+
+    def test_a_failed_overwrite_keeps_the_old_key(self) -> None:
+        # Regression (0.5.0): overwrite=True truncated the existing key file before
+        # writing, so a failed write (disk full) destroyed the old key.
+        class FailingHandle(io.BytesIO):
+            def write(self, data):
+                raise OSError(28, "No space left on device")
+
+        def failing_fdopen(fd, *args, **kwargs):
+            os.close(fd)
+            return FailingHandle()
+
+        with tempfile.TemporaryDirectory() as root:
+            path = os.path.join(root, "k.key")
+            old = generate_key()
+            save_keyfile(path, old)
+            with patch("brisart_security.atomic_file.os.fdopen", failing_fdopen), self.assertRaises(OSError):
+                save_keyfile(path, generate_key(), overwrite=True)
+            self.assertEqual(load_keyfile(path), old)
+            self.assertEqual(os.listdir(root), ["k.key"], "no partial file is left behind")
+            with patch("brisart_security.atomic_file.os.fdopen", failing_fdopen), self.assertRaises(OSError):
+                save_keyfile(os.path.join(root, "new.key"), generate_key())
+            self.assertEqual(os.listdir(root), ["k.key"], "a failed new key file is removed")
+            new = generate_key()
+            save_keyfile(path, new, overwrite=True)
+            self.assertEqual(load_keyfile(path), new)
+            self.assertEqual(os.listdir(root), ["k.key"])
 
     def test_edited_files_are_rejected(self) -> None:
         document = json.loads(serialize_keyfile(generate_key(), label="lab"))
@@ -158,6 +185,37 @@ class CliTests(unittest.TestCase):
         with open(self.p("s.txt"), "rb") as handle:
             self.assertTrue(handle.read().startswith(b"-----BEGIN BSR2 SEALED MESSAGE-----"))
         self.assertEqual(run("unseal", self.p("s.txt"), self.p("s.out"), "--key-file", self.key)[0], 0)
+
+    def test_unseal_reads_armor_saved_again_by_an_editor(self) -> None:
+        # Regression (0.5.0): a byte-order mark or a leading blank line made armored
+        # text look binary, and non-ASCII armor crashed with a traceback.
+        source = os.path.join(self.src, "notes.txt")
+        self.assertEqual(run("seal", source, self.p("s.txt"), "--key-file", self.key, "--armor")[0], 0)
+        with open(self.p("s.txt"), "rb") as handle:
+            armored = handle.read()
+        for index, prefix in enumerate((b"\xef\xbb\xbf", b"\r\n\r\n", b"\xef\xbb\xbf  \n")):
+            with open(self.p(f"e{index}.txt"), "wb") as handle:
+                handle.write(prefix + armored.replace(b"\n", b"\r\n"))
+            code, _, err = run("unseal", self.p(f"e{index}.txt"), self.p(f"e{index}.out"), "--key-file", self.key)
+            self.assertEqual(code, 0, err)
+            with open(self.p(f"e{index}.out"), "rb") as handle, open(source, "rb") as original:
+                self.assertEqual(handle.read(), original.read())
+        with open(self.p("bad.txt"), "wb") as handle:
+            handle.write(b"-----BEGIN BSR2 SEALED MESSAGE-----\n\xff\xfe\n")
+        code, _, err = run("unseal", self.p("bad.txt"), self.p("bad.out"), "--key-file", self.key)
+        self.assertEqual(code, 1)
+        self.assertIn("not ASCII", err)
+        self.assertFalse(os.path.exists(self.p("bad.out")))
+
+    def test_sponge_errors_are_reported_not_raised(self) -> None:
+        # Regression (0.5.0): `hash --length 0` escaped as a BrisartPrimitiveError traceback.
+        source = os.path.join(self.src, "notes.txt")
+        for length in ("0", "-1", "1025"):
+            with self.assertRaises(SystemExit) as captured, contextlib.redirect_stderr(io.StringIO()):
+                cli.main(["hash", source, "--length", length])
+            self.assertEqual(captured.exception.code, 2, length)
+        code, out, _ = run("hash", source, "--length", "1024")
+        self.assertEqual((code, len(out.split()[0])), (0, 2048))
 
     def test_archive_commands(self) -> None:
         archive = self.p("a.bsa")

@@ -3,14 +3,14 @@ File: tests/test_kdf_mhf.py
 
 Purpose
 -------
-Tests for BSR2-MHF-1 (brisart_security_kdf.py): determinism; sensitivity to
+Tests for BSR2-MHF-1 (brisart_security/kdf.py): determinism; sensitivity to
 password, salt, memory, passes and output length; Unicode NFC normalisation;
 parameter validation and the fixed 73-byte encoding; and the decode-time
 ceilings that stop hostile headers from forcing huge work.
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_kdf.py only.
+Imports brisart_security/kdf.py only.
 
 Settings / parameters
 ---------------------
@@ -27,11 +27,11 @@ Does not measure memory-hardness or time-memory trade-off resistance.
 
 Examples
 --------
-    python -m unittest -v tests.test_kdf_mhf
+    python -m unittest discover -s tests -p test_kdf_mhf.py -v
 """
 import unittest
 
-from brisart_security_kdf import MAX_PASSWORD_BYTES, BrisartKdfError, KdfParams, derive_key, new_params
+from brisart_security.kdf import MAX_PASSWORD_BYTES, BrisartKdfError, KdfParams, derive_key, new_params
 
 SALT = bytes(range(32))
 

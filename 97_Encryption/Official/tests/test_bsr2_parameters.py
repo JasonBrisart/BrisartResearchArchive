@@ -3,15 +3,16 @@ File: tests/test_bsr2_parameters.py
 
 Purpose
 -------
-Prove that the fixed parameters embedded in brisart_security_primitives.py are
+Prove that the fixed parameters embedded in brisart_security/primitives.py are
 exactly what tools/generate_bsr2_parameters.py derives from the public seed,
 and that their shapes (counts, uniqueness, rotation bounds, permutation) hold.
 
 Communication / relationships
 -----------------------------
-Imports the parameter tables from brisart_security_primitives.py and
+Imports the parameter tables from brisart_security/primitives.py and
 ``PARAMETER_SEED``/``generate_parameters`` from tools/generate_bsr2_parameters.py
-(run from the 97_Encryption root so ``tools`` resolves as a namespace package).
+(loaded by its path, so no other installed module called ``tools`` can stand in
+for it).
 
 Settings / parameters
 ---------------------
@@ -28,11 +29,13 @@ Consistency only. Nothing here measures cryptographic quality.
 
 Examples
 --------
-    python -m unittest -v tests.test_bsr2_parameters
+    python -m unittest discover -s tests -p test_bsr2_parameters.py -v
 """
+import importlib.util
 import unittest
+from pathlib import Path
 
-from brisart_security_primitives import (
+from brisart_security.primitives import (
     BSR2_PARAMETER_SEED,
     INITIAL_STATE_CONSTANT,
     LANE_INDEX_CONSTANT,
@@ -41,7 +44,13 @@ from brisart_security_primitives import (
     ROUND_INDEX_CONSTANT,
     WORD_PERMUTATION,
 )
-from tools.generate_bsr2_parameters import PARAMETER_SEED, generate_parameters
+
+_GENERATOR_PATH = Path(__file__).resolve().parents[1] / "tools" / "generate_bsr2_parameters.py"
+_SPEC = importlib.util.spec_from_file_location("generate_bsr2_parameters", _GENERATOR_PATH)
+_GENERATOR = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(_GENERATOR)
+PARAMETER_SEED = _GENERATOR.PARAMETER_SEED
+generate_parameters = _GENERATOR.generate_parameters
 
 
 class BSR2ParameterTests(unittest.TestCase):

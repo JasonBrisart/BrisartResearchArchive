@@ -1,5 +1,5 @@
 """
-File: brisart_security_entropy.py
+File: brisart_security/entropy.py
 
 Purpose
 -------
@@ -12,10 +12,10 @@ message, stream, archive, and key-generation layers.
 Communication / relationships
 -----------------------------
 Imports ``os``, ``secrets``, ``threading`` (standard library only). Imported by
-brisart_security_envelope.py (legacy v2 salt/nonce diversification),
-brisart_security_drbg.py (``BrisartDRBG.from_system_entropy``),
-brisart_security_aead.py, brisart_security_stream.py,
-brisart_security_archive.py, and brisart_security_keys.py.
+brisart_security/envelope.py (legacy v2 salt/nonce diversification),
+brisart_security/drbg.py (``BrisartDRBG.from_system_entropy``),
+brisart_security/aead.py, brisart_security/stream.py,
+brisart_security/archive.py, and brisart_security/keys.py.
 
 Settings / parameters
 ---------------------
@@ -44,7 +44,7 @@ any process-local code.
 
 Examples
 --------
->>> from brisart_security_entropy import system_entropy
+>>> from brisart_security.entropy import system_entropy
 >>> len(system_entropy(32))
 32
 """

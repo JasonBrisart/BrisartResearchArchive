@@ -1,21 +1,24 @@
 """
-File: brisart_security_cli.py
+File: cli.py
 
 Purpose
 -------
 Command-line front end for the Brisart Research Archive 97_Encryption toolkit.
-One entry point (``python brisart_security_cli.py <command>``) exposes key
+One entry point (``python run.py <command>``) exposes key
 management, file encryption, sealed messages, hashing, the Brisart Secure
 Archive (create, list, test, extract, repair, external recovery records,
 split, join), a KDF benchmark, and a fast end-to-end self-test.
 
 Communication / relationships
 -----------------------------
-Thin layer over brisart_security_keys.py, brisart_security_stream.py,
-brisart_security_aead.py, brisart_security_kdf.py,
-brisart_security_archive.py, brisart_security_sponge.py and
-brisart_security_version.py. ``main(argv)`` is importable so
-tests/test_keys_and_cli.py can drive it in-process.
+Started by run.py, which puts this folder on ``sys.path`` and calls
+``main(argv)``. A thin layer over brisart_security/keys.py, stream.py
+(``encrypt_file``/``decrypt_file``, which the window's buttons also call, so
+both make the same files), aead.py, kdf.py, archive.py, sponge.py, primitives.py,
+and atomic_file.py (every output file), and version.py. It owns no file format:
+each format it reads or writes is defined in the library.
+``main(argv)`` is importable so tests/test_keys_and_cli.py drives it
+in-process; nothing in brisart_security imports this file.
 
 Settings / parameters
 ---------------------
@@ -24,33 +27,45 @@ Key source (exactly one per command that needs a key):
   --password-env NAME      read the password from an environment variable
   --password-prompt        prompt on the terminal (confirmation when creating)
 Passwords are never accepted as command-line arguments.
-DEFAULT_FILE_CONTEXT "bsr2-cli:file"; PASSWORD_FILE_MAGIC b"BSRPW001"
+``encrypt``/``decrypt`` default to stream.FILE_CONTEXT ("bsr2-cli:file"), the
+context every encrypted file is bound to.
+MAX_HASH_BYTES 1024: ``hash --length`` accepts 1 to 1024 digest bytes.
 --kdf-memory BLOCKS (power of two, default 8192 = 1 MiB) for new password data.
 
 Edge cases
 ----------
 * No command overwrites an existing output unless ``--overwrite`` is given.
-* ``decrypt`` and ``unseal`` write to a temporary file and only rename it into
-  place after the whole input authenticates.
-* Password-protected files bind their KDF parameter block as associated data,
-  so downgrading the parameters fails authentication.
+* Every output (encrypt, decrypt, seal, unseal, keygen, archive commands) is
+  written completely or not at all: decrypt and unseal publish nothing unless
+  the whole input authenticates. Before 0.5.0 the command line renamed its
+  outputs into place without flushing them to disk first, so a power loss
+  just after a command finished could leave an empty file under the final
+  name, which with ``--overwrite`` on the input itself lost the only copy.
+* Password-protected files (format in brisart_security/stream.py) bind their
+  KDF parameter block as associated data, so downgrading the parameters fails
+  authentication.
 * All failures print ``error: ...`` to stderr and exit with status 1; usage
-  errors exit with status 2.
+  errors exit with status 2. Before 0.5.0 an error raised by the sponge layer
+  (``hash --length 0``, for one) escaped as a Python traceback.
+* ``unseal`` treats a file as armored when, after an optional UTF-8 byte-order
+  mark and leading blank lines, it starts with ``-----BEGIN``; before 0.5.0 an
+  armored file saved again by Notepad was misread as binary and rejected, and
+  a non-ASCII armored file crashed with a traceback.
 
 Known limitations
 -----------------
-* Throughput is that of pure-Python BSR2 (tens of KiB/s); large files take
-  minutes.
+* Throughput is that of pure-Python BSR2 (about 40 to 45 KiB/s since 0.5.0);
+  large files take minutes.
 * ``--password-env`` exposes the password to anything that can read the
   process environment; prefer ``--password-prompt`` interactively.
 
 Examples
 --------
-    python brisart_security_cli.py keygen lab.key --label "lab key"
-    python brisart_security_cli.py encrypt notes.txt notes.bsrs --key-file lab.key
-    python brisart_security_cli.py archive create out.bsa docs/ --key-file lab.key --recovery 5
-    python brisart_security_cli.py archive extract out.bsa restored/ --key-file lab.key
-    python brisart_security_cli.py selftest
+    python run.py keygen lab.key --label "lab key"
+    python run.py encrypt notes.txt notes.bsrs --key-file lab.key
+    python run.py archive create out.bsa docs/ --key-file lab.key --recovery 5
+    python run.py archive extract out.bsa restored/ --key-file lab.key
+    python run.py selftest
 """
 import argparse
 import getpass
@@ -59,15 +74,23 @@ import os
 import sys
 import time
 
-import brisart_security_archive as archive
-from brisart_security_aead import BrisartSealError, armor, dearmor, inspect_sealed, seal, unseal
-from brisart_security_entropy import system_entropy
-from brisart_security_kdf import DEFAULT_MEMORY_BLOCKS, ENCODED_PARAMS_BYTES, BrisartKdfError, KdfParams, derive_key, new_params
-from brisart_security_keys import BrisartKeyError, fingerprint, generate_key, load_keyfile, permission_warning, save_keyfile
-from brisart_security_primitives import hex_encode
-from brisart_security_sponge import Sponge64
-from brisart_security_stream import BrisartStreamError, decrypt_stream, encrypt_stream
-from brisart_security_version import (
+from brisart_security import archive
+from brisart_security.aead import BrisartSealError, armor, dearmor, seal, unseal
+from brisart_security.atomic_file import atomic_writer
+from brisart_security.kdf import DEFAULT_MEMORY_BLOCKS, BrisartKdfError, KdfParams, derive_key, new_params
+from brisart_security.keys import BrisartKeyError, fingerprint, generate_key, load_keyfile, permission_warning, save_keyfile
+from brisart_security.primitives import BrisartPrimitiveError, hex_encode
+from brisart_security.sponge import Sponge64
+from brisart_security.stream import (
+    FILE_CONTEXT,
+    BrisartStreamError,
+    decrypt_file,
+    decrypt_stream,
+    encrypt_file,
+    encrypt_stream,
+    file_needs_password,
+)
+from version import (
     ARCHIVE_FORMAT_VERSION,
     PROJECT_RELEASE,
     RELEASE_NAME,
@@ -75,8 +98,7 @@ from brisart_security_version import (
     STREAM_FORMAT_VERSION,
 )
 
-DEFAULT_FILE_CONTEXT = "bsr2-cli:file"
-PASSWORD_FILE_MAGIC = b"BSRPW001"
+MAX_HASH_BYTES = 1024
 
 
 class CliError(Exception):
@@ -119,20 +141,9 @@ def _key_from_file(path: str) -> bytes:
     return load_keyfile(path)
 
 
-def _atomic_output(path: str, overwrite: bool):
-    if os.path.lexists(path) and not overwrite:
-        raise CliError(f"refusing to overwrite {path} (use --overwrite)")
-    temporary = f"{path}.{hex_encode(system_entropy(6))}.partial"
-    fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
-    return temporary, os.fdopen(fd, "wb")
-
-
-def _finish(temporary: str, handle, path: str, ok: bool) -> None:
-    handle.close()
-    if ok:
-        os.replace(temporary, path)
-    elif os.path.exists(temporary):
-        os.remove(temporary)
+def _output(path: str, overwrite: bool):
+    """Write ``path`` completely or not at all (brisart_security/atomic_file.py)."""
+    return atomic_writer(path, overwrite=overwrite, refusal=CliError)
 
 
 # ---------------------------------------------------------------------------
@@ -163,54 +174,30 @@ def cmd_fingerprint(args) -> int:
 
 
 def cmd_encrypt(args) -> int:
-    temporary, handle = _atomic_output(args.output, args.overwrite)
-    ok = False
-    try:
-        with open(args.input, "rb") as source:
-            if args.key_file:
-                key = _key_from_file(args.key_file)
-                total = encrypt_stream(key, source, handle, context=args.context, chunk_size=args.chunk_size)
-            else:
-                params = new_params(memory_blocks=args.kdf_memory)
-                block = params.encode()
-                key = derive_key(_password(args, confirm=True), params)
-                handle.write(PASSWORD_FILE_MAGIC + block)
-                total = encrypt_stream(
-                    key, source, handle,
-                    context=args.context,
-                    associated_data=PASSWORD_FILE_MAGIC + block,
-                    chunk_size=args.chunk_size,
-                )
-        ok = True
-    finally:
-        _finish(temporary, handle, args.output, ok)
+    if args.key_file:
+        credentials = {"key": _key_from_file(args.key_file)}
+    else:
+        credentials = {"password": _password(args, confirm=True), "params": new_params(memory_blocks=args.kdf_memory)}
+    total = encrypt_file(
+        args.input, args.output, context=args.context, chunk_size=args.chunk_size, overwrite=args.overwrite, **credentials,
+    )
     _out(f"encrypted {total} bytes -> {args.output}")
     return 0
 
 
 def cmd_decrypt(args) -> int:
-    temporary, handle = _atomic_output(args.output, args.overwrite)
-    ok = False
-    try:
-        with open(args.input, "rb") as source:
-            head = source.read(len(PASSWORD_FILE_MAGIC))
-            if head == PASSWORD_FILE_MAGIC:
-                if args.key_file:
-                    raise CliError("this file is password protected")
-                block = source.read(ENCODED_PARAMS_BYTES)
-                params = KdfParams.decode(block, max_memory_blocks=args.max_kdf_memory)
-                key = derive_key(_password(args, confirm=False), params, max_memory_blocks=args.max_kdf_memory)
-                ad = PASSWORD_FILE_MAGIC + block
-            else:
-                if not args.key_file:
-                    raise CliError("this file was encrypted with a key file")
-                source.seek(0)
-                key = _key_from_file(args.key_file)
-                ad = b""
-            total = decrypt_stream(key, source, handle, context=args.context, associated_data=ad)
-        ok = True
-    finally:
-        _finish(temporary, handle, args.output, ok)
+    if file_needs_password(args.input):
+        if args.key_file:
+            raise CliError("this file is password protected")
+        credentials = {"password": _password(args, confirm=False)}
+    else:
+        if not args.key_file:
+            raise CliError("this file was encrypted with a key file")
+        credentials = {"key": _key_from_file(args.key_file)}
+    total = decrypt_file(
+        args.input, args.output, context=args.context, max_memory_blocks=args.max_kdf_memory,
+        overwrite=args.overwrite, **credentials,
+    )
     _out(f"decrypted {total} bytes -> {args.output}")
     return 0
 
@@ -221,31 +208,45 @@ def cmd_seal(args) -> int:
         plaintext = handle.read()
     blob = seal(key, plaintext, args.context, padding=args.padding)
     data = armor(blob).encode("ascii") if args.armor else blob
-    temporary, handle = _atomic_output(args.output, args.overwrite)
-    ok = False
-    try:
+    with _output(args.output, args.overwrite) as handle:
         handle.write(data)
-        ok = True
-    finally:
-        _finish(temporary, handle, args.output, ok)
     _out(f"sealed {len(plaintext)} bytes -> {args.output}")
     return 0
+
+
+ARMOR_MARKER = b"-----BEGIN"
+UTF8_BOM = b"\xef\xbb\xbf"
+
+
+def _sealed_bytes(data: bytes) -> bytes:
+    """A sealed message as read from a file: binary as it is, or armored text.
+
+    Armored text may start with a UTF-8 byte-order mark and blank lines, which
+    editors such as Notepad add when the file is saved again.
+    """
+    text = data.removeprefix(UTF8_BOM).lstrip()
+    if not text.startswith(ARMOR_MARKER):
+        return data
+    try:
+        return dearmor(text.decode("ascii"))
+    except UnicodeDecodeError as exc:
+        raise CliError("armored message contains characters that are not ASCII") from exc
+
+
+def _hash_length(text: str) -> int:
+    value = int(text)
+    if not 1 <= value <= MAX_HASH_BYTES:
+        raise argparse.ArgumentTypeError(f"must be between 1 and {MAX_HASH_BYTES}")
+    return value
 
 
 def cmd_unseal(args) -> int:
     key = _key_from_file(args.key_file)
     with open(args.input, "rb") as handle:
         data = handle.read()
-    if data.startswith(b"-----BEGIN"):
-        data = dearmor(data.decode("ascii"))
-    plaintext = unseal(key, data, args.context)
-    temporary, handle = _atomic_output(args.output, args.overwrite)
-    ok = False
-    try:
+    plaintext = unseal(key, _sealed_bytes(data), args.context)
+    with _output(args.output, args.overwrite) as handle:
         handle.write(plaintext)
-        ok = True
-    finally:
-        _finish(temporary, handle, args.output, ok)
     _out(f"unsealed {len(plaintext)} bytes -> {args.output}")
     return 0
 
@@ -394,7 +395,7 @@ def cmd_selftest(args) -> int:
 # ---------------------------------------------------------------------------
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="brisart_security_cli", description="BSR2 research toolkit (experimental).")
+    parser = argparse.ArgumentParser(prog="run.py", description="BSR2 research toolkit (experimental).")
     parser.add_argument("--version", action="version", version=f"%(prog)s {PROJECT_RELEASE}")
     commands = parser.add_subparsers(dest="command", required=True)
 
@@ -419,7 +420,7 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("input")
         p.add_argument("output")
         _add_key_options(p)
-        p.add_argument("--context", default=DEFAULT_FILE_CONTEXT)
+        p.add_argument("--context", default=FILE_CONTEXT)
         p.add_argument("--chunk-size", type=int, default=64 * 1024)
         p.add_argument("--kdf-memory", type=int, default=DEFAULT_MEMORY_BLOCKS)
         p.add_argument("--max-kdf-memory", type=int, default=1 << 20)
@@ -446,7 +447,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = commands.add_parser("hash", help="BSR2-S64 file hash")
     p.add_argument("files", nargs="+")
-    p.add_argument("--length", type=int, default=32)
+    p.add_argument("--length", type=_hash_length, default=32, help=f"digest bytes, 1 to {MAX_HASH_BYTES}")
     p.set_defaults(func=cmd_hash)
 
     p = commands.add_parser("kdf-bench", help="time BSR2-MHF-1 at a memory setting")
@@ -526,6 +527,7 @@ def main(argv=None) -> int:
         BrisartSealError,
         BrisartStreamError,
         archive.BrisartArchiveError,
+        BrisartPrimitiveError,
         OSError,
     ) as exc:
         print(f"error: {exc}", file=sys.stderr)

@@ -1,5 +1,5 @@
 """
-File: brisart_security_sponge.py
+File: brisart_security/sponge.py
 
 Purpose
 -------
@@ -12,9 +12,9 @@ MAC (``mac64``), keystream (``keystream64``), and multi-key derivation
 Communication / relationships
 -----------------------------
 Imports ``permute_unchecked``, ``frame``, ``MASK64`` and the parameter tables from
-brisart_security_primitives.py. Consumed by brisart_security_aead.py,
-brisart_security_stream.py, brisart_security_kdf.py, brisart_security_keys.py,
-and brisart_security_archive.py.
+brisart_security/primitives.py. Consumed by brisart_security/aead.py,
+brisart_security/stream.py, brisart_security/kdf.py, brisart_security/keys.py,
+and brisart_security/archive.py.
 
 Settings / parameters
 ---------------------
@@ -22,7 +22,12 @@ S64_RATE_BYTES     64 bytes absorbed/squeezed per permutation (words 0-7).
 S64_CAPACITY_BYTES 64 bytes never output (words 8-15); 512-bit capacity.
 S64_IV_TWEAK       XORed into word 15 of the initial value so no BSR2-S64
                    state can coincide with a legacy rate-32 initial state.
-MAX_S64_OUTPUT     16 MiB ceiling per squeeze request.
+MAX_S64_OUTPUT     32 MiB ceiling per squeeze request. It must cover the
+                   largest keystream any format asks for: a sealed message's
+                   payload is the 8-byte length field plus up to 16 MiB of
+                   plaintext plus padding (16.5 MiB with Padmé), and a stream
+                   chunk is at most 16 MiB. Before 0.5.0 the ceiling was 16 MiB,
+                   so sealing near the 16 MiB plaintext limit always failed.
 
 Edge cases
 ----------
@@ -35,21 +40,23 @@ Edge cases
 Known limitations
 -----------------
 * Rate 64 / capacity 512 is a design choice that has not been analysed. The
-  docs/CRYPTANALYSIS.md results cover the permutation and the legacy rate-32
-  modes only.
-* Throughput is about 70 KiB/s of keystream on a typical desktop CPython; this
-  is research software, not a bulk cipher.
+  first-pass empirical analysis (CRYPTANALYSIS.md, not part of this folder)
+  covers the permutation and the legacy rate-32 modes only.
+* One permutation call per 64 bytes absorbed or squeezed, so throughput is the
+  permutation's (about 0.65 ms per call on CPython 3.12 since 0.5.0, roughly
+  95 KiB/s of keystream); this is research software, not a bulk cipher.
 
 Examples
 --------
->>> from brisart_security_sponge import hash64, mac64, keystream64
+>>> from brisart_security.sponge import hash64, mac64, keystream64
 >>> len(hash64(b"data", b"BSR2/v3/example", 32))
 32
 >>> len(keystream64(bytes(32), bytes(32), 100))
 100
 """
+import struct
 
-from brisart_security_primitives import (
+from brisart_security.primitives import (
     BrisartPrimitiveError,
     INITIAL_STATE_CONSTANT,
     MASK64,
@@ -63,8 +70,9 @@ S64_RATE_BYTES = 64
 S64_RATE_WORDS = 8
 S64_CAPACITY_BYTES = 64
 S64_IV_TWEAK = 0x4253523253363401  # "BSR2S64\x01"
-MAX_S64_OUTPUT = 16 * 1024 * 1024
+MAX_S64_OUTPUT = 32 * 1024 * 1024
 MIN_KEY_BYTES = 16
+_RATE_WORDS = struct.Struct(">8Q")
 
 _IV = tuple(
     (
@@ -111,8 +119,15 @@ class Sponge64:
 
     def _absorb_block(self, block) -> None:
         s = self._state
-        for index in range(S64_RATE_WORDS):
-            s[index] ^= int.from_bytes(block[index * 8:index * 8 + 8], "big")
+        w0, w1, w2, w3, w4, w5, w6, w7 = _RATE_WORDS.unpack(block)
+        s[0] ^= w0
+        s[1] ^= w1
+        s[2] ^= w2
+        s[3] ^= w3
+        s[4] ^= w4
+        s[5] ^= w5
+        s[6] ^= w6
+        s[7] ^= w7
         permute_unchecked(s)
 
     def _absorb_raw(self, data) -> None:
@@ -120,11 +135,20 @@ class Sponge64:
         buffer.extend(data)
         if len(buffer) < S64_RATE_BYTES:
             return
-        view = memoryview(buffer)
         full = len(buffer) - (len(buffer) % S64_RATE_BYTES)
+        s = self._state
+        unpack = _RATE_WORDS.unpack_from
         for offset in range(0, full, S64_RATE_BYTES):
-            self._absorb_block(view[offset:offset + S64_RATE_BYTES])
-        view.release()
+            w0, w1, w2, w3, w4, w5, w6, w7 = unpack(buffer, offset)
+            s[0] ^= w0
+            s[1] ^= w1
+            s[2] ^= w2
+            s[3] ^= w3
+            s[4] ^= w4
+            s[5] ^= w5
+            s[6] ^= w6
+            s[7] ^= w7
+            permute_unchecked(s)
         del buffer[:full]
 
     def _finish_absorb(self) -> None:
@@ -160,19 +184,27 @@ class Sponge64:
             self._finish_absorb()
             self._squeezing = True
             self._out = self._rate_bytes()
-        output = bytearray()
-        while len(output) < length:
-            if not self._out:
-                permute_unchecked(self._state)
-                self._out = self._rate_bytes()
-            take = min(length - len(output), len(self._out))
-            output.extend(self._out[:take])
-            self._out = self._out[take:]
-        return bytes(output)
+        pending = self._out
+        if length <= len(pending):
+            self._out = pending[length:]
+            return pending[:length]
+        parts = [pending]
+        needed = length - len(pending)
+        s = self._state
+        pack = _RATE_WORDS.pack
+        while True:
+            permute_unchecked(s)
+            block = pack(s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7])
+            if needed <= S64_RATE_BYTES:
+                parts.append(block[:needed])
+                self._out = block[needed:]
+                return b"".join(parts)
+            parts.append(block)
+            needed -= S64_RATE_BYTES
 
     def _rate_bytes(self) -> bytes:
         s = self._state
-        return b"".join(s[index].to_bytes(8, "big") for index in range(S64_RATE_WORDS))
+        return _RATE_WORDS.pack(s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7])
 
 
 def _require_key(key: bytes, name: str = "key") -> None:

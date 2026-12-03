@@ -3,7 +3,7 @@ File: tests/test_primitives_hardening.py
 
 Purpose
 -------
-Guard the 0.4.0 changes to brisart_security_primitives.py: the precomputed
+Guard the 0.4.0 changes to brisart_security/primitives.py: the precomputed
 round schedule must be bit-identical to the reference round function from
 Alpha 3, the cached domain initial states must not be mutable from outside,
 the big-integer XOR must match byte-wise XOR, and the new type/range
@@ -12,7 +12,7 @@ requests.
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_primitives.py only. ``reference_permute`` below is a
+Imports brisart_security/primitives.py only. ``reference_permute`` below is a
 verbatim copy of the Alpha 3 loop and acts as the oracle.
 
 Settings / parameters
@@ -30,13 +30,13 @@ Equivalence is sampled, not proven; the frozen KATs add a second check.
 
 Examples
 --------
-    python -m unittest -v tests.test_primitives_hardening
+    python -m unittest discover -s tests -p test_primitives_hardening.py -v
 """
 import random
 import unittest
 
-import brisart_security_primitives as P
-from brisart_security_primitives import (
+from brisart_security import primitives as P
+from brisart_security.primitives import (
     MASK64,
     BrisartPrimitiveError,
     derive_password_key,

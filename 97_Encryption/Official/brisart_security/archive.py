@@ -1,5 +1,5 @@
 """
-File: brisart_security_archive.py
+File: brisart_security/archive.py
 
 Purpose
 -------
@@ -23,12 +23,13 @@ associated data, so any preamble change fails authentication.
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_aead.py (directory), brisart_security_stream.py
-(entry data), brisart_security_kdf.py (password mode),
-brisart_security_recovery.py (repair), brisart_security_sponge.py (archive key
-derivation and key check), brisart_security_entropy.py (archive id, salts), and
-the standard library (``json``, ``zlib``, ``lzma``, ``os``, ``unicodedata``).
-Driven by brisart_security_cli.py; covered by tests/test_archive.py.
+Imports brisart_security/aead.py (directory), brisart_security/stream.py
+(entry data), brisart_security/kdf.py (password mode),
+brisart_security/recovery.py (repair), brisart_security/sponge.py (archive key
+derivation and key check), brisart_security/entropy.py (archive id, salts),
+brisart_security/atomic_file.py (every file it writes), and the standard library
+(``json``, ``zlib``, ``lzma``, ``os``, ``unicodedata``).
+Driven by cli.py; covered by tests/test_archive.py.
 
 Settings / parameters
 ---------------------
@@ -43,21 +44,38 @@ Edge cases
 ----------
 * Member names are validated on create and again on extract: no absolute
   paths, drive letters, ``..``/``.`` segments, backslashes, control characters,
-  trailing dots/spaces, Windows reserved device names, or case-insensitive
-  duplicates. Extraction also checks that every resolved path stays inside
-  the destination (defeats pre-existing symlinks).
+  trailing dots/spaces, Windows reserved device names, case-insensitive
+  duplicates, or a member that is also another member's folder ("a" and
+  "a/b"; accepted before 0.5.0, when extraction then stopped half way with a
+  raw FileExistsError). Extraction also checks that every resolved path stays
+  inside the destination (defeats pre-existing symlinks).
+* Extraction checks every target before it writes anything: an existing file
+  (without ``overwrite``), a folder where a member's file goes, or a file
+  where a member needs a folder stops it with nothing written.
 * Symlinks and special files are skipped on create and reported.
 * Decompression is bounded by the authenticated declared size, so compression
   bombs stop at size+1 bytes; sizes and CRC-32 must match exactly.
 * Nothing is overwritten unless ``overwrite=True``; every output file is written
-  to a temporary sibling and renamed into place.
+  completely or not at all (brisart_security/atomic_file.py). ``split_volumes``
+  checks every volume name before writing the first, so a refused split
+  leaves no partial set behind (before 0.5.0 it wrote .001 and .002 and then
+  stopped at an existing .003).
+* ``repair_archive`` refuses a recovery record whose archive id differs from
+  the one the archive's intact preamble or footers state, naming the cause
+  (before 0.5.0 another archive's record was tried and reported as
+  unrepairable damage).
 * Both footers are checked; if both are destroyed the recovery record is found
   by scanning, and ``repair_archive`` rebuilds the footers.
 
 Known limitations
 -----------------
 * Archives are processed in memory; practical size is bounded by RAM and by
-  pure-Python throughput (tens of KiB/s for encryption).
+  pure-Python throughput (about 40 KiB/s for encryption).
+* ``split_volumes --overwrite`` into fewer volumes than an earlier split leaves
+  the earlier higher-numbered volumes in place; ``join_volumes`` refuses them
+  as belonging to a different set.
+* An authentication failure part way through extraction leaves the members
+  already extracted (each one authenticated) in place.
 * Compression before encryption reveals compressed sizes; padme padding on
   the directory hides only its exact length.
 * No public-key signatures: authenticity is shared-key only.
@@ -67,7 +85,7 @@ Known limitations
 
 Examples
 --------
->>> from brisart_security_archive import build_archive, ArchiveReader
+>>> from brisart_security.archive import build_archive, ArchiveReader
 >>> key = bytes(range(32))
 >>> blob = build_archive([("notes/a.txt", b"alpha", 0, "")], key=key)
 >>> reader = ArchiveReader(blob, key=key)
@@ -76,26 +94,26 @@ Examples
 >>> reader.read("notes/a.txt")
 b'alpha'
 """
-import io
 import json
 import os
 import stat
 import unicodedata
 import zlib
 
-from brisart_security_aead import BrisartSealError, seal, unseal
-from brisart_security_entropy import system_entropy
-from brisart_security_kdf import ENCODED_PARAMS_BYTES, BrisartKdfError, KdfParams, derive_key, new_params
-from brisart_security_primitives import constant_time_equal, hex_encode
-from brisart_security_recovery import (
+from brisart_security.aead import BrisartSealError, seal, unseal
+from brisart_security.atomic_file import write_atomically
+from brisart_security.entropy import system_entropy
+from brisart_security.kdf import ENCODED_PARAMS_BYTES, BrisartKdfError, KdfParams, derive_key, new_params
+from brisart_security.primitives import constant_time_equal, hex_encode
+from brisart_security.recovery import (
     MAGIC as RECOVERY_MAGIC,
     BrisartRecoveryError,
     build_recovery,
     parse_recovery,
     repair as repair_bytes,
 )
-from brisart_security_sponge import derive_keys64, mac64
-from brisart_security_stream import BrisartStreamError, decrypt_bytes, encrypt_bytes
+from brisart_security.sponge import derive_keys64, mac64
+from brisart_security.stream import BrisartStreamError, decrypt_bytes, encrypt_bytes
 
 try:
     import lzma
@@ -165,6 +183,23 @@ def normalize_member_name(name: str) -> str:
         if segment.split(".")[0].lower() in _WINDOWS_RESERVED:
             raise BrisartArchiveError(f"member name uses a reserved device name: {name!r}")
     return name
+
+
+def _require_distinct_paths(names) -> None:
+    """Refuse names that would collide on disk: case-insensitive duplicates, or a
+    member that is also a folder of another member ("a" and "a/b")."""
+    folded = {}
+    for name in names:
+        key = name.casefold()
+        if key in folded:
+            raise BrisartArchiveError(f"duplicate member name: {name!r}")
+        folded[key] = name
+    for name in names:
+        segments = name.casefold().split("/")
+        for depth in range(1, len(segments)):
+            prefix = "/".join(segments[:depth])
+            if prefix in folded:
+                raise BrisartArchiveError(f"member {folded[prefix]!r} is a file but {name!r} needs it to be a folder")
 
 
 def _comment(value) -> str:
@@ -315,17 +350,12 @@ def build_archive(
     if type(recovery_percent) is not int or not 0 <= recovery_percent <= 50:
         raise BrisartArchiveError("recovery_percent must be between 0 and 50")
     entries = []
-    seen = set()
     for item in members:
         if len(entries) >= MAX_ENTRIES:
             raise BrisartArchiveError("too many archive members")
         name, data, mtime, member_comment = item[:4]
         executable = bool(item[4]) if len(item) > 4 else False
         name = normalize_member_name(name) if _validate_names else name
-        folded = name.casefold()
-        if folded in seen:
-            raise BrisartArchiveError(f"duplicate member name: {name!r}")
-        seen.add(folded)
         if not isinstance(data, bytes):
             raise BrisartArchiveError("member data must be bytes")
         if type(mtime) is not int or mtime < 0:
@@ -341,6 +371,8 @@ def build_archive(
                 "data": data,
             }
         )
+    if _validate_names:
+        _require_distinct_paths([entry["name"] for entry in entries])
     comment = _comment(comment)
     flags = (FLAG_SOLID if solid else 0) | (FLAG_PASSWORD if password is not None else 0)
     archive_id = system_entropy(ARCHIVE_ID_BYTES)
@@ -411,25 +443,6 @@ def build_archive(
     return bytes(output)
 
 
-def _atomic_write(path: str, data: bytes, *, overwrite: bool) -> None:
-    path = os.fspath(path)
-    if os.path.lexists(path) and not overwrite:
-        raise BrisartArchiveError(f"refusing to overwrite existing path: {path}")
-    directory = os.path.dirname(os.path.abspath(path))
-    temporary = os.path.join(directory, f".{os.path.basename(path)}.{hex_encode(system_entropy(6))}.partial")
-    fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
-    try:
-        with os.fdopen(fd, "wb") as handle:
-            handle.write(data)
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.replace(temporary, path)
-    except BaseException:
-        if os.path.exists(temporary):
-            os.remove(temporary)
-        raise
-
-
 def collect_files(inputs, *, base_dir: str | None = None):
     """Walk files/directories into (name, path) pairs; returns (pairs, skipped)."""
     pairs = []
@@ -488,7 +501,7 @@ def create_archive(
         executable = bool(info.st_mode & stat.S_IXUSR)
         members.append((name, data, int(info.st_mtime), file_comments.get(name, ""), executable))
     blob = build_archive(members, **options)
-    _atomic_write(output_path, blob, overwrite=overwrite)
+    write_atomically(output_path, blob, overwrite=overwrite, refusal=BrisartArchiveError)
     return {"archive": os.fspath(output_path), "members": len(members), "bytes": len(blob), "skipped": skipped}
 
 
@@ -547,14 +560,10 @@ def _validate_directory(directory, blob_length: int, data_end: int) -> dict:
     entries = directory.get("entries")
     if not isinstance(entries, list) or len(entries) > MAX_ENTRIES:
         raise BrisartArchiveError("archive directory entries are invalid")
-    seen = set()
     for record in entries:
         if not isinstance(record, dict):
             raise BrisartArchiveError("archive directory entry is invalid")
         record["name"] = normalize_member_name(record.get("name"))
-        if record["name"].casefold() in seen:
-            raise BrisartArchiveError("archive directory contains duplicate names")
-        seen.add(record["name"].casefold())
         for field in ("size", "mtime", "crc32"):
             _require_int_field(record, field)
         if not isinstance(record.get("executable"), bool):
@@ -569,6 +578,7 @@ def _validate_directory(directory, blob_length: int, data_end: int) -> dict:
             length = _require_int_field(record, "length", 1)
             if offset + length > data_end:
                 raise BrisartArchiveError("directory entry points outside the data region")
+    _require_distinct_paths([record["name"] for record in entries])
     if directory["solid"]:
         block = directory.get("solid_block")
         if not isinstance(block, dict):
@@ -725,6 +735,13 @@ class ArchiveReader:
                 raise BrisartArchiveError(f"member escapes the destination: {name!r}")
             if os.path.lexists(target) and not overwrite:
                 raise BrisartArchiveError(f"refusing to overwrite existing file: {target}")
+            if os.path.isdir(target):
+                raise BrisartArchiveError(f"a folder is in the way of member {name!r}: {target}")
+            parent = os.path.dirname(target)
+            while parent != root:
+                if os.path.lexists(parent) and not os.path.isdir(parent):
+                    raise BrisartArchiveError(f"a file is in the way of member {name!r}: {parent}")
+                parent = os.path.dirname(parent)
             plan.append((record, target))
         if wanted is not None:
             missing = wanted - {record["name"] for record, _ in plan}
@@ -739,7 +756,7 @@ class ArchiveReader:
                 raise BrisartArchiveError(f"member parent escapes the destination: {record['name']!r}")
             if os.path.islink(target):
                 raise BrisartArchiveError(f"refusing to write through a symlink: {target}")
-            _atomic_write(target, data, overwrite=overwrite)
+            write_atomically(target, data, overwrite=overwrite, refusal=BrisartArchiveError)
             if os.name == "posix":
                 os.chmod(target, 0o755 if record["executable"] else 0o644)
             os.utime(target, (record["mtime"], record["mtime"]))
@@ -790,6 +807,22 @@ def _find_internal_record(blob: bytes):
                     pass
 
 
+def _archive_ids(blob: bytes) -> set:
+    """The archive ids that the intact parts of a damaged archive still state:
+    the preamble's when its checksum holds, and each footer's that parses."""
+    ids = set()
+    try:
+        ids.add(_parse_preamble(blob)["archive_id"])
+    except BrisartArchiveError:
+        pass
+    for end in (len(blob), len(blob) - FOOTER_BYTES):
+        if end - FOOTER_BYTES >= 0:
+            footer = _parse_footer(blob[end - FOOTER_BYTES:end])
+            if footer is not None:
+                ids.add(footer["archive_id"])
+    return ids
+
+
 def create_external_record(archive_path: str, record_path: str, *, redundancy_percent: int = 10, chunk_size: int = 4096, overwrite: bool = False) -> dict:
     """Write an external ``.bsrr`` record covering the archive's protected region."""
     with open(os.fspath(archive_path), "rb") as handle:
@@ -803,7 +836,7 @@ def create_external_record(archive_path: str, record_path: str, *, redundancy_pe
         redundancy_percent=redundancy_percent,
         aux=_recovery_aux(footer["dir_offset"], footer["dir_length"], header["archive_id"]),
     )
-    _atomic_write(record_path, record, overwrite=overwrite)
+    write_atomically(record_path, record, overwrite=overwrite, refusal=BrisartArchiveError)
     return {"record": os.fspath(record_path), "bytes": len(record), "protected_bytes": region_end}
 
 
@@ -825,6 +858,9 @@ def repair_archive(archive_path: str, output_path: str, *, external_record: str 
             raise BrisartArchiveError("no usable recovery record found")
         source = "internal"
     dir_offset, dir_length, archive_id = _parse_aux(record.aux)
+    known_ids = _archive_ids(blob)
+    if known_ids and archive_id not in known_ids:
+        raise BrisartArchiveError(f"the {source} recovery record belongs to a different archive")
     try:
         region, report = repair_bytes(blob[:record.data_length], record)
     except BrisartRecoveryError as exc:
@@ -848,7 +884,7 @@ def repair_archive(archive_path: str, output_path: str, *, external_record: str 
     repaired = region + internal_blob + footer + footer
     report.update({"record": source, "output": os.fspath(output_path), "bytes": len(repaired)})
     report["footers_rebuilt"] = repaired[-2 * FOOTER_BYTES:] != blob[-2 * FOOTER_BYTES:]
-    _atomic_write(output_path, repaired, overwrite=overwrite)
+    write_atomically(output_path, repaired, overwrite=overwrite, refusal=BrisartArchiveError)
     return report
 
 
@@ -866,9 +902,13 @@ def split_volumes(archive_path: str, volume_bytes: int, *, overwrite: bool = Fal
     parts = [blob[i:i + payload] for i in range(0, len(blob), payload)] or [b""]
     if len(parts) > 999:
         raise BrisartArchiveError("too many volumes; choose a larger volume size")
+    paths = [f"{os.fspath(archive_path)}.{index + 1:03d}" for index in range(len(parts))]
+    if not overwrite:
+        existing = [path for path in paths if os.path.lexists(path)]
+        if existing:
+            raise BrisartArchiveError(f"refusing to overwrite existing volume(s): {', '.join(existing)}")
     set_id = system_entropy(16)
-    paths = []
-    for index, part in enumerate(parts):
+    for index, (part, path) in enumerate(zip(parts, paths)):
         header = (
             VOLUME_MAGIC
             + set_id
@@ -877,9 +917,7 @@ def split_volumes(archive_path: str, volume_bytes: int, *, overwrite: bool = Fal
             + len(part).to_bytes(8, "big")
             + zlib.crc32(part).to_bytes(4, "big")
         )
-        path = f"{os.fspath(archive_path)}.{index + 1:03d}"
-        _atomic_write(path, header + part, overwrite=overwrite)
-        paths.append(path)
+        write_atomically(path, header + part, overwrite=overwrite, refusal=BrisartArchiveError)
     return paths
 
 
@@ -910,5 +948,5 @@ def join_volumes(volume_paths, output_path: str, *, overwrite: bool = False) -> 
     if count is None or sorted(volumes) != list(range(count)):
         raise BrisartArchiveError("volume set is incomplete")
     blob = b"".join(volumes[i] for i in range(count))
-    _atomic_write(output_path, blob, overwrite=overwrite)
+    write_atomically(output_path, blob, overwrite=overwrite, refusal=BrisartArchiveError)
     return {"output": os.fspath(output_path), "volumes": count, "bytes": len(blob)}

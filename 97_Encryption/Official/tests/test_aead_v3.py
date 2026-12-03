@@ -4,7 +4,7 @@ File: tests/test_aead_v3.py
 Purpose
 -------
 Security-behaviour tests for the version 3 sealed format
-(brisart_security_aead.py): round trips under every padding policy; binding of
+(brisart_security/aead.py): round trips under every padding policy; binding of
 context, associated data, key, and every header byte; truncation and extension;
 canonical padding; reserved bits; size limits; armor; and, most importantly,
 nonce-misuse resistance when the randomizer repeats (the scenario that broke
@@ -12,7 +12,7 @@ Alpha 2 and that Alpha 3 only mitigated).
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_aead.py and brisart_security_drbg.py; patches
+Imports brisart_security/aead.py and brisart_security/drbg.py; patches
 ``aead_module.system_entropy`` to force randomizer reuse.
 
 Settings / parameters
@@ -30,13 +30,13 @@ Behavioural evidence only; the construction has not been analysed.
 
 Examples
 --------
-    python -m unittest -v tests.test_aead_v3
+    python -m unittest discover -s tests -p test_aead_v3.py -v
 """
 import unittest
 from unittest.mock import patch
 
-import brisart_security_aead as aead_module
-from brisart_security_aead import (
+from brisart_security import aead as aead_module
+from brisart_security.aead import (
     HEADER_BYTES,
     BrisartSealError,
     armor,
@@ -46,11 +46,35 @@ from brisart_security_aead import (
     seal,
     unseal,
 )
-from brisart_security_drbg import BrisartDRBG
+from brisart_security.drbg import BrisartDRBG
 
 KEY = bytes(range(32))
 CONTEXT = "aead:test"
 AD = b"associated"
+
+
+class SizeLimitTests(unittest.TestCase):
+    def test_every_documented_size_fits_the_keystream_ceiling(self) -> None:
+        # Regression (0.5.0): the sponge capped one keystream request at 16 MiB, but a
+        # sealed payload is the 8-byte length field plus up to 16 MiB of plaintext plus
+        # padding, so sealing near the documented limit always failed after the whole
+        # SIV pass. Sealing that much takes minutes, so the limits are checked directly.
+        from brisart_security.sponge import MAX_S64_OUTPUT
+        from brisart_security.stream import MAX_CHUNK_SIZE
+        for padding in aead_module.PADDING_NAMES.values():
+            largest = aead_module.padded_payload_length(aead_module.LENGTH_FIELD_BYTES + aead_module.MAX_PLAINTEXT_BYTES, padding)
+            self.assertLessEqual(largest, MAX_S64_OUTPUT, padding)
+        self.assertLessEqual(MAX_CHUNK_SIZE, MAX_S64_OUTPUT)
+
+    def test_a_message_at_the_limit_seals_and_unseals(self) -> None:
+        # The same boundary end to end, with the plaintext limit scaled down so the
+        # test is fast: the largest plaintext seals under every padding policy.
+        with patch.object(aead_module, "MAX_PLAINTEXT_BYTES", 4096):
+            for padding in ("none", "padme", "block"):
+                blob = seal(KEY, b"x" * 4096, CONTEXT, padding=padding)
+                self.assertEqual(unseal(KEY, blob, CONTEXT), b"x" * 4096)
+            with self.assertRaises(BrisartSealError):
+                seal(KEY, b"x" * 4097, CONTEXT)
 
 
 class SealedFormatTests(unittest.TestCase):

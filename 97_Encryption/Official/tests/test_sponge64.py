@@ -3,7 +3,7 @@ File: tests/test_sponge64.py
 
 Purpose
 -------
-Behavioural tests for BSR2-S64 (brisart_security_sponge.py): incremental
+Behavioural tests for BSR2-S64 (brisart_security/sponge.py): incremental
 absorption equals one-shot absorption, squeezing in pieces equals one squeeze,
 domains and framing separate inputs, padding distinguishes trailing 0x80, the
 IV tweak separates S64 from the legacy sponge, and keyed modes validate
@@ -11,8 +11,8 @@ their inputs.
 
 Communication / relationships
 -----------------------------
-Imports brisart_security_sponge.py and ``sponge_hash`` from
-brisart_security_primitives.py for the separation check.
+Imports brisart_security/sponge.py and ``sponge_hash`` from
+brisart_security/primitives.py for the separation check.
 
 Settings / parameters
 ---------------------
@@ -29,13 +29,13 @@ Structural behaviour only; no statistical or cryptanalytic claim.
 
 Examples
 --------
-    python -m unittest -v tests.test_sponge64
+    python -m unittest discover -s tests -p test_sponge64.py -v
 """
 import pickle
 import unittest
 
-from brisart_security_primitives import BrisartPrimitiveError, sponge_hash
-from brisart_security_sponge import Sponge64, derive_keys64, hash64, keystream64, mac64
+from brisart_security.primitives import BrisartPrimitiveError, sponge_hash
+from brisart_security.sponge import Sponge64, derive_keys64, hash64, keystream64, mac64
 
 
 class Sponge64Tests(unittest.TestCase):
