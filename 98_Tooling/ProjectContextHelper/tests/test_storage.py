@@ -118,9 +118,10 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
 
     def v430_entry(self, profile):
         """The JSON of settings saved by v4.3.0: the built-in lists without any Brisart Custom Code name, and no lists_version."""
-        from export.settings import BCC_GENERATED_DIRS, BCC_LANGUAGE_EXTENSIONS, BCC_RECORDED_EXTENSIONS
+        from export.settings import BCC_GENERATED_DIRS, BCC_LANGUAGE_EXTENSIONS, BCC_RECORDED_EXTENSIONS, BCC_RESULT_EXTENSIONS
         entry = settings_for_profile(profile).to_jsonable()
-        entry["include_extensions"] = sorted(set(entry["include_extensions"]) - BCC_LANGUAGE_EXTENSIONS - BCC_RECORDED_EXTENSIONS | {".bcc"})
+        entry["include_extensions"] = sorted(
+            set(entry["include_extensions"]) - BCC_LANGUAGE_EXTENSIONS - BCC_RECORDED_EXTENSIONS - BCC_RESULT_EXTENSIONS | {".bcc"})
         entry["exclude_dirs"] = sorted(set(entry["exclude_dirs"]) - BCC_GENERATED_DIRS)
         entry["include_extensions"] = sorted(set(entry["include_extensions"]) | {".zzz"})
         self.assertNotIn("lists_version", entry)
@@ -140,7 +141,7 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
         before = json.loads((self.state_dir / "last_export_settings.json").read_text(encoding="utf-8"))
         self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings", "1 custom profile"])
         last = json.loads((self.state_dir / "last_export_settings.json").read_text(encoding="utf-8"))
-        self.assertEqual(last["lists_version"], 1)
+        self.assertEqual(last["lists_version"], 2)
         self.assertEqual(set(last["include_extensions"]), ARCHIVE_EXTENSIONS | {".zzz"})
         self.assertEqual(set(last["exclude_dirs"]), set(before["exclude_dirs"]) | BCC_GENERATED_DIRS)
         self.assertEqual({k: v for k, v in last.items() if k not in ("include_extensions", "exclude_dirs", "lists_version")},
@@ -164,6 +165,20 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
         self.assertFalse(BCC_RECORDED_EXTENSIONS & storage.load_last_settings().include_extensions)
         self.assertTrue(BCC_RECORDED_EXTENSIONS <= storage.load_profile("Deep").include_extensions)
 
+    def test_settings_saved_by_v440_gain_only_the_result_extensions(self):
+        from export.settings import ARCHIVE_EXTENSIONS, BCC_RESULT_EXTENSIONS, STANDARD_EXTENSIONS
+        self.state_dir.mkdir(parents=True)
+        archive = settings_for_profile("archive").to_jsonable()
+        archive["include_extensions"] = sorted(set(archive["include_extensions"]) - BCC_RESULT_EXTENSIONS - {".exit"})
+        standard = settings_for_profile("standard").to_jsonable()
+        (self.state_dir / "last_export_settings.json").write_text(json.dumps({**archive, "lists_version": 1}), encoding="utf-8")
+        (self.state_dir / "custom_profiles.json").write_text(
+            json.dumps({"profiles": {"Quick": {**standard, "lists_version": 1}}}), encoding="utf-8")
+        self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings", "1 custom profile"])
+        self.assertEqual(storage.load_last_settings().include_extensions, ARCHIVE_EXTENSIONS - {".exit"},
+                         "a name removed under v4.4.0 stays removed; only .out and .err are added")
+        self.assertEqual(storage.load_profile("Quick").include_extensions, STANDARD_EXTENSIONS)
+
     def test_a_name_removed_after_the_upgrade_stays_removed(self):
         self.write_v430_state("archive", {"Lab": "archive"})
         storage.upgrade_saved_lists_once()
@@ -177,7 +192,7 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
             self.assertNotIn(".exit", loaded.include_extensions)
             self.assertNotIn(".bcc-tmp", loaded.exclude_dirs)
         raw = json.loads((self.state_dir / "custom_profiles.json").read_text(encoding="utf-8"))["profiles"]["Lab"]
-        self.assertEqual(raw["lists_version"], 1)
+        self.assertEqual(raw["lists_version"], 2)
         self.assertNotIn("lists_version", settings_for_profile("archive").to_jsonable(), "the exported settings file has no marker")
 
     def test_upgrade_skips_what_it_cannot_read_and_never_raises_on_bad_shapes(self):
@@ -188,7 +203,7 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
         self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings"])
         self.assertEqual((self.state_dir / "custom_profiles.json").read_text(encoding="utf-8"), "{not json", "a corrupted file is not rewritten")
         odd = {"Text": {**self.v430_entry("archive"), "include_extensions": ".py"}, "Number": 7,
-               "Mixed": {**self.v430_entry("archive"), "exclude_dirs": ["a", 3]}, "Marked": {**self.v430_entry("archive"), "lists_version": 1},
+               "Mixed": {**self.v430_entry("archive"), "exclude_dirs": ["a", 3]}, "Marked": {**self.v430_entry("archive"), "lists_version": 2},
                "Boolean": {**self.v430_entry("archive"), "lists_version": True}}
         (self.state_dir / "custom_profiles.json").write_text(json.dumps({"profiles": odd}), encoding="utf-8")
         self.assertEqual(storage.upgrade_saved_lists_once(), ["3 custom profiles"])

@@ -12,7 +12,7 @@ Decide which project files go into an export and read each of them exactly once:
 Communication / relationships
 -----------------------------
 Imports application/identity.py (INTERNAL_NAME_PREFIX), export/events.py (Progress, checkpoint), and
-  export/settings.py (ScanSettings, resolve_workers). Imported by export/pipeline.py
+  export/settings.py (ScanSettings, resolve_workers, and the BCC result constants). Imported by export/pipeline.py
   (collect_included_files, ScanResult), export/render.py (records, build_tree,
   SOURCE_COMPLETENESS_FAILURE_REASONS), and export/snapshot.py (ScanResult).
 
@@ -32,6 +32,14 @@ Six skip reasons fail completeness: file_too_large, total_size_limit, size_unava
   read_unavailable, source_changed, directory_unavailable. Intentional skips do not:
   excluded_directory/file/suffix, extension_not_included, symlink_not_followed,
   not_a_regular_file, export_output_directory, internal_tool_file.
+
+Brisart Custom Code results: build/ is an excluded folder, but when the root is a BCC repository
+  (is_bcc_repository: cli.bcc and a seed folder) the files directly in build/ and in the newest
+  build/output/runs/<run>/ (bcc_result_folders) are read when their extension is in
+  BCC_RESULT_FILE_EXTENSIONS (.out, .err, .txt, .bccdoc) and is an included extension, and only
+  when .out or .err is included, so the archive profile exports what `bcc verify` wrote for each
+  test and the standard profile reads nothing from build/. Nothing else in build/ is read,
+  and no other folder is entered. build_tree lists those files after the tree.
 
 Edge cases
 ----------
@@ -53,7 +61,9 @@ Known limitations
 Completeness covers configured eligible files, not the whole repository. Files are read at
   slightly different moments, so an export is not an atomic snapshot. The folder tree comes
   from a separate walk that applies exclusions only, so it can show files that are absent
-  from the index. Capture holds at most four buffers per thread, each up to max_file_bytes + 1.
+  from the index; the BCC results it lists after the tree are the exception. A result file over
+  max_file_bytes is skipped as file_too_large and, like any eligible file, fails a required
+  completeness check. Only the newest run folder is read, by name. Capture holds at most four buffers per thread, each up to max_file_bytes + 1.
   The export output folder is recognised by comparing normalised real paths, which assumes
   the walk never passes through a symlink (it never follows one).
 
@@ -85,7 +95,9 @@ import stat
 
 from application.identity import INTERNAL_NAME_PREFIX
 from export.events import Progress, checkpoint
-from export.settings import ScanSettings, resolve_workers
+from export.settings import (
+    BCC_RESULT_EXTENSIONS, BCC_RESULT_FILE_EXTENSIONS, BCC_RESULT_FOLDER, BCC_RESULT_RUNS, ScanSettings, resolve_workers,
+)
 
 SKIP_EXTENSION_NOT_INCLUDED = "extension_not_included"
 SKIP_FILE_TOO_LARGE = "file_too_large"
@@ -211,6 +223,49 @@ def build_source_failure_message(failures: list[SkipRecord]) -> str:
     return "\n".join(lines)
 
 
+def is_bcc_repository(root: Path) -> bool:
+    """A BCC repository root holds cli.bcc and a seed folder (the folder BCC tools run from)."""
+    return (root / "cli.bcc").is_file() and (root / "seed").is_dir()
+
+
+def bcc_result_folders(root: Path, exclusions: "Exclusions") -> list[tuple[str, str]]:
+    """
+    The folders inside an excluded build/ whose results are still exported, as (absolute path,
+    relative path): build/ itself and the newest build/output/runs/<run>/ (run folders are named
+    by time, so the last name is the newest). Empty unless root is a BCC repository, build is an
+    excluded folder, and .out or .err is an included extension (the archive profile), so the
+    standard profile, which includes .txt and .bccdoc, never reads build/.
+    """
+    build = root / BCC_RESULT_FOLDER
+    if (
+        not is_bcc_repository(root) or not build.is_dir() or build.is_symlink()
+        or BCC_RESULT_FOLDER not in exclusions.dirs
+        or not (exclusions.extensions & BCC_RESULT_EXTENSIONS)
+    ):
+        return []
+    folders = [(str(build), BCC_RESULT_FOLDER)]
+    runs = build.joinpath(*BCC_RESULT_RUNS)
+    try:
+        names = sorted(
+            entry.name for entry in os.scandir(runs)
+            if entry.is_dir(follow_symlinks=False) and not entry.name.startswith(INTERNAL_NAME_PREFIX)
+        )
+    except OSError:
+        names = []
+    if names:
+        relative = os.sep.join((BCC_RESULT_FOLDER, *BCC_RESULT_RUNS, names[-1]))
+        folders.append((str(runs / names[-1]), relative))
+    return folders
+
+
+def is_bcc_result(exclusions: "Exclusions", name: str) -> bool:
+    suffix = name_suffix(name)
+    return (
+        suffix in BCC_RESULT_FILE_EXTENSIONS and suffix in exclusions.extensions
+        and exclusions.reason(name, is_dir=False) is None
+    )
+
+
 def discover_candidates(
     root: Path,
     settings: ScanSettings,
@@ -277,11 +332,38 @@ def discover_candidates(
             else:
                 candidates.append(FileMeta(Path(entry.path), relative, size, suffix, name_lower))
 
+    def visit_results(directory: str, relative_dir: str) -> None:
+        # Only regular files directly in this folder, and only BCC results; nothing below it.
+        checkpoint(cancel)
+        try:
+            with os.scandir(directory) as iterator:
+                entries = sorted(iterator, key=lambda entry: entry.name)
+        except OSError:
+            skipped.append(SkipRecord(relative_dir, SKIP_DIRECTORY_UNAVAILABLE))
+            return
+        for entry in entries:
+            name = entry.name
+            if name.startswith(INTERNAL_NAME_PREFIX) or not is_bcc_result(exclusions, name):
+                continue
+            try:
+                info = entry.stat(follow_symlinks=False)
+            except OSError:
+                continue
+            if not stat.S_ISREG(info.st_mode):
+                continue
+            relative = f"{relative_dir}{os.sep}{name}"
+            if info.st_size > settings.max_file_bytes:
+                skipped.append(SkipRecord(relative, SKIP_FILE_TOO_LARGE, info.st_size))
+            else:
+                candidates.append(FileMeta(Path(entry.path), relative, info.st_size, name_suffix(name), name.lower()))
+
     try:
         root_size = root.lstat().st_size
     except OSError:
         root_size = None
     visit(str(root), "", root_size)
+    for directory, relative_dir in bcc_result_folders(root, exclusions):
+        visit_results(directory, relative_dir)
     return candidates, skipped
 
 
@@ -459,4 +541,20 @@ def build_tree(root: Path, settings: ScanSettings, output_dir: Path | None = Non
 
     real_root = str(root.resolve())
     walk(str(root), real_root, "", frozenset({os.path.normcase(real_root)}))
+    results = []
+    for directory, relative_dir in bcc_result_folders(root, exclusions):
+        try:
+            with os.scandir(directory) as iterator:
+                names = sorted(
+                    entry.name for entry in iterator
+                    if entry.is_file(follow_symlinks=False) and not entry.name.startswith(INTERNAL_NAME_PREFIX)
+                    and is_bcc_result(exclusions, entry.name)
+                )
+        except OSError:
+            continue
+        results.extend(relative_dir.replace(os.sep, "/") + "/" + name for name in names)
+    if results:
+        lines.append("")
+        lines.append("BCC results read from the excluded build/ folder:")
+        lines.extend(results)
     return "\n".join(lines)

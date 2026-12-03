@@ -33,8 +33,12 @@ workers is 'auto' or a whole number 1-MAX_WORKERS (32). 'auto' runs one thread p
 Brisart Custom Code (BCC) is supported by both presets. BCC_LANGUAGE_EXTENSIONS (.bcc source,
   .bccdoc documents, .bccv value files, .bccpkg packages) are in standard and therefore in
   archive. BCC_RECORDED_EXTENSIONS (.args, .exit, .expected, .input: what each recorded command
-  test runs and must print; .seal and .sha256: the seed's seal and hash) are archive only,
-  because those names also turn up in projects that are not BCC. The seed's bcc.exe itself is
+  test runs and must print; .seal and .sha256: the seed's seal and hash) and
+  BCC_RESULT_EXTENSIONS (.out, .err: what `bcc verify` wrote for each test) are archive only,
+  because those names also turn up in projects that are not BCC. build/ stays excluded, but in
+  a BCC repository root export/scan.py reads its results: the files directly in build/ and in
+  the newest build/output/runs/<run>/ whose extension is in BCC_RESULT_FILE_EXTENSIONS and is
+  included. The seed's bcc.exe itself is
   never exported (.exe is an excluded suffix); seed/bcc.exe.sha256 and bcc.exe.seal record it.
   BCC_GENERATED_DIRS (.bcc-runlog, .bcc-revisions, .bcc-lease, .bcc-tmp) are what bcc writes
   beside a repository (the run log, revision history, leases, and scratch files) and are in
@@ -65,9 +69,9 @@ Known limitations
 Settings saved before v4.4.0 (last-used settings, custom profiles) hold their own lists, so at
   the first start of v4.4.0 application/storage.py's upgrade_saved_lists_once adds the BCC names
   to them once (upgrade_saved_lists here does the adding, and SAVED_LISTS_KEY marks an entry as
-  done). It only adds: archive entries get the language and recorded extensions, standard
-  entries only the language ones, every entry the generated folders; a name removed afterwards
-  stays removed. A .bccpkg or other BCC file is read as UTF-8 text for PROJECT_CONTEXT.md (invalid bytes become replacement
+  done; v4.5.0 raised it to 2 so archive entries also get .out and .err). It only adds: archive
+  entries get the language, recorded, and result extensions, standard entries only the
+  language ones, every entry the generated folders; a name removed afterwards stays removed. A .bccpkg or other BCC file is read as UTF-8 text for PROJECT_CONTEXT.md (invalid bytes become replacement
   characters); the ZIP and the hashes always hold the exact bytes.
 
 Raw ScanSettings() is not a preset: its extension and exclusion sets are empty, so it fails
@@ -114,6 +118,19 @@ VALID_PROFILES = frozenset({PROFILE_STANDARD, PROFILE_ARCHIVE})
 # because names such as .input, .exit, and .sha256 also turn up in projects that are not BCC.
 BCC_LANGUAGE_EXTENSIONS = frozenset({".bcc", ".bccdoc", ".bccv", ".bccpkg"})
 BCC_RECORDED_EXTENSIONS = frozenset({".args", ".exit", ".expected", ".input", ".seal", ".sha256"})
+# What `bcc verify` and `bcc test` write into build/: each test executable's output
+# (build/NAME-tests.out), each command test's output and errors (build/command.out, .err), and
+# the audit and evidence checks. Archive only, for the same reason as the recorded files. build/
+# stays an excluded folder; export/scan.py reads only these results from it (BCC_RESULT_FOLDER).
+BCC_RESULT_EXTENSIONS = frozenset({".out", ".err"})
+# Inside a BCC repository root (a cli.bcc file and a seed folder beside it), the files directly in
+# build/ and in the newest build/output/runs/<run>/ folder (where BCC Studio.bat keeps each run's
+# results) are exported when their extension is one of these and is also an included extension:
+# the results above, the launch log (build/studio-launch.txt), and crash reports and evidence
+# (.bccdoc). Every other file there (executables, caches, older runs) is still left out.
+BCC_RESULT_FOLDER = "build"
+BCC_RESULT_RUNS = ("output", "runs")
+BCC_RESULT_FILE_EXTENSIONS = BCC_RESULT_EXTENSIONS | {".txt", ".bccdoc"}
 # Generated beside a BCC repository by bcc itself (the run log, revision history, leases, and
 # scratch files). Not source, and a record of one machine, so exports leave them out.
 BCC_GENERATED_DIRS = frozenset({".bcc-runlog", ".bcc-revisions", ".bcc-lease", ".bcc-tmp"})
@@ -121,13 +138,13 @@ BCC_GENERATED_DIRS = frozenset({".bcc-runlog", ".bcc-revisions", ".bcc-lease", "
 # they were saved with. Entries without it were saved before the BCC lists existed; upgrade_saved_lists
 # adds the BCC entries to them once.
 SAVED_LISTS_KEY = "lists_version"
-SAVED_LISTS_VERSION = 1
+SAVED_LISTS_VERSION = 2
 STANDARD_EXTENSIONS = frozenset({
     ".py", ".json", ".csv", ".txt", ".md", ".toml", ".ini", ".cfg",
     ".yaml", ".yml", ".html", ".css", ".js", ".ts", ".tsx", ".jsx",
     ".sql", ".xml", ".bat", ".ps1", ".sh", ".gitignore", ".dockerignore",
 }) | BCC_LANGUAGE_EXTENSIONS
-ARCHIVE_EXTENSIONS = STANDARD_EXTENSIONS | BCC_RECORDED_EXTENSIONS | {
+ARCHIVE_EXTENSIONS = STANDARD_EXTENSIONS | BCC_RECORDED_EXTENSIONS | BCC_RESULT_EXTENSIONS | {
     ".rst", ".log", ".env.example", ".sample", ".template", ".lock",
     ".java", ".c", ".cpp", ".h", ".hpp", ".cs", ".go", ".rs", ".rb",
     ".php", ".swift", ".kt", ".kts", ".r", ".m", ".mm", ".pl", ".lua",
@@ -221,22 +238,30 @@ class ScanSettings:
 def upgrade_saved_lists(raw: Any) -> bool:
     """
     Bring one saved settings entry (the JSON of last-used settings or of a custom profile)
-    up to the current built-in lists, in place, and return whether anything changed. The
-    BCC language extensions and the generated BCC folders are added; the recorded BCC
-    extensions are added too when the entry was saved from the archive profile. Entries
-    only ever gain names, never lose one, and an entry already marked with
-    SAVED_LISTS_VERSION is left alone, so a name removed afterwards stays removed. A list
-    that is missing or is not a list of text is left as it is.
+    up to the current built-in lists, in place, and return whether anything changed. Each
+    version's additions are applied once, from the version the entry was saved with: version
+    1 adds the BCC language extensions and the generated BCC folders, and the recorded BCC
+    extensions when the entry was saved from the archive profile; version 2 adds the BCC
+    result extensions (.out, .err) to archive entries. Entries only ever gain names, never
+    lose one, and an entry already marked with SAVED_LISTS_VERSION is left alone, so a name
+    removed afterwards stays removed. A list that is missing or is not a list of text is left
+    as it is.
     """
     if not isinstance(raw, dict):
         return False
     marker = raw.get(SAVED_LISTS_KEY)
-    if isinstance(marker, int) and not isinstance(marker, bool) and marker >= SAVED_LISTS_VERSION:
+    saved = marker if isinstance(marker, int) and not isinstance(marker, bool) else 0
+    if saved >= SAVED_LISTS_VERSION:
         return False
-    extensions = BCC_LANGUAGE_EXTENSIONS
-    if raw.get("profile") == PROFILE_ARCHIVE:
-        extensions = extensions | BCC_RECORDED_EXTENSIONS
-    for name, additions in (("include_extensions", extensions), ("exclude_dirs", BCC_GENERATED_DIRS)):
+    archive = raw.get("profile") == PROFILE_ARCHIVE
+    extensions: frozenset[str] = frozenset()
+    folders: frozenset[str] = frozenset()
+    if saved < 1:
+        extensions = BCC_LANGUAGE_EXTENSIONS | (BCC_RECORDED_EXTENSIONS if archive else frozenset())
+        folders = BCC_GENERATED_DIRS
+    if saved < 2 and archive:
+        extensions = extensions | BCC_RESULT_EXTENSIONS
+    for name, additions in (("include_extensions", extensions), ("exclude_dirs", folders)):
         current = raw.get(name)
         if isinstance(current, list) and all(isinstance(item, str) for item in current):
             raw[name] = sorted(set(current) | additions)

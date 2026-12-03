@@ -7,13 +7,14 @@ Build the Build tab and run builds from the window: project folder selection, th
   profile dropdown with its description, the Build Project Context button, and Open Last
   Export Folder. prepare_build validates on the Tk thread; execute_build runs the export on
   the background worker, then saves last-used settings and records history; the outcome
-  becomes status bar text and dialogs.
+  becomes status bar text and dialogs, including the Build Complete message
+  (show_build_complete, with its Git line from format_git_line).
 
 Communication / relationships
 -----------------------------
 Imports export/pipeline.py (create_context, BuildResult), export/settings.py (profile names,
   ScanSettings), gui/state.py (GuiState, apply_profile_defaults, build_settings_from_state),
-  gui/widgets.py (open_folder, show_build_complete, MUTED), and application/storage.py (save_last_settings,
+  gui/widgets.py (open_folder, MUTED), and application/storage.py (save_last_settings,
   record_export). Imported by gui/window.py. Calls state.history_refresh, registered by
   gui/extras_tab.py, after each successful build. The profile description and the list of
   generated files are optional sections (build_profile_help, build_outputs) the View tab
@@ -30,7 +31,9 @@ Validation errors (no folder, bad sizes) appear before any thread starts. During
   button is disabled and the status bar shows the phase and file count. A ValueError from the
   build (such as a completeness stop) shows Build Stopped, cancellation only updates the
   status bar, and other errors show Build Failed. No dialogs appear while the window is
-  closing. A failed build keeps the previous last-export folder and saves nothing.
+  closing. A failed build keeps the previous last-export folder and saves nothing. The Build
+  Complete message omits the Git line when there is no branch or commit and the ZIP line when
+  no ZIP was made, and shows an unknown dirty state as "unverified", never "clean".
 
 Known limitations
 -----------------
@@ -62,7 +65,7 @@ from tkinter import filedialog, messagebox, ttk
 from export.pipeline import BuildResult, create_context
 from export.settings import PROFILE_ARCHIVE, PROFILE_STANDARD, VALID_PROFILES, ScanSettings
 from gui.state import GuiState, apply_profile_defaults, bind_visibility, build_settings_from_state, optional_section
-from gui.widgets import MUTED, open_folder, show_build_complete
+from gui.widgets import MUTED, open_folder
 from application import storage
 
 
@@ -218,3 +221,31 @@ def create_build_tab(
             return
         open_folder(state.last_export_dir)
     tk.Button(parent, text="Open Last Export Folder", command=open_last_export).pack(pady=(0, 8))
+
+
+def format_git_line(result: BuildResult) -> str:
+    if not result.git_branch and not result.git_commit_short:
+        return ""
+    branch_display = result.git_branch or "(detached HEAD)"
+    commit_display = result.git_commit_short or "unknown"
+    if result.git_is_dirty is None:
+        dirty_display = "unverified"
+    elif result.git_is_dirty:
+        dirty_display = "dirty"
+    else:
+        dirty_display = "clean"
+    return f"Git: {branch_display} @ {commit_display} ({dirty_display})\n\n"
+
+
+def show_build_complete(result: BuildResult) -> None:
+    snapshot_line = f"\n- {result.snapshot_path}" if result.snapshot_path else ""
+    messagebox.showinfo(
+        "Build Complete",
+        (
+            f"Export Folder:\n{result.export_dir}\n\n"
+            f"{format_git_line(result)}"
+            f"Included Files: {result.included_count}\n"
+            f"Skipped Files: {result.skipped_count}"
+            f"{snapshot_line}"
+        ),
+    )

@@ -24,7 +24,9 @@ REGISTRY holds every widget, MESSAGES every (kind, title, text) dialog, ASK_ANSW
   Notebook's tab(frame, state="hidden") or a Canvas's yview_moveto(0). Widget.dimensions
   holds the width, height, and requested height that winfo_width(), winfo_height(), and
   winfo_reqheight() report (1 until a test sets them, like an unplaced Tk window).
-  Widget.bind() stores callbacks and Widget.fire(sequence, **event) runs one. Text keeps its
+  Widget.bind() stores callbacks and Widget.fire(sequence, **event) runs one.
+  winfo_containing() reports POINTER[0], the widget a test says is under the pointer, and
+  winfo_class() reports the stand-in's class name (Text, Treeview, Label, ...). Text keeps its
   content, tracks the modified flag, and Text.user_edit(text) plays a person typing.
   Layout model: Widget.requested_height() stacks the heights and pady of a frame's placed
   children (Widget.children, Widget.visible) and is what winfo_reqheight() reports unless a test
@@ -56,6 +58,7 @@ MESSAGES = []
 ASK_ANSWER = [True]
 FOLDER = ['']
 ROOT = []
+POINTER = [None]
 
 
 class _Var:
@@ -181,6 +184,13 @@ class Widget:
 
     def winfo_height(self):
         return self.dimensions['height']
+
+    def winfo_class(self):
+        return self.kind
+
+    def winfo_containing(self, _x_root, _y_root):
+        """The widget under the pointer: whatever a test put in POINTER[0] (None: outside the window)."""
+        return POINTER[0]
 
     def winfo_reqheight(self):
         override = self.dimensions['reqheight']

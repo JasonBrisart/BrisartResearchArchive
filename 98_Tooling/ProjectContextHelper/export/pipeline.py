@@ -13,7 +13,7 @@ Communication / relationships
 -----------------------------
 Imports application/identity.py (output names, staging prefix), export/events.py, export/git_state.py,
   export/render.py, export/scan.py, export/snapshot.py, and export/settings.py. Imported by cli.py and
-  gui/build_tab.py (create_context, BuildResult), and gui/widgets.py (BuildResult); application/storage.py
+  gui/build_tab.py (create_context, BuildResult); application/storage.py
   names BuildResult in type annotations only. Export history is recorded by the callers through
   application/storage.py's record_export, not here.
 

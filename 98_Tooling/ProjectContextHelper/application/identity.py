@@ -21,7 +21,7 @@ Imports nothing, from the application or the standard library. Imported by cli.p
 
 Settings / parameters
 ---------------------
-APP_VERSION is 4.4.0. STATE_VENDOR_DIRNAME and STATE_APP_DIRNAME name the per-user folder
+APP_VERSION is 4.5.1. STATE_VENDOR_DIRNAME and STATE_APP_DIRNAME name the per-user folder
   where the state files live (for example %APPDATA%\\Brisart Research Archive\\Project Context Helper); the vendor
   folder is shared with other Brisart Research Archive tools. AUTHOR and AFFILIATION are written into every export and shown in the
   GUI. EXPORTS_DIRNAME is the default output folder inside the selected project. Any file or
@@ -49,7 +49,7 @@ Usage from the directory containing run.py:
 """
 
 APP_NAME = "Project Context Helper"
-APP_VERSION = "4.4.0"
+APP_VERSION = "4.5.1"
 AUTHOR = "Jason Brisart"
 AFFILIATION = "Brisart Research Archive"
 

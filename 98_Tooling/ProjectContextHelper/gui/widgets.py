@@ -3,49 +3,59 @@ File: gui/widgets.py
 
 Purpose
 -------
-Hold the small Tk pieces more than one tab uses: a vertically scrollable content area whose
-  scrollbar appears only when the content is taller than the window, a text box synced to a
-  StringVar, the muted text color, opening an export folder in the system file manager, and
-  the Build Complete message. Tabs call tkinter.messagebox directly for every other dialog.
+Hold the generic Tk building blocks the tabs share: a vertically scrollable content area whose
+  scrollbar appears only when the content is taller than the window and which the mouse wheel
+  scrolls wherever the pointer is inside it, a text box synced to a StringVar, the muted text
+  color, and opening a folder in the system file manager. Messages that belong to one tab live
+  in that tab (the Build Complete message is gui/build_tab.py's).
 
 Communication / relationships
 -----------------------------
-Imports export/pipeline.py (BuildResult). Imported by gui/build_tab.py (open_folder,
-  show_build_complete, MUTED), gui/options_tab.py (create_scrollable_area,
-  create_text_field, MUTED),
-  gui/extras_tab.py (create_scrollable_area, MUTED, open_folder), and gui/view_tab.py and
-  gui/window.py (MUTED).
+Imports only tkinter. Imported by gui/build_tab.py (open_folder, MUTED), gui/options_tab.py
+  (create_scrollable_area, create_text_field, MUTED), gui/extras_tab.py (create_scrollable_area,
+  MUTED, open_folder), and gui/view_tab.py and gui/window.py (MUTED).
 
 Settings / parameters
 ---------------------
 create_scrollable_area(parent) returns the frame to fill; the frame stretches to the canvas
   width. The scroll region is the content's requested height (never less than the view), and
   scrollbar_needed() decides whether the scrollbar is packed: only when that height exceeds
-  the visible height. Mouse-wheel scrolling uses MouseWheel (delta/120 per step) on Windows
-  and macOS and Button-4/5 on Linux, bound only while the pointer is over the area, and does
-  nothing while the scrollbar is hidden.
+  the visible height. The wheel is one application-wide handler (on_wheel, bound with bind_all
+  to MouseWheel on Windows and macOS and Button-4/5 on Linux each time an area is made, which
+  rebinds the same function). It finds the widget under the pointer (winfo_containing on the
+  event's screen position, not the widget Tk delivered the event to), walks up its masters to
+  the nearest scrollable area, and scrolls it by wheel_units(event): one unit per 120 of delta,
+  and at least one for any nonzero delta. An area whose scrollbar is hidden does not move.
 
 Edge cases
 ----------
-The layout is recomputed when the content resizes (a section is hidden or shown), when the
+The pointer is almost always over the content's labels and frames, not the canvas itself, so
+  the wheel must not depend on the canvas's Enter and Leave events: Tk sends the canvas a
+  Leave whenever the pointer moves onto one of its children, and versions before 4.5.1 dropped
+  the wheel binding there, so the page scrolled only with the pointer on the scrollbar. A text
+  box, list, or tree (SELF_SCROLLING_CLASSES) under the pointer that can scroll itself (its yview is not the whole
+  content) keeps the wheel and the page stays put; one that shows everything passes it on. A
+  pointer over no widget of this program, or over a Tk-internal window that winfo_containing
+  cannot name (a combobox's drop-down), uses the widget the event arrived at. Only the area
+  under the pointer moves, so hidden notebook tabs never scroll.
+  The layout is recomputed when the content resizes (a section is hidden or shown), when the
   area resizes, and when the area is mapped, so a tab that was hidden while sections changed
   is correct the moment it is shown. When the scrollbar goes away the view returns to the
   top. An area Tk has not sized yet (height 1 or less) never shows a scrollbar. Showing the
   scrollbar narrows the area by its own width, which cannot change the content's height
   because the labels use fixed wrap widths, so the layout settles in one step.
   open_folder uses os.startfile; where that does not exist (macOS, Linux) it shows the path in
-  a message instead, and any other failure shows an error. The Build Complete message omits
-  the Git line when there is no branch or commit and the ZIP line when no ZIP was made, and
-  shows an unknown dirty state as "unverified", never "clean".
+  a message instead, and any other failure shows an error.
 
 Known limitations
 -----------------
 A text box changed by code (a profile loaded) replaces its content and clears its undo history,
-  so Ctrl+Z cannot bring back the previous profile's list. Wheel bindings use bind_all and
-  unbind_all, so they replace any other global wheel handler
-  while the pointer is inside the area. Small trackpad deltas (under 120) can round to zero.
-  Not verified on a real display: the tests drive this code through a recording stand-in for
-  tkinter, so how the scrollbar and layout look needs a manual check on each platform.
+  so Ctrl+Z cannot bring back the previous profile's list. The wheel handler is bound with
+  bind_all, so it replaces any other application-wide wheel handler (this program has none).
+  A text box at its last line keeps the wheel instead of handing it to the page. Areas are
+  remembered for the life of the process (one window). Not verified on a real display: the
+  tests drive this code through a recording stand-in for tkinter, so how the scrollbar and
+  wheel feel needs a manual check on each platform.
 
 Examples
 --------
@@ -62,13 +72,15 @@ Usage from the directory containing run.py:
 """
 
 from pathlib import Path
+from typing import Callable
 import os
 import tkinter as tk
 from tkinter import messagebox
 
-from export.pipeline import BuildResult
-
 MUTED = "#666666"
+
+# Every scrollable area's canvas and the function that scrolls it by a number of units.
+_SCROLL_AREAS: dict[object, Callable[[int], None]] = {}
 
 
 def scrollbar_needed(content_height: int, view_height: int) -> bool:
@@ -78,6 +90,63 @@ def scrollbar_needed(content_height: int, view_height: int) -> bool:
     appear.
     """
     return view_height > 1 and content_height > view_height
+
+
+def wheel_units(event) -> int:
+    """
+    How many units one wheel event scrolls, down positive. Linux reports Button-4 (up) and
+    Button-5 (down); Windows reports a delta of 120 per notch; macOS and precision trackpads
+    report smaller deltas, which scroll one unit instead of rounding to none.
+    """
+    number = getattr(event, "num", None)
+    if number == 4:
+        return -1
+    if number == 5:
+        return 1
+    delta = getattr(event, "delta", 0) or 0
+    units = int(-delta / 120)
+    if units == 0 and delta:
+        units = -1 if delta > 0 else 1
+    return units
+
+
+SELF_SCROLLING_CLASSES = frozenset({"Text", "Listbox", "Treeview"})
+
+
+def scrolls_itself(widget) -> bool:
+    """True for a text box, list, or tree whose own content is longer than it shows."""
+    try:
+        if widget.winfo_class() not in SELF_SCROLLING_CLASSES:
+            return False
+        first, last = widget.yview()
+    except (AttributeError, TypeError, ValueError, tk.TclError):
+        return False
+    return (float(first), float(last)) != (0.0, 1.0)
+
+
+def area_under(widget) -> Callable[[int], None] | None:
+    """The scroll function of the nearest scrollable area that holds widget, or None."""
+    while widget is not None:
+        scroll = _SCROLL_AREAS.get(widget)
+        if scroll is not None:
+            return scroll
+        if scrolls_itself(widget):
+            return None
+        widget = getattr(widget, "master", None)
+    return None
+
+
+def on_wheel(event) -> None:
+    """Scroll the area under the pointer, wherever inside it the pointer is."""
+    origin = event.widget
+    try:
+        widget = origin.winfo_containing(event.x_root, event.y_root) or origin
+    except (AttributeError, KeyError, tk.TclError):
+        widget = origin
+    scroll = area_under(widget)
+    units = wheel_units(event)
+    if scroll is not None and units:
+        scroll(units)
 
 
 def create_scrollable_area(parent: tk.Frame) -> tk.Frame:
@@ -117,30 +186,13 @@ def create_scrollable_area(parent: tk.Frame) -> tk.Frame:
     # A tab that was hidden while sections changed has no Configure to report that; showing it does.
     canvas.bind("<Map>", update_layout)
 
-    def on_mousewheel(event) -> None:
+    def scroll(units: int) -> None:
         if scrollbar_shown:
-            canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+            canvas.yview_scroll(units, "units")
 
-    def on_mousewheel_linux_up(_event) -> None:
-        if scrollbar_shown:
-            canvas.yview_scroll(-1, "units")
-
-    def on_mousewheel_linux_down(_event) -> None:
-        if scrollbar_shown:
-            canvas.yview_scroll(1, "units")
-
-    def bind_wheel(_event=None) -> None:
-        canvas.bind_all("<MouseWheel>", on_mousewheel)
-        canvas.bind_all("<Button-4>", on_mousewheel_linux_up)
-        canvas.bind_all("<Button-5>", on_mousewheel_linux_down)
-
-    def unbind_wheel(_event=None) -> None:
-        canvas.unbind_all("<MouseWheel>")
-        canvas.unbind_all("<Button-4>")
-        canvas.unbind_all("<Button-5>")
-
-    canvas.bind("<Enter>", bind_wheel)
-    canvas.bind("<Leave>", unbind_wheel)
+    _SCROLL_AREAS[canvas] = scroll
+    for sequence in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+        canvas.bind_all(sequence, on_wheel)
 
     return content
 
@@ -178,31 +230,3 @@ def open_folder(path: Path) -> None:
         messagebox.showinfo("Open Folder", f"Export folder:\n{path}")
     except Exception as exc:
         messagebox.showerror("Open Folder Failed", str(exc))
-
-
-def format_git_line(result: BuildResult) -> str:
-    if not result.git_branch and not result.git_commit_short:
-        return ""
-    branch_display = result.git_branch or "(detached HEAD)"
-    commit_display = result.git_commit_short or "unknown"
-    if result.git_is_dirty is None:
-        dirty_display = "unverified"
-    elif result.git_is_dirty:
-        dirty_display = "dirty"
-    else:
-        dirty_display = "clean"
-    return f"Git: {branch_display} @ {commit_display} ({dirty_display})\n\n"
-
-
-def show_build_complete(result: BuildResult) -> None:
-    snapshot_line = f"\n- {result.snapshot_path}" if result.snapshot_path else ""
-    messagebox.showinfo(
-        "Build Complete",
-        (
-            f"Export Folder:\n{result.export_dir}\n\n"
-            f"{format_git_line(result)}"
-            f"Included Files: {result.included_count}\n"
-            f"Skipped Files: {result.skipped_count}"
-            f"{snapshot_line}"
-        ),
-    )

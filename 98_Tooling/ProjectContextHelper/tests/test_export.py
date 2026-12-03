@@ -12,7 +12,8 @@ Verify the export engine end to end and the settings rules it depends on: output
   profiles with a bcc fence hint while compiled .bccbin artifacts stay out, a whole BCC
   repository (language files by both profiles; the recorded .args, .exit, .expected, .input,
   .seal, and .sha256 files by archive only; seed/bcc.exe, build/, and the generated .bcc-
-  folders never), the fast line
+  folders never), the BCC test results archive reads from build/ (build/ itself and the
+  newest run only, only in a BCC repository, never twice), the fast line
   count and redaction matching their
   reference rules exactly, Git State pruning excluded folders, identical results with 1 or 8 threads, auto and
   clamped worker counts, single-read capture, Markdown-only redaction, completeness stops,
@@ -257,7 +258,7 @@ class EngineTests(IsolatedStateMixin, unittest.TestCase):
             "tests/commands/hello.bcc": "show 2\n", "tests/commands/hello.args": "--x\n", "tests/commands/hello.exit": "0\n",
             "tests/commands/hello.expected": "2\n", "tests/commands/hello.input": "in\n", "tests/commands/Hello2.EXPECTED": "3\n",
             "seed/bcc.exe": "MZ binary", "seed/bcc.exe.sha256": "abc  bcc.exe\n", "seed/bcc.exe.seal": "bcc.exe sealed abc\n",
-            "build/out.bccdoc": "generated\n", "app.bccbin": "compiled",
+            "build/cache/out.bccdoc": "generated\n", "app.bccbin": "compiled",
             ".bcc-runlog/events.chain": "x", ".bcc-runlog/detail/000001.code": "x", ".bcc-revisions/cli.bcc.history": "x",
             ".bcc-revisions/old.bcc": "stale copy\n", ".bcc-lease/a.bccv": "1\n", ".bcc-tmp/scratch.bcc": "show 9\n",
         }
@@ -308,6 +309,75 @@ class EngineTests(IsolatedStateMixin, unittest.TestCase):
         for name in ("tests/commands/hello.args", "tests/commands/hello.exit", "tests/commands/hello.expected", "tests/commands/hello.input",
                      "seed/bcc.exe.sha256", "seed/bcc.exe.seal"):
             self.assertEqual(skipped[name], "extension_not_included", name)
+
+    def bcc_results(self):
+        """What `bcc verify` and BCC Studio.bat leave in build/: results, executables, a cache, and two run folders."""
+        files = {
+            "build/lists-tests.out": "CHECK FAIL sorted\n", "build/command.err": "usage\n", "build/studio-launch.txt": "stopped\n",
+            "build/studio-crash-1.bccdoc": "title Crash\n", "build/lists-tests.exe": "MZ", "build/notes.md": "x\n",
+            "build/cache/studio.out": "cached\n",
+            "build/output/runs/20261203-055013-034/random-tests.out": "ERROR newest\n",
+            "build/output/runs/20261203-055013-034/random-tests.exe": "MZ",
+            "build/output/runs/20261202-101010-001/random-tests.out": "ERROR older\n",
+        }
+        for name, text in files.items():
+            path = self.project / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+
+    def test_archive_exports_the_bcc_results_in_build_and_the_newest_run_only(self):
+        self.bcc_repository()
+        self.bcc_results()
+        result = self.build()
+        manifest = json.loads(result.manifest_path.read_text(encoding="utf-8"))
+        included = {Path(r["relative_path"]).as_posix() for r in manifest["included_files"]}
+        self.assertEqual(
+            {name for name in included if name.startswith("build/")},
+            {"build/lists-tests.out", "build/command.err", "build/studio-launch.txt", "build/studio-crash-1.bccdoc",
+             "build/output/runs/20261203-055013-034/random-tests.out"},
+        )
+        self.assertEqual(manifest["source_completeness"]["status"], "PASS")
+        text = result.context_path.read_text(encoding="utf-8")
+        self.assertIn("CHECK FAIL sorted", text)
+        self.assertIn("ERROR newest", text)
+        for absent in ("ERROR older", "cached\n", "generated\n"):
+            self.assertNotIn(absent, text)
+        tree = text.split("## Folder Tree")[1].split("## File Index")[0]
+        self.assertIn("build/output/runs/20261203-055013-034/random-tests.out", tree)
+        self.assertNotIn("random-tests.exe", tree)
+        with zipfile.ZipFile(result.snapshot_path) as archive:
+            names = archive.namelist()
+            self.assertEqual(archive.read("project_files/build/lists-tests.out"), b"CHECK FAIL sorted\n")
+            self.assertFalse([name for name in names if name.endswith(".exe")])
+
+    def test_bcc_results_are_read_only_from_a_bcc_repository_and_only_by_archive(self):
+        self.bcc_results()
+        manifest = json.loads(self.build().manifest_path.read_text(encoding="utf-8"))
+        included = {Path(r["relative_path"]).as_posix() for r in manifest["included_files"]}
+        self.assertFalse([name for name in included if name.startswith("build/")], "not a BCC repository: no cli.bcc and seed")
+        self.bcc_repository()
+        self.settings = settings_for_profile("standard")
+        manifest = json.loads(self.build().manifest_path.read_text(encoding="utf-8"))
+        included = {Path(r["relative_path"]).as_posix() for r in manifest["included_files"]}
+        self.assertFalse([name for name in included if name.startswith("build/")], "standard includes .txt and .bccdoc but not .out")
+
+    def test_a_build_folder_that_is_not_excluded_is_walked_normally_and_listed_once(self):
+        self.bcc_repository()
+        self.bcc_results()
+        self.settings.exclude_dirs.discard("build")
+        manifest = json.loads(self.build().manifest_path.read_text(encoding="utf-8"))
+        paths = [Path(r["relative_path"]).as_posix() for r in manifest["included_files"]]
+        self.assertEqual(len(paths), len(set(paths)), "no file is captured twice")
+        self.assertIn("build/output/runs/20261202-101010-001/random-tests.out", paths, "every run, since nothing excludes build")
+
+    def test_a_bcc_result_over_the_file_limit_fails_required_completeness(self):
+        self.bcc_repository()
+        self.bcc_results()
+        (self.project / "build" / "huge-tests.out").write_bytes(b"x" * 4096)
+        self.settings.max_file_bytes = 1024
+        with self.assertRaises(ValueError) as caught:
+            self.build()
+        self.assertIn("huge-tests.out", str(caught.exception))
 
     def test_zip_is_valid_ordered_and_parallel_safe(self):
         (self.project / "big.txt").write_bytes(b"block " * 300_000)

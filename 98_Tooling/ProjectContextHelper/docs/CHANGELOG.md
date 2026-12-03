@@ -4,6 +4,47 @@ All notable changes to Project Context Helper are documented here.
 
 ---
 
+## [4.5.1] - 2026-12-03
+
+The mouse wheel now scrolls the Options and Extras tabs wherever the pointer is inside them. Before this release it scrolled a tab only after the pointer had been on the scrollbar itself.
+
+All 120 tests pass on Python 3.12 (Linux): the 119 from v4.5.0 plus 1 new. The new test fails against the v4.5.0 `gui/widgets.py`, and it also caught two deliberate breakages, applied one at a time and reverted: a text box with more to show losing the wheel to the page, and a small trackpad delta rounding to no movement. The tests drive the window through a recording stand-in for tkinter, so how the wheel feels on a real display still needs a manual check on Windows.
+
+### Fixed
+- **The wheel scrolled a tab only from its scrollbar** (`gui/widgets.py`). Each scrollable area bound the wheel when the pointer entered its canvas and unbound it on the canvas's Leave. Tk also sends that Leave when the pointer moves from the canvas onto one of its children, and a tab's content (its labels, frames, and fields) covers the canvas, so the binding was dropped almost at once. Now one application-wide handler, `on_wheel`, finds the widget under the pointer from the event's screen position (`winfo_containing`), walks up its masters to the nearest scrollable area (`area_under`), and scrolls that area. There are no Enter or Leave bindings left. Only the tab under the pointer moves, never a hidden one, and on Windows it no longer matters which widget Tk delivered the event to.
+- **Small wheel deltas did nothing** (`gui/widgets.py`). `wheel_units` turns any nonzero delta smaller than one notch (macOS, precision trackpads) into one unit instead of rounding it to zero, which removes the old known limitation.
+
+### Changed
+- **A text box keeps the wheel only while it has more to show** (`gui/widgets.py`). `scrolls_itself` treats a Text, Listbox, or Treeview (`SELF_SCROLLING_CLASSES`) whose own view is not its whole content as the wheel's owner; one that shows everything passes the wheel to the page.
+- **The Build Complete message lives with the Build tab** (`gui/build_tab.py`, `gui/widgets.py`). `show_build_complete` and `format_git_line` were only ever used by the Build tab, and `gui/widgets.py` says it holds what the tabs share; moving them also removes its import of `export/pipeline.py`, so `gui/widgets.py` now imports only tkinter. The message is unchanged.
+- **Documentation**: the headers of `gui/widgets.py` (rewritten for the new wheel handling, with its Enter/Leave pitfall under Edge cases), `gui/build_tab.py`, `export/pipeline.py`, `tests/test_gui.py`, and `tests/fake_tk.py`, and the View and Tests parts of `docs/README.md`. `APP_VERSION` is now `4.5.1`.
+
+### Tests
+- `tests/test_gui.py` (one new, one updated): with no Enter or Leave bindings, the wheel over a label deep in the Options tab scrolls the Options tab only; over the Extras tab it scrolls Extras even though the event was delivered to the Options canvas; Linux Button-4 and Button-5 and a small trackpad delta each move one unit; a text box with more to show keeps the wheel and one that shows everything passes it on; and with the pointer over no widget, the widget the event arrived at decides. The scrollbar test drives the wheel the same way.
+- `tests/fake_tk.py`: `winfo_containing` reports `POINTER[0]`, the widget a test puts under the pointer, and `winfo_class` reports the stand-in's class name.
+
+---
+
+## [4.5.0] - 2026-12-03
+
+Archive exports of a Brisart Custom Code repository now include the results of `bcc verify`. BCC's own file types were already all exported (language files in both profiles, recorded files in archive), but `build/` is an excluded folder, so the files that say why a test failed (`build/NAME-tests.out`, `build/command.out` and `.err`, `build/studio-launch.txt`) never reached an export, and neither did the run folders `BCC Studio.bat` keeps under `build/output/runs/`. `build/` stays excluded; only those results are read from it.
+
+All 119 tests pass on Python 3.12 (Linux): the 114 from v4.4.0 plus 5 new. Five deliberate breakages were applied one at a time and reverted, and each was caught: only `build/` read and not the newest run, the oldest run read instead of the newest, results read when `.out` is not included, results read outside a BCC repository, and `build/` read twice when it is not excluded. Not yet run against the real repository on Windows.
+
+### Added
+- **BCC test results in the archive profile** (`export/settings.py`, `export/scan.py`). `BCC_RESULT_EXTENSIONS` is `.out` and `.err`, archive only, since those names turn up in projects that are not BCC. When the export root is a BCC repository (`is_bcc_repository`: a `cli.bcc` file and a `seed` folder), `build/` is an excluded folder, and `.out` or `.err` is included, `discover_candidates` also reads the regular files directly in `build/` and in the newest `build/output/runs/<run>/` (`bcc_result_folders`; run folders are named by time) whose extension is in `BCC_RESULT_FILE_EXTENSIONS` (`.out`, `.err`, `.txt`, `.bccdoc`) and is included. Executables, `build/cache`, every other subfolder, and older runs are still left out, and `.exe` is still an excluded suffix. A result over the per-file limit is skipped as `file_too_large` and fails a required completeness check like any eligible file.
+- **The folder tree lists them** (`export/scan.py`). `build_tree` applies exclusions only, so it would have hidden files that are in the index; the results read from `build/` are listed after the tree under "BCC results read from the excluded build/ folder".
+
+### Changed
+- **Saved settings are upgraded once more** (`export/settings.py`). `SAVED_LISTS_VERSION` is 2. `upgrade_saved_lists` now applies each version's additions from the version an entry was saved with: an entry from v4.3.0 or earlier gets everything at once, and an entry saved by v4.4.0 (version 1) gets only `.out` and `.err`, and only if it was saved from the archive profile. A name removed under v4.4.0 stays removed.
+- **Documentation** (`docs/README.md`, and the headers of `export/settings.py` and `export/scan.py`). The Profiles table has a BCC test results row, the Brisart Custom Code section says what is read from `build/`, and the Troubleshooting table covers missing results. `APP_VERSION` is now `4.5.0`.
+
+### Tests
+- `tests/test_export.py` (four new): archive exports the five results in `build/` and the newest run and nothing else (not the older run, the cache, the executables, or `notes.md`), with completeness PASS, the content and the tree showing them, and no `.exe` in the ZIP; nothing is read from `build/` outside a BCC repository or by the standard profile (which includes `.txt` and `.bccdoc` but not `.out`); with `build` not excluded every file is captured once and every run is walked normally; a result over the file limit fails required completeness. The miniature repository's generated `.bccdoc` moved to `build/cache/`, which is still never read.
+- `tests/test_storage.py` (one new, three updated): settings saved by v4.4.0 gain only `.out` and `.err` in archive and nothing in standard, and a name removed under v4.4.0 stays removed; the v4.3.0 fixtures and markers use version 2.
+
+---
+
 ## [4.4.0] - 2026-11-30
 
 Project Context Helper now exports a whole Brisart Custom Code (BCC) repository. Before this release only `.bcc` was an included extension, so an export of a BCC repository left out its documents, value files, packages, the recorded command-test files, and the seed's hash and seal, and the Source Completeness Check still said PASS because those files were intentional exclusions, not failures. The language's own files are now in both profiles; the files a BCC repository records beside its source are in the archive profile; and the folders `bcc` generates beside a repository are never exported. Settings saved by earlier releases are brought up to date automatically the first time 4.4.0 starts, so nobody has to reset anything by hand. Every other output format is unchanged.

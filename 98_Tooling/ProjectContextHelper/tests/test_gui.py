@@ -8,7 +8,8 @@ Verify the desktop window's behavior without a display: every control exists, Bu
   history), Performance and Recent Exports live on the Extras tab, the View tab hides and
   restores sections in place and remembers the choice without changing any setting, the
   layout reflows and a scrollbar exists only while a tab's content is taller than its
-  window, the Expert Mode button shows and hides the Advanced Filters (off by default,
+  window, the mouse wheel scrolls the tab under the pointer wherever the pointer is in it
+  (and leaves a text box that can scroll itself alone), the Expert Mode button shows and hides the Advanced Filters (off by default,
   remembered, saved in profiles, and the only switch for them), the note beside it says when
   custom filters are hidden, Reset to Default Settings restores only the Advanced Filters to
   the selected profile's defaults after asking, the Extras tab disappears (now and at the next launch) when every one of its
@@ -528,10 +529,10 @@ class GuiTests(unittest.TestCase):
                 content.dimensions['reqheight'] = wanted
                 content.fire('<Configure>')
             def wheel_steps():
-                canvas.fire('<Enter>')
+                fake_tk.POINTER[0] = content
                 handler = [c for c in canvas.calls if c[0] == 'bind_all' and c[1][0] == '<MouseWheel>'][-1][1][1]
                 before = len([c for c in canvas.calls if c[0] == 'yview_scroll'])
-                handler(SimpleNamespace(delta=-120))
+                handler(SimpleNamespace(widget=canvas, x_root=0, y_root=0, delta=-120, num='??'))
                 return len([c for c in canvas.calls if c[0] == 'yview_scroll']) - before
             settle(600, 900)
             assert bar.visible is True and canvas.options['scrollregion'] == (0, 0, 700, 900)
@@ -555,6 +556,56 @@ class GuiTests(unittest.TestCase):
             extras_canvas.dimensions.update(height=500, width=700)
             extras_canvas.fire('<Map>')
             assert extras_bar.visible is True
+        ''')
+
+    def test_the_wheel_scrolls_the_tab_under_the_pointer_wherever_it_is_in_the_tab(self):
+        # Regression: the wheel was bound on the canvas's Enter and dropped on its Leave, which Tk
+        # also sends when the pointer moves onto a label inside it, so a tab scrolled only with
+        # the pointer on the scrollbar.
+        self.run_scenario('''
+            from types import SimpleNamespace
+            from gui.widgets import wheel_units
+            def area(frame):
+                canvas = [w for w in fake_tk.REGISTRY if w.kind == 'Canvas' and inside(w, frame) and
+                          [c for c in w.calls if c[0] == 'create_window']][0]
+                content = [c for c in canvas.calls if c[0] == 'create_window'][0][2]['window']
+                canvas.dimensions.update(height=500, width=700)
+                content.dimensions['reqheight'] = 2000
+                content.fire('<Configure>')
+                return canvas
+            options, extras = area(options_frame), area(extras_frame)
+            for canvas in (options, extras):
+                assert not [c for c in canvas.calls if c[0] == 'bind' and c[1][0] in ('<Enter>', '<Leave>')]
+                assert '<Enter>' not in canvas.bindings and '<Leave>' not in canvas.bindings
+            handlers = {c[1][0]: c[1][1] for c in options.calls if c[0] == 'bind_all'}
+            assert set(handlers) == {'<MouseWheel>', '<Button-4>', '<Button-5>'}
+            def scrolled(canvas):
+                return [c[1][0] for c in canvas.calls if c[0] == 'yview_scroll']
+            def wheel(over, sequence='<MouseWheel>', **fields):
+                fake_tk.POINTER[0] = over
+                event = dict(widget=options, x_root=10, y_root=10, delta=0, num='??')
+                event.update(fields)
+                handlers[sequence](SimpleNamespace(**event))
+            deep_label = [w for w in fake_tk.REGISTRY if w.kind == 'Label' and inside(w, options_frame)][-1]
+            wheel(deep_label, delta=-120)
+            assert scrolled(options) == [1] and scrolled(extras) == [], 'a label deep in the Options tab scrolls the Options tab only'
+            extras_label = [w for w in fake_tk.REGISTRY if w.kind == 'Label' and inside(w, extras_frame)][-1]
+            wheel(extras_label, '<Button-4>', num=4)
+            assert scrolled(extras) == [-1] and scrolled(options) == [1], 'the event goes to the tab under the pointer, not the one Tk sent it to'
+            wheel(extras_label, '<Button-5>', num=5)
+            wheel(extras_label, delta=-3)
+            assert scrolled(extras) == [-1, 1, 1], 'Linux buttons and a small trackpad delta each move one unit'
+            box = [w for w in fake_tk.REGISTRY if w.kind == 'Text' and inside(w, options_frame)][0]
+            box.yview = lambda: (0.0, 0.5)
+            wheel(box, delta=-120)
+            assert scrolled(options) == [1], 'a text box with more to show keeps the wheel'
+            box.yview = lambda: (0.0, 1.0)
+            wheel(box, delta=-120)
+            assert scrolled(options) == [1, 1], 'a text box that shows everything passes the wheel to the page'
+            wheel(None, delta=-120)
+            assert scrolled(options) == [1, 1, 1], 'over no widget, the widget the event arrived at decides'
+            fake_tk.POINTER[0] = None
+            assert wheel_units(SimpleNamespace(num='??', delta=360)) == -3 and wheel_units(SimpleNamespace(num='??', delta=0)) == 0
         ''')
 
     def test_hiding_a_section_gives_back_its_space_on_every_tab(self):
