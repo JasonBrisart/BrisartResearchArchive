@@ -265,7 +265,3 @@ The release machine is shared, and single runs of the same release differ by up 
 - [`CHANGELOG.md`](CHANGELOG.md): release history
 
 How the BSR2 parameters are generated is documented in the header of `tools/generate_bsr2_parameters.py`, and `tests/test_bsr2_parameters.py` checks that the embedded tables match it.
-
-## Licensing
-
-This project is part of the Brisart ecosystem. Licensing terms and ecosystem policies are maintained by the BrisartLicensing project.
