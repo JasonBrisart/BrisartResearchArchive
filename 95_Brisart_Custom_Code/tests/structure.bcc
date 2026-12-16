@@ -1,8 +1,9 @@
 ## Purpose:
 ##     Tests, written in BCC, for what the BCC folder itself must be: the root
 ##     holds only the BCC entry files and the known folders, every source file
-##     is BCC (or data the language needs), the README and the newest changelog
-##     entry name the version the compiler reports (version.bcc), every document
+##     is BCC (or data the language needs) except that docs/ may also hold
+##     files of any other kind, the README and the newest changelog entry name
+##     the version the compiler reports (version.bcc), every .bccdoc document
 ##     in docs/ is a document in the format written down in docs/README.bccdoc
 ##     (every row begins with a word: title, release, part, item, note, row, or
 ##     code, and a row too long for a line continues on the lines under it, each
@@ -194,9 +195,22 @@ test "the root holds only the entry files and the known folders":
     # each one is named, so a failure says what to move out of the BCC folder
     # and not only that something is there
     walk name through unexpected:
-        show "not expected at the root of the BCC folder: " + name
+        show "DETAIL " + name + " is not expected at the root of the BCC folder: move it out"
 
     claim unexpected == [] as only_the_entry_files_and_the_known_folders_at_the_root
+
+test "docs/ may hold a file of any kind, and no other folder may":
+    claim (Structure.allowed("docs/BCC_Beginners_Guide_Preview_Build_1.docx")
+            also Structure.allowed("docs/guides/notes.pdf")
+            also Structure.allowed("docs/README.bccdoc")
+    ) as a_document_of_any_kind_is_kept_in_docs
+
+    claim (lacking Structure.allowed("BCC_Beginners_Guide_Preview_Build_1.docx")
+            also lacking Structure.allowed("tools/guide.docx")
+            also lacking Structure.allowed("examples/notes.txt")
+            also lacking Structure.allowed("tests/docs/x.docx")
+            also lacking Structure.allowed("mydocs/x.docx")
+    ) as and_anywhere_else_it_is_still_refused
 
 test "every file is BCC or data":
     call Evidence.files() as files
@@ -207,7 +221,7 @@ test "every file is BCC or data":
             add path to bad
 
     walk path through bad:
-        show "not a file type BCC keeps: " + path
+        show "DETAIL " + path + " is not a file type BCC keeps: move it into docs/ or out of the BCC folder"
 
     claim bad == [] as only_allowed_file_types
 
@@ -238,6 +252,9 @@ test "the launcher names nothing that reaches a network or hides a command, and 
     claim (holds(launcher, "verify-events.txt")
             also holds(launcher, "findstr /b /c:\"EVENT \"")
     ) as and_shows_what_the_tests_said_with_note_so_a_retry_that_was_needed_is_not_silent
+
+    claim (holds(launcher, "findstr /b /c:\"DETAIL \"")
+    ) as and_shows_what_a_failed_claim_found_so_a_file_out_of_place_is_named
 
     claim (holds(launcher, "verify-errors.txt")
             also holds(launcher, ":NOTE_LEDGER")
@@ -906,6 +923,15 @@ library Structure:
                 "urlcache", "-encodedcommand", "frombase64string", "http:", "https:", "ftp:"]
 
     job allowed(path: Phrase):
+        # the BCC folder holds BCC source, documents, and data. docs/ is the one
+        # folder that may also hold files of any other kind, such as a guide
+        # written in a word processor: nothing compiles, runs, or reads them
+        # (bcc verify, bcc fmt, and the tests of documents read the .bccdoc
+        # files of docs/ only), and a program may not write into docs/
+        # (Warden.fenced_folders), so a file there is kept and never used
+        provided begins_with(path, "docs/"):
+            give yes
+
         walk suffix through Structure.suffixes():
             provided finishes_with(path, suffix):
                 give yes

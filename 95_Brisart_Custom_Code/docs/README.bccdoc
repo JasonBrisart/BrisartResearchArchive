@@ -1,4 +1,4 @@
-title Brisart Custom Code 1.213.0
+title Brisart Custom Code 1.215.0
 
 note BCC is a programming language and its toolchain, written in BCC. Its
     compiler writes Windows ARM64 executables (PE32+, Machine 0xAA64) that call
@@ -130,7 +130,7 @@ note This needs a Windows on ARM computer. From a console in the folder that
 
 code seed\bcc.exe version
 
-note It prints the version of the source the seed was built from: 1.213.0 once
+note It prints the version of the source the seed was built from: 1.215.0 once
     `bcc reseal` has made the seed from this tree. If Windows or security
     software stops it instead, nothing of BCC has run: see the last note of this
     part.
@@ -968,8 +968,13 @@ note What a line is, and what makes it hard to change. A line is NUMBER STAMP
     virus scanner, is waited for, up to about six and a half seconds, and when
     the process still cannot write, it ends and says why: the Windows error in
     words, how many times it tried, and whether the file and its folder are
-    there. Leave the .bcc-ledger- folders alone while BCC runs: a folder that is
-    removed under a running process ends it.
+    there. Leave the .bcc-ledger- folders alone while BCC runs: a file or a
+    folder of the ledger that is removed under a running process ends it, and
+    is never made again, so the files left behind still say what happened.
+    Keep the .bcc-ledger- folders out of Git and out of any tool that discards
+    or cleans files, and keep the BCC folder outside a synced folder if a sync
+    client removes files from it: bcc verify fails when the ledger is not whole,
+    and the launcher then shows each PROBLEM line with what it means.
 
 note Reading it back. `bcc ledger` checks every line and every file.
     `bcc ledger show` prints the last lines. `bcc ledger summary` says what ran,
@@ -1447,6 +1452,10 @@ note seed\bcc.exe verify rebuilds the compiler twice and requires identical
     compiler it has just built), writes the BCC's evidence and verifies it,
     checks that BCC Studio compiles (no executable of it is written), and builds
     one program twice for identical bytes. It prints VERIFY OK or VERIFY FAILED.
+    When a test file fails, BCC Studio.bat shows under its name the claims that
+    failed and, on DETAIL lines, what a claim found: a file that does not belong
+    in the BCC folder is named with the words to move it out, so the cause is on
+    the screen and not only in the run folder.
 
 note After a change to code that is compiled into bcc.exe, the first verify says
     the seed is not current and names `bcc reseal`, which builds the compiler of
@@ -1474,7 +1483,11 @@ part BCC from start to finish
 note Every file of the source is BCC: tests/native.bcc checks that the
     language's words are not the reserved words of widely used languages, that
     no code launches or names another language's tools, and tests/structure.bcc
-    that every file is BCC or data the language needs. Every bcc.exe is built by
+    that every file is BCC or data the language needs. The one exception is
+    docs/, which may also hold files of any other kind, such as a guide written
+    in a word processor: nothing in BCC compiles, runs, or reads them (every
+    tool that reads docs/ reads its .bccdoc files only), and no program may
+    write into docs/. Every bcc.exe is built by
     the one before it, and bcc evidence records the seed's hash.
     tests/structure.bcc also reads every .bcc file with the parser the compiler
     uses, so a word of the language used as a name, or a form written wrongly,

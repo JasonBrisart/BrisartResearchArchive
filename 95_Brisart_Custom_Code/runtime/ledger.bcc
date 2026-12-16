@@ -79,9 +79,10 @@
 ## Edge cases:
 ##     Nothing is read from an environment variable more than once: the
 ##     allocator never gives memory back, and the lookup costs 32 KB. A file is
-##     opened for each line with FILE_APPEND_DATA and OPEN_ALWAYS, so a write
-##     goes to the end of the file whatever else has it open and a handle cannot
-##     be used to change what was written. The ledger records what a primitive
+##     opened for each line with FILE_APPEND_DATA and OPEN_EXISTING, so a write
+##     goes to the end of the file whatever else has it open, a handle cannot be
+##     used to change what was written, and a file that was removed is not made
+##     again. The ledger records what a primitive
 ##     was asked to do, before it does it, and not whether it worked; the end of
 ##     a command is its own line (exit), and a process with no exit line ended
 ##     without one (it was stopped, or is still running). A secret is never
@@ -120,11 +121,15 @@
 ##     process began: the chain shows that they were not changed afterwards and
 ##     not that they are true, since a program can set BCC_LEDGER_PARENT,
 ##     USERNAME, and COMPUTERNAME before it starts another. A ledger file that
-##     is removed while its process runs ends that process at its next line
-##     (Windows error 3), after the wait that does not apply to it; nothing
-##     recreates the file, since a chain begun again in the middle would not
-##     verify, and `bcc ledger` finds the file that is gone by the count each
-##     later file keeps of those older than it.
+##     is removed while its process runs ends that process at its next line,
+##     with Windows error 2 when the file alone was removed and 3 when its
+##     folder was, and with no wait, since neither error passes; nothing makes
+##     the file again, since a chain begun again in the middle would not verify,
+##     and `bcc ledger` finds the file that is gone by the count each later file
+##     keeps of those older than it. Before 1.215.0 an append opened the file
+##     with OPEN_ALWAYS, which made a removed file again empty and went on
+##     writing into it, so the process did not stop and the file it left began
+##     at the line it had reached.
 ##
 ## Examples:
 ##     Runtime.ledger_note("read", "runtime/process.bcc")   (a line, if watched)
@@ -223,7 +228,7 @@ job ledger_wait(attempt: Whole):
 job ledger_cause(code: Whole):
     # what a Windows error means for a file of the ledger, in words
     provided code == 2:
-        give "the file is not there"
+        give "the file is not there, so something outside BCC removed it while BCC was writing it"
 
     provided code == 3:
         give "the folder is not there, so it was removed or renamed while BCC was running"
@@ -301,8 +306,12 @@ job ledger_open_text(program: Phrase, here: Phrase, seen: Whole, parent: Phrase,
 
 job ledger_append(path: Phrase, line: Phrase):
     # adds `line` to the end of the file at `path`: FILE_APPEND_DATA (4) and
-    # OPEN_ALWAYS (4), so the write goes to the end whatever else has the file
-    # open, and nothing already written can be changed through the handle. A
+    # OPEN_EXISTING (3), so the write goes to the end whatever else has the file
+    # open, nothing already written can be changed through the handle, and a
+    # file that is not there is never made again: Runtime.ledger_begin makes
+    # the file of a process, and a file removed after that stops the process
+    # (Windows error 2) instead of beginning a second chain in a file of the
+    # same name whose first line says it is line 126. A
     # file that another program has for a moment (a sync client, a virus
     # scanner) is tried again after a short wait (Runtime.ledger_wait), up to
     # Runtime.ledger_attempts() times. A line that still cannot be written ends
@@ -313,7 +322,7 @@ job ledger_append(path: Phrase, line: Phrase):
     handle = -1
 
     during handle == -1 also tries < Runtime.ledger_attempts():
-        handle = Windows.create_file(Runtime.c_text(path), 4, 3, 0, 4, 128, 0)
+        handle = Windows.create_file(Runtime.c_text(path), 4, 3, 0, 3, 128, 0)
         tries += 1
 
         provided handle == -1:

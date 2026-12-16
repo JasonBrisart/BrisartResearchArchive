@@ -13,6 +13,170 @@ note A finding in an entry is named by what it concerns, in words: placement (a
     1.173.0 to 1.27.0, were taken out of this file in 1.201.0 and are not in
     this folder.
 
+release 1.215.0 A ledger file removed under a running process stops it instead
+    of beginning a second chain in a new file of the same name, and docs/ may
+    hold documents of any kind
+
+note For research labs that do not read the whole entry. The second full run of
+    1.213.0 on Windows on ARM64 passed 151 of 152 steps of bcc verify, and the
+    one that failed was the ledger: two files of .bcc-ledger-1.213.0 began at
+    line 126 and at line 103, so the lines before them were gone, and the folder
+    held 346 files when the run began and 171 when it stopped. Nothing in BCC
+    removes or shortens a file of the ledger, and the export taken after the run
+    holds no ledger folder at all, so something outside BCC removed ledger files
+    while BCC was writing them; what that was is not known from the export. What
+    was BCC's fault is what happened next. Each line was added with OPEN_ALWAYS,
+    which makes a file that is not there, so a process whose file had been
+    removed made it again, empty, and went on writing from the number it had
+    reached; its first line then said 126 and did not follow the genesis hash of
+    the file's name, which is exactly what bcc ledger reported. A line is now
+    added with OPEN_EXISTING, so a removed file is never made again, and the
+    process stops at its next line with Windows error 2 and the words that
+    something outside BCC removed it, because BCC does not run what it cannot
+    record. The launcher now shows each PROBLEM line of a ledger that is not
+    whole, with what it means and what to do. This release also lets docs/ hold
+    files of any kind, such as the beginner's guide in Word format, which
+    1.213.0 refused; every other folder is held to the same rule as before.
+    Nothing of this release has been run.
+
+note Categories of change: bug (Runtime.ledger_append in runtime/ledger.bcc
+    opened a file of the ledger with OPEN_ALWAYS and so made a removed file
+    again, beginning a chain that cannot verify; it now opens it with
+    OPEN_EXISTING), security (a ledger file that is removed under a running
+    process now stops that process at its next act instead of letting it go on
+    with a record that no longer shows what it did before), diagnostics
+    (Runtime.ledger_cause says for Windows error 2 that something outside BCC
+    removed the file, and BCC Studio.bat shows the PROBLEM lines of a ledger
+    that is not whole with what they mean), structure (Structure.allowed in
+    tests/structure.bcc keeps a file of any kind under docs/), documentation
+    (the header of runtime/ledger.bcc, whose limitation said that a removed file
+    ends its process at error 3, which was true only of a removed folder; the
+    README's notes on the ledger and on what the BCC folder holds; and the
+    header of tests/structure.bcc), and testing (a fixture,
+    tests/fixtures/ledger_gone.bcc, and a test of tests/ledger.bcc that removes
+    the fixture's own ledger file while it runs and holds that it stops with
+    exit code 5 and error 2, does not do the act it could not record, and leaves
+    no file made again; a claim of the causes test for error 2; and a test of
+    tests/structure.bcc that docs/ keeps a file of any kind and no other folder
+    does). The compiler, the warden, the rings, every other runtime file, and
+    Studio are as they were.
+
+part What went wrong
+
+note The run record of 20261216-161040-129 says that the seed was the sealed
+    1.213.0, that the reseal found it current, and that verify passed every step
+    but the ledger step, whose output was LEDGER BROKEN with two problems. With
+    the diagnostics of 1.212.0 each problem now says what the broken line claims
+    to be: line 1 of L134419290984257539-49757139.led says it is number 126, of
+    kind exit, and line 1 of L134419291987900778-98903816.led says it is number
+    103, of kind folder, and in both the line before it is number 0, of kind
+    none, which is the start of the file. A line numbered 126 at the top of a
+    file is what is left when the first 125 lines are gone and the process goes
+    on writing: the first of those files was begun at 21:11:38 UTC, at the start
+    of verify, and its process was still writing when it lost its file. The run
+    record says the folder held 346 files at the start and 171 after the stop,
+    and the launcher moves only the ledgers of other releases, which it did for
+    the 3 files of 1.211.0; no BCC code deletes a .led file, which a search of
+    every tool, test, and the launcher shows. So the files were removed from
+    outside BCC, by a program that can remove files in a folder that OneDrive
+    syncs and a Git client watches; which program it was cannot be told from the
+    export, and this entry does not say it was OneDrive or Git.
+
+part What changed
+
+note Runtime.ledger_append passes OPEN_EXISTING (3) where it passed OPEN_ALWAYS
+    (4) as the creation disposition of CreateFileW, with FILE_APPEND_DATA as
+    before. Runtime.ledger_begin makes the file of a process with CREATE_NEW
+    before its first line, so every append finds a file that is there unless
+    something removed it, and nothing BCC does relies on an append making one.
+    When the file is gone, Windows answers error 2, which
+    Runtime.ledger_transient does not count as a lock of a moment, so there is
+    no wait: Runtime.ledger_failure says the ledger cannot be written, names the
+    file, says in words that something outside BCC removed it while BCC was
+    writing it, and gives the error, the number of tries, and whether the file
+    and its folder are there; the process ends with exit code 5 and its act is
+    not done. BCC Studio.bat, after a failed verify, reads build/ledger.out and,
+    when it says LEDGER BROKEN, shows each PROBLEM line and a short note that a
+    file of the ledger lost lines or was removed while BCC ran, that nothing in
+    BCC does that, which kinds of program do, and what to do. The launcher's
+    message for a ledger that could not be written names the file as well as the
+    folder. Structure.allowed keeps any path that begins with docs/, before it
+    looks at the suffix, and the DETAIL line of a refused file says to move it
+    into docs/ or out of the BCC folder.
+
+part Why docs/ and nowhere else
+
+note The rule that the BCC folder holds BCC and nothing else is there so that
+    what BCC compiles, runs, reads, and seals is BCC, and so that a file of
+    another language cannot be brought in beside the source. A document in docs/
+    is none of those things: bcc verify reads only the .bccdoc files of docs/
+    for their examples, bcc fmt and the launcher's layout step read only .bcc
+    and .bccdoc, the tests of the document format and of the names a document
+    mentions read only .bccdoc files, and a program may not write into docs/,
+    which is one of the folders the warden fences. So a guide written in a word
+    processor in docs/ is kept, hashed into bcc evidence like every other file,
+    and never used. Every other folder, and the root, keep the rule as it was,
+    and the list of file types an update may bring is unchanged, so an update
+    still cannot bring a .docx.
+
+part What did not change
+
+note The ledger's format, its chain, how a file is named and begun, the waits
+    for a file that another program holds for a moment, and the rule that a
+    ledger that is not whole fails verify are as they were. A run in which
+    something removes ledger files still fails verify; what changes is that it
+    fails at the act that could not be recorded, with the file named and the
+    cause said, instead of leaving a file whose first line says 126. The rings,
+    the sectors, the gates, and the warden are unchanged, and docs/ is still a
+    folder that no program may write into.
+
+part What to do
+
+note Before the next BCC Studio.bat, close anything that may be working on the
+    BCC folder (a Git client syncing or discarding changes, a clean-up tool) and
+    let OneDrive finish syncing. If the ledger step or a ledger write fails
+    again, the launcher now names the file and says what removed it means; the
+    most reliable cure is to keep the BCC folder outside OneDrive, and to keep
+    the .bcc-ledger- folders out of Git with a .gitignore line in the repository
+    above it. The guide may now stay in docs/.
+
+part Compatibility
+
+note This release changes one runtime file, runtime/ledger.bcc, so the reseal
+    names it as changed in the runtime record and in the ledger, as it named
+    runtime/library/gui/paint.bcc in 1.207.0. The launcher is not part of an
+    update zip; copy this release's BCC Studio.bat over the old one, or step 3
+    stops and says so. Whether all of this holds has not been run.
+
+release 1.214.0 A file that does not belong in the BCC folder is named on the
+    screen when verify fails, and the launcher shows what a failed claim found
+
+note For research labs that do not read the whole entry. The first full run of
+    1.213.0 passed 152 of 153 steps of bcc verify, and the one that failed was
+    tests/structure.bcc finding a Word document in docs/. The test printed the
+    name of the file, but only into its output file, and the screen said only
+    CHECK FAIL only_allowed_file_types, which names a claim and not a file. The
+    two tests of tests/structure.bcc that find a file out of place now print
+    each one on a row that begins with DETAIL, and BCC Studio.bat shows those
+    rows under the claim that failed, so the cause is on the screen. This
+    release was delivered on its own and was not installed before the next run;
+    it is part of the tree of 1.215.0, which is the first time it is checked.
+
+note Categories of change: diagnostics (the DETAIL rows of tests/structure.bcc
+    and the launcher's summary of a failed verify, which now shows them),
+    documentation (the README's note on what a failed verify shows and the note
+    at the top of the launcher), and testing (a claim of tests/structure.bcc
+    that the launcher reads the DETAIL rows). What any check holds is as it was.
+
+part What changed
+
+note In tests/structure.bcc the test of the root and the test of file types each
+    show one row for every path they find, beginning with DETAIL, then the path
+    and what to do with it. In BCC Studio.bat the summary that follows a failed
+    verify prints, under each test file that failed, its FAIL rows, its CHECK
+    FAIL rows, its DETAIL rows, and its EVENT rows, each read with findstr so
+    that nothing in them is run as a command.
+
 release 1.213.0 Run works from any file of a program: a file that is not a
     program itself runs the run.bcc beside it, and the status line says which
     program started

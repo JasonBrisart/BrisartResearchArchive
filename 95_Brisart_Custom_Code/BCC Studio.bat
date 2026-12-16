@@ -52,7 +52,8 @@ REM   .bcc-updates\applied\applied.txt keeps one line for each update ever appli
 REM   releases, the counts, and the SHA-256. bcc ledger summary has what BCC itself ran and
 REM   made, and bcc audit says what a program built with it can do.
 REM   A failed verify prints, under each test that failed, the claims of it that failed (the
-REM   CHECK FAIL lines of build\NAME-tests.err), and, for a document example that failed in this
+REM   CHECK FAIL lines of build\NAME-tests.err, and the DETAIL lines of build\NAME-tests.out, in which
+REM   a claim says what it found, such as the name of a file that is out of place), and, for a document example that failed in this
 REM   run and printed something other than its prints rows say, what it printed and what the
 REM   document says (an example left by an earlier run is not shown), and what BCC printed on
 REM   its error channel (build\verify-errors.txt), so the reason is on the screen and in the
@@ -134,7 +135,7 @@ REM ================================================================
 set "SEED=seed\bcc.exe"
 set "SEAL=seed\bcc.exe.seal"
 set "SEED_HISTORY=build\cache\seed-history.txt"
-set "LAUNCHER_RELEASE=1.213.0"
+set "LAUNCHER_RELEASE=1.215.0"
 set "STUDIO_SOURCE=tools\studio.bcc"
 set "STUDIO_DIRECTORY=build\cache"
 set "STUDIO_EXE=build\cache\studio.exe"
@@ -1679,12 +1680,32 @@ for %%F in ("build\*-tests.out") do (
             echo   %%~nF:
             for /f "usebackq delims=" %%L in (`findstr /b /c:"FAIL " "%%F"`) do echo     %%L
             if exist "build\%%~nF.err" for /f "usebackq delims=" %%L in (`findstr /b /c:"CHECK FAIL" "build\%%~nF.err"`) do echo       %%L
+            for /f "usebackq delims=" %%L in (`findstr /b /c:"DETAIL " "%%F"`) do echo       %%L
             if exist "build\%%~nF.err" for /f "usebackq delims=" %%L in (`findstr /b /c:"EVENT " "build\%%~nF.err"`) do echo       %%L
         )
     )
 )
 if exist "build\doc-examples\" for %%F in ("build\doc-examples\*.out") do call :SUMMARIZE_EXAMPLE "%%~nF"
 if not defined SUMMARY_FOUND echo   No test file failed; the step that failed is in the FAIL lines above.
+if exist "build\ledger.out" findstr /b /c:"LEDGER BROKEN" "build\ledger.out" >nul 2>&1
+if exist "build\ledger.out" if not errorlevel 1 call :EXPLAIN_LEDGER
+exit /b 0
+
+REM A ledger that is not whole, said in words: each PROBLEM line of bcc ledger, and what it
+REM means. The ledger is how BCC shows what it did, so a file of it that lost its first lines
+REM or was removed fails verify, and nothing in BCC removes or shortens a file of it.
+:EXPLAIN_LEDGER
+echo.
+echo [..] The ledger is not whole:
+for /f "usebackq delims=" %%L in (`findstr /b /c:"PROBLEM " "build\ledger.out"`) do echo       %%L
+echo.
+echo      A file of the ledger lost lines, or files of it were removed, while BCC ran. Nothing
+echo      in BCC removes or shortens a file of the ledger, so another program did: a sync
+echo      client such as OneDrive, a Git tool that discards or cleans files, a virus scanner,
+echo      or a clean-up. Leave the .bcc-ledger- folders alone while BCC runs, keep them out of
+echo      Git, and keep the BCC folder outside a synced folder if this happens again.
+echo      A line that says it is number 126 at line 1 means the first 125 lines are gone.
+call :NOTE "the ledger was not whole during verify: see the PROBLEM lines above"
 exit /b 0
 
 REM A document example that failed in this run, when its output is not what the prints rows
@@ -1764,8 +1785,8 @@ if errorlevel 1 exit /b 0
 echo.
 echo [..] The ledger could not be written. BCC waits about six seconds for a file that another
 echo      program holds and then stops, because it does not run what it cannot record. The
-echo      message above says why. If it says the folder is not there, something removed it while
-echo      BCC ran, so leave the .bcc-ledger- folders alone while BCC runs. If it says another
+echo      message above says why. If it says the file or the folder is not there, something
+echo      removed it while BCC ran, so leave the .bcc-ledger- folders alone while BCC runs. If it says another
 echo      program has the file open, a sync client or a virus scanner held it: exclude the
 echo      .bcc-ledger- folders from it, or move the BCC folder out of a synced folder.
 call :NOTE "the ledger could not be written during verify: see the error text above"

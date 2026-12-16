@@ -31,9 +31,12 @@
 ##     Built into a test executable by `bcc test tests\ledger.bcc
 ##     build\ledger-tests.exe`; `bcc verify` does that for every tests\*.bcc
 ##     file and runs the result from the BCC folder. It runs in ring 0, so it
-##     may call any job. The last test builds tests/fixtures/ledger_touch.bcc
-##     with the running compiler (support/fixture.bcc), sets BCC_LEDGER for the
-##     one run of that program, and puts it back.
+##     may call any job. Two tests build a fixture with the running compiler
+##     (support/fixture.bcc), set BCC_LEDGER for the one run of that program,
+##     and put it back: tests/fixtures/ledger_touch.bcc, whose ledger must
+##     verify, and tests/fixtures/ledger_gone.bcc, which removes its own ledger
+##     file while it runs and must be stopped at its next line with no file
+##     made again.
 ##
 ## Settings / parameters:
 ##     None. The lines of the first tests are literals worked out with SHA-256
@@ -42,8 +45,8 @@
 ##
 ## Edge cases:
 ##     The test process may itself be watched (BCC_LEDGER is inherited from `bcc
-##     verify`), so the run of the fixture is given a folder of its own,
-##     build/ledger-run, which is emptied first, and the variable is restored
+##     verify`), so the run of each fixture is given a folder of its own,
+##     build/ledger-run or build/ledger-gone-run, which is emptied first, and the variable is restored
 ##     afterwards to what it was. A line that is changed is changed in the text
 ##     of the file the test read back, never in the file.
 ##
@@ -326,6 +329,35 @@ test "a program started with BCC_LEDGER set leaves a ledger of its own that veri
     forged = Ledger.check(names[0], substitute(content, " stmt WRITE ", " stmt READ "))
     claim measure(forged.problems) == 1 as and_a_line_altered_after_the_fact_is_found
 
+test "a ledger file removed while its process runs stops the process and is not made again":
+    folder = "build/ledger-gone-run"
+    call Runtime.remove_tree(folder) as cleaned
+    call Runtime.remove_tree("build/ledger-gone") as cleaned_files
+    call Fixture.build("tests/fixtures/ledger_gone.bcc", "build/ledger_gone.exe") as built
+    claim built == 0 as the_fixture_builds
+    before = Runtime.ledger_folder()
+    call Runtime.set_env("BCC_LEDGER", folder) as pointed
+
+    code = Runtime.run_command(Runtime.quote_argument("build/ledger_gone.exe"), "",
+            "build/ledger_gone.out", "build/ledger_gone.err")
+
+    call Runtime.set_env("BCC_LEDGER", before) as restored
+    call Fixture.read("build/ledger_gone.err") as said
+    call Runtime.attributes("build/ledger-gone/first.txt") as first_there
+    call Runtime.attributes("build/ledger-gone/second.txt") as second_there
+    call Ledger.files(folder) as names
+
+    claim first_there >= 0 as it_wrote_the_first_file_while_its_ledger_was_there
+    claim code == 5 as the_process_stopped_at_its_next_line
+    claim second_there < 0 as and_did_not_do_what_it_could_not_record
+
+    claim (holds(said, "the ledger cannot be written")
+            also holds(said, "Windows error 2")
+            also holds(said, "removed it while BCC was writing it")
+    ) as and_said_that_the_file_was_removed
+
+    claim names == [] as and_no_file_was_made_again_to_begin_a_second_chain
+
 test "a line that cannot be written waits for a lock of a moment and not for what is gone, and says why when it ends":
     claim (Runtime.ledger_transient(5)
             also Runtime.ledger_transient(21)
@@ -359,6 +391,7 @@ test "a line that cannot be written waits for a lock of a moment and not for wha
             also waited == 6560) as and_all_the_tries_together_wait_for_about_six_and_a_half_seconds
 
     claim (holds(Runtime.ledger_cause(3), "removed or renamed while BCC was running")
+            also holds(Runtime.ledger_cause(2), "removed it while BCC was writing it")
             also holds(Runtime.ledger_cause(32), "a sync client or a virus scanner")
             also holds(Runtime.ledger_cause(5), "Controlled folder access")
             also holds(Runtime.ledger_cause(112), "the disk is full")

@@ -1,0 +1,46 @@
+## Purpose:
+##     A one-purpose program for tests/ledger.bcc: it writes a file, so that
+##     its ledger file exists, then removes every file of its own ledger folder
+##     while it is still running, and writes a second file. It is what a sync
+##     client or a Git tool does when it removes the ledger under a running
+##     process, and the second write must stop it rather than make the ledger
+##     file again.
+##
+## Communication / relationships:
+##     Built by tests/ledger.bcc with `bcc build` and started with BCC_LEDGER
+##     naming a folder of the test's own. Written in raw mode, since it finds
+##     its ledger folder with Runtime.ledger_folder and its files with
+##     Runtime.folder_names, and removes them with Runtime.remove_tree
+##     (runtime/ledger.bcc, runtime/process.bcc, runtime/storage.bcc). Nothing
+##     imports it.
+##
+## Settings / parameters:
+##     None. The two files it writes are build/ledger-gone/first.txt and
+##     build/ledger-gone/second.txt.
+##
+## Edge cases:
+##     It removes only the files of the folder BCC_LEDGER names, never the
+##     folder, so the case it shows is a file removed and its folder kept,
+##     which is the case that Windows error 2 and not error 3 answers.
+##
+## Known limitations:
+##     It shows the case of one process. A process that has written nothing to
+##     its ledger yet when its file is removed has no file to lose.
+##
+## Examples:
+##     bcc.exe build tests\fixtures\ledger_gone.bcc build\ledger_gone.exe
+
+raw mode
+
+library LedgerGone:
+    job start():
+        call Runtime.make_parents("build/ledger-gone/first.txt") as made
+        call Runtime.save_text("build/ledger-gone/first.txt", "first\n") as first
+        folder = Runtime.ledger_folder()
+
+        walk name through Runtime.folder_names(folder):
+            provided finishes_with(name, ".led"):
+                call Runtime.remove_tree(folder + "/" + name) as removed
+
+        call Runtime.save_text("build/ledger-gone/second.txt", "second\n") as second
+        give 0
