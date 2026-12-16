@@ -1,0 +1,733 @@
+## Purpose:
+##     The command line of bcc.exe, the BCC compiler compiled by itself, and the
+##     entry point it is built from. It reads the arguments and dispatches:
+##     compiling lives in compiler/pipeline.bcc, files and building in
+##     compiler/driver.bcc, and every other command is a BCC module under
+##     tools/. It sits at the root with version.bcc because a Brisart root holds
+##     only its entry files.
+##
+## Communication / relationships:
+##     Uses compiler/driver.bcc (Driver.arguments, Driver.runtime_folder, Driver.tool_path, Driver.scratch, Driver.inspected, Driver.compiled, Driver.write, Driver.stop) and tools/verify.bcc, inspect.bcc, lint.bcc, format.bcc, reference.bcc, package.bcc, evidence.bcc (what the BCC folder holds, and the check of it), ledger.bcc (the record BCC keeps of everything it does, and the check of it), buildall.bcc (everything under a folder, each build in a process of its own), reseal.bcc (the seed replaced by the compiler this tree builds), and crash.bcc (the report of a Studio that ended badly) for their commands; runtime/process.bcc starts the program for `run`. `build`, `test`, `run`, and `trace` check and compile the program (Cli.compile: Driver.compiled) and then write it, or run it and delete it.  seed/bcc.exe builds bcc.exe from this file (`seed\bcc.exe cli.bcc build\stage2.exe`), and tools/verify.bcc does the same with the stage it has just built; `bcc reseal` makes that stage the seed. `bcc doc` is Cli.document, which reads the source and writes Documents.of_source (tools/documents.bcc), only to a file ending in .bccdoc, so it cannot write over the source it was made from.
+##
+## Settings / parameters:
+##     The commands, their arguments, and what each does are
+##     Reference.commands() (tools/reference.bcc): `bcc help` prints them, and a
+##     command line that matches none of them prints the same list as its usage
+##     message, so there is no second list here. This file only decides which
+##     module runs for a command. The runtime folder is Driver.runtime_folder
+##     (BCC_RUNTIME, else BCC's runtime folder found from the current folder or
+##     from where bcc.exe is), so `run` works from a program's own folder and
+##     not only from the BCC folder, and a command's last argument may still
+##     name another. Exit codes: 0 success, 1 compile error, failed check, or
+##     issues found, 2 usage; `run`, `trace`, and `studio` return the program's
+##     own exit code; `why` returns 1 when nothing needs the authority, and
+##     `reproducible` 1 when the two builds differ, `buildall` 1 when a build
+##     failed or there was nothing to build, `record` 1 when a program was
+##     refused or could not be built or run, and `reseal` 1 when a build, the
+##     comparison of the two, or the seal failed or it was refused. `bcc rings
+##     between A B` puts two rings side by side (Inspect.between_command), and
+##     `bcc warden SOURCE.bcc [RUNTIME_FOLDER]` says what the warden saw of a
+##     program (Cli.warden, Inspect.warden). An error of a check or an
+##     inspection is said as the Driver gives it, `PATH: line N: MESSAGE` at the
+##     file of the module it is in, and not prefixed with the program again.
+##     `bcc scan SOURCE.bcc [RUNTIME_FOLDER]` is the other inspection command
+##     beside `bcc audit` (Cli.inspect, Inspect.scan); `bcc built FILE` asks the
+##     ledger whether an executable is recorded (Ledger.built). Cli.compile
+##     gives the whole result of a build ({"bytes", "paths", "facts"}) and every
+##     executable is written with Driver.write_built, which records it in the
+##     ledger as `built`; Cli.run reads the file again before it starts it and
+##     does not start it when its SHA-256 is not the one the build wrote.
+##     Every command ends with a `budget` line before its `exit` line
+##     (Driver.budget_text).
+##     `bcc layout rails SOURCE OUTPUT` and `bcc layout plain SOURCE OUTPUT`
+##     write a file in the other of the two layouts of a BCC source
+##     (Rails.command in tools/layout.bcc): the plain layout is indented by four
+##     spaces for each level, the rail layout writes a rail mark, a bar and a
+##     space, for each level, and nothing is written until the compiler reads
+##     both and finds the same rows.
+##
+## Edge cases:
+##     `bcc` with no arguments, which is what a double-click on bcc.exe in
+##     Explorer runs, is `studio --detach` started in the BCC folder
+##     (Driver.home), so Studio opens and the console closes. When Studio cannot
+##     be started the console waits for Enter so the message can be read. Studio
+##     is the same program every start, so `studio` keeps its executable in
+##     build/cache/studio.exe of the installation (Cli.studio_cache) with
+##     studio.exe.stamp beside it: the version, the compiler, the executable,
+##     and every file the build read, each with its size and last-write time
+##     (Runtime.file_stamp). A start compares those stamps and nothing else
+##     (Cli.studio_ready), so it reads no source and hashes nothing and Studio
+##     opens at once; any changed module, runtime file, or compiler means one
+##     new build (Cli.studio_build, through Driver.compiled), and a build that
+##     fails leaves no stamp. A double-click on bcc.exe that finds no current
+##     build builds Studio in its own console first, saying so, and keeps the
+##     console open with the error when the build fails, instead of failing
+##     unseen in a process with no window. `studio` runs tools/studio.bcc, built
+##     as above, with the optional file as its argument, watched:
+##     tools/studio.bcc is a program, not a module of this one, so the window
+##     toolkit is built only when Studio is started, and Cli.studio sees how it
+##     ends. A Studio that ends with any code but 0 has crashed (a BCC runtime
+##     error cannot be caught inside a program: it prints one line and exits 5),
+##     so tools/crash.bcc writes a report under build/studio-crash and
+##     Cli.studio starts Studio again, twice at most, with the environment
+##     variable BCC_STUDIO_RESUME naming the report so that Studio shows it, and
+##     BCC_STUDIO_SAFE=yes on the last start. `studio --detach [FILE]` starts
+##     `bcc studio [FILE]` with no console (Runtime.start_detached) and returns
+##     at once: it is the command a double-click on bcc.exe runs, so no console
+##     window stays open for as long as Studio does. `bcc FILE.bcc` (no output
+##     file) is `run`; with more arguments it is a build when the first one ends
+##     in .exe and a run otherwise, so a program's own arguments that end in
+##     .exe need `run`. `run` passes the program its arguments on one command
+##     line, each quoted by Runtime.quote_argument (runtime/process.bcc) so the
+##     program reads back exactly the arguments `bcc run` was given (an argument
+##     with spaces stays one argument, and an empty one stays), ends the program
+##     with the exit code 3221225786 (what Windows reports for a console
+##     interrupted with Ctrl+C) when the file that the environment variable
+##     BCC_STOP_FILE names appears while it runs (BCC Studio's Stop does this,
+##     so the program ends and not only `bcc run`), and leaves its standard
+##     input, output, and error untouched, so the program talks to the same
+##     console. A program file literally named like a command (test, run, build,
+##     verify, check, ...) must be given as ./name.bcc. A command that is
+##     refused for its version, or ends through Driver.stop, writes the same two
+##     lines (budget, exit). A program that BCC builds and runs with `bcc run`
+##     is built to a file of its own, hashed, and hashed again just before it
+##     starts: a file that was replaced between the two is deleted and not
+##     started, and a failure line says both digests.
+##
+## Known limitations:
+##     `run` builds the program to build/run-NNNNNNNN.exe of the current folder
+##     and removes it when the program ends; if the machine loses power mid-run
+##     that file is left behind (nothing else about `run` is temporary) and no
+##     later run reuses it.
+##
+## Examples:
+##     bcc.exe examples\values.bcc build\values.exe
+##     bcc.exe test tests\compiler.bcc build\tests.exe
+##     bcc.exe lint examples\records.bcc
+##     bcc.exe package build examples\values.bcc values 1.0.0 build\values.bccpkg
+##     bcc.exe      (no arguments, or a double-click: BCC Studio opens in the BCC folder)
+##     bcc.exe run examples\values.bcc
+##     bcc.exe examples\values.bcc      (the same: a source file with no output file is run)
+##     bcc.exe reseal      (the seed becomes the compiler this tree builds, and is sealed)
+
+raw mode
+needs "compiler/driver.bcc"
+needs "tools/verify.bcc"
+needs "tools/inspect.bcc"
+needs "tools/lint.bcc"
+needs "tools/format.bcc"
+needs "tools/documents.bcc"
+needs "tools/reference.bcc"
+needs "tools/package.bcc"
+needs "tools/evidence.bcc"
+needs "tools/ledger.bcc"
+needs "tools/layout.bcc"
+needs "tools/crash.bcc"
+needs "tools/buildall.bcc"
+needs "tools/reseal.bcc"
+
+library Cli:
+    job start():
+        # BCC watches itself: before anything else is done the ledger is opened
+        # (Driver.watch), and the way the command ended is its last line
+        call Driver.watch() as ledger
+        call Driver.arguments() as arguments
+        call Driver.locked(arguments) as refusal
+
+        provided refusal != "":
+            message = "BCC REFUSED " + refusal
+            call Runtime.warn_line(message) as told
+
+            provided measure(arguments) == 1:
+                call Cli.hold() as held
+
+            call Runtime.ledger_note("budget", Driver.budget_text()) as measured
+            call Runtime.ledger_note("exit", "3 " + message) as noted
+            call Process.exit(3)
+
+        call Cli.dispatch(arguments) as code
+        call Runtime.ledger_note("budget", Driver.budget_text()) as measured
+        call Runtime.ledger_note("exit", to_phrase(code) + " bcc")
+        call Process.exit(code)
+
+    job argument(arguments: Series, position: Whole, fallback: Phrase):
+        provided measure(arguments) > position:
+            give arguments[position]
+
+        give fallback
+
+    job usage():
+        # the commands, one per line, as `bcc help` lists them:
+        # Reference.commands is the only list of commands
+        shown = []
+
+        walk item through Reference.commands():
+            add "  " + item.syntax to shown
+
+        call Driver.stop("usage:\n" + stitch(shown,
+                "\n") + "\nbcc help TOPIC explains a command, a statement, a type, or a library", 2)
+
+        give 2
+
+    job dispatch(arguments: Series):
+        argument_count = measure(arguments)
+        command = Cli.argument(arguments, 1, "")
+        call Driver.runtime_folder() as runtime_home
+
+        # bcc.exe with nothing after it is what a double-click in Explorer runs:
+        # open BCC Studio in the BCC folder instead of printing the usage into a
+        # console that closes at once
+        provided argument_count == 1:
+            call Driver.home() as home
+            call Cli.studio_cache() as cache
+            call Cli.studio_ready(cache) as ready
+
+            provided lacking ready:
+                call Runtime.put_line("Building BCC Studio (the first start after BCC or Studio changed); it opens when this is done...") as told
+                call Cli.studio_build(cache, runtime_home) as problem
+
+                provided problem != "":
+                    call Runtime.warn_line("STUDIO NOT BUILT " + problem) as reported
+                    call Cli.hold() as held
+                    give 1
+
+            call Cli.detach_studio([], home) as opened
+            give opened
+
+        provided command == "version":
+            call Runtime.put_line(Version.current()) as ignored
+            give 0
+
+        provided command == "help":
+            call Reference.help(Cli.argument(arguments, 2, "")) as code
+            give code
+
+        provided command == "reference":
+            call Reference.reference() as code
+            give code
+
+        provided command == "verify":
+            call Verify.run(Cli.argument(arguments, 2, runtime_home)) as code
+            give code
+
+        # `bcc reseal [RUNTIME_FOLDER]` makes the compiler this tree builds the
+        # seed and seals it (tools/reseal.bcc)
+        provided command == "reseal" also argument_count <= 3:
+            call Reseal.run(Cli.argument(arguments, 2, runtime_home)) as code
+            give code
+
+        provided command == "seal" also argument_count == 3:
+            call Evidence.seal(arguments[2]) as code
+            give code
+
+        # `bcc layout rails|plain SOURCE OUTPUT`: a file written in the other
+        # layout, with the proof that it is the same program (tools/layout.bcc)
+        provided command == "layout":
+            call Rails.command(excerpt(arguments, 2, argument_count)) as code
+            give code
+
+        provided command == "hash" also argument_count >= 3:
+            call Evidence.hash(excerpt(arguments, 2, argument_count)) as code
+            give code
+
+        provided command == "evidence" also argument_count >= 3 also arguments[2] == "verify":
+            call Evidence.verify(Cli.argument(arguments, 3, "build/EVIDENCE.bccdoc")) as code
+            give code
+
+        provided command == "evidence":
+            call Evidence.write(Cli.argument(arguments, 2, "build/EVIDENCE.bccdoc")) as code
+            give code
+
+        # `bcc built FILE`: whether the ledger holds the line `built` of this
+        # executable, by its SHA-256 (tools/ledger.bcc)
+        provided command == "built" also argument_count == 3:
+            call Ledger.built(arguments[2]) as code
+            give code
+
+        # `bcc ledger [show [COUNT] | summary | tree | find WORD]`: the record
+        # BCC keeps of everything it does, checked, its last lines, what it ran
+        # and made, its processes, or the lines about a word (tools/ledger.bcc)
+        provided command == "ledger" also argument_count <= 4:
+            call Ledger.command(excerpt(arguments, 2, argument_count)) as code
+            give code
+
+        provided command == "doc" also argument_count >= 3 also argument_count <= 4:
+            call Cli.document(arguments[2], Cli.argument(arguments, 3, "")) as code
+            give code
+
+        provided command == "fmt" also argument_count >= 3:
+            provided arguments[2] == "--check" also argument_count == 4:
+                call Format.run(arguments[3], yes) as code
+                give code
+
+            call Format.run(arguments[2], no) as code
+            give code
+
+        provided command == "package" also argument_count >= 3:
+            call Cli.package(arguments) as code
+            give code
+
+        provided command == "rings" also argument_count == 2:
+            call Inspect.table() as code
+            give code
+
+        provided command == "rings" also argument_count == 3 also arguments[2] == "verify":
+            call Inspect.verify_tables() as code
+            give code
+
+        provided command == "rings" also argument_count == 5 also arguments[2] == "between":
+            call Inspect.between_command(arguments[3], arguments[4]) as code
+            give code
+
+        provided command == "warden" also argument_count >= 3 also argument_count <= 4:
+            call Cli.warden(arguments, Cli.argument(arguments, 3, runtime_home)) as code
+            give code
+
+        provided (command among ["check", "types", "audit", "scan", "lint", "rings"]
+                also argument_count >= 3):
+            call Cli.inspect(command, arguments, "",
+                    Cli.argument(arguments, 3, runtime_home)) as code
+
+            give code
+
+        provided command == "explain" also argument_count >= 3 also argument_count <= 5:
+            call Cli.inspect(command, arguments, Cli.argument(arguments, 3, ""),
+                    Cli.argument(arguments, 4, runtime_home)) as code
+
+            give code
+
+        provided command == "why" also argument_count >= 4 also argument_count <= 5:
+            call Cli.inspect(command, arguments, arguments[3],
+                    Cli.argument(arguments, 4, runtime_home)) as code
+
+            give code
+
+        provided command == "reproducible" also argument_count >= 3 also argument_count <= 4:
+            call Verify.reproducible(arguments[2],
+                    Cli.argument(arguments, 3, runtime_home)) as code
+
+            give code
+
+        provided command == "record" also argument_count >= 3 also argument_count <= 4:
+            call Verify.recorded(arguments[2], Cli.argument(arguments, 3, runtime_home)) as code
+            give code
+
+        # `bcc buildall [FOLDER [OUTPUT_FOLDER]]` builds every program and test
+        # file under a folder, each in a process of its own (tools/buildall.bcc)
+        provided command == "buildall" also argument_count <= 4:
+            call Buildall.run(Cli.argument(arguments, 2, "."), Cli.argument(arguments, 3, ""),
+                    runtime_home) as code
+
+            give code
+
+        provided command == "run" also argument_count >= 3:
+            call Cli.run(arguments, "program", "run", runtime_home) as code
+            give code
+
+        provided command == "trace" also argument_count >= 3:
+            call Cli.run(arguments, "trace", "trace", runtime_home) as code
+            give code
+
+        # BCC Studio is a program (tools/studio.bcc), kept built in build/cache
+        # and started from wherever the installation is
+        provided command == "studio" also argument_count <= 4:
+            call Cli.studio(excerpt(arguments, 2, argument_count), runtime_home) as code
+            give code
+
+        # `bcc FILE.bcc` runs the program, and so does `bcc FILE.bcc
+        # ARGUMENT...` when the first argument does not name an executable (that
+        # is a build)
+        provided (finishes_with(command, ".bcc")
+                also (argument_count == 2 alternatively lacking finishes_with(Cli.argument(arguments,
+                        2, ""), ".exe"))):
+            call Cli.run(["", "run"] + excerpt(arguments, 1, argument_count), "program", "run",
+                    runtime_home) as code
+
+            give code
+
+        shift = 0
+
+        provided command == "test" alternatively command == "build":
+            shift = 1
+
+        provided argument_count < 3 + shift alternatively argument_count > 4 + shift:
+            call Cli.usage() as code
+            give code
+
+        mode = "program"
+
+        provided command == "test":
+            mode = "test"
+
+        call Cli.compile(arguments[1 + shift], Cli.argument(arguments, 3 + shift,
+                runtime_home), mode) as built
+
+        call Driver.write_built(arguments[2 + shift], built.bytes, built.facts) as ignored
+        give 0
+
+    job warden(arguments: Series, folder: Phrase):
+        # `bcc warden SOURCE.bcc [RUNTIME_FOLDER]`: the program checked as `bcc
+        # rings SOURCE.bcc` checks it, and what the warden saw of it
+        # (Inspect.warden). A program that does not compile is said as it is by
+        # every command that checks one, at the file and line of the refusal
+        path = arguments[2]
+        call Driver.inspected(path, folder) as checked
+
+        provided checked.error != absent:
+            call Runtime.warn_line(checked.error) as ignored
+            give 1
+
+        call Inspect.warden(path, checked) as code
+        give code
+
+    job document(source: Phrase, output: Phrase):
+        # `bcc doc SOURCE.bcc [OUTPUT.bccdoc]`: the source as a document of the
+        # document format (Documents.of_source), printed or written to OUTPUT
+        found = Runtime.read_file(source)
+
+        provided found == -1:
+            call Runtime.warn_line("cannot read " + source) as told
+            give 1
+
+        text = Documents.of_source(stitch(cut_at(source, "\\"), "/"), Memory.text(found))
+
+        provided output == "":
+            walk line through by_lines(text):
+                call Runtime.put_line(line) as shown
+
+            give 0
+
+        provided Runtime.reserved_named(output) != "":
+            call Runtime.warn_line("cannot write " + output + ": " + Runtime.reserved_named(output)) as refused
+            give 1
+
+        # a document is written only to a .bccdoc, so `bcc doc x.bcc x.bcc`
+        # cannot write the document over the source it was made from
+        provided lacking finishes_with(in_lowercase(output), ".bccdoc"):
+            call Runtime.warn_line("cannot write " + output + ": a document is written to a file ending in .bccdoc") as wrong_kind
+            give 2
+
+        provided Runtime.save_text(output, text) == 0:
+            call Runtime.warn_line("cannot write " + output) as told_write
+            give 1
+
+        call Runtime.put_line("DOC " + source + " written to " + output) as said
+        give 0
+
+    job compile(path: Phrase, folder: Phrase, mode: Phrase):
+        # the executable of a build, as Driver.compiled gives it ({"bytes",
+        # "paths", "facts"}): the program is checked and compiled as any build
+        # is, and a program that does not compile stops the command with its
+        # error, on its line
+        call Driver.compiled(path, folder, mode) as built
+
+        provided built.error != absent:
+            call Driver.stop(built.error, 1)
+
+        give built
+
+    job studio(rest: Series, runtime_home: Phrase):
+        # `bcc studio [--detach] [FILE.bcc]`. With --detach it starts `bcc
+        # studio [FILE.bcc]` with no console and returns at once
+        # (Cli.detach_studio), which is what a double-click does.
+        # Without it, it runs Studio (tools/studio.bcc, a program) and sees how
+        # it ends: a Studio that ends with anything but 0 has crashed, so a
+        # report is written (tools/crash.bcc) and Studio is started again, with
+        # the report shown in its Output panel, up to Crash.relaunches() times;
+        # the last start is a safe one (BCC_STUDIO_SAFE), which opens no file
+        # and restores no session.
+        provided measure(rest) > 0 also rest[0] == "--detach":
+            call Runtime.module_path() as compiler
+            placed = Driver.studio_place(excerpt(rest, 1, measure(rest)), compiler)
+            call Cli.detach_studio(placed.files, placed.folder) as detached
+            give detached
+
+        call Cli.studio_cache() as cache
+        call Runtime.module_path() as me
+        starts = Crash.relaunches() + 1
+        attempt = 1
+        resume = ""
+        done = no
+        code = 0
+
+        during lacking done:
+            safe = ""
+
+            provided attempt >= starts:
+                safe = "yes"
+
+            call Runtime.set_env("BCC_STUDIO_RESUME", resume) as resumed
+            call Runtime.set_env("BCC_STUDIO_SAFE", safe) as made_safe
+            call Runtime.remove_tree(Crash.trail_file()) as cleared_trail
+            call Cli.studio_ready(cache) as ready
+
+            provided lacking ready:
+                call Cli.studio_build(cache, runtime_home) as problem
+
+                provided problem != "":
+                    call Runtime.warn_line("STUDIO NOT BUILT " + problem) as reported
+                    give 1
+
+            line = Runtime.quote_argument(cache)
+
+            walk given through rest:
+                line = line + " " + Runtime.quote_argument(given)
+
+            # Studio runs the compiler that started it (Studio.compiler)
+            call Runtime.set_env("BCC_COMPILER", me) as exported
+
+            call Runtime.run_command_until(line, "", "", Crash.errors_file(),
+                    Runtime.env("BCC_STOP_FILE")) as code
+
+            provided Crash.clean(code):
+                done = yes
+            otherwise:
+                call Crash.gather(code, attempt, me) as facts
+                call Crash.write(facts) as path
+                headline = Crash.headline(facts)
+
+                provided path == "":
+                    call Runtime.warn_line("STUDIO ENDED " + headline + " (the report could not be written to build/studio-crash)") as ignored
+                otherwise:
+                    call Runtime.warn_line("STUDIO ENDED " + headline + " (report " + path + ")") as ignored
+
+                provided attempt >= starts:
+                    done = yes
+                otherwise:
+                    resume = path
+                    attempt = attempt + 1
+
+        provided Crash.clean(code):
+            give 0
+
+        give code
+
+    job studio_cache():
+        # where Studio's executable is kept between starts:
+        # build/cache/studio.exe of the installation (Driver.home), with
+        # studio.exe.stamp beside it saying what it was built from.
+        # Studio keeps its settings in the same folder (Studio.settings_path)
+        call Driver.home() as installation
+        give Paths.join(installation, "build/cache/studio.exe")
+
+    job studio_ready(cache: Phrase):
+        # whether the kept executable can be started as it is: the stamp file
+        # beside it names the version, the compiler, the executable, and every
+        # file its build read, each with the stamp (Runtime.file_stamp: size and
+        # last-write time) it had then, and every one still has it.
+        # Nothing is read or hashed but the stamp file, so a start takes
+        # milliseconds; any change to a module, the runtime, or the compiler (a
+        # rebuilt or updated bcc.exe) means a new build
+        call Runtime.read_file(cache + ".stamp") as found
+
+        provided found == -1:
+            give no
+
+        rows = cut_at(Memory.text(found), "\n")
+
+        provided measure(rows) < 5 alternatively rows[0] != "BCC-STUDIO-STAMP":
+            give no
+
+        provided rows[1] != "version " + Version.current():
+            give no
+
+        call Runtime.module_path() as me
+        files = 0
+
+        walk row through excerpt(rows, 2, measure(rows)):
+            provided row != "":
+                pieces = cut_at(row, " ")
+
+                provided measure(pieces) < 2:
+                    give no
+
+                kind = pieces[0]
+                stamp = pieces[1]
+                path = stitch(excerpt(pieces, 2, measure(pieces)), " ")
+
+                provided stamp == "":
+                    give no
+
+                provided kind == "compiler":
+                    provided Runtime.file_stamp(me) != stamp:
+                        give no
+                otherwise provided kind == "exe":
+                    provided Runtime.file_stamp(cache) != stamp:
+                        give no
+                otherwise provided kind == "file":
+                    provided Runtime.file_stamp(path) != stamp:
+                        give no
+
+                    files = files + 1
+                otherwise:
+                    give no
+
+        give files > 0
+
+    job studio_build(cache: Phrase, folder: Phrase):
+        # compiles tools/studio.bcc into `cache` and writes the stamp file
+        # beside it: "" when it is ready, else what went wrong. The stamp file
+        # is removed first and written last, so a build that fails half way
+        # leaves no stamp, and the next start builds again
+        call Driver.tool_path("tools/studio.bcc") as source
+        call Runtime.remove_tree(cache + ".stamp") as forgotten
+        call Driver.compiled(source, folder, "program") as result
+
+        provided result.error != absent:
+            give result.error
+
+        call Driver.save_built(cache, result.bytes, result.facts) as saved
+
+        provided saved.size < 0:
+            give "cannot write " + cache + " (a Studio that is open keeps it in use; close it and start again)"
+
+        call Runtime.module_path() as me
+
+        rows = ["BCC-STUDIO-STAMP", "version " + Version.current(),
+                "compiler " + Runtime.file_stamp(me) + " " + me,
+                "exe " + Runtime.file_stamp(cache) + " " + cache]
+
+        walk path through result.paths:
+            add "file " + Runtime.file_stamp(path) + " " + path to rows
+
+        provided Runtime.save_text(cache + ".stamp", stitch(rows, "\n") + "\n") == 0:
+            give "cannot write " + cache + ".stamp"
+
+        give ""
+
+    job detach_studio(rest: Series, folder: Phrase):
+        # starts `bcc studio [FILE.bcc]` with no console and no input, in
+        # `folder` ("" for this one's), its output going to
+        # build/studio-launch.txt there, and returns without waiting:
+        # the console Windows made for the double-click closes with this
+        # process, and Studio goes on in the one that was started.
+        # BCC_NO_CONSOLE tells it, and what it starts in turn, to open no
+        # console window (Runtime.window_flag)
+        call Runtime.module_path() as me
+        line = Runtime.quote_argument(me) + " studio"
+
+        walk given through rest:
+            line = line + " " + Runtime.quote_argument(given)
+
+        log = Paths.join(folder, "build/studio-launch.txt")
+        call Runtime.make_parents(log) as made
+        call Runtime.set_env("BCC_NO_CONSOLE", "yes") as flagged
+        call Runtime.start_detached(line, log, folder) as started
+
+        provided started != 0:
+            call Runtime.warn_line("STUDIO NOT STARTED could not start " + line) as ignored
+            call Cli.hold() as held
+            give 1
+
+        give 0
+
+    job hold():
+        # keeps the console a double-click opened on screen until Enter, so the
+        # failure above it can be read before Windows closes it
+        call Runtime.ask("press Enter to close") as answered
+        give 0
+
+    job inspect(command: Phrase, arguments: Series, subject: Phrase, folder: Phrase):
+        # check, types, audit, lint, explain (subject: a job, or "" for all),
+        # and why (subject: an authority)
+        path = arguments[2]
+        call Driver.inspected(path, folder) as checked
+
+        provided checked.error != absent:
+            call Runtime.warn_line(checked.error) as ignored
+            give 1
+
+        provided command == "check":
+            call Runtime.put_line("OK " + path) as ignored
+            give 0
+
+        provided command == "types":
+            call Inspect.types(path, checked) as code
+            give code
+
+        provided command == "audit":
+            call Inspect.audit(path, checked) as code
+            give code
+
+        provided command == "scan":
+            call Inspect.scan(path, checked) as code
+            give code
+
+        provided command == "rings":
+            call Inspect.rings(path, checked) as code
+            give code
+
+        provided command == "explain":
+            call Inspect.explain(path, checked, subject) as code
+            give code
+
+        provided command == "why":
+            call Inspect.why(path, checked, subject) as code
+            give code
+
+        call Lint.run(path, checked) as code
+        give code
+
+    job package(arguments: Series):
+        action = arguments[2]
+        argument_count = measure(arguments)
+
+        provided action == "build" also argument_count >= 7:
+            call Package.build(arguments[3], arguments[4], arguments[5], arguments[6],
+                    excerpt(arguments, 7, argument_count)) as code
+
+            give code
+
+        provided action == "verify" also argument_count == 4:
+            call Package.verify_file(arguments[3]) as code
+            give code
+
+        provided action == "lock" also argument_count >= 5:
+            call Package.lock(arguments[3], excerpt(arguments, 4, argument_count)) as code
+            give code
+
+        provided action == "install" also argument_count == 5:
+            call Package.install(arguments[3], arguments[4]) as code
+            give code
+
+        call Runtime.put_line("usage: bcc package build ENTRY NAME VERSION OUTPUT [NAME=X.Y.Z]...  |  verify PACKAGE  |  lock OUTPUT PACKAGE...  |  install PACKAGE DESTINATION") as ignored
+        give 2
+
+    job run(arguments: Series, mode: Phrase, purpose: Phrase, folder: Phrase):
+        # `run` and `trace`: build to a file of their own in build/
+        # (Driver.scratch(purpose)), run it with the remaining arguments from
+        # the current folder, delete it. `folder` is the runtime the program is
+        # built with.
+        call Driver.scratch(purpose) as temporary
+        call Cli.compile(arguments[2], folder, mode) as built
+        call Driver.write_built(temporary, built.bytes, built.facts) as written
+        line = Runtime.quote_argument(temporary)
+        index = 3
+
+        during index < measure(arguments):
+            line = line + " " + Runtime.quote_argument(arguments[index])
+            index = index + 1
+
+        call Runtime.module_path() as me
+
+        # a program that is itself a test of the compiler reads this
+        # (tests/support/fixture.bcc)
+        call Runtime.set_env("BCC_COMPILER", me) as ignored
+
+        # BCC starts what it built and nothing else: the file is read again, and
+        # if it is not the file the build wrote (its SHA-256 is another)
+        # something replaced it between the two, and it is not started
+        call Driver.digest_of_file(temporary) as at_start
+
+        provided at_start != written.digest:
+            call Runtime.remove_tree(temporary) as removed
+
+            call Runtime.ledger_note("failure",
+                    "the program " + temporary + " was changed after it was built: sha256 " + at_start + " and the build wrote " + written.digest) as noted
+
+            call Driver.stop("BCC will not start " + temporary + ": it is not the file the build wrote (its SHA-256 is "
+                    + at_start + " and the build wrote " + written.digest + ")", 1)
+
+        call Runtime.run_command_until(line, "", "", "", Runtime.env("BCC_STOP_FILE")) as code
+        call Runtime.remove_tree(temporary) as ignored
+        give code

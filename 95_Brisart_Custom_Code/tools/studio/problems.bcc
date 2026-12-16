@@ -1,0 +1,253 @@
+## Purpose:
+##     The problems list of BCC Studio, written in BCC raw mode: it reads what
+##     the compiler and its tools printed and finds in it each place a program
+##     was refused, so the editor can mark the row, the list can name it, and a
+##     click can go there. The compiler says `PATH: line N:
+##     MESSAGE` for a program it
+##     refuses (and `runtime: line N: MESSAGE` for the runtime's own sources), `bcc buildall` says `FAILED  PATH  (program)  PATH: line N: MESSAGE` for each file that did not compile, and `bcc lint` says `PATH:N: CODE MESSAGE` for what it advises; a message of
+##     either kind with no path, `line N: MESSAGE`, belongs to the file that was
+##     being worked on.
+##     Everything else a command prints (OK, exit lines, the BUILT, UNUSED, and
+##     BUILDALL rows of `bcc buildall`, a program's own output) is not a problem
+##     and is left out.
+##
+## Communication / relationships:
+##     tools/studio.bcc gives Problems.parse the output of a Check, Build, Build
+##     all, Run, Test, Lint, or Format task and keeps the answer;
+##     tools/studio/view.bcc is told the rows that have a problem in the open
+##     file (Problems.rows_for); Studio ends a failed command's output with
+##     Problems.advice_rows and says Problems.explain's Try on the status line
+##     when a problem is clicked. Uses nothing else. tests/studio_problems.bcc
+##     checks every shape of line, a Windows path with a drive, and the lines
+##     that are not problems.
+##
+## Settings / parameters:
+##     Problems.parse(output, active) -> a Series of {"path", "row", "text",
+##     "kind"}: path as the program was named (with / for \, and no leading ./),
+##     row counted from 0 (the compiler counts from 1), text the message, kind
+##     "error" for the compiler, "advice" for lint.
+##     Problems.rows_for(problems, path) -> the rows of the problems in that
+##     file.
+##     Problems.failed_line(row) -> the problem a FAILED row of `bcc buildall`
+##     is (its path is the one at the start of the row, not the one in the
+##     message), or absent when the row has no line to go to.
+##     Problems.same_file(left, right) -> whether two paths name one file (the
+##     case of a letter does not
+##     matter, and nor does / or \). Problems.label(problem) -> `PATH:LINE  MESSAGE`, what the list shows. Problems.names_modules(source) -> whether the
+##     program says `needs` anywhere, which is when a line number may belong to
+##     a module and not the file. Problems.explain(message) -> {"why", "try"} in
+##     plain words for the compiler's messages that do not say how a row is
+##     written (an unknown statement, an unexpected indentation, a missing
+##     block, an unknown name, a job with effects inside a value, a bracket not
+##     closed), or absent; Problems.advice_rows(problems) -> the First, Why, and
+##     Try lines for the first problem that has words, or [].
+##
+## Edge cases:
+##     A drive letter (C:\work\a.bcc) is not taken for the colon that ends a
+##     path. A message that itself contains `: line 5:` is cut at the first one.
+##     A line number that is not made of digits, or is 0, is not a problem. Two
+##     lines with the same place and message are listed once.
+##
+## Known limitations:
+##     The compiler says which module an error is in for the errors of the
+##     parser and of the warden (`PATH: line N: MESSAGE`, with the path of the
+##     module: compiler/driver.bcc, Driver.refused_at), and does not for the
+##     checker's (a type, a name, a count of arguments), which are said at the
+##     file of the program (compiler/pipeline.bcc). A program that uses `needs`
+##     can therefore show a problem on a row of the file that is really a row of
+##     a module, and Problems.names_modules lets the window say so. Test
+##     failures and runtime errors carry no line, so they are shown in the
+##     output and not marked.
+##
+## Examples:
+##     Problems.parse("build/a.bcc: line 2: unknown name x\n", "build/a.bcc")  ->  [{"path": "build/a.bcc", "row": 1, "text": "unknown name x", "kind": "error"}]
+
+raw mode
+
+library Problems:
+    job unify(path: Phrase):
+        slashed = stitch(cut_at(path, "\\"), "/")
+
+        provided begins_with(slashed, "./"):
+            give excerpt(slashed, 2, measure(slashed))
+
+        give slashed
+
+    job same_file(left: Phrase, right: Phrase):
+        give in_lowercase(Problems.unify(left)) == in_lowercase(Problems.unify(right))
+
+    job digits_at(text: Phrase, start: Whole):
+        # how many digits there are in a row from `start`
+        size = measure(text)
+        position = start
+
+        during position < size also phrase_at(text, position) among "0123456789":
+            position = position + 1
+
+        give position - start
+
+    job found(path: Phrase, number: Whole, message: Phrase, kind: Phrase):
+        give {"path": Problems.unify(path), "row": number - 1, "text": message, "kind": kind}
+
+    job compiler_line(row: Phrase, active: Phrase):
+        # `PATH: line N: MESSAGE` or `line N: MESSAGE`, as a problem, or absent
+        at = place_of(row, ": line ")
+        path = active
+        start = 0
+
+        provided at >= 0:
+            path = excerpt(row, 0, at)
+            start = at + 2
+        otherwise provided lacking begins_with(row, "line "):
+            give absent
+
+        digits = Problems.digits_at(row, start + 5)
+
+        provided digits == 0 alternatively digits > 9:
+            give absent
+
+        number = to_whole(excerpt(row, start + 5, start + 5 + digits))
+
+        provided (number < 1
+                alternatively excerpt(row, start + 5 + digits, start + 7 + digits) != ": "):
+            give absent
+
+        give Problems.found(path, number, excerpt(row, start + 7 + digits, measure(row)), "error")
+
+    job lint_line(row: Phrase):
+        # `PATH:N: CODE MESSAGE`, as a problem, or absent; the colon after a
+        # drive letter is skipped
+        size = measure(row)
+        position = 1
+
+        during position < size:
+            provided phrase_at(row, position) == ":":
+                digits = Problems.digits_at(row, position + 1)
+
+                provided (digits > 0
+                        also digits < 10
+                        also excerpt(row, position + 1 + digits, position + 3 + digits) == ": "):
+                    number = to_whole(excerpt(row, position + 1, position + 1 + digits))
+
+                    provided number > 0 also position > 1:
+                        give Problems.found(excerpt(row, 0, position), number,
+                                excerpt(row, position + 3 + digits, size), "advice")
+
+            position = position + 1
+
+        give absent
+
+    job failed_line(row: Phrase):
+        # `FAILED  PATH  (program)  MESSAGE` or `(test)`, the row `bcc buildall` prints for a file that did not compile, as a problem, or absent. The path is the file buildall built, as
+        # buildall names it (from the folder it was given); the line number is
+        # the compiler's, from a MESSAGE of the form `SOURCE: line N: TEXT`
+        marker = "  (program)  "
+        at = place_of(row, marker)
+
+        provided at < 0:
+            marker = "  (test)  "
+            at = place_of(row, marker)
+
+        provided at < 0:
+            give absent
+
+        path = excerpt(row, 8, at)
+        found = Problems.compiler_line(excerpt(row, at + measure(marker), measure(row)), path)
+
+        provided found == absent:
+            give absent
+
+        give Problems.found(path, found.row + 1, found.text, "error")
+
+    job parse(output: Phrase, active: Phrase):
+        out = []
+        seen = []
+
+        walk row through cut_at(substitute(output, "\r", ""), "\n"):
+            problem = absent
+
+            provided begins_with(row, "FAILED  "):
+                problem = Problems.failed_line(row)
+            otherwise:
+                problem = Problems.compiler_line(row, active)
+
+                provided problem == absent:
+                    problem = Problems.lint_line(row)
+
+            provided problem != absent:
+                key = problem.path + ":" + to_phrase(problem.row) + ":" + problem.text
+
+                provided lacking (key among seen):
+                    add key to seen
+                    add problem to out
+
+        give out
+
+    job rows_for(problems: Series, path: Phrase):
+        rows = []
+
+        walk problem through problems:
+            provided Problems.same_file(problem.path, path) also lacking (problem.row among rows):
+                add problem.row to rows
+
+        give rows
+
+    job label(problem: Card):
+        give problem.path + ":" + to_phrase(problem.row + 1) + "  " + problem.text
+
+    job explain(message: Phrase):
+        # in plain words, why the compiler refused a row and what to write
+        # instead, for the messages that do not already say how the row is
+        # written: {"why", "try"}, or absent. Every suggestion is BCC's own way
+        # of writing (the words of compiler/vocabulary.bcc and the layout of bcc
+        # fmt), never another language's; a message that already says how (`add
+        # statements are written add VALUE to NAME`, the usage the parser gives
+        # for a word of BCC) is left as it is
+        provided begins_with(message, "unknown statement: "):
+            give {"why": "No statement of BCC begins this way, so the compiler cannot read the row.",
+                    "try": "Begin the row with a word of BCC (provided, during, walk, give, show, call, add, and the others bcc help lists), or give a name a value: NAME = VALUE."}
+
+        provided message == "unexpected indentation":
+            give {"why": "This row is indented further than the row above it, and the row above it does not open a block.",
+                    "try": "Line it up with the row above, or end the row above with : when this row belongs inside it. A block is indented four spaces more than the row that opens it."}
+
+        provided message == "expected an indented block":
+            give {"why": "A row that ends with : opens a block, and no indented row follows it.",
+                    "try": "Indent the rows that belong to it four spaces more than the row with the colon."}
+
+        provided begins_with(message, "unknown name "):
+            name = excerpt(message, 13, measure(message))
+
+            give {"why": name + " is used here, but nothing before this row gives it a value and it is not one of the job's parameters.",
+                    "try": "Give it a value first (" + name + " = ...), add it to the job's parameters, or check that it is spelled the same where it is made."}
+
+        provided holds(message, " has effects ("):
+            give {"why": "A job that reads or changes something outside the program cannot be used inside a value, so every effect has a row of its own.",
+                    "try": "Call it on a row of its own, as the message says, and use the name it gives."}
+
+        provided message == "expected )" alternatively message == "expected ]":
+            give {"why": "A bracket opened on this row is not closed.",
+                    "try": "Close it on the same row, or break the row inside the bracket so the next row carries on."}
+
+        give absent
+
+    job advice_rows(problems: Series):
+        # the lines that end a failed command's output: the first problem that
+        # Problems.explain has words for, with why and what to try, or [] when
+        # none has
+        walk problem through problems:
+            told = Problems.explain(problem.text)
+
+            provided told != absent:
+                give ["  " + fill_back("First", 10, " ") + Problems.label(problem),
+                        "  " + fill_back("Why", 10, " ") + told.why,
+                        "  " + fill_back("Try", 10, " ") + told.try]
+
+        give []
+
+    job names_modules(source: Phrase):
+        walk row through cut_at(source, "\n"):
+            provided begins_with(row, "needs \"") alternatively begins_with(row, "use \""):
+                give yes
+
+        give no

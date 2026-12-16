@@ -1,0 +1,295 @@
+## Purpose:
+##     BCC's clock and calendar, written in BCC: reading the current time, and
+##     working with timestamps as plain Phrase in one fixed form,
+##     "YYYY-MM-DDTHH:MM:SSZ" (UTC, whole seconds).
+##     Every job except Clock.now is pure, so a program that needs the same
+##     answer twice can pass a timestamp in instead of reading the clock.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Clock job. Clock.now reads
+##     the Windows clock through the raw-mode intrinsic Windows.system_time
+##     (GetSystemTimeAsFileTime); everything else is integer arithmetic on days
+##     and seconds since 1970-01-01, using the Gregorian calendar for every
+##     year. Part of the library, which compiler/checker.bcc treats as trusted
+##     code; user programs may not define a library named Clock.
+##
+## Settings / parameters:
+##     Timestamps: "2026-11-27T18:05:09Z". Accepted on input: a date
+##     ("2026-11-27", midnight UTC) or a date and time ("2026-11-27T18:05:09" or
+##     with a space instead of the T), optionally followed by Z or a UTC offset
+##     such as +05:30 or -08:00, which is converted to UTC. Jobs: now, parse,
+##     seconds, from_seconds, add_seconds, difference_seconds, before, after,
+##     date, year, month, day, weekday (1 is Monday), and format with the
+##     directives %Y %m %d %H %M %S and %% (anything else after a % is the
+##     failure InvalidTimePattern).
+##
+## Edge cases:
+##     Years 0001 to 9999 are supported; a leap day exists in a year divisible
+##     by 4, except centuries not divisible by 400. An invalid timestamp (a bad
+##     digit, month 13, 30 February, hour 24, a fraction of a second) is the
+##     named failure InvalidTimestamp, which `attempt` can recover.
+##     Clock.now cannot be called inside an expression because it reads the
+##     machine; use `call Clock.now() as stamp`. A UTC offset is at most 23:59
+##     (+25:00 and +05:60 are InvalidTimestamp). Clock.from_seconds of a total
+##     outside -62135596800 to 253402300799 (the years 0001 to 9999, the only
+##     ones that can be read back) and Clock.add_seconds of more than
+##     400000000000 seconds either way are InvalidTimestamp, so no timestamp is
+##     written that Clock.parse refuses and none stops the program on an
+##     overflow.
+##
+## Known limitations:
+##     Whole seconds only, UTC only, and no time zone names. Leap seconds do not
+##     exist.
+##
+## Examples:
+##     Clock.add_seconds("2026-11-27T23:59:59Z", 1)  ->  "2026-11-28T00:00:00Z"
+##     Clock.format("2026-11-27T18:05:09Z", "%d/%m/%Y %H:%M")  ->  "27/11/2026 18:05"
+
+raw mode
+
+library Clock:
+    job now():
+        cell = Runtime.allocate(8)
+        call Windows.system_time(cell)
+        give Clock.from_seconds(quotient(Memory.read(cell), 10000000) - 11644473600)
+
+    job leap(year: Whole):
+        give (year % 4 == 0 also year % 100 != 0) alternatively year % 400 == 0
+
+    job days_in_month(year: Whole, month: Whole):
+        provided month == 2:
+            provided Clock.leap(year):
+                give 29
+
+            give 28
+
+        provided month among [4, 6, 9, 11]:
+            give 30
+
+        give 31
+
+    job days_from_civil(year: Whole, month: Whole, day: Whole):
+        # days since 1970-01-01 of a calendar date (negative before it)
+        shifted = year
+
+        provided month <= 2:
+            shifted = year - 1
+
+        era = quotient(shifted, 400)
+
+        provided shifted < 0:
+            era = quotient(shifted - 399, 400)
+
+        year_of_era = shifted - era * 400
+        day_of_year = quotient(153 * ((month + 9) % 12) + 2, 5) + day - 1
+
+        day_of_era = year_of_era * 365 + quotient(year_of_era, 4) - quotient(year_of_era,
+                100) + day_of_year
+
+        give era * 146097 + day_of_era - 719468
+
+    job civil_from_days(days: Whole):
+        # [year, month, day] of a count of days since 1970-01-01
+        shifted = days + 719468
+        era = quotient(shifted, 146097)
+
+        provided shifted < 0:
+            era = quotient(shifted - 146096, 146097)
+
+        day_of_era = shifted - era * 146097
+
+        year_of_era = quotient(day_of_era - quotient(day_of_era, 1460) + quotient(day_of_era,
+                36524) - quotient(day_of_era, 146096), 365)
+
+        year = year_of_era + era * 400
+
+        day_of_year = day_of_era - (365 * year_of_era + quotient(year_of_era,
+                4) - quotient(year_of_era, 100))
+
+        shifted_month = quotient(5 * day_of_year + 2, 153)
+        day = day_of_year - quotient(153 * shifted_month + 2, 5) + 1
+        month = shifted_month + 3
+
+        provided shifted_month >= 10:
+            month = shifted_month - 9
+
+        provided month <= 2:
+            year = year + 1
+
+        give [year, month, day]
+
+    job from_seconds(total: Whole):
+        # the timestamp `total` seconds after 1970-01-01T00:00:00Z. Only the
+        # years 0001 to 9999 can be written and read back (-62135596800 is the
+        # first second of 0001 and 253402300799 the last of 9999); any other
+        # total is InvalidTimestamp, and not a text that Clock.parse would
+        # refuse
+        provided total < -62135596800 alternatively total > 253402300799:
+            fail InvalidTimestamp
+
+        second_of_day = total % 86400
+        civil = Clock.civil_from_days(quotient(total - second_of_day, 86400))
+        hour = quotient(second_of_day, 3600)
+        minute = quotient(second_of_day - hour * 3600, 60)
+        second = second_of_day - hour * 3600 - minute * 60
+
+        give fill_front(civil[0], 4, "0") + "-" + fill_front(civil[1], 2,
+                "0") + "-" + fill_front(civil[2], 2, "0") + "T" + fill_front(hour, 2,
+                "0") + ":" + fill_front(minute, 2, "0") + ":" + fill_front(second, 2, "0") + "Z"
+
+    job digits(value: Phrase, start: Whole, stop: Whole):
+        # true when every character from start up to stop is a decimal digit
+        provided stop > measure(value):
+            give no
+
+        walk position through counting(start, stop):
+            provided lacking (phrase_at(value, position) among "0123456789"):
+                give no
+
+        give yes
+
+    job number(value: Phrase, start: Whole, stop: Whole):
+        provided lacking Clock.digits(value, start, stop):
+            fail InvalidTimestamp
+
+        give to_whole(excerpt(value, start, stop))
+
+    job seconds(value: Phrase):
+        # seconds since 1970-01-01T00:00:00Z of a timestamp in any accepted form
+        size = measure(value)
+
+        provided (size < 10
+                alternatively excerpt(value, 4, 5) != "-"
+                alternatively excerpt(value, 7, 8) != "-"):
+            fail InvalidTimestamp
+
+        year = Clock.number(value, 0, 4)
+        month = Clock.number(value, 5, 7)
+        day = Clock.number(value, 8, 10)
+
+        provided (year < 1
+                alternatively month < 1
+                alternatively month > 12
+                alternatively day < 1
+                alternatively day > Clock.days_in_month(year, month)):
+            fail InvalidTimestamp
+
+        total = Clock.days_from_civil(year, month, day) * 86400
+
+        provided size == 10:
+            give total
+
+        provided (size < 19
+                alternatively lacking (excerpt(value, 10, 11) among ["T", " "])
+                alternatively excerpt(value, 13, 14) != ":"
+                alternatively excerpt(value, 16, 17) != ":"):
+            fail InvalidTimestamp
+
+        hour = Clock.number(value, 11, 13)
+        minute = Clock.number(value, 14, 16)
+        second = Clock.number(value, 17, 19)
+
+        provided hour > 23 alternatively minute > 59 alternatively second > 59:
+            fail InvalidTimestamp
+
+        total = total + hour * 3600 + minute * 60 + second
+        rest = excerpt(value, 19, size)
+
+        provided rest == "" alternatively rest == "Z":
+            give total
+
+        provided (measure(rest) != 6
+                alternatively lacking (excerpt(rest, 0, 1) among ["+", "-"])
+                alternatively excerpt(rest, 3, 4) != ":"):
+            fail InvalidTimestamp
+
+        zone_hours = Clock.number(rest, 1, 3)
+        zone_minutes = Clock.number(rest, 4, 6)
+
+        # an offset is at most 23:59, as an hour is at most 23 and a minute at
+        # most 59: +25:00 and +05:60 were read as a shift of 25 hours and of 6
+        # hours, and are InvalidTimestamp
+        provided zone_hours > 23 alternatively zone_minutes > 59:
+            fail InvalidTimestamp
+
+        offset = zone_hours * 3600 + zone_minutes * 60
+
+        provided excerpt(rest, 0, 1) == "-":
+            give total + offset
+
+        give total - offset
+
+    job parse(value: Phrase):
+        give Clock.from_seconds(Clock.seconds(value))
+
+    job add_seconds(value: Phrase, amount: Whole):
+        # 400000000000 seconds are more than the whole span of the years 0001 to
+        # 9999, so a larger amount is out of range whatever `value` is, and is
+        # refused before it is added (the sum of two Wholes can pass what a
+        # Whole holds, which stops the program)
+        provided amount > 400000000000 alternatively amount < -400000000000:
+            fail InvalidTimestamp
+
+        give Clock.from_seconds(Clock.seconds(value) + amount)
+
+    job difference_seconds(left: Phrase, right: Phrase):
+        give Clock.seconds(left) - Clock.seconds(right)
+
+    job before(left: Phrase, right: Phrase):
+        give Clock.seconds(left) < Clock.seconds(right)
+
+    job after(left: Phrase, right: Phrase):
+        give Clock.seconds(left) > Clock.seconds(right)
+
+    job date(value: Phrase):
+        give excerpt(Clock.parse(value), 0, 10)
+
+    job year(value: Phrase):
+        give to_whole(excerpt(Clock.parse(value), 0, 4))
+
+    job month(value: Phrase):
+        give to_whole(excerpt(Clock.parse(value), 5, 7))
+
+    job day(value: Phrase):
+        give to_whole(excerpt(Clock.parse(value), 8, 10))
+
+    job weekday(value: Phrase):
+        # 1 for Monday through 7 for Sunday; 1970-01-01 was a Thursday
+        total = Clock.seconds(value)
+        days = quotient(total - total % 86400, 86400)
+        give (days + 3) % 7 + 1
+
+    job format(value: Phrase, pattern: Phrase):
+        stamp = Clock.parse(value)
+        out = ""
+        pending = no
+
+        walk character through pattern:
+            provided pending:
+                pending = no
+
+                provided character == "Y":
+                    out = out + excerpt(stamp, 0, 4)
+                otherwise provided character == "m":
+                    out = out + excerpt(stamp, 5, 7)
+                otherwise provided character == "d":
+                    out = out + excerpt(stamp, 8, 10)
+                otherwise provided character == "H":
+                    out = out + excerpt(stamp, 11, 13)
+                otherwise provided character == "M":
+                    out = out + excerpt(stamp, 14, 16)
+                otherwise provided character == "S":
+                    out = out + excerpt(stamp, 17, 19)
+                otherwise provided character == "%":
+                    out = out + "%"
+                otherwise:
+                    fail InvalidTimePattern
+            otherwise provided character == "%":
+                pending = yes
+            otherwise:
+                out = out + character
+
+        provided pending:
+            fail InvalidTimePattern
+
+        give out

@@ -1,0 +1,219 @@
+## Purpose:
+##     The console half of the BCC runtime, written in raw mode and compiled
+##     into every executable:
+##     the line `show` prints, the RESULT line the entry job's return produces
+##     (a value, success, or absent) followed by exit code 0, and the evidence
+##     lines of `note` (EVENT), `claim` (CHECK), and `expect` (EXPECT PASS) on
+##     standard error. A failed `claim` also adds one to the failed-check
+##     counter that runtime/tests.bcc reads.
+##
+## Communication / relationships:
+##     compiler/codegen.bcc emits calls to Runtime.show for every `show`, to
+##     Runtime.report, Runtime.report_success, and Runtime.report_absent when
+##     the entry job finishes, and to event, check_line, and expect_line.
+##     compiler/pipeline.bcc (Pipeline.traced) puts a call to trace_line before
+##     every statement of a program built by `bcc trace`. Values become Phrase
+##     through runtime/values.bcc.
+##     Output reaches Windows only through the Console and Process intrinsics,
+##     which compiler/arm64.bcc lowers to WriteFile and ExitProcess.
+##
+## Settings / parameters:
+##     put_line and warn_line take Phrase and write it with a line break to
+##     standard output or standard error; every command and program tool prints
+##     through these two, so none keeps a printing helper of its own or writes
+##     its own line break. Both write Runtime.printable(line): the line with
+##     each control character written as ? (Runtime.control_byte says which: a
+##     byte below 32 but a tab, a line feed, and a carriage return that begins a
+##     CRLF, and 127). trace_line(where, line) writes "TRACE Store.keep:12" (the
+##     job's full name and the source line). Both jobs take the value and its
+##     tag (Whole 1, Truth 2, Phrase 3, Series 4, Card 5, Mixed 6).
+##     Runtime.one_line(text) -> the Phrase with every control character, line
+##     breaks and tabs among them, written as ?: what Runtime.fail_message and
+##     Runtime.evidence write to standard error is always one line.
+##     Runtime.event (`note`), Runtime.check_line, Runtime.expect_line, and
+##     Runtime.trace_line write their line through Runtime.one_line.
+##
+## Edge cases:
+##     `show` prints Series and Cards as [1,2,3] and {"name":"Ada"}, as BCC's
+##     show does for every collection; the RESULT line prints a Series as
+##     [series:N] and a Card as {card:N}, short summaries, so a RESULT line
+##     stays one line with it. A Mixed result is unwrapped first; absent prints
+##     RESULT absent. A line a tool prints never holds an escape sequence, a
+##     NUL, a bell, a backspace, or a lone carriage return, so a source program,
+##     record, or file that carries one cannot clear the screen, overwrite the
+##     lines before it, or change the window title through a compiler error or a
+##     tool's report. A program's own `show` is not changed (it may print
+##     colours). UTF-8 text and the bytes above 127 are kept.
+##
+## Known limitations:
+##     Every show renders into a new Phrase on the heap, which the bump
+##     allocator never frees; so does every TRACE line, so a traced program that
+##     runs millions of statements needs memory for each of them. The 8-bit
+##     control characters (0x80 to 0x9F) are kept, since in UTF-8 they are parts
+##     of other characters; a terminal set to read 8-bit controls could still
+##     act on one.
+##
+## Examples:
+##     show [1, 2]      (compiled as Runtime.show(list, 4), printing "[1,2]" and a newline)
+
+raw mode
+
+job write_text(value: Whole):
+    call Console.write(value + 8, Memory.read(value))
+
+job show(value: Whole, tag: Whole):
+    call Runtime.write_text(Runtime.render(value, tag))
+    call Console.text("\n")
+
+job report(value: Whole, tag: Whole):
+    provided tag == 6:
+        provided value == 0:
+            call Runtime.report_absent()
+
+        call Runtime.report(Runtime.any_payload(value), Runtime.any_tag(value))
+
+    call Console.text("RESULT ")
+
+    provided tag == 4:
+        call Console.text("[series:")
+        call Runtime.write_text(Runtime.integer_text(Memory.read(value)))
+        call Console.text("]")
+    otherwise provided tag == 5:
+        call Console.text("{card:")
+        call Runtime.write_text(Runtime.integer_text(Memory.read(value)))
+        call Console.text("}")
+    otherwise:
+        call Runtime.write_text(Runtime.render(value, tag))
+
+    call Console.text("\n")
+    call Process.exit(0)
+
+job report_success():
+    call Console.text("RESULT success\n")
+    call Process.exit(0)
+
+job report_absent():
+    call Console.text("RESULT absent\n")
+    call Process.exit(0)
+
+job event(value: Mixed):
+    # `note VALUE`: the EVENT evidence line on standard error, one line whatever
+    # the value holds (Runtime.one_line): `note` is open to every program, and a
+    # value with a line break in it would otherwise write a second line, such as
+    # a READ line, that a reader of standard error takes as evidence
+    call Runtime.write_error(Memory.address(Runtime.one_line("EVENT " + to_phrase(value)) + "\n"))
+    give 0
+
+job check_line(passed: Mixed, label: Phrase):
+    # `claim CONDITION as LABEL`: CHECK PASS or CHECK FAIL on standard error;
+    # the program continues either way
+    verdict = "FAIL"
+
+    provided passed:
+        verdict = "PASS"
+
+    provided lacking passed:
+        call Memory.write(Memory.state(), Memory.read(Memory.state()) + 1)
+
+    call Runtime.write_error(Memory.address(Runtime.one_line("CHECK " + verdict + " " + label) + "\n"))
+    give 0
+
+job expect_line(name: Phrase):
+    # an `expect` that held: EXPECT PASS on standard error
+    call Runtime.write_error(Memory.address(Runtime.one_line("EXPECT PASS " + name) + "\n"))
+    give 0
+
+job control_byte(address: Whole, index: Whole, size: Whole):
+    # 1 when the byte at `index` of the Phrase at `address` is a control
+    # character that a line a tool prints may not hold: every byte below 32 but
+    # a tab, a line feed, and a carriage return that begins a CRLF, and 127. 0
+    # for every other byte
+    byte = Memory.read_byte(address + 8 + index)
+
+    provided byte == 13 also index + 1 < size also Memory.read_byte(address + 9 + index) == 10:
+        give 0
+
+    provided byte == 127 alternatively (byte < 32 also byte != 9 also byte != 10):
+        give 1
+
+    give 0
+
+job printable(line: Phrase):
+    # the Phrase with each control character (Runtime.control_byte) written as
+    # ?, and the same Phrase when it has none. What a tool prints may come from
+    # a file it was given, a source program, or a record, and an escape sequence
+    # in it would be run by the terminal that shows it (it can clear the screen,
+    # move the cursor over the lines before it, or change the window's title),
+    # so a line never reaches the terminal with one
+    address = Memory.address(line)
+    size = Memory.read(address)
+    index = 0
+    found = 0
+
+    during index < size also found == 0:
+        found = Runtime.control_byte(address, index, size)
+        index += 1
+
+    provided found == 0:
+        give line
+
+    copy = Runtime.text_new(size)
+    call Runtime.copy_bytes(copy + 8, address + 8, size)
+    index = 0
+
+    during index < size:
+        provided Runtime.control_byte(address, index, size) == 1:
+            call Memory.write_byte(copy + 8 + index, 63)
+
+        index += 1
+
+    give Memory.text(copy)
+
+job one_line(line: Phrase):
+    # the Phrase with every control character, a line break and a tab among
+    # them, written as ?, and the same Phrase when it has none: what is written
+    # to standard error as one record (an ERROR line, a READ or WRITE line) can
+    # never become two, so a value a program chose, such as a field name in a
+    # message, cannot forge a line a reader of standard error takes as evidence
+    address = Memory.address(line)
+    size = Memory.read(address)
+    copy = 0
+    index = 0
+
+    during index < size:
+        byte = Memory.read_byte(address + 8 + index)
+
+        provided byte < 32 alternatively byte == 127:
+            provided copy == 0:
+                copy = Runtime.text_new(size)
+                call Runtime.copy_bytes(copy + 8, address + 8, size)
+
+            call Memory.write_byte(copy + 8 + index, 63)
+
+        index += 1
+
+    provided copy == 0:
+        give line
+
+    give Memory.text(copy)
+
+job put_line(line: Phrase):
+    # writes Phrase and a line break to standard output: what every command and
+    # tool prints a line with; the Phrase parameter makes the compiler check
+    # (and unbox) a value that is only known as Mixed, which a raw address could
+    # not. Control characters become ? (Runtime.printable)
+    call Runtime.write_text(Memory.address(Runtime.printable(line) + "\n"))
+    give 0
+
+job warn_line(line: Phrase):
+    # writes Phrase and a line break to standard error: what every command and
+    # tool reports a problem with. Control characters become ?
+    # (Runtime.printable)
+    call Runtime.write_error(Memory.address(Runtime.printable(line) + "\n"))
+    give 0
+
+job trace_line(where: Phrase, line: Whole):
+    # one statement about to run in a program built by `bcc trace`: TRACE
+    # OPERATION:LINE on standard error
+    call Runtime.write_error(Memory.address(Runtime.one_line("TRACE " + where + ":" + to_phrase(line)) + "\n"))
+    give 0

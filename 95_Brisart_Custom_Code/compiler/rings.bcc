@@ -1,0 +1,1115 @@
+## Purpose:
+##     Protection rings for BCC, written in BCC: the law that the warden
+##     (compiler/warden.bcc) holds every program to.
+##
+##     Code is placed in one of ten rings, 0 to 9, by how far it is trusted, and
+##     code in a higher ring cannot talk to a lower one except through a gate: a
+##     job its own ring has declared callable from outside. Ring 0 is the
+##     machine (the Windows.*, Memory.*, Math.*, Console.*, and Process.*
+##     intrinsics), ring 1 the runtime core (Runtime.*), ring 2 the system
+##     services (Files, Clock, Command, Encryption, Log), ring 3 the standard
+##     library (Strings, Paths, Bccdoc, the pure libraries Sets, Lists, Maths,
+##     Stats, Random, BigInt, Json, and Regex, and the GUI), ring 4 the data
+##     libraries (none today), ring 5 the compiler, ring 6 the toolchain, ring 7
+##     BCC Studio, ring 8 approved programs (those in programs/ of the BCC
+##     folder, and those the host builds at ring 8 with BCC_RING=8), and ring 9
+##     everything else: any program or module that does not live in BCC's own
+##     folders, which is how imported, packaged, and downloaded code arrives. A
+##     ring says how far BCC trusts code and a sector says what that code may
+##     touch: storage, the environment, the clipboard, and the starting of other
+##     programs each have the outermost ring that may use them (Rings.sectors),
+##     so a program at ring 8 reaches its own files, the environment, and the
+##     clipboard, and a program at ring 9 can only compute. BCC has no
+##     networking, and no program of ring 8 or 9 can watch or drive another
+##     program's windows, since it reaches no Windows function at all (one test
+##     of BCC's own, tests/gui_messages.bcc, finds the window of its own fixture
+##     and posts messages to it, and tests/structure.bcc holds that nothing else
+##     does), so there is no sector for either. There is one rule for all of it:
+##     code at a ring may use a gate or a sector only up to its limit, and no
+##     ring number ever goes down. A call that goes to the same ring needs
+##     nothing, and a call that goes to a higher ring (outward) needs no gate
+##     but may carry only what the higher ring may know. A call that goes to a
+##     lower ring (inward, towards the machine) is refused by the compiler
+##     unless the target is a gate and the caller's ring is within the gate's
+##     limit. `raw mode`, which reaches the machine and the runtime's own jobs,
+##     is for rings 0 to 7 only.
+##
+##     This module is the law: the tables (which library and job is at which
+##     ring, which jobs are gates and how far, the sectors and the authorities
+##     each covers), the rules that need no program (how a module's place gives
+##     it its ring, the call rule of Rings.refused, what a ring may know), and
+##     the lists of sector names the warden reads a program with. Reading a
+##     program against it is the warden's, and every compile does it
+##     (Warden.review); `bcc rings` shows the law and `bcc warden` what the
+##     warden saw of a program.
+##
+##     Every decision says why: Rings.placement gives the rule that put a module
+##     in its ring, Rings.crossings gives every inward call with what let it
+##     through (Rings.passage) or why it was refused, and Rings.table_text and
+##     Rings.fingerprint fix the tables themselves in one text and one digest,
+##     so a build can record which rules it was decided under and a later check
+##     can show they have not changed (Rings.consistency checks that they keep
+##     their own rules).
+##
+##     What a ring may know is the data of the sectors it may use
+##     (Rings.knowledge), so a higher ring never knows more than a lower one,
+##     and two rings share exactly what both may know; the only permission there
+##     is is placement, where a module's file is and what the host builds it as.
+## Communication / relationships:
+##     compiler/warden.bcc reads this module for every program it watches:
+##     Rings.refused (the call rule, on the call graph that compiler/checker.bcc
+##     builds), Rings.sectors and the lists of sector names (Rings.knowledge,
+##     learns_of, reaches_of, unknown_in, limit_of, joined, sector_text),
+##     Rings.ring_in, Rings.name_of, and Rings.tables, and checks the tables
+##     themselves at every launch (Rings.consistency, Rings.gate_problems,
+##     Rings.unclassified, through Warden.launch). compiler/pipeline.bcc calls
+##     Rings.refusal for the runtime's own jobs every time the runtime is
+##     prepared (Pipeline.prepare) and Rings.raw_refusal for the raw mode rule;
+##     compiler/driver.bcc calls Rings.placement to give each module of a
+##     program the ring of the place it was read from (Driver.rings reads
+##     BCC_RING and the folder BCC was found in, and Driver.placements says
+##     why); tools/inspect.bcc prints the law in `bcc rings` (the rings, the
+##     sectors, and what each ring may know), two rings side by side in `bcc
+##     rings between` (Rings.between), and the fingerprint in `bcc rings verify`
+##     (Rings.fingerprint).
+##
+##     Pure: no job here has an effect. Rings.fingerprint is the one job here
+##     that calls a library (Encryption.hash, which has no effect).
+##
+##     tests/rings.bcc checks the tables against the runtime's own files (every
+##     library has a ring, every gate names a job that exists) and every rule of
+##     the law on programs written for the purpose. The rule is compile-time
+##     only: a compiled program has no rings at run time, so nothing here costs
+##     a program anything.
+## Settings / parameters:
+##     Rings.names() -> the ten ring names; Rings.name_of(ring).
+##
+##     Rings.library_rings() -> {library: ring} for the libraries of the
+##     runtime;
+##     a runtime job that is written outside a library (Runtime.NAME) is ring 1,
+##     and a runtime library that is not listed is held at ring 2 until it is.
+##
+##     Rings.core_gates() -> {job: ring}: each Runtime.* job that code outside
+##     the core may call, with the outermost ring that may (the runtime's system
+##     calls: 77 of its jobs; every other Runtime job is private to ring 1).
+##
+##     Rings.gates() -> {library: "*" or the Series of its public jobs}: "*" is
+##     a library that is public throughout, a list is the jobs the library
+##     documents or that code outside its ring calls, and every other job of
+##     that library is private to its ring.
+##
+##     Rings.library_limits() -> {library: ring}: the outermost ring that may
+##     call the gates of that library (9 unless a sector closes the library:
+##     Files and Log are 8).
+##
+##     Rings.job_limits() -> {"Library.job": ring} for a gate with a limit of
+##     its own (Command.environment is 8, so no program at ring 9 can read the
+##     environment variables, while the rest of Command is open).
+##
+##     Rings.reach(ring) -> the outermost ring that may call into the jobs of a
+##     module of that ring (rings 5 to 7, the compiler and the tools, are for
+##     rings up to 7).
+##
+##     Rings.raw_limit() -> 7, the outermost ring that may use raw mode.
+##
+##     Rings.fallback() -> 9.
+##
+##     Rings.placement(path, home, fallback).ring -> the ring of a module read
+##     from `path`: relative to `home` (the BCC folder as a full path,
+##     Driver.ring_home, which compiler/driver.bcc passes with every module path
+##     made full; "" reads a relative path as BCC's own, which only the tests
+##     use), cli.bcc is 6, version.bcc and compiler/ are 5, tools/ is 6,
+##     tools/studio.bcc and tools/studio/ are 7, programs/ is 8, and tests/ is 0
+##     (the tests inspect everything, so they run in ring 0), and every other
+##     path is `fallback`. It gives {"ring", "rule", "fallback"}: the rule is
+##     the sentence that says why.
+##
+##     Rings.of_runtime(job) -> the ring of a runtime job by its name.
+##
+##     Rings.gate_limit(job) -> the outermost ring that may call a runtime job
+##     from outside its ring, or -1 when it is not a gate.
+##
+##     Rings.places() -> where each ring lives.
+##
+##     Rings.tables() -> every table, built once (a literal is built again each
+##     time it is asked for, so Rings.refusal and the tools that loop take it
+##     and do not ask for the tables for each call); Rings.ring_in,
+##     Rings.limit_in, Rings.runtime_ring, and Rings.allowed are the jobs that
+##     read it.
+##
+##     Rings.raw_refusal(what, ring) -> absent, or why a module at `ring` may
+##     not be raw.
+##
+##
+##
+##     Rings.crossings(rings, graph) -> {"caller", "caller_ring", "target",
+##     "target_ring", "allowed", "how"} for each inward call, each target once
+##     for each caller; Rings.crossing_row(crossing) -> `CALLER R -> TARGET R
+##     through: HOW` or `refused: WHY`.
+##
+##     Rings.passage(target, target_ring, in_program, tables) -> what makes an
+##     allowed call a door.
+##
+##     Rings.table_text() -> one line for each fact of the tables, in name
+##     order; Rings.fingerprint() -> its SHA-256.
+##
+##     Rings.consistency(tables) -> what breaks the rules of the tables, or [].
+##
+##     Rings.lowest_outside() -> 8, the lowest ring code from outside BCC's
+##     folders can have: below it is BCC's own code, which may be raw mode and
+##     may call BCC's own tools.
+##
+##     Rings.sectors() -> the kinds of reach, each {name, limit, libraries,
+##     jobs, authorities, learns, what}: storage, environment, and clipboard
+##     (ring 8 and inward), and processes (ring 7 and inward); "learns" are the
+##     authorities among "authorities" that bring data back to the caller.
+##
+##     Rings.open_authorities() -> the authorities every ring may use
+##     (clock.read, console.read, console.write, gui.use, process.read,
+##     random.read).
+##
+##     Rings.knowledge(ring) -> the sector names a program at that ring may
+##     know, and Rings.knowledge_in(ring, sectors) the same for a given list.
+##
+##     Rings.between(first, second) -> two rings side by side {first_knows,
+##     second_knows, shared, first_only, second_only, first_calling,
+##     second_calling}, and Rings.crossing_rule(from_ring, to_ring) says in
+##     words what a call from one to the other is.
+##
+##     Rings.unclassified(authorities) -> the ones in no sector and not open;
+##     Rings.gate_problems(declared, tables) -> a line for each declared job
+##     open to a ring beyond the sector of an authority it reaches.
+##
+##     Rings.learns_of(own, sectors) and Rings.reaches_of(own, sectors) -> the
+##     sectors a list of authorities brings in and touches, in the order the
+##     sectors are listed; the warden reads a job's list from the authorities of
+##     what it reaches (Warden.learns_in, Warden.reaches_in).
+##
+##     Rings.limit_of(names, sectors) -> the outermost ring that may know every
+##     sector in names (the lowest limit, 9 for none), and Rings.joined(first,
+##     second, sectors) -> both lists as one in the order the sectors are
+##     listed.
+##
+##     Rings.refused(rings, graph) -> absent, or the first call that goes inward
+##     without a gate as {"caller", "target", "text"}, the text one line saying
+##     how many more there are; `rings` is {job: ring} for the jobs of the
+##     program and `graph` {job: Series of the jobs it calls}.
+##     Rings.refusal(rings, graph) is the text alone, or absent.
+##
+##     Rings.unknown_in(known, ring, sectors) takes the table of sectors in
+##     hand, which a loop takes once and does not ask for again, since a literal
+##     is built every time it is asked for. Rings.sector_text(names) -> sectors
+##     as a sentence, each with the ring up to which it may be known;
+##     Rings.crossing_rule(from_ring, to_ring) -> what a call from one ring to
+##     another is, in words.
+## Edge cases:
+##     The ring of a module is where its file is, and never anything the module
+##     says about itself, so code cannot raise its own ring.
+##
+##     A path that is absolute and outside BCC's folder, or that climbs with ..
+##
+##     has no ring of its own and is `fallback`: an uncertain place is
+##     untrusted.
+##
+##     The host decides what an outside program is allowed to be, between
+##     untrusted and approved: BCC_RING=8 builds every module outside BCC's
+##     folders at ring 8, the ring of approved programs; unset, or anything but
+##     8 or 9, it is 9 (Driver.fallback_ring).
+##
+##     Code from outside is never placed below ring 8: BCC_RING can lift it from
+##     9 to 8 and no further (Driver.fallback_ring), because at rings 6 and 7
+##     code may be raw mode and may call the jobs of BCC's own tools in its own
+##     process.
+##
+##     A sector is closed to ring 9 by Rings.consistency, which `bcc verify`
+##     asks of every build of the compiler.
+##
+##     Rings are compared as numbers, so a call from ring 3 to ring 3 is not a
+##     crossing, and a call to a higher ring needs no gate (the compiler may
+##     call code of an outside program, and the standard library the code that
+##     called it) and is refused only when it would carry what that ring may not
+##     know.
+##
+##     A library whose name is not listed is a library of a program and takes
+##     the ring of its module; the generated jobs of a test build and of `bcc
+##     trace` take the ring of the program's first module, and
+##     Runtime.trace_line is a gate for every ring so a traced program is still
+##     checked.
+##
+##     Calls inside one ring are not examined, so the rings say nothing about
+##     how a ring's own jobs are arranged.
+##
+##     The check of a call runs on the call graph, which names jobs and not
+##     lines: Rings.refused names the calling job and the job called, and the
+##     warden finds the line of the call in the job's typed tree when it says
+##     where a refusal is (Warden.call_line).
+##
+##     The intrinsics (Windows.*, Memory.*, Math.*, Console.*, Process.*) are
+##     not jobs and are not in the call graph, so ring 0 is reached only through
+##     raw mode, which the raw mode rule limits to rings 0 to 7; the rule that a
+##     runtime job may not call across rings without a gate is applied to the
+##     runtime itself every time it is prepared (Pipeline.prepare), so a gate
+##     table that is wrong fails the first build and not a user's program.
+##
+##     Runtime.write_file is private to the core (nothing outside it calls it):
+##     code outside writes through write_atomic (up to ring 5) or write_new (up
+##     to ring 7), and Runtime.storage_path is for rings up to 3 because the GUI
+##     library confines its pictures with it.
+##
+##     The nesting of knowledge is by construction, since a ring may know a
+##     sector exactly when it may use it, and tests/rings.bcc holds it as a
+##     property of the tables.
+##
+##     Rings.refused reports the first refused call and how many more there are,
+##     so a program with several is not fixed one compile at a time without
+##     knowing.
+## Known limitations:
+##     Rings protect against code reaching what it should not through a call.
+##
+##     They are not a sandbox for a hostile compiler, a hostile host, or a
+##     person who can write BCC's own folders (they can change the tables, the
+##     compiler, or the runtime itself): the trust root is where files are,
+##     which is how operating systems rank code too.
+##
+##     The gate lists are an allowlist of what the libraries document and what
+##     BCC's own code calls, written down once; a program that called an
+##     undocumented job of a library now gets a ring violation naming it, and
+##     the fix is to call a documented job, to list the job here on purpose, or
+##     to build the program at a lower ring.
+##
+##     The effects (authorities) are a separate system, `bcc audit`, and rings
+##     do not replace them.
+##
+##     What a ring may know and what a job holds are decided by the warden from
+##     the sectors a program reaches (compiler/warden.bcc); its limits, and what
+##     it costs, are written there.
+## Examples:
+##     Rings.name_of(3)                                          -> "the standard library"
+##     Rings.placement("tools/format.bcc", "", 9).ring           -> 6
+##     Rings.placement("examples/values.bcc", "", 9).ring       -> 9
+##     Rings.gate_limit("Runtime.put_line")                     -> 6
+##     Rings.gate_limit("Runtime.text_new")                     -> 3
+##     Rings.gate_limit("Strings.is_lower_letter")              -> -1
+##     Rings.refusal({"Program.start": 9}, {"Program.start": ["Strings.is_lower_letter"]})
+##             -> "ring violation: Program.start (ring 9, untrusted code) calls
+##             Strings.is_lower_letter
+##             (ring 3, ...): ..."
+
+library Rings:
+    job names():
+        give ["the machine", "the runtime core", "system services", "the standard library",
+                "the data libraries", "the compiler", "the toolchain", "BCC Studio",
+                "approved programs", "untrusted code"]
+
+    job name_of(ring: Whole):
+        provided ring < 0 alternatively ring > 9:
+            give "no ring"
+
+        give Rings.names()[ring]
+
+    job raw_limit():
+        # the outermost ring that may use raw mode
+        give 7
+
+    job lowest_outside():
+        # the lowest ring code from outside BCC's folders can have: approved
+        # programs (8) and untrusted code (9). Below it is BCC's own code, which
+        # may be raw mode and may call the jobs of the toolchain, and which is
+        # not held to an asks line: it is reviewed source and not a program
+        # anyone hands BCC (Warden.undeclared)
+        give 8
+
+    job fallback():
+        # the ring of code that does not live in BCC's own folders
+        give 9
+
+    job library_rings():
+        # the ring of each library of the runtime
+        give {
+                "Clock": 2, "Command": 2, "Encryption": 2, "Files": 2, "Log": 2,
+                "Bccdoc": 3, "GUI": 3, "GUIDraw": 3, "GUIFont": 3, "GUIHost": 3, "GUIInput": 3,
+                "GUILayout": 3, "GUIPaint": 3, "Paths": 3, "Strings": 3, "Sets": 3, "Lists": 3,
+                "Maths": 3, "Stats": 3,
+                "Random": 3, "BigInt": 3, "Json": 3, "Regex": 3
+        }
+
+    job core_gates():
+        # the Runtime.* jobs that code outside the core may call, each with the
+        # outermost ring that may. The limit is the outermost ring that calls
+        # the job in BCC's own code: a job the crypto library is the only caller
+        # of is a gate for ring 2 and no further.
+        # trace_line is called by `bcc trace` in every job of a traced program,
+        # at every ring
+        give {
+                "aead_open": 2, "aead_seal": 2, "bytes_equal": 2, "bytes_hex": 2,
+                "hex_bytes": 2, "hex_valid": 2, "hmac_prepare": 2,
+                "hmac_raw": 2, "join_bytes": 2, "pbkdf2": 2, "random_raw": 2, "stop_with": 2,
+                "storage_path": 3, "c_name": 3, "c_text": 3,
+                "copy_bytes": 3, "global_get": 3, "global_set": 3, "text_new": 3, "slice_bytes": 4,
+                "bytes_base64": 4, "allocate": 5, "write_atomic": 5, "write_new": 7,
+                "without_nul": 3, "ask": 6, "put_line": 6, "run_command_until": 6,
+                "start_detached": 6, "warn_line": 6, "write_text": 6, "attributes": 7,
+                "reserved_named": 7, "byte_length": 7, "char_text": 7, "command_running": 7,
+                "devices": 7, "env": 7, "file_size": 7, "finish_command": 7, "file_stamp": 7,
+                "folder_names": 7, "is_folder": 7, "is_link": 7, "make_parents": 7,
+                "module_path": 7, "path_problem": 7, "quote_argument": 7,
+                "read_file": 7, "read_shared": 7, "record_assign": 7, "remove_tree": 7,
+                "replace_file": 7, "run_command": 7, "save_text": 7, "path_key": 7,
+                "working_folder": 7, "set_env": 7, "sha256_of": 7, "start_command_with": 7,
+                "text_equal": 7, "unique_number": 7, "ledger_open": 6, "ledger_note": 6,
+                "ledger_folder": 6, "ledger_genesis": 6, "ledger_digits": 6, "ledger_link": 6,
+                "test_begin": 9, "test_end": 9,
+                "test_failed": 9, "test_finish": 9, "trace_line": 9, "tx_begin": 9, "tx_commit": 9,
+                "tx_fail": 9, "tx_rollback": 9
+        }
+
+    job gates():
+        # the public jobs of each library: "*" when every job of the library is
+        # public, otherwise the jobs it documents or that code outside its ring
+        # calls. Any other job of the library is private to the library's ring
+        give {
+                "Bccdoc": ["canonical", "examples", "fill_row", "grouped", "layout_row", "literal",
+                           "problems", "rows", "step", "together", "tokens", "width", "words"],
+                "Clock": ["add_seconds", "after", "before", "date", "day", "days_in_month",
+                          "difference_seconds", "format", "from_seconds", "leap", "month", "now",
+                          "parse", "seconds", "weekday", "year"],
+                "Command": "*",
+                "Encryption": ["decrypt", "derive_key", "encrypt", "encrypt_with", "hash",
+                               "hex_decode", "hex_encode", "hmac", "open", "random_hex", "seal",
+                               "secrets_equal"],
+                "Files": ["exists", "holds", "is_folder", "lease", "list", "release", "size"],
+                "GUI": ["append", "assign", "button", "cancel_timer", "canvas", "checkbox",
+                        "clear", "clipboard_get", "clipboard_set", "close", "code", "column",
+                        "destroy", "dialog", "dpi", "emit", "enable", "exists", "feed",
+                        "file_dialog", "focus", "frame", "frame_hash", "get", "group", "idle",
+                        "input", "key", "label", "listbox", "look", "make", "maximize", "menu",
+                        "menu_item", "next", "now", "on", "open_menu", "password", "pop",
+                        "popup_menu", "prepare", "press", "progress", "radio", "rect_of", "remove",
+                        "reset", "row", "run", "save_frame", "scale", "screen", "select",
+                        "select_index", "separator", "set", "shortcut", "show", "slider",
+                        "snapshot", "spacer", "splitter", "status", "tab", "table", "tabs",
+                        "text_of", "textarea", "theme", "timer", "title", "toolbar", "tree",
+                        "type", "validate", "wait", "window"],
+                "GUIDraw": ["clip_box", "context", "next_code", "rect", "save_picture", "text",
+                            "text_width"],
+                "GUIFont": ["data", "row", "table"],
+                "GUIHost": ["attach", "clipboard_get", "clipboard_set", "close", "modal",
+                            "present", "pump", "set_cursor"],
+                "GUIInput": ["bar_for", "handle", "hbar_for"],
+                "GUILayout": ["compute", "stack", "tab_width"],
+                "GUIPaint": ["code_view", "palette_for", "palettes", "render", "syntax_colors",
+                             "tone_colour"],
+                "Log": ["levels", "lines", "write"],
+                "Paths": ["extension", "is_absolute", "join", "join_all", "name", "normalize",
+                          "parent", "parts", "stem", "with_extension"],
+                "Strings": ["backwards", "begins_with_any", "center", "chars", "closest", "code",
+                "count_of", "cut_first", "cut_last", "delete_characters", "distance",
+                "exchange_characters", "find", "find_last", "finishes_with_any", "fixed",
+                "flip_case", "from_code", "initial_capital", "is_blank", "is_capitals", "is_digits",
+                "is_letters", "is_letters_or_digits", "is_lowercase", "is_name", "minus_end",
+                "minus_start", "pad_zeros", "split_limit", "split_limit_end", "tabs_to_spaces",
+                "trim_chars", "trim_chars_end", "trim_chars_start", "with_commas", "words_of",
+                "wrap_at"],
+                "BigInt": ["is_number", "negate", "magnitude", "sign", "is_even", "digit_count",
+                "from_whole", "to_whole", "compare", "add", "subtract", "multiply",
+                "divide_with_rest", "floor_divide", "remainder", "power", "power_mod", "gcd",
+                "square_root", "factorial"],
+                "Json": ["parse", "value", "write", "pretty"],
+                "Lists": ["chunks", "windows", "rotated", "transposed", "flattened", "runs",
+                "most_common", "cartesian", "permutations", "combinations", "running_total",
+                "differences", "interleave", "stepped", "index_of_greatest", "index_of_least",
+                "sorted_place", "with_sorted", "is_sorted", "repeated", "filled"],
+                "Maths": ["pi", "e", "tau", "floor", "ceiling", "sign", "floor_divide",
+                "divide_with_rest", "gcd", "lcm", "factorial", "choose", "arrange_count",
+                "whole_root", "power_mod", "is_prime", "prime_factors", "digits_of", "to_base",
+                "from_base", "square_root", "exponential", "natural_log", "log_base", "common_log",
+                "power", "sine", "cosine", "tangent", "arc_tangent", "arc_tangent_of", "arc_sine",
+                "arc_cosine", "hypotenuse", "degrees", "radians"],
+                "Random": ["start", "draw", "between", "chance", "pick", "shuffle", "sample",
+                "weighted_pick", "normal"],
+                "Regex": ["compile", "find", "find_from", "match_at_start", "matches", "find_all",
+                "texts", "replace", "replace_limit", "split", "split_limit", "escape"],
+                "Sets": ["members", "union", "intersection", "difference", "symmetric_difference",
+                "is_subset", "is_superset", "is_disjoint", "same_members", "with_member",
+                "without_member"],
+                "Stats": ["mean", "median", "median_low", "median_high", "mode", "modes", "spread",
+                "variance", "population_variance", "deviation", "population_deviation",
+                "percentile", "quantiles", "covariance", "correlation", "weighted_average",
+                "geometric_mean", "harmonic_mean"]
+        }
+
+    job sectors():
+        # the kinds of reach out of a program, each with the outermost ring that
+        # may use it. A ring says how far BCC trusts code; a sector says what
+        # that code may touch, and so what it may know: a ring may know the data
+        # of the sectors it may use and of no other. The one rule is the rule of
+        # the rings: code at a ring may use a sector only up to that sector's
+        # limit, and no ring number ever goes down. A sector is reached in two
+        # ways, and both are held to the limit: by calling a gate ("libraries"
+        # are whole libraries and "jobs" single gates, which is how a sector
+        # reaches into a library that is otherwise pure, GUI.save_frame writing
+        # a file) and by a statement or a call that brings an authority
+        # (Warden.reached), so `deposit` is the storage sector as Files is.
+        # "authorities" are all it covers, and "learns" the ones among them that
+        # bring data back to the caller (Warden.learns), which is what a call to
+        # a less trusted ring may not carry (Warden.channels)
+        give [{"name": "storage", "limit": 8, "libraries": ["Files", "Log"],
+                "jobs": ["GUI.save_frame", "GUIDraw.save_picture"],
+                "authorities": ["storage.read", "storage.write", "storage.delete"],
+                "learns": ["storage.read"], "what": "read, write, and remove files"},
+                {"name": "environment", "limit": 8, "libraries": [],
+                "jobs": ["Command.environment"],
+                "authorities": ["environment.read"], "learns": ["environment.read"],
+                "what": "read the environment variables"},
+                {"name": "clipboard", "limit": 8, "libraries": [],
+                "jobs": ["GUI.clipboard_get", "GUI.clipboard_set"],
+                "authorities": ["clipboard.read", "clipboard.write"], "learns": ["clipboard.read"],
+                "what": "read and write the clipboard every program shares"},
+                {"name": "processes", "limit": 7, "libraries": [], "jobs": [],
+                "authorities": ["process.run"], "learns": ["process.run"],
+                "what": "start other programs"}]
+
+    job open_authorities():
+        # the authorities every ring may use, because a program cannot do
+        # without them: it prints and asks, reads the time, makes random
+        # numbers, has a window of its own, and knows its own arguments. Every
+        # other authority is in a sector, and Rings.unclassified finds one that
+        # is in neither
+        give ["clock.read", "console.read", "console.write", "gui.use", "process.read",
+                "random.read"]
+
+    # ---------- what a ring may know: lists of sectors ----------
+    job knowledge_in(ring: Whole, sectors: Series):
+        # the names of the sectors, in the order they are listed, that a program
+        # at `ring` may know: the ones it may use, since what it may use it may
+        # read. A ring that may use a sector at all may use it for every ring
+        # below, so what a ring may know is nested like the rings are
+        found = []
+
+        walk sector through sectors:
+            provided ring <= sector.limit:
+                add sector.name to found
+
+        give found
+
+    job knowledge(ring: Whole):
+        # what a program at `ring` may know (Rings.knowledge_in of the sectors)
+        give Rings.knowledge_in(ring, Rings.sectors())
+
+    job learns_of(own: Series, sectors: Series):
+        # the sectors whose data a list of authorities brings in: the ones of
+        # which it holds an authority that brings data back (Rings.sectors,
+        # "learns"), in the order the sectors are listed. A list that only
+        # writes learns nothing of the sector it writes to
+        found = []
+
+        walk sector through sectors:
+            walk authority through sector.learns:
+                provided authority among own also lacking (sector.name among found):
+                    add sector.name to found
+
+        give found
+
+    job reaches_of(own: Series, sectors: Series):
+        # the sectors a list of authorities touches in any way, in the order the
+        # sectors are listed: what calling a job that has them brings the caller
+        found = []
+
+        walk sector through sectors:
+            walk authority through sector.authorities:
+                provided authority among own also lacking (sector.name among found):
+                    add sector.name to found
+
+        give found
+
+    job unknown_in(known: Series, ring: Whole, sectors: Series):
+        # of the sector names in `known`, the ones a program at `ring` may not
+        # know, in the order the sectors are listed
+        found = []
+
+        walk sector through sectors:
+            provided sector.name among known also ring > sector.limit:
+                add sector.name to found
+
+        give found
+
+    job joined(first: Series, second: Series, sectors: Series):
+        # the sector names in either list, once each, in the order the sectors
+        # are listed
+        found = []
+
+        walk sector through sectors:
+            provided sector.name among first alternatively sector.name among second:
+                add sector.name to found
+
+        give found
+
+    job limit_of(names: Series, sectors: Series):
+        # the outermost ring that may know every sector in `names`: the lowest
+        # limit among them, or 9 for none, since nothing is held back. A ring
+        # may know a sector exactly when it may use it, so this one number says
+        # all a set of sectors lets travel: as far as that ring and no further
+        found = 9
+
+        walk sector through sectors:
+            provided sector.name among names also sector.limit < found:
+                found = sector.limit
+
+        give found
+    # ---------- two rings side by side ----------
+
+    job sector_text(names: Series):
+        # the sectors in `names` as a sentence, each with the ring up to which
+        # it may be known: "storage (ring 8 and inward)", or "nothing"
+        provided measure(names) == 0:
+            give "nothing"
+
+        sectors = Rings.sectors()
+        said = []
+
+        walk name through names:
+            walk sector through sectors:
+                provided sector.name == name:
+                    add name + " (ring " + to_phrase(sector.limit) + " and inward)" to said
+
+        give stitch(said, ", ")
+
+    job crossing_rule(from_ring: Whole, to_ring: Whole):
+        # what a call from one ring to another is, in words
+        provided from_ring == to_ring:
+            give "the same ring: not a crossing, and nothing is held back"
+
+        provided to_ring > from_ring:
+            give "outward: allowed, and what only ring " + to_phrase(from_ring) + " may know does not pass"
+
+        provided to_ring == 0:
+            give "inward: ring 0 is reached only by raw mode, which is for rings 0 to " + to_phrase(Rings.raw_limit())
+
+        provided to_ring >= 5:
+            give "inward: only code at ring " + to_phrase(Rings.reach(to_ring)) + " or lower may call into it"
+
+        give "inward: only through a gate of ring " + to_phrase(to_ring) + ", each open to code only up to its limit"
+
+    job between(first: Whole, second: Whole):
+        # two rings, side by side: what each may know, what both may, what only
+        # one may (which never passes to the other), and what a call from one to
+        # the other is. {"first", "second", "first_knows", "second_knows",
+        # "shared", "first_only", "second_only", "first_calling",
+        # "second_calling"}
+        one = Rings.knowledge(first)
+        two = Rings.knowledge(second)
+        shared = []
+        first_only = []
+        second_only = []
+
+        walk name through one:
+            provided name among two:
+                add name to shared
+            otherwise:
+                add name to first_only
+
+        walk name through two:
+            provided lacking (name among one):
+                add name to second_only
+
+        give {"first": first, "second": second, "first_knows": one, "second_knows": two,
+                "shared": shared,
+                "first_only": first_only, "second_only": second_only,
+                "first_calling": Rings.crossing_rule(first, second),
+                "second_calling": Rings.crossing_rule(second, first)}
+
+    # ---------- the tables checked against what the runtime can do ----------
+    job unclassified(authorities: Series):
+        # of `authorities` (compiler/effects.bcc, Effects.authorities), the ones
+        # that are in no sector and are not open to every ring: an authority a
+        # ring could use that BCC has not said who may know
+        found = []
+        sectors = Rings.sectors()
+
+        walk authority through authorities:
+            counted = authority among Rings.open_authorities()
+
+            walk sector through sectors:
+                provided authority among sector.authorities:
+                    counted = yes
+
+            provided lacking counted:
+                add authority to found
+
+        give found
+
+    job gate_problems(declared: Card, tables: Card):
+        # the jobs of `declared` (Effects.declared: job to authorities) that are
+        # open to a ring beyond the sector of an authority they reach, one line
+        # each, or []: a gate wider than the sector behind it would let a ring
+        # reach what the sector says it may not know
+        found = []
+
+        walk name through in_order(field_names(declared)):
+            limit = Rings.limit_in(name, tables)
+
+            provided limit >= 0:
+                walk authority through declared[name]:
+                    walk sector through tables.sectors:
+                        provided authority among sector.authorities also limit > sector.limit:
+                            add (name + " reaches " + authority + " (the " + sector.name + " sector, ring "
+                                    + to_phrase(sector.limit) + " and inward) but is a gate for code at ring "
+                                    + to_phrase(limit) + " or lower") to found
+
+        give found
+
+    # ---------- the tables, and where the rings are ----------
+    job library_limits():
+        # the outermost ring that may call the gates of a library, from the
+        # sectors; 9 for a library not in one
+        found = {}
+
+        walk sector through Rings.sectors():
+            walk library through sector.libraries:
+                found = card_set(found, library, sector.limit)
+
+        give found
+
+    job job_limits():
+        # a gate with a limit of its own, from the sectors: tighter than its
+        # library's
+        found = {}
+
+        walk sector through Rings.sectors():
+            walk job through sector.jobs:
+                found = card_set(found, job, sector.limit)
+
+        give found
+
+    job reach(ring: Whole):
+        # the outermost ring that may call a job of a module of `ring` (a module
+        # of the program, not of the runtime): the compiler and the tools are
+        # for rings up to 7
+        provided ring >= 5 also ring <= 7:
+            give 7
+
+        give ring
+
+    job places():
+        # where each ring lives, in the order of Rings.names()
+        give ["Windows.*, Memory.*, Math.*, Console.*, and Process.*, reached only by raw mode; and tests/",
+                "Runtime.*, in runtime/*.bcc",
+                "runtime/library/",
+                "runtime/library/ and runtime/library/gui/",
+                "runtime/library/",
+                "compiler/ and version.bcc",
+                "cli.bcc and tools/",
+                "tools/studio.bcc and tools/studio/",
+                "programs/, and programs the host builds with BCC_RING=8",
+                "any program or module outside BCC's own folders; BCC_RING sets it"]
+
+    job tables():
+        # the tables the rules read, built once: each is a literal, and a
+        # literal is built again every time it is asked for, so a loop over a
+        # call graph takes these and does not ask
+        give {"libraries": Rings.library_rings(), "core": Rings.core_gates(),
+                "gates": Rings.gates(), "limits": Rings.library_limits(),
+                "overrides": Rings.job_limits(), "sectors": Rings.sectors()}
+
+    job members(ring: Whole):
+        # the libraries of the runtime that are in `ring`, in name order
+        found = []
+        rings = Rings.library_rings()
+
+        walk name through in_order(field_names(rings)):
+            provided rings[name] == ring:
+                add name to found
+
+        give found
+
+    job library_of(target: Phrase):
+        give cut_at(target, ".")[0]
+
+    job runtime_ring(target: Phrase, tables: Card):
+        # the ring of a job of the runtime, by its name: Runtime.* is ring 1, a
+        # library its listed ring, and a library that is not listed ring 2
+        library = Rings.library_of(target)
+
+        provided library == "Runtime":
+            give 1
+
+        known = tables.libraries
+
+        provided keeps_key(known, library):
+            give known[library]
+
+        give 2
+
+    job of_runtime(target: Phrase):
+        give Rings.runtime_ring(target, Rings.tables())
+
+    job ring_in(target: Phrase, rings: Card, tables: Card):
+        # the ring of a job: the program's own, from `rings`, else the
+        # runtime's, by name
+        provided keeps_key(rings, target):
+            give rings[target]
+
+        give Rings.runtime_ring(target, tables)
+
+    job limit_in(target: Phrase, tables: Card):
+        # the outermost ring that may call the runtime job `target` from outside
+        # its ring, or -1 when it is not a gate
+        library = Rings.library_of(target)
+        name = excerpt(target, measure(library) + 1, measure(target))
+
+        provided library == "Runtime":
+            core = tables.core
+
+            provided keeps_key(core, name):
+                give core[name]
+
+            give -1
+
+        overrides = tables.overrides
+
+        provided keeps_key(overrides, target):
+            give overrides[target]
+
+        listed = tables.gates
+
+        provided lacking keeps_key(listed, library):
+            give -1
+
+        outer = 9
+        limits = tables.limits
+
+        provided keeps_key(limits, library):
+            outer = limits[library]
+
+        listing = listed[library]
+
+        provided kind_of(listing) == "Phrase":
+            give outer
+
+        provided name among listing:
+            give outer
+
+        give -1
+
+    job gate_limit(target: Phrase):
+        give Rings.limit_in(target, Rings.tables())
+
+    job allowed(target: Phrase, caller_ring: Whole, target_ring: Whole, in_program: Truth,
+            tables: Card):
+        # "" when a call from `caller_ring` to `target`, which is in the lower
+        # ring `target_ring`, is allowed, and otherwise why it is not
+        provided in_program:
+            provided caller_ring > Rings.reach(target_ring):
+                give ("ring " + to_phrase(target_ring) + " is " + Rings.name_of(target_ring)
+                        + ", and only code at ring " + to_phrase(Rings.reach(target_ring))
+                        + " or lower may call into it")
+
+            give ""
+
+        limit = Rings.limit_in(target, tables)
+
+        provided limit < 0:
+            give (target + " is not a gate of " + Rings.library_of(target) + " (ring "
+                    + to_phrase(target_ring) + "), so code at ring " + to_phrase(target_ring + 1)
+                    + " or higher cannot call it")
+
+        provided caller_ring > limit:
+            give (target + " is a gate for code at ring " + to_phrase(limit)
+                    + " or lower, and the caller is at ring " + to_phrase(caller_ring))
+
+        give ""
+
+    job message(caller: Phrase, caller_ring: Whole, target: Phrase, target_ring: Whole,
+            why: Phrase):
+        give ("ring violation: " + caller + " (ring " + to_phrase(caller_ring) + ", "
+                + Rings.name_of(caller_ring) + ") calls " + target + " (ring " + to_phrase(target_ring)
+                + ", " + Rings.name_of(target_ring) + "): " + why
+                + "; see `bcc rings`, or let the host build the program at a lower ring with BCC_RING")
+
+    job passage(target: Phrase, target_ring: Whole, in_program: Truth, tables: Card):
+        # how an inward call to `target` is allowed: what makes it a door, and
+        # for which rings, as one phrase
+        provided in_program:
+            give ("a job of the program at ring " + to_phrase(target_ring) + ", which code at ring "
+                    + to_phrase(Rings.reach(target_ring)) + " or lower may call")
+
+        library = Rings.library_of(target)
+        limit = to_phrase(Rings.limit_in(target, tables))
+
+        provided library == "Runtime":
+            give "a gate of the runtime core for code at ring " + limit + " or lower"
+
+        provided keeps_key(tables.overrides, target):
+            give "a gate of " + library + " with a limit of its own, for code at ring " + limit + " or lower"
+
+        provided kind_of(tables.gates[library]) == "Phrase":
+            give "a gate of " + library + ", every job of which is public to code at ring " + limit + " or lower"
+
+        give "a gate of " + library + " for code at ring " + limit + " or lower"
+
+    job crossings(rings: Card, graph: Card):
+        # every call in `graph` that goes inward, to a lower ring, each once and
+        # in the order of the graph: {"caller", "caller_ring", "target",
+        # "target_ring", "allowed", "how": what allowed it, or why it is not}
+        tables = Rings.tables()
+        found = []
+
+        walk caller through field_names(graph):
+            caller_ring = Rings.ring_in(caller, rings, tables)
+            seen = []
+
+            walk target through graph[caller]:
+                target_ring = Rings.ring_in(target, rings, tables)
+
+                provided target_ring < caller_ring also lacking (target among seen):
+                    add target to seen
+                    in_program = keeps_key(rings, target)
+                    why = Rings.allowed(target, caller_ring, target_ring, in_program, tables)
+                    how = why
+
+                    provided why == "":
+                        how = Rings.passage(target, target_ring, in_program, tables)
+
+                    crossing = {"caller": caller, "caller_ring": caller_ring, "target": target,
+                            "target_ring": target_ring, "allowed": why == "", "how": how}
+
+                    add crossing to found
+
+        give found
+
+    job crossing_row(crossing: Card):
+        # one crossing as a line: who called whom, both rings, and how or why
+        verdict = "refused"
+
+        provided crossing.allowed:
+            verdict = "through"
+
+        give (crossing.caller + " " + to_phrase(crossing.caller_ring) + " -> " + crossing.target + " "
+                + to_phrase(crossing.target_ring) + " " + verdict + ": " + crossing.how)
+
+    job refused(rings: Card, graph: Card):
+        # the first call in `graph` that goes inward without a gate, as
+        # {"caller", "target", "text"}, the text one line saying how many more
+        # there are, or absent: the warden asks which call, to say where it is
+        refused = []
+
+        walk crossing through Rings.crossings(rings, graph):
+            provided lacking crossing.allowed:
+                add crossing to refused
+
+        provided measure(refused) == 0:
+            give absent
+
+        first = refused[0]
+
+        said = Rings.message(first.caller, first.caller_ring, first.target, first.target_ring,
+                first.how)
+
+        provided measure(refused) > 1:
+            said = said + " (and " + to_phrase(measure(refused) - 1) + " more inward calls without a gate; `bcc rings` lists every one)"
+
+        give {"caller": first.caller, "target": first.target, "text": said}
+
+    job refusal(rings: Card, graph: Card):
+        # Rings.refused as the line alone, or absent
+        refused = Rings.refused(rings, graph)
+
+        provided refused == absent:
+            give absent
+
+        give refused.text
+
+    job raw_refusal(what: Phrase, ring: Whole):
+        # why a module at `ring` may not be raw mode, or absent when it may
+        provided ring <= Rings.raw_limit():
+            give absent
+
+        give ("raw mode is for rings 0 to " + to_phrase(Rings.raw_limit()) + " only, and " + what
+                + " is at ring " + to_phrase(ring) + " (" + Rings.name_of(ring)
+                + "): raw mode reaches the machine and the runtime's own jobs. Write it without raw mode, "
+                + "or let the host build it at a lower ring with BCC_RING")
+
+    job placed(ring: Whole, rule: Phrase):
+        give {"ring": ring, "rule": rule, "fallback": no}
+
+    job unplaced(fallback: Whole, rule: Phrase):
+        # a module that is not in BCC's own folders: the fallback ring
+        give {"ring": fallback, "rule": rule, "fallback": yes}
+
+    job placement(path: Phrase, home: Phrase, fallback: Whole):
+        # the ring of a module read from `path` and why: {"ring", "rule": the
+        # rule that placed it, in words, "fallback": whether it took the ring of
+        # code outside BCC's folders}
+        slashed = in_lowercase(stitch(cut_at(path, "\\"), "/"))
+        relative = slashed
+
+        provided home != "":
+            prefix = in_lowercase(stitch(cut_at(home, "\\"), "/")) + "/"
+
+            provided lacking begins_with(slashed, prefix):
+                give Rings.unplaced(fallback, "it is outside the folder BCC was found in")
+
+            relative = excerpt(slashed, measure(prefix), measure(slashed))
+        otherwise provided (begins_with(slashed, "/")
+                alternatively (measure(slashed) > 1 also phrase_at(slashed, 1) == ":")):
+            give Rings.unplaced(fallback,
+                    "an absolute path is not BCC's own when BCC runs in its folder")
+
+        parts = []
+
+        walk piece through cut_at(relative, "/"):
+            provided piece == "..":
+                give Rings.unplaced(fallback, "a path that climbs with .. is never BCC's own")
+
+            provided piece != "" also piece != ".":
+                add piece to parts
+
+        provided measure(parts) == 0:
+            give Rings.unplaced(fallback, "it names no file")
+
+        top = parts[0]
+        below = ""
+
+        provided measure(parts) > 1:
+            below = parts[1]
+
+        provided top == "tests":
+            give Rings.placed(0,
+                    "under tests/, where the tests run at ring 0 to inspect everything")
+
+        provided top == "compiler":
+            give Rings.placed(5, "under compiler/, the compiler")
+
+        provided top == "version.bcc":
+            give Rings.placed(5, "version.bcc, compiled into the compiler")
+
+        provided top == "cli.bcc":
+            give Rings.placed(6, "cli.bcc, the command line of the toolchain")
+
+        provided top == "programs":
+            give Rings.placed(8, "under programs/, the approved programs")
+
+        provided top == "tools":
+            provided below == "studio.bcc" alternatively below == "studio":
+                give Rings.placed(7, "tools/studio.bcc or tools/studio/, BCC Studio")
+
+            give Rings.placed(6, "under tools/, the toolchain")
+
+        give Rings.unplaced(fallback, "it is in none of BCC's own folders")
+
+    # ---------- verifying the tables ----------
+    job table_text():
+        # every table the rules read, written one way, one fact a line and in
+        # name order, so two copies of BCC agree on the rings exactly when their
+        # texts are the same (Rings.fingerprint)
+        tables = Rings.tables()
+
+        rows = ["raw-limit " + to_phrase(Rings.raw_limit()),
+                "fallback " + to_phrase(Rings.fallback())]
+
+        walk ring through counting(0, 10):
+            add "ring " + to_phrase(ring) + " " + Rings.name_of(ring) + " reach " + to_phrase(Rings.reach(ring)) to rows
+
+        walk name through in_order(field_names(tables.libraries)):
+            add "library " + name + " " + to_phrase(tables.libraries[name]) to rows
+
+        walk name through in_order(field_names(tables.core)):
+            add "core " + name + " " + to_phrase(tables.core[name]) to rows
+
+        walk name through in_order(field_names(tables.gates)):
+            listing = tables.gates[name]
+
+            provided kind_of(listing) == "Phrase":
+                add "gates " + name + " *" to rows
+            otherwise:
+                add "gates " + name + " " + stitch(in_order(listing), " ") to rows
+
+        walk name through in_order(field_names(tables.limits)):
+            add "limit " + name + " " + to_phrase(tables.limits[name]) to rows
+
+        walk name through in_order(field_names(tables.overrides)):
+            add "override " + name + " " + to_phrase(tables.overrides[name]) to rows
+
+        walk sector through Rings.sectors():
+            add "sector " + sector.name + " " + to_phrase(sector.limit) + " " + stitch(sector.authorities,
+                    " ") + " learns " + stitch(sector.learns, " ") to rows
+
+        add "open " + stitch(Rings.open_authorities(), " ") to rows
+        give stitch(rows, "\n") + "\n"
+
+    job fingerprint():
+        # the SHA-256 of Rings.table_text: recorded with every verdict of the
+        # warden in the ledger (Driver.fronted), so a change to any ring, gate,
+        # or limit between two builds shows
+        give Encryption.hash(Rings.table_text())
+
+    job consistency(tables: Card):
+        # what is wrong with the tables, one line each, or []: a library outside
+        # rings 2 to 4, a gate of the core outside rings 1 to 9, a limit for a
+        # library that has no gates or no ring, an override for a job that is
+        # not a gate, and any limit below the ring of what it guards (a gate
+        # that only its own ring could call would be no gate at all)
+        problems = []
+
+        walk name through field_names(tables.libraries):
+            ring = tables.libraries[name]
+
+            provided ring < 2 alternatively ring > 4:
+                add "library " + name + " is at ring " + to_phrase(ring) + ", outside rings 2 to 4" to problems
+
+        walk name through field_names(tables.core):
+            limit = tables.core[name]
+
+            provided limit < 1 alternatively limit > 9:
+                add "core gate " + name + " has the limit " + to_phrase(limit) + ", outside rings 1 to 9" to problems
+
+        walk name through field_names(tables.gates):
+            provided lacking keeps_key(tables.libraries, name):
+                add "the gates of " + name + " are listed, but " + name + " has no ring" to problems
+
+        walk name through field_names(tables.limits):
+            provided lacking keeps_key(tables.gates, name):
+                add "the limit of " + name + " is set, but " + name + " has no gates" to problems
+            otherwise provided (keeps_key(tables.libraries, name)
+                    also tables.limits[name] < tables.libraries[name]):
+                add "the limit of " + name + " is below its own ring" to problems
+
+        walk name through field_names(tables.overrides):
+            library = Rings.library_of(name)
+            member = excerpt(name, measure(library) + 1, measure(name))
+
+            provided lacking keeps_key(tables.gates, library):
+                add "the override " + name + " names a library with no gates" to problems
+            otherwise provided (kind_of(tables.gates[library]) != "Phrase"
+                    also lacking (member among tables.gates[library])):
+                add "the override " + name + " names a job that is not a gate" to problems
+            otherwise provided (keeps_key(tables.libraries, library)
+                    also tables.overrides[name] < tables.libraries[library]):
+                add "the override " + name + " is below the ring of " + library to problems
+
+        names = []
+        covered = []
+
+        walk sector through tables.sectors:
+            provided sector.limit >= Rings.fallback():
+                add "the sector " + sector.name + " is open to ring " + to_phrase(sector.limit) + ", which is no sector at all" to problems
+
+            provided sector.name among names:
+                add "the sector " + sector.name + " is listed twice" to problems
+
+            add sector.name to names
+
+            walk authority through sector.learns:
+                provided lacking (authority among sector.authorities):
+                    add "the sector " + sector.name + " learns " + authority + ", which it does not cover" to problems
+
+            walk authority through sector.authorities:
+                provided authority among covered:
+                    add authority + " is in two sectors, so who may know what it brings could be said either way" to problems
+
+                provided authority among Rings.open_authorities():
+                    add authority + " is in the sector " + sector.name + " and is also open to every ring" to problems
+
+                add authority to covered
+
+        give problems

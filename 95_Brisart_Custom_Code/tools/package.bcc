@@ -1,0 +1,397 @@
+## Purpose:
+##     BCC's offline packages, written in BCC: one file that holds a program's
+##     source files together with the SHA-256 of each, so a program can be
+##     handed to someone, checked, and unpacked without a network or any other
+##     tool. `bcc package build` makes one, `verify` checks one, `lock` records
+##     which exact packages a project uses, and `install` unpacks one.
+##
+## Communication / relationships:
+##     cli.bcc calls Package.build, Package.verify_file, Package.lock, and
+##     Package.install. Source files are found the way the compiler finds them
+##     (Driver.module_paths, compiler/driver.bcc, following `needs` lines);
+##     hashes come from runtime/sha256.bcc and files from runtime/storage.bcc. A
+##     package is a plain file in the format below, so it can be read by eye.
+##
+## Settings / parameters:
+##     A package is of one version of BCC: its first line is BCC-PACKAGE and the
+##     version of the BCC that made it (Package.magic), and no other BCC reads
+##     it. Format: a header of lines, a line holding only ".", then the files'
+##     bytes one after another in the order of the "file:" lines.
+##     Header lines: the first line, "name: NAME", "version: X.Y.Z", "entry:
+##     PATH", "dependency: NAME X.Y.Z" (any number), and "file: PATH BYTES
+##     SHA256" per file. The package id is the SHA-256 of the header including
+##     its final "." line. A lock file is "BCC-LOCK" and the version of BCC
+##     followed by "package: NAME VERSION ID" per package, sorted by name.
+##     Names are lowercase letters, digits, - and _, starting with a letter;
+##     versions are three numbers.
+##
+## Edge cases:
+##     Paths must be relative with no .. and no drive; a path or size or hash
+##     that does not match makes verify fail with the first problem named. Two
+##     packages with the same name but different versions or ids cannot be
+##     locked together. install writes under DESTINATION/NAME-VERSION/, creating
+##     folders, and refuses a package that does not verify. A path must also
+##     satisfy Runtime.path_problem (runtime/storage.bcc), the rule of every
+##     place that writes a file, so a path that names a Windows device, an
+##     alternate stream, a name ending with a dot or a space, a control
+##     character, a .bcc- folder (in any case, with or without ./), or a
+##     directory (a trailing slash) is refused; two paths that name one file
+##     once Windows has read them (capitals, / and \\, ./, //) are listed twice;
+##     a header without a name, version, and entry, a dependency line that is
+##     not NAME X.Y.Z, and a file size that is not at most 15 digits are named
+##     errors and never stop the program; and a name is at most 64 characters.
+##     install checks every file against what is already there before it writes
+##     one, and refuses a package whose file would replace a different one, so
+##     that an install either puts the package down or changes nothing. Install
+##     refuses a destination inside a reserved folder (a name that begins .bcc-)
+##     (Runtime.reserved_named) before it writes anything. Install refuses a
+##     destination where the rings would place the package's code below ring 8
+##     (Driver.code_place_refusal): compiler/, tools/, and tests/ of the BCC
+##     folder, where BCC trusts program files by their folder. programs/ (ring
+##     8), a folder of no ring such as build/, and any folder outside the BCC
+##     folder are allowed.
+##
+## Known limitations:
+##     Dependencies are recorded and locked but not fetched: there is no
+##     registry, so every dependency package is passed to `lock` and `install`
+##     by file. No compression and no signatures; the hashes detect damage, not
+##     forgery.
+##
+## Examples:
+##     bcc.exe package build examples\values.bcc values 1.0.0 build\values.bccpkg
+##     bcc.exe package verify build\values.bccpkg
+
+raw mode
+needs "../compiler/driver.bcc"
+needs "../version.bcc"
+
+library Package:
+    job fail_with(message: Phrase):
+        call Runtime.warn_line("PACKAGE ERROR " + message)
+        give 1
+
+    job safe_path(path: Phrase):
+        # whether a path of a package may be written under the folder it is
+        # installed into: the rule of every place that writes a file
+        # (Runtime.path_problem, runtime/storage.bcc), and the path of a file,
+        # so not one that ends where a folder's would
+        provided finishes_with(path, "/") alternatively finishes_with(path, "\\"):
+            give no
+
+        give Runtime.path_problem(path) == ""
+
+    job valid_name(name: Phrase):
+        # at most 64 characters, so that DESTINATION/NAME-VERSION/PATH stays
+        # inside what Windows can open
+        provided (measure(name) == 0
+                alternatively measure(name) > 64
+                alternatively lacking (phrase_at(name, 0) among "abcdefghijklmnopqrstuvwxyz")):
+            give no
+
+        walk character through name:
+            provided lacking (character among "abcdefghijklmnopqrstuvwxyz0123456789-_"):
+                give no
+
+        give yes
+
+    job valid_version(version: Phrase):
+        parts = cut_at(version, ".")
+
+        provided measure(parts) != 3:
+            give no
+
+        walk part through parts:
+            provided measure(part) == 0:
+                give no
+
+            walk character through part:
+                provided lacking (character among "0123456789"):
+                    give no
+
+        give yes
+
+    job canonical(path: Phrase):
+        # the name Windows gives a path once it has read it: / and \\ the same,
+        # capitals and small letters the same, and a . or an empty piece gone,
+        # so that two paths of a package which name one file are found to be one
+        kept = []
+
+        walk piece through cut_at(stitch(cut_at(in_lowercase(path), "\\"), "/"), "/"):
+            provided piece != "" also piece != ".":
+                add piece to kept
+
+        give stitch(kept, "/")
+
+    job hash_of(content: Phrase):
+        give Runtime.sha256_of(content)
+
+    job build(entry: Phrase, name: Phrase, version: Phrase, output: Phrase, dependencies: Series):
+        provided lacking Package.valid_name(name):
+            call Package.fail_with("invalid package name " + name) as failure
+            give failure
+
+        provided lacking Package.valid_version(version):
+            call Package.fail_with("invalid version " + version + " (use X.Y.Z)") as failure
+            give failure
+
+        call Driver.module_paths(entry) as paths
+        header = Package.magic() + "\nname: " + name + "\nversion: " + version + "\nentry: " + entry + "\n"
+
+        walk dependency through dependencies:
+            parts = cut_at(dependency, "=")
+
+            provided (measure(parts) != 2
+                    alternatively lacking Package.valid_name(parts[0])
+                    alternatively lacking Package.valid_version(parts[1])):
+                call Package.fail_with("dependencies are written name=X.Y.Z, not " + dependency) as failure
+                give failure
+
+            header = header + "dependency: " + parts[0] + " " + parts[1] + "\n"
+
+        body = ""
+
+        walk path through paths:
+            provided lacking Package.safe_path(path):
+                call Package.fail_with("file path is not allowed in a package: " + path) as failure
+                give failure
+
+            call Driver.read(path) as content
+            header = header + "file: " + path + " " + to_phrase(measure(content)) + " " + Package.hash_of(content) + "\n"
+            body = body + content
+
+        header = header + ".\n"
+        package = header + body
+
+        provided Runtime.reserved_named(output) != "":
+            call Package.fail_with("cannot write " + output + ": " + Runtime.reserved_named(output)) as refused
+            give refused
+
+        provided Runtime.save_text(output, package) == 0:
+            call Package.fail_with("cannot write " + output) as failure
+            give failure
+
+        call Runtime.put_line("PACKAGE " + name + " " + version + " " + Package.hash_of(header) + " " + to_phrase(measure(paths)) + " file(s)") as ignored
+        give 0
+
+    job magic():
+        # the first line of a package: the version of the BCC that made it, and
+        # only that version reads it
+        give "BCC-PACKAGE " + Version.current()
+
+    job parse(content: Phrase):
+        # the header of a package as a Card, or {"error": message}; also the
+        # Phrase of the files after it
+        marker = place_of(content, "\n.\n")
+
+        provided marker < 0:
+            give {"error": "no header terminator"}
+
+        header = excerpt(content, 0, marker + 3)
+        rows = cut_at(excerpt(content, 0, marker), "\n")
+
+        provided rows[0] != Package.magic():
+            give {"error": "not a package of BCC " + Version.current() + " (first line is " + rows[0] + ")"}
+
+        info = {"error": absent, "name": absent, "version": absent, "entry": absent,
+                "dependencies": [], "files": [], "header": header}
+
+        dependencies = info.dependencies
+        files = info.files
+
+        walk row through excerpt(rows, 1, measure(rows)):
+            pieces = cut_at(row, ": ")
+            key = pieces[0]
+            value = stitch(excerpt(pieces, 1, measure(pieces)), ": ")
+
+            provided key among ["name", "version", "entry"]:
+                info = card_set(info, key, value)
+            otherwise provided key == "dependency":
+                add value to dependencies
+            otherwise provided key == "file":
+                fields = cut_at(value, " ")
+
+                provided measure(fields) < 3:
+                    give {"error": "malformed file line: " + row}
+
+                size_text = fields[measure(fields) - 2]
+
+                provided lacking Strings.is_digits(size_text) alternatively measure(size_text) > 15:
+                    give {"error": "malformed file size in: " + row}
+
+                add {"path": stitch(excerpt(fields, 0, measure(fields) - 2), " "),
+                        "size": to_whole(size_text), "hash": fields[measure(fields) - 1]} to files
+            otherwise:
+                give {"error": "unknown header line: " + row}
+
+        give info
+
+    job check(content: Phrase):
+        # {"error": absent or message, "info": header Card}
+        info = Package.parse(content)
+
+        provided info.error != absent:
+            give {"error": info.error, "info": info}
+
+        provided (info.name == absent
+                alternatively info.version == absent
+                alternatively info.entry == absent):
+            give {"error": "the header has no name, version, or entry line", "info": info}
+
+        provided (lacking Package.valid_name(info.name)
+                alternatively lacking Package.valid_version(info.version)):
+            give {"error": "invalid name or version", "info": info}
+
+        walk dependency through info.dependencies:
+            pieces = cut_at(dependency, " ")
+
+            provided (measure(pieces) != 2
+                    alternatively lacking Package.valid_name(pieces[0])
+                    alternatively lacking Package.valid_version(pieces[1])):
+                give {"error": "malformed dependency line: " + dependency, "info": info}
+
+        offset = measure(info.header)
+        names = []
+        found_entry = no
+
+        walk item through info.files:
+            provided lacking Package.safe_path(item.path):
+                give {"error": "unsafe path " + item.path, "info": info}
+
+            provided item.path == info.entry:
+                found_entry = yes
+
+            provided Package.canonical(item.path) among names:
+                give {"error": "file listed twice: " + item.path, "info": info}
+
+            add Package.canonical(item.path) to names
+
+            provided offset + item.size > measure(content):
+                give {"error": "package is shorter than its header says at " + item.path,
+                        "info": info}
+
+            provided Package.hash_of(excerpt(content, offset, offset + item.size)) != item.hash:
+                give {"error": "hash mismatch for " + item.path, "info": info}
+
+            offset = offset + item.size
+
+        provided lacking found_entry:
+            give {"error": "entry " + info.entry + " is not among the files", "info": info}
+
+        provided offset != measure(content):
+            give {"error": "bytes after the last file", "info": info}
+
+        give {"error": absent, "info": info}
+
+    job verify_file(path: Phrase):
+        found = Runtime.read_file(path)
+
+        provided found == -1:
+            call Package.fail_with("cannot read " + path) as failure
+            give failure
+
+        content = Memory.text(found)
+        call Package.check(content) as checked
+
+        provided checked.error != absent:
+            call Package.fail_with(path + ": " + checked.error) as failure
+            give failure
+
+        call Runtime.put_line("PACKAGE OK " + checked.info.name + " " + checked.info.version + " " + Package.hash_of(checked.info.header)) as ignored
+        give 0
+
+    job lock(output: Phrase, packages: Series):
+        lock_entries = []
+        seen = {}
+
+        walk path through packages:
+            found = Runtime.read_file(path)
+
+            provided found == -1:
+                call Package.fail_with("cannot read " + path) as failure
+                give failure
+
+            call Package.check(Memory.text(found)) as checked
+
+            provided checked.error != absent:
+                call Package.fail_with(path + ": " + checked.error) as failure
+                give failure
+
+            id = Package.hash_of(checked.info.header)
+            name = checked.info.name
+
+            provided keeps_key(seen, name) also seen[name] != checked.info.version + " " + id:
+                call Package.fail_with("conflict: two different packages named " + name) as failure
+                give failure
+
+            seen = card_set(seen, name, checked.info.version + " " + id)
+
+        text_out = "BCC-LOCK " + Version.current() + "\n"
+
+        walk name through in_order(field_names(seen)):
+            text_out = text_out + "package: " + name + " " + seen[name] + "\n"
+
+        provided Runtime.reserved_named(output) != "":
+            call Package.fail_with("cannot write " + output + ": " + Runtime.reserved_named(output)) as refused
+            give refused
+
+        provided Runtime.save_text(output, text_out) == 0:
+            call Package.fail_with("cannot write " + output) as failure
+            give failure
+
+        call Runtime.put_line("LOCK " + output + " " + to_phrase(measure(seen)) + " package(s)") as ignored
+        give 0
+
+    job install(path: Phrase, destination: Phrase):
+        found = Runtime.read_file(path)
+
+        provided found == -1:
+            call Package.fail_with("cannot read " + path) as failure
+            give failure
+
+        content = Memory.text(found)
+        call Package.check(content) as checked
+
+        provided checked.error != absent:
+            call Package.fail_with(path + ": " + checked.error) as failure
+            give failure
+
+        info = checked.info
+        root = destination + "/" + info.name + "-" + info.version
+
+        provided Runtime.reserved_named(root) != "":
+            call Package.fail_with("cannot install into " + root + ": " + Runtime.reserved_named(root)) as refused
+            give refused
+
+        call Driver.code_place_refusal(root + "/module.bcc") as misplaced
+
+        provided misplaced != "":
+            call Package.fail_with("cannot install into " + root + ": " + misplaced) as refused_place
+            give refused_place
+
+        offset = measure(info.header)
+
+        walk item through info.files:
+            target = root + "/" + item.path
+            held = Runtime.read_file(target)
+
+            provided (held != -1
+                    also Memory.text(held) != excerpt(content, offset, offset + item.size)):
+                call Package.fail_with("refusing to replace " + target + ": it is not what the package holds (install into a new folder, or remove it first)") as failure
+                give failure
+
+            offset = offset + item.size
+
+        offset = measure(info.header)
+
+        walk item through info.files:
+            target = root + "/" + item.path
+            call Runtime.make_parents(target) as ignored
+
+            provided Runtime.save_text(target, excerpt(content, offset, offset + item.size)) == 0:
+                call Package.fail_with("cannot write " + target) as failure
+                give failure
+
+            offset = offset + item.size
+
+        call Runtime.put_line("INSTALLED " + info.name + " " + info.version + " into " + root) as ignored
+        give 0

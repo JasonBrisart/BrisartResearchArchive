@@ -1,0 +1,1055 @@
+## Purpose:
+##     Tests, written in BCC, for what the BCC folder itself must be: the root
+##     holds only the BCC entry files and the known folders, every source file
+##     is BCC (or data the language needs), the README and the newest changelog
+##     entry name the version the compiler reports (version.bcc), every document
+##     in docs/ is a document in the format written down in docs/README.bccdoc
+##     (every row begins with a word: title, release, part, item, note, row, or
+##     code, and a row too long for a line continues on the lines under it, each
+##     indented four spaces) and is in the layout `bcc fmt` gives it, so no line
+##     of it is longer than 100 columns, every source file is in the canonical
+##     layout that `bcc fmt` writes (so no comment is left longer than 80
+##     columns or bracketed line longer than 100, and the fixtures of the
+##     command tests and parity programs are exempt), every file directly in
+##     tests/ holds at least one trial (the toolkit's model tests, then
+##     tests/gui.bcc, were once replaced by a copy of tests/support/gui.bcc and
+##     nothing noticed), every recorded command test has its three files (a
+##     command test without its .args file is never started, so an orphan would
+##     pass unnoticed), every source file has the six-section header in order
+##     (written as documentation lines, which begin with ##, so editors show
+##     them apart from ordinary notes), every `needs` line names a module the
+##     importer actually calls and points toward an earlier layer (tests, then
+##     tools, then the compiler, then nothing), the compiler and the tools call
+##     no Windows function themselves (only the runtime does), the recorded seed
+##     hash (seed/bcc.exe.sha256) is the hash of seed/bcc.exe, the program among
+##     the tools (tools/studio.bcc) begins with its entry job, start (the first
+##     job of a program is the one that runs), and every parity program has its
+##     recorded output. It also requires that each Windows function that reaches
+##     beyond the program (another process, its window, the environment, the
+##     clipboard, another file) is called from the files meant to call it and
+##     from no other (Structure.walls), and that no release row of the changelog
+##     carries a date (Structure.is_date): a release names its version and what
+##     it did, never when. It also requires every bcc command and every file of
+##     BCC a document names in backticks to exist, and the document of every
+##     source file (Documents.of_source) to have no problem. The newest release
+##     of the changelog must begin with a paragraph right under its row, and no
+##     entry may carry the label read this first. And that every .bcc file of
+##     the BCC folder, a test, an example, a program, a tool, and the compiler
+##     itself, is read by the parser the compiler uses with no error, so a word
+##     of the language used as a name, a claim without its `as`, or a form
+##     written wrongly is named here with its file and line and not only as a
+##     test that does not build. And that no code but the tests of BCC builds a
+##     program at the ring of the tests (Pipeline.front, build, check, inspect,
+##     and as_tests are asked for by nothing outside tests/ and the pipeline
+##     itself), so every compile of a command is watched with the rings of the
+##     files it reads; and that Driver.fronted and Driver.inspected, the two
+##     ways into the compiler, each ask the warden whether its tables are sound
+##     before they read a program; and that an executable is made in two places
+##     only, Pipeline.build_in and Driver.compiled, each from a program that
+##     Pipeline.front_in, and so the warden, accepted. And that the launcher,
+##     BCC Studio.bat, is the one file at the root that is not BCC, that it
+##     names nothing that reaches a network or hides a command, that the file
+##     types it lets an update bring are exactly the ones the structure test
+##     allows, and that it writes the record of a run and of each update that
+##     its header and the README promise. And that every text literal of every
+##     source file is one that compiled code can hold (Structure.literals reads
+##     each as the lexer does, and Bytes.is_text, which the compiler asks of
+##     every text it builds, accepts it), so a control character or bytes that
+##     are not UTF-8 written into a literal are named here with their file and
+##     line and not only as a file that does not build. And that the launcher
+##     hashes the seed and checks it against its seal and the seed history
+##     before it runs it once, takes a recovered seed only by its SHA-256, and
+##     can take the hash of an update from the person. And that the launcher
+##     shows what the tests said with note after every verify
+##     (build\verify-events.txt), so a test that needed another try says so. And
+##     that the launcher says which release it was written for (`set
+##     "LAUNCHER_RELEASE=X.Y.Z"`) and that this is the release of version.bcc,
+##     so that a launcher that was not copied with an update is found by this
+##     test and, at the start of the run, by the launcher itself
+##     (Structure.launcher_release); an update zip cannot carry the launcher.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\structure.bcc
+##     build\structure-tests.exe`;
+##     `bcc verify` does that for every tests\*.bcc file, from the BCC folder.
+##     Uses the Files library module, the sha256() helper, and `retrieve`, and
+##     Evidence.files and Evidence.generated (tools/evidence.bcc) for the list
+##     of files, so the files checked here are exactly the files `bcc evidence`
+##     hashes: there is one definition of "every file in the BCC folder"
+##     (everything except generated output:
+##     build/, PROJECT_CONTEXT_EXPORTS/, and folders that start with a dot).
+##
+## Settings / parameters:
+##     Structure.suffixes lists the file types BCC may contain, all BCC's own:
+##     .bcc source, .bccdoc documents, .bccv value files, the recorded
+##     .expected, .exit, .args, and .input files of tests, .bccpkg fixtures, and
+##     .seal (the seed's record). Structure.allowed adds two files by their
+##     path: seed/bcc.exe, and BCC Studio.bat, the launcher. BCC Studio.bat
+##     reads the same list of types to decide what an update may bring, and a
+##     trial holds that it names each of them.
+##
+## Edge cases:
+##     The release check reads only the first line of docs/README.bccdoc and the
+##     first `release` line of docs/CHANGELOG.bccdoc, trimmed, so line endings
+##     do not matter; a changelog entry that is added below an older one, or a
+##     version bumped in version.bcc without the documents, fails it. (A 1.82.0
+##     entry was once lost between releases and was noticed only a release
+##     later.) One file of another language is allowed, by its path and no
+##     other: BCC Studio.bat, which a trial holds to no network and no hidden
+##     command. A file of any other language anywhere outside generated output
+##     fails "every file is BCC or data". A fresh tree starts by running BCC
+##     Studio.bat, which builds, checks, and opens BCC Studio.
+##     The only file types are BCC's own (.bcc source, .bccdoc documents, .bccv
+##     value files, .seal seals, .bccpkg packages, and the recorded .args,
+##     .exit, .expected, and .input of the tests); there is no JSON, Markdown,
+##     CSV, or any other format of another tool. The root may hold cli.bcc,
+##     version.bcc, BCC Studio.bat, and the folders compiler, docs, examples,
+##     programs (the programs that come with BCC, each in a folder of its own
+##     with a run.bcc), runtime, seed, tests, and tools (and generated output; a
+##     folder that starts with a dot counts as generated and is neither listed
+##     nor checked, which is how .bcc-updates stays out of the way), so a folder
+##     of any other kind, such as a harness, cannot appear unnoticed; the rule
+##     names what is allowed, not each thing that was once removed. Nothing in
+##     BCC translates, runs, or embeds another language's source. A folder that
+##     another tool creates inside the root has to be moved out before `bcc
+##     verify` (or its name added to the list in the first block, if it belongs
+##     to the BCC folder);
+##     PROJECT_CONTEXT_EXPORTS, where Project Context Helper writes exports of
+##     the BCC folder, is generated output (Evidence.generated) and may stay.
+##     The files of tests/commands/ are not read: they are the programs recorded
+##     commands are run on, and some are written badly on purpose. A file is
+##     read as a program on its own, so a name that a `needs` file defines is
+##     not looked up; whether the names and types are right is the checker's,
+##     and `bcc buildall` builds every file that is a program or a test.
+##     A text literal may hold printable ASCII, a line break, a tab, and a
+##     carriage return, and nothing else; the character 1 or 31 of a test of
+##     control characters has to be built, with Strings.from_code, as the
+##     accented letter and the euro sign of tests/json.bcc are. The fixtures of
+##     tests/commands, tests/programs, and tests/fixtures are left out, as the
+##     other source checks leave them out, and a literal the lexer cannot read
+##     is left to the parser, whose message has its line.
+##     A launcher older than the release fails the claim that its release is
+##     this one, and a source tree newer than the launcher is stopped at step 3
+##     of the launcher, naming both releases, before the twenty minutes of bcc
+##     verify that would otherwise find it here. The row is read after its edges
+##     are cleared, so Windows line endings and indentation do not matter, and a
+##     row that says more than the release, a comment that quotes it, and an
+##     empty one give no release.
+##
+## Known limitations:
+##     The import check counts a module as used when its source calls any job of
+##     any library the module defines (`Name.` at the start of a name, outside
+##     comment rows), so a mention inside a Phrase literal counts too: it finds
+##     an import nothing could need, not every import something does not need.
+##     Layers are by folder: runtime (never imported), the compiler with the
+##     root's version.bcc, the tools with the root's cli.bcc (the command line,
+##     which dispatches every command), then the tests. The Windows check takes
+##     Phrase literals out of a row before looking, but it looks only at rows
+##     that contain the text "Windows.", at one row at a time, so a call split
+##     over two rows would be missed. The header check reads the first block of
+##     documentation lines (## at the start) of each .bcc file for lines of the
+##     form "## Name:" and so does not check what a section says, or that a
+##     header written with a single # is still a header (it is then a file with
+##     no sections); examples\\ and tests\\commands\\ hold fixtures and are not
+##     checked. Does not look at the contents of data files.
+##
+## Examples:
+##     bcc.exe test tests\structure.bcc build\structure-tests.exe
+
+raw mode
+needs "../compiler/parser.bcc"
+needs "../compiler/lexer.bcc"
+needs "../compiler/bytes.bcc"
+needs "../tools/evidence.bcc"
+needs "../tools/format.bcc"
+needs "../tools/documents.bcc"
+needs "../tools/reference.bcc"
+
+test "the root holds only the entry files and the known folders":
+    call Files.list(".") as names
+    claim "cli.bcc" among names also "version.bcc" among names as entry_points_exist
+    claim "BCC Studio.bat" among names as the_launcher_is_there
+    unexpected = []
+
+    walk name through names:
+        # a generated folder is passed over before it is asked about:
+        # Files.is_folder takes a storage path, and the storage rules refuse a
+        # .bcc- folder (the ledger folder is one), which would stop this test
+        # with "invalid storage path"
+        provided Evidence.generated(name):
+            skip
+
+        call Files.is_folder(name) as folder
+
+        provided folder:
+            # Windows keeps the case a folder was first made with, so a zip that
+            # holds programs/ extracted over a Programs folder keeps Programs: a
+            # folder is matched without case
+            provided lacking (in_lowercase(name) among ["compiler", "docs", "examples",
+                    "programs", "runtime", "seed", "tests", "tools"]):
+                add name to unexpected
+        otherwise provided lacking (name among ["cli.bcc", "version.bcc", "BCC Studio.bat"]):
+            add name to unexpected
+
+    # each one is named, so a failure says what to move out of the BCC folder
+    # and not only that something is there
+    walk name through unexpected:
+        show "not expected at the root of the BCC folder: " + name
+
+    claim unexpected == [] as only_the_entry_files_and_the_known_folders_at_the_root
+
+test "every file is BCC or data":
+    call Evidence.files() as files
+    bad = []
+
+    walk path through files:
+        provided lacking Structure.allowed(path):
+            add path to bad
+
+    walk path through bad:
+        show "not a file type BCC keeps: " + path
+
+    claim bad == [] as only_allowed_file_types
+
+test "the launcher names nothing that reaches a network or hides a command, and lets an update bring only what the structure allows":
+    retrieve "BCC Studio.bat" as launcher
+    lowered = in_lowercase(launcher)
+    named = []
+
+    walk word through Structure.network_words():
+        provided holds(lowered, word):
+            add word to named
+
+    claim named == [] as the_launcher_names_nothing_that_reaches_a_network_or_hides_a_command
+    left_out = []
+
+    walk suffix through Structure.suffixes():
+        provided lacking holds(launcher, "/c:\"\\" + suffix + "$\""):
+            add suffix to left_out
+
+    claim left_out == [] as the_launcher_lets_an_update_bring_every_file_type_the_structure_allows
+
+    claim (holds(launcher, "run-record.txt")
+            also holds(launcher, "added %ENTRY%")
+            also holds(launcher, "replaced %ENTRY%")
+            also holds(launcher, "applied.txt")
+    ) as the_launcher_writes_a_record_of_each_run_and_of_each_update_it_applies
+
+    claim (holds(launcher, "verify-events.txt")
+            also holds(launcher, "findstr /b /c:\"EVENT \"")
+    ) as and_shows_what_the_tests_said_with_note_so_a_retry_that_was_needed_is_not_silent
+
+    claim (holds(launcher, "verify-errors.txt")
+            also holds(launcher, ":NOTE_LEDGER")
+            also holds(launcher, ":NOTE_SEED_DIGEST")
+            also holds(launcher, "build\\verify-steps.txt")
+    ) as and_keeps_what_verify_printed_and_notes_the_ledger_folders_and_the_seed
+
+    claim (holds(launcher, "doc-examples/%~1.out")
+    ) as and_shows_an_example_only_when_this_runs_steps_say_it_failed
+
+    claim (holds(launcher, ":SEED_TRUST")
+            also holds(launcher, ":TRUSTED_DIGEST")
+            also holds(launcher, "seed-history.txt")
+            also holds(launcher, "BCC_SEED_ANCHOR")
+            also place_of(launcher, "call :SEED_TRUST") >= 0
+            also place_of(launcher, "call :SEED_TRUST") < place_of(launcher, "\"%SEED%\" version")
+    ) as the_launcher_checks_the_seed_against_its_seal_and_its_history_before_it_runs_it_once
+
+    claim (holds(launcher, ":TRY_CANDIDATE")
+            also lacking holds(launcher, "FullName version")
+            also lacking holds(launcher, "the newest that runs")
+    ) as and_a_file_is_taken_as_a_seed_only_when_its_SHA_256_is_one_BCC_vouches_for_and_not_because_it_runs
+
+    claim (holds(launcher, "BCC_STRICT_UPDATES")
+            also holds(launcher, ":UPDATE_TYPED_HASH")
+    ) as and_the_hash_of_an_update_can_be_typed_by_the_person_instead_of_read_from_a_file_beside_the_zip
+
+    claim (holds(launcher, "134217728")
+            also holds(launcher, "[System.IO.Compression.ZipFile]::OpenRead")
+            also holds(launcher, "if errorlevel 2")
+            also place_of(launcher,
+                    "[System.IO.Compression.ZipFile]::OpenRead") < place_of(launcher,
+                    "tar -xf \"%UPDATE_ZIP%\"")
+    ) as and_it_adds_up_the_sizes_an_update_says_it_unpacks_to_and_refuses_one_over_128_MiB_before_it_opens_it
+
+    claim (holds(launcher, "/c:\"^con[./]\"")
+            also holds(launcher, "/c:\"/nul[./]\"")
+            also holds(launcher, "/c:\"^com[1-9][./]\"")
+            also holds(launcher, "/c:\"/lpt[1-9][./]\"")
+            also holds(launcher, "a part of a name that Windows keeps for a device")
+            also place_of(launcher, "/c:\"^con[./]\"") < place_of(launcher,
+                    "tar -xf \"%UPDATE_ZIP%\"")
+    ) as and_it_refuses_an_update_with_a_part_of_a_name_that_Windows_keeps_for_a_device_before_it_opens_it
+
+    notice = excerpt(launcher, place_of(launcher, "Say which computer this is"),
+            place_of(launcher, "Take out files that are no longer part of BCC"))
+
+    claim (holds(launcher, "call :SHOW_COMPUTER")
+            also place_of(launcher, "call :SHOW_COMPUTER") < place_of(launcher,
+                    "[1/13] Checking the BCC folder")
+            also holds(notice, "for /f \"delims=\" %%V in ('ver')")
+            also holds(notice, "Windows:    %WINDOWS_VERSION%")
+            also holds(notice, "Processor:  %PROCESSOR_NAME%")
+            also holds(notice, "BCC supports Windows on ARM64 only.")
+    ) as and_it_says_which_Windows_and_which_processor_before_any_step_and_that_only_ARM64_is_supported
+
+    claim (holds(notice, "THIS COMPUTER IS NOT SUPPORTED BY BCC")
+            also holds(notice, "BCC might not work here.")
+            also holds(notice, "supported, and there is no date for when they will be.")
+            also holds(notice, "get a Windows on")
+            also holds(notice, "ARM64 laptop. Without one you may not be able to run BCC natively")
+            also holds(notice, "BCC might run under Wine or an emulator, but that has not been")
+            also holds(notice, "tested. Only Windows on ARM64 has been tested")
+    ) as and_on_any_other_computer_it_warns_that_it_may_not_work_and_what_is_and_is_not_tested
+
+    claim (holds(notice, "Press any key to try anyway")
+            also holds(notice, "pause >nul")
+            also lacking holds(notice, "goto FAIL")
+            also lacking holds(notice, "exit /b 1")
+    ) as and_it_waits_for_a_key_and_lets_the_person_go_on_and_never_refuses_a_computer
+
+    claim (holds(launcher, ":MOVE_OLD_LEDGERS")
+            also holds(launcher, "move \"%~1\" \"build\\output\\ledgers\\%~1\"")
+            also place_of(launcher, "call :MOVE_OLD_LEDGERS") > place_of(launcher, ":LAUNCH_STUDIO")
+            also place_of(launcher, "call :MOVE_OLD_LEDGERS") < place_of(launcher,
+                    "\"%SEED%\" studio --detach")
+    ) as and_it_moves_the_ledgers_of_other_releases_only_once_no_compiler_of_another_release_will_run
+
+    claim (holds(launcher, ":MOVE_OLD_LEDGER_INTO")
+            also holds(launcher, "if not exist \"build\\output\\ledgers\\%~1\\%%~nxF\" move")
+            also holds(launcher, "rd \"%~1\" >nul 2>&1")
+    ) as and_a_ledger_moved_before_is_joined_file_by_file_without_writing_over_one
+
+    claim (Structure.launcher_release(launcher) == Version.current()
+    ) as and_the_launcher_says_it_was_written_for_this_release_so_one_that_was_not_copied_with_the_update_is_found_here
+
+    claim (holds(launcher, "call :VERSION_ORDER \"%LAUNCHER_RELEASE%\" \"%WANTED%\"")
+            also place_of(launcher,
+                    "call :VERSION_ORDER \"%LAUNCHER_RELEASE%\"") < place_of(launcher,
+                    "echo [4/13]")
+    ) as and_stops_at_step_3_when_the_source_is_of_a_later_release_than_the_launcher
+
+    claim (measure(Structure.suffixes()) == 9
+            also lacking (".exe" among Structure.suffixes())
+            also lacking (".bat" among Structure.suffixes())
+    ) as and_no_program_or_script_is_among_them
+
+test "the release a launcher says it was written for is read from its LAUNCHER_RELEASE row, and one that says none or says it oddly gives none":
+    claim (Structure.launcher_release("REM text\r\nset \"A=b\"\r\nset \"LAUNCHER_RELEASE=1.2.3\"\r\nset \"C=d\"\r\n") == "1.2.3"
+            also Structure.launcher_release("  set \"LAUNCHER_RELEASE=10.20.30\"  \n") == "10.20.30"
+    ) as the_release_is_what_is_between_the_quotes_of_its_row_whatever_the_line_ends_with_and_however_it_is_indented
+
+    claim (Structure.launcher_release("") == ""
+            also Structure.launcher_release("set \"A=b\"\r\n") == ""
+            also Structure.launcher_release("REM set \"LAUNCHER_RELEASE=1.2.3\"\r\n") == ""
+            also Structure.launcher_release("set \"LAUNCHER_RELEASE=1.2.3\" and more\r\n") == ""
+            also Structure.launcher_release("set \"LAUNCHER_RELEASE=\"\r\n") == ""
+    ) as a_launcher_with_no_such_row_a_comment_about_it_a_row_that_says_more_or_an_empty_one_gives_none
+
+test "the release documents name this release":
+    retrieve "docs/README.bccdoc" as readme
+    retrieve "docs/CHANGELOG.bccdoc" as changelog
+    readme_rows = Bccdoc.rows(readme)
+    wanted_title = "title Brisart Custom Code " + Version.current()
+    claim readme_rows[0].text == wanted_title as the_readme_title_names_this_version
+    newest = ""
+
+    walk row through Bccdoc.rows(changelog):
+        provided newest == "" also begins_with(row.text, "release "):
+            newest = row.text
+
+    claim (begins_with(newest, "release " + Version.current() + " ")
+    ) as the_newest_changelog_entry_is_this_version
+
+    dated = []
+
+    walk row through Bccdoc.rows(changelog):
+        provided begins_with(row.text, "release "):
+            words = cut_at(row.text, " ")
+
+            provided measure(words) > 2 also Structure.is_date(words[2]):
+                add words[1] to dated
+
+    claim dated == [] as no_release_of_the_changelog_carries_a_date
+    rows = Bccdoc.rows(changelog)
+    opening = ""
+
+    walk position through counting(0, measure(rows) - 1):
+        provided opening == "" also begins_with(rows[position].text, "release "):
+            opening = cut_at(rows[position + 1].text, " ")[0]
+
+    claim (opening == "note"
+    ) as the_newest_release_begins_with_a_paragraph_for_whoever_reads_only_that
+
+    claim (lacking holds(changelog, "read this first")
+    ) as no_entry_carries_a_label_before_its_paragraph
+
+test "every document in docs/ follows the document format":
+    call Evidence.files() as files
+    wrong = []
+
+    walk path through files:
+        provided begins_with(path, "docs/") also finishes_with(path, ".bccdoc"):
+            retrieve path as content
+
+            walk problem through Bccdoc.problems(content):
+                add path + ":" + to_phrase(problem.line) + " " + problem.message to wrong
+
+    claim wrong == [] as every_row_is_well_formed
+
+test "every document in docs/ is in the layout bcc fmt gives it":
+    call Evidence.files() as files
+    untidy = []
+    checked = 0
+
+    walk path through files:
+        provided begins_with(path, "docs/") also finishes_with(path, ".bccdoc"):
+            retrieve path as content
+            checked = checked + 1
+
+            provided Bccdoc.canonical(content) != content:
+                add path to untidy
+
+    claim checked > 0 as the_documents_were_looked_at
+    claim untidy == [] as no_document_needs_formatting
+
+test "every test file holds at least one test, so a file that was overwritten by another shows":
+    call Evidence.files() as files
+    empty = []
+
+    walk path through files:
+        in_tests = (begins_with(path, "tests/")
+                also lacking begins_with(path, "tests/commands/")
+                also measure(cut_at(path, "/")) == 2)
+
+        # a program's own tests are its tests.bcc in programs/NAME/
+        beside_program = begins_with(path, "programs/") also finishes_with(path,
+                "/tests.bcc")
+
+        provided finishes_with(path, ".bcc") also (in_tests alternatively beside_program):
+            retrieve path as content
+
+            provided lacking (begins_with(content, "test \"") alternatively holds(content,
+                    "\ntest \"")):
+                add path to empty
+
+    claim empty == [] as every_test_file_has_a_test_in_it
+
+test "every recorded command test is complete, so none is silently skipped":
+    call Files.list("tests/commands") as names
+    incomplete = []
+
+    walk name through names:
+        base = ""
+
+        provided finishes_with(name, ".args"):
+            base = excerpt(name, 0, measure(name) - 5)
+        otherwise provided finishes_with(name, ".exit"):
+            base = excerpt(name, 0, measure(name) - 5)
+        otherwise provided finishes_with(name, ".expected"):
+            base = excerpt(name, 0, measure(name) - 9)
+
+        provided base != "":
+            walk kind through [".args", ".exit", ".expected"]:
+                call Files.exists("tests/commands/" + base + kind) as there
+
+                provided lacking there also lacking ((base + kind) among incomplete):
+                    add base + kind to incomplete
+
+    claim incomplete == [] as every_command_test_has_its_args_exit_and_expected_files
+
+test "every source file has the six-section header, in order, written as documentation lines":
+    call Evidence.files() as files
+
+    wanted = ["Purpose:", "Communication / relationships:", "Settings / parameters:", "Edge cases:",
+            "Known limitations:", "Examples:"]
+
+    wrong = []
+
+    walk path through files:
+        provided (finishes_with(path, ".bcc")
+                also lacking begins_with(path, "examples/")
+                also lacking begins_with(path, "tests/commands/")):
+            retrieve path as content
+            headings = []
+            reading = yes
+
+            walk row through by_lines(content):
+                provided reading:
+                    provided lacking begins_with(row, "##"):
+                        reading = no
+                    otherwise provided (begins_with(row, "## ")
+                            also lacking begins_with(row, "##  ")
+                            also finishes_with(clear_edges(row), ":")):
+                        add clear_edges(excerpt(row, 3, measure(row))) to headings
+
+            provided headings != wanted:
+                add path to wrong
+
+    claim wrong == [] as every_source_file_documents_itself_in_the_same_six_sections
+
+test "every source file reads, so the compiler can read BCC's own source":
+    call Evidence.files() as files
+    unread = []
+
+    walk path through files:
+        provided finishes_with(path, ".bcc") also lacking begins_with(path, "tests/commands/"):
+            retrieve path as content
+            read = Parser.program(content)
+
+            provided read.error != absent:
+                add path + ": " + read.error to unread
+
+    claim unread == [] as every_source_file_is_read_by_the_parser_the_compiler_uses
+
+test "every text literal in the source is one that compiled code can hold":
+    call Evidence.files() as files
+    refused = []
+    checked = 0
+
+    walk path through files:
+        provided finishes_with(path, ".bcc") also lacking Structure.fixture(path):
+            retrieve path as content
+            read = Parser.rows(content)
+
+            walk row through read.rows:
+                walk value through Structure.literals(row.text):
+                    checked = checked + 1
+
+                    provided lacking Bytes.is_text(value):
+                        add path + " line " + to_phrase(row.line) to refused
+
+    claim checked > 1000 as the_check_looked_at_the_literals_and_not_at_nothing
+    claim refused == [] as no_text_literal_holds_a_character_that_compiled_code_cannot
+
+test "every import is used, and every import points the right way":
+    call Evidence.files() as files
+    rows_of = {}
+
+    walk path through files:
+        provided finishes_with(path, ".bcc") also lacking begins_with(path, "tests/commands/"):
+            retrieve path as content
+            rows_of = card_set(rows_of, path, by_lines(content))
+
+    unused = []
+    backwards = []
+
+    walk path through field_names(rows_of):
+        walk row through rows_of[path]:
+            written = clear_edges(row)
+            wanted = absent
+
+            provided begins_with(written, "use \""):
+                wanted = excerpt(written, 5, measure(written) - 1)
+            otherwise provided begins_with(written, "needs \""):
+                wanted = excerpt(written, 7, measure(written) - 1)
+
+            provided wanted != absent:
+                target = Paths.join(Paths.parent(path), wanted)
+
+                provided keeps_key(rows_of, target):
+                    provided lacking Structure.points_down(path, target):
+                        add path + " -> " + target to backwards
+
+                    defined = Structure.systems_defined(rows_of[target])
+
+                    provided measure(defined) > 0:
+                        calls_any = no
+
+                        walk name through defined:
+                            provided Structure.calls(rows_of[path], name):
+                                calls_any = yes
+
+                        provided lacking calls_any:
+                            add path + " -> " + target to unused
+
+    claim unused == [] as no_import_names_a_module_the_importer_never_calls
+    claim backwards == [] as imports_point_from_tests_to_tools_to_the_compiler_to_nothing_above_it
+
+test "every .bcc source file is in the canonical layout that bcc fmt writes":
+    call Evidence.files() as files
+    untidy = []
+    checked = 0
+
+    walk path through files:
+        provided finishes_with(path, ".bcc") also lacking Structure.fixture(path):
+            call Runtime.read_file(path) as found
+
+            provided found != -1:
+                checked = checked + 1
+
+                provided Format.canonical(Memory.text(found)) != Memory.text(found):
+                    add path to untidy
+
+    claim checked > 100 as the_check_looked_at_the_source_files_and_not_at_nothing
+    claim untidy == [] as no_source_file_needs_formatting
+
+test "each Windows function that reaches beyond the program is called from the files meant to call it, and from no other":
+    call Evidence.files() as files
+    allowed = Structure.walls()
+    found = {}
+
+    walk name through field_names(allowed):
+        found = card_set(found, name, [])
+
+    walk path through files:
+        provided finishes_with(path, ".bcc"):
+            retrieve path as content
+
+            walk row through by_lines(content):
+                provided lacking begins_with(clear_edges(row), "#"):
+                    bare = Structure.without_text(row)
+
+                    provided place_of(bare, "Windows.") >= 0:
+                        walk name through field_names(allowed):
+                            provided (place_of(bare, "Windows." + name + "(") >= 0
+                                    also lacking (path among found[name])):
+                                found = card_set(found, name, found[name] + [path])
+
+    stray = []
+
+    walk name through field_names(allowed):
+        provided in_order(found[name]) != in_order(allowed[name]):
+            add name + " is called from [" + stitch(found[name],
+                    ", ") + "] and may be from [" + stitch(allowed[name], ", ") + "]" to stray
+
+    claim measure(field_names(allowed)) > 10 as the_list_of_walls_is_not_empty
+    claim stray == [] as no_file_of_BCC_reaches_what_it_is_not_meant_to
+
+test "the compiler and the tools reach the machine through the runtime, never through the Windows layer":
+    call Evidence.files() as files
+    reaching = []
+
+    walk path through files:
+        provided finishes_with(path, ".bcc") also Structure.above_the_runtime(path):
+            retrieve path as content
+
+            walk row through by_lines(content):
+                provided (place_of(row, "Windows.") >= 0
+                        also lacking begins_with(clear_edges(row), "#")):
+                    provided Structure.calls([Structure.without_text(row)], "Windows"):
+                        add path + ": " + clear_edges(row) to reaching
+
+    claim reaching == [] as no_compiler_or_tool_calls_a_Windows_function_itself
+
+test "no code but the tests of BCC builds a program at the ring of the tests, so every compile is watched with the rings of its files":
+    call Evidence.files() as files
+    skipping = []
+
+    walk path through files:
+        provided (finishes_with(path, ".bcc")
+                also lacking begins_with(path, "tests/")
+                also path != "compiler/pipeline.bcc"):
+            retrieve path as content
+
+            walk row through by_lines(content):
+                provided lacking begins_with(clear_edges(row), "#"):
+                    walk form through ["Pipeline.front(", "Pipeline.build(", "Pipeline.check(",
+                            "Pipeline.inspect(",
+                            "Pipeline.as_tests("]:
+                        provided place_of(Structure.without_text(row), form) >= 0:
+                            add path + ": " + clear_edges(row) to skipping
+
+    claim (skipping == []
+    ) as no_command_or_tool_builds_a_program_with_rings_it_made_up_and_not_the_rings_of_its_files
+
+test "an executable is made in two places only, and both start from a program that front_in accepted":
+    call Evidence.files() as files
+    makers = []
+
+    walk path through files:
+        provided finishes_with(path, ".bcc") also lacking begins_with(path, "tests/"):
+            retrieve path as content
+
+            walk row through by_lines(content):
+                provided lacking begins_with(clear_edges(row), "#"):
+                    plain = Structure.without_text(row)
+
+                    provided (place_of(plain, "Pipeline.back(") >= 0
+                            alternatively place_of(plain, "Pe.image(") >= 0):
+                        add path to makers
+
+    claim (in_order(without_repeats(makers)) == ["compiler/driver.bcc", "compiler/pipeline.bcc"]
+    ) as only_the_pipeline_and_the_driver_make_an_executable_and_the_driver_makes_it_from_what_Driver_fronted_gave
+
+test "the two ways into the compiler ask for the launch check before they read a program":
+    retrieve "compiler/driver.bcc" as driver
+    asking = 0
+
+    walk row through by_lines(driver):
+        provided (lacking begins_with(clear_edges(row), "#")
+                also place_of(Structure.without_text(row), "Warden.launch_refusal(") >= 0):
+            asking = asking + 1
+
+    claim (asking == 2
+    ) as Driver_fronted_and_Driver_inspected_each_ask_the_warden_whether_its_tables_are_sound
+
+test "the first job of a program is the one that runs, so Studio begins with start":
+    walk path through ["tools/studio.bcc"]:
+        retrieve path as content
+        at = place_of(content, "\n    job ")
+
+        claim (at >= 0
+                also excerpt(content, at + 1, at + 16) == "    job start()"
+        ) as the_first_job_of_a_program_file_is_start
+
+test "the seed is the recorded one":
+    retrieve "seed/bcc.exe" as seed
+    retrieve "seed/bcc.exe.seal" as recorded
+    claim sha256(seed) == Evidence.sealed_hash(recorded) as seed_hash_matches_its_seal
+    claim begins_with(recorded, "bcc.exe sealed ") as the_seal_is_one_line_naming_the_file
+
+test "a seal is one line, and the digest is read from it":
+    digest = sha256("abc")
+
+    claim (Evidence.sealed_hash("bcc.exe sealed " + digest + "\n") == digest
+    ) as the_digest_follows_sealed
+
+    claim Evidence.sealed_hash("any name sealed " + digest) == digest as whatever_the_file_is_called
+
+    claim (Evidence.sealed_hash("no digest here") == "missing"
+            also Evidence.sealed_hash("") == "missing") as a_text_that_is_not_a_seal_has_none
+
+    claim measure(digest) == 64 as and_a_digest_is_64_characters
+
+test "a seal is refused unless it is exactly one line, a name, and a digest":
+    digest = sha256("abc")
+
+    claim (Evidence.sealed_hash("bcc.exe sealed " + digest + " and more") == "missing"
+            also Evidence.sealed_hash("bcc.exe sealed " + digest + "\nsecond line\n") == "missing"
+    ) as text_after_the_digest_or_a_second_line_is_refused
+
+    claim (Evidence.sealed_hash("bcc.exe sealed " + in_capitals(digest)) == "missing"
+            also Evidence.sealed_hash("bcc.exe sealed " + excerpt(digest, 0, 63)) == "missing"
+            also Evidence.sealed_hash("bcc.exe sealed " + copies("g", 64)) == "missing"
+    ) as a_digest_that_is_not_64_lowercase_hexadecimal_digits_is_refused
+
+    claim (Evidence.sealed_hash(" sealed " + digest) == "missing"
+            also Evidence.sealed_hash("sealed " + digest) == "missing"
+    ) as a_seal_with_no_name_is_refused
+
+    claim (Evidence.sealed_hash("my sealed file sealed " + digest) == digest
+            also Evidence.sealed_hash("bcc.exe sealed " + digest + "\r\n") == digest
+    ) as a_name_with_the_word_sealed_and_windows_line_endings_are_read
+
+test "parity programs have recorded output":
+    call Files.list("tests/programs") as names
+
+    walk name through names:
+        provided finishes_with(name, ".bcc"):
+            call Files.exists("tests/programs/" + excerpt(name, 0,
+                    measure(name) - 4) + ".expected") as there
+
+            claim there as has_expected_output
+
+test "every job a document names in backticks exists, so no document speaks of a job that is gone":
+    call Evidence.files() as files
+    known = []
+
+    walk path through files:
+        provided finishes_with(path, ".bcc") also lacking Structure.fixture(path):
+            retrieve path as content
+            known = known + Structure.jobs_of(path, content)
+
+    missing = []
+
+    # the changelog is a record of the past, and names jobs that were since
+    # renamed on purpose
+    walk path through files:
+        provided (finishes_with(path, ".bccdoc")
+                also begins_with(path, "docs/")
+                also path != "docs/CHANGELOG.bccdoc"):
+            retrieve path as content
+
+            walk name through Documents.names(content):
+                provided lacking (name among known):
+                    add path + ": " + name to missing
+
+    claim measure(known) > 1000 as the_jobs_were_read
+    claim missing == [] as every_named_job_exists
+
+test "every command and every file a document names in backticks exists":
+    call Evidence.files() as files
+    commands = []
+
+    walk item through Reference.commands():
+        add item.name to commands
+
+    unknown = []
+    gone = []
+
+    walk path through files:
+        provided (finishes_with(path, ".bccdoc")
+                also begins_with(path, "docs/")
+                also path != "docs/CHANGELOG.bccdoc"):
+            retrieve path as content
+
+            walk named through Documents.commands(content):
+                provided lacking (named among commands):
+                    add path + ": bcc " + named to unknown
+
+            walk named through Documents.paths(content):
+                call Files.exists(named) as there
+
+                provided lacking there:
+                    add path + ": " + named to gone
+
+    claim measure(commands) > 20 as the_commands_were_read
+    claim unknown == [] as every_command_a_document_names_is_one_bcc_has
+    claim gone == [] as every_file_a_document_names_is_there
+
+test "every source file of BCC is a sound document of itself":
+    call Evidence.files() as files
+    wrong = []
+    looked = 0
+
+    walk path through files:
+        provided finishes_with(path, ".bcc") also lacking Structure.fixture(path):
+            retrieve path as content
+            looked = looked + 1
+            found = Bccdoc.problems(Documents.of_source(path, content))
+
+            provided measure(found) > 0:
+                add path + " line " + to_phrase(found[0].line) + ": " + found[0].message to wrong
+
+    claim looked > 150 as the_sources_were_read
+    claim wrong == [] as the_document_of_every_source_has_no_problem
+
+library Structure:
+    job launcher_release(text: Phrase):
+        # the release a launcher says it was written for: what is between the
+        # quotes after LAUNCHER_RELEASE= in its row, such as set
+        # "LAUNCHER_RELEASE=X.Y.Z", or "" when it has no such row, or the row
+        # says more than that. A launcher is written with Windows line endings
+        # and may be indented, so a row is read after its edges are cleared
+        walk row through by_lines(text):
+            written = clear_edges(row)
+
+            provided begins_with(written, "set \"LAUNCHER_RELEASE="):
+                pieces = cut_at(written, "\"")
+
+                provided measure(pieces) == 3 also clear_edges(pieces[2]) == "":
+                    give cut_at(pieces[1], "=")[1]
+
+                give ""
+
+        give ""
+
+    job literals(text: Phrase):
+        # every Phrase literal in one row of source, as the compiler reads it
+        # (its escapes decoded), so that a text the compiler refuses, a control
+        # character or bytes that are not UTF-8, is found in the source and not
+        # only when the file is built. A literal that does not read is left to
+        # the parser, which says so with its line
+        characters = []
+
+        walk piece through text:
+            add piece to characters
+
+        found = []
+        index = 0
+
+        during index < measure(characters):
+            provided characters[index] == "\"":
+                read = Lexer.phrase_literal(characters, index)
+
+                provided lacking read.ok:
+                    give found
+
+                add read.value to found
+                index = read.end
+            otherwise:
+                index = index + 1
+
+        give found
+
+    job is_date(word: Phrase):
+        # whether a word is written as a date, YYYY-MM-DD: a release row names
+        # its version and what it did, never when (the changelog carries no
+        # dates)
+        provided measure(word) != 10:
+            give no
+
+        position = 0
+
+        walk character through word:
+            provided position == 4 alternatively position == 7:
+                provided character != "-":
+                    give no
+            otherwise provided lacking (character among "0123456789"):
+                give no
+
+            position = position + 1
+
+        give yes
+
+    job fixture(path: Phrase):
+        # files that are input to other tests, with their recorded outputs, and
+        # are written as they are on purpose: the command tests, the parity
+        # programs, and the fixtures
+        give begins_with(path, "tests/commands/") alternatively begins_with(path,
+                "tests/programs/") alternatively begins_with(path, "tests/fixtures/")
+
+    job suffixes():
+        # the kinds of file the BCC folder may hold: BCC source, documents, and
+        # the data its tests need. BCC Studio.bat reads the same list to decide
+        # what an update may bring, and a test below holds the two together
+        give [".bcc", ".bccdoc", ".bccv", ".seal", ".expected", ".exit", ".args", ".input",
+                ".bccpkg"]
+
+    job network_words():
+        # what the launcher may not name: it opens a zip and starts BCC, and has
+        # no business with a network or with a command that hides itself
+        give ["invoke-webrequest", "invoke-restmethod", "downloadfile", "downloadstring",
+                "webclient", "net.http", "curl", "wget", "bitsadmin", "start-bitstransfer",
+                "urlcache", "-encodedcommand", "frombase64string", "http:", "https:", "ftp:"]
+
+    job allowed(path: Phrase):
+        walk suffix through Structure.suffixes():
+            provided finishes_with(path, suffix):
+                give yes
+
+        give path == "seed/bcc.exe" alternatively path == "BCC Studio.bat"
+
+    job layer(path: Phrase):
+        # where a file sits in the dependency order: runtime files (0) are
+        # loaded by the registry and never imported, the compiler with the
+        # root's version.bcc (1) comes before the tools (2), and the tools
+        # before the tests (3). The root's cli.bcc is the entry that dispatches
+        # every command to a tool, so it is a tool-layer file.
+        provided path == "cli.bcc":
+            give 2
+
+        provided begins_with(path, "runtime/"):
+            give 0
+
+        provided begins_with(path, "tools/"):
+            give 2
+
+        provided begins_with(path, "tests/"):
+            give 3
+
+        give 1
+
+    job points_down(importer: Phrase, target: Phrase):
+        # an import may name a file in the same layer or a lower one, and never
+        # a runtime file
+        provided Structure.layer(target) == 0 alternatively Structure.layer(importer) == 0:
+            give no
+
+        give Structure.layer(target) <= Structure.layer(importer)
+
+    job systems_defined(rows: Series):
+        # the names of the libraries a source defines: its `library NAME:` lines
+        # (`raw mode` has no colon)
+        found = []
+
+        walk row through rows:
+            written = clear_edges(row)
+
+            provided begins_with(written, "library ") also finishes_with(written, ":"):
+                add clear_edges(excerpt(written, 8, measure(written) - 1)) to found
+
+        give found
+
+    job calls(rows: Series, name: Phrase):
+        # whether a source's code (comment rows are skipped) calls a job of the
+        # library `name`: a `name.` that does not continue a longer name, so
+        # GUI. is not found inside GUIHost.
+        marker = name + "."
+
+        walk row through rows:
+            provided lacking begins_with(clear_edges(row), "#"):
+                rest = " " + row
+                found_at = place_of(rest, marker)
+
+                during found_at >= 0:
+                    provided lacking (phrase_at(rest,
+                            found_at - 1) among "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"):
+                        give yes
+
+                    rest = " " + excerpt(rest, found_at + measure(marker), measure(rest))
+                    found_at = place_of(rest, marker)
+
+        give no
+
+    job above_the_runtime(path: Phrase):
+        # the compiler, the tools, and the root's cli.bcc and version.bcc: the
+        # code that reaches the machine only through the runtime's jobs
+        # (Runtime.read_file, Runtime.run_command, Runtime.remove_tree, and the
+        # rest)
+        give begins_with(path, "compiler/") alternatively begins_with(path,
+                "tools/") alternatively path == "cli.bcc" alternatively path == "version.bcc"
+
+    job walls():
+        # the Windows functions that reach beyond the program (other processes,
+        # their windows, the environment, the clipboard every program shares,
+        # other files) and the files of BCC that may call each:
+        # one file of the runtime for each, so that what BCC can do outside
+        # itself is in a handful of places a person can read. find_window and
+        # post_message are for the one test that drives the window of its own
+        # fixture, and create_pipe, handle_flags, console_code_page, and
+        # set_console_code_page are in the table of compiler/winapi.bcc and
+        # reached by nothing yet. A new caller fails the test that reads this
+        # until a person decides it belongs
+        give {"create_process": ["runtime/process.bcc"],
+                "terminate_process": ["runtime/process.bcc"],
+                "set_environment": ["runtime/process.bcc"],
+                "get_environment": ["runtime/process.bcc"],
+                "find_window": ["tests/gui_messages.bcc"],
+                "post_message": ["tests/gui_messages.bcc"],
+                "open_clipboard": ["runtime/library/gui/host.bcc"],
+                "close_clipboard": ["runtime/library/gui/host.bcc"],
+                "empty_clipboard": ["runtime/library/gui/host.bcc"],
+                "get_clipboard": ["runtime/library/gui/host.bcc"],
+                "set_clipboard": ["runtime/library/gui/host.bcc"],
+                "delete_file": ["runtime/storage.bcc"], "copy_file": ["runtime/storage.bcc"],
+                "move_file": ["runtime/storage.bcc"],
+                "remove_directory": ["runtime/storage.bcc", "runtime/transaction.bcc"],
+                "create_pipe": [], "handle_flags": [], "console_code_page": [],
+                "set_console_code_page": []}
+
+    job without_text(row: Phrase):
+        # the row with every Phrase literal taken out, so a "Windows." inside a
+        # message or a table is not mistaken for a call
+        kept = ""
+        inside = no
+        escaped = no
+
+        walk character through row:
+            provided inside:
+                provided escaped:
+                    escaped = no
+                otherwise provided character == "\\":
+                    escaped = yes
+                otherwise provided character == "\"":
+                    inside = no
+            otherwise provided character == "\"":
+                inside = yes
+            otherwise:
+                kept = kept + character
+
+        give kept
+
+    job jobs_of(path: Phrase, content: Phrase):
+        # the jobs a source file defines, as Library.job: those of each library
+        # block, and the top-level jobs of the runtime's own files as
+        # Runtime.job
+        found = []
+        library = ""
+        runtime_file = begins_with(path, "runtime/") also measure(cut_at(path, "/")) == 2
+
+        walk row through by_lines(content):
+            provided begins_with(row, "library ") also finishes_with(clear_edges(row), ":"):
+                library = clear_edges(excerpt(row, 8, measure(clear_edges(row)) - 1))
+            otherwise provided begins_with(row, "    job ") also library != "":
+                add library + "." + Structure.job_name(excerpt(row, 8, measure(row))) to found
+            otherwise provided begins_with(row, "job ") also runtime_file:
+                add "Runtime." + Structure.job_name(excerpt(row, 4, measure(row))) to found
+
+        give found
+
+    job job_name(rest: Phrase):
+        # the name at the start of a job row, before its bracket
+        give clear_edges(cut_at(rest, "(")[0])

@@ -1,0 +1,575 @@
+## Purpose:
+##     Parses one BCC expression, written in BCC: the text of an expression,
+##     already split into tokens by compiler/lexer.bcc, becomes the tree the
+##     checker types. Expressions cover literals (Whole, Exact, yes and no,
+##     absent, "text", [1, 2] for a Series, {"a": 1} for a Card), names, + - * /
+##     % and unary minus, comparisons (== != < <= > >= among outside), also /
+##     alternatively / lacking (the comparisons and the arithmetic may be
+##     written in words, which compiler/lexer.bcc has already turned into the
+##     operators by the time this file reads them), `provided CONDITION gives
+##     VALUE otherwise OTHER`, [index], .field, helper calls (measure(x),
+##     in_capitals(x), measure(x)), and `Library.job(...)` calls. Which names
+##     are helpers is not decided here: compiler/vocabulary.bcc owns every table
+##     of names (Vocabulary.helpers, Vocabulary.canonical), and this file asks
+##     it.
+##
+## Communication / relationships:
+##     compiler/parser.bcc calls Expressions.parse for the expression in a
+##     statement, Expressions.value_of for a statement's field (it adds the line
+##     number to an error), and Expressions.call for a call statement. It uses
+##     compiler/lexer.bcc for tokens and compiler/vocabulary.bcc for the helper
+##     names (the words it reads, also and the rest, are Vocabulary's), and it
+##     never calls back into the parser: an expression does not know what
+##     statement it is in.
+##     compiler/checker.bcc, tools/lint.bcc, and tools/reference.bcc do not use
+##     this file for names:
+##     they ask Vocabulary, so lint and `bcc help` cannot disagree with the
+##     compiler about what a helper is.
+##
+## Settings / parameters:
+##     Precedence, loosest first: `provided CONDITION gives VALUE otherwise
+##     OTHER` (Expressions.choice, in which the value and the other may be
+##     choices), alternatively, also, lacking, comparison, + -, * / %, unary
+##     minus and plus, then the suffixes [index] and .field on a primary. A
+##     primary is a literal, a name, a helper call, a `Library.job(...)` call, a
+##     Series, a Card, or an expression in brackets. Every job takes (tokens,
+##     at) and returns {"node", "at", "error"}, where at is the position after
+##     what it read and error is absent on success; Expressions.parse(source) ->
+##     {"node", "at", "error"} for a whole expression, and
+##     Expressions.value_of(text, line) -> {"error", "node"} with "line N: " in
+##     front of an error.
+##
+## Edge cases:
+##     `-9223372036854775808` is folded into one literal so the smallest Whole
+##     can be written. A `#` inside a Phrase literal is part of the text.
+##     Refused with a message: a Whole literal outside 64 bits, a comparison
+##     with three sides (join two with also: a < b also b < c), a helper name
+##     that does not exist (the message says to write Program.NAME(...) in case
+##     the name is the program's own job), `provided` inside a larger expression
+##     without brackets, and a method-style call `x.f(...)` on a value (a helper
+##     takes its value inside the brackets, such as in_capitals(x)). An unknown
+##     helper is refused with a reminder that a job of the program is written
+##     Program.name(...).
+##
+## Known limitations:
+##     An Exact literal is digits, a point, and digits here: compiler/lexer.bcc
+##     has already written 6.02e23 out as digits and a point. There are no
+##     lambdas and no comprehension expression (the statement `collect` in
+##     compiler/parser.bcc builds a Series from another).
+##
+## Examples:
+##     Expressions.parse("a < b").node  -> {"kind": "compare", "op": "<", "left": {"kind": "name", "name": "a"}, "right": {"kind": "name", "name": "b"}}
+##     Expressions.parse("a below b").node  -> the same node (the lexer wrote below as <)
+##     Expressions.value_of("1 +", 7).error  -> "line 7: ..." (the lexer's or the grammar's message, with the line it came from)
+##     Expressions.parse("provided n > 1 gives n otherwise 1").node.kind  -> "choice"   (`then` in place of `gives` is refused by the lexer, with the word that replaced it)
+
+needs "vocabulary.bcc"
+needs "lexer.bcc"
+
+library Expressions:
+    job problem(message: Phrase, at: Whole):
+        give {"node": absent, "at": at, "error": message}
+
+    job found(node: Card, at: Whole):
+        give {"node": node, "at": at, "error": absent}
+
+    job arguments(tokens: Series, at: Whole, closing: Phrase, label: Phrase):
+        # comma-separated expressions from `at` up to `closing`; returns
+        # {"error", "items", "at"} with at after closing
+        items = []
+        index = at
+
+        provided tokens[index].text == closing:
+            give {"error": absent, "items": items, "at": index + 1}
+
+        during yes:
+            item = Expressions.choice(tokens, index)
+
+            provided item.error != absent:
+                give {"error": item.error, "items": [], "at": item.at}
+
+            add item.node to items
+            index = item.at
+
+            provided tokens[index].text == closing:
+                give {"error": absent, "items": items, "at": index + 1}
+
+            provided tokens[index].text != ",":
+                give {"error": "expected , or " + closing + " in " + label, "items": [],
+                        "at": index}
+
+            index = index + 1
+
+            provided tokens[index].text == closing:
+                give {"error": absent, "items": items, "at": index + 1}
+
+    job call(tokens: Series, at: Whole):
+        # Library.job(argument, ...) starting at the library name token
+        target = tokens[at].text + "." + tokens[at + 2].text
+        listed = Expressions.arguments(tokens, at + 4, ")", "the call to " + target)
+
+        provided listed.error != absent:
+            give Expressions.problem(listed.error, listed.at)
+
+        give Expressions.found({"kind": "call", "target": target, "arguments": listed.items},
+                listed.at)
+
+    job digits(text_value: Phrase):
+        # a Whole literal without leading zeros, so it can be range-checked as
+        # text without overflowing
+        index = 0
+
+        during index < measure(text_value) - 1 also phrase_at(text_value, index) == "0":
+            index = index + 1
+
+        give excerpt(text_value, index, measure(text_value))
+
+    job fits(text_value: Phrase):
+        # true when a literal is at most 9223372036854775807, compared as digits
+        value = Expressions.digits(text_value)
+        give measure(value) < 19 alternatively (measure(value) == 19 also value <= "9223372036854775807")
+
+    job primary(tokens: Series, at: Whole):
+        token = tokens[at]
+
+        provided token.kind == "integer":
+            provided lacking Expressions.fits(token.text):
+                give Expressions.problem("Whole literal " + token.text + " does not fit in 64 bits",
+                        at)
+
+            give Expressions.found({"kind": "integer", "value": to_whole(token.text)}, at + 1)
+
+        provided token.kind == "decimal":
+            pieces = cut_at(token.text, ".")
+            digits = Expressions.digits(pieces[0] + pieces[1])
+
+            provided measure(pieces[1]) > 18 alternatively lacking Expressions.fits(digits):
+                give Expressions.problem("Exact literal " + token.text + " has more digits than an Exact holds (about 18)",
+                        at)
+
+            give Expressions.found({"kind": "decimal", "mantissa": to_whole(digits),
+                    "scale": measure(pieces[1])}, at + 1)
+
+        provided token.kind == "text":
+            give Expressions.found({"kind": "text", "value": token.value}, at + 1)
+
+        provided token.kind == "name":
+            provided token.text == "yes" alternatively token.text == "no":
+                give Expressions.found({"kind": "boolean", "value": token.text == "yes"}, at + 1)
+
+            provided tokens[at + 1].text == "(":
+                provided lacking (token.text among Vocabulary.helpers()):
+                    give Expressions.problem("unknown helper: " + token.text + "; if it is one of your own jobs, write Program." + token.text + "(...)",
+                            at)
+
+                listed = Expressions.arguments(tokens, at + 2, ")", token.text + "(...)")
+
+                provided listed.error != absent:
+                    give Expressions.problem(listed.error, listed.at)
+
+                give Expressions.found({"kind": "helper", "name": token.text,
+                        "arguments": listed.items}, listed.at)
+
+            provided (tokens[at + 1].text == "."
+                    also tokens[at + 2].kind == "name"
+                    also tokens[at + 3].text == "("):
+                give Expressions.call(tokens, at)
+
+            provided token.text == "absent":
+                give Expressions.found({"kind": "absent"}, at + 1)
+
+            provided token.text == "provided":
+                give Expressions.problem("provided ... gives ... otherwise ... is a whole expression: write it by itself or in brackets",
+                        at)
+
+            provided token.text among ["success", "also", "alternatively", "lacking", "among",
+                    "outside"]:
+                give Expressions.problem(token.text + " is not part of the compiled subset here",
+                        at)
+
+            give Expressions.found({"kind": "name", "name": token.text}, at + 1)
+
+        provided token.text == "{":
+            give Expressions.card(tokens, at + 1)
+
+        provided token.text == "[":
+            listed = Expressions.arguments(tokens, at + 1, "]", "a list")
+
+            provided listed.error != absent:
+                give Expressions.problem(listed.error, listed.at)
+
+            give Expressions.found({"kind": "list", "items": listed.items}, listed.at)
+
+        provided token.text == "(":
+            inner = Expressions.choice(tokens, at + 1)
+
+            provided inner.error != absent:
+                give inner
+
+            provided tokens[inner.at].text != ")":
+                give Expressions.problem("expected )", inner.at)
+
+            give Expressions.found(inner.node, inner.at + 1)
+
+        provided token.kind == "end":
+            give Expressions.problem("expression ends too early", at)
+
+        give Expressions.problem("unexpected " + token.text, at)
+
+    job card(tokens: Series, at: Whole):
+        # {key: value, ...} starting after the opening brace; keys are
+        # expressions that must be Phrase
+        key_nodes = []
+        value_nodes = []
+        index = at
+
+        provided tokens[index].text == "}":
+            give Expressions.found({"kind": "record", "keys": key_nodes, "values": value_nodes},
+                    index + 1)
+
+        during yes:
+            key = Expressions.choice(tokens, index)
+
+            provided key.error != absent:
+                give key
+
+            provided tokens[key.at].text != ":":
+                give Expressions.problem("expected : after a record key", key.at)
+
+            value = Expressions.choice(tokens, key.at + 1)
+
+            provided value.error != absent:
+                give value
+
+            add key.node to key_nodes
+            add value.node to value_nodes
+            index = value.at
+
+            provided tokens[index].text == "}":
+                give Expressions.found({"kind": "record", "keys": key_nodes, "values": value_nodes},
+                        index + 1)
+
+            provided tokens[index].text != ",":
+                give Expressions.problem("expected , or } in a record", index)
+
+            index = index + 1
+
+            provided tokens[index].text == "}":
+                give Expressions.found({"kind": "record", "keys": key_nodes, "values": value_nodes},
+                        index + 1)
+
+    job postfix(tokens: Series, at: Whole):
+        # primary followed by any number of [index] and .field suffixes
+        base = Expressions.primary(tokens, at)
+
+        provided base.error != absent:
+            give base
+
+        during tokens[base.at].text == "[" alternatively tokens[base.at].text == ".":
+            provided tokens[base.at].text == ".":
+                provided tokens[base.at + 1].kind != "name":
+                    give Expressions.problem("expected a field name after .", base.at + 1)
+
+                provided tokens[base.at + 2].text == "(":
+                    give Expressions.problem("only Library.job(...) calls are allowed; a helper takes its value inside the brackets, such as upper(x)",
+                            base.at + 1)
+
+                base = Expressions.found({"kind": "field", "base": base.node,
+                        "name": tokens[base.at + 1].text}, base.at + 2)
+            otherwise:
+                index = Expressions.choice(tokens, base.at + 1)
+
+                provided index.error != absent:
+                    give index
+
+                provided tokens[index.at].text != "]":
+                    give Expressions.problem("expected ]", index.at)
+
+                base = Expressions.found({"kind": "index", "base": base.node, "index": index.node},
+                        index.at + 1)
+
+        give base
+
+    job unary(tokens: Series, at: Whole):
+        provided tokens[at].text == "-":
+            provided (tokens[at + 1].kind == "integer"
+                    also Expressions.digits(tokens[at + 1].text) == "9223372036854775808"):
+                give Expressions.found({"kind": "integer", "value": -9223372036854775807 - 1},
+                        at + 2)
+
+            inner = Expressions.unary(tokens, at + 1)
+
+            provided inner.error != absent:
+                give inner
+
+            give Expressions.found({"kind": "negate", "value": inner.node}, inner.at)
+
+        provided tokens[at].text == "+":
+            give Expressions.unary(tokens, at + 1)
+
+        give Expressions.postfix(tokens, at)
+
+    job product(tokens: Series, at: Whole):
+        left = Expressions.unary(tokens, at)
+
+        provided left.error != absent:
+            give left
+
+        during tokens[left.at].text among ["*", "/", "%"]:
+            operator = tokens[left.at].text
+            right = Expressions.unary(tokens, left.at + 1)
+
+            provided right.error != absent:
+                give right
+
+            left = Expressions.found({"kind": "binary", "op": operator, "left": left.node,
+                    "right": right.node}, right.at)
+
+        give left
+
+    job sum(tokens: Series, at: Whole):
+        left = Expressions.product(tokens, at)
+
+        provided left.error != absent:
+            give left
+
+        during tokens[left.at].text among ["+", "-"]:
+            operator = tokens[left.at].text
+            right = Expressions.product(tokens, left.at + 1)
+
+            provided right.error != absent:
+                give right
+
+            left = Expressions.found({"kind": "binary", "op": operator, "left": left.node,
+                    "right": right.node}, right.at)
+
+        give left
+
+    job plain_middle(node: Card):
+        # whether an expression may stand in the middle of a chain of
+        # comparisons, where it is read twice: a name, a literal, a field of a
+        # plain one, or a minus in front of one. Anything that calls a job or a
+        # helper, or reads an index, is not (it would be worked out twice)
+        provided node.kind among ["name", "integer", "decimal", "text", "boolean"]:
+            give yes
+
+        provided node.kind == "field":
+            give Expressions.plain_middle(node.base)
+
+        provided node.kind == "negate":
+            give Expressions.plain_middle(node.value)
+
+        give no
+
+    job same_way(one: Phrase, other: Phrase):
+        # whether two ordering operators go the same way: both up (< <=) or both
+        # down (> >=)
+        one_up = one == "<" alternatively one == "<="
+        other_up = other == "<" alternatively other == "<="
+
+        provided one_up:
+            give other_up
+
+        give lacking other_up
+
+    job chain(tokens: Series, first: Card, operator: Phrase, second: Card):
+        # `a < b <= c` after its first link (`first operator second` was read):
+        # the links are joined with also, so it is a < b also b <= c, and each
+        # middle part is read twice (which is why it has to be plain). Every
+        # link goes the same way, up (< <=) or down (> >=)
+        links = []
+        before = first
+        way = operator
+        current = second
+
+        during yes:
+            next_word = tokens[current.at].text
+            more = tokens[current.at].kind == "operator" also next_word among ["<", "<=", ">", ">="]
+
+            provided more also lacking Expressions.same_way(way, next_word):
+                give Expressions.problem("a chain of comparisons goes one way: a < b <= c, or a > b >= c",
+                        current.at)
+
+            provided more also lacking Expressions.plain_middle(current.node):
+                give Expressions.problem("in a chain of comparisons each middle part is read twice, so it has to be a name or a number: 0 <= size < limit; put anything else in a name first",
+                        current.at)
+
+            add {"kind": "compare", "op": way, "left": before.node, "right": current.node} to links
+
+            provided lacking more:
+                provided (next_word among ["==", "!="] also tokens[current.at].kind == "operator"
+                        alternatively (tokens[current.at].kind == "name" also next_word among ["among",
+                                "outside"])):
+                    give Expressions.problem("a comparison has two sides; join two comparisons with also: a < b also b < c",
+                            current.at)
+
+                joined = links[0]
+                position = 1
+
+                during position < measure(links):
+                    joined = {"kind": "logic", "op": "and", "left": joined,
+                            "right": links[position]}
+
+                    position = position + 1
+
+                give Expressions.found(joined, current.at)
+
+            later = Expressions.sum(tokens, current.at + 1)
+
+            provided later.error != absent:
+                give later
+
+            before = current
+            way = next_word
+            current = later
+
+    job comparison(tokens: Series, at: Whole):
+        # sum, optionally followed by one of == != < <= > >= among outside, and
+        # a second sum; or a chain of < <= or of > >= (`0 <= x < 10`). The tree
+        # keeps the compiler's own names for the last two words: "in" and "not
+        # in"
+        left = Expressions.sum(tokens, at)
+
+        provided left.error != absent:
+            give left
+
+        index = left.at
+        operator = tokens[index].text
+
+        provided operator == "among" also tokens[index].kind == "name":
+            operator = "in"
+        otherwise provided operator == "outside" also tokens[index].kind == "name":
+            operator = "not in"
+        otherwise provided tokens[index].kind != "operator":
+            give left
+
+        provided lacking (operator among ["==", "!=", "<", "<=", ">", ">=", "in", "not in"]):
+            give left
+
+        right = Expressions.sum(tokens, index + 1)
+
+        provided right.error != absent:
+            give right
+
+        after = tokens[right.at].text
+
+        provided (operator among ["<", "<=", ">", ">="]
+                also tokens[right.at].kind == "operator"
+                also after among ["<", "<=", ">", ">="]):
+            give Expressions.chain(tokens, left, operator, right)
+
+        provided (after among ["==", "!=", "<", "<=", ">", ">="]
+                alternatively (tokens[right.at].kind == "name" also after among ["among",
+                        "outside"])):
+            give Expressions.problem("a comparison has two sides; join two comparisons with also: a < b also b < c",
+                    right.at)
+
+        give Expressions.found({"kind": "compare", "op": operator, "left": left.node,
+                "right": right.node}, right.at)
+
+    job negation(tokens: Series, at: Whole):
+        provided tokens[at].kind == "name" also tokens[at].text == "lacking":
+            inner = Expressions.negation(tokens, at + 1)
+
+            provided inner.error != absent:
+                give inner
+
+            give Expressions.found({"kind": "not", "value": inner.node}, inner.at)
+
+        give Expressions.comparison(tokens, at)
+
+    job conjunction(tokens: Series, at: Whole):
+        left = Expressions.negation(tokens, at)
+
+        provided left.error != absent:
+            give left
+
+        during tokens[left.at].kind == "name" also tokens[left.at].text == "also":
+            right = Expressions.negation(tokens, left.at + 1)
+
+            provided right.error != absent:
+                give right
+
+            left = Expressions.found({"kind": "logic", "op": "and", "left": left.node,
+                    "right": right.node}, right.at)
+
+        give left
+
+    job logic(tokens: Series, at: Whole):
+        # the full expression grammar: alternatively binds loosest, then also,
+        # lacking, comparisons, + -, *, unary minus, [index]
+        left = Expressions.conjunction(tokens, at)
+
+        provided left.error != absent:
+            give left
+
+        during tokens[left.at].kind == "name" also tokens[left.at].text == "alternatively":
+            right = Expressions.conjunction(tokens, left.at + 1)
+
+            provided right.error != absent:
+                give right
+
+            left = Expressions.found({"kind": "logic", "op": "or", "left": left.node,
+                    "right": right.node}, right.at)
+
+        give left
+
+    job choice(tokens: Series, at: Whole):
+        # `provided CONDITION gives VALUE otherwise OTHER`: the condition first,
+        # then the value it chooses, then the other; it binds loosest of all,
+        # and VALUE and OTHER may themselves be choices (a chain of `otherwise
+        # provided` reads as it does in a statement)
+        provided tokens[at].kind == "name" also tokens[at].text == "provided":
+            condition = Expressions.logic(tokens, at + 1)
+
+            provided condition.error != absent:
+                give condition
+
+            provided lacking (tokens[condition.at].kind == "name" also tokens[condition.at].text == "gives"):
+                give Expressions.problem("expected gives after the condition of provided",
+                        condition.at)
+
+            value = Expressions.choice(tokens, condition.at + 1)
+
+            provided value.error != absent:
+                give value
+
+            provided lacking (tokens[value.at].kind == "name" also tokens[value.at].text == "otherwise"):
+                give Expressions.problem("expected otherwise after the value of provided ... gives",
+                        value.at)
+
+            other = Expressions.choice(tokens, value.at + 1)
+
+            provided other.error != absent:
+                give other
+
+            give Expressions.found({"kind": "choice", "condition": condition.node,
+                    "then": value.node, "otherwise": other.node}, other.at)
+
+        give Expressions.logic(tokens, at)
+
+    job parse(source: Phrase):
+        lexed = Lexer.tokens(source)
+
+        provided lacking lexed.ok:
+            give Expressions.problem(lexed.error, 0)
+
+        parsed = Expressions.choice(lexed.tokens, 0)
+
+        provided parsed.error != absent:
+            give parsed
+
+        provided lexed.tokens[parsed.at].kind != "end":
+            give Expressions.problem("unexpected " + lexed.tokens[parsed.at].text, parsed.at)
+
+        give parsed
+
+    job value_of(text_value: Phrase, line: Whole):
+        # an expression for a statement field; returns {"error", "node"} with
+        # the line in the error
+        parsed = Expressions.parse(text_value)
+
+        provided parsed.error != absent:
+            give {"error": "line " + to_phrase(line) + ": " + parsed.error, "node": absent}
+
+        give {"error": absent, "node": parsed.node}

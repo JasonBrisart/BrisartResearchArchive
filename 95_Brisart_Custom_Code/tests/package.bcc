@@ -1,0 +1,304 @@
+## Purpose:
+##     Tests, written in BCC, for the format of BCC's offline packages
+##     (tools/package.bcc): that a package written by the rules in its header
+##     passes Package.check, that the header reads back as written (name,
+##     version, entry, dependencies, and each file's path, size, and hash), that
+##     every kind of damage is refused with the message that names it (a changed
+##     byte, a package cut short, bytes after the last file, a header that is
+##     not a header, a package of another version of BCC, a path that is not
+##     allowed, a file listed twice, an entry that is not among the files), and
+##     the rules for names, versions, and paths. Packages are made in memory, so
+##     no file is read or written. And that a package is not installed where the
+##     rings would place its code below ring 8: an install into tests/ of the
+##     BCC folder is refused and writes nothing (the rule is
+##     Driver.code_place_in, tested in tests/run.bcc).
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\package.bcc
+##     build\package-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file and runs the result. It is a raw-mode test because tools/package.bcc
+##     is (it reaches the runtime). PackageTests.assemble writes a package the
+##     way Package.build does, from the file contents the test gives it and
+##     Package.hash_of, so each test can break exactly one rule of a package
+##     that is otherwise valid. Package.build, lock, and install read and write
+##     files and print;
+##     they are not tested here (see Known limitations).
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     A path may contain spaces (the size and hash are the last two fields of a
+##     file line). A change to the last byte of the last file leaves the size
+##     alone, so it is a hash mismatch and not a short package. Several rules
+##     are checked in the order Package.check applies them: the name and
+##     version, then for each file its path, whether it is the entry, a repeat,
+##     its size, and its hash, and last the entry and the bytes after the final
+##     file. Two paths that name one file, unsafe paths (a stream, a device, a
+##     .bcc- folder in any case, a trailing dot or slash, a NUL), a header
+##     without a name, version, or entry, a malformed dependency or size, a 64
+##     character name, and an install that must write nothing over an edited
+##     file.
+##
+## Known limitations:
+##     Package.build, Package.lock, and Package.install, which read and write
+##     files and print a line, have no test of their own yet; a test of them
+##     would need their output recorded from a run (tests/commands), and nothing
+##     here has been run. tests/commands holds the recorded runs of `package
+##     verify` and of a package that has been tampered with.
+##
+## Examples:
+##     bcc.exe test tests\package.bcc build\package-tests.exe
+
+raw mode
+needs "../tools/package.bcc"
+needs "../version.bcc"
+needs "../compiler/driver.bcc"
+
+library PackageTests:
+    job assemble(name: Phrase, version: Phrase, entry: Phrase, dependencies: Series, files: Series):
+        # a package as Package.build lays it out: the header lines, a line
+        # holding only ".", then the files one after another
+        header = Package.magic() + "\nname: " + name + "\nversion: " + version + "\nentry: " + entry + "\n"
+
+        walk dependency through dependencies:
+            header = header + "dependency: " + dependency + "\n"
+
+        body = ""
+
+        walk item through files:
+            header = header + "file: " + item.path + " " + to_phrase(measure(item.content)) + " " + Package.hash_of(item.content) + "\n"
+            body = body + item.content
+
+        give header + ".\n" + body
+
+    job two_files():
+        give [{"path": "main.bcc", "content": "show 1\n"},
+                {"path": "lib/util.bcc", "content": "x = 2\n"}]
+
+test "a package written by the format's rules is accepted and reads back as written":
+    package = PackageTests.assemble("demo", "1.2.3", "main.bcc", ["core 1.0.0", "text-tools 2.1.0"],
+            PackageTests.two_files())
+
+    call Package.check(package) as checked
+    claim checked.error == absent as no_error
+
+    claim (checked.info.name == "demo"
+            also checked.info.version == "1.2.3"
+            also checked.info.entry == "main.bcc") as the_header_fields
+
+    claim checked.info.dependencies == ["core 1.0.0", "text-tools 2.1.0"] as the_dependencies
+    claim measure(checked.info.files) == 2 as two_files
+
+    claim (checked.info.files[0].path == "main.bcc"
+            also checked.info.files[0].size == 7) as the_first_file_and_its_size
+
+    claim (checked.info.files[1].path == "lib/util.bcc"
+            also checked.info.files[1].size == 6) as the_second_file_and_its_size
+
+    claim (checked.info.files[0].hash == Package.hash_of("show 1\n")
+            also checked.info.files[1].hash == Package.hash_of("x = 2\n")
+    ) as each_hash_is_the_hash_of_its_bytes
+
+    claim (checked.info.header == excerpt(package, 0, measure(checked.info.header))
+    ) as the_header_is_the_start_of_the_package
+
+    claim finishes_with(checked.info.header, "\n.\n") as the_header_ends_with_the_dot_line
+
+test "a path with spaces keeps them, because the size and the hash are the last two fields":
+    package = PackageTests.assemble("spaced", "0.0.1", "my dir/a b.bcc", [],
+            [{"path": "my dir/a b.bcc", "content": "abc"}])
+
+    call Package.check(package) as checked
+    claim checked.error == absent as accepted
+
+    claim (checked.info.files[0].path == "my dir/a b.bcc"
+            also checked.info.files[0].size == 3) as the_path_and_size
+
+    claim checked.info.dependencies == [] as no_dependencies
+
+test "a changed byte, a short package, and extra bytes are each refused by name":
+    package = PackageTests.assemble("demo", "1.2.3", "main.bcc", [], PackageTests.two_files())
+    call Package.check(excerpt(package, 0, measure(package) - 1) + "X") as changed
+    claim changed.error == "hash mismatch for lib/util.bcc" as a_changed_last_byte
+    call Package.check(excerpt(package, 0, measure(package) - 3)) as short
+
+    claim (short.error == "package is shorter than its header says at lib/util.bcc"
+    ) as a_package_cut_short
+
+    call Package.check(package + "zz") as longer
+    claim longer.error == "bytes after the last file" as bytes_after_the_last_file
+
+test "text that is not a package header is refused by name":
+    call Package.check("hello") as plain
+    claim plain.error == "no header terminator" as no_terminator
+    call Package.check("BCC-PACKAGE 0.0.1\nname: a\n.\n") as other_version
+    claim other_version.error == "not a package of BCC " + Version.current() + " (first line is BCC-PACKAGE 0.0.1)" as a_package_of_another_version_is_refused
+    call Package.check("BCC-PACKAGE-1\nname: a\n.\n") as numbered_format
+    claim numbered_format.error == "not a package of BCC " + Version.current() + " (first line is BCC-PACKAGE-1)" as and_so_is_a_numbered_format
+    call Package.check(Package.magic() + "\nbogus: 1\n.\n") as unknown_line
+    claim unknown_line.error == "unknown header line: bogus: 1" as an_unknown_header_line
+    call Package.check(Package.magic() + "\nfile: a.bcc 3\n.\n") as short_line
+    claim short_line.error == "malformed file line: file: a.bcc 3" as a_file_line_without_a_hash
+
+test "a package with a bad name, version, path, repeat, or entry is refused by name":
+    files = PackageTests.two_files()
+    call Package.check(PackageTests.assemble("Demo", "1.0.0", "main.bcc", [], files)) as bad_name
+    claim bad_name.error == "invalid name or version" as an_upper_case_name
+    call Package.check(PackageTests.assemble("demo", "1.0", "main.bcc", [], files)) as bad_version
+    claim bad_version.error == "invalid name or version" as a_version_of_two_numbers
+    call Package.check(PackageTests.assemble("demo", "1.0.0", "other.bcc", [], files)) as no_entry
+    claim no_entry.error == "entry other.bcc is not among the files" as an_entry_that_is_not_a_file
+
+    call Package.check(PackageTests.assemble("demo", "1.0.0", "main.bcc", [],
+            [{"path": "main.bcc", "content": "a"},
+            {"path": "main.bcc", "content": "b"}])) as repeated
+
+    claim repeated.error == "file listed twice: main.bcc" as a_file_listed_twice
+
+    call Package.check(PackageTests.assemble("demo", "1.0.0", "main.bcc", [],
+            [{"path": "../evil.bcc", "content": "a"},
+            {"path": "main.bcc", "content": "b"}])) as climbing
+
+    claim climbing.error == "unsafe path ../evil.bcc" as a_path_that_climbs_out
+
+    call Package.check(PackageTests.assemble("demo", "1.0.0", "main.bcc", [],
+            [{"path": "C:/x.bcc", "content": "a"}, {"path": "main.bcc", "content": "b"}])) as drive
+
+    claim drive.error == "unsafe path C:/x.bcc" as a_path_with_a_drive
+
+test "names, versions, and paths follow the rules in the header":
+    claim (Package.valid_name("demo")
+            also Package.valid_name("my-lib_2")
+            also Package.valid_name("a")) as good_names
+
+    claim (lacking Package.valid_name("")
+            also lacking Package.valid_name("2lib")
+            also lacking Package.valid_name("Demo")) as empty_digit_first_and_capital
+
+    claim (lacking Package.valid_name("a b")
+            also lacking Package.valid_name("a.b")
+            also lacking Package.valid_name("-a")) as space_dot_and_dash_first
+
+    claim Package.valid_version("1.0.0") also Package.valid_version("10.20.30") as good_versions
+
+    claim (lacking Package.valid_version("1.0")
+            also lacking Package.valid_version("1.0.0.0")
+            also lacking Package.valid_version("")) as wrong_number_of_parts
+
+    claim (lacking Package.valid_version("1.a.0")
+            also lacking Package.valid_version("1..0")
+            also lacking Package.valid_version("1.0.-1")) as parts_that_are_not_numbers
+
+    claim (Package.safe_path("a/b.bcc")
+            also Package.safe_path("a\\b.bcc")
+            also Package.safe_path("a..b.bcc")) as good_paths
+
+    claim (lacking Package.safe_path("")
+            also lacking Package.safe_path("../x")
+            also lacking Package.safe_path("a/../x")) as empty_and_climbing_paths
+
+    claim (lacking Package.safe_path("/x")
+            also lacking Package.safe_path("\\x")
+            also lacking Package.safe_path("C:/x")) as rooted_and_drive_paths
+
+test "two paths that name one file, and paths Windows would not read as written, are refused":
+    walk pair through [["a.bcc", "A.BCC"], ["x/a.bcc", "x\\a.bcc"], ["a.bcc", "./a.bcc"],
+            ["x/a.bcc", "x//a.bcc"]]:
+        call Package.check(PackageTests.assemble("demo", "1.0.0", pair[0],
+                [],
+                [{"path": pair[0], "content": "a"}, {"path": pair[1], "content": "b"}])) as repeated
+
+        claim begins_with(repeated.error, "file listed twice: ") as a_second_name_for_the_same_file
+
+    walk bad through ["a.bcc:stream", "con", "x/nul.txt", ".bcc-ledger/x", "./.BCC-extra/y",
+            "a/b.", "a/",
+            "a" + Runtime.char_text(0) + "b", "a?b", "x/com1.bcc"]:
+        call Package.check(PackageTests.assemble("demo", "1.0.0", "main.bcc", [],
+                [{"path": "main.bcc", "content": "a"}, {"path": bad, "content": "b"}])) as unsafe
+
+        claim unsafe.error == "unsafe path " + bad as a_path_windows_would_not_read_as_written
+
+    claim (lacking Package.safe_path("a.bcc:s")
+            also lacking Package.safe_path("nul")
+            also lacking Package.safe_path("a/con.bcc")
+            also lacking Package.safe_path(".bcc-ledger/x")
+            also lacking Package.safe_path("a/")
+            also lacking Package.safe_path("a\\")
+            also Package.safe_path("a/b.bcc")
+            also Package.safe_path("a b/c d.bcc")) as the_rule_is_the_one_every_writer_uses
+
+test "a package without a name, version, or entry, with a bad dependency or size, or with a long name is refused by name":
+    digest = Package.hash_of("x")
+    call Package.check(Package.magic() + "\nversion: 1.0.0\nentry: m.bcc\n.\n") as no_name
+    claim no_name.error == "the header has no name, version, or entry line" as a_missing_name
+    call Package.check(Package.magic() + "\nname: a\nentry: m.bcc\n.\n") as no_version
+    claim no_version.error == "the header has no name, version, or entry line" as a_missing_version
+    call Package.check(Package.magic() + "\nname: a\nversion: 1.0.0\n.\n") as no_entry
+    claim no_entry.error == "the header has no name, version, or entry line" as a_missing_entry
+    call Package.check(Package.magic() + "\n.\n") as bare
+    claim bare.error == "the header has no name, version, or entry line" as only_the_magic_line
+
+    walk size through ["abc", "-5", "", "1.5", "+26", "99999999999999999999",
+            "9223372036854775807"]:
+        call Package.check(Package.magic() + "\nname: a\nversion: 1.0.0\nentry: m.bcc\nfile: m.bcc " + size + " " + digest + "\n.\nx") as sized
+
+        claim (begins_with(sized.error, "malformed file size in: ")
+        ) as a_size_that_is_not_a_short_number
+
+    files = PackageTests.two_files()
+
+    walk dependency through ["util", "util x.y.z", "Util 1.0.0", "util 1.0.0 extra", ""]:
+        call Package.check(PackageTests.assemble("demo", "1.0.0", "main.bcc", [dependency],
+                files)) as dependent
+
+        claim (dependent.error == "malformed dependency line: " + dependency
+        ) as a_dependency_that_is_not_name_and_version
+
+    call Package.check(PackageTests.assemble("demo", "1.0.0", "main.bcc", ["util 1.2.3"],
+            files)) as fine
+
+    claim fine.error == absent as and_a_good_one_is_fine
+
+    claim (Package.valid_name(copies("a", 64))
+            also lacking Package.valid_name(copies("a", 65))) as a_name_is_at_most_64_characters
+
+test "install writes nothing over a file that is not what the package holds":
+    package = PackageTests.assemble("demo", "1.0.0", "main.bcc", [], PackageTests.two_files())
+    call Runtime.remove_tree("build/package-install-test") as cleared
+    call Runtime.make_parents("build/package-install-test.bccpkg") as made
+    call Runtime.save_text("build/package-install-test.bccpkg", package) as written
+    call Package.install("build/package-install-test.bccpkg", "build/package-install-test") as first
+    claim first == 0 as a_package_installs_into_a_new_folder
+    call Package.install("build/package-install-test.bccpkg", "build/package-install-test") as again
+    claim again == 0 as and_installs_again_over_identical_files
+    call Package.install("build/package-install-test.bccpkg", ".bcc-ledger") as into_audit
+    claim into_audit != 0 as a_package_is_never_installed_into_a_folder_of_the_audit_trail
+    call Runtime.remove_tree("build/package-install-test/demo-1.0.0/main.bcc") as removed
+
+    call Runtime.save_text("build/package-install-test/demo-1.0.0/lib/util.bcc",
+            "changed") as edited
+
+    call Package.install("build/package-install-test.bccpkg",
+            "build/package-install-test") as refused
+
+    claim refused != 0 as an_edited_file_is_not_replaced
+    call Runtime.read_file("build/package-install-test/demo-1.0.0/lib/util.bcc") as found
+    claim Memory.text(found) == "changed" as and_is_left_as_it_was
+    call Runtime.read_file("build/package-install-test/demo-1.0.0/main.bcc") as first_file
+    claim first_file == -1 as and_no_file_before_it_was_written_either
+    call Runtime.remove_tree("build/package-install-test") as tidy
+    call Runtime.remove_tree("build/package-install-test.bccpkg") as tidy_package
+
+test "a package is never installed where BCC trusts code by its folder":
+    package = PackageTests.assemble("demo", "1.0.0", "main.bcc", [], PackageTests.two_files())
+    call Runtime.save_text("build/package-place-test.bccpkg", package) as written
+    call Driver.ring_home() as bcc_home
+    call Runtime.working_folder() as here
+
+    provided here == bcc_home:
+        call Package.install("build/package-place-test.bccpkg", "tests") as refused
+        claim refused != 0 as an_install_into_tests_of_the_bcc_folder_is_refused
+        claim Runtime.attributes("tests/demo-1.0.0") < 0 as and_nothing_is_written_there
+
+    call Runtime.remove_tree("build/package-place-test.bccpkg") as tidy

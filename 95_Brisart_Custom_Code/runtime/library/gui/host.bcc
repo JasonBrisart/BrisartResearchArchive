@@ -1,0 +1,629 @@
+## Purpose:
+##     The part of BCC's graphical toolkit that touches the operating system,
+##     written in BCC:
+##     opening a Windows window, collecting the user's mouse and keyboard input
+##     as raw events, showing a rendered frame in the window, the clipboard, and
+##     modal dialogs. It is deliberately small: everything about what widgets
+##     look like and do lives in the other GUI files, which draw into a pixel
+##     buffer and consume raw events, so they behave identically with no window
+##     at all (headless), which is how they are tested.
+##
+## Communication / relationships:
+##     GUI (model.bcc, run.bcc) calls GUIHost.attach when a window is first
+##     used, GUIHost.pump to collect input, GUIHost.present to show a frame, and
+##     GUIHost.close, GUIHost.clipboard_get, GUIHost.clipboard_set, and
+##     GUIHost.modal. It reaches Windows through the raw-mode Windows.*
+##     intrinsics for USER32 (RegisterClassA, CreateWindowExA, PeekMessageA,
+##     TranslateMessage, DispatchMessageA, GetClientRect, IsWindow, clipboard
+##     functions) and GDI32 (SetDIBitsToDevice); those imports exist only in
+##     programs that open a window. The window class uses DefWindowProcA as its
+##     window procedure, so no callback into BCC is needed:
+##     messages are fetched with PeekMessage, handled here, and passed to
+##     DefWindowProc by DispatchMessage.
+##
+## Settings / parameters:
+##     The host's environment chooses the mode: BCC_GUI=headless (or a
+##     "headless": true key in the first window's spec) means no window, with
+##     input from the BCC_GUI_SCRIPT file; anything else opens a real window. In
+##     windowed mode the window's client area is the window's width and height
+##     (spec keys, default 640 by 480 or its natural size), and the title is the
+##     "title" key.
+##     A "maximized": yes key opens the window maximised (its width and height
+##     are then the size it returns to).
+##
+## Edge cases:
+##     The right button (WM_RBUTTONDOWN) is a press with button 2, which the
+##     toolkit answers with the event `context`. GUIHost.set_cursor changes the
+##     window class's cursor (SetClassLongPtrA with GCLP_HCURSOR) for the size
+##     arrows over a splitter, since the window procedure is DefWindowProc and
+##     would put the class cursor back at every move; it has not been seen
+##     working on Windows.
+##     When the user closes the window (or Alt+F4), IsWindow turns false; the
+##     host then reports one "close" input and nothing more. A minimised window
+##     (client area of zero size) is not drawn.
+##     Resizing the window resizes the frame and lays the widgets out again.
+##     Only the first window of the program is shown. Keyboard input arrives as
+##     raw events: printable ASCII as "char", everything else (Enter, Tab,
+##     arrows, Page Up, Page Down, F1 to F12, Ctrl+/ as Slash, Ctrl+= as Equals,
+##     Ctrl+- as Minus, ...) as "key" with a name; Ctrl and Shift are reported
+##     with each key.
+##     A turn of the wheel is reported with no position (0, 0), and the toolkit
+##     sends it to the widget the pointer is over. A window title or caption
+##     with a NUL in it is shown up to the NUL (Runtime.without_nul), where
+##     Windows would cut it without a word.
+##
+## Known limitations:
+##     It runs on Windows on ARM64 every time BCC Studio opens, and in every bcc
+##     verify through tests/gui_messages.bcc, which posts real mouse, character,
+##     and key messages to a window and compares the result with headless input,
+##     and tests/programs/gui_window.bcc, which opens a window with no input.
+##     Ctrl shortcuts (and so the real clipboard) and resizing are not exercised
+##     by any test, because posted messages cannot change GetKeyState or a
+##     window's size. No high-DPI awareness, no IME, no drag and drop, no system
+##     tray, and no native menus or dialogs (menus and dialogs are drawn by the
+##     toolkit).
+##
+## Examples:
+##     call GUIHost.attach(state, "main") as ignored
+
+raw mode
+
+library GUIHost:
+    job headless_requested(spec: Card):
+        provided Runtime.env("BCC_GUI") == "headless":
+            give yes
+
+        give keeps_key(spec, "headless") also spec.headless == yes
+
+    job attach(state: Card, window: Phrase):
+        # decides the mode when the first window is used and, in windowed mode,
+        # opens the window
+        provided state.mode != "":
+            give 0
+
+        props = GUI.record_of(GUI.widget(window).props)
+
+        provided GUIHost.headless_requested(props):
+            call Runtime.record_assign(state, "mode", "headless") as headless
+            give 0
+
+        call Runtime.record_assign(state, "mode", "windows") as windows
+        call Windows.tick_count() as started
+        call Runtime.record_assign(state, "started", started) as stamp
+        call GUIHost.open_window(state, window) as opened
+        give 0
+
+    job open_window(state: Card, window: Phrase):
+        props = GUI.record_of(GUI.widget(window).props)
+        size = GUI.window_size(state, window)
+        instance = Windows.module_handle(0)
+        class_name = Runtime.c_text("BCCWindow")
+        description = Runtime.allocate(72)
+        call Memory.write32(description, 11)
+        call Windows.def_window_proc() as procedure
+        call Memory.write(description + 8, procedure)
+        call Memory.write(description + 24, instance)
+        call Memory.write(description + 40, Windows.load_cursor(0, 32512))
+        call Memory.write(description + 64, class_name)
+        call Windows.register_class(description) as registered
+        outer = Runtime.allocate(16)
+        call Memory.write32(outer + 8, size[0])
+        call Memory.write32(outer + 12, size[1])
+        call Windows.adjust_window_rect(outer, 13565952, 0) as adjusted
+        outer_width = Memory.read32(outer + 8) - Memory.read32(outer)
+        outer_height = Memory.read32(outer + 12) - Memory.read32(outer + 4)
+        window_title = GUILayout.words(props, "title")
+
+        provided window_title == "":
+            window_title = "BCC"
+
+        handle = Windows.create_window(0, class_name,
+                Runtime.c_text(Runtime.without_nul(window_title)),
+                282001408,
+                2147483648, 2147483648, outer_width, outer_height, 0, 0, instance, 0)
+
+        provided handle == 0:
+            fail GUIUnsupported
+
+        # SW_SHOW (5), or SW_SHOWMAXIMIZED (3) for a window whose spec says
+        # "maximized": yes
+        how_shown = 5
+
+        provided keeps_key(props, "maximized") also props.maximized == yes:
+            how_shown = 3
+
+        call Windows.show_window(handle, how_shown) as shown
+        bitmap = Runtime.allocate(40)
+        call Memory.write32(bitmap, 40)
+        call Memory.write32(bitmap + 12, 1 + 32 * 65536)
+
+        host = {"window": handle, "bitmap": bitmap, "msg": Runtime.allocate(48),
+                "rect": Runtime.allocate(16), "closed_reported": no, "title": window_title}
+
+        call Runtime.record_assign(state, "host", host) as stored
+
+        # the DPI of the window, which can differ from the system's (a window
+        # made on another monitor): a program that asked for it (GUI.prepare) is
+        # told when it is not the one it prepared for
+        provided state.aware:
+            window_dpi = Windows.dpi_for_window(handle)
+
+            provided window_dpi > 0 also window_dpi != state.dpi:
+                call Runtime.record_assign(state, "dpi", window_dpi) as noted
+
+                call GUI.push({"type": "dpi", "widget": window, "value": window_dpi,
+                        "operation": absent}) as told
+
+        give 0
+
+    job number_in(text: Phrase, fallback: Whole):
+        # a whole number written in digits, or `fallback` when the text is empty
+        # or holds anything else (an environment variable is typed by a person)
+        provided text == "" alternatively measure(text) > 6:
+            give fallback
+
+        walk character through text:
+            provided lacking (character among "0123456789"):
+                give fallback
+
+        give to_whole(text)
+
+    job aware(state: Card):
+        # makes the program aware of the display's scaling and returns the DPI
+        # of the system (96 is no scaling, 144 is 150 percent, 192 is 200
+        # percent). An unaware program has its window stretched by Windows,
+        # which is blurry and makes the window as large as the scaling says;
+        # an aware one draws the pixels itself. The context is per-monitor
+        # version 2 (-4), so Windows also scales the title bar and the frame for
+        # the monitor the window is on. A headless run does not touch Windows:
+        # it says BCC_GUI_DPI (48 to 960), or 96
+        provided Runtime.env("BCC_GUI") == "headless" alternatively state.mode == "headless":
+            call Runtime.record_assign(state, "dpi", least(960, greatest(48,
+                    GUIHost.number_in(Runtime.env("BCC_GUI_DPI"), 96)))) as headless_dpi
+
+            give state.dpi
+
+        provided lacking state.aware:
+            call Windows.set_dpi_awareness(-4) as set
+            call Runtime.record_assign(state, "aware", yes) as marked
+
+        dpi = Windows.dpi_for_system()
+
+        provided dpi < 48 alternatively dpi > 960:
+            dpi = 96
+
+        call Runtime.record_assign(state, "dpi", dpi) as stored
+        give dpi
+
+    job screen(state: Card):
+        # the size of the screen in pixels, [width, height], or [0, 0] when it
+        # is not known (a headless run)
+        provided state.mode == "headless" alternatively Runtime.env("BCC_GUI") == "headless":
+            give [0, 0]
+
+        call Windows.system_metric(0) as across
+        call Windows.system_metric(1) as down
+        give [across, down]
+
+    job rescale_window(state: Card, host: Card, was: Whole, dpi: Whole):
+        # the display's scaling changed (the window was moved to another
+        # monitor): the window keeps its place and takes the size it had, scaled
+        # by the change, so it is as large to look at as it was.
+        # A maximised window already fills the monitor and is left alone
+        call Runtime.record_assign(state, "dpi", dpi) as noted
+
+        provided Windows.is_zoomed(host.window) != 0:
+            give 0
+
+        client = GUIHost.client_size(state)
+
+        provided client[0] < 1 alternatively client[1] < 1:
+            give 0
+
+        outer = Runtime.allocate(16)
+        call Memory.write32(outer + 8, quotient(client[0] * dpi, greatest(1, was)))
+        call Memory.write32(outer + 12, quotient(client[1] * dpi, greatest(1, was)))
+        call Windows.adjust_window_rect(outer, 13565952, 0) as adjusted
+
+        call Windows.set_window_pos(host.window, 0, 0, 0,
+                Memory.read32(outer + 8) - Memory.read32(outer),
+                Memory.read32(outer + 12) - Memory.read32(outer + 4), 22) as placed
+
+        give 0
+
+    job retitle(state: Card, text: Phrase):
+        # the text in the window's title bar and on its taskbar button; nothing
+        # in a headless run, where there is no window
+        host = GUI.record_of(state.host)
+
+        provided (state.mode != "windows"
+                alternatively lacking keeps_key(host, "window")
+                alternatively Windows.is_window(host.window) == 0):
+            give 0
+
+        call Windows.set_window_text(host.window,
+                Runtime.c_text(Runtime.without_nul(text))) as changed
+
+        call Runtime.record_assign(host, "title", text) as noted
+        give 0
+
+    job set_cursor(state: Card, shape: Phrase):
+        # the pointer's shape over the window: "arrow", "ew" (a vertical bar can
+        # be dragged sideways), or "ns". The window's class cursor is changed,
+        # since the window procedure is DefWindowProc, which puts the class
+        # cursor back at every move and would undo a SetCursor;
+        # nothing in a headless run
+        call Runtime.record_assign(state, "cursor", shape) as noted
+        host = GUI.record_of(state.host)
+
+        provided (state.mode != "windows"
+                alternatively lacking keeps_key(host, "window")
+                alternatively Windows.is_window(host.window) == 0):
+            give 0
+
+        shape_id = 32512
+
+        provided shape == "ew":
+            shape_id = 32644
+
+        provided shape == "ns":
+            shape_id = 32645
+
+        call Windows.set_class_pointer(host.window, -12,
+                Windows.load_cursor(0, shape_id)) as changed
+
+        give 0
+
+    job capture(state: Card, on: Truth):
+        # takes the mouse for the window while a thumb is dragged, so the
+        # pointer can leave the window and the drag goes on (and the button's
+        # release is not lost); gives it back with `no`
+        host = GUI.record_of(state.host)
+
+        provided (state.mode != "windows"
+                alternatively lacking keeps_key(host, "window")
+                alternatively Windows.is_window(host.window) == 0):
+            give 0
+
+        provided on:
+            call Windows.set_capture(host.window) as taken
+        otherwise:
+            call Windows.release_capture() as given
+
+        give 0
+
+    job signed16(value: Whole):
+        low = Math.bit_and(value, 65535)
+
+        provided low >= 32768:
+            give low - 65536
+
+        give low
+
+    job modifiers():
+        # whether Ctrl and Shift are held down: the high bit of GetKeyState
+        call Windows.key_state(17) as control
+        call Windows.key_state(16) as shift
+        give [control >= 32768, shift >= 32768]
+
+    job key_name(code: Whole):
+        names = {"8": "Backspace", "9": "Tab", "13": "Enter", "27": "Escape", "32": "Space",
+                "33": "PageUp", "34": "PageDown", "35": "End", "36": "Home", "37": "Left",
+                "38": "Up", "39": "Right", "40": "Down", "46": "Delete", "187": "Equals",
+                "189": "Minus", "191": "Slash"}
+
+        provided keeps_key(names, to_phrase(code)):
+            give names[to_phrase(code)]
+
+        provided code >= 65 also code <= 90:
+            give Runtime.char_text(code)
+
+        provided code >= 48 also code <= 57:
+            give Runtime.char_text(code)
+
+        provided code >= 112 also code <= 123:
+            give "F" + to_phrase(code - 111)
+
+        give ""
+
+    job translate(message: Whole, wparam: Whole, lparam: Whole):
+        # the raw toolkit event for a Windows message, or absent when the
+        # message means nothing to the toolkit
+        x = GUIHost.signed16(lparam)
+        y = GUIHost.signed16(Math.shift_right(lparam, 16))
+
+        provided message == 512:
+            # the low bit of wParam says whether the left button is down: a drag
+            # that lost its button-up (the pointer was let go outside the
+            # window) is ended by it
+            give {"type": "mouse_move", "x": x, "y": y, "held": Math.bit_and(wparam, 1) == 1}
+
+        provided message == 516:
+            # the right button: a press only (its release says nothing); the
+            # toolkit tells the widget under it with the event `context`
+            call GUIHost.modifiers() as right_keys
+
+            give {"type": "mouse_down", "x": x, "y": y, "button": 2, "clicks": 1,
+                    "shift": right_keys[1], "ctrl": right_keys[0]}
+
+        provided message == 513 alternatively message == 515:
+            # a press, with whether Shift is held (a click that extends a
+            # selection). The second press of a double-click arrives as 515 (the
+            # window class has CS_DBLCLKS) and is said to be the second;
+            # a third press quickly after it arrives as 513 again, and the
+            # program that wants triple clicks counts them
+            call GUIHost.modifiers() as keys
+            clicks = 1
+
+            provided message == 515:
+                clicks = 2
+
+            give {"type": "mouse_down", "x": x, "y": y, "button": 1, "clicks": clicks,
+                    "shift": keys[1], "ctrl": keys[0]}
+
+        provided message == 514:
+            give {"type": "mouse_up", "x": x, "y": y, "button": 1}
+
+        provided message == 522:
+            # Shift with the wheel turns it sideways, as in every editor
+            call GUIHost.modifiers() as keys
+
+            give {"type": "wheel", "x": 0, "y": 0,
+                    "delta": GUIHost.signed16(Math.shift_right(wparam, 16)), "sideways": keys[1],
+                    "ctrl": keys[0]}
+
+        provided message == 526:
+            give {"type": "wheel", "x": 0, "y": 0,
+                    "delta": 0 - GUIHost.signed16(Math.shift_right(wparam, 16)), "sideways": yes}
+
+        provided message == 258 also wparam >= 32 also wparam < 127:
+            give {"type": "char", "text": Runtime.char_text(wparam)}
+
+        provided message == 256:
+            name = GUIHost.key_name(wparam)
+
+            provided name == "":
+                give absent
+
+            call GUIHost.modifiers() as held
+
+            provided name == "Space" also lacking held[0]:
+                give {"type": "key", "name": "Space", "ctrl": no, "shift": held[1]}
+
+            provided ((wparam >= 65 also wparam <= 90 alternatively wparam >= 48 also wparam <= 57)
+                    also lacking held[0]):
+                give absent
+
+            give {"type": "key", "name": name, "ctrl": held[0], "shift": held[1]}
+
+        give absent
+
+    job pump(state: Card, window: Phrase):
+        # all the input waiting for the window as raw events (empty when there
+        # is none); also reports the window being closed
+        events = []
+        host = GUI.record_of(state.host)
+
+        provided state.mode != "windows" alternatively lacking keeps_key(host, "window"):
+            give events
+
+        message = host.msg
+
+        during Windows.peek_message(message, 0, 0, 0, 1) != 0:
+            kind = Memory.read32(message + 8)
+            wparam = Memory.read(message + 16)
+            lparam = Memory.read(message + 24)
+            call Windows.translate_message(message) as translated
+            call Windows.dispatch_message(message) as dispatched
+
+            provided kind == 18:
+                add {"type": "close"} to events
+            otherwise:
+                converted = GUIHost.translate(kind, wparam, lparam)
+
+                provided converted != absent:
+                    add converted to events
+
+        # the display's scaling can change under a window that is moved to
+        # another monitor.
+        # WM_DPICHANGED is sent to the window procedure, which is DefWindowProc
+        # and so never lets it out of PeekMessage, so the window is asked: one
+        # call
+        provided state.aware also Windows.is_window(host.window) != 0:
+            current = Windows.dpi_for_window(host.window)
+
+            provided current > 0 also current != state.dpi:
+                call GUIHost.rescale_window(state, host, state.dpi, current) as moved
+                add {"type": "dpi", "value": current} to events
+
+        provided Windows.is_window(host.window) == 0 also lacking host.closed_reported:
+            call Runtime.record_assign(host, "closed_reported", yes) as reported
+            add {"type": "close"} to events
+
+        give events
+
+    job client_size(state: Card):
+        host = GUI.record_of(state.host)
+
+        provided (lacking keeps_key(host, "window")
+                alternatively Windows.is_window(host.window) == 0):
+            give [0, 0]
+
+        call Windows.client_rect(host.window, host.rect) as measured
+        give [Memory.read32(host.rect + 8), Memory.read32(host.rect + 12)]
+
+    job present(state: Card, ctx: Whole):
+        # shows the frame in the window (a 32-bit top-down bitmap copied to the
+        # window's device context)
+        host = GUI.record_of(state.host)
+
+        provided (state.mode != "windows"
+                alternatively lacking keeps_key(host, "window")
+                alternatively Windows.is_window(host.window) == 0):
+            give 0
+
+        width = Memory.read(ctx + 8)
+        height = Memory.read(ctx + 16)
+
+        provided width < 1 alternatively height < 1:
+            give 0
+
+        call Memory.write32(host.bitmap + 4, width)
+        call Memory.write32(host.bitmap + 8, 4294967296 - height)
+        context = Windows.get_dc(host.window)
+
+        call Windows.draw_bits(context, 0, 0, width, height, 0, 0, 0, height, Memory.read(ctx),
+                host.bitmap, 0) as drawn
+
+        call Windows.release_dc(host.window, context) as released
+        give 0
+
+    job maximize(state: Card):
+        # opens the window to the whole screen (SW_SHOWMAXIMIZED, 3); nothing
+        # happens with no window (headless, or one already closed). The size it
+        # then has is read back by GUI.step_window
+        host = GUI.record_of(state.host)
+
+        provided (state.mode != "windows"
+                alternatively lacking keeps_key(host, "window")
+                alternatively Windows.is_window(host.window) == 0):
+            give 0
+
+        call Windows.show_window(host.window, 3) as shown
+        give 0
+
+    job idle_wait(state: Card):
+        # sleeps in the operating system until a message arrives for the window
+        # or the next timer is due, but at most a second (so a window destroyed
+        # from outside is noticed); nothing is polled and nothing is allocated
+        # while it waits
+        timeout = 1000
+        call GUI.now() as current
+
+        walk ident through field_names(state.timers):
+            wait = GUI.record_of(state.timers[ident]).due - current
+
+            provided wait < timeout:
+                timeout = wait
+
+        provided timeout < 0:
+            timeout = 0
+
+        call Windows.wait_input(0, 0, 0, timeout, 1279) as woke
+        give 0
+
+    job close(state: Card, ident: Phrase):
+        host = GUI.record_of(state.host)
+
+        provided (state.mode == "windows"
+                also keeps_key(host, "window")
+                also Windows.is_window(host.window) != 0):
+            call Windows.destroy_window(host.window) as destroyed
+
+        give 0
+
+    job clipboard_set(state: Card, content: Phrase):
+        call Runtime.ledger_note("clipboard", "write")
+        host = GUI.record_of(state.host)
+        owner = 0
+
+        provided keeps_key(host, "window"):
+            owner = host.window
+
+        size = Runtime.byte_length(content)
+        memory = Windows.global_alloc(2, size + 1)
+
+        provided memory == 0:
+            give 0
+
+        target = Windows.global_lock(memory)
+        call Runtime.copy_bytes(target, Memory.address(content) + 8, size)
+        call Memory.write_byte(target + size, 0)
+        call Windows.global_unlock(memory) as unlocked
+
+        provided Windows.open_clipboard(owner) != 0:
+            call Windows.empty_clipboard() as emptied
+            call Windows.set_clipboard(1, memory) as stored
+            call Windows.close_clipboard() as closed
+
+        give 0
+
+    job clipboard_get(state: Card):
+        call Runtime.ledger_note("clipboard", "read")
+        host = GUI.record_of(state.host)
+        owner = 0
+
+        provided keeps_key(host, "window"):
+            owner = host.window
+
+        provided Windows.open_clipboard(owner) == 0:
+            give state.clipboard
+
+        memory = Windows.get_clipboard(1)
+        result = state.clipboard
+
+        provided memory != 0:
+            source = Windows.global_lock(memory)
+
+            provided source != 0:
+                result = Memory.text(Runtime.c_name(source))
+                call Windows.global_unlock(memory) as unlocked
+
+        call Windows.close_clipboard() as closed
+        give result
+
+    job modal(state: Card, spec: Card, scripted: Mixed):
+        # shows a dialog over the window and waits for a choice; returns "ok",
+        # true or false (confirm), or the scripted answer
+        kind = "info"
+
+        provided keeps_key(spec, "kind"):
+            kind = GUI.text_of(spec.kind)
+
+        buttons = ["OK"]
+
+        provided kind == "confirm":
+            buttons = ["Yes", "No"]
+
+        window_title = GUILayout.words(spec, "title")
+
+        provided window_title == "":
+            window_title = "BCC"
+
+        dialog = {"title": window_title, "message": GUILayout.words(spec, "message"),
+                "buttons": buttons, "answer": absent, "key": absent}
+
+        call Runtime.record_assign(state, "modal", dialog) as shown
+        call GUI.touch() as touched
+        window = state.windows[0]
+        guard = 0
+
+        during dialog.answer == absent also guard < 1000000:
+            call GUI.step_window(state, window) as stepped
+            key = dialog.key
+
+            provided key == "Enter":
+                call Runtime.record_assign(dialog, "answer", buttons[0]) as accepted
+
+            provided key == "Escape":
+                call Runtime.record_assign(dialog, "answer",
+                        buttons[measure(buttons) - 1]) as dismissed
+
+            call Runtime.record_assign(dialog, "key", absent) as consumed
+
+            provided GUI.window_closed(state):
+                call Runtime.record_assign(dialog, "answer",
+                        buttons[measure(buttons) - 1]) as abandoned
+
+            provided dialog.answer == absent:
+                call GUIHost.idle_wait(state) as slept
+
+            guard = guard + 1
+
+        call Runtime.record_assign(state, "modal", absent) as hidden
+        call GUI.touch() as touched
+
+        provided kind == "confirm":
+            give dialog.answer == "Yes"
+
+        give "ok"

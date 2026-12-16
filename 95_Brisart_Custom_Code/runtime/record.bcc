@@ -1,0 +1,197 @@
+## Purpose:
+##     Card values for compiled BCC, written in raw mode: creation, lookup,
+##     update, copying, equality, and the record helpers record_has, record_set,
+##     record_keys, record_values, and record_merge.
+##
+## Communication / relationships:
+##     compiler/codegen.bcc calls record_new and record_put for record literals,
+##     record_get for r.field and r[key], and the helper jobs by name; it reads
+##     the count directly for length() and truthiness. runtime/values.bcc
+##     renders and compares Cards; runtime/dynamic.bcc reaches them through
+##     Mixed values. Keys are Phrase (runtime/text.bcc);
+##     values are Mixed (runtime/values.bcc).
+##
+## Settings / parameters:
+##     record_assign changes a Card in place; global_get and global_set keep one
+##     value per slot for the whole run.
+##     A Card is the address of a 32-byte header: count, capacity, address of
+##     the key block, address of the value block. Keys keep insertion order.
+##     Both blocks double when full, starting at 4.
+##
+## Edge cases:
+##     Putting an existing key replaces its value in place and keeps its
+##     position. record_set and record_merge return new Cards and never change
+##     their inputs, A missing key fails with the wording: "field not found: k"
+##     for r.k and "key not found: k" for r["k"].
+##
+## Known limitations:
+##     Lookup is a linear scan with Phrase comparison, so large Cards are slow.
+##     Keys are never removed in place.
+##
+## Examples:
+##     Runtime.record_get(record, Memory.address("name"), 1)
+
+raw mode
+
+job record_new(capacity: Whole):
+    provided capacity < 4:
+        capacity = 4
+
+    value = Runtime.allocate(32)
+    call Memory.write(value, 0)
+    call Memory.write(value + 8, capacity)
+    call Memory.write(value + 16, Runtime.allocate(8 * capacity))
+    call Memory.write(value + 24, Runtime.allocate(8 * capacity))
+    give value
+
+job record_find(record: Whole, key: Whole):
+    field_count = Memory.read(record)
+    key_cells = Memory.read(record + 16)
+    index = 0
+
+    during index < field_count:
+        provided Runtime.text_equal(Memory.read(key_cells + 8 * index), key) == 1:
+            give index
+
+        index += 1
+
+    give -1
+
+job record_put(record: Whole, key: Whole, value: Whole):
+    found = Runtime.record_find(record, key)
+
+    provided found >= 0:
+        call Memory.write(Memory.read(record + 24) + 8 * found, value)
+        give record
+
+    field_count = Memory.read(record)
+    capacity = Memory.read(record + 8)
+
+    provided field_count == capacity:
+        key_cells = Runtime.allocate(16 * capacity)
+        value_cells = Runtime.allocate(16 * capacity)
+        call Runtime.copy_bytes(key_cells, Memory.read(record + 16), 8 * field_count)
+        call Runtime.copy_bytes(value_cells, Memory.read(record + 24), 8 * field_count)
+        call Memory.write(record + 8, 2 * capacity)
+        call Memory.write(record + 16, key_cells)
+        call Memory.write(record + 24, value_cells)
+
+    call Memory.write(Memory.read(record + 16) + 8 * field_count, key)
+    call Memory.write(Memory.read(record + 24) + 8 * field_count, value)
+    call Memory.write(record, field_count + 1)
+    give record
+
+job record_get(record: Whole, key: Whole, field: Whole):
+    found = Runtime.record_find(record, key)
+
+    provided found < 0:
+        provided field == 1:
+            call Runtime.fail_message(Runtime.text_concat(Memory.address("field not found: "),
+                    key))
+
+        call Runtime.fail_message(Runtime.text_concat(Memory.address("key not found: "), key))
+
+    give Memory.read(Memory.read(record + 24) + 8 * found)
+
+job record_copy(record: Whole):
+    field_count = Memory.read(record)
+    copy = Runtime.record_new(field_count)
+    call Runtime.copy_bytes(Memory.read(copy + 16), Memory.read(record + 16), 8 * field_count)
+    call Runtime.copy_bytes(Memory.read(copy + 24), Memory.read(record + 24), 8 * field_count)
+    call Memory.write(copy, field_count)
+    give copy
+
+job record_has(record: Whole, key: Whole):
+    provided Runtime.record_find(record, key) >= 0:
+        give 1
+
+    give 0
+
+job record_set(record: Whole, key: Whole, value: Whole):
+    give Runtime.record_put(Runtime.record_copy(record), key, value)
+
+job record_merge(left: Whole, right: Whole):
+    merged = Runtime.record_copy(left)
+    field_count = Memory.read(right)
+    index = 0
+
+    during index < field_count:
+        call Runtime.record_put(merged, Memory.read(Memory.read(right + 16) + 8 * index),
+                Memory.read(Memory.read(right + 24) + 8 * index))
+
+        index += 1
+
+    give merged
+
+job record_keys(record: Whole):
+    field_count = Memory.read(record)
+    key_list = Runtime.list_new(field_count, 3)
+    index = 0
+
+    during index < field_count:
+        call Runtime.list_push(key_list, Memory.read(Memory.read(record + 16) + 8 * index), 3)
+        index += 1
+
+    give key_list
+
+job record_values(record: Whole):
+    field_count = Memory.read(record)
+    value_list = Runtime.list_new(field_count, 6)
+    index = 0
+
+    during index < field_count:
+        call Runtime.list_push(value_list, Memory.read(Memory.read(record + 24) + 8 * index), 6)
+        index += 1
+
+    give value_list
+
+job record_equal(left: Whole, right: Whole):
+    field_count = Memory.read(left)
+
+    provided field_count != Memory.read(right):
+        give 0
+
+    index = 0
+
+    during index < field_count:
+        found = Runtime.record_find(right, Memory.read(Memory.read(left + 16) + 8 * index))
+
+        provided found < 0:
+            give 0
+
+        provided Runtime.any_equal(Memory.read(Memory.read(left + 24) + 8 * index),
+                Memory.read(Memory.read(right + 24) + 8 * found)) == 0:
+            give 0
+
+        index += 1
+
+    give 1
+
+job record_assign(record: Card, key: Phrase, value: Mixed):
+    # sets `key` in `record` in place (every name for the record sees it),
+    # unlike record_set, which builds a new Card.
+    # The typed parameters make the compiler check the arguments and box
+    # `value`. Libraries that keep state between calls (the toolkit in
+    # runtime/library/gui/model.bcc) mutate their state with this.
+    call Runtime.record_put(Memory.address(record), Memory.address(key), Memory.address(value))
+    give 0
+
+job global_get(slot: Whole):
+    # the value stored in the runtime's global word `slot` (a value kept for the
+    # whole run), or absent
+    raw = Memory.read(Memory.state() + 8 * slot)
+
+    provided raw == 0:
+        give absent
+
+    give Memory.any(raw)
+
+job global_set(slot: Whole, value: Mixed):
+    # keeps `value` in the runtime's global word `slot`. Slots in use: 0 to 5
+    # tests and transactions, 12 the toolkit's state, 13 its colour sets, 14 its
+    # font table, 15 the folder leases (runtime/library/files.bcc), 16 to 20 the
+    # ledger (runtime/ledger.bcc, which keeps raw addresses in them), 21 the
+    # memory ceiling of the process in bytes, 0 for none (runtime/memory.bcc;
+    # it is a number and not a value, and only Driver.watch sets it).
+    call Memory.write(Memory.state() + 8 * slot, Memory.address(value))
+    give 0

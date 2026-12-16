@@ -1,0 +1,621 @@
+## Purpose:
+##     The text jobs a program wants that the helpers (`trim`, `split`,
+##     `replace`, `upper`, `title`, `pad_left`, `index_of`, `starts`, and the
+##     rest) do not give, written in BCC: padding a number with zeros, capital
+##     letters in the other direction, asking what kind of characters a Phrase
+##     holds, splitting a Phrase in three at a separator, finding from a
+##     position or from the right, stripping a chosen set of characters,
+##     stopping a split after a few pieces, replacing characters one for one,
+##     expanding tabs, turning a Phrase round, a Phrase into a Series of its
+##     characters and back, the number of a character and the character of a
+##     number, writing a number with thousands separators, and how far apart two
+##     Phrases are in edits, with the nearest of a list for a "did you mean"
+##     message, and the words of a Phrase, how often a part occurs, a Phrase
+##     centered in a field or wrapped to a width, whether it begins or ends with
+##     any of several parts, and a number written with a fixed number of places.
+##     This library works on characters.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Strings job. Pure: no job
+##     here has an effect, so each can be used inside an expression, and none
+##     changes a Phrase it is given (a Phrase cannot be changed). It reads a
+##     character's bytes with Memory.address and Memory.read_byte in
+##     Strings.code and builds one with Runtime.char_text in Strings.from_code,
+##     and uses no other library. User programs may not define a library named
+##     Strings.
+##     tests/strings.bcc checks each job against results worked out by hand and
+##     against an independent implementation, and the jobs for words, counting,
+##     centering, wrapping, and fixed places against Python's str, textwrap, and
+##     format.
+##
+## Settings / parameters:
+##     Strings.pad_zeros(source, width), Strings.initial_capital(source),
+##     Strings.flip_case(source), Strings.backwards(source),
+##     Strings.chars(source) -> Phrase (chars: Series).
+##     Strings.is_digits, is_letters, is_letters_or_digits, is_blank,
+##     is_capitals, is_lowercase, is_name(source) -> Truth.
+##     Strings.cut_first(source, separator) and Strings.cut_last(source,
+##     separator) -> [before, separator, after] (the separator is "" and `after`
+##     empty when it is not found; `before` is the whole Phrase for cut_first
+##     and `after` is for cut_last). Strings.find(source, part, start) -> the
+##     first position at or after `start`, or -1; Strings.find_last(source,
+##     part) -> the last position, or -1.
+##     Strings.trim_chars(source, characters), trim_chars_start, trim_chars_end
+##     -> without those characters at both ends, the left end, or the right end.
+##     Strings.minus_start(source, prefix), Strings.minus_end(source, suffix).
+##     Strings.split_limit(source, separator, limit) and split_limit_end -> at
+##     most limit + 1 pieces (a negative limit means all), cutting at the first
+##     or the last separators.
+##     Strings.exchange_characters(source, from_characters, to_characters) ->
+##     each character of from_characters replaced by the one at the same place
+##     in to_characters;
+##     Strings.delete_characters(source, characters).
+##     Strings.tabs_to_spaces(source, size).
+##     Strings.code(character) -> the Unicode number of a one-character Phrase;
+##     Strings.from_code(number) -> the Phrase of one character.
+##     Strings.with_commas(number) -> a number as Phrase with a comma between
+##     each three digits of its whole part.
+##     Strings.distance(first, second) -> the Levenshtein distance in
+##     characters.
+##     Strings.closest(word, choices) -> the nearest choice with case ignored,
+##     when it is at most a third of the word's length away (rounded up, 1 to
+##     3), else "". Strings.words_of(source) -> the words, split at any run of
+##     space, tab, line feed, and carriage return, none empty.
+##     Strings.count_of(source, part) -> how many times the part occurs without
+##     overlapping (the length plus one for an empty part).
+##     Strings.center(source, width, fill) -> the Phrase in a field of `width`
+##     with the one-character fill round it, the odd one over on the left when
+##     both the margin and the width are odd, as str.center does.
+##     Strings.wrap_at(source, width) -> the words in lines of at most `width`
+##     characters, a longer word on a line of its own and a run of white space
+##     between words made one space (textwrap.wrap keeps it).
+##     Strings.begins_with_any(source, prefixes) and
+##     Strings.finishes_with_any(source, suffixes) -> whether it begins or ends
+##     with any part of a Series. Strings.fixed(number, places) -> the number as
+##     a Phrase with exactly `places` digits after the point (none for 0
+##     places), rounded half to even, so Strings.fixed(2.675, 2) is "2.68" and
+##     Strings.fixed(2.665, 2) is "2.66".
+##
+## Edge cases:
+##     A separator that is empty is the named failure StringsEmptySeparator
+##     (cut_first, cut_last, split_limit, split_limit_end), a negative start in
+##     find is StringsBadIndex, a translation table whose two Phrases are not
+##     the same length is StringsBadTable, a Phrase that is not exactly one
+##     character given to code is StringsBadCharacter, and a number that is not
+##     a Unicode scalar value given to from_code (negative, above 1114111, or
+##     55296 to 57343) is StringsBadCode, a fill that is not one character given
+##     to center is StringsBadFill, a width under 1 given to wrap_at is
+##     StringsBadWidth, and places under 0 given to fixed are StringsBadPlaces.
+##     A number that rounds to zero from below has no sign in fixed (-0.001 with
+##     2 places is 0.00). Positions count characters, as text_at and slice do.
+##     Every is_* job is false for an empty Phrase. In exchange_characters the
+##     later of two equal characters in from_characters wins.
+##
+## Known limitations:
+##     Upper and lower case, and the questions is_letters, is_capitals,
+##     is_lowercase, and is_name ask, are about the ASCII letters only (BCC's
+##     `upper` and `lower` are too): a Phrase of other letters has none.
+##     is_blank is the characters `trim` removes (the space and the controls tab
+##     to carriage return). find_last rescans from every earlier match, so it is
+##     slow on a long Phrase with a short part that occurs very often. A Phrase
+##     is read in characters, so a character made of several code points (a
+##     letter and an accent) is several. distance takes time in proportion to
+##     the product of the two lengths, so closest is for short words and short
+##     lists (names, commands, keys), not for documents. A letter swapped with
+##     its neighbour counts as two edits.
+##
+## Examples:
+##     Strings.pad_zeros("-42", 6)                       -> "-00042"
+##     Strings.cut_first("key=value=more", "=")      -> ["key", "=", "value=more"]
+##     Strings.trim_chars("xxhixx", "x")                  -> "hi"
+##     Strings.split_limit_end("a,b,c", ",", 1)           -> ["a,b", "c"]
+##     Strings.code("A")                             -> 65
+##     Strings.with_commas(1234567.5)                -> "1,234,567.5"
+##     Strings.distance("kitten", "sitting")         -> 3
+##     Strings.closest("bulid", ["build", "test"])   -> "build"
+
+raw mode
+
+library Strings:
+    job chars(source: Phrase):
+        out = []
+
+        walk character through source:
+            add character to out
+
+        give out
+
+    job backwards(source: Phrase):
+        give stitch(back_to_front(Strings.chars(source)), "")
+
+    job code(character: Phrase):
+        provided measure(character) != 1:
+            fail StringsBadCharacter
+
+        base = Memory.address(character) + 8
+        lead = Memory.read_byte(base)
+
+        provided lead < 128:
+            give lead
+
+        provided lead < 224:
+            give (lead - 192) * 64 + (Memory.read_byte(base + 1) - 128)
+
+        provided lead < 240:
+            give (lead - 224) * 4096 + (Memory.read_byte(base + 1) - 128) * 64 + (Memory.read_byte(base + 2) - 128)
+
+        give (lead - 240) * 262144 + (Memory.read_byte(base + 1) - 128) * 4096 + (Memory.read_byte(base + 2) - 128) * 64 + (Memory.read_byte(base + 3) - 128)
+
+    job from_code(number: Whole):
+        provided (number < 0
+                alternatively number > 1114111
+                alternatively (number >= 55296 also number <= 57343)):
+            fail StringsBadCode
+
+        provided number < 128:
+            give Runtime.char_text(number)
+
+        provided number < 2048:
+            give Runtime.char_text(192 + quotient(number,
+                    64)) + Runtime.char_text(128 + number % 64)
+
+        provided number < 65536:
+            give Runtime.char_text(224 + quotient(number,
+                    4096)) + Runtime.char_text(128 + quotient(number,
+                    64) % 64) + Runtime.char_text(128 + number % 64)
+
+        give Runtime.char_text(240 + quotient(number,
+                262144)) + Runtime.char_text(128 + quotient(number,
+                4096) % 64) + Runtime.char_text(128 + quotient(number,
+                64) % 64) + Runtime.char_text(128 + number % 64)
+
+    job is_digits(source: Phrase):
+        provided source == "":
+            give no
+
+        walk character through source:
+            provided lacking (character among "0123456789"):
+                give no
+
+        give yes
+
+    job is_lower_letter(character: Phrase):
+        give character among "abcdefghijklmnopqrstuvwxyz"
+
+    job is_upper_letter(character: Phrase):
+        give character among "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+    job is_letters(source: Phrase):
+        provided source == "":
+            give no
+
+        walk character through source:
+            provided lacking (Strings.is_lower_letter(character) alternatively Strings.is_upper_letter(character)):
+                give no
+
+        give yes
+
+    job is_letters_or_digits(source: Phrase):
+        provided source == "":
+            give no
+
+        walk character through source:
+            provided lacking (Strings.is_lower_letter(character) alternatively Strings.is_upper_letter(character) alternatively character among "0123456789"):
+                give no
+
+        give yes
+
+    job is_blank(source: Phrase):
+        provided source == "":
+            give no
+
+        walk character through source:
+            number = Strings.code(character)
+
+            provided lacking (number == 32 alternatively (number >= 9 also number <= 13)):
+                give no
+
+        give yes
+
+    job is_capitals(source: Phrase):
+        cased = no
+
+        walk character through source:
+            provided Strings.is_lower_letter(character):
+                give no
+
+            provided Strings.is_upper_letter(character):
+                cased = yes
+
+        give cased
+
+    job is_lowercase(source: Phrase):
+        cased = no
+
+        walk character through source:
+            provided Strings.is_upper_letter(character):
+                give no
+
+            provided Strings.is_lower_letter(character):
+                cased = yes
+
+        give cased
+
+    job is_name(source: Phrase):
+        provided source == "":
+            give no
+
+        at = 0
+
+        walk character through source:
+            letter = Strings.is_lower_letter(character) alternatively Strings.is_upper_letter(character) alternatively character == "_"
+
+            provided lacking (letter alternatively (at > 0 also character among "0123456789")):
+                give no
+
+            at = at + 1
+
+        give yes
+
+    job initial_capital(source: Phrase):
+        provided source == "":
+            give ""
+
+        give in_capitals(excerpt(source, 0, 1)) + in_lowercase(excerpt(source, 1, measure(source)))
+
+    job flip_case(source: Phrase):
+        out = []
+
+        walk character through source:
+            provided Strings.is_lower_letter(character):
+                add in_capitals(character) to out
+            otherwise provided Strings.is_upper_letter(character):
+                add in_lowercase(character) to out
+            otherwise:
+                add character to out
+
+        give stitch(out, "")
+
+    job pad_zeros(source: Phrase, width: Whole):
+        size = measure(source)
+
+        provided size >= width:
+            give source
+
+        sign = ""
+        rest = source
+
+        provided (size > 0
+                also (excerpt(source, 0, 1) == "-" alternatively excerpt(source, 0, 1) == "+")):
+            sign = excerpt(source, 0, 1)
+            rest = excerpt(source, 1, size)
+
+        give sign + "0" * (width - size) + rest
+
+    job find(source: Phrase, part: Phrase, start: Whole):
+        provided start < 0:
+            fail StringsBadIndex
+
+        provided start > measure(source):
+            give -1
+
+        found = place_of(excerpt(source, start, measure(source)), part)
+
+        provided found < 0:
+            give -1
+
+        give found + start
+
+    job find_last(source: Phrase, part: Phrase):
+        provided part == "":
+            give measure(source)
+
+        best = -1
+        at = Strings.find(source, part, 0)
+
+        during at >= 0:
+            best = at
+            at = Strings.find(source, part, at + 1)
+
+        give best
+
+    job cut_first(source: Phrase, separator: Phrase):
+        provided separator == "":
+            fail StringsEmptySeparator
+
+        at = place_of(source, separator)
+
+        provided at < 0:
+            give [source, "", ""]
+
+        give [excerpt(source, 0, at), separator,
+                excerpt(source, at + measure(separator), measure(source))]
+
+    job cut_last(source: Phrase, separator: Phrase):
+        provided separator == "":
+            fail StringsEmptySeparator
+
+        at = Strings.find_last(source, separator)
+
+        provided at < 0:
+            give ["", "", source]
+
+        give [excerpt(source, 0, at), separator,
+                excerpt(source, at + measure(separator), measure(source))]
+
+    job trim_chars_start(source: Phrase, characters: Phrase):
+        start = 0
+        size = measure(source)
+
+        during start < size also phrase_at(source, start) among characters:
+            start = start + 1
+
+        give excerpt(source, start, size)
+
+    job trim_chars_end(source: Phrase, characters: Phrase):
+        stop = measure(source)
+
+        during stop > 0 also phrase_at(source, stop - 1) among characters:
+            stop = stop - 1
+
+        give excerpt(source, 0, stop)
+
+    job trim_chars(source: Phrase, characters: Phrase):
+        give Strings.trim_chars_end(Strings.trim_chars_start(source, characters), characters)
+
+    job minus_start(source: Phrase, prefix: Phrase):
+        provided prefix != "" also begins_with(source, prefix):
+            give excerpt(source, measure(prefix), measure(source))
+
+        give source
+
+    job minus_end(source: Phrase, suffix: Phrase):
+        provided suffix != "" also finishes_with(source, suffix):
+            give excerpt(source, 0, measure(source) - measure(suffix))
+
+        give source
+
+    job split_limit(source: Phrase, separator: Phrase, limit: Whole):
+        provided separator == "":
+            fail StringsEmptySeparator
+
+        pieces = cut_at(source, separator)
+        size = measure(pieces)
+
+        provided limit < 0 alternatively limit >= size - 1:
+            give pieces
+
+        give excerpt(pieces, 0, limit) + [stitch(excerpt(pieces, limit, size), separator)]
+
+    job split_limit_end(source: Phrase, separator: Phrase, limit: Whole):
+        provided separator == "":
+            fail StringsEmptySeparator
+
+        pieces = cut_at(source, separator)
+        size = measure(pieces)
+
+        provided limit < 0 alternatively limit >= size - 1:
+            give pieces
+
+        give [stitch(excerpt(pieces, 0, size - limit), separator)] + excerpt(pieces, size - limit,
+                size)
+
+    job exchange_characters(source: Phrase, from_characters: Phrase, to_characters: Phrase):
+        provided measure(from_characters) != measure(to_characters):
+            fail StringsBadTable
+
+        out = []
+
+        walk character through source:
+            at = Strings.find_last(from_characters, character)
+
+            provided at >= 0:
+                add phrase_at(to_characters, at) to out
+            otherwise:
+                add character to out
+
+        give stitch(out, "")
+
+    job delete_characters(source: Phrase, characters: Phrase):
+        out = []
+
+        walk character through source:
+            provided lacking (character among characters):
+                add character to out
+
+        give stitch(out, "")
+
+    job tabs_to_spaces(source: Phrase, size: Whole):
+        out = []
+        column = 0
+
+        walk character through source:
+            provided character == "\t":
+                provided size > 0:
+                    gap = size - column % size
+                    add " " * gap to out
+                    column = column + gap
+            otherwise:
+                add character to out
+
+                provided character == "\n" alternatively character == "\r":
+                    column = 0
+                otherwise:
+                    column = column + 1
+
+        give stitch(out, "")
+
+    job with_commas(number: Mixed):
+        written = to_phrase(number)
+        sign = ""
+
+        provided begins_with(written, "-"):
+            sign = "-"
+            written = excerpt(written, 1, measure(written))
+
+        whole = written
+        fraction = ""
+        dot = place_of(written, ".")
+
+        provided dot >= 0:
+            whole = excerpt(written, 0, dot)
+            fraction = excerpt(written, dot, measure(written))
+
+        out = ""
+        size = measure(whole)
+        position = 0
+
+        walk digit through whole:
+            provided position > 0 also (size - position) % 3 == 0:
+                out = out + ","
+
+            out = out + digit
+            position = position + 1
+
+        give sign + out + fraction
+
+    job distance(first: Phrase, second: Phrase):
+        # the fewest one-character insertions, deletions, and substitutions that
+        # turn `first` into `second` (the Levenshtein distance), counted in
+        # characters as measure counts them, and with case counted: "A" and "a"
+        # are one apart. Two rows of the table are kept, so the memory used
+        # grows with the length of `second` alone
+        across = Strings.chars(second)
+        previous = [0]
+
+        walk column through counting(1, measure(across) + 1):
+            add column to previous
+
+        row_number = 0
+
+        walk letter through Strings.chars(first):
+            row_number = row_number + 1
+            current = [row_number]
+            column = 0
+
+            walk other through across:
+                column = column + 1
+                cost = 1
+
+                provided letter == other:
+                    cost = 0
+
+                best = least(previous[column] + 1, current[column - 1] + 1)
+                best = least(best, previous[column - 1] + cost)
+                add best to current
+
+            previous = current
+
+        give previous[measure(across)]
+
+    job closest(word: Phrase, choices: Series):
+        # the choice nearest to `word` by Strings.distance with case ignored,
+        # when it is near enough to be what was meant: no more edits than a
+        # third of the word's length, rounded up, and never more than 3. The
+        # first of two equally near choices wins; "" when none is near enough.
+        # What a message offers as "did you mean"
+        provided clear_edges(word) == "":
+            give ""
+
+        limit = least(3, greatest(1, quotient(measure(word) + 2, 3)))
+        wanted = in_lowercase(word)
+        found = ""
+        nearest = limit + 1
+
+        walk choice through choices:
+            offered = to_phrase(choice)
+            gap = Strings.distance(wanted, in_lowercase(offered))
+
+            provided gap < nearest:
+                nearest = gap
+                found = offered
+
+        give found
+
+    job is_space_character(character: Phrase):
+        give character == " " alternatively character == "\t" alternatively character == "\n" alternatively character == "\r"
+
+    job words_of(source: Phrase):
+        found = []
+        pieces = []
+
+        walk character through source:
+            provided Strings.is_space_character(character):
+                provided measure(pieces) > 0:
+                    add stitch(pieces, "") to found
+                    pieces = []
+            otherwise:
+                add character to pieces
+
+        provided measure(pieces) > 0:
+            add stitch(pieces, "") to found
+
+        give found
+
+    job count_of(source: Phrase, part: Phrase):
+        provided part == "":
+            give measure(source) + 1
+
+        give measure(cut_at(source, part)) - 1
+
+    job center(source: Phrase, width: Whole, fill: Phrase):
+        provided measure(fill) != 1:
+            fail StringsBadFill
+
+        margin = width - measure(source)
+
+        provided margin <= 0:
+            give source
+
+        left = quotient(margin, 2) + (margin % 2) * (width % 2)
+        give copies(fill, left) + source + copies(fill, margin - left)
+
+    job wrap_at(source: Phrase, width: Whole):
+        provided width < 1:
+            fail StringsBadWidth
+
+        found = []
+        line = ""
+
+        walk word through Strings.words_of(source):
+            provided line == "":
+                line = word
+            otherwise provided measure(line) + 1 + measure(word) <= width:
+                line = line + " " + word
+            otherwise:
+                add line to found
+                line = word
+
+        provided line != "":
+            add line to found
+
+        give found
+
+    job begins_with_any(source: Phrase, prefixes: Series):
+        walk prefix through prefixes:
+            provided begins_with(source, prefix):
+                give yes
+
+        give no
+
+    job finishes_with_any(source: Phrase, suffixes: Series):
+        walk suffix through suffixes:
+            provided finishes_with(source, suffix):
+                give yes
+
+        give no
+
+    job fixed(number, places: Whole):
+        provided places < 0:
+            fail StringsBadPlaces
+
+        pieces = cut_at(to_phrase(nearest(number, places)), ".")
+        fraction = ""
+
+        provided measure(pieces) > 1:
+            fraction = pieces[1]
+
+        provided places == 0:
+            give pieces[0]
+
+        give pieces[0] + "." + fill_back(fraction, places, "0")

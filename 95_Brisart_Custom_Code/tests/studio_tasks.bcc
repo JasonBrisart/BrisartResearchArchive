@@ -1,0 +1,331 @@
+## Purpose:
+##     Tests, written in BCC, for the parts of BCC Studio that touch the
+##     machine, and the summaries that end a Check, Build, Export, or Audit
+##     (Tasks.summary, Tasks.audit_summary): the command lines each action
+##     starts (check, run, build, test, format, lint, audit, with a name that
+##     needs quoting and an unknown action), the text of the status line,
+##     starting the compiler alongside this program and reading what it printed
+##     after it has ended, what a run is given (its arguments added as written,
+##     the input file beside the program or the one chosen, the stop file), a
+##     second command writing the file the first one wrote, asking about a
+##     handle that is not running, ending nothing, scanning a folder for the
+##     files to edit (including the folders that are skipped), and searching the
+##     files of a project for a line.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\studio_tasks.bcc
+##     build\studio_tasks-tests.exe`; `bcc verify` does that for every
+##     tests\*.bcc file and sets BCC_COMPILER, which the process test uses to
+##     start the real compiler with `version`. Files it makes are under
+##     build/studio-tasks-test and are removed at the start of the next run.
+##     It calls Tasks, Project, and Search jobs.
+##
+## Settings / parameters:
+##     No settings. The process test records one passing check and does nothing
+##     when BCC_COMPILER is not set (the test run by hand).
+##
+## Edge cases:
+##     The command is waited for with a timeout, not polled in a loop, so the
+##     test cannot hang or run out of loop iterations; `Tasks.running` is
+##     checked only on a handle that has ended (-1 and a finished process),
+##     where the answer does not depend on timing.
+##
+## Known limitations:
+##     Stopping a command that is still running is not tested here, because it
+##     would need a program that is certain to be still running;
+##     tests/studio.bcc does it with a program that never ends
+##     (tests/fixtures/heartbeat.bcc), and the code path of a build or a check
+##     is Runtime.finish_command with a timeout of 0, which
+##     tests/gui_messages.bcc exercises.
+##
+## Examples:
+##     bcc.exe test tests\studio_tasks.bcc build\studio_tasks-tests.exe
+
+raw mode
+needs "../tools/studio/search.bcc"
+needs "../tools/studio/project.bcc"
+needs "../tools/studio/tasks.bcc"
+
+test "each action is one or more of the compiler's own commands":
+    claim Tasks.steps("bcc.exe", "check", "a.bcc") == ["bcc.exe check a.bcc"] as check
+    claim Tasks.steps("bcc.exe", "run", "tests/hello.bcc") == ["bcc.exe run tests/hello.bcc"] as run
+    claim Tasks.steps("bcc.exe", "fmt", "a.bcc") == ["bcc.exe fmt a.bcc"] as format
+    claim Tasks.steps("bcc.exe", "lint", "a.bcc") == ["bcc.exe lint a.bcc"] as lint
+    claim Tasks.steps("bcc.exe", "audit", "a.bcc") == ["bcc.exe audit a.bcc"] as audit
+
+    claim Tasks.steps("bcc.exe", "build",
+            "tests/hello.bcc") == ["bcc.exe build tests/hello.bcc tests/hello.exe"] as build_names_its_executable_beside_the_source
+
+    claim (Tasks.steps("bcc.exe", "build", "prog") == ["bcc.exe build prog prog.exe"]
+    ) as and_a_name_with_no_extension_gets_one
+
+    claim Tasks.steps("bcc.exe", "test",
+            "a.bcc") == ["bcc.exe test a.bcc build/studio-task-tests.exe",
+            "build/studio-task-tests.exe"] as test_builds_the_tests_and_then_runs_them
+
+    claim Tasks.steps("C:/Program Files/bcc.exe", "run",
+            "my program.bcc") == ["\"C:/Program Files/bcc.exe\" run \"my program.bcc\""] as a_space_in_the_compiler_or_the_file_is_quoted
+
+    claim (Tasks.steps("bcc.exe", "buildall", ".") == ["bcc.exe buildall ."]
+    ) as build_all_is_buildall_of_a_folder
+
+    claim (Tasks.steps("bcc.exe", "buildall", "my project") == ["bcc.exe buildall \"my project\""]
+    ) as and_a_folder_with_a_space_is_quoted
+
+    claim Tasks.steps("bcc.exe", "nonesuch", "a.bcc") == [] as an_unknown_action_is_no_command
+
+test "a run is given its arguments, its input, and a way to be stopped":
+    claim (Tasks.plan("bcc.exe", "run", "a.bcc", "") == ["bcc.exe run a.bcc"]
+    ) as a_run_with_no_arguments_is_the_plain_run
+
+    claim (Tasks.plan("bcc.exe", "run", "a.bcc", "   ") == ["bcc.exe run a.bcc"]
+    ) as and_so_are_blank_arguments
+
+    claim Tasks.plan("bcc.exe", "run", "a.bcc",
+            "one \"two words\" 3") == ["bcc.exe run a.bcc one \"two words\" 3"] as arguments_are_added_as_they_were_written
+
+    claim (Tasks.plan("bcc.exe", "run", "a.bcc", "  x  ") == ["bcc.exe run a.bcc x"]
+    ) as and_trimmed_at_the_ends
+
+    claim (Tasks.plan("bcc.exe", "check", "a.bcc", "x") == ["bcc.exe check a.bcc"]
+            also Tasks.plan("bcc.exe", "build", "a.bcc", "x") == ["bcc.exe build a.bcc a.exe"]
+    ) as only_a_run_takes_arguments
+
+    claim (Tasks.plan("bcc.exe", "test", "a.bcc", "x") == Tasks.steps("bcc.exe", "test", "a.bcc")
+    ) as and_a_test_is_its_two_steps
+
+    claim (Tasks.plan("bcc.exe", "buildall", ".", "x") == ["bcc.exe buildall ."]
+    ) as and_so_is_build_all_with_no_arguments
+
+    claim (Tasks.plan("bcc.exe", "nonesuch", "a.bcc", "x") == []
+    ) as an_unknown_action_is_still_no_command
+
+    claim (begins_with(Tasks.stop_name(), "build/studio-stop-")
+            also finishes_with(Tasks.stop_name(), ".txt")
+            also measure(Tasks.stop_name()) == measure("build/studio-stop-") + 8 + measure(".txt")
+    ) as a_stop_file_is_named_in_build_with_eight_digits
+
+    claim Tasks.stop_name() != Tasks.stop_name() as and_no_two_names_are_the_same
+    call Files.exists("build/studio-tasks-test") as there
+
+    provided there:
+        discard "build/studio-tasks-test"
+
+    deposit "Ada\n" to "build/studio-tasks-test/ask.input"
+    deposit "x\n" to "build/studio-tasks-test/ask.bcc"
+    call Tasks.input_for("build/studio-tasks-test/ask.bcc", "") as beside_it
+
+    claim (beside_it == "build/studio-tasks-test/ask.input"
+    ) as the_file_beside_the_program_is_its_input
+
+    call Tasks.input_for("build/studio-tasks-test/none.bcc", "") as none_beside_it
+    claim none_beside_it == "" as no_file_beside_it_is_no_input
+    call Tasks.input_for("build/studio-tasks-test/ask.bcc", "other.txt") as chosen
+    call Tasks.input_for("build/studio-tasks-test/ask.bcc", "  other.txt ") as chosen_with_spaces
+
+    claim (chosen == "other.txt"
+            also chosen_with_spaces == "other.txt") as a_chosen_file_wins_and_is_trimmed
+
+    call Tasks.input_for("build/studio-tasks-test/ask", "") as without_extension
+
+    claim (without_extension == "build/studio-tasks-test/ask.input"
+    ) as a_program_with_no_extension_has_one_too
+
+    call Tasks.stop_program(-1, "build/studio-tasks-test/none.txt") as nothing_to_stop
+    claim nothing_to_stop == -1 as stopping_no_program_answers_minus_one
+    claim Tasks.typed_file() == "build/studio-input.txt" as the_typed_input_has_one_file
+    call Tasks.keep_typed("one\ntwo") as named
+    retrieve Tasks.typed_file() as without_break
+
+    claim (named == Tasks.typed_file()
+            also without_break == "one\ntwo\n") as typed_text_gets_a_last_line_break
+
+    call Tasks.keep_typed("one\n") as again
+    retrieve Tasks.typed_file() as with_break
+    claim with_break == "one\n" as and_one_that_has_it_keeps_just_one
+
+test "a second command can write the file the first one wrote":
+    call Runtime.env("BCC_COMPILER") as compiler
+
+    provided compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Tasks.begin(Runtime.quote_argument(compiler) + " version") as first
+        claim first >= 0 as the_first_starts
+        call Runtime.finish_command(first, 20000) as first_code
+        call Tasks.begin(Runtime.quote_argument(compiler) + " version") as second
+        claim second >= 0 as and_the_second_starts_into_the_same_output_file
+        call Runtime.finish_command(second, 20000) as second_code
+        claim first_code == 0 also second_code == 0 as and_both_end_well
+        call Tasks.output() as printed
+        claim measure(printed) > 0 as the_file_holds_the_second_ones_output
+
+test "the status line says how a command ended":
+    claim (Tasks.verdict("check", 0) == "check: exit 0"
+            also Tasks.verdict("run", 3) == "run: exit 3") as the_exit_code
+
+    claim Tasks.verdict("test", -2) == "test: stopped" as a_command_that_was_ended
+
+    claim (Tasks.verdict("build", -1) == "build: could not be started"
+    ) as a_command_that_could_not_be_started
+
+    claim (Tasks.verdict("buildall", 0) == "Build all: exit 0"
+            also Tasks.verdict("buildall", 1) == "Build all: exit 1"
+    ) as Build_all_is_called_by_its_name
+
+    claim (Tasks.verdict("buildall", -2) == "Build all: stopped"
+            also Tasks.verdict("buildall", -1) == "Build all: could not be started"
+    ) as and_stopped_or_not_started
+
+    claim (Tasks.label("buildall") == "Build all"
+            also Tasks.label("check") == "check") as only_build_all_has_a_name_of_its_own
+
+    claim Tasks.output_file() == "build/studio-task.out" as the_output_file
+
+test "a command runs alongside, is read when it has ended, and nothing is running before it starts":
+    call Runtime.env("BCC_COMPILER") as compiler
+
+    provided compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Runtime.remove_tree(Tasks.output_file()) as removed
+        call Tasks.begin(Runtime.quote_argument(compiler) + " version") as handle
+        claim handle >= 0 as the_compiler_started
+        call Runtime.finish_command(handle, 20000) as code
+        claim code == 0 as and_ended_with_exit_0
+        call Tasks.running(handle) as still
+        claim lacking still as a_finished_command_is_not_running
+        call Tasks.output() as printed
+        claim measure(printed) > 0 as what_it_printed_can_be_read
+
+    call Tasks.running(-1) as never_started
+    claim lacking never_started as a_handle_that_never_started_is_not_running
+    call Tasks.stop(-1) as nothing_to_end
+    claim nothing_to_end == -1 as ending_nothing_answers_minus_one
+    call Tasks.begin("build/no-such-program-for-studio.exe") as missing
+    claim missing == -1 as a_command_that_cannot_start_gives_minus_one
+
+test "the files to edit are found, and the folders that are not source are skipped":
+    call Files.exists("build/studio-tasks-test") as there
+
+    provided there:
+        discard "build/studio-tasks-test"
+
+    deposit "x\n" to "build/studio-tasks-test/a.bcc"
+    deposit "x\n" to "build/studio-tasks-test/notes.txt"
+    deposit "x\n" to "build/studio-tasks-test/sub/b.bcc"
+    deposit "x\n" to "build/studio-tasks-test/sub/deep/c.bccv"
+    deposit "x\n" to "build/studio-tasks-test/build/skipped.bcc"
+    deposit "x\n" to "build/studio-tasks-test/seed/skipped.bcc"
+    call Project.scan("build/studio-tasks-test/", [], 0) as found
+
+    claim in_order(found) == ["build/studio-tasks-test/a.bcc", "build/studio-tasks-test/sub/b.bcc",
+            "build/studio-tasks-test/sub/deep/c.bccv"] as only_files_to_edit_in_folders_that_are_source
+
+    call Project.scan("build/studio-tasks-test/nowhere/", [], 0) as nothing
+    claim nothing == [] as a_folder_that_is_not_there_has_no_files
+
+test "the files of the project can be searched":
+    call Files.exists("build/studio-tasks-test") as there
+
+    provided there:
+        discard "build/studio-tasks-test"
+
+    deposit "give 1\nshow x\r\nGive 2\n" to "build/studio-tasks-test/a.bcc"
+    deposit "  give 3\n" to "build/studio-tasks-test/b.bcc"
+
+    paths = ["build/studio-tasks-test/a.bcc", "build/studio-tasks-test/b.bcc",
+            "build/studio-tasks-test/missing.bcc"]
+
+    call Search.in_files(paths, "give", yes, 100) as exact
+
+    claim (measure(exact) == 2
+            also exact[0].path == "build/studio-tasks-test/a.bcc"
+            also exact[0].row == 0
+            also exact[1].text == "give 3"
+    ) as lines_with_the_text_are_listed_trimmed_and_missing_files_skipped
+
+    call Search.in_files(paths, "give", no, 100) as folded
+
+    claim (measure(folded) == 3
+            also folded[1].row == 2
+            also folded[1].text == "Give 2"
+    ) as ignoring_case_finds_the_other_line_even_after_a_carriage_return_line
+
+    call Search.in_files(paths, "give", no, 2) as limited
+    claim measure(limited) == 2 as the_list_stops_at_the_limit
+    call Search.in_files(paths, "", yes, 100) as empty
+    claim empty == [] as an_empty_needle_finds_nothing
+    discard "build/studio-tasks-test"
+
+test "a Check, Build, or Export ends with a summary of what happened":
+    built = Tasks.summary("build", "calculator.bcc", 0, 0)
+
+    claim (built == ["Build succeeded", "  Program   calculator.bcc",
+            "  Target    Windows on ARM64 (a PE32+ executable)", "  Output    calculator.exe",
+            "  Warden    passed (the warden checks every compile)"]) as a_build_that_worked
+
+    failed = Tasks.summary("build", "calculator.bcc", 1, 2)
+
+    claim (failed == ["Build failed", "  Program   calculator.bcc",
+            "  Problems  2, listed in the Problems tab; a click on one goes to its line"]
+    ) as a_build_that_failed_says_how_many_problems_and_where
+
+    claim (Tasks.summary("check", "a.bcc", 1,
+            0)[2] == "  Problems  none with a line to go to: the output above says what went wrong"
+    ) as a_failure_with_no_line_points_at_the_output
+
+    claim (Tasks.summary("check", "a.bcc", 0, 0) == ["Check passed", "  Program   a.bcc",
+            "  Warden    passed (the warden checks every compile)"]) as a_check_writes_no_file
+
+    claim (Tasks.summary("export", "app/run.bcc", 0, 0)[3] == "  Output    build/export/app/app.exe"
+    ) as an_export_names_the_folder_it_wrote
+
+    claim (Tasks.summary("run", "a.bcc", 0, 0) == []
+            also Tasks.summary("build", "a.bcc", -2, 0) == []
+            also Tasks.summary("build", "a.bcc", -1, 0) == []
+    ) as nothing_for_a_run_or_a_command_that_was_stopped_or_not_started
+
+test "an Audit ends with what the program may touch, in the warden's own words":
+    printed = "AUDIT a.bcc\njob start\n  effects: console.write\nAUTHORITIES console.write\nASKS asks nothing\nIMPACT runs: none\nIMPACT internet: none: BCC has no network, so a program it builds cannot need the internet\n"
+    rows = Tasks.audit_summary("a.bcc", 0, printed, 0)
+
+    claim (rows == ["What the program may touch", "  Program   a.bcc", "  Asks      asks nothing",
+            "  Runs      none",
+            "  Internet  none: BCC has no network, so a program it builds cannot need the internet",
+            "  Warden    refuses the program if it reaches anything its needs lines do not ask for"]
+    ) as each_impact_row_and_the_asks_row_in_order
+
+    claim (Tasks.audit_summary("a.bcc", 1, "a.bcc: line 2: unknown name x\n", 1) == ["Audit failed",
+            "  Program   a.bcc",
+            "  Problems  1, listed in the Problems tab; a click on one goes to its line"]
+    ) as an_audit_that_failed_says_how_many_problems
+
+    claim Tasks.audit_summary("a.bcc", -2, "", 0) == [] as nothing_for_an_audit_that_was_stopped
+
+test "Run starts the program a file belongs to: the file itself when it is one, else the run.bcc beside it":
+    claim (Tasks.is_program("# notes first\njob start():\n    give 0\n")
+            also Tasks.is_program("needs \"shop.bcc\"\r\njob start():\r\n    give 0\r\n")
+    ) as a_file_whose_first_job_is_start_is_a_program
+
+    claim (Tasks.is_program("library Shop:\n    job start():\n        give 0\n")
+    ) as and_so_is_a_library_whose_first_job_is_start
+
+    claim (lacking Tasks.is_program("library Shop:\n    job total():\n        give 0\n")
+            also lacking Tasks.is_program("job helper():\n    give 1\n\njob start():\n    give 0\n")
+            also lacking Tasks.is_program("")
+    ) as a_library_of_helpers_or_a_file_that_begins_with_another_job_is_not
+
+    claim (Tasks.run_target("app/run.bcc", "job start():\n    give 0\n", yes) == "app/run.bcc"
+            also Tasks.run_target("app/main.bcc", "job start():\n    give 0\n",
+                    yes) == "app/main.bcc"
+    ) as a_program_runs_itself
+
+    claim (Tasks.run_target("app/shop.bcc", "library Shop:\n    job total():\n        give 0\n",
+            yes) == "app/run.bcc"
+            also Tasks.run_target("shop.bcc", "library Shop:\n", yes) == "run.bcc"
+    ) as a_library_runs_the_run_bcc_of_its_folder
+
+    claim (Tasks.run_target("app/shop.bcc", "library Shop:\n", no) == "app/shop.bcc"
+            also Tasks.run_target("app/RUN.bcc", "library Shop:\n", yes) == "app/RUN.bcc"
+    ) as with_no_run_bcc_or_when_it_is_the_run_bcc_the_file_itself_is_run_and_the_compiler_says_why

@@ -1,0 +1,694 @@
+## Purpose:
+##     AArch64 instruction encoding for the Windows ARM64 compiler, plus the two
+##     platform jobs that are still written as machine code because they are the
+##     operating-system boundary itself:
+##     `write` (WriteFile on a console handle) and `exit` (ExitProcess).
+##     Everything above that boundary (values, Phrase, Series, Cards, Mixed
+##     values, rendering, result lines, error messages) is BCC in runtime/*.bcc.
+##     This file is the whole of the compiler's knowledge of the machine:
+##     compiler/codegen.bcc calls these jobs by their meaning (push a value, add
+##     the operands, jump if zero) and never writes an instruction,, so another
+##     machine is another file with the same jobs and the same names (the
+##     register contract below says what each job may assume).
+##
+## Communication / relationships:
+##     compiler/codegen.bcc calls these jobs; compiler/pe.bcc supplies the RVAs
+##     of import slots, Phrase literals, and the .bss data that ADRP-relative
+##     instructions refer to (and writes Machine 0xAA64 into the image);
+##     compiler/bytes.bcc turns each 32-bit instruction into four bytes.
+##     Register contract shared with codegen: X0 holds the value just evaluated
+##     and a job's result, X1 the right operand of a binary operation, X2 the
+##     remainder after a division, X16 and X17 are scratch inside one job, X19
+##     holds the stack pointer across a call into Windows, X27 and X28 hold the
+##     standard error and standard output handles for the whole run
+##     (callee-saved, so imported functions preserve them), X29 addresses the
+##     frame, X30 is the link register. X18 is never used (the operating system
+##     owns it).
+##
+## Settings / parameters:
+##     Every instruction is 4 bytes. The stack pointer is always a multiple of
+##     16, so every push is 16 bytes (an argument, an expression temporary, and
+##     each word of a handler record take one slot) and a frame is a multiple of
+##     16. A job's frame is:
+##     the saved frame pointer and link register at [X29], locals at [X29 - 8],
+##     [X29 - 16], ..., and the arguments the caller pushed above, the last one
+##     at [X29 + 16] (Arm64.argument_slot).
+##     Every branch and call uses the 26-bit form, and a conditional jump is a
+##     two-instruction pair (a short branch over an unconditional one), so no
+##     instruction size depends on a distance and the image needs no
+##     relocations. A conditional jump tests the flags (jump_if_zero after
+##     test_value, jump_if_overflow after add_operands, subtract_operands, or
+##     negate_value, jump_if_multiply_overflow after multiply_operands,
+##     jump_if_greater after compare_slot), the way flags are tested on any
+##     machine. write takes X0 = handle, X1 = address, X2 = byte count;
+##     exit takes X0 = exit code.
+##     The fixed bits of each instruction are written in decimal (BCC has no
+##     hexadecimal literal):
+##     335544320 = 0x14000000;
+##     704644064 = 0x2A0003E0; 956301312 = 0x39000000; 960495616 = 0x39400000;
+##     1392516096 = 0x53001C00;
+##     1392524288 = 0x53003C00; 1409286208 = 0x54000040; 2315255808 =
+##     0x8A000000; 2332033024 = 0x8B000000; 2334154752 = 0x8B206000; 2415919104
+##     = 0x90000000; 2432696320 = 0x91000000;
+##     2457862144 = 0x92800000; 2483027968 = 0x94000000; 2594113504 =
+##     0x9A9F07E0; 2596277248 = 0x9AC00C00; 2596282368 = 0x9AC02000; 2596283392
+##     = 0x9AC02400; 2600500224 = 0x9B007C00;
+##     2600501248 = 0x9B008000; 2604694528 = 0x9B407C00; 2831252477 =
+##     0xA8C17BFD; 2835349504 = 0xA9000000; 2847898621 = 0xA9BF7BFD; 2852126720
+##     = 0xAA000000; 2852127712 = 0xAA0003E0;
+##     2868903936 = 0xAB000000; 2969567232 = 0xB1000000; 3103784960 =
+##     0xB9000000; 3107979264 = 0xB9400000; 3388997632 = 0xCA000000; 3405774848
+##     = 0xCB000000;
+##     3506438144 = 0xD1000000; 3531603968 = 0xD2800000; 3558866944 =
+##     0xD4200000; 3592356352 = 0xD61F0200; 3594453504 = 0xD63F0200; 3596551104
+##     = 0xD65F03C0; 3942645760 = 0xEB000000;
+##     3942646752 = 0xEB0003E0; 3951098911 = 0xEB80FC1F; 4043309056 =
+##     0xF1000000; 4068474880 = 0xF2800000; 4160749568 = 0xF8000000; 4162785248
+##     = 0xF81F0FE0; 4162785264 = 0xF81F0FF0;
+##     4164943872 = 0xF8400000; 4165011424 = 0xF84107E0; 4165011425 =
+##     0xF84107E1; 4167071744 = 0xF8607800; 4177526784 = 0xF9000000; 4177527807
+##     = 0xF90003FF; 4181721088 = 0xF9400000; 4181722096 = 0xF94003F0;
+##     4181724144 = 0xF9400BF0; 4181725168 = 0xF9400FF0.
+##
+## Edge cases:
+##     call_windows was checked once, outside the BCC folder, against the
+##     Windows ARM64 calling convention by running its instructions on a model
+##     of the machine, for every argument count from 0 to 12: arguments 1 to 8
+##     in X0 to X7, arguments 9 and up at SP, SP + 8, and so on, the stack
+##     pointer a multiple of 16 at the call, and the stack as it was when the
+##     arguments were pushed once the call returns (the model decodes from the
+##     Arm Architecture Reference Manual, not from this file);
+##     tests/compiler.bcc holds the instructions for two and for ten arguments,
+##     so a change to them is seen. That check ran on a model; the instructions
+##     themselves run on Windows on ARM64 every time BCC runs, since the
+##     compiler is made of them and every bcc verify requires it to rebuild
+##     itself to the same bytes. On 2026-12-10 every instruction
+##     tests/compiler.bcc expects was decoded again, outside the BCC folder, by
+##     a decoder written from the field layouts of the Arm Architecture
+##     Reference Manual, and each is the instruction its comment here names.
+##     Both platform jobs may be reached from any depth of expression evaluation
+##     (error paths jump into runtime jobs with values still pushed) because the
+##     stack pointer is always aligned. A PC-relative operand (ADRP and ADD, or
+##     ADRP and LDR) is relative to the page of the instruction, so it needs the
+##     instruction's own RVA. A local slot is reached with one instruction when
+##     its displacement fits (-256..255, or a multiple of 8 up to 32760) and
+##     with an address computed in X17 otherwise.
+##
+## Known limitations:
+##     Only the instructions the compiled language needs are encoded; Phrase,
+##     Series, Card, and Mixed work is calls into the runtime.
+##     There is no register allocation: expressions use a push/pop stack
+##     discipline. A call into Windows passes at most 12 arguments. A frame over
+##     4080 bytes is lowered in steps of 4080, two instructions each, where a
+##     loop would be shorter; no job of BCC has a frame anywhere near that size.
+##
+## Examples:
+##     Arm64.return_value()       -> the instructions mov sp, x29 ; ldp x29, x30, [sp], #16 ; ret
+##     Arm64.jump(100, 0)         -> [25, 0, 0, 20]       b #100 from offset 0
+
+needs "bytes.bcc"
+
+library Arm64:
+    # ---------- encoding ----------
+    job word(value: Whole):
+        give Bytes.le(value, 4)
+
+    job wrap(value: Whole, bits: Whole):
+        # a signed value as an unsigned field of `bits` bits
+        provided value < 0:
+            give value + raised(2, bits)
+
+        give value
+
+    job offset_words(target: Whole, at: Whole, bits: Whole):
+        # the signed distance in instructions from `at` to `target`, as an
+        # unsigned field
+        give Arm64.wrap(quotient(target - at, 4), bits)
+
+    job sized(value: Whole, shift: Whole):
+        # value * 2^shift
+        give value * raised(2, shift)
+
+    job register_form(base: Whole, rm: Whole, rn: Whole, rd: Whole):
+        give Arm64.word(base + rm * 65536 + rn * 32 + rd)
+
+    job immediate_form(base: Whole, immediate: Whole, rn: Whole, rd: Whole):
+        give Arm64.word(base + immediate * 1024 + rn * 32 + rd)
+
+    job constant(register: Whole, value: Whole):
+        # the shortest MOVZ/MOVN and MOVK sequence that makes `value` (a 64-bit
+        # two's complement pattern in four 16-bit chunks)
+        bytes = Bytes.le(value, 8)
+        chunks = []
+
+        walk position through counting(0, 4):
+            add bytes[2 * position] + 256 * bytes[2 * position + 1] to chunks
+
+        zeros = tally_of(chunks, 0)
+        ones = tally_of(chunks, 65535)
+        fill = 0
+
+        provided ones > zeros:
+            fill = 65535
+
+        first = 0
+        found = no
+
+        walk position through counting(0, 4):
+            provided lacking found also chunks[position] != fill:
+                first = position
+                found = yes
+
+        out = []
+
+        provided fill == 65535:
+            out = Arm64.word(2457862144 + Arm64.sized(first,
+                    21) + (65535 - chunks[first]) * 32 + register)
+        otherwise:
+            out = Arm64.word(3531603968 + Arm64.sized(first, 21) + chunks[first] * 32 + register)
+
+        walk position through counting(0, 4):
+            provided position != first also chunks[position] != fill:
+                out = out + Arm64.word(4068474880 + Arm64.sized(position,
+                        21) + chunks[position] * 32 + register)
+
+        give out
+
+    job move(rd: Whole, rm: Whole):
+        # mov rd, rm
+        give Arm64.register_form(2852127712, rm, 0, rd)
+
+    job stack_pointer_to(rd: Whole):
+        # mov rd, sp
+        give Arm64.immediate_form(2432696320, 0, 31, rd)
+
+    job to_stack_pointer(rn: Whole):
+        # mov sp, rn
+        give Arm64.immediate_form(2432696320, 0, rn, 31)
+
+    job add_small(rd: Whole, rn: Whole, amount: Whole):
+        # add rd, rn, #amount (0..4095); rd or rn may be 31, which is the stack
+        # pointer
+        give Arm64.immediate_form(2432696320, amount, rn, rd)
+
+    job subtract_small(rd: Whole, rn: Whole, amount: Whole):
+        give Arm64.immediate_form(3506438144, amount, rn, rd)
+
+    job adjust_stack(amount: Whole):
+        # sub sp, sp, #amount (a multiple of 16); a negative amount adds. Over
+        # 4080 bytes the stack pointer goes down 4080 at a time and each step
+        # stores zero at the new top (str xzr, [sp]), so no page of the stack is
+        # passed over: Windows commits a thread's stack one guard page at a
+        # time, and a frame that reached past the guard page would end the
+        # program with an access violation
+        provided amount == 0:
+            give []
+
+        provided amount < 0:
+            give Arm64.release_stack(0 - amount)
+
+        out = []
+        left = amount
+
+        during left > 4080:
+            out = out + Arm64.subtract_small(31, 31, 4080) + Arm64.word(4177527807)
+            left = left - 4080
+
+        give out + Arm64.subtract_small(31, 31, left)
+
+    job release_stack(amount: Whole):
+        # add sp, sp, #amount
+        provided amount == 0:
+            give []
+
+        provided amount <= 4095:
+            give Arm64.add_small(31, 31, amount)
+
+        give Arm64.constant(16, amount) + Arm64.register_form(2334154752, 16, 31, 31)
+
+    # ---------- addresses ----------
+    job page_distance(target_rva: Whole, at_rva: Whole):
+        give quotient((target_rva - target_rva % 4096) - (at_rva - at_rva % 4096), 4096)
+
+    job adrp(register: Whole, target_rva: Whole, at_rva: Whole):
+        field = Arm64.wrap(Arm64.page_distance(target_rva, at_rva), 21)
+        give Arm64.word(2415919104 + (field % 4) * 536870912 + quotient(field, 4) * 32 + register)
+
+    job address_into(register: Whole, target_rva: Whole, at_rva: Whole):
+        # adrp register, page ; add register, register, #offset : the address of
+        # anything in the image
+        give Arm64.adrp(register, target_rva, at_rva) + Arm64.add_small(register, register,
+                target_rva % 4096)
+
+    job load_from(register: Whole, via: Whole, target_rva: Whole, at_rva: Whole):
+        # adrp via, page ; ldr register, [via, #offset] : the word at an address
+        # in the image (the offset is a multiple of 8)
+        give Arm64.adrp(via, target_rva, at_rva) + Arm64.immediate_form(4181721088,
+                quotient(target_rva % 4096, 8), via, register)
+
+    job store_to(register: Whole, via: Whole, target_rva: Whole, at_rva: Whole):
+        give Arm64.adrp(via, target_rva, at_rva) + Arm64.immediate_form(4177526784,
+                quotient(target_rva % 4096, 8), via, register)
+
+    job call_import(slot_rva: Whole, at_rva: Whole):
+        # adrp x16 ; ldr x16, [x16, #slot] ; blr x16
+        give Arm64.load_from(16, 16, slot_rva, at_rva) + Arm64.word(3594453504)
+
+    job address_of(target_rva: Whole, at_rva: Whole):
+        # the address of an image location, in X0
+        give Arm64.address_into(0, target_rva, at_rva)
+
+    # ---------- branches ----------
+    job jump(target: Whole, at: Whole):
+        give Arm64.word(335544320 + Arm64.offset_words(target, at, 26))
+
+    job call(target: Whole, at: Whole):
+        give Arm64.word(2483027968 + Arm64.offset_words(target, at, 26))
+
+    job jump_size():
+        give 4
+
+    job branch_size():
+        give 8
+
+    job push_size():
+        give 4
+
+    job skip_over(condition: Whole):
+        # b.<condition> +8: over the next instruction when the flags satisfy the
+        # condition (EQ 0, NE 1, VC 7, LT 11, LE 13)
+        give Arm64.word(1409286208 + condition)
+
+    job branch_on(skip_when: Whole, target: Whole, at: Whole):
+        # a conditional jump: b.<skip_when> over an unconditional jump to
+        # `target`, so the jump is taken when the flags do not satisfy
+        # `skip_when` (the opposite of the condition that takes it)
+        give Arm64.skip_over(skip_when) + Arm64.jump(target, at + 4)
+
+    job jump_if_zero(target: Whole, at: Whole):
+        # after test_value, compare_slot, divide_setup: the zero flag is set
+        # (b.ne over the jump)
+        give Arm64.branch_on(1, target, at)
+
+    job jump_if_not_zero(target: Whole, at: Whole):
+        give Arm64.branch_on(0, target, at)
+
+    job jump_if_overflow(target: Whole, at: Whole):
+        # after an add, a subtract, or a negate: the overflow flag is set (b.vc
+        # over the jump)
+        give Arm64.branch_on(7, target, at)
+
+    job jump_if_multiply_overflow(target: Whole, at: Whole):
+        # after multiply_operands: the product did not fit, which compare leaves
+        # as not equal (b.eq over the jump)
+        give Arm64.branch_on(0, target, at)
+
+    job jump_if_greater(target: Whole, at: Whole):
+        give Arm64.branch_on(13, target, at)
+
+    job jump_if_greater_or_equal(target: Whole, at: Whole):
+        give Arm64.branch_on(11, target, at)
+
+    # ---------- values in X0 ----------
+    job load_integer(value: Whole):
+        give Arm64.constant(0, value)
+
+    job clear_value():
+        give Arm64.constant(0, 0)
+
+    job slot_access(load: Truth, register: Whole, displacement: Whole):
+        # ldr/str register, [x29, #displacement], by the shortest form that
+        # reaches it
+        provided displacement >= -256 also displacement <= 255:
+            base = 4160749568
+
+            provided load:
+                base = 4164943872
+
+            give Arm64.word(base + Arm64.wrap(displacement, 9) * 4096 + 29 * 32 + register)
+
+        provided displacement >= 0 also displacement <= 32760 also displacement % 8 == 0:
+            base = 4177526784
+
+            provided load:
+                base = 4181721088
+
+            give Arm64.immediate_form(base, quotient(displacement, 8), 29, register)
+
+        out = []
+
+        provided displacement < 0:
+            out = Arm64.constant(17, 0 - displacement) + Arm64.register_form(3405774848, 17, 29, 17)
+        otherwise:
+            out = Arm64.constant(17, displacement) + Arm64.register_form(2332033024, 17, 29, 17)
+
+        base = 4177526784
+
+        provided load:
+            base = 4181721088
+
+        give out + Arm64.immediate_form(base, 0, 17, register)
+
+    job load_slot(displacement: Whole):
+        give Arm64.slot_access(yes, 0, displacement)
+
+    job store_slot(displacement: Whole):
+        give Arm64.slot_access(no, 0, displacement)
+
+    job clear_slot(displacement: Whole):
+        # str xzr, [slot]
+        give Arm64.slot_access(no, 31, displacement)
+
+    job increment_slot(displacement: Whole):
+        out = Arm64.slot_access(yes, 16, displacement)
+        out = out + Arm64.add_small(16, 16, 1)
+        give out + Arm64.slot_access(no, 16, displacement)
+
+    job compare_slot(displacement: Whole, value: Whole):
+        # the slot against a constant, leaving the flags of slot - value
+        out = Arm64.slot_access(yes, 16, displacement) + Arm64.constant(17, value)
+        give out + Arm64.compare_registers(16, 17)
+
+    job compare_value_slot(displacement: Whole):
+        # X0 against the slot, leaving the flags of x0 - slot
+        out = Arm64.slot_access(yes, 16, displacement)
+        give out + Arm64.compare_registers(0, 16)
+
+    job load_item(index_displacement: Whole):
+        # series in X0: x0 = [x0 + 16] ; x1 = the index slot ; x0 = [x0 + x1 *
+        # 8]
+        out = Arm64.immediate_form(4181721088, 2, 0, 0)
+        out = out + Arm64.slot_access(yes, 1, index_displacement)
+        give out + Arm64.register_form(4167071744, 1, 0, 0)
+
+    # ---------- the stack ----------
+    job push_value():
+        # str x0, [sp, #-16]!
+        give Arm64.word(4162785248)
+
+    job pop_value():
+        # ldr x0, [sp], #16
+        give Arm64.word(4165011424)
+
+    job pop_right():
+        # ldr x1, [sp], #16
+        give Arm64.word(4165011425)
+
+    job pop_operands():
+        # mov x1, x0 ; ldr x0, [sp], #16 : the left operand in X0, the right in
+        # X1
+        give Arm64.move(1, 0) + Arm64.pop_value()
+
+    job push_integer(value: Whole):
+        give Arm64.constant(16, value) + Arm64.word(4162785264)
+
+    job duplicate_top():
+        # ldr x16, [sp] ; str x16, [sp, #-16]!
+        give Arm64.word(4181722096) + Arm64.word(4162785264)
+
+    job discard_arguments(argument_count: Whole):
+        give Arm64.release_stack(16 * argument_count)
+
+    # ---------- arithmetic ----------
+    job add_operands():
+        # adds x0, x0, x1
+        give Arm64.register_form(2868903936, 1, 0, 0)
+
+    job subtract_operands():
+        give Arm64.register_form(3942645760, 1, 0, 0)
+
+    job multiply_operands():
+        # smulh x2, x0, x1 ; mul x0, x0, x1 ; cmp x2, x0, asr #63 : not equal
+        # means the product did not fit
+        out = Arm64.register_form(2604694528, 1, 0, 2) + Arm64.register_form(2600500224, 1, 0, 0)
+        give out + Arm64.word(3951098911 + 2 * 32)
+
+    job negate_value():
+        # negs x0, x0
+        give Arm64.register_form(3942646752, 0, 0, 0)
+
+    job compare_registers(rn: Whole, rm: Whole):
+        # cmp rn, rm (subs xzr, rn, rm)
+        give Arm64.register_form(3942645760, rm, rn, 31)
+
+    job test_value():
+        # cmp x0, #0
+        give Arm64.immediate_form(4043309056, 0, 0, 31)
+
+    job compare(operator: Phrase):
+        # cmp x0, x1 ; cset x0, <operator> (cset is csinc with the inverse
+        # condition)
+        inverse = {"==": 1, "!=": 0, "<": 10, "<=": 12, ">": 13, ">=": 11}
+        give Arm64.compare_registers(0, 1) + Arm64.word(2594113504 + inverse[operator] * 4096)
+
+    job truth():
+        # cmp x0, #0 ; cset x0, ne
+        give Arm64.test_value() + Arm64.word(2594113504)
+
+    job flip():
+        # movz x16, #1 ; eor x0, x0, x16 (on a 0/1 value)
+        give Arm64.constant(16, 1) + Arm64.register_form(3388997632, 16, 0, 0)
+
+    job divide_setup():
+        # left in X0, right in X1: cmp x1, #0 (zero is checked by the caller's
+        # jump)
+        give Arm64.immediate_form(4043309056, 0, 1, 31)
+
+    job is_minus_one():
+        # cmn x1, #1 : the zero flag is set when the divisor is -1
+        give Arm64.immediate_form(2969567232, 1, 1, 31)
+
+    job signed_divide():
+        # sdiv x3, x0, x1 ; msub x2, x3, x1, x0 ; mov x0, x3 : the quotient in
+        # X0 and the remainder in X2
+        out = Arm64.register_form(2596277248, 1, 0, 3)
+        out = out + Arm64.word(2600501248 + 1 * 65536 + 0 * 1024 + 3 * 32 + 2)
+        give out + Arm64.move(0, 3)
+
+    job remainder_to_value():
+        give Arm64.move(0, 2)
+
+    job bitwise(operation: Phrase):
+        # left in X0, right in X1; the shift count is taken modulo 64, and a
+        # right shift is logical
+        bases = {"and": 2315255808, "or": 2852126720, "xor": 3388997632, "shl": 2596282368,
+                "shr": 2596283392}
+
+        give Arm64.register_form(bases[operation], 1, 0, 0)
+
+    job swap_operands():
+        # the address left in X0 and the value in X1 become the address in X1
+        # and the value in X0
+        give Arm64.move(16, 0) + Arm64.move(0, 1) + Arm64.move(1, 16)
+
+    # ---------- memory ----------
+    job read_word():
+        give Arm64.immediate_form(4181721088, 0, 0, 0)
+
+    job read_byte():
+        give Arm64.immediate_form(960495616, 0, 0, 0)
+
+    job read_32():
+        give Arm64.immediate_form(3107979264, 0, 0, 0)
+
+    job write_word():
+        # value in X0, address in X1
+        give Arm64.immediate_form(4177526784, 0, 1, 0)
+
+    job write_byte():
+        give Arm64.immediate_form(956301312, 0, 1, 0)
+
+    job write_32():
+        give Arm64.immediate_form(3103784960, 0, 1, 0)
+
+    job narrow(width: Whole):
+        # the low `width` bits of X0, zero-extended
+        provided width == 32:
+            give Arm64.word(704644064)
+
+        provided width == 16:
+            give Arm64.word(1392524288)
+
+        give Arm64.word(1392516096)
+
+    # ---------- calls between jobs ----------
+    job argument_slot(argument_count: Whole, index: Whole):
+        # where argument `index` (0 first) of a job with `argument_count`
+        # arguments is, relative to X29: the last pushed is at 16
+        give 16 + 16 * (argument_count - 1 - index)
+
+    job prologue(frame: Whole):
+        # stp x29, x30, [sp, #-16]! ; mov x29, sp ; sub sp, sp, #frame
+        give Arm64.word(2847898621) + Arm64.stack_pointer_to(29) + Arm64.adjust_stack(frame)
+
+    job enter_depth(depth_rva: Whole, limit: Whole, limit_target: Whole, at: Whole,
+            text_rva: Whole):
+        # depth += 1 ; if depth > limit then jump to limit_target
+        out = Arm64.address_into(16, depth_rva, text_rva + at)
+
+        out = out + Arm64.immediate_form(4181721088, 0, 16, 17) + Arm64.add_small(17, 17,
+                1) + Arm64.immediate_form(4177526784, 0, 16, 17)
+
+        out = out + Arm64.constant(16, limit) + Arm64.compare_registers(17, 16)
+        give out + Arm64.jump_if_greater(limit_target, at + measure(out))
+
+    job leave_depth(depth_rva: Whole, at_rva: Whole):
+        out = Arm64.address_into(16, depth_rva, at_rva)
+
+        give out + Arm64.immediate_form(4181721088, 0, 16, 17) + Arm64.subtract_small(17, 17,
+                1) + Arm64.immediate_form(4177526784, 0, 16, 17)
+
+    job return_value():
+        # mov sp, x29 ; ldp x29, x30, [sp], #16 ; ret
+        give Arm64.to_stack_pointer(29) + Arm64.word(2831252477) + Arm64.word(3596551104)
+
+    job return_absent():
+        give Arm64.clear_value() + Arm64.return_value()
+
+    # ---------- console and process ----------
+    job handle_register(selector: Whole):
+        # 12 is standard output and 13 standard error (the numbers codegen has
+        # always used for them)
+        provided selector == 13:
+            give 27
+
+        give 28
+
+    job console_text(selector: Whole, text_rva: Whole, size: Whole, write: Whole, at: Whole,
+            code_rva: Whole):
+        # mov x0, handle ; x1 = text ; mov x2, #size ; bl write
+        out = Arm64.move(0, Arm64.handle_register(selector))
+
+        out = out + Arm64.address_into(1, text_rva,
+                code_rva + at + measure(out)) + Arm64.constant(2, size)
+
+        give out + Arm64.call(write, at + measure(out))
+
+    job console_write(selector: Whole, write: Whole, at: Whole):
+        # count in X0, address on the stack: mov x2, x0 ; ldr x1, [sp], #16 ;
+        # mov x0, handle ; bl write
+        out = Arm64.move(2, 0) + Arm64.word(4165011425) + Arm64.move(0,
+                Arm64.handle_register(selector))
+
+        give out + Arm64.call(write, at + measure(out))
+
+    job process_exit(exit: Whole, at: Whole):
+        give Arm64.call(exit, at)
+
+    # ---------- platform boundary ----------
+    job platform(imports: Card, code_rva: Whole):
+        out = []
+        offsets = {}
+
+        # write: stp x29, x30, [sp, #-16]! ; mov x29, sp ; sub sp, sp, #16 ; mov
+        # x3, sp ; mov x4, xzr ; call WriteFile ; return
+        offsets = card_set(offsets, "write", measure(out))
+
+        out = out + Arm64.word(2847898621) + Arm64.stack_pointer_to(29) + Arm64.subtract_small(31,
+                31, 16)
+
+        out = out + Arm64.stack_pointer_to(3) + Arm64.move(4, 31)
+
+        out = out + Arm64.call_import(imports.WriteFile,
+                code_rva + measure(out)) + Arm64.return_value()
+
+        # exit: call ExitProcess (X0 is the exit code); it does not return
+        offsets = card_set(offsets, "exit", measure(out))
+
+        out = out + Arm64.call_import(imports.ExitProcess,
+                code_rva + measure(out)) + Arm64.word(3558866944)
+
+        give {"code": out, "offsets": offsets}
+
+    job call_windows(slot_rva: Whole, argument_count: Whole, at_rva: Whole):
+        # calls a KERNEL32 import with `argument_count` (at most 12) arguments
+        # already pushed left to right: mov x19, sp ;
+        # arguments 9-12 copied to the stack ; arguments 1-8 to X0-X7 ; call
+        # through the import slot ; add sp, x19, #16 * count
+        out = Arm64.stack_pointer_to(19)
+        extra = 0
+
+        provided argument_count > 8:
+            extra = 16 * quotient(argument_count - 8 + 1, 2)
+            out = out + Arm64.adjust_stack(extra)
+
+        position = 9
+
+        during position <= argument_count:
+            out = out + Arm64.immediate_form(4181721088,
+                    quotient(16 * (argument_count - position), 8), 19, 16)
+
+            out = out + Arm64.immediate_form(4177526784, position - 9, 31, 16)
+            position = position + 1
+
+        position = 1
+
+        during position <= argument_count also position <= 8:
+            out = out + Arm64.immediate_form(4181721088,
+                    quotient(16 * (argument_count - position), 8), 19, position - 1)
+
+            position = position + 1
+
+        out = out + Arm64.call_import(slot_rva, at_rva + measure(out))
+        give out + Arm64.add_small(31, 19, 16 * argument_count)
+
+    # ---------- failures ----------
+    job link_handler(handler_rva: Whole, depth_rva: Whole, recover_at: Whole, at: Whole,
+            code_rva: Whole):
+        # pushes the 32-byte handler record {recover address, frame pointer,
+        # call depth, previous handler} and makes it the current handler: x16 =
+        # previous handler ; x17 = depth ; sub sp, sp, #32 ; x0 = recover
+        # address ;
+        # stp x0, x29, [sp] ;
+        # stp x17, x16, [sp, #16] ; handler = sp. X0 is free here: a statement
+        # starts with nothing in the accumulator.
+        out = Arm64.load_from(16, 16, handler_rva, code_rva + at)
+        out = out + Arm64.load_from(17, 17, depth_rva, code_rva + at + measure(out))
+        out = out + Arm64.subtract_small(31, 31, 32)
+        out = out + Arm64.address_into(0, code_rva + recover_at, code_rva + at + measure(out))
+        out = out + Arm64.word(2835349504 + 0 * 32768 + 29 * 1024 + 31 * 32 + 0)
+        out = out + Arm64.word(2835349504 + 2 * 32768 + 16 * 1024 + 31 * 32 + 17)
+        out = out + Arm64.stack_pointer_to(16)
+        give out + Arm64.store_to(16, 17, handler_rva, code_rva + at + measure(out))
+
+    job unlink_handler(handler_rva: Whole, at_rva: Whole):
+        # the handler record is at SP: ldr x16, [sp, #24] ; handler = x16
+        give Arm64.word(4181725168) + Arm64.store_to(16, 17, handler_rva, at_rva + 4)
+
+    job restore_depth(depth_rva: Whole, at_rva: Whole):
+        # ldr x16, [sp, #16] ; depth = x16
+        give Arm64.word(4181724144) + Arm64.store_to(16, 17, depth_rva, at_rva + 4)
+
+    job drop_records(count: Whole):
+        give Arm64.release_stack(32 * count)
+
+    job restore_outer_handler(records: Whole, handler_rva: Whole, at_rva: Whole):
+        # leaving `records` handlers at once: the handler that was current
+        # before the outermost is in that record's last word ldr x16, [sp, #32 *
+        # (records - 1) + 24] ; handler = x16
+        give Arm64.immediate_form(4181721088, quotient(32 * (records - 1) + 24, 8), 31,
+                16) + Arm64.store_to(16, 17, handler_rva, at_rva + 4)
+
+    job recover(handler_rva: Whole, at_rva: Whole):
+        # failure name in X0: x16 = handler ; mov sp, x16 ; ldr x29, [sp, #8] ;
+        # ldr x16, [sp] ; br x16
+        out = Arm64.load_from(16, 16, handler_rva, at_rva) + Arm64.to_stack_pointer(16)
+
+        out = out + Arm64.immediate_form(4181721088, 1, 31, 29) + Arm64.immediate_form(4181721088,
+                0, 31, 16)
+
+        give out + Arm64.word(3592356352)
+
+    job start(imports: Card, entry: Whole, at: Whole, code_rva: Whole):
+        # x28 = GetStdHandle(-11) ; x27 = GetStdHandle(-12) ; bl entry ; brk
+        out = Arm64.constant(0, -11)
+
+        out = out + Arm64.call_import(imports.GetStdHandle,
+                code_rva + at + measure(out)) + Arm64.move(28, 0)
+
+        out = out + Arm64.constant(0, -12)
+
+        out = out + Arm64.call_import(imports.GetStdHandle,
+                code_rva + at + measure(out)) + Arm64.move(27, 0)
+
+        give out + Arm64.call(entry, at + measure(out)) + Arm64.word(3558866944)

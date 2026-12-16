@@ -1,0 +1,448 @@
+## Purpose:
+##     The ledger: the record BCC keeps of everything it does, written in raw
+##     mode and compiled into every program, so that BCC watches itself and
+##     everything it starts. Each process that is watched owns one file of the
+##     ledger folder, and every machine-reaching act of that process (a file
+##     read, written, replaced, or deleted, a folder made or listed, a program
+##     started and the code it ended with, an environment variable set, a
+##     failure that ended the run, and the verdicts of the warden) is one line
+##     of it, added before the act is done, and chained to the line before it by
+##     a SHA-256, so a line that is changed, removed, or put in the middle of a
+##     file breaks every line after it and `bcc ledger` says where.
+##     A process that cannot write its ledger does not run: BCC does not do what
+##     it cannot record. It first waits out a file that another program has for
+##     a moment, and when it still cannot write it says why.
+##
+## Communication / relationships:
+##     runtime/storage.bcc and runtime/process.bcc call Runtime.ledger_note at
+##     the head of the jobs that reach the machine (read_at, file_size,
+##     attributes, file_stamp, is_link, write_file, replace_file, remove_tree,
+##     make_parents, folder_names, set_env, ask, evidence, run_command_until,
+##     start_command_with, start_detached, finish_command), runtime/errors.bcc
+##     at the failures that end a program, and the libraries Files and Command
+##     at the jobs that reach a lease and the environment without a runtime job
+##     of their own. compiler/driver.bcc opens the ledger for bcc.exe
+##     (Runtime.ledger_open, through Driver.watch) and says what the warden
+##     decided (Driver.fronted, Driver.inspected, Driver.compiled) and how the
+##     command ended (Driver.stop, cli.bcc). tools/ledger.bcc reads the files
+##     back for `bcc ledger`, and uses Runtime.ledger_genesis,
+##     Runtime.ledger_body, and Runtime.ledger_link, so the format of a line has
+##     this file as its one owner. The ledger writes with Windows.* intrinsics
+##     and no other runtime job that is itself watched, so it never records
+##     itself. tests/ledger.bcc checks the lines and the chain.
+##
+## Settings / parameters:
+##     BCC_LEDGER names the folder the ledger is kept in. bcc.exe sets it for
+##     itself (to .bcc-ledger- and its version in the BCC folder, a name that
+##     begins .bcc- and so is BCC's own: no program may write there, and no
+##     version reads the folder of another) when it is not set, and every
+##     program it starts inherits it. A program started any other way has no
+##     BCC_LEDGER and is not watched; nothing here can reach it.
+##     Runtime.ledger_open(folder) -> the folder in use: BCC_LEDGER when it is
+##     set, else `folder`, which it then exports. Runtime.ledger_folder() -> the
+##     folder in use, or "" when this process is not watched.
+##     Runtime.ledger_note(kind, subject) -> 0: adds one line. `kind` is one
+##     word (open, read, write, replace, delete, folder, list, stat, run, start,
+##     exit, setenv, env, ask, stmt, lease, clipboard, warden, failure) and
+##     `subject` is what it concerns, on one line (a control character becomes
+##     ?). The first line of a file is `open` and says which program ran (exe=),
+##     in which folder (in=), how many ledger files older than this one it found
+##     (seen=), the file of the process that started it (parent=), who ran it
+##     (user=) and on which machine (machine=), and the command line (cmd=,
+##     last, because it holds spaces); a value with a space in it is written
+##     with _ for it, and `none` is written for no value.
+##     Runtime.ledger_open_text(program, here, seen, parent, who, machine,
+##     command) makes that text. The programs a process starts find its file's
+##     name in BCC_LEDGER_PARENT, which each process sets after it has read it.
+##     A line is `NUMBER STAMP KIND SUBJECT HASH`: NUMBER counts from 1 in the
+##     file, STAMP is the Windows file time (100 nanosecond ticks since 1601) in
+##     18 digits, and HASH is Runtime.ledger_link of the hash of the line before
+##     and the text before it. Runtime.ledger_genesis(name) is the hash a file
+##     starts from (it holds the file's own name, so a file moved to another
+##     name no longer verifies); Runtime.ledger_body(number, stamp, kind,
+##     subject) is the text before the hash; Runtime.ledger_link(head, body) is
+##     SHA-256 of the head, a line break, and the body. A file is named L, the
+##     stamp, a dash, a number of 8 digits, and .led, and is made new
+##     (CREATE_NEW), so two processes never share a chain.
+##     Runtime.ledger_attempts() (30) is how many times a line is tried;
+##     Runtime.ledger_transient(code) says whether a Windows error is one that
+##     may be gone a moment later (5, 21, 32, 33, 1224); Runtime.ledger_wait
+##     (attempt) is the wait before the next try in milliseconds (10, 20, 40,
+##     80, 160, then 250); Runtime.ledger_cause(code) says an error in words;
+##     Runtime.ledger_scene(path) says whether the file and its folder are
+##     there; and Runtime.ledger_failure(what, path, code, tries) is the text a
+##     process ends with. The state is in the runtime's global words 16 to 20:
+##     the folder, the file, the hash of the last line, the number of lines
+##     written, and a flag that is set while the ledger is writing, so what it
+##     does is not itself recorded.
+##
+## Edge cases:
+##     Nothing is read from an environment variable more than once: the
+##     allocator never gives memory back, and the lookup costs 32 KB. A file is
+##     opened for each line with FILE_APPEND_DATA and OPEN_ALWAYS, so a write
+##     goes to the end of the file whatever else has it open and a handle cannot
+##     be used to change what was written. The ledger records what a primitive
+##     was asked to do, before it does it, and not whether it worked; the end of
+##     a command is its own line (exit), and a process with no exit line ended
+##     without one (it was stopped, or is still running). A secret is never
+##     written: an environment variable is recorded by name, and a command line
+##     is recorded as it was typed, which is what Windows shows of any process.
+##     A Phrase kept in one of the ledger's words is kept with
+##     Runtime.phrase_address, whose parameter is a Phrase; Memory.address of a
+##     value of type Mixed (a name made by fill_front, for one) is the address
+##     of its box, and read back as a Phrase it is three bytes with a NUL in
+##     them, which stopped every command of 1.185.0 at its first line.
+##     A line that cannot be written is tried again, up to 30 times, after a
+##     wait that doubles from 10 milliseconds to 250 (about six and a half
+##     seconds in all), but only for an error that another program can cause for
+##     a moment: a sync client such as OneDrive, a virus scanner, or the indexer
+##     may have the file open and will not share it, and without the wait one
+##     such moment ended a whole run of bcc verify with the ledger that could
+##     not be written. An error that does not pass, such as a folder that is not
+##     there, a full disk, or a name that is too long, is not waited for. When
+##     the last try fails the process ends with the Windows error, how many
+##     times it tried, and whether the file and its folder are there, so the
+##     next such failure says why. The file of a process is made with
+##     CREATE_NEW, and a name that is taken (errors 80 and 183) is replaced by
+##     another at once, with no wait.
+##
+## Known limitations:
+##     A person who can write the ledger folder can delete the end of a file or
+##     a whole file and the rest still verifies, and one who can set the
+##     environment of bcc.exe can send its ledger elsewhere; the ledger shows
+##     what was done through BCC and is not a defence against someone who can
+##     write BCC's own folders (the README says the same of the rings). A file
+##     removed from before the newest one is found by the count each file keeps
+##     of those older than it. There is no rotation and no size limit: a long
+##     run writes a long file, and a full disk stops the program. A file is read
+##     and hashed whole by `bcc ledger verify`.
+##     parent=, user=, and machine= are what the environment said when the
+##     process began: the chain shows that they were not changed afterwards and
+##     not that they are true, since a program can set BCC_LEDGER_PARENT,
+##     USERNAME, and COMPUTERNAME before it starts another. A ledger file that
+##     is removed while its process runs ends that process at its next line
+##     (Windows error 3), after the wait that does not apply to it; nothing
+##     recreates the file, since a chain begun again in the middle would not
+##     verify, and `bcc ledger` finds the file that is gone by the count each
+##     later file keeps of those older than it.
+##
+## Examples:
+##     Runtime.ledger_note("read", "runtime/process.bcc")   (a line, if watched)
+##     Runtime.ledger_body(2, 133123456789012346, "read", "runtime/process.bcc")
+##     -> "000002 133123456789012346 read runtime/process.bcc"
+
+raw mode
+
+job ledger_folder():
+    # the folder this process records in, found once: BCC_LEDGER, or "" when the
+    # process is not watched (word 16 holds the address of the Phrase)
+    state = Memory.state()
+    raw = Memory.read(state + 128)
+
+    provided raw == 0:
+        found = Runtime.environment_value("BCC_LEDGER")
+        call Memory.write(state + 128, Runtime.phrase_address(found))
+        give found
+
+    give Memory.text(raw)
+
+job ledger_open(folder: Phrase):
+    # makes this process watched: in the folder BCC_LEDGER names when it names
+    # one (the process that started this one chose it), else in `folder`, which
+    # is exported so the programs this process starts are watched too
+    named = Runtime.ledger_folder()
+
+    provided named != "":
+        give named
+
+    call Memory.write(Memory.state() + 128, Runtime.phrase_address(folder))
+    call Runtime.set_env("BCC_LEDGER", folder)
+    give folder
+
+job ledger_stamp():
+    # the Windows file time now: 100 nanosecond ticks since 1601
+    cell = Runtime.allocate(8)
+    call Windows.system_time(cell)
+    give Memory.read(cell)
+
+job ledger_digits(text: Phrase):
+    # whether a Phrase is made of the digits 0 to 9 and nothing else
+    provided measure(text) == 0:
+        give no
+
+    walk character through text:
+        provided lacking (character among "0123456789"):
+            give no
+
+    give yes
+
+job ledger_genesis(name: Phrase):
+    # the hash a file of the ledger starts from: it holds the file's own name
+    give Runtime.sha256_of("bcc-ledger " + name)
+
+job ledger_body(number: Whole, stamp: Whole, kind: Phrase, subject: Phrase):
+    # the text of a line before its hash: NUMBER in 6 digits, STAMP in 18, the
+    # kind, and the subject on one line
+    give fill_front(to_phrase(number), 6, "0") + " " + fill_front(to_phrase(stamp), 18,
+            "0") + " " + kind + " " + Runtime.one_line(subject)
+
+job ledger_link(head: Phrase, body: Phrase):
+    # the hash of a line: SHA-256 of the hash of the line before it, a line
+    # break, and the text of the line
+    give Runtime.sha256_of(head + "\n" + body)
+
+job ledger_attempts():
+    # how many times a line is tried before the process ends: with the waits of
+    # Runtime.ledger_wait, about six and a half seconds
+    give 30
+
+job ledger_transient(code: Whole):
+    # whether a Windows error may be gone a moment later, because another
+    # program has the file for a moment (a sync client such as OneDrive, a virus
+    # scanner, the indexer): 5 access denied, 21 the drive is not ready, 32 a
+    # sharing violation, 33 a lock violation, 1224 the file is mapped. Any other
+    # error is not waited for: a folder that is not there stays not there
+    give (code == 5 alternatively code == 21 alternatively code == 32
+            alternatively code == 33 alternatively code == 1224)
+
+job ledger_wait(attempt: Whole):
+    # the milliseconds to wait after try number `attempt` + 1 failed: 10, 20,
+    # 40, 80, 160, and then 250 for each try that is left
+    wait = 10
+    step = 0
+
+    during step < attempt also wait < 250:
+        wait = wait * 2
+        step += 1
+
+    provided wait > 250:
+        wait = 250
+
+    give wait
+
+job ledger_cause(code: Whole):
+    # what a Windows error means for a file of the ledger, in words
+    provided code == 2:
+        give "the file is not there"
+
+    provided code == 3:
+        give "the folder is not there, so it was removed or renamed while BCC was running"
+
+    provided code == 5:
+        give "access was denied: another program may be holding the file, or Windows (Controlled folder access) may be guarding the folder"
+
+    provided code == 21:
+        give "the drive is not ready"
+
+    provided code == 32:
+        give "another program has the file open and will not share it, such as a sync client or a virus scanner"
+
+    provided code == 33:
+        give "another program has a part of the file locked"
+
+    provided code == 39 alternatively code == 112:
+        give "the disk is full"
+
+    provided code == 123 alternatively code == 161 alternatively code == 206:
+        give "the name or the path is not valid or is too long"
+
+    provided code == 1117:
+        give "the drive reported an input or output error"
+
+    provided code == 1224:
+        give "another program has the file mapped"
+
+    give "Windows gave no reason that BCC knows"
+
+job ledger_scene(path: Phrase):
+    # what is there at the moment a file of the ledger cannot be written: the
+    # file, and the folder it is in
+    pieces = cut_at(path, "/")
+    folder = stitch(excerpt(pieces, 0, measure(pieces) - 1), "/")
+    file_there = "the file is not there"
+    folder_there = "the folder is not there"
+
+    provided Runtime.attributes(path) >= 0:
+        file_there = "the file is there"
+
+    provided Runtime.attributes(folder) >= 0:
+        folder_there = "the folder is there"
+
+    give file_there + ", " + folder_there
+
+job ledger_failure(what: Phrase, path: Phrase, code: Whole, tries: Whole):
+    # the last words of a process that cannot record: where, why, how often it
+    # tried, and what was there; `what` is written or started
+    first = "the ledger cannot be " + what + ": " + path
+    tried = "Windows error " + to_phrase(code) + ", tried " + to_phrase(tries) + " time(s); "
+    second = Runtime.ledger_cause(code) + " (" + tried + Runtime.ledger_scene(path) + ")"
+    give first + ": " + second + ". BCC does not run what it cannot record; BCC_LEDGER names the folder it is kept in"
+
+job ledger_field(text: Phrase):
+    # a value written into the open line of a file: no space in it, so that the
+    # line can be read field by field, and none when there is nothing
+    provided text == "":
+        give "none"
+
+    give substitute(text, " ", "_")
+
+job ledger_open_text(program: Phrase, here: Phrase, seen: Whole, parent: Phrase, who: Phrase,
+        machine: Phrase, command: Phrase):
+    # the subject of the first line of a file: which program is writing it, in
+    # which folder, how many older files it found, which process started it (the
+    # name of that process's file), who is running it and on which machine, and
+    # the command line, which is last because it holds spaces
+    first = "exe=" + program + " in=" + here + " seen=" + to_phrase(seen)
+
+    people = (" parent=" + Runtime.ledger_field(parent) + " user=" + Runtime.ledger_field(who)
+            + " machine=" + Runtime.ledger_field(machine))
+
+    give first + people + " cmd=" + command
+
+job ledger_append(path: Phrase, line: Phrase):
+    # adds `line` to the end of the file at `path`: FILE_APPEND_DATA (4) and
+    # OPEN_ALWAYS (4), so the write goes to the end whatever else has the file
+    # open, and nothing already written can be changed through the handle. A
+    # file that another program has for a moment (a sync client, a virus
+    # scanner) is tried again after a short wait (Runtime.ledger_wait), up to
+    # Runtime.ledger_attempts() times. A line that still cannot be written ends
+    # the program, with the Windows error and what was there
+    # (Runtime.ledger_failure), because it would run unrecorded
+    tries = 0
+    code = 0
+    handle = -1
+
+    during handle == -1 also tries < Runtime.ledger_attempts():
+        handle = Windows.create_file(Runtime.c_text(path), 4, 3, 0, 4, 128, 0)
+        tries += 1
+
+        provided handle == -1:
+            code = Windows.last_error()
+
+            provided lacking Runtime.ledger_transient(code):
+                leave
+
+            call Windows.sleep(Runtime.ledger_wait(tries - 1)) as waited
+
+    provided handle == -1:
+        call Runtime.stop_with(Runtime.ledger_failure("written", path, code, tries))
+
+    address = Memory.address(line)
+    size = Memory.read(address)
+    cell = Runtime.allocate(8)
+    call Memory.write(cell, 0)
+    call Windows.write_file(handle, address + 8, size, cell, 0)
+    done = Memory.read(cell)
+    code = 0
+
+    provided done != size:
+        code = Windows.last_error()
+
+    call Windows.close(handle)
+
+    provided done != size:
+        call Runtime.stop_with(Runtime.ledger_failure("written", path, code, tries))
+
+    give 0
+
+job ledger_emit(kind: Phrase, subject: Phrase):
+    # one line of this process's file, chained to the one before it
+    state = Memory.state()
+    number = Memory.read(state + 152) + 1
+    head = Memory.text(Memory.read(state + 144))
+    body = Runtime.ledger_body(number, Runtime.ledger_stamp(), kind, subject)
+    digest = Runtime.ledger_link(head, body)
+    call Runtime.ledger_append(Memory.text(Memory.read(state + 136)), body + " " + digest + "\n")
+    call Memory.write(state + 152, number)
+    call Memory.write(state + 144, Runtime.phrase_address(digest))
+    give 0
+
+job ledger_begin(folder: Phrase):
+    # the file of this process: made new, so no other process shares its chain,
+    # and begun with the line that says who is writing it
+    call Windows.create_directory(Runtime.c_text(folder), 0)
+    stamp = Runtime.ledger_stamp()
+    name = ""
+    tries = 0
+    code = 0
+    created = no
+
+    during lacking created also tries < Runtime.ledger_attempts():
+        number = Math.remainder(Runtime.unique_number() + tries, 100000000)
+
+        name = "L" + fill_front(to_phrase(stamp), 18, "0") + "-" + fill_front(to_phrase(number), 8,
+                "0") + ".led"
+
+        handle = Windows.create_file(Runtime.c_text(folder + "/" + name), 1073741824, 3, 0, 1, 128,
+                0)
+
+        tries += 1
+
+        provided handle != -1:
+            call Windows.close(handle)
+            created = yes
+        otherwise:
+            code = Windows.last_error()
+
+            # 80 and 183: the name is taken, another process chose it a moment
+            # ago, so another name is tried at once
+            provided code == 80 alternatively code == 183:
+                skip
+
+            provided lacking Runtime.ledger_transient(code):
+                leave
+
+            call Windows.sleep(Runtime.ledger_wait(tries - 1)) as waited
+
+    provided lacking created:
+        call Runtime.stop_with(Runtime.ledger_failure("started", folder + "/" + name, code, tries))
+
+    seen = 0
+
+    walk existing through Runtime.folder_names(folder):
+        provided (measure(existing) == 32
+                also finishes_with(existing, ".led")
+                also Runtime.ledger_digits(excerpt(existing, 1, 19))
+                also to_whole(excerpt(existing, 1, 19)) < stamp):
+            seen += 1
+
+    state = Memory.state()
+    call Memory.write(state + 136, Runtime.phrase_address(folder + "/" + name))
+    call Memory.write(state + 144, Runtime.phrase_address(Runtime.ledger_genesis(name)))
+    call Memory.write(state + 152, 0)
+    here = Runtime.working_folder()
+    program = Runtime.module_path()
+    command = Memory.text(Runtime.c_name(Windows.command_line()))
+    parent = Runtime.environment_value("BCC_LEDGER_PARENT")
+    who = Runtime.environment_value("USERNAME")
+    machine = Runtime.environment_value("COMPUTERNAME")
+
+    # the programs this process starts find this file's name in
+    # BCC_LEDGER_PARENT, so each file says which process started its process
+    call Runtime.set_env("BCC_LEDGER_PARENT", name) as handed
+
+    call Runtime.ledger_emit("open",
+            Runtime.ledger_open_text(program, here, seen, parent, who, machine, command))
+
+    give 0
+
+job ledger_note(kind: Phrase, subject: Phrase):
+    # one line in the ledger of this process, when it is watched: what a
+    # primitive was asked to do, said before it is done. The ledger's own work
+    # (word 20 is set while it runs) is not recorded
+    state = Memory.state()
+
+    provided Memory.read(state + 160) != 0:
+        give 0
+
+    call Memory.write(state + 160, 1)
+    folder = Runtime.ledger_folder()
+
+    provided folder != "":
+        provided Memory.read(state + 136) == 0:
+            call Runtime.ledger_begin(folder)
+
+        call Runtime.ledger_emit(kind, subject)
+
+    call Memory.write(state + 160, 0)
+    give 0

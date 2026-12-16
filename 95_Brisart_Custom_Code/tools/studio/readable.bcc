@@ -1,0 +1,181 @@
+## Purpose:
+##     Long messages made readable in the panels of BCC Studio, written in BCC
+##     raw mode. A list box shows one row for each item and cuts a row off at
+##     its edge, so a refusal of the warden of two hundred characters, or a line
+##     of help of more than a hundred, was one row of which only the beginning
+##     could be read. This module cuts such a message into rows that fit: each
+##     sentence begins a row of its own, a sentence that is still too long is
+##     broken between words, and every row after the first is indented two
+##     spaces, so the beginning of each message can be told from its
+##     continuation. A message that already fits is left exactly as it is.
+##
+## Communication / relationships:
+##     tools/studio.bcc asks Readable.width for how many characters the panels
+##     take (from the editor's capacity), and gives Readable.output_rows the
+##     lines of the Output panel and Readable.problem_rows the lines of the
+##     Problems panel, which also says which problem each row belongs to, so a
+##     click on any row of a long problem goes to that problem. It asks
+##     Readable.too_long first, so a list in which nothing is too long is shown
+##     as it is and nothing is copied. Uses nothing else.
+##     tests/studio_readable.bcc checks every job without a window.
+##
+## Settings / parameters:
+##     Readable.width(columns) -> the width a message is wrapped at: the columns
+##     of the editor less 2, and never less than 60 or more than 140.
+##     Readable.too_long(lines, width) -> whether any line is longer than the
+##     width. Readable.rows_of(line, width) -> the rows of one line: the line
+##     itself when it fits, else its sentences and words broken to the width,
+##     with the indentation of the line kept and two spaces more on each row
+##     after the first. Readable.output_rows(lines, width) -> the rows of every
+##     line, in order. Readable.problem_rows(labels, width) -> {"items":
+##     the rows of every label, "owners": for each row the number of the label
+##     it belongs to}.
+##
+## Edge cases:
+##     A sentence ends at a full stop and a space, so a file name such as
+##     tools/studio.bcc, a number such as 1.5, and a name such as Driver.save
+##     are never cut. A word that is longer than the width (a long path) is kept
+##     whole on a row of its own, and the row is as long as the word is, since a
+##     path cut in two is not a path. The spaces between two words are kept when
+##     the words are on one row (the two spaces after the place in a row of the
+##     Problems list stay) and are dropped where a row ends, and the spaces at
+##     the start of a line are kept. An empty line is one row.
+##
+## Known limitations:
+##     The width is a number of characters, and the panels are as wide as the
+##     editor with a gutter and a scroll bar, so a row can be a few characters
+##     narrower than the panel and never wider. The rows are made when the panel
+##     is filled, and a window that is made narrower afterwards shows the rows
+##     it had until the panel is filled again. A message that is laid out in
+##     columns (a table made with spaces) keeps its columns while its words fit
+##     on a row and loses them where it has to be broken.
+##
+## Examples:
+##     Readable.rows_of("first sentence. second sentence", 20) ->
+##     ["first sentence.", "  second", "  sentence"]
+
+raw mode
+
+library Readable:
+    job width(columns: Whole):
+        give greatest(60, least(140, columns - 2))
+
+    job too_long(items: Series, limit: Whole):
+        walk item through items:
+            provided measure(item) > limit:
+                give yes
+
+        give no
+
+    job indent_of(line: Phrase):
+        # how many spaces a line begins with
+        spaces = 0
+
+        walk character through line:
+            provided character == " ":
+                spaces = spaces + 1
+            otherwise:
+                leave
+
+        give spaces
+
+    job sentences(body: Phrase):
+        # the sentences of a text, each with its full stop: the text is cut
+        # where a full stop is followed by a space, and the stop is put back on
+        # every piece but the last
+        pieces = cut_at(body, ". ")
+        found = []
+        position = 0
+
+        walk piece through pieces:
+            position = position + 1
+
+            provided position < measure(pieces):
+                add piece + "." to found
+            otherwise:
+                add piece to found
+
+        give found
+
+    job broken(sentence: Phrase, limit: Whole, opening: Phrase, follow: Phrase):
+        # a sentence broken between words into rows of at most `limit`
+        # characters: the first row begins with `opening` and every other row
+        # with `follow`. The spaces between two words are kept when they are on
+        # one row, and dropped where a row ends. A word that does not fit by
+        # itself is not cut
+        rows = []
+        current = opening
+        holding = no
+        gap = 1
+
+        walk word through cut_at(sentence, " "):
+            provided word == "":
+                gap = gap + 1
+                skip
+
+            provided lacking holding:
+                current = current + word
+                holding = yes
+            otherwise provided measure(current) + gap + measure(word) <= limit:
+                current = current + fill_front("", gap, " ") + word
+            otherwise:
+                add current to rows
+                current = follow + word
+
+            gap = 1
+
+        provided holding:
+            add current to rows
+
+        give rows
+
+    job rows_of(line: Phrase, limit: Whole):
+        provided measure(line) <= limit:
+            give [line]
+
+        lead = Readable.indent_of(line)
+        margin = fill_front("", lead, " ")
+        follow = margin + "  "
+        opening = margin
+        rows = []
+
+        walk sentence through Readable.sentences(excerpt(line, lead, measure(line))):
+            walk row through Readable.broken(sentence, limit, opening, follow):
+                add row to rows
+
+            opening = follow
+
+        provided measure(rows) == 0:
+            give [line]
+
+        give rows
+
+    job output_rows(items: Series, limit: Whole):
+        rows = []
+
+        walk item through items:
+            provided measure(item) <= limit:
+                add item to rows
+            otherwise:
+                walk row through Readable.rows_of(item, limit):
+                    add row to rows
+
+        give rows
+
+    job problem_rows(labels: Series, limit: Whole):
+        rows = []
+        owners = []
+        position = 0
+
+        walk label through labels:
+            provided measure(label) <= limit:
+                add label to rows
+                add position to owners
+            otherwise:
+                walk row through Readable.rows_of(label, limit):
+                    add row to rows
+                    add position to owners
+
+            position = position + 1
+
+        give {"items": rows, "owners": owners}

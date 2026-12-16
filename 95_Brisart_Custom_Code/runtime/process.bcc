@@ -1,0 +1,498 @@
+## Purpose:
+##     Running other programs from compiled BCC, written in raw mode: start a
+##     command line, wait for it, and return its exit code, with its standard
+##     input and output optionally redirected to files; start one alongside this
+##     one and wait for it later; and the questions about this process that go
+##     with that (its own path, the environment, the names in a folder), and a
+##     number for naming a file no other run uses. It is what lets `bcc run`,
+##     `bcc verify`, and the tests that start a program they have built work
+##     without any help from another language.
+##
+## Communication / relationships:
+##     cli.bcc (run, trace) call run_command_until with the file named by
+##     BCC_STOP_FILE, which is how BCC Studio's Stop ends the program a `bcc
+##     run` started and not only `bcc run` itself; compiler/driver.bcc and
+##     tools/verify.bcc call run_command and module_path; compiler/driver.bcc
+##     calls unique_number (Driver.scratch) to name the executable a `bcc run`
+##     builds; cli.bcc also calls quote_argument and set_env. folder_names lists
+##     a folder for tools/verify.bcc, tools/evidence.bcc, runtime/storage.bcc
+##     (remove_tree), runtime/transaction.bcc, and runtime/library/files.bcc.
+##     env and set_env are the machine's environment variables, read by
+##     runtime/library/command.bcc, the GUI library, and the tests.
+##     start_command and finish_command run a program alongside this one (a
+##     window to post messages to; start_command_with also gives it a file for
+##     its standard input), and are used by tests/gui_messages.bcc, and by
+##     tools/studio/tasks.bcc, which looks at a command on a timer so the Studio
+##     window never freezes. Uses the raw-mode Windows.* intrinsics
+##     (CreateProcessA, WaitForSingleObject, GetExitCodeProcess,
+##     TerminateProcess, GetModuleFileNameA, CreateFileA, CloseHandle,
+##     FindFirstFileA, FindNextFileA, FindClose, GetEnvironmentVariableA,
+##     SetEnvironmentVariableA, GetTickCount64) and Runtime.c_text and
+##     Runtime.allocate.
+##
+## Settings / parameters:
+##     run_command(command, source, sink, diagnostics): `command` is a full
+##     command line (the program first; quote an argument that has spaces with
+##     quote_argument); `source` is a file to use as standard input, `sink` a
+##     file that receives standard output, and `diagnostics` a file that
+##     receives standard error, each "" to use this process's own. The result is
+##     the child's exit code, or -1 when the program could not be started or a
+##     redirected file could not be opened. quote_argument(argument) writes one
+##     argument so that the Windows rules (runtime/library/command.bcc) read it
+##     back exactly. start_command(command, diagnostics) returns a process
+##     handle at once (-1 when it could not be started); command_running(handle)
+##     is 1 while it is still going and never ends it; finish_command(handle,
+##     timeout_ms) waits for it and returns its exit code, or -2 when it was
+##     still running after `timeout_ms` and was ended (a timeout of 0 ends it at
+##     once if it is still going, which is how Stop works). All three have the
+##     authority process.run. window_flag() -> the creation flag
+##     run_command_until and start_command_with start a program with:
+##     CREATE_NO_WINDOW when the environment variable BCC_NO_CONSOLE is set,
+##     else 0.
+##     start_detached(command, sink, folder) -> 0 when `command` was started
+##     with no console of its own and no standard input (DETACHED_PROCESS), its
+##     standard output and error going to the file `sink`, in the folder
+##     `folder` ("" for this process's own), and the program let go of so that
+##     it goes on when this one ends; -1 when it could not be started. Both are
+##     for `bcc studio --detach` (cli.bcc). run_command_until(command, source,
+##     sink, diagnostics, stop_file) is run_command that, while the child runs,
+##     looks every 200 milliseconds for the file `stop_file` and, when it
+##     exists, ends the child with the exit code 3221225786 (0xC000013A, what
+##     Windows reports for a console interrupted with Ctrl+C) and returns that;
+##     "" looks for nothing and waits without looking, which is what run_command
+##     does. start_command_with(command, source, diagnostics) is start_command
+##     with `source`, a file to use as the program's standard input ("" for this
+##     process's own). Both have the authority process.run
+##     (compiler/effects.bcc).
+##     unique_number() -> a Whole from 0 to 99999999: the milliseconds since the
+##     machine started, mixed with where the next allocation lands.
+##
+## Edge cases:
+##     Redirected files are opened inheritable
+##     (SECURITY_ATTRIBUTES.bInheritHandle = 1) and closed in this process once
+##     the child has finished (start_command_with closes them as soon as the
+##     child has its own copies, so a second command can open the same output
+##     file for writing when the first has ended: a copy kept open would make
+##     Windows refuse a second open for writing of a file that another handle
+##     holds open with only read sharing, which the second step of a Studio
+##     command (the tests built by Test are run as a second step into the same
+##     output file) would meet).
+##     A stop file is only looked for while the child runs; one that exists
+##     before it starts ends it within 200 milliseconds, so whoever uses one
+##     removes it first (Tasks.arm, tools/studio/tasks.bcc). Memory from the
+##     allocator is never reused, so the STARTUPINFO and PROCESS_INFORMATION
+##     blocks start zeroed; the fields that matter are still written explicitly.
+##     Handles of this process are shared with the child only through the three
+##     standard handles.
+##     With BCC_NO_CONSOLE set a child is started with CREATE_NO_WINDOW, so it
+##     gets a hidden console of its own: what it writes goes where it was
+##     redirected (its handles are passed explicitly), and a Ctrl+C typed in
+##     another console does not reach it. A detached program has no console and
+##     no input, and its output file is opened by this process and closed here
+##     once the child has its own copy. quote_argument leaves an argument alone
+##     when nothing in it needs protecting (not empty, no space, tab, or quote),
+##     and otherwise doubles the backslashes that come before a quote or the
+##     closing quote, so no backslash can escape the wrong character;
+##     tests/quoting.bcc checks it. unique_number differs on every call in a
+##     process (memory is never reused, so the allocation it measures moves on);
+##     tests/run.bcc checks that two names made from it differ.
+##
+## Known limitations:
+##     run_command has no time limit: a child that never ends blocks the caller
+##     (finish_command has one, and run_command_until can be told to end the
+##     child by a file). A grandchild that the child started is not ended with
+##     it: only the program `bcc run` started is. No environment control, and
+##     only start_detached chooses a working folder; every other child runs in
+##     the caller's folder. There is no limit on a child's memory or process
+##     count.
+##     unique_number is not a guarantee against another process: two that start
+##     in the same millisecond with the same heap layout get the same number, so
+##     the caller (Driver.scratch) also looks for a file of that name before it
+##     uses one.
+##
+## Examples:
+##     code = Runtime.run_command("build/tests.exe", "", "build/tests.out", "build/tests.err")
+##     line = Runtime.quote_argument("two words")      -> "\"two words\""
+##     name = "build/run-" + fill_front(to_phrase(Runtime.unique_number()), 8, "0") + ".exe"
+##     code = Runtime.run_command_until("build/window.exe", "", "", "", "build/stop.txt")     (ends the program when build/stop.txt appears)
+##     handle = Runtime.start_command_with("build/asks.exe", "build/answers.txt", "build/asks.out")
+##     started = Runtime.start_detached("C:/bcc/build/bcc.exe studio", "C:/bcc/build/studio-launch.txt", "C:/bcc")      (Studio in C:/bcc, with no console)
+
+raw mode
+
+job run_command(command: Phrase, source: Phrase, sink: Phrase, diagnostics: Phrase):
+    # runs the command and waits for it as long as it takes; see
+    # run_command_until for the same with a way to end it
+    give Runtime.run_command_until(command, source, sink, diagnostics, "")
+
+job window_flag():
+    # the creation flag for a program this process starts: CREATE_NO_WINDOW
+    # (0x08000000, 134217728) when the environment variable BCC_NO_CONSOLE is
+    # set, else 0. `bcc studio --detach` sets it for the Studio it starts, which
+    # has no console, so that every console program Studio starts in turn
+    # (bcc.exe for a Run or a Check, and the program) gets a hidden console of
+    # its own and not a visible one that flashes. It is a variable and not a
+    # look at this process's handles because a detached program's standard
+    # handles are files, which look the same as those of a program with a
+    # console whose output is redirected. Unset, which is every program started
+    # from a console, it is 0, and the child shares the console of its parent as
+    # before.
+    provided Runtime.env("BCC_NO_CONSOLE") != "":
+        give 134217728
+
+    give 0
+
+job start_detached(command: Phrase, sink: Phrase, folder: Phrase):
+    # starts `command` with no console of its own (DETACHED_PROCESS, 8) and no
+    # standard input, its standard output and error going to the file `sink`,
+    # lets go of it, and returns 0 when it was started or -1 when not. The
+    # program goes on after this one ends: it is how `bcc studio --detach`
+    # leaves a Studio running when the console Explorer made for the
+    # double-click closes with the process that opened it.
+    # `folder` is the folder the program starts in (CreateProcessA's
+    # lpCurrentDirectory), "" for this process's own: a bcc.exe opened from
+    # Explorer starts in seed\ or build\, and Studio belongs in the BCC folder
+    call Runtime.ledger_note("start", command)
+    where = 0
+
+    provided folder != "":
+        where = Runtime.c_text(folder)
+
+    attributes = Runtime.allocate(24)
+    call Memory.write(attributes, 24)
+    call Memory.write(attributes + 8, 0)
+    call Memory.write(attributes + 16, 1)
+    output_handle = Windows.create_file(Runtime.c_text(sink), 1073741824, 1, attributes, 2, 128, 0)
+
+    provided output_handle == -1:
+        give -1
+
+    startup = Runtime.allocate(104)
+    call Memory.write32(startup, 104)
+    call Memory.write32(startup + 60, 256)
+    call Memory.write(startup + 80, 0)
+    call Memory.write(startup + 88, output_handle)
+    call Memory.write(startup + 96, output_handle)
+    process = Runtime.allocate(24)
+
+    started = Windows.create_process(0, Runtime.c_text(command), 0, 0, 1, 8, 0, where, startup,
+            process)
+
+    call Windows.close(output_handle)
+
+    provided started == 0:
+        give -1
+
+    call Windows.close(Memory.read(process + 8))
+    call Windows.close(Memory.read(process))
+    give 0
+
+job run_command_until(command: Phrase, source: Phrase, sink: Phrase, diagnostics: Phrase,
+        stop_file: Phrase):
+    # run_command that also watches for a file: while the child runs, this looks
+    # every 200 milliseconds for `stop_file`, and when it exists ends the child
+    # with the exit code 3221225786 (0xC000013A, the code Windows gives a
+    # console that was interrupted) and returns that. "" watches for nothing and
+    # waits without looking.
+    call Runtime.ledger_note("run", command)
+    attributes = Runtime.allocate(24)
+    call Memory.write(attributes, 24)
+    call Memory.write(attributes + 8, 0)
+    call Memory.write(attributes + 16, 1)
+    input_handle = Windows.std_handle(-10)
+    output_handle = Windows.std_handle(-11)
+
+    provided source != "":
+        input_handle = Windows.create_file(Runtime.c_text(source), 2147483648, 1, attributes, 3,
+                128, 0)
+
+        provided input_handle == -1:
+            give -1
+
+    provided sink != "":
+        output_handle = Windows.create_file(Runtime.c_text(sink), 1073741824, 1, attributes, 2, 128,
+                0)
+
+        provided output_handle == -1:
+            give -1
+
+    error_handle = Windows.std_handle(-12)
+
+    provided diagnostics != "":
+        error_handle = Windows.create_file(Runtime.c_text(diagnostics), 1073741824, 1, attributes,
+                2, 128, 0)
+
+        provided error_handle == -1:
+            give -1
+
+    startup = Runtime.allocate(104)
+    call Memory.write(startup, 104)
+    call Memory.write(startup + 60, 256)
+    call Memory.write(startup + 80, input_handle)
+    call Memory.write(startup + 88, output_handle)
+    call Memory.write(startup + 96, error_handle)
+    process = Runtime.allocate(24)
+
+    started = Windows.create_process(0, Runtime.c_text(command), 0, 0, 1, Runtime.window_flag(), 0,
+            0, startup, process)
+
+    code = -1
+
+    provided started != 0:
+        handle = Memory.read(process)
+        interval = 4294967295
+
+        provided stop_file != "":
+            interval = 200
+
+        waiting = yes
+
+        during waiting:
+            waited = Windows.wait(handle, interval)
+
+            provided waited != 258:
+                waiting = no
+            otherwise provided Windows.file_attributes(Runtime.c_text(stop_file)) != 4294967295:
+                call Windows.terminate_process(handle, 3221225786)
+                call Windows.wait(handle, 5000)
+                waiting = no
+
+        cell = Runtime.allocate(8)
+        call Memory.write(cell, 0)
+        call Windows.exit_code(handle, cell)
+        code = Memory.read(cell)
+        call Windows.close(handle)
+        call Windows.close(Memory.read(process + 8))
+
+    provided source != "":
+        call Windows.close(input_handle)
+
+    provided sink != "":
+        call Windows.close(output_handle)
+
+    provided diagnostics != "":
+        call Windows.close(error_handle)
+
+    call Runtime.ledger_note("exit", to_phrase(code) + " " + command)
+    give code
+
+job unique_number():
+    # a number from 0 to 99999999 for naming a file no other run uses: the
+    # milliseconds since the machine started, mixed with where the next
+    # allocation lands, which differs on every call because memory is never
+    # freed (so two calls in one process differ, and two processes that start in
+    # different milliseconds differ). A name is still checked against the folder
+    # by the caller (Driver.scratch)
+    place = Runtime.allocate(8)
+    call Windows.tick_count() as ticks
+    give Math.remainder(ticks * 4099 + place, 100000000)
+
+job module_path():
+    # the full path of the running executable
+    buffer = Runtime.allocate(1024)
+    size = Windows.module_path(0, buffer, 1024)
+    value = Runtime.text_new(size)
+    call Runtime.copy_bytes(value + 8, buffer, size)
+    give Memory.text(value)
+
+job path_key(text: Phrase):
+    # a path in the one form two paths are compared in: lower case, / between
+    # the names, and no empty or . names
+    kept = []
+
+    walk piece through cut_at(stitch(cut_at(in_lowercase(text), "\\"), "/"), "/"):
+        provided piece != "" also piece != ".":
+            add piece to kept
+
+    give stitch(kept, "/")
+
+job working_folder():
+    # the folder this program runs in, in the form of Runtime.path_key, or
+    # ":unknown" when Windows does not say (GetCurrentDirectoryA)
+    buffer = Runtime.allocate(1024)
+    size = Windows.current_folder(1024, buffer)
+
+    provided size == 0 alternatively size >= 1024:
+        give ":unknown"
+
+    give Runtime.path_key(Memory.text(Runtime.c_name(buffer)))
+
+job folder_names(path: Phrase):
+    # folder_names with no check (remove_tree)
+    call Runtime.ledger_note("list", path)
+    names = []
+    data = Runtime.allocate(320)
+    search = Windows.find_first(Runtime.c_text(path + "/*"), data)
+
+    provided search != -1:
+        more = 1
+
+        during more != 0:
+            name = Memory.text(Runtime.c_name(data + 44))
+
+            provided name != "." also name != "..":
+                add name to names
+
+            more = Windows.find_next(search, data)
+
+        call Windows.find_close(search)
+
+    give names
+
+job environment_value(name: Phrase):
+    # the value of an environment variable, "" when it is not set, with no line
+    # in the ledger: the ledger looks BCC_LEDGER up with it, and a lookup costs
+    # 32 KB that the allocator never gives back, so it is made once
+    buffer = Runtime.allocate(32768)
+    size = Windows.get_environment(Runtime.c_text(name), buffer, 32768)
+
+    provided size == 0 alternatively size > 32767:
+        give ""
+
+    value = Runtime.text_new(size)
+    call Runtime.copy_bytes(value + 8, buffer, size)
+    give Memory.text(value)
+
+job env(name: Phrase):
+    # the value of an environment variable, "" when it is not set. A program
+    # that wants it through the library says so in the ledger
+    # (Command.environment)
+    give Runtime.environment_value(name)
+
+job set_env(name: Phrase, value: Phrase):
+    # sets an environment variable of this process (and of the programs it
+    # starts afterwards)
+    call Runtime.ledger_note("setenv", name)
+    give Windows.set_environment(Runtime.c_text(name), Runtime.c_text(value))
+
+job quote_argument(argument: Phrase):
+    # one command-line argument quoted so that CommandLineToArgvW (and the C
+    # runtime) read it back unchanged
+    provided (measure(argument) > 0
+            also lacking (" " among argument)
+            also lacking ("\t" among argument)
+            also lacking ("\"" among argument)):
+        give argument
+
+    characters = []
+
+    walk character through argument:
+        add character to characters
+
+    out = "\""
+    index = 0
+    size = measure(characters)
+
+    during index < size:
+        slashes = 0
+
+        during index < size also characters[index] == "\\":
+            slashes = slashes + 1
+            index = index + 1
+
+        provided index == size:
+            out = out + "\\" * (2 * slashes)
+        otherwise provided characters[index] == "\"":
+            out = out + "\\" * (2 * slashes + 1) + "\""
+            index = index + 1
+        otherwise:
+            out = out + "\\" * slashes + characters[index]
+            index = index + 1
+
+    give out + "\""
+
+job start_command(command: Phrase, diagnostics: Phrase):
+    # starts a program and returns at once with the process handle (to pass to
+    # Runtime.finish_command), or -1 when it could not be started; its standard
+    # output and error go to the file `diagnostics` (or this process's own when
+    # "")
+    give Runtime.start_command_with(command, "", diagnostics)
+
+job start_command_with(command: Phrase, source: Phrase, diagnostics: Phrase):
+    # start_command that also gives the program a file for its standard input
+    # (`source`, or this process's own when ""). The files are opened here and
+    # closed here once the program has them:
+    # the program keeps its own copies, so another command can open the same
+    # `diagnostics` file for writing when this one has ended
+    call Runtime.ledger_note("start", command)
+    attributes = Runtime.allocate(24)
+    call Memory.write(attributes, 24)
+    call Memory.write(attributes + 8, 0)
+    call Memory.write(attributes + 16, 1)
+    input_handle = Windows.std_handle(-10)
+
+    provided source != "":
+        input_handle = Windows.create_file(Runtime.c_text(source), 2147483648, 1, attributes, 3,
+                128, 0)
+
+        provided input_handle == -1:
+            give -1
+
+    output_handle = Windows.std_handle(-11)
+
+    provided diagnostics != "":
+        output_handle = Windows.create_file(Runtime.c_text(diagnostics), 1073741824, 1, attributes,
+                2, 128, 0)
+
+        provided output_handle == -1:
+            provided source != "":
+                call Windows.close(input_handle)
+
+            give -1
+
+    startup = Runtime.allocate(104)
+    call Memory.write32(startup, 104)
+    call Memory.write32(startup + 60, 256)
+    call Memory.write(startup + 80, input_handle)
+    call Memory.write(startup + 88, output_handle)
+    call Memory.write(startup + 96, output_handle)
+    process = Runtime.allocate(24)
+
+    started = Windows.create_process(0, Runtime.c_text(command), 0, 0, 1, Runtime.window_flag(), 0,
+            0, startup, process)
+
+    provided source != "":
+        call Windows.close(input_handle)
+
+    provided diagnostics != "":
+        call Windows.close(output_handle)
+
+    provided started == 0:
+        give -1
+
+    call Windows.close(Memory.read(process + 8))
+    give Memory.read(process)
+
+job command_running(handle: Whole):
+    # 1 while a program started with Runtime.start_command is still running,
+    # else 0; unlike finish_command this never ends it
+    provided Windows.wait(handle, 0) == 258:
+        give 1
+
+    give 0
+
+job finish_command(handle: Whole, timeout_ms: Whole):
+    # waits for a program started with Runtime.start_command and returns its
+    # exit code, or -2 when it was still running after `timeout_ms` and was
+    # ended
+    waited = Windows.wait(handle, timeout_ms)
+
+    provided waited == 258:
+        call Windows.terminate_process(handle, 1)
+        call Windows.wait(handle, 5000)
+        call Windows.close(handle)
+
+        call Runtime.ledger_note("exit",
+                "-2 a program that was still running after " + to_phrase(timeout_ms) + " ms was ended")
+
+        give -2
+
+    cell = Runtime.allocate(8)
+    call Memory.write(cell, 0)
+    call Windows.exit_code(handle, cell)
+    call Windows.close(handle)
+
+    call Runtime.ledger_note("exit",
+            to_phrase(Memory.read(cell)) + " a program started with start_command")
+
+    give Memory.read(cell)

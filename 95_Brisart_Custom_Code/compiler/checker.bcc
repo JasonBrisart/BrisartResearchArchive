@@ -1,0 +1,1469 @@
+## Purpose:
+##     Types and checks a parsed program before any machine code exists, and
+##     returns the program with every expression annotated with its type. Values
+##     are Whole, Truth, Phrase, Card, Series<T>, or Mixed (a boxed value of any
+##     type, including absent). The checker infers every variable's type and
+##     every job's result type, decides where compiled code needs dynamic
+##     (Mixed) jobs, resolves every helper to a runtime job, and enforces: names
+##     assigned before use, let and set rules, stop and skip only inside loops,
+##     declared parameter types that exist, defined call targets with matching
+##     argument count and assignable types, `give success` only in the entry
+##     job, Phrase storage paths, and raw-mode-only and statement-only
+##     intrinsics.
+##     Which authorities a job brings, and the rule that a job with effects is
+##     called with `call` and not inside an expression (so every effect stays
+##     visible in the source), are compiler/effects.bcc's: the checker records
+##     each job's calls and asks Effects.
+##
+## Communication / relationships:
+##     compiler/pipeline.bcc calls Checker.runtime(runtime) once to type
+##     runtime/*.bcc, then Checker.program(user, typed_runtime) for each program
+##     (user carries the records declared in every module). The checker uses
+##     compiler/effects.bcc (Effects.of_statements, Effects.closure,
+##     Effects.purity, Effects.edge_target) for everything about effects.
+##     compiler/codegen.bcc consumes the typed trees ("type" on every
+##     expression, "runtime" and "expects" on every helper, "types", "result",
+##     and typed parameters on every job) and repeats none of these checks. What
+##     a type is and how two types relate are compiler/types.bcc's (Types.exact,
+##     merge, assignable, orderable, and Types.tag, the one mapping from a type
+##     to the runtime tag that runtime/values.bcc dispatches on), and the one
+##     table of jobs the compiler implements inline is compiler/intrinsics.bcc's
+##     (Intrinsics.find); the checker asks both and keeps neither. The name of a
+##     helper (a domain form or a written name) is turned into the runtime's
+##     name by Vocabulary.canonical (compiler/vocabulary.bcc).
+##
+## Settings / parameters:
+##     Jobs are named by their `full` name; runtime jobs Runtime.<name>. Type
+##     text: "Whole", "Truth", "Phrase", "Card", "Mixed", "Series<T>", and "?"
+##     for not yet known. Tags: Whole 1, Truth 2, Phrase 3, Series 4, Card 5,
+##     Mixed 6, unknown 0. Inference runs tolerant passes until result types
+##     stop changing, then one strict pass with every variable's final type.
+##     Runtime jobs are typed on their own, once per compiler process. A helper
+##     is either a statically typed plan (Checker.helper_plan) or the BCC job
+##     Runtime.helper_<name> in runtime/helpers.bcc, whose parameter and result
+##     types become the plan. Checker.graph_of(reports, names) -> {job: the jobs
+##     it calls, each once, in name order}; Checker.program returns it for the
+##     program's jobs, and Checker.runtime keeps one for the runtime's in the
+##     runtime card ("graph"), which Rings.refusal reads (compiler/rings.bcc).
+##
+## Edge cases:
+##     A variable or result that holds two types becomes Mixed, a value may
+##     change type; two different list types also become Mixed, because a list
+##     keeps the item layout it was created with. A list literal with mixed
+##     items is a Series<Mixed>. `add` to a Series<T> refuses an item of another
+##     static type; the first item added to an empty list decides its type, and
+##     a Mixed item makes it a Series<Mixed>. Parameters keep their declared
+##     type. A job that can end without `give` has result Mixed. `define` of a
+##     name already assigned, `define` inside a loop (which would run again and
+##     fail), and `redefine` of a name not yet assigned are compile errors.
+##     `attempt` recovers named failures raised anywhere inside it; runtime
+##     errors are never recoverable. A `all or nothing:` is an attempt marked as
+##     a guard: `give` and a `leave`/`skip` that would leave it are compile
+##     errors, so its commit is never skipped. A name assigned only inside a
+##     branch counts as assigned for every later line; if the branch did not
+##     run, its slot reads 0 (absent for Mixed) where a strict reading would be
+##     an unknown-name error. Ordering operands that can never be ordered is
+##     refused at compile time.
+##
+## Known limitations:
+##     Type inference is per program, not per call site. An Exact, and the
+##     result of `/` on two Wholes (a Whole when the division is exact, an Exact
+##     otherwise), is Mixed: Exact arithmetic is dynamic.
+##
+## Examples:
+##     Checker.program(Parser.program(source), Checker.runtime(runtime).runtime)  -> {"error": absent, "entry": ..., ...}
+
+needs "vocabulary.bcc"
+needs "types.bcc"
+needs "intrinsics.bcc"
+needs "effects.bcc"
+
+library Checker:
+    # ---------- results ----------
+    job fail(message: Phrase, line: Whole):
+        give {"error": "line " + to_phrase(line) + ": " + message}
+
+    job typed(node: Card, kind: Phrase, children: Card, calls: Series):
+        give {"error": absent, "node": overlay(overlay(node, children), {"type": kind}),
+                "type": kind, "calls": calls}
+
+    # ---------- expressions ----------
+    job expressions(nodes: Series, context: Card, scope: Card, line: Whole):
+        # types a Series of expressions; returns {"error", "nodes", "types",
+        # "calls"}
+        nodes_out = []
+        types = []
+        calls = []
+
+        walk node through nodes:
+            checked = Checker.expression(node, context, scope, line)
+
+            provided checked.error != absent:
+                give checked
+
+            add checked.node to nodes_out
+            add checked.type to types
+            calls = calls + checked.calls
+
+        give {"error": absent, "nodes": nodes_out, "types": types, "calls": calls}
+
+    job loose(kind: Phrase, context: Card):
+        # true when a type is unknown during a tolerant pass, so a rule cannot
+        # be decided yet
+        give kind == "?" also lacking context.strict
+
+    job expression(node: Card, context: Card, scope: Card, line: Whole):
+        # returns {"error", "node" (typed), "type", "calls"}; scope: vars (name
+        # -> type), names, fixed (parameters)
+        kind = node.kind
+
+        provided kind == "integer":
+            give Checker.typed(node, "Whole", {}, [])
+
+        provided kind == "boolean":
+            give Checker.typed(node, "Truth", {}, [])
+
+        provided kind == "text":
+            give Checker.typed(node, "Phrase", {}, [])
+
+        provided kind == "absent":
+            give Checker.typed(node, "Mixed", {}, [])
+
+        provided kind == "decimal":
+            give Checker.typed(node, "Mixed", {}, [])
+
+        provided kind == "name":
+            provided lacking (node.name among scope.names):
+                give Checker.fail("unknown name " + node.name, line)
+
+            found = "?"
+
+            provided keeps_key(scope.vars, node.name):
+                found = scope.vars[node.name]
+
+            give Checker.typed(node, found, {}, [])
+
+        provided kind == "call":
+            give Checker.call(node, context, scope, line, yes)
+
+        provided kind == "helper":
+            give Checker.helper(node, context, scope, line)
+
+        provided kind == "list":
+            items = Checker.expressions(node.items, context, scope, line)
+
+            provided items.error != absent:
+                give items
+
+            # joined_type is not `inner`, which the negate branch below uses for
+            # a Card: one name for two types in one job is a type error the
+            # checker reports
+            joined_type = "?"
+
+            walk item_type through items.types:
+                merged = Types.exact(joined_type, item_type)
+
+                provided merged == absent:
+                    joined_type = "Mixed"
+                otherwise:
+                    joined_type = merged
+
+            provided joined_type == "Mixed":
+                walk item_type through items.types:
+                    provided item_type == "?" also context.strict:
+                        give Checker.fail("cannot tell the type of a list item", line)
+
+            give Checker.typed(node, "Series<" + joined_type + ">", {"items": items.nodes},
+                    items.calls)
+
+        provided kind == "record":
+            key_nodes = Checker.expressions(node.keys, context, scope, line)
+
+            provided key_nodes.error != absent:
+                give key_nodes
+
+            value_nodes = Checker.expressions(node.values, context, scope, line)
+
+            provided value_nodes.error != absent:
+                give value_nodes
+
+            walk key_type through key_nodes.types:
+                provided (lacking (key_type among ["Phrase", "Mixed"])
+                        also lacking Checker.loose(key_type, context)):
+                    give Checker.fail("record keys must be Phrase, received " + key_type, line)
+
+            give Checker.typed(node, "Card", {"keys": key_nodes.nodes, "values": value_nodes.nodes},
+                    key_nodes.calls + value_nodes.calls)
+
+        provided kind == "field":
+            base = Checker.expression(node.base, context, scope, line)
+
+            provided base.error != absent:
+                give base
+
+            provided (lacking (base.type among ["Card", "Mixed"])
+                    also lacking Checker.loose(base.type, context)):
+                give Checker.fail("field access needs a Card, received " + base.type, line)
+
+            give Checker.typed(node, "Mixed", {"base": base.node}, base.calls)
+
+        provided kind == "negate" alternatively kind == "not":
+            inner = Checker.expression(node.value, context, scope, line)
+
+            provided inner.error != absent:
+                give inner
+
+            provided kind == "not":
+                give Checker.typed(node, "Truth", {"value": inner.node}, inner.calls)
+
+            provided inner.type == "Mixed" alternatively Checker.loose(inner.type, context):
+                give Checker.typed(node, inner.type, {"value": inner.node}, inner.calls)
+
+            provided inner.type != "Whole":
+                give Checker.fail("unary - needs a Whole, received " + inner.type, line)
+
+            give Checker.typed(node, "Whole", {"value": inner.node}, inner.calls)
+
+        provided kind == "index":
+            give Checker.index(node, context, scope, line)
+
+        provided kind == "choice":
+            parts = Checker.expressions([node.condition, node.then, node.otherwise], context, scope,
+                    line)
+
+            provided parts.error != absent:
+                give parts
+
+            result = Types.merge(parts.types[1], parts.types[2])
+
+            provided (Checker.loose(parts.types[1], context)
+                    alternatively Checker.loose(parts.types[2], context)):
+                result = "?"
+
+            children = {"condition": parts.nodes[0], "then": parts.nodes[1],
+                    "otherwise": parts.nodes[2]}
+
+            give Checker.typed(node, result, children, parts.calls)
+
+        parts = Checker.expressions([node.left, node.right], context, scope, line)
+
+        provided parts.error != absent:
+            give parts
+
+        children = {"left": parts.nodes[0], "right": parts.nodes[1]}
+
+        provided kind == "logic":
+            give Checker.typed(node, "Truth", children, parts.calls)
+
+        provided (kind == "binary"
+                also node.op == "+"
+                also Checker.joins_text(parts.types[0], parts.types[1])):
+            # a Phrase and a Whole, Exact, or Truth added together: the value is
+            # written as text and the two are joined ("Saved " + count + "
+            # files"). The side that is not a Phrase becomes the helper
+            # to_phrase, as if the author had written it, and the expression is
+            # typed again, so the machine code is the same as for the longer
+            # form
+            joined = {"left": node.left, "right": node.right}
+
+            provided parts.types[0] != "Phrase":
+                joined = card_set(joined, "left", {"kind": "helper", "name": "to_phrase",
+                        "arguments": [node.left]})
+
+            provided parts.types[1] != "Phrase":
+                joined = card_set(joined, "right", {"kind": "helper", "name": "to_phrase",
+                        "arguments": [node.right]})
+
+            give Checker.expression(overlay(node, joined), context, scope, line)
+
+        provided kind == "binary":
+            give Checker.binary(node, parts.types[0], parts.types[1], children, parts.calls,
+                    context, line)
+
+        give Checker.compare(node, parts.types[0], parts.types[1], children, parts.calls, context,
+                line)
+
+    job index(node: Card, context: Card, scope: Card, line: Whole):
+        parts = Checker.expressions([node.base, node.index], context, scope, line)
+
+        provided parts.error != absent:
+            give parts
+
+        children = {"base": parts.nodes[0], "index": parts.nodes[1]}
+        base = parts.types[0]
+        key = parts.types[1]
+
+        provided base == "Mixed" alternatively Checker.loose(base, context):
+            give Checker.typed(node, "Mixed", children, parts.calls)
+
+        provided base == "Card":
+            provided lacking Types.assignable(key, "Phrase"):
+                give Checker.fail("record keys must be Phrase, received " + key, line)
+
+            give Checker.typed(node, "Mixed", children, parts.calls)
+
+        provided lacking (base == "Phrase" alternatively Types.is_series(base)):
+            give Checker.fail("cannot index " + base, line)
+
+        provided lacking Types.assignable(key, "Whole"):
+            give Checker.fail("indexes must be Wholes, received " + key, line)
+
+        provided base == "Phrase":
+            give Checker.typed(node, "Phrase", children, parts.calls)
+
+        result = Types.element(base)
+
+        provided result == "?" also context.strict:
+            result = "Mixed"
+
+        give Checker.typed(node, result, children, parts.calls)
+
+    job joins_text(left: Phrase, right: Phrase):
+        # whether two types added together are a Phrase and a value that can be
+        # written as text (a Whole, an Exact, or a Truth), in either order
+        values = ["Whole", "Exact", "Truth"]
+        give (left == "Phrase" also (right among values)) alternatively (right == "Phrase" also (left among values))
+
+    job binary(node: Card, left: Phrase, right: Phrase, children: Card, calls: Series,
+            context: Card, line: Whole):
+        provided left == "Mixed" alternatively right == "Mixed":
+            give Checker.typed(node, "Mixed", children, calls)
+
+        provided Checker.loose(left, context) alternatively Checker.loose(right, context):
+            result = left
+
+            provided left == "?":
+                result = right
+
+            give Checker.typed(node, result, children, calls)
+
+        provided node.op == "/" also left == "Whole" also right == "Whole":
+            give Checker.typed(node, "Mixed", children, calls)
+
+        provided left == "Whole" also right == "Whole":
+            give Checker.typed(node, "Whole", children, calls)
+
+        provided node.op == "+" also left == "Phrase" also right == "Phrase":
+            give Checker.typed(node, "Phrase", children, calls)
+
+        provided (node.op == "*"
+                also ((left == "Phrase" also right == "Whole") alternatively (left == "Whole" also right == "Phrase"))):
+            give Checker.typed(node, "Phrase", children, calls)
+
+        provided node.op == "+" also Types.is_series(left) also Types.is_series(right):
+            joined_type = Types.exact(Types.element(left), Types.element(right))
+
+            provided joined_type == absent:
+                joined_type = "Mixed"
+
+            give Checker.typed(node, "Series<" + joined_type + ">", children, calls)
+
+        provided node.op == "+":
+            give Checker.fail("+ needs two Wholes, two Phrases, two Series, or a Phrase and a Whole, Exact, or Truth, received " + left + " and " + right,
+                    line)
+
+        provided node.op == "*":
+            give Checker.fail("* needs two Wholes, or a Phrase and a Whole, received " + left + " and " + right,
+                    line)
+
+        give Checker.fail(node.op + " needs two Wholes, received " + left + " and " + right, line)
+
+    job compare(node: Card, left: Phrase, right: Phrase, children: Card, calls: Series,
+            context: Card, line: Whole):
+        operator = node.op
+
+        provided Checker.loose(left, context) alternatively Checker.loose(right, context):
+            give Checker.typed(node, "Truth", children, calls)
+
+        provided operator == "in" alternatively operator == "not in":
+            provided lacking (right among ["Phrase", "Card",
+                    "Mixed"] alternatively Types.is_series(right)):
+                give Checker.fail("membership needs a Series, Card, or Phrase, received " + right,
+                        line)
+
+            provided right among ["Phrase", "Card"] also lacking Types.assignable(left, "Phrase"):
+                shown = "among"
+
+                provided operator == "not in":
+                    shown = "outside"
+
+                give Checker.fail(shown + " on " + right + " needs a Phrase, received " + left,
+                        line)
+
+            give Checker.typed(node, "Truth", children, calls)
+
+        provided operator among ["==", "!="]:
+            give Checker.typed(node, "Truth", children, calls)
+
+        provided lacking Types.orderable(left, right):
+            give Checker.fail("cannot order " + left + " and " + right, line)
+
+        give Checker.typed(node, "Truth", children, calls)
+
+    job helper(node: Card, context: Card, scope: Card, line: Whole):
+        # resolves a helper (a domain form is first renamed to the base helper
+        # it calls) to the runtime job codegen calls ("runtime"), the argument
+        # types it needs ("expects"), and its result type.
+        # Statically typed plans (Checker.helper_plan) cover the helpers the
+        # compiler itself uses;
+        # every other helper is the BCC job Runtime.helper_<name> in
+        # runtime/helpers.bcc, whose parameter and result types are the plan.
+        # coalesce, min, max, minimum, maximum, and round take any number of
+        # arguments and receive them as one Series<Mixed>.
+        written = node.name
+        name = Vocabulary.canonical(written)
+        target = "Runtime.helper_" + name
+        variadic = name among ["coalesce", "max", "maximum", "min", "minimum", "round"]
+        argument_count = measure(node.arguments)
+        parts = Checker.expressions(node.arguments, context, scope, line)
+
+        provided parts.error != absent:
+            give parts
+
+        types = parts.types
+        children = {"arguments": parts.nodes, "name": name}
+
+        walk given through types:
+            provided Checker.loose(given, context):
+                give Checker.typed(node, "?",
+                        overlay(children, {"runtime": absent, "expects": []}), parts.calls)
+
+        plan = absent
+
+        provided argument_count > 0:
+            plan = Checker.helper_plan(name, types)
+
+        provided plan != absent also plan.error != absent:
+            give Checker.fail(plan.error, line)
+
+        provided plan == absent:
+            provided lacking keeps_key(context.operations, target):
+                give Checker.fail(written + "() is not compiled yet", line)
+
+            expects = []
+
+            walk parameter through context.operations[target].parameters:
+                add parameter.type to expects
+
+            result = context.returns[target]
+
+            provided result == "?":
+                result = "Mixed"
+
+            plan = {"runtime": "helper_" + name, "expects": expects, "result": result}
+
+            provided variadic:
+                provided name == "round" also (argument_count < 1 alternatively argument_count > 2):
+                    give Checker.fail(written + "() expects 1 to 2 arguments, received " + to_phrase(argument_count),
+                            line)
+
+                children = card_set(children, "arguments",
+                        [{"kind": "list", "items": parts.nodes, "type": "Series<Mixed>"}])
+
+                types = ["Series<Mixed>"]
+
+        provided lacking variadic also argument_count != measure(plan.expects):
+            give Checker.fail(written + "() expects " + to_phrase(measure(plan.expects)) + " arguments, received " + to_phrase(argument_count),
+                    line)
+
+        position = 0
+
+        walk wanted through plan.expects:
+            provided lacking Types.assignable(types[position], wanted):
+                give Checker.fail(written + "() argument " + to_phrase(position + 1) + " must be " + wanted + ", received " + types[position],
+                        line)
+
+            position = position + 1
+
+        give Checker.typed(node, plan.result,
+                overlay(children, {"runtime": plan.runtime, "expects": plan.expects}),
+                parts.calls)
+
+    job helper_plan(name: Phrase, types: Series):
+        # a statically typed plan {"error", "runtime", "expects", "result"} for
+        # helpers whose argument types allow one, or absent to use the generic
+        # Mixed plan
+        first_type = types[0]
+        second = "?"
+
+        provided measure(types) > 1:
+            second = types[1]
+
+        provided name == "range":
+            give {"error": absent, "runtime": "range", "expects": ["Whole", "Whole"],
+                    "result": "Series<Whole>"}
+
+        provided name == "quotient":
+            give {"error": absent, "runtime": "int_quotient", "expects": ["Whole", "Whole"],
+                    "result": "Whole"}
+
+        provided name == "type_name":
+            give {"error": absent, "runtime": "any_type_name", "expects": ["Mixed"],
+                    "result": "Phrase"}
+
+        texts = {"trim": ["text_trim", ["Phrase"], "Phrase"],
+                "lines": ["text_lines", ["Phrase"], "Series<Phrase>"],
+                "split": ["text_split", ["Phrase", "Phrase"], "Series<Phrase>"],
+                "starts": ["text_starts", ["Phrase", "Phrase"], "Truth"],
+                "ends": ["text_ends", ["Phrase", "Phrase"], "Truth"],
+                "text_at": ["text_char", ["Phrase", "Whole"], "Phrase"]}
+
+        provided keeps_key(texts, name):
+            entry = texts[name]
+
+            provided (first_type == "Phrase"
+                    also (measure(types) == 1 alternatively second == "Phrase" alternatively entry[1][1] == "Whole")):
+                give {"error": absent, "runtime": entry[0], "expects": entry[1], "result": entry[2]}
+
+            give absent
+
+        records = {"has": ["record_has", ["Card", "Phrase"], "Truth"],
+                "record_set": ["record_set", ["Card", "Phrase", "Mixed"], "Card"],
+                "keys": ["record_keys", ["Card"], "Series<Phrase>"],
+                "values": ["record_values", ["Card"], "Series<Mixed>"],
+                "merge": ["record_merge", ["Card", "Card"], "Card"]}
+
+        provided keeps_key(records, name):
+            entry = records[name]
+
+            provided (first_type == "Card"
+                    also (measure(types) == 1 alternatively Types.assignable(second, entry[1][1]))):
+                give {"error": absent, "runtime": entry[0], "expects": entry[1], "result": entry[2]}
+
+            give absent
+
+        provided name == "text":
+            give {"error": absent, "runtime": "render", "expects": [first_type], "result": "Phrase"}
+
+        provided name == "length":
+            provided first_type == "Phrase":
+                give {"error": absent, "runtime": "text_length", "expects": ["Phrase"],
+                        "result": "Whole"}
+
+            provided Types.is_series(first_type) alternatively first_type == "Card":
+                give {"error": absent, "runtime": "count", "expects": [first_type],
+                        "result": "Whole"}
+
+            provided first_type == "Mixed":
+                give {"error": absent, "runtime": "any_length", "expects": ["Mixed"],
+                        "result": "Whole"}
+
+            give {"error": "measure() needs a Phrase, Series, or Card, received " + first_type}
+
+        provided name == "slice":
+            provided first_type == "Phrase":
+                give {"error": absent, "runtime": "text_slice_points",
+                        "expects": ["Phrase", "Whole", "Whole"], "result": "Phrase"}
+
+            provided Types.is_series(first_type):
+                give {"error": absent, "runtime": "list_slice",
+                        "expects": [first_type, "Whole", "Whole"], "result": first_type}
+
+            provided first_type == "Mixed":
+                give {"error": absent, "runtime": "any_slice",
+                        "expects": ["Mixed", "Whole", "Whole"], "result": "Mixed"}
+
+            give {"error": "excerpt() needs a Series or Phrase, received " + first_type}
+
+        provided name == "unique" alternatively name == "sorted":
+            provided Types.is_series(first_type):
+                give {"error": absent, "runtime": "list_" + name, "expects": [first_type],
+                        "result": first_type}
+
+            provided first_type == "Mixed":
+                give {"error": absent, "runtime": "any_" + name, "expects": ["Mixed"],
+                        "result": "Mixed"}
+
+            give {"error": name + "() expects Series, received " + first_type}
+
+        provided name == "join":
+            provided Types.is_series(first_type) alternatively first_type == "Mixed":
+                give {"error": absent, "runtime": "list_join", "expects": ["Series<?>", "Phrase"],
+                        "result": "Phrase"}
+
+            give {"error": "stitch() needs a Series, received " + first_type}
+
+        provided name == "index_of":
+            provided first_type == "Phrase":
+                give {"error": absent, "runtime": "text_index_of", "expects": ["Phrase", "Phrase"],
+                        "result": "Whole"}
+
+            provided Types.is_series(first_type) alternatively first_type == "Mixed":
+                give {"error": absent, "runtime": "any_index_of", "expects": ["Mixed", "Mixed"],
+                        "result": "Whole"}
+
+            give {"error": "place_of() needs a Series or Phrase, received " + first_type}
+
+        provided name == "integer":
+            provided first_type == "Phrase":
+                give {"error": absent, "runtime": "text_integer", "expects": ["Phrase"],
+                        "result": "Whole"}
+
+            provided first_type == "Whole" alternatively first_type == "Truth":
+                give {"error": absent, "runtime": "identity", "expects": [first_type],
+                        "result": "Whole"}
+
+            provided first_type == "Mixed":
+                give {"error": absent, "runtime": "any_integer", "expects": ["Mixed"],
+                        "result": "Whole"}
+
+            give {"error": "to_whole() cannot convert " + first_type}
+
+        give absent
+
+    job call(node: Card, context: Card, scope: Card, line: Whole, in_expression: Truth):
+        target = node.target
+        system_name = cut_at(target, ".")[0]
+        calls = []
+        intrinsic = Intrinsics.find(target)
+
+        provided intrinsic != absent:
+            provided lacking context.system:
+                give Checker.fail(target + " is only available in raw mode", line)
+
+            provided in_expression also lacking intrinsic.value:
+                give Checker.fail(target + " produces no value; use call " + target + "(...)", line)
+        otherwise provided system_name == "Runtime":
+            provided (lacking context.runtime
+                    also lacking context.system
+                    also lacking keeps_key(node, "trusted")):
+                give Checker.fail("Runtime jobs are internal to the compiler: " + target, line)
+
+            provided lacking keeps_key(context.operations, target):
+                give Checker.fail("unknown runtime job: " + target, line)
+        otherwise provided lacking keeps_key(context.operations, target):
+            provided in_expression:
+                give Checker.fail("unknown job in expression: " + target, line)
+
+            give Checker.fail("unknown job: " + target, line)
+
+        expected = []
+
+        provided intrinsic != absent:
+            walk position through counting(0, intrinsic.arguments):
+                add "Whole" to expected
+
+            provided target == "Memory.address":
+                expected = ["?"]
+
+            provided target == "Console.text" alternatively target == "Console.error_text":
+                expected = ["Phrase"]
+        otherwise:
+            walk parameter through context.operations[target].parameters:
+                add parameter.type to expected
+
+        provided measure(node.arguments) != measure(expected):
+            give Checker.fail(target + " expects " + to_phrase(measure(expected)) + " arguments, received " + to_phrase(measure(node.arguments)),
+                    line)
+
+        provided ((target == "Console.text" alternatively target == "Console.error_text")
+                also node.arguments[0].kind != "text"):
+            give Checker.fail(target + " takes a text literal", line)
+
+        parts = Checker.expressions(node.arguments, context, scope, line)
+
+        provided parts.error != absent:
+            give parts
+
+        walk position through counting(0, measure(expected)):
+            given = parts.types[position]
+            wanted = expected[position]
+
+            provided wanted != "?" also lacking Types.assignable(given, wanted):
+                give Checker.fail(target + " argument " + to_phrase(position + 1) + " must be " + wanted + ", received " + given,
+                        line)
+
+        result = "Whole"
+
+        provided intrinsic != absent also keeps_key(intrinsic, "result"):
+            result = intrinsic.result
+
+        provided intrinsic == absent:
+            add target to calls
+            result = context.returns[target]
+
+            provided in_expression:
+                add "expression:" + target + ":" + to_phrase(line) to calls
+
+            provided result == "?" also context.strict:
+                result = "Mixed"
+
+        give Checker.typed(node, result, {"arguments": parts.nodes}, calls + parts.calls)
+
+    # ---------- statements ----------
+    job assign(scope: Card, name: Phrase, kind: Phrase, line: Whole):
+        # records that `name` now holds `kind`; returns {"error", "scope"}.
+        # Parameters keep their declared type.
+        names = scope.names
+
+        provided lacking (name among names):
+            names = names + [name]
+
+        provided keeps_key(scope.fixed, name):
+            declared = scope.fixed[name]
+
+            provided lacking Types.assignable(kind, declared):
+                give Checker.fail(name + " is a parameter of type " + declared + " and cannot hold " + kind,
+                        line)
+
+            give {"error": absent, "scope": card_set(scope, "names", names)}
+
+        current = "?"
+
+        provided keeps_key(scope.vars, name):
+            current = scope.vars[name]
+
+        give {"error": absent, "scope": overlay(scope,
+                {"vars": card_set(scope.vars, name, Types.merge(current, kind)), "names": names})}
+
+    job add_item(statement: Card, value: Card, context: Card, scope: Card):
+        # `add VALUE onto NAME`: refines Series<?>, boxes into Series<Mixed>,
+        # unboxes Mixed items;
+        # returns {"error", "scope"}
+        line = statement.line
+        name = statement.name
+
+        provided lacking (name among scope.names):
+            give Checker.fail("unknown name " + name, line)
+
+        current = "?"
+
+        provided keeps_key(scope.vars, name):
+            current = scope.vars[name]
+
+        provided current == "Mixed" alternatively Checker.loose(current, context):
+            give Checker.assign(scope, name, current, line)
+
+        provided lacking Types.is_series(current):
+            give Checker.fail("add needs a Series, but " + name + " holds " + current, line)
+
+        item = Types.element(current)
+
+        provided item == "?" also value.type == "Mixed":
+            give Checker.assign(scope, name, "Series<Mixed>", line)
+
+        provided (item == "Mixed"
+                alternatively value.type == "Mixed"
+                alternatively Checker.loose(value.type, context)):
+            give {"error": absent, "scope": scope}
+
+        merged = Types.exact(item, value.type)
+
+        provided merged == absent:
+            give Checker.fail(name + " holds " + current + " and cannot take " + value.type + "; a compiled list keeps one item type",
+                    line)
+
+        give Checker.assign(scope, name, "Series<" + merged + ">", line)
+
+    job block(statements: Series, context: Card, scope: Card):
+        # returns {"error", "statements" (typed), "scope", "effects", "calls",
+        # "returns" (types of return values)}
+        typed = []
+        effects = []
+        calls = []
+        returns = []
+
+        walk statement through statements:
+            kind = statement.kind
+            line = statement.line
+            node = statement
+
+            provided kind == "assign" alternatively kind == "show" alternatively kind == "return":
+                value = Checker.expression(statement.value, context, scope, line)
+
+                provided value.error != absent:
+                    give value
+
+                provided context.strict also value.type == "?" also kind != "assign":
+                    give Checker.fail("cannot tell the type of this value", line)
+
+                node = card_set(statement, "value", value.node)
+                calls = calls + value.calls
+
+                provided kind == "assign" also keeps_key(statement, "binding"):
+                    provided statement.binding == "let" also statement.name among scope.names:
+                        give Checker.fail("define cannot replace existing name: " + statement.name,
+                                line)
+
+                    provided statement.binding == "let" also context.loops > 0:
+                        give Checker.fail("define inside a loop would run again on the next pass and fail; use =",
+                                line)
+
+                    provided (statement.binding == "set"
+                            also lacking (statement.name among scope.names)):
+                        give Checker.fail("redefine needs an existing name: " + statement.name,
+                                line)
+
+                provided kind == "assign":
+                    assigned = Checker.assign(scope, statement.name, value.type, line)
+
+                    provided assigned.error != absent:
+                        give assigned
+
+                    scope = assigned.scope
+
+                provided kind == "show":
+                    add "console.write" to effects
+
+                provided kind == "return":
+                    provided context.guarded:
+                        give Checker.fail("give cannot leave an all or nothing: block; end the block first",
+                                line)
+
+                    add value.type to returns
+            otherwise provided kind == "success" alternatively kind == "fail":
+                provided kind == "success" also lacking context.entry:
+                    give Checker.fail("give success is only compiled in the entry job", line)
+            otherwise provided kind == "attempt":
+                body_context = context
+
+                provided keeps_key(statement, "guard"):
+                    body_context = overlay(context, {"loops": 0, "guarded": yes})
+
+                inner = Checker.block(statement.body, body_context, scope)
+
+                provided inner.error != absent:
+                    give inner
+
+                scope = inner.scope
+
+                provided statement.name != absent:
+                    assigned = Checker.assign(scope, statement.name, "Phrase", line)
+
+                    provided assigned.error != absent:
+                        give assigned
+
+                    scope = assigned.scope
+
+                other = Checker.block(statement.recover, context, scope)
+
+                provided other.error != absent:
+                    give other
+
+                scope = other.scope
+                effects = effects + inner.effects + other.effects
+                calls = calls + inner.calls + other.calls
+                returns = returns + inner.returns + other.returns
+
+                node = overlay(statement,
+                        {"body": inner.statements, "recover": other.statements})
+            otherwise provided (kind == "require"
+                    alternatively kind == "expect"
+                    alternatively kind == "check"):
+                condition = Checker.expression(statement.condition, context, scope, line)
+
+                provided condition.error != absent:
+                    give condition
+
+                node = card_set(statement, "condition", condition.node)
+                calls = calls + condition.calls
+            otherwise provided kind == "call":
+                call = Checker.call(statement.call, context, scope, line, no)
+
+                provided call.error != absent:
+                    give call
+
+                node = card_set(statement, "call", call.node)
+                calls = calls + call.calls
+                intrinsic = Intrinsics.find(statement.call.target)
+
+                provided intrinsic != absent also intrinsic.effect != absent:
+                    add intrinsic.effect to effects
+
+                provided statement.target != absent:
+                    provided intrinsic != absent also lacking intrinsic.value:
+                        give Checker.fail(statement.call.target + " produces no value to name",
+                                line)
+
+                    assigned = Checker.assign(scope, statement.target, call.type, line)
+
+                    provided assigned.error != absent:
+                        give assigned
+
+                    scope = assigned.scope
+            otherwise provided kind == "add":
+                value = Checker.expression(statement.value, context, scope, line)
+
+                provided value.error != absent:
+                    give value
+
+                added = Checker.add_item(statement, value, context, scope)
+
+                provided added.error != absent:
+                    give added
+
+                scope = added.scope
+                node = card_set(statement, "value", value.node)
+                calls = calls + value.calls
+            otherwise provided kind == "for":
+                collection = Checker.expression(statement.collection, context, scope, line)
+
+                provided collection.error != absent:
+                    give collection
+
+                source = collection.type
+                item = "?"
+
+                provided Types.is_series(source):
+                    item = Types.element(source)
+                otherwise provided source == "Phrase" alternatively source == "Card":
+                    item = "Phrase"
+                otherwise provided source == "Mixed":
+                    item = "Mixed"
+                otherwise provided source != "?" alternatively context.strict:
+                    give Checker.fail("walk loops run over a Series, Card, or Phrase, received " + source,
+                            line)
+
+                provided item == "?" also context.strict:
+                    item = "Mixed"
+
+                provided statement.key != absent:
+                    # each KEY, NAME of VALUE: index and item for a Series or
+                    # Phrase, key and value for a Card
+                    key_type = "Whole"
+
+                    provided source == "Card":
+                        key_type = "Phrase"
+                        item = "Mixed"
+
+                    provided source == "Mixed" alternatively source == "?":
+                        key_type = "Mixed"
+
+                    keyed = Checker.assign(scope, statement.key, key_type, line)
+
+                    provided keyed.error != absent:
+                        give keyed
+
+                    scope = keyed.scope
+
+                assigned = Checker.assign(scope, statement.name, item, line)
+
+                provided assigned.error != absent:
+                    give assigned
+
+                scope = assigned.scope
+                inner = Checker.block(statement.body, Checker.in_loop(context), scope)
+
+                provided inner.error != absent:
+                    give inner
+
+                scope = inner.scope
+
+                node = overlay(statement,
+                        {"collection": collection.node, "body": inner.statements, "item": item})
+
+                effects = effects + inner.effects
+                calls = calls + collection.calls + inner.calls
+                returns = returns + inner.returns
+            otherwise provided kind == "if" alternatively kind == "while":
+                condition = Checker.expression(statement.condition, context, scope, line)
+
+                provided condition.error != absent:
+                    give condition
+
+                calls = calls + condition.calls
+                first_branch = []
+
+                provided kind == "if":
+                    first_branch = statement.then
+                otherwise:
+                    first_branch = statement.body
+
+                body_context = context
+
+                provided kind == "while":
+                    body_context = Checker.in_loop(context)
+
+                inner = Checker.block(first_branch, body_context, scope)
+
+                provided inner.error != absent:
+                    give inner
+
+                scope = inner.scope
+                effects = effects + inner.effects
+                calls = calls + inner.calls
+                returns = returns + inner.returns
+
+                provided kind == "while":
+                    node = overlay(statement,
+                            {"condition": condition.node, "body": inner.statements})
+                otherwise:
+                    other = Checker.block(statement.otherwise, context, scope)
+
+                    provided other.error != absent:
+                        give other
+
+                    scope = other.scope
+                    effects = effects + other.effects
+                    calls = calls + other.calls
+                    returns = returns + other.returns
+
+                    node = overlay(statement, {"condition": condition.node,
+                            "then": inner.statements, "otherwise": other.statements})
+            otherwise:
+                extended = Checker.statement(statement, context, scope)
+
+                provided extended.error != absent:
+                    give extended
+
+                node = extended.node
+                scope = extended.scope
+                effects = effects + extended.effects
+                calls = calls + extended.calls
+                returns = returns + extended.returns
+
+            provided kind == "call" also Intrinsics.find(statement.call.target) == absent:
+                add "statement:" + statement.call.target to calls
+
+            add node to typed
+
+        give {"error": absent, "statements": typed, "scope": scope, "effects": effects,
+                "calls": calls, "returns": returns}
+
+    job in_loop(context: Card):
+        give card_set(context, "loops", context.loops + 1)
+
+    job fields(statement: Card, names: Series, context: Card, scope: Card):
+        # types the named expression fields of a statement; returns {"error",
+        # "node", "types", "calls"}
+        node = statement
+        types = {}
+        calls = []
+
+        walk name through names:
+            checked = Checker.expression(statement[name], context, scope, statement.line)
+
+            provided checked.error != absent:
+                give checked
+
+            provided context.strict also checked.type == "?":
+                give Checker.fail("cannot tell the type of this value", statement.line)
+
+            node = card_set(node, name, checked.node)
+            types = card_set(types, name, checked.type)
+            calls = calls + checked.calls
+
+        give {"error": absent, "node": node, "types": types, "calls": calls}
+
+    job statement(statement: Card, context: Card, scope: Card):
+        # the statements beyond the core set: loops (rounds, leave, skip),
+        # together, events (note, claim), console input (ask), list edits
+        # (remove), queries (lookup, filter), and storage (retrieve, deposit,
+        # folder, discard, duplicate, relocate). Returns {"error", "node",
+        # "scope", "effects", "calls", "returns"}.
+        kind = statement.kind
+        line = statement.line
+
+        result = {"error": absent, "node": statement, "scope": scope, "effects": [], "calls": [],
+                "returns": []}
+
+        provided kind == "stop" alternatively kind == "skip":
+            spoken = "leave"
+
+            provided kind == "skip":
+                spoken = "skip"
+
+            provided context.loops == 0 also context.guarded:
+                give Checker.fail(spoken + " cannot jump out of an all or nothing: block; use it inside a loop that is inside the block",
+                        line)
+
+            provided context.loops == 0:
+                give Checker.fail(spoken + " is only compiled inside a loop", line)
+
+            give result
+
+        provided kind == "block":
+            inner = Checker.block(statement.body, context, scope)
+
+            provided inner.error != absent:
+                give inner
+
+            give {"error": absent, "node": card_set(statement, "body", inner.statements),
+                    "scope": inner.scope, "effects": inner.effects, "calls": inner.calls,
+                    "returns": inner.returns}
+
+        provided kind == "repeat" alternatively kind == "together":
+            body_context = context
+            node = statement
+            calls = []
+
+            provided kind == "repeat":
+                repeats = Checker.fields(statement, ["count"], context, scope)
+
+                provided repeats.error != absent:
+                    give repeats
+
+                provided lacking Types.assignable(repeats.types.count, "Whole"):
+                    give Checker.fail("rounds needs a non-negative Whole, received " + repeats.types.count,
+                            line)
+
+                node = repeats.node
+                calls = repeats.calls
+                body_context = Checker.in_loop(context)
+
+            inner = Checker.block(statement.body, body_context, scope)
+
+            provided inner.error != absent:
+                give inner
+
+            give {"error": absent, "node": card_set(node, "body", inner.statements),
+                    "scope": inner.scope, "effects": inner.effects, "calls": calls + inner.calls,
+                    "returns": inner.returns}
+
+        names = {"ask": ["prompt"], "event": ["value"], "remove": ["value"],
+                "index_by": ["collection"], "load": ["path"], "save": ["value", "path"],
+                "make_folder": ["path"], "delete": ["path"], "copy": ["from", "to"],
+                "move": ["from", "to"]}
+
+        provided lacking keeps_key(names, kind):
+            give Checker.fail("unknown statement kind: " + kind, line)
+
+        checked = Checker.fields(statement, names[kind], context, scope)
+
+        provided checked.error != absent:
+            give checked
+
+        node = checked.node
+        types = checked.types
+        calls = checked.calls
+        effects = Effects.of_statements()
+        made = []
+
+        provided keeps_key(effects, kind):
+            made = effects[kind]
+
+        walk path_field through ["path", "from", "to"]:
+            provided (keeps_key(types, path_field)
+                    also lacking Types.assignable(types[path_field], "Phrase")):
+                give Checker.fail("storage paths are Phrase, received " + types[path_field], line)
+
+        target = absent
+        target_type = absent
+
+        provided kind == "ask":
+            target = statement.name
+            target_type = "Phrase"
+
+        provided kind == "load":
+            target = statement.name
+            target_type = "Mixed"
+
+        provided kind == "remove":
+            provided lacking (statement.name among scope.names):
+                give Checker.fail("unknown name " + statement.name, line)
+
+            current = "?"
+
+            provided keeps_key(scope.vars, statement.name):
+                current = scope.vars[statement.name]
+
+            provided lacking (Types.is_series(current) alternatively current == "Mixed" alternatively Checker.loose(current,
+                    context)):
+                give Checker.fail("remove needs a Series, but " + statement.name + " holds " + current,
+                        line)
+
+        provided kind == "index_by":
+            source = types.collection
+
+            provided lacking (Types.is_series(source) alternatively source == "Mixed" alternatively Checker.loose(source,
+                    context)):
+                give Checker.fail("lookup source must be a Series, received " + source, line)
+
+            target = statement.name
+            target_type = "Card"
+
+        provided target != absent:
+            assigned = Checker.assign(scope, target, target_type, line)
+
+            provided assigned.error != absent:
+                give assigned
+
+            scope = assigned.scope
+
+        give {"error": absent, "node": node, "scope": scope, "effects": made, "calls": calls,
+                "returns": []}
+
+    # ---------- jobs and programs ----------
+    job finishes(statements: Series):
+        # true when every path through `statements` ends in give, give success,
+        # or fail
+        provided measure(statements) == 0:
+            give no
+
+        final_statement = statements[measure(statements) - 1]
+
+        provided final_statement.kind among ["return", "success", "fail"]:
+            give yes
+
+        provided final_statement.kind == "if":
+            give measure(final_statement.otherwise) > 0 also Checker.finishes(final_statement.then) also Checker.finishes(final_statement.otherwise)
+
+        provided final_statement.kind == "attempt":
+            give Checker.finishes(final_statement.body) also Checker.finishes(final_statement.recover)
+
+        provided final_statement.kind == "block":
+            give Checker.finishes(final_statement.body)
+
+        give no
+
+    job job_scope(operation: Card, seed: Card):
+        names = []
+        fixed = {}
+
+        walk parameter through operation.parameters:
+            fixed = card_set(fixed, parameter.name, parameter.type)
+            add parameter.name to names
+
+        give {"vars": overlay(seed, fixed), "names": names, "fixed": fixed}
+
+    job check_all(operations: Card, base: Card, returns: Card, strict: Truth, seeds: Card):
+        # checks every job once; returns {"error", "reports", "returns"}.
+        # Tolerant passes use each job's newly inferred result type immediately,
+        # so callers later in the same pass already see it.
+        reports = {}
+
+        walk name through field_names(operations):
+            operation = operations[name]
+            is_runtime = begins_with(name, "Runtime.")
+
+            context = overlay(base,
+                    {"system": base.system alternatively is_runtime alternatively keeps_key(operation,
+                    "trusted"), "runtime": is_runtime, "entry": name == base.entry_name,
+                    "returns": returns, "strict": strict, "loops": 0, "guarded": no})
+
+            seed = {}
+
+            provided keeps_key(seeds, name):
+                seed = seeds[name]
+
+            checked = Checker.block(operation.body, context, Checker.job_scope(operation, seed))
+
+            provided checked.error != absent:
+                give {"error": checked.error, "reports": {}, "returns": returns}
+
+            result = "?"
+
+            walk kind through checked.returns:
+                result = Types.merge(result, kind)
+
+            provided result != "?" also lacking Checker.finishes(operation.body):
+                result = "Mixed"
+
+            reports = card_set(reports, name, card_set(checked, "result", result))
+
+            provided lacking strict:
+                returns = card_set(returns, name, result)
+
+        give {"error": absent, "reports": reports, "returns": returns}
+
+    job infer(operations: Card, checked: Series, base: Card):
+        # types the jobs named in `checked` (with every job in `operations`
+        # visible to calls) and returns {"error", "reports"}
+        subset = {}
+
+        walk name through checked:
+            subset = card_set(subset, name, operations[name])
+
+        returns = {}
+
+        walk name through field_names(operations):
+            known = "?"
+
+            provided keeps_key(operations[name], "result"):
+                known = operations[name].result
+
+            returns = card_set(returns, name, known)
+
+        seeds = {}
+        rounds = 0
+        changed = yes
+
+        during changed also rounds <= measure(checked) + 1:
+            tolerant = Checker.check_all(subset, base, returns, no, {})
+
+            provided tolerant.error != absent:
+                give {"error": tolerant.error}
+
+            changed = tolerant.returns != returns
+            returns = tolerant.returns
+
+            walk name through checked:
+                seeds = card_set(seeds, name, tolerant.reports[name].scope.vars)
+
+            rounds = rounds + 1
+
+        # the strict pass can resolve a "?" the tolerant passes merged away (an
+        # element of an untyped list becomes Mixed), which changes a job's
+        # result, and can widen a variable to Mixed after an earlier read of it
+        # was typed with the narrower type it had begun with (`text = text +
+        # character`, where character comes from an untyped list: the read of
+        # text was typed Phrase while text held a boxed Mixed value, which was
+        # then boxed again). Strict passes repeat with the variable types the
+        # last one ended with (the seeds) until those and every job's result
+        # stop changing, so every read has the type its variable finally has
+        strict = absent
+        settled = no
+        rounds = 0
+
+        during lacking settled also rounds <= measure(checked) + 2:
+            strict = Checker.check_all(subset, base, returns, yes, seeds)
+
+            provided strict.error != absent:
+                give {"error": strict.error}
+
+            settled = yes
+
+            walk name through checked:
+                provided strict.reports[name].result != returns[name]:
+                    returns = card_set(returns, name, strict.reports[name].result)
+                    settled = no
+
+                provided strict.reports[name].scope.vars != seeds[name]:
+                    seeds = card_set(seeds, name, strict.reports[name].scope.vars)
+                    settled = no
+
+            rounds = rounds + 1
+
+        give {"error": absent, "reports": strict.reports}
+
+    job typed_jobs(source: Series, reports: Card, closure: Card):
+        out = []
+
+        walk operation through source:
+            report = reports[operation.full]
+
+            add overlay(operation, {"body": report.statements, "types": report.scope.vars,
+                    "result": report.result, "effects": in_order(closure[operation.full])}) to out
+
+        give out
+
+    job runtime(runtime: Card):
+        # types the runtime jobs on their own, once; Checker.program reuses the
+        # result for every user program
+        operations = {}
+        names = []
+
+        walk operation through runtime.operations:
+            operations = card_set(operations, operation.full, operation)
+            add operation.full to names
+
+        inferred = Checker.infer(operations, names,
+                {"system": yes, "operations": operations, "entry_name": absent})
+
+        provided inferred.error != absent:
+            give {"error": inferred.error}
+
+        closure = Effects.closure(inferred.reports, {})
+
+        give {"error": absent, "runtime": {"system": yes,
+                "operations": Checker.typed_jobs(runtime.operations, inferred.reports, closure),
+                "graph": Checker.graph_of(inferred.reports, names)}}
+
+    job graph_of(reports: Card, names: Series):
+        # the jobs each job in `names` calls, each listed once and in name
+        # order: {job: Series}.
+        # Rings.refusal reads it, for the program's jobs (Checker.program) and
+        # the runtime's (Checker.runtime)
+        graph = {}
+
+        walk name through names:
+            targets = []
+
+            walk edge through reports[name].calls:
+                target = Effects.edge_target(edge)
+
+                provided lacking (target among targets):
+                    add target to targets
+
+            graph = card_set(graph, name, in_order(targets))
+
+        give graph
+
+    job program(user: Card, runtime: Card):
+        # types the user jobs against an already typed runtime (from
+        # Checker.runtime)
+        operations = {}
+        names = []
+
+        walk operation through user.operations:
+            operations = card_set(operations, operation.full, operation)
+            add operation.full to names
+
+        walk operation through runtime.operations:
+            provided keeps_key(operations, operation.full):
+                give {"error": "duplicate job " + operation.full + ": it is part of BCC's runtime or library"}
+
+            operations = card_set(operations, operation.full, operation)
+
+        provided measure(user.operations) == 0:
+            give {"error": "the program has no job"}
+
+        records = user.records
+
+        walk record_name through field_names(records):
+            walk field_name through field_names(records[record_name]):
+                unknown = Checker.unknown_type(records[record_name][field_name], records)
+
+                provided unknown != absent:
+                    give {"error": "shape " + record_name + ": unknown type: " + unknown}
+
+        walk operation through user.operations:
+            walk parameter through operation.parameters:
+                unknown = Checker.unknown_type(parameter.declared, records)
+
+                provided unknown != absent:
+                    give {"error": "line " + to_phrase(operation.line) + ": unknown type: " + unknown}
+
+        entry = user.operations[0].full
+
+        inferred = Checker.infer(operations, names,
+                {"system": user.system, "operations": operations, "entry_name": entry})
+
+        provided inferred.error != absent:
+            give {"error": inferred.error}
+
+        seed = {}
+
+        walk operation through runtime.operations:
+            seed = card_set(seed, operation.full, operation.effects)
+
+        closure = Effects.closure(inferred.reports, seed)
+        purity = Effects.purity(inferred.reports, closure, Effects.declared())
+
+        provided purity != absent:
+            give {"error": purity}
+
+        # the effects of every job, the runtime's and the libraries' included:
+        # Effects.of_call looks a callee up here, and a library job that is not
+        # in the declared table (Files.exists, Log.write) has its effects only
+        # from this map
+        effects = {}
+
+        walk name through field_names(closure):
+            effects = card_set(effects, name, in_order(closure[name]))
+
+        graph = Checker.graph_of(inferred.reports, names)
+
+        give {"error": absent, "entry": entry, "effects": effects, "graph": graph,
+                "user": {"system": user.system, "records": records,
+                "operations": Checker.typed_jobs(user.operations, inferred.reports, closure)},
+                "runtime": runtime}
+
+    job unknown_type(declared: Phrase, records: Card):
+        # the first name in a declared type that is neither built in nor a
+        # declared record, or absent
+        builtin = ["Mixed", "Phrase", "Whole", "Exact", "Truth", "Card", "Series"]
+        name = ""
+
+        walk character through declared + ",":
+            provided character among "<>, ":
+                provided (name != ""
+                        also lacking (name among builtin)
+                        also lacking keeps_key(records, name)):
+                    give name
+
+                name = ""
+            otherwise:
+                name = name + character
+
+        give absent

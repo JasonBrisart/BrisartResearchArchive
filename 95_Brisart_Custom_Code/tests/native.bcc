@@ -1,0 +1,237 @@
+## Purpose:
+##     Tests, written in BCC, for how much of BCC is BCC's own: that the words
+##     of the language are not the reserved words of the widely used languages
+##     (the only ones that are, are listed here, so a new one fails and a
+##     retired one is noticed), that the names of the helpers are not the
+##     library names of those languages, that no line of code in the BCC folder
+##     launches or names the tool of another language, and that the way the
+##     check measures is itself right. It is the standing answer to "is BCC
+##     still its own language?", asked of every `bcc verify` and not once.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\native.bcc
+##     build\native-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file, from the BCC folder. The words of the language come from
+##     Syntax.tables (tools/studio/syntax.bcc), the one list Studio colours with
+##     (compiler/vocabulary.bcc owns the words, and `as`, `to`, and `from` are
+##     added there); the helper names come from Vocabulary.helpers. The files
+##     scanned are Evidence.files (tools/evidence.bcc), the same files
+##     tests/structure.bcc checks.
+##     The reserved words and library names of the other languages are data kept
+##     in this file and used for nothing else.
+##
+## Settings / parameters:
+##     Native.reserved() -> {language: its reserved words}; Native.library() ->
+##     {language: names its standard library is known by};
+##     Native.overlaps(names, table) -> the names that some language in the
+##     table also uses, in the order given. The lists the second and third tests
+##     compare with are the overlaps that exist today, each of them a short
+##     everyday word: `or` only inside the phrase `all or nothing`, `as` and
+##     `from` in `call X as name` and `remove X from Y`, `of` in `pick ... one
+##     of`, `on`, `into`, `all`, and `to`, `where` (in `filter LIST where
+##     CONDITION as NAME`, the same word that `walk ... where` and `collect ...
+##     where` use), and the plain verbs `add`, `call`, `check`, `collect`,
+##     `filter`, and `window`, which SQL also reserves;
+##     and the helper `quotient`.
+##
+## Edge cases:
+##     The tables are what was known when they were written, not every keyword
+##     of every language; a word they leave out is not checked, so a pass here
+##     means "no overlap with these nine languages", and never "no overlap with
+##     any". Punctuation and operators (`=`, `+`, `[`, `{`, `#`, quotes, `.`)
+##     are shared with nearly every language and are not words. The tool-name
+##     scan reads code rows only (a row that starts with `#` is a comment) and
+##     skips this file, whose list of names would otherwise find itself.
+##
+## Known limitations:
+##     A replacement for a known word is a change of the language itself (the
+##     compiler, every source that writes the word, and a seed that reads both
+##     spellings first), so it is made on purpose and not by this test; the test
+##     only keeps the list honest. The scan finds a tool's name written out; it
+##     cannot tell that a program the user passes to `bcc run` starts one.
+##
+## Examples:
+##     bcc.exe test tests\native.bcc build\native-tests.exe
+##     Native.overlaps(["provided", "if", "walk"], Native.reserved())      -> ["if"]
+
+raw mode
+needs "../tools/studio/syntax.bcc"
+needs "../tools/evidence.bcc"
+needs "../compiler/vocabulary.bcc"
+
+library Native:
+    job reserved():
+        # the words nine widely used languages reserve (the ones that were
+        # certain when this was written)
+        give {
+            "Python": ["False", "None", "True", "and", "as", "assert", "async", "await", "break",
+            "class", "continue", "def", "del", "elif", "else", "except", "finally", "for", "from",
+            "global", "if", "import", "in", "is", "lambda", "nonlocal", "not", "or", "pass",
+            "raise", "return", "try", "while", "with", "yield"],
+            "C": ["auto", "break", "case", "char", "const", "continue", "default", "do", "double",
+            "else", "enum", "extern", "float", "for", "goto", "if", "inline", "int", "long",
+            "register", "restrict", "return", "short", "signed", "sizeof", "static", "struct",
+            "switch", "typedef", "union", "unsigned", "void", "volatile", "while"],
+            "JavaScript": ["await", "break", "case", "catch", "class", "const", "continue",
+            "debugger", "default", "delete", "do", "else", "enum", "export", "extends", "false",
+            "finally", "for", "function", "if", "import", "in", "instanceof", "new", "null",
+            "return", "super", "switch", "this", "throw", "true", "try", "typeof", "var", "void",
+            "while", "with", "yield", "let", "static", "async", "of", "get", "set"],
+            "Java": ["abstract", "assert", "boolean", "break", "byte", "case", "catch", "char",
+            "class", "const", "continue", "default", "do", "double", "else", "enum", "extends",
+            "final", "finally", "float", "for", "goto", "if", "implements", "import", "instanceof",
+            "int", "interface", "long", "native", "new", "package", "private", "protected",
+            "public", "return", "short", "static", "strictfp", "super", "switch", "synchronized",
+            "this", "throw", "throws", "transient", "try", "void", "volatile", "while"],
+            "Rust": ["as", "async", "await", "break", "const", "continue", "crate", "dyn", "else",
+            "enum", "extern", "false", "fn", "for", "if", "impl", "in", "let", "loop", "match",
+            "mod", "move", "mut", "pub", "ref", "return", "self", "static", "struct", "super",
+            "trait", "true", "type", "unsafe", "use", "where", "while"],
+            "Go": ["break", "default", "func", "interface", "select", "case", "defer", "go", "map",
+            "struct", "chan", "else", "goto", "package", "switch", "const", "fallthrough", "if",
+            "range", "type", "continue", "for", "import", "return", "var"],
+            "Ruby": ["alias", "and", "begin", "break", "case", "class", "def", "defined", "do",
+            "else", "elsif", "end", "ensure", "false", "for", "if", "in", "module", "next", "nil",
+            "not", "or", "redo", "rescue", "retry", "return", "self", "super", "then", "true",
+            "undef", "unless", "until", "when", "while", "yield"],
+            "Lua": ["and", "break", "do", "else", "elseif", "end", "false", "for", "function",
+            "goto", "if", "in", "local", "nil", "not", "or", "repeat", "return", "then", "true",
+            "until", "while"],
+            "SQL": ["select", "from", "where", "into", "all", "as", "on", "to", "insert", "update",
+            "delete", "create", "drop", "alter", "table", "index", "view", "set", "values", "group",
+            "order", "by", "having", "join", "left", "right", "inner", "outer", "union", "distinct",
+            "and", "or", "not", "null", "in", "is", "like", "between", "exists", "case", "when",
+            "then", "else", "end", "primary", "key", "foreign", "references", "grant", "revoke",
+            "begin", "commit", "rollback", "add", "check", "call", "window", "filter", "collect"]
+        }
+
+    job library():
+        # names the standard libraries of four widely used languages are known
+        # by
+        give {
+            "Python": ["abs", "aiter", "all", "anext", "any", "ascii", "bin", "bool", "breakpoint",
+            "bytearray", "bytes", "callable", "chr", "classmethod", "compile", "complex", "delattr",
+            "dict", "dir", "divmod", "enumerate", "eval", "exec", "filter", "float", "format",
+            "frozenset", "getattr", "globals", "hasattr", "hash", "help", "hex", "id", "input",
+            "int", "isinstance", "issubclass", "iter", "len", "list", "locals", "map", "max",
+            "memoryview", "min", "next", "object", "oct", "open", "ord", "pow", "print", "property",
+            "range", "repr", "reversed", "round", "set", "setattr", "slice", "sorted",
+            "staticmethod", "str", "sum", "super", "tuple", "type", "vars", "zip", "append",
+            "extend", "insert", "remove", "pop", "clear", "index", "count", "sort", "reverse",
+            "copy", "keys", "values", "items", "get", "update", "lower", "upper", "strip", "split",
+            "join", "replace", "find", "startswith", "endswith"],
+            "JavaScript": ["length", "push", "pop", "shift", "unshift", "slice", "splice", "concat",
+            "join", "reverse", "sort", "indexOf", "includes", "find", "filter", "map", "reduce",
+            "forEach", "some", "every", "keys", "values", "entries", "trim", "split", "replace",
+            "startsWith", "endsWith", "padStart", "padEnd", "parseInt", "parseFloat", "isNaN",
+            "max", "min", "abs", "floor", "ceil", "round", "pow", "sqrt", "random"],
+            "Lua": ["assert", "collectgarbage", "dofile", "error", "getmetatable", "ipairs", "load",
+            "next", "pairs", "pcall", "print", "rawequal", "rawget", "rawset", "require", "select",
+            "setmetatable", "tonumber", "tostring", "type", "unpack", "insert", "remove", "concat",
+            "sort", "format", "len", "lower", "upper", "rep", "reverse", "sub", "gsub", "find",
+            "match", "byte", "char", "floor", "ceil", "abs", "max", "min", "sqrt", "random"],
+            "Scheme": ["quotient", "remainder", "modulo", "expt", "abs", "min", "max", "floor",
+            "round", "truncate", "gcd", "lcm", "number->string", "string-append", "substring",
+            "string-length", "list-tail", "append", "reverse", "length"]
+        }
+
+    job overlaps(names: Series, table: Card):
+        found = []
+
+        walk name through names:
+            walk language through field_names(table):
+                members = table[language]
+
+                provided name among members also lacking (name among found):
+                    add name to found
+
+        give found
+
+    job languages_of(name: Phrase, table: Card):
+        # which languages of the table use the name
+        found = []
+
+        walk language through field_names(table):
+            members = table[language]
+
+            provided name among members:
+                add language to found
+
+        give found
+
+    job code_rows(content: Phrase):
+        # the rows that are not comments
+        kept = []
+
+        walk row through by_lines(content):
+            provided lacking begins_with(clear_edges(row), "#"):
+                add row to kept
+
+        give kept
+
+    job tools_named():
+        # the names under which the tools of other languages are started: the
+        # programs themselves, not the languages
+        give ["python.exe", "python3", "pythonw.exe", "py.exe", "pwsh", "powershell", "cmd.exe",
+                "gcc", "clang", "nasm", "msbuild", "node.exe", "javac", "ml64", "link.exe",
+                "cl.exe"]
+
+test "the check measures what it says it measures":
+    table = Native.reserved()
+
+    claim (Native.overlaps(["provided", "if", "walk", "while"], table) == ["if", "while"]
+    ) as a_word_of_another_language_is_found
+
+    claim Native.overlaps(["provided", "walk", "give"], table) == [] as a_word_of_bcc_is_not
+
+    claim Native.languages_of("if", table) == ["Python", "C", "JavaScript", "Java", "Rust", "Go",
+            "Ruby", "Lua"] as every_language_that_reserves_a_word_is_named
+
+    claim (Native.languages_of("provided", table) == []
+    ) as no_language_is_named_for_a_word_it_does_not_reserve
+
+    claim Native.overlaps(["if", "if"], table) == ["if"] as a_word_is_listed_once
+
+    claim (measure(Native.code_rows("# note\n    x = 1\n  # another\ny = 2")) == 2
+    ) as comments_are_not_code
+
+    claim (measure(field_names(table)) == 9
+            also measure(field_names(Native.library())) == 4) as the_tables_are_whole
+
+test "the words of BCC that other languages also reserve are the known ones, and no more":
+    tables = Syntax.tables()
+    names = field_names(tables.words) + field_names(tables.types) + field_names(tables.literals)
+    found = in_order(Native.overlaps(names, Native.reserved()))
+
+    claim found == ["add", "all", "as", "call", "collect", "filter", "from", "into", "of", "on",
+            "or", "to", "where", "window"] as the_overlaps_are_the_known_ones
+
+    claim ("as" among field_names(tables.words)
+            also "to" among field_names(tables.words)
+            also "from" among field_names(tables.words)) as the_small_words_are_counted_too
+
+    claim (lacking ("if" among names)
+            also lacking ("while" among names)
+            also lacking ("return" among names)
+            also lacking ("print" among names)) as the_words_BCC_replaced_are_not_back
+
+test "the helper names of BCC are not the library names of other languages, except the known one":
+    found = in_order(Native.overlaps(Vocabulary.helpers(), Native.library()))
+    claim found == ["quotient"] as the_helper_overlaps_are_the_known_ones
+
+test "no line of code in the BCC folder names the tool of another language":
+    call Evidence.files() as files
+    named = []
+
+    walk path through files:
+        provided finishes_with(path, ".bcc") also path != "tests/native.bcc":
+            retrieve path as content
+
+            walk row through Native.code_rows(content):
+                lowered = in_lowercase(row)
+
+                walk tool through Native.tools_named():
+                    provided place_of(lowered, tool) >= 0:
+                        add path + ": " + tool to named
+
+    claim named == [] as no_code_launches_or_names_another_languages_tool

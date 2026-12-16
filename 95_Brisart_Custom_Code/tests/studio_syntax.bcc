@@ -1,0 +1,340 @@
+## Purpose:
+##     Tests, written in BCC, for what BCC Studio's editor shows: the pieces of
+##     a line of source that are coloured (a word of the language, a type, a
+##     phrase, a number, a note, a documentation note (##, the way every file's
+##     header is written), a helper, a library, a job being called, and yes, no,
+##     and absent, and the plain words of an operator, as one piece and only
+##     where the lexer reads them as one), the cases that are easy to get wrong
+##     (a # inside a phrase, a quote inside a note, a phrase with no end, an
+##     escaped quote, a word of the language that is being assigned to, a name
+##     after a point), the cache of answers, and the whole picture of a program
+##     that is scrolled, selected, and marked (tools/studio/view.bcc): its
+##     lines, numbers, pieces, selected stretches, marks, caret, current row,
+##     and gutter, and its indent guides (View.guides).
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\studio_syntax.bcc
+##     build\studio_syntax-tests.exe`; `bcc verify` does that for every
+##     tests\*.bcc file and runs the result from the BCC folder. It calls
+##     Syntax, View, and Document jobs only. The words come from
+##     compiler/vocabulary.bcc, so a word added to the language is coloured
+##     without a change here; the cases below use words that are certain to stay
+##     (job, give, show, provided, call, walk, as, yes, no, absent).
+##
+## Settings / parameters:
+##     No settings. Every expected piece is [start, stop, class] with the
+##     classes of tools/studio/syntax.bcc.
+##
+## Edge cases:
+##     A phrase and a note are tried together in both orders, since each hides
+##     the other's marker.
+##     ## is a documentation note only first on a line, and a # before it makes
+##     the line an ordinary note. The cache is tried by asking twice and by
+##     filling it past its limit.
+##     The expected stop of a name is where its last letter ends: keeps_key
+##     begins at 9 and is 9 letters, so it stops at 18.
+##
+## Known limitations:
+##     Colouring is per line, so a case that needs the lines around it (a word
+##     after `walk` that spells a word of the language) is not tested as being
+##     right, only as being the documented answer.
+##
+## Examples:
+##     bcc.exe test tests\studio_syntax.bcc build\studio_syntax-tests.exe
+
+raw mode
+needs "../tools/studio/document.bcc"
+needs "../tools/studio/syntax.bcc"
+needs "../tools/studio/view.bcc"
+needs "../tools/documents.bcc"
+
+test "each class of piece is found":
+    tables = Syntax.tables()
+
+    claim (Syntax.runs(tables, "give 1  # done") == [[0, 4, 1], [5, 6, 4], [8, 14, 5]]
+    ) as a_word_a_number_and_a_note
+
+    claim Syntax.runs(tables, "") == [] as an_empty_line_has_nothing
+
+    claim Syntax.runs(tables, "    call Revisions.latest(home, path) as tip") == [[4, 8, 1],
+            [9, 18, 7], [19, 25, 8], [38, 40, 1]] as a_library_a_job_being_called_and_as
+
+    claim Syntax.runs(tables, "job make(text: Phrase, path: Phrase):") == [[0, 3, 1], [15, 21, 2],
+            [29, 35, 2]] as the_type_names_are_types
+
+    claim (Syntax.runs(tables, "provided keeps_key(tables.words, name):") == [[0, 8, 1], [9, 18, 6]]
+    ) as a_helper_is_one_when_it_is_called
+
+    claim Syntax.runs(tables, "x = measure(items) + 12.5  # total") == [[4, 11, 6], [21, 25, 4],
+            [27, 34, 5]] as a_decimal_number_is_one_piece
+
+    claim (Syntax.runs(tables, "x = 1_000_000 + 2_5.0_5") == [[4, 13, 4], [16, 23, 4]]
+            also Syntax.runs(tables, "x = 1_") == [[4, 5, 4]]
+            also Syntax.runs(tables, "x = 1__0") == [[4, 5, 4]]
+    ) as a_number_with_separators_is_one_piece_and_a_stray_one_is_not_part_of_it
+
+    claim (Syntax.runs(tables, "awaiting done:") == [[0, 8, 1]]
+            also Syntax.runs(tables, "    exchange a against b") == [[4, 12, 1], [15, 22, 1]]
+            also Syntax.runs(tables, "walk i from 1 to 3:") == [[0, 4, 1], [7, 11, 1], [12, 13, 4],
+                    [14, 16, 1], [17, 18, 4]]
+            also Syntax.runs(tables, "walk i from 3 down to 1:") == [[0, 4, 1], [7, 11, 1],
+                    [12, 13, 4], [14, 18, 1], [19, 21, 1], [22, 23, 4]]
+            also Syntax.runs(tables, "walk i from 1 to 9 where i > 2:") == [[0, 4, 1], [7, 11, 1],
+                    [12, 13, 4], [14, 16, 1], [17, 18, 4], [19, 24, 1], [29, 30, 4]]
+    ) as awaiting_and_exchange_are_words_of_the_language
+
+    claim Syntax.runs(tables, "give {\"a\": yes, \"b\": absent}") == [[0, 4, 1], [6, 9, 3],
+            [11, 14, 9], [16, 19, 3], [21, 27, 9]] as yes_and_absent_are_literals
+
+    claim (Syntax.runs(tables, "walk row through rows:") == [[0, 4, 1], [9, 16, 1]]
+    ) as the_words_of_a_loop
+
+test "the cases that are easy to get wrong":
+    tables = Syntax.tables()
+
+    claim (Syntax.runs(tables, "show \"a # b\"  # c \"d\"") == [[0, 4, 1], [5, 12, 3], [14, 21, 5]]
+    ) as a_hash_in_a_phrase_and_a_quote_in_a_note_begin_nothing
+
+    claim Syntax.runs(tables, "# \"not a phrase\"") == [[0, 16, 5]] as a_note_hides_what_is_in_it
+
+    claim (Syntax.runs(tables, "## Purpose:") == [[0, 11, 10]]
+    ) as two_number_signs_at_the_start_of_a_line_are_a_documentation_note
+
+    claim (Syntax.runs(tables, "    ##     give 1") == [[4, 17, 10]]
+    ) as an_indented_documentation_note_is_one_too
+
+    claim (Syntax.runs(tables, "give 1  ## done") == [[0, 4, 1], [5, 6, 4], [8, 15, 5]]
+    ) as two_number_signs_after_code_are_an_ordinary_note
+
+    claim Syntax.runs(tables, "# ## x") == [[0, 6, 5]] as a_single_number_sign_first_makes_a_note
+
+    claim (Syntax.runs(tables, "## \"a\" give 1") == [[0, 13, 10]]
+    ) as a_documentation_note_hides_what_is_in_it
+
+    claim (Syntax.runs(tables, "show \"unterminated") == [[0, 4, 1], [5, 18, 3]]
+    ) as a_phrase_with_no_end_runs_to_the_end_of_the_line
+
+    claim (Syntax.runs(tables, "show \"a\\\"b\" + 1") == [[0, 4, 1], [5, 11, 3], [14, 15, 4]]
+    ) as a_backslash_hides_the_quote_after_it
+
+    claim Syntax.runs(tables, "folder = 1") == [[9, 10, 4]] as a_word_that_is_assigned_to_is_a_name
+
+    claim (Syntax.runs(tables, "show folder") == [[0, 4, 1], [5, 11, 1]]
+    ) as the_same_word_used_is_coloured_as_the_word
+
+    claim (Syntax.runs(tables, "item.folder = absent") == [[14, 20, 9]]
+    ) as a_name_after_a_point_that_is_not_called_is_plain
+
+    claim (Syntax.runs(tables, "if total == 1:") == [[12, 13, 4]]
+    ) as an_old_word_is_not_coloured_as_one_of_the_language
+
+test "the plain words of an operator are coloured as one piece, and only where the compiler reads them as one":
+    tables = Syntax.tables()
+
+    claim (Syntax.runs(tables, "provided total at least 10 also total below 100:") == [[0, 8, 1],
+            [15, 23, 1], [24, 26, 4], [27, 31, 1], [38, 43, 1], [44, 47, 4]]
+    ) as a_comparison_in_words_is_a_word_of_the_language_beside_its_number
+
+    claim (Syntax.runs(tables, "give a remainder after dividing by b") == [[0, 4, 1], [7, 34, 1]]
+            also Syntax.runs(tables, "provided a differs from b:") == [[0, 8, 1], [11, 23, 1]]
+            also Syntax.runs(tables, "x = a plus b times 2  # sum") == [[6, 10, 1], [13, 18, 1],
+                    [19, 20, 4], [22, 27, 5]]
+    ) as a_phrase_of_several_words_is_one_piece_and_each_word_of_a_row_is_found
+
+    claim (Syntax.runs(tables,
+            "walk number from 1 to 10 where number remainder after dividing by 3 equals 0:") == [[0,
+            4, 1],
+            [12, 16, 1], [17, 18, 4], [19, 21, 1], [22, 24, 4], [25, 30, 1], [38, 65, 1],
+            [66, 67, 4], [68, 74, 1], [75, 76, 4]]
+    ) as and_the_where_of_a_walk_reads_them_too
+
+    claim (Syntax.runs(tables, "show a  at   least 7") == [[0, 4, 1], [8, 18, 1], [19, 20, 4]]
+            also Syntax.runs(tables, "total = total plus 1") == [[14, 18, 1], [19, 20, 4]]
+    ) as spaces_between_the_words_do_not_matter_as_they_do_not_to_the_lexer
+
+    claim (Syntax.runs(tables, "    show below plus above") == [[4, 8, 1], [15, 19, 1]]
+            also Syntax.runs(tables, "above above below") == [[6, 11, 1]]
+            also Syntax.runs(tables, "show below") == [[0, 4, 1]]
+    ) as a_name_that_is_one_of_the_words_is_plain_where_no_value_comes_before_it
+
+    claim (Syntax.runs(tables, "item.times = 1") == [[13, 14, 4]]
+            also Syntax.runs(tables, "f(a, times)") == []
+            also Syntax.runs(tables, "xs[below]") == []
+            also Syntax.runs(tables, "lacking above among queue") == [[0, 7, 1], [14, 19, 1]]
+            also Syntax.runs(tables, "call Shop.add(x) as below") == [[0, 4, 1], [5, 9, 7],
+                    [10, 13, 8], [17, 19, 1]]
+    ) as and_after_a_point_a_comma_a_bracket_or_a_word_of_the_language
+
+    claim (Syntax.runs(tables, "show \"a plus b\"") == [[0, 4, 1], [5, 15, 3]]
+            also Syntax.runs(tables, "provided a differs b:") == [[0, 8, 1]]
+    ) as a_phrase_keeps_its_words_and_half_a_phrase_is_no_operator
+
+    claim (Syntax.phrase_after("a at least b", 2, ["at", "least"]) == 10
+            also Syntax.phrase_after("a at most b", 2, ["at", "least"]) == 0 - 1
+            also Syntax.phrase_after("a at", 2, ["at", "least"]) == 0 - 1
+            also Syntax.operator_end(tables, "a below b", 2) == 7
+            also Syntax.operator_end(tables, "a below b", 0) == 0 - 1
+    ) as the_jobs_that_find_a_phrase_say_where_it_ends_or_that_it_is_not_there
+
+    walk entry through tables.operators:
+        claim (Syntax.operator_end(tables, "x " + stitch(entry.words, " ") + " y", 2)
+                == 2 + measure(stitch(entry.words, " "))
+        ) as every_phrase_of_the_language_is_found_by_the_colours
+
+test "the answer for a line is kept by its text":
+    tables = Syntax.tables()
+    holder = Syntax.cache()
+    call Syntax.cached(tables, holder, "give 1") as first
+    call Syntax.cached(tables, holder, "give 1") as second
+
+    claim (first == second
+            also first == Syntax.runs(tables, "give 1")) as the_same_text_gives_the_same_answer
+
+    claim holder.size == 1 as and_is_worked_out_once
+
+    walk number through counting(0, 3100):
+        call Syntax.cached(tables, holder, "give " + to_phrase(number)) as made
+
+    claim holder.size < 3001 as the_cache_starts_again_when_it_is_full
+
+test "a document is coloured as a document, and the cache keeps a document and a program apart":
+    tables = Syntax.tables()
+    holder = Syntax.cache()
+
+    claim (Documents.runs("item Name :: give `x`") == [[0, 4, 1], [10, 12, 1], [18, 21, 3]]
+    ) as a_document_line_has_its_own_pieces
+
+    call Syntax.cached_document(holder, "item Name :: give `x`") as first
+    call Syntax.cached_document(holder, "item Name :: give `x`") as second
+
+    claim (first == Documents.runs("item Name :: give `x`")
+            also second == first) as and_is_kept_by_its_text
+
+    claim holder.size == 1 as and_worked_out_once
+    call Syntax.cached(tables, holder, "item Name :: give `x`") as in_a_program
+
+    claim (in_a_program == Syntax.runs(tables, "item Name :: give `x`")
+            also in_a_program != first
+    ) as the_same_text_in_a_program_has_the_colours_of_a_program_and_does_not_take_the_documents
+
+    claim holder.size == 2 as under_a_key_of_its_own
+    doc = Document.make("note give also `cmd`\n    more give\n", "notes.bccdoc")
+    picture = View.props(doc, [10, 40], tables, holder, [])
+    pieces = [[[0, 4, 1], [15, 20, 3]], [], []]
+    claim picture.spans == pieces as a_file_ending_with_bccdoc_gets_the_colours_of_a_document
+
+    program = View.props(Document.make("note give also `cmd`\n    more give\n", "notes.bcc"),
+            [10, 40], tables, holder, [])
+
+    claim program.spans != picture.spans as and_the_same_text_in_a_program_does_not
+    claim measure(Syntax.cached_document(holder, "")) == 0 as an_empty_line_has_no_pieces
+
+    walk number through counting(0, 3100):
+        call Syntax.cached_document(holder, "note " + to_phrase(number)) as made
+
+    claim holder.size < 3001 as and_the_cache_starts_again_when_it_is_full
+
+test "the picture of a program that is selected and marked":
+    tables = Syntax.tables()
+    holder = Syntax.cache()
+
+    doc = Document.place(Document.place(Document.make("job start():\n    show \"hi\"\n    give 1\n",
+            "v"), 1, 4, no), 2, 3, yes)
+
+    picture = View.props(doc, [30, 100], tables, holder, [2])
+
+    claim (picture.lines == ["job start():", "    show \"hi\"", "    give 1", ""]
+    ) as every_row_of_a_short_program_is_shown
+
+    claim picture.numbers == ["1", "2", "3", "4"] as numbered_from_one
+
+    claim (picture.spans == [[[0, 3, 1]], [[4, 8, 1], [9, 13, 3]], [[4, 8, 1], [9, 10, 4]], []]
+    ) as each_row_has_its_pieces
+
+    claim (picture.picks == [[1, 4, 14], [2, 0, 3]]
+    ) as the_selection_goes_one_column_past_a_row_it_continues_from
+
+    claim picture.marks == [[2, 1]] as the_row_with_a_problem_is_marked
+    claim picture.caret == [2, 3] also picture.current == 2 as the_caret_and_its_row
+
+    claim (picture.gutter == 3
+            also picture.left == 0
+            also picture.top == 0
+            also picture.total == 4) as the_width_of_the_numbers_and_the_scroll
+
+test "only the rows that fit are cut up, and the caret can be scrolled away":
+    tables = Syntax.tables()
+    holder = Syntax.cache()
+    rows = []
+
+    walk number through counting(0, 200):
+        add "row " + to_phrase(number) to rows
+
+    big = Document.place(Document.make(stitch(rows, "\n"), "b"), 60, 2, no)
+    scrolled = overlay(big, {"top": 50})
+    picture = View.props(scrolled, [10, 40], tables, holder, [])
+    claim measure(picture.lines) == 11 as one_row_more_than_fit_is_drawn
+
+    claim (picture.numbers[0] == "51"
+            also picture.numbers[10] == "61") as numbered_from_the_first_row_shown
+
+    claim (picture.caret == [10, 2]
+            also picture.current == 10
+            also picture.gutter == 5
+            also picture.total == 200) as the_caret_is_counted_from_the_first_row_shown
+
+    away = overlay(Document.place(scrolled, 5, 0, no), {"top": 50})
+
+    claim (View.props(away, [10, 40], tables, holder, []).current == -1
+            also View.props(away, [10, 40], tables, holder, []).caret == [-45, 0]
+    ) as a_caret_that_is_scrolled_away_is_outside_the_control
+
+    empty = View.props(Document.make("", "e"), [0, 0], tables, holder, [])
+
+    claim (empty.lines == [""]
+            also empty.numbers == ["1"]
+            also empty.gutter == 3) as an_empty_program_in_no_room_is_still_one_row
+
+test "the marks behind the text are the matches of the needle in the rows shown and the bracket at the caret with its partner":
+    doc = Document.place(Document.make("x = (1 + 2)\ngive 1\nGive 2\nshow 3\n", "h.bcc"), 0, 5, no)
+
+    claim View.hits(doc, [10, 40], "give", no) == [[1, 0, 4, 1], [2, 0, 4, 1], [0, 4, 5, 2], [0, 10,
+            11,
+            2]] as every_match_is_a_mark_of_kind_1_in_the_rows_shown_and_the_two_brackets_are_marks_of_kind_2
+
+    claim (View.hits(doc, [10, 40], "give", yes) == [[1, 0, 4, 1], [0, 4, 5, 2], [0, 10, 11, 2]]
+    ) as matching_case_only_the_one
+
+    claim (View.hits(doc, [10, 40], "", no) == [[0, 4, 5, 2], [0, 10, 11, 2]]
+    ) as with_no_needle_only_the_brackets
+
+    claim (View.hits(Document.place(doc, 1, 2, no), [10, 40], "", no) == []
+    ) as with_the_caret_by_no_bracket_there_are_no_marks
+
+    scrolled = Document.scroll_to(doc, 1)
+
+    claim (View.hits(scrolled, [10, 40], "give", no) == [[0, 0, 4, 1], [1, 0, 4, 1]]
+    ) as rows_are_counted_from_the_first_one_shown_and_a_bracket_above_it_is_not_marked
+
+    claim (View.hits(doc, [1, 40], "give", no) == [[1, 0, 4, 1], [0, 4, 5, 2], [0, 10, 11, 2]]
+    ) as only_the_rows_that_fit_and_one_more_are_searched
+
+test "indent guides run down a block's indentation from column 4 and are not broken by an empty row":
+    rows = ["job start():", "    provided yes:", "        show 1", "", "        show 2",
+            "    give 1"]
+
+    claim (View.indent_of("        show 1") == 8
+            also View.indent_of("job start():") == 0
+            also View.indent_of("   ") == -1
+            also View.indent_of("") == -1) as a_row_s_indentation_and_an_empty_row
+
+    claim (View.guides(rows, 0, 100) == [[2, 4], [3, 4], [4, 4]]
+    ) as one_guide_under_the_row_that_opened_the_block_and_the_empty_row_keeps_it
+
+    claim View.guides(rows, 4, 100) == [] as a_guide_scrolled_out_of_sight_sideways_is_left_out
+    claim View.guides(rows, 0, 4) == [] as and_so_is_one_past_the_columns_shown
+
+    claim (View.guides(["            deep"], 0, 100) == [[0, 4], [0, 8]]
+    ) as every_fourth_column_inside_the_indentation
+
+    claim View.guides([], 0, 100) == [] as no_rows_no_guides

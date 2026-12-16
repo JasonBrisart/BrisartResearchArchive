@@ -1,0 +1,90 @@
+## Purpose:
+##     Tests, written in BCC, for the Log library (runtime/library/log.bcc):
+##     entries are one line each, carry a UTC time and an upper case level, are
+##     added to the end of the file, are read back unchanged, and create the
+##     folders the file needs.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\log.bcc
+##     build\log-tests.exe`; `bcc verify` does that for every tests\*.bcc file
+##     and runs the result. It is a raw-mode test only because it removes the
+##     files of the previous run with Runtime.remove_tree (a log is never
+##     removed by the library itself). Log.write reads the clock, so the tests
+##     check the shape of the time (20 characters, a T at 10 and a Z at 19) and
+##     never its value.
+##
+## Settings / parameters:
+##     Writes build/log-test.txt and build/log-nested/deep/run.txt; both are
+##     removed at the start of the run that uses them.
+##
+## Edge cases:
+##     A line break in a message becomes a space, so the second entry is still
+##     one line. A level in lower or upper case is written in capitals. A
+##     message with an escape, a NUL, a bell, a delete, a vertical tab, a form
+##     feed, or a forged second line holds none of them in the entry;
+##     a tab and non-ASCII bytes stay.
+##
+## Known limitations:
+##     A write that fails (a read-only file, a folder where the file should be)
+##     is not tested, because making one needs a second program or a change of
+##     permissions.
+##
+## Examples:
+##     bcc.exe test tests\log.bcc build\log-tests.exe
+
+raw mode
+
+test "log entries are timestamped lines added to a file":
+    call Runtime.remove_tree("build/log-test.txt") as cleared
+    call Log.lines("build/log-test.txt") as none_yet
+    claim none_yet == [] as a_missing_file_has_no_lines
+    call Log.write("build/log-test.txt", "info", "started") as entry_one
+    call Log.write("build/log-test.txt", "WARN", "two\nlines") as entry_two
+    call Log.lines("build/log-test.txt") as lines_read
+    claim measure(lines_read) == 2 as one_line_per_entry
+
+    claim (lines_read[0] == entry_one
+            also lines_read[1] == entry_two) as the_lines_read_back_are_the_lines_written
+
+    claim excerpt(entry_one, 20, measure(entry_one)) == " INFO started" as the_level_is_in_capitals
+
+    claim (excerpt(entry_two, 20, measure(entry_two)) == " WARN two lines"
+    ) as a_line_break_becomes_a_space
+
+    claim (measure(entry_one) == 33
+            also excerpt(entry_one, 10, 11) == "T"
+            also excerpt(entry_one, 19, 20) == "Z") as the_time_has_the_clock_form
+
+test "the file's folders are created and bad levels are refused":
+    call Runtime.remove_tree("build/log-nested/deep/run.txt") as cleared
+    call Log.write("build/log-nested/deep/run.txt", "error", "made the folders") as line
+    call Log.lines("build/log-nested/deep/run.txt") as lines_read
+    claim measure(lines_read) == 1 also lines_read[0] == line as folders_are_made_as_needed
+    claim Log.levels() == ["debug", "info", "warn", "error"] as the_levels
+
+    attempt:
+        call Log.write("build/log-test.txt", "loud", "x") as refused
+        claim no as an_unknown_level_is_refused
+    on failure as why:
+        claim why == "LogBadLevel" as the_failure_is_named
+
+test "a log entry holds no control character but a tab, so a message cannot forge a line or move a terminal":
+    escape = Runtime.char_text(27)
+
+    claim (Log.entry("T", "info", "a" + escape + "[31mb") == "T INFO a [31mb"
+            also Log.entry("T", "info", "a" + Runtime.char_text(0) + "b") == "T INFO a b"
+            also Log.entry("T", "info", "a" + Runtime.char_text(7) + "b") == "T INFO a b"
+            also Log.entry("T", "info", "a" + Runtime.char_text(127) + "b") == "T INFO a b"
+    ) as escapes_nul_bell_and_delete_become_spaces
+
+    claim (Log.entry("T", "info",
+            "ok\n2026-12-02T12:00:01Z ERROR forged") == "T INFO ok 2026-12-02T12:00:01Z ERROR forged"
+            also Log.entry("T", "info", "a\r\nb") == "T INFO a  b"
+            also Log.entry("T", "info",
+                    "a" + Runtime.char_text(11) + "b" + Runtime.char_text(12) + "c") == "T INFO a b c"
+    ) as every_line_break_becomes_a_space
+
+    claim (Log.entry("T", "info", "a\tb") == "T INFO a\tb"
+            also Log.entry("T", "warn",
+                    "caf" + Runtime.char_text(195) + Runtime.char_text(169)) == "T WARN caf" + Runtime.char_text(195) + Runtime.char_text(169)
+    ) as a_tab_and_other_text_are_kept

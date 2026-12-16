@@ -1,0 +1,138 @@
+## Purpose:
+##     Tests, written in BCC, for the toolkit's model
+##     (runtime/library/gui/model.bcc) with no window and no picture: that every
+##     widget gets an id and an id is used once, that a widget under a parent
+##     that does not exist is refused, that properties have their defaults and
+##     keep what is set, that events come out in the order they went in with the
+##     job registered for them and then idle, and that the items of a list and a
+##     drop-down and the one chosen follow append, remove, select_index, and
+##     clear.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\gui_model.bcc
+##     build\gui_model-tests.exe`;
+##     `bcc verify` does that for every tests\*.bcc file and runs the result. It
+##     calls GUI jobs only and is an ordinary program (not raw mode), so it does
+##     not use tests/support/gui.bcc, the helpers the drawing and input tests
+##     share. Layout is tests/gui_layout.bcc, input tests/gui_input.bcc, drawing
+##     tests/gui_paint.bcc, the code a program writes tests/gui_code.bcc, real
+##     Windows messages tests/gui_messages.bcc, and the example programs
+##     tests/gui_examples.bcc.
+##
+## Settings / parameters:
+##     None. Every test starts with GUI.reset and makes its own headless window
+##     "main".
+##
+## Edge cases:
+##     A widget made without an id is named KIND-N from the toolkit's one
+##     counter, so the test checks the KIND- part and not N. Removing the chosen
+##     item of a drop-down leaves nothing chosen and no value; removing an item
+##     before it moves the choice up one place.
+##
+## Known limitations:
+##     Nothing here is drawn or laid out; a widget's place and look are the
+##     other GUI tests'.
+##
+## Examples:
+##     bcc.exe test tests\gui_model.bcc build\gui_model-tests.exe
+
+test "every widget has an id, its own or one made for it, and an id is used once":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "headless": yes}) as window
+    claim window == "main" as a_widget_keeps_the_id_it_was_given
+    call GUI.label(window, {"text": "Hello"}) as unnamed
+    claim begins_with(unnamed, "label-") as a_widget_without_an_id_is_given_one_of_its_kind
+    claim GUI.exists("main") also GUI.exists(unnamed) as both_exist
+
+    attempt:
+        call GUI.button(window, {"id": "main", "text": "Again"}) as again
+        claim no as a_taken_id_was_used_again
+    on failure as why:
+        claim why == "GUIDuplicateId" as a_taken_id_is_refused
+
+    attempt:
+        call GUI.button("nowhere", {"id": "lost", "text": "Lost"}) as lost
+        claim no as a_widget_was_put_under_a_parent_that_does_not_exist
+    on failure as refused:
+        claim refused == "GUIUnknownWidget" as an_unknown_parent_is_refused
+
+    claim lacking GUI.exists("lost") as and_nothing_is_made
+
+test "properties have their defaults and keep what is set":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "headless": yes}) as window
+    call GUI.label(window, {"id": "note", "text": "first"}) as note
+
+    claim (GUI.get("note", "enabled") == yes
+            also GUI.get("note", "visible") == yes) as a_widget_is_enabled_and_visible_unless_told
+
+    claim GUI.get("note", "text") == "first" as the_spec_is_its_properties
+    claim GUI.get("note", "colour") == absent as a_property_it_was_never_given_is_absent
+    call GUI.set("note", "text", "second") as changed
+    call GUI.enable("note", no) as disabled
+    call GUI.show("note", no) as hidden
+
+    claim (GUI.get("note", "text") == "second"
+            also GUI.get("note", "enabled") == no
+            also GUI.get("note", "visible") == no) as and_keeps_what_is_set
+
+test "events come out in order with the job registered for them, and then idle":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "headless": yes}) as window
+    call GUI.button(window, {"id": "ok", "text": "OK"}) as ok
+    call GUI.input(window, {"id": "name", "value": ""}) as name
+    call GUI.on("ok", "click", "App.ok") as bound
+    call GUI.emit("ok", "click", absent) as clicked
+    call GUI.emit("name", "change", "Ada") as typed
+    call GUI.next() as first
+    call GUI.next() as second
+    call GUI.next() as third
+
+    claim (first.type == "click"
+            also first.widget == "ok"
+            also first.operation == "App.ok") as the_first_event_has_its_job
+
+    claim (second.type == "change"
+            also second.widget == "name"
+            also second.value == "Ada"
+            also second.operation == absent) as the_second_has_its_value_and_no_job
+
+    claim third.type == "idle" as and_then_there_is_nothing
+
+test "a list's and a drop-down's items and choice follow append, remove, select_index, and clear":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "headless": yes}) as window
+    call GUI.listbox(window, {"id": "pets", "items": ["cat", "dog"]}) as pets
+    call GUI.append("pets", "fish") as counted
+
+    claim (counted == 3
+            also GUI.get("pets", "items") == ["cat", "dog", "fish"]) as append_adds_at_the_end
+
+    call GUI.select_index("pets", 2) as chosen
+    claim chosen == "fish" also GUI.get("pets", "selection") == 2 as select_index_chooses
+    call GUI.remove("pets", 0) as removed
+
+    claim (removed == "cat"
+            also GUI.get("pets", "items") == ["dog", "fish"]
+            also GUI.get("pets", "selection") == 1
+    ) as removing_an_item_before_the_choice_moves_it_up
+
+    attempt:
+        call GUI.select_index("pets", 5) as outside
+        claim no as an_index_past_the_end_was_chosen
+    on failure as why:
+        claim why == "GUIBadIndex" as an_index_past_the_end_is_refused
+
+    call GUI.select(window, {"id": "role", "items": ["admin", "guest"]}) as role
+    call GUI.select_index("role", 1) as guest
+    claim GUI.get("role", "value") == "guest" as a_drop_down_takes_the_value_it_chooses
+    call GUI.remove("role", 1) as gone
+
+    claim (GUI.get("role", "selection") == absent
+            also GUI.get("role", "value") == absent
+    ) as removing_the_chosen_item_leaves_nothing_chosen
+
+    call GUI.clear("pets") as emptied
+
+    claim (GUI.get("pets", "items") == []
+            also GUI.get("pets", "selection") == absent) as clear_empties_the_list_and_its_choice

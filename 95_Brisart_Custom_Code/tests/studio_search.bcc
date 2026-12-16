@@ -1,0 +1,211 @@
+## Purpose:
+##     Tests, written in BCC, for finding and replacing in BCC Studio
+##     (tools/studio/search.bcc) and for the rows of its project list
+##     (tools/studio/project.bcc): the next and previous match going round the
+##     file, with and without matching case, what a search selects, an empty
+##     needle, replacing the selected match and moving on, replacing everything
+##     as one step of undo (and not overlapping), and the rows a list of paths
+##     makes when its folders are closed or open, including a closed folder
+##     hiding an open one inside it.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\studio_search.bcc
+##     build\studio_search-tests.exe`; `bcc verify` does that for every
+##     tests\*.bcc file and runs the result from the BCC folder. It calls
+##     Search, Project (the pure jobs), and Document jobs.
+##     The searches were first checked against a separate search written with
+##     the language's plain string tools, over random documents, forward and
+##     back, with and without case, and for replacing everything, when the
+##     module was written.
+##
+## Settings / parameters:
+##     No settings. Every search below is over the same four lines: `give 1`,
+##     `show x`, `Give 2`, `give 3`.
+##
+## Edge cases:
+##     A match is found at the caret when searching forward and strictly before
+##     it when searching back. Searching from the last match goes round to the
+##     first.
+##
+## Known limitations:
+##     Searching the files of the project reads files, and is tested with the
+##     project scan in tests/studio_tasks.bcc.
+##
+## Examples:
+##     bcc.exe test tests\studio_search.bcc build\studio_search-tests.exe
+
+raw mode
+needs "../tools/studio/document.bcc"
+needs "../tools/studio/search.bcc"
+needs "../tools/studio/project.bcc"
+
+library Lines:
+    job four():
+        give Document.make("give 1\nshow x\nGive 2\ngive 3", "s")
+
+    job labels(rows: Series):
+        out = []
+
+        walk row through rows:
+            add row.label to out
+
+        give out
+
+test "finding goes round the file in both directions":
+    doc = Lines.four()
+
+    claim (Search.find(doc, "give", 0, 0, yes, yes).row == 0
+            also Search.find(doc, "give", 0, 0, yes, yes).column == 0
+    ) as a_match_at_the_caret_is_found_going_forward
+
+    claim Search.find(doc, "give", 0, 1, yes, yes).row == 3 as the_next_one_skips_a_different_case
+
+    claim (Search.find(doc, "give", 3, 1, yes, yes).row == 0
+    ) as after_the_last_it_goes_round_to_the_first
+
+    claim (Search.find(doc, "give", 0, 0, no, yes).row == 3
+    ) as going_back_from_the_first_goes_round_to_the_last
+
+    claim (Search.find(doc, "give", 3, 0, no, yes).row == 0
+    ) as going_back_finds_only_what_is_before_the_caret
+
+    claim Search.find(doc, "give", 0, 1, yes, no).row == 2 as ignoring_case_finds_the_other_one
+
+    claim (lacking Search.find(doc, "zzz", 0, 0, yes, yes).found
+    ) as a_text_that_is_not_there_is_not_found
+
+    claim lacking Search.find(doc, "", 0, 0, yes, yes).found as an_empty_needle_finds_nothing
+    twice = Document.make("ab ab", "w")
+
+    claim (Search.find(twice, "ab", 0, 1, yes, yes).column == 3
+            also Search.find(twice, "ab", 0, 4, yes, yes).column == 0) as two_matches_in_one_line
+
+test "a search selects what it finds":
+    first = Search.next(Lines.four(), "give", yes, yes)
+
+    claim (first.found
+            also Document.span(first.doc).r1 == 0
+            also Document.span(first.doc).c2 == 4) as the_match_is_selected
+
+    second = Search.next(first.doc, "give", yes, yes)
+    claim Document.span(second.doc).r1 == 3 as the_next_search_starts_after_the_selection
+    third = Search.next(second.doc, "give", yes, yes)
+    claim Document.span(third.doc).r1 == 0 as and_goes_round
+    back = Search.next(Lines.four(), "give", no, yes)
+    claim Document.span(back.doc).r1 == 3 as a_search_back_from_the_start_goes_to_the_last
+    missing = Search.next(Lines.four(), "zzz", yes, yes)
+
+    claim (lacking missing.found
+            also Document.text(missing.doc) == Document.text(Lines.four())
+    ) as a_search_that_finds_nothing_changes_nothing
+
+test "replacing the match, and everything":
+    selected = Search.next(Lines.four(), "give", yes, yes).doc
+    one = Search.replace_one(selected, "give", "yield", yes)
+
+    claim (one.replaced
+            also Document.text(one.doc) == "yield 1\nshow x\nGive 2\ngive 3"
+    ) as the_selected_match_is_replaced
+
+    claim one.found also Document.span(one.doc).r1 == 3 as and_the_next_one_is_selected
+    none = Search.replace_one(Lines.four(), "give", "yield", yes)
+
+    claim (lacking none.replaced
+            also Document.text(none.doc) == "give 1\nshow x\nGive 2\ngive 3"
+    ) as with_no_match_selected_it_only_finds
+
+    everything = Search.replace_all(Lines.four(), "give", "G", no)
+
+    claim (everything.count == 3
+            also Document.text(everything.doc) == "G 1\nshow x\nG 2\nG 3"
+    ) as replacing_all_ignores_case_when_told_to
+
+    claim (Document.text(Document.undo(everything.doc)) == "give 1\nshow x\nGive 2\ngive 3"
+    ) as and_is_one_step_of_undo
+
+    claim (Search.replace_all(Lines.four(), "zzz", "G", yes).count == 0
+            also Search.replace_all(Lines.four(), "", "G", yes).count == 0
+    ) as nothing_to_replace_changes_nothing
+
+    claim (Search.replace_in_line("aaa", "aa", "b", yes).line == "ba"
+            also Search.replace_in_line("aaa", "aa", "b", yes).count == 1) as matches_do_not_overlap
+
+    claim (Search.replace_in_line("a A a", "a", "x", no).line == "x x x"
+            also Search.replace_in_line("a A a", "a", "x", no).count == 3) as one_line_ignoring_case
+
+    claim (Search.replace_in_line("abc", "", "x", yes).line == "abc"
+    ) as an_empty_needle_replaces_nothing_in_a_line
+
+test "the rows of the project list":
+    paths = ["cli.bcc", "tools/studio.bcc", "tools/studio/view.bcc", "tools/format.bcc",
+            "version.bcc", "tools/studio/document.bcc"]
+
+    closed = Project.rows(paths, {})
+
+    claim (Lines.labels(closed) == ["    cli.bcc", "[+] tools", "    version.bcc"]
+    ) as folders_are_closed_to_begin_with
+
+    opened = Project.rows(paths, {"tools/": yes})
+
+    claim Lines.labels(opened) == ["    cli.bcc", "[-] tools", "      format.bcc",
+            "      studio.bcc", "  [+] studio",
+            "    version.bcc"] as an_open_folder_shows_its_files_and_closed_folders
+
+    both = Project.rows(paths, {"tools/": yes, "tools/studio/": yes})
+
+    claim Lines.labels(both) == ["    cli.bcc", "[-] tools", "      format.bcc", "      studio.bcc",
+            "  [-] studio", "        document.bcc", "        view.bcc",
+            "    version.bcc"] as folders_inside_folders
+
+    hidden = Project.rows(paths, {"tools/studio/": yes})
+
+    claim (Lines.labels(hidden) == ["    cli.bcc", "[+] tools", "    version.bcc"]
+    ) as a_closed_folder_hides_an_open_one_inside_it
+
+    claim (opened[1].kind == "folder"
+            also opened[1].path == "tools/"
+            also opened[2].kind == "file"
+            also opened[2].path == "tools/format.bcc") as rows_say_what_a_click_means
+
+    claim (Project.find_row(opened, "tools/format.bcc") == 2
+            also Project.find_row(opened, "nothing.bcc") == -1) as a_path_is_found_among_the_rows
+
+test "which files are the ones to edit":
+    walk name through ["a.bcc", "x.bccdoc", "y.bccv", "t.args", "t.expected", "t.exit", "t.input",
+            "bcc.exe.seal"]:
+        claim Project.editable(name) as a_source_a_document_a_value_or_a_recorded_test_file
+
+    walk name through ["a.exe", "notes.txt", "a.bccpkg", "a.png", "bcc"]:
+        claim lacking Project.editable(name) as nothing_else_is_listed
+
+test "every match in a row is found without overlapping, and the matches of a document are counted and numbered":
+    claim (Search.hits_in_line("give give x give", "give", no) == [[0, 4], [5, 9], [12, 16]]
+    ) as every_place_the_needle_is_is_found_in_order
+
+    claim Search.hits_in_line("aaaa", "aa", no) == [[0, 2], [2, 4]] as and_none_overlaps_another
+
+    claim (Search.hits_in_line("Give GIVE give", "give", no) == [[0, 4], [5, 9], [10, 14]]
+            also Search.hits_in_line("Give GIVE give", "give", yes) == [[10, 14]]
+    ) as case_is_ignored_unless_it_matters
+
+    claim (Search.hits_in_line("x", "", no) == []
+            also Search.hits_in_line("", "x", no) == []
+            also Search.hits_in_line("abc", "abcd", no) == []
+    ) as no_needle_no_row_or_a_needle_longer_than_the_row_have_none
+
+    doc = Document.make("give 1\nshow x\nGive 2\ngive 3 give 4", "t.bcc")
+    counted = Search.tally(doc, "give", no, 0, 0)
+
+    claim (counted == {"total": 4, "before": 0}
+    ) as the_document_has_four_matches_and_none_start_before_the_first_place
+
+    claim (Search.tally(doc, "give", no, 2, 0).before == 1
+            also Search.tally(doc, "give", no, 3, 0).before == 2
+            also Search.tally(doc, "give", no, 3, 7).before == 3
+    ) as and_the_match_at_a_place_is_number_before_plus_one
+
+    claim Search.tally(doc, "give", yes, 0, 0).total == 3 as matching_case_there_are_three
+
+    claim (Search.tally(doc, "", no, 0, 0) == {"total": 0, "before": 0}
+            also Search.tally(doc, "zzz", no, 3, 0) == {"total": 0, "before": 0}
+    ) as no_needle_or_a_needle_that_is_not_there_counts_nothing

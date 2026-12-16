@@ -1,0 +1,226 @@
+## Purpose:
+##     Tests, written in BCC, for the real window path of the graphical toolkit
+##     (runtime/library/gui/host.bcc): opening a window, reading its message
+##     queue, and turning real Windows messages into toolkit input. The test
+##     runs one program (tests/fixtures/gui_app.bcc) twice with the same input:
+##     in a real window, where this test posts Windows messages to it, and
+##     headless, where the same input arrives as a script. The two runs must
+##     print the same lines and save byte-identical final pictures, which shows
+##     that the window path adds nothing and loses nothing compared with the
+##     headless path that tests/gui_input.bcc and tests/gui_paint.bcc exercise.
+##     The comparison of the window run and the headless run is made up to three
+##     times (Host.attempt) and the final run is judged, since a Shift held down
+##     on the keyboard changes it.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\gui_messages.bcc
+##     build\gui-messages-tests.exe`; `bcc verify` does that for every
+##     tests\*.bcc file and sets BCC_COMPILER. It builds the fixture through
+##     tests/support/fixture.bcc, starts it alongside itself
+##     (Runtime.start_command), finds its window with Windows.find_window
+##     (FindWindowA, class BCCWindow, title "BCC window fixture"), sends input
+##     with Windows.post_message (PostMessageA), and closes it with WM_CLOSE,
+##     which DefWindowProc turns into DestroyWindow. This file is a raw-mode
+##     test so it can be the host: it sets the BCC_* environment a program must
+##     never set for itself.
+##
+## Settings / parameters:
+##     The scenario: click the field, type "Hi", Backspace, "!", Tab to the
+##     check box, click the check box, click the button, move the pointer,
+##     close. Messages used: WM_MOUSEMOVE 512, WM_LBUTTONDOWN 513, WM_LBUTTONUP
+##     514, WM_CHAR 258, WM_KEYDOWN 256, WM_CLOSE 16;
+##     lparam carries x in the low 16 bits and y in the next 16. The window gets
+##     10 s to appear and the run 20 s to finish.
+##
+## Edge cases:
+##     Letters are posted as WM_CHAR only, never as WM_KEYDOWN, because the
+##     fixture's TranslateMessage would turn a posted key-down into a second
+##     WM_CHAR. Space is not posted for the same reason (it becomes both a key
+##     and a char); the check box is clicked instead. The fixture is built
+##     against the runtime folder tests/support/fixture.bcc names (BCC_RUNTIME,
+##     default "runtime"), so the test can be pointed at a modified copy of the
+##     toolkit. Output files go under build/ and are left there for inspection;
+##     the environment variables the test sets are cleared at the end.
+##     The toolkit reads Shift and Ctrl with GetKeyState, which a posted message
+##     does not change, so a Shift held down on the keyboard while the posted
+##     Tab is processed makes it Shift+Tab and the focus goes the other way
+##     round the form: the window run then prints focus ok and blur ok between
+##     blur name and focus agree, which the headless run does not. That is what
+##     1.193.0's run printed, with nothing of the toolkit changed. The
+##     comparison is therefore made up to three times (Host.attempt), the last
+##     run is the one judged, and each run that differed says so (note), so a
+##     difference that goes away is seen and one that stays is the toolkit's.
+##     Keep the hands off the keyboard while bcc verify runs the window tests.
+##
+## Known limitations:
+##     Ctrl shortcuts (and so the clipboard) and resizing are not exercised
+##     here: the toolkit reads Ctrl and Shift with GetKeyState, which posted
+##     messages do not change, and a posted WM_SIZE does not resize a window. If
+##     a person moves the real mouse over the fixture's window while the test
+##     runs, Windows adds WM_MOUSEMOVE messages that can change the hover look
+##     of the final picture.
+##     Needs an interactive desktop session (a window station that can create
+##     windows).
+##
+## Examples:
+##     bcc.exe test tests\gui_messages.bcc build\gui-messages-tests.exe
+
+raw mode
+needs "support/fixture.bcc"
+
+library Host:
+    job clear():
+        walk name through ["BCC_GUI", "BCC_GUI_SCRIPT"]:
+            call Runtime.set_env(name, "") as ignored
+
+        give 0
+
+    job point(x: Whole, y: Whole):
+        give x + y * 65536
+
+    job messages():
+        # [message, wparam, lparam] in the order they are posted
+        field = Host.point(100, 25)
+        box = Host.point(100, 60)
+        button = Host.point(100, 94)
+
+        give [[512, 0, field], [513, 1, field], [514, 0, field], [258, 72, 0], [258, 105, 0],
+                [256, 8, 0], [258, 33, 0], [256, 9, 0], [512, 0, box], [513, 1, box], [514, 0, box],
+                [512, 0, button], [513, 1, button], [514, 0, button], [512, 0, Host.point(120, 96)],
+                [16, 0, 0]]
+
+    job script():
+        give to_value_text([{"type": "mouse_move", "x": 100, "y": 25},
+                {"type": "mouse_down", "x": 100, "y": 25, "button": 1},
+                {"type": "mouse_up", "x": 100, "y": 25, "button": 1}, {"type": "char", "text": "H"},
+                {"type": "char", "text": "i"},
+                {"type": "key", "name": "Backspace", "ctrl": no, "shift": no},
+                {"type": "char", "text": "!"},
+                {"type": "key", "name": "Tab", "ctrl": no, "shift": no},
+                {"type": "mouse_move", "x": 100, "y": 60},
+                {"type": "mouse_down", "x": 100, "y": 60, "button": 1},
+                {"type": "mouse_up", "x": 100, "y": 60, "button": 1},
+                {"type": "mouse_move", "x": 100, "y": 94},
+                {"type": "mouse_down", "x": 100, "y": 94, "button": 1},
+                {"type": "mouse_up", "x": 100, "y": 94, "button": 1},
+                {"type": "mouse_move", "x": 120, "y": 96}])
+
+    job find():
+        # the fixture's window handle, or 0 when it has not appeared within 10
+        # seconds
+        class_name = Runtime.c_text("BCCWindow")
+        window_title = Runtime.c_text("BCC window fixture")
+        tries = 0
+        handle = Windows.find_window(class_name, window_title)
+
+        during handle == 0 also tries < 100:
+            call Windows.sleep(100) as slept
+            handle = Windows.find_window(class_name, window_title)
+            tries = tries + 1
+
+        give handle
+
+    job attempt():
+        # one run of the fixture in a real window and one headless, with no
+        # claim made: {"process", "handle", "refused" (messages Windows did not
+        # accept), "window_code", "headless_code", "window_out", "headless_out",
+        # "window_picture", "headless_picture", "same"}. `same` is whether the
+        # two runs printed the same lines and saved the same picture. It is a
+        # job of its own so that it can be run again (see the test), and its
+        # claims are made once, about the last run
+        call Host.clear() as clean
+        call Runtime.remove_tree("build/gui-window.bccpic") as no_old_window_picture
+        call Runtime.remove_tree("build/gui-headless.bccpic") as no_old_headless_picture
+
+        call Runtime.start_command("\"build/gui_app.exe\" build/gui-window.bccpic",
+                "build/gui-window.out") as process
+
+        handle = 0
+        refused = 0
+        window_code = -1
+
+        provided process != -1:
+            call Host.find() as appeared
+            handle = appeared
+
+            provided handle != 0:
+                walk message through Host.messages():
+                    call Windows.post_message(handle, message[0], message[1], message[2]) as posted
+
+                    provided posted == 0:
+                        refused = refused + 1
+
+                    call Windows.sleep(20) as paced
+
+            call Runtime.finish_command(process, 20000) as finished
+            window_code = finished
+
+        call Runtime.save_text("build/gui-script.bccv", Host.script()) as wrote_script
+        call Runtime.set_env("BCC_GUI", "headless") as h
+        call Runtime.set_env("BCC_GUI_SCRIPT", "build/gui-script.bccv") as s
+
+        call Runtime.run_command("\"build/gui_app.exe\" build/gui-headless.bccpic", "",
+                "build/gui-headless.out", "build/gui-headless.err") as headless_code
+
+        call Host.clear() as after
+        call Fixture.read("build/gui-window.out") as window_out
+        call Fixture.read("build/gui-headless.out") as headless_out
+        call Fixture.read("build/gui-window.bccpic") as window_picture
+        call Fixture.read("build/gui-headless.bccpic") as headless_picture
+
+        give {"process": process, "handle": handle, "refused": refused, "window_code": window_code,
+                "headless_code": headless_code, "window_out": window_out,
+                "headless_out": headless_out, "window_picture": window_picture,
+                "headless_picture": headless_picture,
+                "same": window_out == headless_out also window_picture == headless_picture}
+
+test "real Windows messages give what the headless script gives":
+    call Fixture.compiler() as compiler
+
+    provided compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Fixture.build("tests/fixtures/gui_app.bcc", "build/gui_app.exe") as built
+        claim built == 0 as the_fixture_builds
+
+        # The toolkit reads Shift and Ctrl with GetKeyState, which the posted
+        # messages do not change, so a Shift that is held down while the Tab is
+        # processed makes it Shift+Tab, and the focus goes the other way round
+        # the form. A run in which the window and the headless script differ is
+        # run again, up to three times in all, and the final run is the one
+        # judged: a difference that is there every time is the toolkit's, and
+        # one that goes away was a key held down. Each run that differed is said
+        # (note), so a test that needed a second run is not a silent one.
+        tries = 0
+        done = no
+        judged = absent
+
+        during lacking done also tries < 3:
+            call Host.attempt() as run
+            tries = tries + 1
+            judged = run
+            done = run.same
+
+            provided lacking done:
+                note "the window run and the headless run differed on try " + to_phrase(tries) + " of 3; if Shift or Ctrl was held down while the Tab was posted, Tab is read as Shift+Tab"
+
+        claim judged.process != -1 as the_fixture_starts
+        claim judged.handle != 0 as its_window_appears
+        claim judged.refused == 0 as every_message_is_accepted
+        claim judged.window_code == 0 as the_window_run_ends_by_itself_when_closed
+        claim judged.headless_code == 0 as the_headless_run_succeeds
+        claim holds(judged.window_out, "click ok absent App.ok") as the_button_click_arrives
+
+        claim (holds(judged.window_out, "name=H! agree=yes")
+        ) as typing_backspace_and_the_check_box_arrive
+
+        claim (judged.window_out == judged.headless_out
+        ) as and_the_window_run_prints_what_the_headless_run_prints_unless_Shift_or_Ctrl_was_held_down
+
+        claim begins_with(judged.window_picture, "picture 400 300\n") as the_window_picture_is_saved
+        claim Runtime.byte_length(judged.window_picture) == 16 + 400 * 300 * 3 as and_complete
+
+        claim (judged.window_picture == judged.headless_picture
+        ) as the_final_pictures_are_byte_identical
+
+    call Host.clear() as finished

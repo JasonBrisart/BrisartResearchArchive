@@ -1,0 +1,323 @@
+## Purpose:
+##     The short forms of the language, written in BCC, and the driver that
+##     reads every row of a program. Each form is written out as the plain row
+##     or rows it stands for before the parser reads the program, on the line
+##     the person wrote, so a program that does not use one compiles to the same
+##     bytes and an error in one is reported where it was written. The forms are
+##     `increase NAME [AMOUNT]` and `decrease NAME [AMOUNT]`, `barring
+##     CONDITION:` and `awaiting CONDITION:` (a block that runs unless, and
+##     until, a whole condition holds), `walk NAME from FIRST to LAST:` and
+##     `from FIRST down to LAST:` (a walk over whole numbers), a walk that ends
+##     in `where CONDITION:`, and a guard at the end of a statement (`give 0
+##     provided done`). Shorthand.current_rows writes out every row of a
+##     program. The words themselves are compiler/vocabulary.bcc's, and
+##     `exchange` is written out by the parser itself, because it needs a name
+##     the parser makes (Parser.exchange_statement).
+##
+## Communication / relationships:
+##     compiler/parser.bcc passes every row of a program through
+##     Shorthand.current_rows (Parser.rows) before it matches statement words.
+##     tools/studio/document.bcc asks Shorthand.guard_of whether a row ends with
+##     a guard, so that Studio does not indent the row after one as it does
+##     after a give. The jobs here read a row with Vocabulary
+##     (compiler/vocabulary.bcc): row_head, starts_assignment, is_name, and
+##     marker_places. tests/spelling.bcc tests every form and the driver.
+##
+## Settings / parameters:
+##     Shorthand.current_rows(rows) -> a Series of {line, level, text} rows,
+##     each as the parser reads it: a walk that ends with `where CONDITION:`
+##     becomes the walk, a `provided CONDITION:` row one level in, and the rows
+##     of its block one level further in. Shorthand.read_row(row) -> the rows
+##     one row stands for. Shorthand.guard_of(text) -> {body, condition} for a
+##     statement that ends with a guard, or absent;
+##     Shorthand.guard_heads() -> the statements that take one (give, leave,
+##     skip, fail, show, add, remove, discard, deposit, duplicate, relocate,
+##     increase, and decrease). Shorthand.stepping_row(text) -> `increase NAME
+##     [AMOUNT]` as NAME += AMOUNT (1 when there is none) and `decrease` as NAME
+##     -= AMOUNT, or the row as it is. Shorthand.barring_row(text) -> `barring
+##     C:` as `provided lacking (C):` and `otherwise barring C:` as `otherwise
+##     provided lacking (C):`. Shorthand.awaiting_row(text) -> `awaiting C:` as
+##     `during lacking (C):`. Shorthand.counting_row(text) -> `walk N from A to
+##     B:` as `walk N through counting(A, (B) + 1):` and `from A down to B` as
+##     the same numbers from the larger to the smaller. Shorthand.where_of(text)
+##     -> {header, condition} for a walk that ends with where, or absent.
+##
+## Edge cases:
+##     A row is left as it is, for the parser to refuse, when it is a block
+##     header that a form does not take, an assignment to a variable named like
+##     the form's word (`increase = 1`, `decrease += 2`), or the form's parts
+##     are missing or not what it needs (one plain variable where one is
+##     needed). The markers a form looks for (` provided `, ` from `, ` to `, `
+##     where `) are found only outside Phrase literals and brackets. A guard is
+##     asked first and the statement under it is read as it would be alone, one
+##     level in, so `increase score provided hit` is score += 1 under provided
+##     hit; a block header takes none, and a value written provided A gives B
+##     otherwise C is not a guard. A walk that ends with where puts the rows of
+##     its block one level further in than they were written, so the line and
+##     level a message names are the ones the person wrote.
+##
+## Known limitations:
+##     The forms are found by the words a row begins with, so a form inside a
+##     Phrase that holds a program is not written out until that program is
+##     parsed. A walk from FIRST to LAST needs a name for the variable and a
+##     FIRST and a LAST that are not empty; any other walk is left for the
+##     parser, which says how a walk is written. Forms added to the language
+##     after these (keep, toggle, arrange, insert, reverse, shorten, fallback,
+##     pipe, fold, tally, query, stream, the words of repetition, the actor
+##     statements, and want) are not in this file: they were set aside before
+##     the first release and are kept apart from it.
+##
+## Examples:
+##     Shorthand.stepping_row("increase score")        -> "score += 1"
+##     Shorthand.stepping_row("decrease score 5")      -> "score -= 5"
+##     Shorthand.awaiting_row("awaiting done:")        -> "during lacking (done):"
+##     Shorthand.counting_row("walk i from 1 to 3:")   -> "walk i through counting(1, (3) + 1):"
+##     Shorthand.guard_of("give 0 provided done")      -> {"body": "give 0", "condition": "done"}
+
+needs "vocabulary.bcc"
+
+library Shorthand:
+    job guard_heads():
+        # the statements that may end with a guard (`give VALUE provided
+        # CONDITION`): the ones that end the job or the round, and the ones that
+        # do one thing a condition may hold back
+        give ["give", "leave", "skip", "fail", "show", "add", "remove", "discard", "deposit",
+                "duplicate", "relocate", "increase", "decrease"]
+
+    job guard_of(text: Phrase):
+        # a row that ends with a guard as {"body", "condition"}: `give 0
+        # provided done` is the body `give 0` and the condition `done`. Absent
+        # when the row is no such statement, is a block header (ends with a
+        # colon), is an assignment, has no guard or more than one ` provided `
+        # outside a Phrase literal and brackets (a value written `provided A
+        # gives B otherwise C` is not a guard), or has a ` gives ` after the
+        # guard
+        head = Vocabulary.row_head(text)
+
+        provided lacking (head among Shorthand.guard_heads()):
+            give absent
+
+        provided finishes_with(text, ":"):
+            give absent
+
+        provided Vocabulary.starts_assignment(excerpt(text, measure(head), measure(text))):
+            give absent
+
+        places = Vocabulary.marker_places(text, " provided ")
+
+        provided measure(places) != 1:
+            give absent
+
+        body = clear_edges(excerpt(text, 0, places[0]))
+        condition = clear_edges(excerpt(text, places[0] + 10, measure(text)))
+
+        provided condition == "":
+            give absent
+
+        provided body == head also lacking (head among ["leave", "skip"]):
+            give absent
+
+        provided measure(Vocabulary.marker_places(condition, " gives ")) > 0:
+            give absent
+
+        give {"body": body, "condition": condition}
+
+    job barring_row(text: Phrase):
+        # `barring CONDITION:` as the row `provided lacking (CONDITION):` and
+        # `otherwise barring CONDITION:` as `otherwise provided lacking
+        # (CONDITION):`; any other row as it is
+        provided lacking finishes_with(text, ":"):
+            give text
+
+        provided begins_with(text, "barring "):
+            condition = clear_edges(excerpt(text, 8, measure(text) - 1))
+
+            provided condition != "":
+                give "provided lacking (" + condition + "):"
+
+        provided begins_with(text, "otherwise barring "):
+            condition = clear_edges(excerpt(text, 18, measure(text) - 1))
+
+            provided condition != "":
+                give "otherwise provided lacking (" + condition + "):"
+
+        give text
+
+    job awaiting_row(text: Phrase):
+        # `awaiting CONDITION:` as the row `during lacking (CONDITION):`, a loop
+        # that goes on until the whole condition holds; any other row as it is
+        provided lacking finishes_with(text, ":"):
+            give text
+
+        provided begins_with(text, "awaiting "):
+            condition = clear_edges(excerpt(text, 9, measure(text) - 1))
+
+            provided condition != "":
+                give "during lacking (" + condition + "):"
+
+        give text
+
+    job counting_row(text: Phrase):
+        # `walk NAME from FIRST to LAST:` as `walk NAME through counting(FIRST,
+        # (LAST) + 1):`, which walks FIRST and LAST and every whole number
+        # between, and `walk NAME from FIRST down to LAST:` as the same numbers
+        # from the larger to the smaller (back_to_front of counting).
+        # Any other row, a row whose NAME is not one plain variable, and a row
+        # that lacks its FIRST or its LAST, as it is (the parser then says how a
+        # walk is written)
+        provided lacking (begins_with(text, "walk ") also finishes_with(text, ":")):
+            give text
+
+        provided measure(Vocabulary.marker_places(text, " through ")) > 0:
+            give text
+
+        starts = Vocabulary.marker_places(text, " from ")
+
+        provided measure(starts) != 1:
+            give text
+
+        name = clear_edges(excerpt(text, 5, starts[0]))
+
+        provided lacking Vocabulary.is_name(name):
+            give text
+
+        rest = excerpt(text, starts[0] + 6, measure(text) - 1)
+        downs = Vocabulary.marker_places(rest, " down to ")
+        ups = Vocabulary.marker_places(rest, " to ")
+        first = ""
+        last = ""
+        counting_down = no
+
+        provided measure(downs) == 1:
+            first = clear_edges(excerpt(rest, 0, downs[0]))
+            last = clear_edges(excerpt(rest, downs[0] + 9, measure(rest)))
+            counting_down = yes
+        otherwise provided measure(downs) == 0 also measure(ups) == 1:
+            first = clear_edges(excerpt(rest, 0, ups[0]))
+            last = clear_edges(excerpt(rest, ups[0] + 4, measure(rest)))
+
+        provided first == "" alternatively last == "":
+            give text
+
+        provided counting_down:
+            give "walk " + name + " through back_to_front(counting(" + last + ", (" + first + ") + 1)):"
+
+        give "walk " + name + " through counting(" + first + ", (" + last + ") + 1):"
+
+    job where_of(text: Phrase):
+        # a `walk` row that ends with `where CONDITION:` as {"header",
+        # "condition"}: `walk n through ns where n > 1:` is the header `walk n
+        # through ns:` and the condition `n > 1`, for which
+        # Shorthand.current_rows writes a `provided` row inside the walk.
+        # Absent for any other row, and for a row with more than one ` where `
+        # outside a Phrase literal and brackets
+        provided lacking (begins_with(text, "walk ") also finishes_with(text, ":")):
+            give absent
+
+        places = Vocabulary.marker_places(text, " where ")
+
+        provided measure(places) != 1 alternatively places[0] < 6:
+            give absent
+
+        condition = clear_edges(excerpt(text, places[0] + 7, measure(text) - 1))
+
+        provided condition == "":
+            give absent
+
+        give {"header": excerpt(text, 0, places[0]) + ":", "condition": condition}
+
+    job stepping_row(text: Phrase):
+        # `increase NAME` as `NAME += 1`, `increase NAME AMOUNT` as `NAME +=
+        # AMOUNT`, and `decrease` the same with `-=`; any other row, and one of
+        # these whose name is not one plain variable, as it is
+        head = Vocabulary.row_head(text)
+
+        provided lacking (head among ["increase", "decrease"]):
+            give text
+
+        provided finishes_with(text, ":"):
+            give text
+
+        rest = clear_edges(excerpt(text, measure(head), measure(text)))
+
+        provided rest == "" alternatively Vocabulary.starts_assignment(" " + rest):
+            give text
+
+        space = place_of(rest, " ")
+        name = rest
+        amount = "1"
+
+        provided space >= 0:
+            name = excerpt(rest, 0, space)
+            amount = clear_edges(excerpt(rest, space + 1, measure(rest)))
+
+        provided (lacking Vocabulary.is_name(name)
+                alternatively amount == ""
+                alternatively begins_with(amount, "=")):
+            give text
+
+        operator = " += "
+
+        provided head == "decrease":
+            operator = " -= "
+
+        give name + operator + amount
+
+    job read_row(row: Card):
+        # the rows one row of a program stands for, as {line, level, text}:
+        # itself with its forms written out, or for a row that ends with a guard
+        # (`give 0 provided done`) a `provided done:` row and, one level in, the
+        # statement; both keep the line of the row they were written in, so a
+        # message names the line the person wrote
+        guard = Shorthand.guard_of(row.text)
+
+        provided guard != absent:
+            # the statement under the guard is read as it would be alone, so
+            # `increase score provided hit` is `score += 1` under the guard
+            body = Shorthand.stepping_row(guard.body)
+
+            give [{"line": row.line, "level": row.level,
+                    "text": "provided " + guard.condition + ":"},
+                    {"line": row.line, "level": row.level + 1,
+                    "text": body}]
+
+        text = Shorthand.stepping_row(Shorthand.counting_row(Shorthand.awaiting_row(
+                Shorthand.barring_row(row.text))))
+
+        give [{"line": row.line, "level": row.level, "text": text}]
+
+    job current_rows(rows: Series):
+        # every (line, level, text) row of a program, with its forms written out
+        # (`barring`, `awaiting`, `increase`, `decrease`, and `walk ... from ...
+        # to ...` written out, and a guard made a block of its own); lines are
+        # the lines the rows were written on. A walk that ends with `where
+        # CONDITION:` becomes the walk, a `provided CONDITION:` row one level
+        # in, and the rows of the walk's block one level further in than they
+        # were written; levels are otherwise untouched
+        out = []
+        open_walks = []
+
+        walk row through rows:
+            during measure(open_walks) > 0 also row.level <= open_walks[measure(open_walks) - 1]:
+                open_walks = keep_first(open_walks, measure(open_walks) - 1)
+
+            shift = measure(open_walks)
+            split = Shorthand.where_of(row.text)
+
+            provided split != absent:
+                header = {"line": row.line, "level": row.level, "text": split.header}
+
+                walk piece through Shorthand.read_row(header):
+                    add {"line": piece.line, "level": piece.level + shift,
+                            "text": piece.text} to out
+
+                add {"line": row.line, "level": row.level + shift + 1,
+                        "text": "provided " + split.condition + ":"} to out
+
+                add row.level to open_walks
+            otherwise:
+                walk piece through Shorthand.read_row(row):
+                    add {"line": piece.line, "level": piece.level + shift,
+                            "text": piece.text} to out
+
+        give out

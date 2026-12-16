@@ -1,0 +1,94 @@
+## Purpose:
+##     A parity program for tools/verify.bcc (`bcc verify`): Every statement
+##     form beyond the core in a top- level program: show, let, set, note,
+##     remove, check, expect, during/each/repeat with stop and skip, each KEY,
+##     NAME over Cards, Phrase, and Series, and match / case / otherwise.
+##
+## Communication / relationships:
+##     Compiled by bcc and run by `bcc verify`; its standard output must equal
+##     the sibling .expected file.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     Prints EVENT, CHECK, and EXPECT evidence lines on standard error, which
+##     the comparison ignores.
+##
+## Known limitations:
+##     Covers each form once; the helpers and statements are covered in depth by
+##     tests/*.bcc and the other programs here.
+##
+## Examples:
+##     seed\bcc.exe tests\programs\statements.bcc build\statements.exe
+
+define total = 0
+show "start"
+note "an event"
+xs = [5, 3, 8, 1]
+remove 3 from xs
+remove 42 from xs
+show xs
+claim measure(xs) == 3 as three_left
+expect measure(xs) > 0 otherwise Empty
+i = 0
+
+during i < 10:
+    i += 1
+
+    provided i % 2 == 0:
+        skip
+
+    provided i > 7:
+        leave
+
+    total += i
+
+show total
+
+walk x through xs:
+    provided x == 8:
+        skip
+
+    show x
+
+rounds 4:
+    total += 100
+
+show total
+n = 0
+
+rounds 10:
+    n += 1
+
+    provided n == 3:
+        leave
+
+show n
+
+walk k, v through {"a": 1, "b": 2}:
+    show k + "=" + to_phrase(v)
+
+walk index, letter through "hey":
+    show to_phrase(index) + letter
+
+walk position, item through [10, 20]:
+    show position * item
+
+pick total:
+    one of 1, 2:
+        show "small"
+
+    one of 416:
+        show "exact"
+    otherwise:
+        show "other"
+
+pick "b":
+    one of "a":
+        show "a"
+    otherwise:
+        show "not a"
+
+redefine total = 1
+give total

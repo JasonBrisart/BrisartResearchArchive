@@ -1,0 +1,1018 @@
+## Purpose:
+##     Regular expressions for BCC programs, written in BCC: finding a pattern
+##     in text, every place it occurs, whether the whole text fits it, the
+##     groups it captured, replacing it, splitting at it, and escaping text so
+##     it matches only itself. It is what Python's re is for, with the same
+##     syntax for what it covers and the same answers: the leftmost match wins,
+##     and among the matches at one place the first way the pattern lists (a |
+##     b, a greedy x*, a lazy x*?) wins. It does not search by trying one way
+##     after another and going back, as most engines do, but by following every
+##     way at once, one character at a time (a Pike machine), so no pattern can
+##     make a program take longer than the text times the pattern.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Regex job, together with the
+##     Strings library (for the characters of a text, the code points of white
+##     space, and the names of groups). Pure: no job here has an effect, so each
+##     can be used inside an expression, and none changes what it is given. It
+##     uses the helpers measure, excerpt, stitch, card_set, keeps_key,
+##     series_set, field_names, in_lowercase, in_capitals, to_whole, and
+##     to_phrase. User programs may not define a library named Regex.
+##     tests/regex.bcc checks it against Python's re on patterns and texts
+##     written for the purpose.
+##
+## Settings / parameters:
+##     A pattern is a Phrase, or what Regex.compile(pattern, flags) gave, which
+##     a program that uses one pattern often compiles once. The flags are a
+##     Phrase of letters: i (ignore case), m (^ and $ at every line), s (. also
+##     matches a line feed). Regex.find(pattern, text) -> the first match or
+##     absent;
+##     Regex.find_from(pattern, text, start) -> the first match that begins at
+##     or after the place `start`; Regex.match_at_start(pattern, text) -> the
+##     match that begins at 0, or absent (re.match); Regex.matches(pattern,
+##     text) -> whether the whole text fits the pattern (re.fullmatch);
+##     Regex.find_all(pattern, text) -> every match, left to right, none
+##     overlapping; Regex.texts(pattern, text) -> the text of every match;
+##     Regex.replace(pattern, text, replacement) and Regex.replace_limit(
+##     pattern, text, replacement, count) -> the text with the matches (the
+##     first `count`) replaced, where the replacement may say \1 to \99,
+##     \g<number>, \g<name>, \\, \n, \t, and \r; Regex.split(pattern, text) and
+##     Regex.split_limit(pattern, text, at_most) -> the text cut at the matches,
+##     with the groups of each match put between the pieces; Regex.escape(text)
+##     -> the text with every character that has a meaning in a pattern written
+##     with a backslash. A match is {"start", "end", "text", "groups": a Series
+##     with the text of each group, absent for one that did not take part,
+##     "named": a Card of the named groups}. The syntax: literal characters; . ;
+##     [abc] [a-z] [^abc] ; \d \w \s and \D \W \S (and \d \w \s inside a [ ]) ;
+##     \b \B ; ^ $ \A \Z ; ( ) (?: ) (?P<name> ) ; a | b ; * + ? {m} {m,} {m,n}
+##     {,n} and each of them followed by ? for the lazy one ; and a backslash
+##     before any character that has no letter meaning, and \n \t \r \f \v.
+##
+## Edge cases:
+##     \d, \w, \s, and \b are about ASCII (digits, letters, digits and _, and
+##     the white space of the ASCII table), as Python's with the re.ASCII flag;
+##     a text with other scripts is matched character by character, where . and
+##     [^a] take any one character. $ matches at the end and before a line feed
+##     that ends the text, as in Python. An empty match is found at every place
+##     that no non-empty match covers, and after a non-empty match, as Python
+##     3.7 does. A round of a loop that takes no character is the last round, as
+##     in CPython. A pattern that is not valid is the failure RegexBadPattern;
+##     one that needs what this engine does not have (a backreference \1 in a
+##     pattern, a lookahead or lookbehind, an atomic or possessive quantifier, a
+##     conditional) is RegexUnsupported; one that compiles to more than 3000
+##     steps is RegexTooBig; and a replacement that says a group that is not
+##     there, or an escape that is not its own, is RegexBadReplacement.
+##
+## Known limitations:
+##     No backreference inside a pattern, no lookaround, no possessive
+##     quantifier, no inline flags, no named class such as \p{L}, and no Unicode
+##     classes: a program that needs them is written with Strings and the jobs
+##     of a Series. Time is in proportion to the text times the steps of the
+##     pattern, and a Series of threads is built at every character, so a text
+##     of megabytes is not for it. A group repeated by a count {m,n} is copied m
+##     to n times into the pattern, which is why the size is limited. A group
+##     that can match empty text and is repeated by * or {m,} captures the last
+##     round that took a character, where Python captures the empty round that
+##     ends the loop: Regex.find("(a*)*", "aab") has the group "aa" where
+##     Python's is "". The match itself is the same. In 2,200 random patterns, 3
+##     showed such a difference.
+##
+## Examples:
+##     Regex.find("(\\d+)-(\\d+)", "tel 12-345")      -> {"start": 4, "end": 10, "text": "12-345", "groups": ["12", "345"], "named": {}}
+##     Regex.matches("[a-z]+@[a-z]+\\.com", "ada@lab.com")   -> yes
+##     Regex.replace("\\s+", "a  b   c", " ")           -> "a b c"
+##     Regex.split(",\\s*", "a, b,c")                   -> ["a", "b", "c"]
+##     Regex.escape("1+1=2?")                           -> "1\\+1=2\\?"
+
+raw mode
+
+library Regex:
+    job bad(problem: Phrase):
+        give {"problem": problem, "node": absent, "at": 0, "groups": 0, "names": {}}
+
+    job node_of(node, at: Whole, groups: Whole, names: Card):
+        give {"problem": absent, "node": node, "at": at, "groups": groups, "names": names}
+
+    job is_digit(character: Phrase):
+        give character >= "0" also character <= "9"
+
+    job is_letter(character: Phrase):
+        give (character >= "a" also character <= "z") alternatively (character >= "A" also character <= "Z")
+
+    job is_word_character(character: Phrase):
+        give Regex.is_letter(character) alternatively Regex.is_digit(character) alternatively character == "_"
+
+    job class_items(letter: Phrase):
+        # the ranges of \d \w \s, as [low, high] pairs of characters
+        provided letter == "d":
+            give [["0", "9"]]
+
+        provided letter == "w":
+            give [["0", "9"], ["A", "Z"], ["_", "_"], ["a", "z"]]
+
+        give [[Strings.from_code(9), Strings.from_code(13)],
+                [Strings.from_code(28), Strings.from_code(32)]]
+
+    job class_node(letter: Phrase):
+        negate = letter == "D" alternatively letter == "W" alternatively letter == "S"
+        give {"kind": "class", "negate": negate, "items": Regex.class_items(in_lowercase(letter))}
+
+    job literal_escape(letter: Phrase):
+        # the character an escape stands for, or absent
+        provided letter == "n":
+            give "\n"
+
+        provided letter == "t":
+            give "\t"
+
+        provided letter == "r":
+            give "\r"
+
+        provided letter == "f":
+            give Strings.from_code(12)
+
+        provided letter == "v":
+            give Strings.from_code(11)
+
+        provided Regex.is_letter(letter) alternatively Regex.is_digit(letter):
+            give absent
+
+        give letter
+
+    job read_escape(pattern: Series, at: Whole, groups: Whole, names: Card):
+        # at is the place after the backslash
+        provided at >= measure(pattern):
+            give Regex.bad("a pattern cannot end with a backslash")
+
+        letter = pattern[at]
+
+        provided (letter == "d"
+                alternatively letter == "D"
+                alternatively letter == "w"
+                alternatively letter == "W"
+                alternatively letter == "s"
+                alternatively letter == "S"):
+            give Regex.node_of(Regex.class_node(letter), at + 1, groups, names)
+
+        provided letter == "b":
+            give Regex.node_of({"kind": "assert", "which": "word"}, at + 1, groups, names)
+
+        provided letter == "B":
+            give Regex.node_of({"kind": "assert", "which": "notword"}, at + 1, groups, names)
+
+        provided letter == "A":
+            give Regex.node_of({"kind": "assert", "which": "start"}, at + 1, groups, names)
+
+        provided letter == "Z":
+            give Regex.node_of({"kind": "assert", "which": "end"}, at + 1, groups, names)
+
+        provided Regex.is_digit(letter):
+            fail RegexUnsupported
+
+        text = Regex.literal_escape(letter)
+
+        provided text == absent:
+            give Regex.bad("an escape that is not known: \\" + letter)
+
+        give Regex.node_of({"kind": "char", "text": text}, at + 1, groups, names)
+
+    job read_class(pattern: Series, at: Whole, groups: Whole, names: Card):
+        # at is the place after the [
+        negate = no
+        cursor = at
+        items = []
+
+        provided cursor < measure(pattern) also pattern[cursor] == "^":
+            negate = yes
+            cursor += 1
+
+        first = yes
+
+        during cursor < measure(pattern):
+            character = pattern[cursor]
+
+            provided character == "]" also lacking first:
+                give Regex.node_of({"kind": "class", "negate": negate, "items": items}, cursor + 1,
+                        groups, names)
+
+            first = no
+            low = character
+            cursor += 1
+
+            provided character == "\\":
+                provided cursor >= measure(pattern):
+                    give Regex.bad("a class is not closed")
+
+                letter = pattern[cursor]
+                cursor += 1
+
+                provided letter == "d" alternatively letter == "w" alternatively letter == "s":
+                    items = items + Regex.class_items(letter)
+                    skip
+
+                provided letter == "D" alternatively letter == "W" alternatively letter == "S":
+                    fail RegexUnsupported
+
+                low = Regex.literal_escape(letter)
+
+                provided low == absent:
+                    give Regex.bad("an escape that is not known: \\" + letter)
+
+            high = low
+
+            provided (cursor + 1 < measure(pattern)
+                    also pattern[cursor] == "-"
+                    also pattern[cursor + 1] != "]"):
+                cursor += 1
+                high = pattern[cursor]
+                cursor += 1
+
+                provided high == "\\":
+                    provided cursor >= measure(pattern):
+                        give Regex.bad("a class is not closed")
+
+                    high = Regex.literal_escape(pattern[cursor])
+                    cursor += 1
+
+                    provided high == absent:
+                        give Regex.bad("an escape that is not known in a range")
+
+                provided high < low:
+                    give Regex.bad("a range that runs backwards")
+
+            add [to_phrase(low), to_phrase(high)] to items
+
+        give Regex.bad("a class is not closed")
+
+    job read_count(pattern: Series, at: Whole):
+        # {m,n} after the {: {"min", "max" (-1 for none), "at"}, or absent when
+        # what follows is not a count and the { is a character
+        cursor = at
+        digits = ""
+
+        during cursor < measure(pattern) also Regex.is_digit(pattern[cursor]):
+            digits = digits + pattern[cursor]
+            cursor += 1
+
+        provided cursor >= measure(pattern):
+            give absent
+
+        provided digits == "" also pattern[cursor] != ",":
+            give absent
+
+        low = 0
+
+        provided digits != "":
+            low = to_whole(digits)
+
+        high = low
+
+        provided pattern[cursor] == ",":
+            cursor += 1
+            more = ""
+
+            during cursor < measure(pattern) also Regex.is_digit(pattern[cursor]):
+                more = more + pattern[cursor]
+                cursor += 1
+
+            high = 0 - 1
+
+            provided more != "":
+                high = to_whole(more)
+
+        provided cursor >= measure(pattern) alternatively pattern[cursor] != "}":
+            give absent
+
+        give {"min": low, "max": high, "at": cursor + 1}
+
+    job read_atom(pattern: Series, at: Whole, groups: Whole, names: Card):
+        character = pattern[at]
+
+        provided character == "(":
+            give Regex.read_group(pattern, at + 1, groups, names)
+
+        provided character == "[":
+            give Regex.read_class(pattern, at + 1, groups, names)
+
+        provided character == "\\":
+            give Regex.read_escape(pattern, at + 1, groups, names)
+
+        provided character == ".":
+            give Regex.node_of({"kind": "any"}, at + 1, groups, names)
+
+        provided character == "^":
+            give Regex.node_of({"kind": "assert", "which": "bol"}, at + 1, groups, names)
+
+        provided character == "$":
+            give Regex.node_of({"kind": "assert", "which": "eol"}, at + 1, groups, names)
+
+        provided character == "*" alternatively character == "+" alternatively character == "?":
+            give Regex.bad("nothing to repeat at place " + to_phrase(at))
+
+        give Regex.node_of({"kind": "char", "text": character}, at + 1, groups, names)
+
+    job read_group(pattern: Series, at: Whole, groups: Whole, names: Card):
+        # at is the place after the (
+        index = groups + 1
+        cursor = at
+        known = names
+        capture = yes
+
+        provided cursor < measure(pattern) also pattern[cursor] == "?":
+            provided cursor + 1 >= measure(pattern):
+                give Regex.bad("a group that is not closed")
+
+            kind = pattern[cursor + 1]
+
+            provided kind == ":":
+                capture = no
+                cursor += 2
+            otherwise provided (kind == "P"
+                    also cursor + 2 < measure(pattern)
+                    also pattern[cursor + 2] == "<"):
+                spot = cursor + 3
+                name = ""
+
+                during spot < measure(pattern) also pattern[spot] != ">":
+                    name = name + pattern[spot]
+                    spot += 1
+
+                provided spot >= measure(pattern) alternatively lacking Strings.is_name(name):
+                    give Regex.bad("a group name that is not a name")
+
+                provided keeps_key(known, name):
+                    give Regex.bad("a group name used twice: " + name)
+
+                known = card_set(known, name, index)
+                cursor = spot + 1
+            otherwise:
+                fail RegexUnsupported
+
+        counted = groups
+
+        provided capture:
+            counted = index
+
+        inner = Regex.read_alternation(pattern, cursor, counted, known)
+
+        provided inner.problem != absent:
+            give inner
+
+        provided inner.at >= measure(pattern) alternatively pattern[inner.at] != ")":
+            give Regex.bad("a group that is not closed")
+
+        number = 0
+
+        provided capture:
+            number = index
+
+        give Regex.node_of({"kind": "group", "index": number, "body": inner.node}, inner.at + 1,
+                inner.groups, inner.names)
+
+    job read_repeat(pattern: Series, at: Whole, groups: Whole, names: Card):
+        atom = Regex.read_atom(pattern, at, groups, names)
+
+        provided atom.problem != absent:
+            give atom
+
+        node = atom.node
+        cursor = atom.at
+        total = atom.groups
+        known = atom.names
+
+        during cursor < measure(pattern):
+            character = pattern[cursor]
+            low = 0
+            high = 0 - 1
+            following = cursor + 1
+
+            provided character == "*":
+                low = 0
+            otherwise provided character == "+":
+                low = 1
+            otherwise provided character == "?":
+                high = 1
+            otherwise provided character == "{":
+                count = Regex.read_count(pattern, cursor + 1)
+
+                provided count == absent:
+                    leave
+
+                low = count.min
+                high = count.max
+                following = count.at
+
+                provided high >= 0 also high < low:
+                    give Regex.bad("a count that runs backwards")
+
+                provided low > 1000 alternatively high > 1000:
+                    fail RegexTooBig
+            otherwise:
+                leave
+
+            lazy = no
+
+            provided following < measure(pattern) also pattern[following] == "?":
+                lazy = yes
+                following += 1
+            otherwise provided following < measure(pattern) also pattern[following] == "+":
+                fail RegexUnsupported
+            otherwise provided (following < measure(pattern)
+                    also (pattern[following] == "*" alternatively (pattern[following] == "{" also Regex.read_count(pattern,
+                            following + 1) != absent))):
+                give Regex.bad("multiple repeat at place " + to_phrase(following))
+
+            provided node.kind == "assert":
+                give Regex.bad("nothing to repeat at place " + to_phrase(cursor))
+
+            node = {"kind": "repeat", "body": node, "min": low, "max": high, "lazy": lazy}
+            cursor = following
+
+        give Regex.node_of(node, cursor, total, known)
+
+    job read_sequence(pattern: Series, at: Whole, groups: Whole, names: Card):
+        parts = []
+        cursor = at
+        total = groups
+        known = names
+
+        during cursor < measure(pattern) also pattern[cursor] != "|" also pattern[cursor] != ")":
+            piece = Regex.read_repeat(pattern, cursor, total, known)
+
+            provided piece.problem != absent:
+                give piece
+
+            add piece.node to parts
+            cursor = piece.at
+            total = piece.groups
+            known = piece.names
+
+        give Regex.node_of({"kind": "concat", "parts": parts}, cursor, total, known)
+
+    job read_alternation(pattern: Series, at: Whole, groups: Whole, names: Card):
+        options = []
+        cursor = at
+        total = groups
+        known = names
+
+        during yes:
+            piece = Regex.read_sequence(pattern, cursor, total, known)
+
+            provided piece.problem != absent:
+                give piece
+
+            add piece.node to options
+            cursor = piece.at
+            total = piece.groups
+            known = piece.names
+
+            provided cursor < measure(pattern) also pattern[cursor] == "|":
+                cursor += 1
+            otherwise:
+                give Regex.node_of({"kind": "alt", "options": options}, cursor, total, known)
+
+    job blank_step(op: Phrase):
+        give {"op": op, "x": 0, "y": 0, "text": "", "items": [], "negate": no}
+
+    job code_of(node, base: Whole):
+        # the steps of a node, in a Series, for a program that begins at the
+        # place `base`; a jump says the place in the whole program
+        kind = node.kind
+
+        provided kind == "char":
+            give [card_set(Regex.blank_step("char"), "text", node.text)]
+
+        provided kind == "any":
+            give [Regex.blank_step("any")]
+
+        provided kind == "class":
+            give [card_set(card_set(Regex.blank_step("class"), "items", node.items), "negate",
+                    node.negate)]
+
+        provided kind == "assert":
+            give [card_set(Regex.blank_step("assert"), "text", node.which)]
+
+        provided kind == "concat":
+            found = []
+
+            walk part through node.parts:
+                found = found + Regex.code_of(part, base + measure(found))
+
+            give found
+
+        provided kind == "group":
+            provided node.index == 0:
+                give Regex.code_of(node.body, base)
+
+            inner = Regex.code_of(node.body, base + 1)
+            open_step = card_set(Regex.blank_step("save"), "x", 2 * node.index)
+            close_step = card_set(Regex.blank_step("save"), "x", 2 * node.index + 1)
+            give [open_step] + inner + [close_step]
+
+        provided kind == "alt":
+            provided measure(node.options) == 1:
+                give Regex.code_of(node.options[0], base)
+
+            found = []
+            jumps = []
+
+            walk cursor through counting(0, measure(node.options)):
+                last = cursor == measure(node.options) - 1
+                offset = base + measure(found)
+
+                provided lacking last:
+                    offset += 1
+
+                body = Regex.code_of(node.options[cursor], offset)
+
+                provided last:
+                    found = found + body
+                otherwise:
+                    after = base + measure(found) + 1 + measure(body) + 1
+
+                    found = found + [card_set(card_set(Regex.blank_step("split"), "x",
+                            base + measure(found) + 1), "y", after)] + body
+
+                    add measure(found) to jumps
+                    found = found + [Regex.blank_step("jump")]
+
+            walk spot through jumps:
+                found = series_set(found, spot,
+                        card_set(Regex.blank_step("jump"), "x", base + measure(found)))
+
+            give found
+
+        # a repeat: the body min times, then either (max - min) more optional
+        # copies, or a loop
+        body = node.body
+        found = []
+
+        walk copy through counting(0, node.min):
+            found = found + Regex.code_of(body, base + measure(found))
+
+        provided node.max < 0:
+            start = base + measure(found)
+            inner = Regex.code_of(body, start + 2)
+            after = start + 2 + measure(inner) + 1
+            round_start = card_set(Regex.blank_step("mark"), "x", start)
+
+            provided node.lazy:
+                found = found + [card_set(card_set(Regex.blank_step("split"), "x", after), "y",
+                        start + 1)]
+            otherwise:
+                found = found + [card_set(card_set(Regex.blank_step("split"), "x", start + 1), "y",
+                        after)]
+
+            give found + [round_start] + inner + [card_set(card_set(Regex.blank_step("jump"), "x",
+                    start), "y", after)]
+
+        extra = node.max - node.min
+        splits = []
+
+        walk copy through counting(0, extra):
+            at_split = base + measure(found)
+            splits = splits + [at_split]
+            found = found + [Regex.blank_step("split")]
+            found = found + Regex.code_of(body, base + measure(found))
+
+        finish = base + measure(found)
+
+        walk spot through splits:
+            provided node.lazy:
+                found = series_set(found, spot - base,
+                        card_set(card_set(Regex.blank_step("split"), "x", finish), "y", spot + 1))
+            otherwise:
+                found = series_set(found, spot - base,
+                        card_set(card_set(Regex.blank_step("split"), "x", spot + 1), "y", finish))
+
+        give found
+
+    job compile(pattern: Phrase, flags: Phrase):
+        walk flag through Strings.chars(flags):
+            provided flag outside "ims":
+                fail RegexBadPattern
+
+        chars = Strings.chars(pattern)
+        read = Regex.read_alternation(chars, 0, 0, {})
+
+        provided read.problem != absent:
+            fail RegexBadPattern
+
+        provided read.at < measure(chars):
+            fail RegexBadPattern
+
+        body = Regex.code_of(read.node, 0)
+        code = body + [Regex.blank_step("match")]
+
+        provided measure(code) > 3000:
+            fail RegexTooBig
+
+        # each unbounded loop saves, at the start of every round, the place the
+        # round began at, next to the places of the groups
+        slots = {}
+        loops = 0
+
+        walk in_code through code:
+            provided in_code.op == "mark":
+                slots = card_set(slots, to_phrase(in_code.x), 2 * (read.groups + 1) + loops)
+                loops += 1
+
+        give {"code": code, "groups": read.groups, "names": read.names, "slots": slots,
+                "loops": loops, "ignore": "i" among flags, "lines": "m" among flags,
+                "dotall": "s" among flags}
+
+    job program_of(pattern):
+        provided kind_of(pattern) == "Card":
+            give pattern
+
+        give Regex.compile(pattern, "")
+
+    job at_assertion(which: Phrase, chars: Series, at: Whole, lines: Truth):
+        size = measure(chars)
+
+        provided which == "start":
+            give at == 0
+
+        provided which == "end":
+            give at == size
+
+        provided which == "bol":
+            give at == 0 alternatively (lines also chars[at - 1] == "\n")
+
+        provided which == "eol":
+            provided at == size:
+                give yes
+
+            provided chars[at] == "\n":
+                give lines alternatively at == size - 1
+
+            give no
+
+        before = at > 0 also Regex.is_word_character(chars[at - 1])
+        after = at < size also Regex.is_word_character(chars[at])
+
+        provided which == "word":
+            give before != after
+
+        give before == after
+
+    job in_class(step: Card, character: Phrase, ignore: Truth):
+        contained = no
+        tries = [character]
+
+        provided ignore:
+            tries = [character, in_lowercase(character), in_capitals(character)]
+
+        walk item through step.items:
+            walk tried through tries:
+                provided tried >= item[0] also tried <= item[1]:
+                    contained = yes
+
+        give contained != step.negate
+
+    job consumes(program: Card, step: Card, chars: Series, at: Whole):
+        # whether the step takes the character at `at`
+        provided at >= measure(chars):
+            give no
+
+        character = chars[at]
+        op = step.op
+
+        provided op == "char":
+            provided program.ignore:
+                give in_lowercase(character) == in_lowercase(step.text)
+
+            give character == step.text
+
+        provided op == "any":
+            give program.dotall alternatively character != "\n"
+
+        give Regex.in_class(step, character, program.ignore)
+
+    job add_thread(program: Card, chars: Series, threads: Series, seen: Card, pc: Whole,
+            caps: Series, at: Whole):
+        # the thread at pc, followed through every step that takes no character,
+        # added to the list in the order of preference; returns the list and the
+        # places already visited at this character
+        stack = [[pc, caps]]
+        found = threads
+        visited = seen
+
+        during measure(stack) > 0:
+            top = stack[measure(stack) - 1]
+            stack = excerpt(stack, 0, measure(stack) - 1)
+            cursor = top[0]
+            held = top[1]
+            key = to_phrase(cursor)
+            step = program.code[cursor]
+            op = step.op
+
+            # a step that saves a place, and the end of a loop round, take no
+            # character and are not marked: an empty round of a loop comes back
+            # through them with new places, as in a pattern that goes back; a
+            # round that ends where it began is the last one (below), so nothing
+            # here can go round for ever
+            provided op != "save" also op != "mark" also (op != "jump" alternatively step.y == 0):
+                provided keeps_key(visited, key):
+                    skip
+
+                visited = card_set(visited, key, yes)
+
+            provided op == "mark":
+                add [cursor + 1, series_set(held, program.slots[to_phrase(step.x)], at)] to stack
+            otherwise provided op == "jump":
+                # the end of a round of a loop (y is where the loop ends; a jump
+                # of an alternative has no y): a round that took no character
+                # was the last, and the loop goes on to its end with what it
+                # saved
+                provided step.y > 0 also held[program.slots[to_phrase(step.x)]] == at:
+                    add [step.y, held] to stack
+                otherwise:
+                    add [step.x, held] to stack
+            otherwise provided op == "split":
+                add [step.y, held] to stack
+                add [step.x, held] to stack
+            otherwise provided op == "save":
+                add [cursor + 1, series_set(held, step.x, at)] to stack
+            otherwise provided op == "assert":
+                provided Regex.at_assertion(step.text, chars, at, program.lines):
+                    add [cursor + 1, held] to stack
+            otherwise:
+                add [cursor, held] to found
+
+        give {"list": found, "seen": visited}
+
+    job search(program: Card, chars: Series, start: Whole, anchored: Truth, whole: Truth,
+            advance: Truth):
+        # the first match, as the Series of the places it saved (2 for each
+        # group, the start and end of the whole first), or absent. `anchored`
+        # asks for a match that begins at `start`; `whole` for one that ends at
+        # the end;
+        # `advance` for one that is not empty at `start`
+        size = measure(chars)
+        blank = []
+
+        walk slot through counting(0, 2 * (program.groups + 1) + program.loops):
+            add 0 - 1 to blank
+
+        threads = []
+        seen = {}
+        found = absent
+        at = start
+
+        during at <= size:
+            provided found == absent also (lacking anchored alternatively at == start):
+                added = Regex.add_thread(program, chars, threads, seen, 0, series_set(blank, 0, at),
+                        at)
+
+                threads = added.list
+                seen = added.seen
+
+            provided measure(threads) == 0:
+                provided found != absent alternatively anchored:
+                    leave
+
+                seen = {}
+                at += 1
+                skip
+
+            following = []
+            seen_next = {}
+
+            walk thread through threads:
+                step = program.code[thread[0]]
+
+                provided step.op == "match":
+                    provided ((advance also at == start also thread[1][0] == start)
+                            alternatively (whole also at != size)):
+                        skip
+
+                    found = series_set(thread[1], 1, at)
+                    leave
+
+                provided Regex.consumes(program, step, chars, at):
+                    added = Regex.add_thread(program, chars, following, seen_next, thread[0] + 1,
+                            thread[1], at + 1)
+
+                    following = added.list
+                    seen_next = added.seen
+
+            threads = following
+            seen = seen_next
+            at += 1
+
+            provided found != absent also measure(threads) == 0:
+                leave
+
+        give found
+
+    job match_of(program: Card, chars: Series, saved: Series):
+        groups = []
+
+        walk number through counting(1, program.groups + 1):
+            first = saved[2 * number]
+            last = saved[2 * number + 1]
+
+            provided first < 0 alternatively last < 0:
+                add absent to groups
+            otherwise:
+                add stitch(excerpt(chars, first, last), "") to groups
+
+        named = {}
+
+        walk name through field_names(program.names):
+            named = card_set(named, name, groups[program.names[name] - 1])
+
+        give {"start": saved[0], "end": saved[1],
+                "text": stitch(excerpt(chars, saved[0], saved[1]), ""), "groups": groups,
+                "named": named}
+
+    job find_from(pattern, text: Phrase, start: Whole):
+        program = Regex.program_of(pattern)
+        chars = Strings.chars(text)
+        saved = Regex.search(program, chars, start, no, no, no)
+
+        provided saved == absent:
+            give absent
+
+        give Regex.match_of(program, chars, saved)
+
+    job find(pattern, text: Phrase):
+        give Regex.find_from(pattern, text, 0)
+
+    job match_at_start(pattern, text: Phrase):
+        program = Regex.program_of(pattern)
+        chars = Strings.chars(text)
+        saved = Regex.search(program, chars, 0, yes, no, no)
+
+        provided saved == absent:
+            give absent
+
+        give Regex.match_of(program, chars, saved)
+
+    job matches(pattern, text: Phrase):
+        program = Regex.program_of(pattern)
+        saved = Regex.search(program, Strings.chars(text), 0, yes, yes, no)
+        give saved != absent
+
+    job find_all(pattern, text: Phrase):
+        program = Regex.program_of(pattern)
+        chars = Strings.chars(text)
+        found = []
+        cursor = 0
+        advance = no
+
+        during cursor <= measure(chars):
+            saved = Regex.search(program, chars, cursor, no, no, advance)
+
+            provided saved == absent:
+                leave
+
+            add Regex.match_of(program, chars, saved) to found
+            cursor = saved[1]
+            advance = saved[1] == saved[0]
+
+        give found
+
+    job texts(pattern, text: Phrase):
+        found = []
+
+        walk match through Regex.find_all(pattern, text):
+            add match.text to found
+
+        give found
+
+    job expand_template(template: Phrase, match: Card):
+        # the replacement with \1, \g<1>, \g<name>, \\, \n, \t, \r written out
+        chars = Strings.chars(template)
+        parts = []
+        cursor = 0
+
+        during cursor < measure(chars):
+            character = chars[cursor]
+
+            provided character != "\\":
+                add character to parts
+                cursor += 1
+                skip
+
+            provided cursor + 1 >= measure(chars):
+                fail RegexBadReplacement
+
+            letter = chars[cursor + 1]
+            cursor += 2
+
+            provided letter == "n":
+                add "\n" to parts
+            otherwise provided letter == "t":
+                add "\t" to parts
+            otherwise provided letter == "r":
+                add "\r" to parts
+            otherwise provided letter == "\\":
+                add "\\" to parts
+            otherwise provided Regex.is_digit(letter):
+                digits = letter
+
+                provided cursor < measure(chars) also Regex.is_digit(chars[cursor]):
+                    digits = digits + chars[cursor]
+                    cursor += 1
+
+                number = to_whole(digits)
+
+                provided number < 1 alternatively number > measure(match.groups):
+                    fail RegexBadReplacement
+
+                taken = match.groups[number - 1]
+
+                provided taken != absent:
+                    add taken to parts
+            otherwise provided letter == "g" also cursor < measure(chars) also chars[cursor] == "<":
+                spot = cursor + 1
+                name = ""
+
+                during spot < measure(chars) also chars[spot] != ">":
+                    name = name + chars[spot]
+                    spot += 1
+
+                provided spot >= measure(chars):
+                    fail RegexBadReplacement
+
+                cursor = spot + 1
+                taken = absent
+
+                provided Strings.is_digits(name):
+                    number = to_whole(name)
+
+                    provided number > measure(match.groups):
+                        fail RegexBadReplacement
+
+                    taken = match.text
+
+                    provided number > 0:
+                        taken = match.groups[number - 1]
+                otherwise provided keeps_key(match.named, name):
+                    taken = match.named[name]
+                otherwise:
+                    fail RegexBadReplacement
+
+                provided taken != absent:
+                    add taken to parts
+            otherwise provided Regex.is_letter(letter):
+                fail RegexBadReplacement
+            otherwise:
+                add "\\" + letter to parts
+
+        give stitch(parts, "")
+
+    job replace_limit(pattern, text: Phrase, replacement: Phrase, count: Whole):
+        found = []
+        cursor = 0
+        done = 0
+
+        walk match through Regex.find_all(pattern, text):
+            provided count > 0 also done >= count:
+                leave
+
+            add excerpt(text, cursor, match.start) to found
+            add Regex.expand_template(replacement, match) to found
+            cursor = match.end
+            done += 1
+
+        add excerpt(text, cursor, measure(text)) to found
+        give stitch(found, "")
+
+    job replace(pattern, text: Phrase, replacement: Phrase):
+        give Regex.replace_limit(pattern, text, replacement, 0)
+
+    job split_limit(pattern, text: Phrase, at_most: Whole):
+        found = []
+        cursor = 0
+        done = 0
+
+        walk match through Regex.find_all(pattern, text):
+            provided at_most > 0 also done >= at_most:
+                leave
+
+            add excerpt(text, cursor, match.start) to found
+            found = found + match.groups
+            cursor = match.end
+            done += 1
+
+        add excerpt(text, cursor, measure(text)) to found
+        give found
+
+    job split(pattern, text: Phrase):
+        give Regex.split_limit(pattern, text, 0)
+
+    job escape(text: Phrase):
+        found = []
+
+        walk character through Strings.chars(text):
+            provided (character among "()[]{}?*+-|^$\\.&~# \t\n\r"
+                    alternatively character == Strings.from_code(11)
+                    alternatively character == Strings.from_code(12)):
+                add "\\" to found
+
+            add character to found
+
+        give stitch(found, "")

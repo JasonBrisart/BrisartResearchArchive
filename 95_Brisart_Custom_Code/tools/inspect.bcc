@@ -1,0 +1,665 @@
+## Purpose:
+##     Looking inside a checked BCC program, written in BCC: `bcc types` (what
+##     the compiler decided every parameter, variable, and result is), `bcc
+##     audit` (what each job is allowed to touch:
+##     its effects, the jobs it calls, and the authorities the whole program
+##     needs), `bcc explain` (one job or all of them: shape, callers, calls,
+##     authorities and the line that brings each in, the named failures that can
+##     leave it, and its variables), and `bcc why` (every call route from the
+##     entry job to a line that makes the program need one authority). All four
+##     report facts read from the typed tree the compiler already produced; none
+##     of them runs the program.
+##     Probable mistakes are tools/lint.bcc's job, and `bcc trace`
+##     (compiler/pipeline.bcc, runtime/console.bcc) is the one that runs it.
+##     `bcc scan SOURCE.bcc` says what a program can do before it is built or
+##     run: its ring, what it says it needs, what it reaches, the paths it
+##     changes (those written in it, held against BCC's own code, and how many
+##     are made when it runs), what it does in plain words, and a level of risk
+##     with the reasons (Inspect.scan, Warden.scan_rows). It exits 1 for a high
+##     level, 0 otherwise.
+##
+## Communication / relationships:
+##     cli.bcc calls Inspect.types, audit, explain, and why with the file name
+##     and the result of Pipeline.inspect (compiler/pipeline.bcc), which holds
+##     the typed user jobs, the typed runtime and library jobs, the transitive
+##     effects of every job, and the call graph of the user's jobs. explain and
+##     why read the warden's watch (Warden.sites_of and Warden.gives,
+##     compiler/warden.bcc: every place of a job that can bring something in,
+##     and what it brings), the same walk and the same tables the compiler
+##     decides effects with (Effects.of_statements, Effects.declared, and
+##     Effects.of_call, compiler/effects.bcc), so they cannot disagree with `bcc
+##     audit` or with the warden; calls inside expressions are found with
+##     Parser.call_targets (compiler/parser.bcc). The AUTHORITIES line of audit
+##     is Pipeline.authorities: every authority the program's own jobs reach,
+##     each once, so what `bcc audit` says a program reaches is what its ring
+##     and its sectors decide. Output goes to standard output, one line per
+##     fact; the exit code is the return value.
+##
+## Settings / parameters:
+##     types: "NAME(PARAMETER: TYPE, ...) -> RESULT" per job, then each variable
+##     indented, sorted by name; hidden compiler names (starting with #) are not
+##     shown; a job that never returns a value shows "absent". audit: "operation
+##     NAME", " effects: ...", " calls: ...", and a final "AUTHORITIES ..."
+##     line, then "ASKS asks ...", the asks line that says exactly what the
+##     program reaches (Warden.asks_line), ready to put in the program, and
+##     seven "IMPACT NAME: ..." rows (Warden.impact_lines): what the program
+##     runs, adds, removes, reads, changes, and shows, and whether it needs the
+##     internet, in plain words.
+##     explain: "EXPLAIN FILE", then per job "operation NAME (line N)" and
+##     indented "shape:", "called by:", "calls:", "authorities:" (followed by "
+##     line N: SITE -> AUTHORITY, ..." for every line that brings one in), "can
+##     fail with:", and "variables:" lines; the entry job also gets a line
+##     saying so. A job is chosen by full name (Shop.keep) or short name (keep;
+##     every job with that short name is shown). why: "WHY AUTHORITY FILE", one
+##     "OP:LINE -> OP:LINE SITE" line per route, and "WHY N route(s)", exit 0;
+##     or "WHY none: ..." and exit 1 when nothing needs it. rings: "RINGS FILE",
+##     then "job NAME ring N (NAME)" for every job of the program, each followed
+##     by an indented " gates: JOB (ring N), ..." line when the job calls a job
+##     of a lower ring, and a final "GATES N distinct jobs of a lower ring are
+##     called" line; Inspect.table (`bcc rings` with no program) prints the ten
+##     rings, where each lives, the libraries in it, and the rules. `bcc rings
+##     PROGRAM` prints a module line for each file with its ring and the rule
+##     that put it there (Driver.placements), and under each job's gates line
+##     one line for each gate saying what makes it a gate and for which rings
+##     (Rings.crossings); `bcc rings verify` (Inspect.verify_tables) prints
+##     RINGS TABLES and the fingerprint of the tables, a RINGS PROBLEM line for
+##     each broken rule, and RINGS CONSISTENT, and exits 1 on a problem. `bcc
+##     rings verify` also prints RINGS HOME and the BCC folder whose files keep
+##     the ring of their folder, from where bcc.exe is (Driver.ring_home), or
+##     RINGS HOME none and why. The table also prints KNOWS ring N for each
+##     ring, the sectors a program at it may know, and OPEN, the authorities
+##     every ring may use. `bcc rings between A B` (Inspect.between_command,
+##     Inspect.between) puts two rings side by side: what each may know, what
+##     both may, what only one may and so never passes to the other, and what a
+##     call from each to the other is; two digits from 0 to 9, or exit 2. `bcc
+##     warden SOURCE.bcc [RUNTIME_FOLDER]` (Inspect.warden) says what the warden
+##     saw of the program: each module with its ring and how many rows of code
+##     the parser read in it (WATCHED says how many rows, modules, jobs, and
+##     places that can bring something in, and how many of those reach a sector,
+##     Warden.watch); what the whole program reads and how far no call may go
+##     (FLOOR, Warden.floor); each place that reaches a sector, at its file and
+##     line (`reach PATH:LINE JOB WHAT SECTORS`); and every call between two
+##     rings, at its line, with what each side may know, what it knows, how far
+##     what the caller holds, handed down by its callers included, may go, what
+##     the target touches, what passes, and what comes back (Warden.channels).
+##     The last line says how many of those calls carry what the receiver may
+##     not know, which is none for a program that compiled. `bcc rings verify`
+##     runs the one check every compile asks first (Warden.launch: the tables
+##     keep their own rules, no gate is wider than the sector it reaches, every
+##     authority is in a sector or open to every ring), so what it prints as a
+##     RINGS PROBLEM is what would stop a build.
+##
+## Edge cases:
+##     explain of a name no job has prints the jobs there are on standard error
+##     and exits 1. why lists jobs that need the authority but cannot be reached
+##     from the entry job on a separate line, so a library of jobs still shows
+##     where an authority comes from. bcc warden runs the same checks as every
+##     command that compiles the program, so a program that would pass what a
+##     ring may not know, or reach a sector its ring may not use, prints its
+##     refusal, at the file and line, and not a report: the report is of what
+##     was accepted. Inspect.module_path says the file of the module a job is
+##     in, from the homes the pipeline keeps, and is empty for a job of the
+##     runtime.
+##
+## Known limitations:
+##     explain's failures are the names written in fail, require, and expect (in
+##     the program and in the libraries it calls) that no enclosing attempt
+##     recovers; a failure raised again from a recover block by name is not
+##     followed through a variable. why prints at most 100 routes and does not
+##     follow a call back into a job already on the route (recursion). Lines are
+##     numbered per file; a route that crosses modules does not name the file of
+##     each line.
+##
+## Examples:
+##     bcc.exe types examples\values.bcc
+##     bcc.exe explain examples\records.bcc describe
+##     bcc.exe why tests\commands\explained.bcc storage.write
+
+raw mode
+needs "../compiler/parser.bcc"
+needs "../compiler/effects.bcc"
+needs "../compiler/vocabulary.bcc"
+needs "../compiler/rings.bcc"
+needs "../compiler/warden.bcc"
+needs "../compiler/pipeline.bcc"
+needs "../compiler/driver.bcc"
+
+library Inspect:
+    job shape(operation: Card):
+        # "Shop.keep(path: Phrase, words: Phrase) -> Whole": the job's full
+        # name, its declared parameters, and its result type ("absent" for a job
+        # that never returns a value). `types` prints it and `explain` shows it.
+        parts = []
+
+        walk parameter through operation.parameters:
+            add parameter.name + ": " + parameter.declared to parts
+
+        result = operation.result
+
+        provided result == "?":
+            result = "absent"
+
+        give operation.full + "(" + stitch(parts, ", ") + ") -> " + result
+
+    job variables(operation: Card):
+        # "name: Type" for every variable the program wrote in the job (not a
+        # parameter, not a name the parser made), sorted by name. `types` prints
+        # one per line and `explain` lists them.
+        parameter_names = []
+
+        walk parameter through operation.parameters:
+            add parameter.name to parameter_names
+
+        found = []
+
+        walk name through in_order(field_names(operation.types)):
+            provided Parser.visible(name) also lacking (name among parameter_names):
+                add name + ": " + operation.types[name] to found
+
+        give found
+
+    job types(path: Phrase, checked: Card):
+        call Runtime.put_line("TYPES " + path) as ignored
+
+        walk operation through checked.user.operations:
+            call Runtime.put_line(Inspect.shape(operation)) as ignored
+
+            walk variable through Inspect.variables(operation):
+                call Runtime.put_line("    " + variable) as ignored
+
+        give 0
+
+    job scan(path: Phrase, checked: Card):
+        # `bcc scan SOURCE.bcc`: what a program can do, before it is built or
+        # run, from what the warden saw of it (Warden.scan_rows): its ring, what
+        # it says it needs, what it reaches, the paths it changes, the fence,
+        # what it does in plain words, and a level of risk with the reasons.
+        # Exit 0 for low or medium, 1 for high
+        literals = []
+        dynamics = []
+
+        walk operation through checked.user.operations:
+            call Warden.path_sites(operation.body, operation.line, literals, dynamics) as found
+
+        ring = -1
+
+        provided keeps_key(checked.rings, checked.entry):
+            ring = checked.rings[checked.entry]
+
+        authorities = Pipeline.authorities(checked)
+
+        walk row through Warden.scan_rows(path, ring, checked.declares, checked.asks, authorities,
+                literals, dynamics):
+            call Runtime.put_line(row) as told
+
+        risk = Warden.risk_of(authorities, measure(Warden.fenced_of(literals)), measure(dynamics))
+
+        provided risk.level == "high":
+            give 1
+
+        give 0
+
+    job listing(items: Series):
+        provided measure(items) == 0:
+            give "none"
+
+        give stitch(items, ", ")
+
+    job audit(path: Phrase, checked: Card):
+        call Runtime.put_line("AUDIT " + path) as ignored
+
+        walk operation through checked.user.operations:
+            effects = checked.effects[operation.full]
+            call Runtime.put_line("job " + operation.full) as ignored
+            call Runtime.put_line("  effects: " + Inspect.listing(effects)) as ignored
+            call Runtime.put_line("  calls: " + Inspect.listing(checked.graph[operation.full])) as ignored
+
+        authorities = Pipeline.authorities(checked)
+
+        call Runtime.put_line(provided measure(authorities) > 0 gives "AUTHORITIES " + stitch(authorities,
+                " ") otherwise "AUTHORITIES none") as ignored
+
+        call Runtime.put_line("ASKS " + Warden.asks_line(authorities)) as asks_told
+
+        walk row through Warden.impact_lines(authorities):
+            call Runtime.put_line(row) as impact_told
+
+        give 0
+
+    job table():
+        # `bcc rings` with no program: the ten rings, what each is and where it
+        # lives, the libraries of the runtime that are in it, and how many gates
+        # the runtime core has
+        tables = Rings.tables()
+        places = Rings.places()
+        call Runtime.put_line("RINGS") as ignored
+
+        walk ring through counting(0, 10):
+            line = "ring " + to_phrase(ring) + "  " + Rings.name_of(ring) + " (" + places[ring] + ")"
+            members = Rings.members(ring)
+
+            provided measure(members) > 0:
+                line = line + ": " + stitch(members, ", ")
+
+            call Runtime.put_line(line) as ignored
+
+        call Runtime.put_line("GATES " + to_phrase(measure(tables.core)) + " jobs of the runtime core may be called from outside it, and every library lists the jobs that are its own gates (Rings.core_gates, Rings.gates)") as ignored
+        call Runtime.put_line("RULE a call to a lower ring needs a gate, and a gate is open only up to its limit; a call to the same ring or a higher one needs no gate but carries only what the receiving ring may know; no ring number ever goes down") as ignored
+
+        walk sector through Rings.sectors():
+            call Runtime.put_line("SECTOR " + sector.name + "  ring " + to_phrase(sector.limit) + " and inward: " + sector.what) as ignored
+
+        walk ring through counting(0, 10):
+            call Runtime.put_line("KNOWS ring " + to_phrase(ring) + "  " + Inspect.names_text(Rings.knowledge(ring))) as ignored
+
+        call Runtime.put_line("OPEN to every ring: " + stitch(Rings.open_authorities(),
+                ", ")) as ignored
+
+        call Runtime.put_line("RAW MODE rings 0 to " + to_phrase(Rings.raw_limit()) + " only") as ignored
+        call Runtime.put_line("OUTSIDE BCC'S FOLDERS ring " + to_phrase(Rings.fallback()) + ", or the digit in BCC_RING") as ignored
+        give 0
+
+    job rings(path: Phrase, checked: Card):
+        # `bcc rings SOURCE.bcc`: the ring of every job of the program, and for
+        # each job the jobs it calls in a lower ring, which are the gates it
+        # goes through
+        tables = Rings.tables()
+        crossed = []
+        call Runtime.put_line("RINGS " + path) as ignored
+
+        walk module through checked.placements:
+            placed_at = to_phrase(module.ring) + " (" + Rings.name_of(module.ring) + ")"
+            call Runtime.put_line("module " + module.path + "  ring " + placed_at + ": " + module.rule) as shown_module
+
+        crossings = Rings.crossings(checked.rings, checked.graph)
+
+        walk operation through checked.user.operations:
+            ring = Rings.ring_in(operation.full, checked.rings, tables)
+            gates = []
+
+            walk target through checked.graph[operation.full]:
+                target_ring = Rings.ring_in(target, checked.rings, tables)
+
+                provided target_ring < ring:
+                    add target + " (ring " + to_phrase(target_ring) + ")" to gates
+
+                    provided lacking (target among crossed):
+                        add target to crossed
+
+            call Runtime.put_line("job " + operation.full + "  ring " + to_phrase(ring) + " (" + Rings.name_of(ring) + ")") as ignored
+
+            provided measure(gates) > 0:
+                call Runtime.put_line("  gates: " + stitch(gates, ", ")) as ignored
+
+            walk crossing through crossings:
+                provided crossing.caller == operation.full:
+                    call Runtime.put_line("  " + crossing.target + ": " + crossing.how) as shown_how
+
+        call Runtime.put_line("GATES " + to_phrase(measure(crossed)) + " distinct jobs of a lower ring are called") as ignored
+        give 0
+
+    job verify_tables():
+        # `bcc rings verify`: the fingerprint of the ring tables, to compare
+        # with the one every verdict of the warden records in the ledger (`bcc
+        # ledger show`), and whether the tables keep their own rules
+        # (Rings.consistency); exit 1 when not
+        call Runtime.put_line("RINGS TABLES " + Rings.fingerprint()) as shown
+
+        # which folder's files are BCC's own, and why: the one thing besides the
+        # tables that decides a ring
+        call Runtime.module_path() as compiler
+        call Driver.ring_home() as home
+
+        provided home == ":none":
+            call Runtime.put_line("RINGS HOME none: " + compiler + " is not in the seed or build folder of a BCC folder, so no code is BCC's own and every module takes the ring of code from outside") as no_home
+        otherwise:
+            call Runtime.put_line("RINGS HOME " + home + " (the BCC folder of " + compiler + "; its files keep the ring of their folder, wherever bcc runs)") as told_home
+
+        # the rings check themselves, as every compile asks first
+        # (Warden.launch):
+        # the tables keep their own rules, no gate is wider than the sector it
+        # reaches, and every authority is in a sector or open to every ring, so
+        # a ring cannot know something BCC never said it may
+        problems = Warden.launch()
+
+        walk problem through problems:
+            call Runtime.put_line("RINGS PROBLEM " + problem) as told
+
+        provided measure(problems) > 0:
+            give 1
+
+        call Runtime.put_line("RINGS CONSISTENT every library, gate, limit, and sector keeps the rules of the rings, no gate is wider than its sector, and every authority is in a sector or open to every ring: the warden will watch with these tables") as said
+        give 0
+
+    job names_text(names: Series):
+        # a list of names for a line, or "nothing"
+        provided measure(names) == 0:
+            give "nothing"
+
+        give stitch(names, ", ")
+
+    job module_path(checked: Card, name: Phrase):
+        # the path of the file of the module a job is in, or "" for a job with
+        # none (the runtime's)
+        provided keeps_key(checked.homes, name):
+            give checked.placements[checked.homes[name]].path
+
+        give ""
+
+    job warden(path: Phrase, checked: Card):
+        # `bcc warden SOURCE.bcc`: what the warden saw of the program. Every
+        # module with its ring and how many rows of code the parser read in it;
+        # how many jobs, and how many places can bring something in (a statement
+        # whose kind has effects, or a call), each of which is looked at; what
+        # the whole program reads and how far no call may go (FLOOR);
+        # each place that reaches a sector, at its file and line; and every call
+        # between two rings, at its line, with what each side may know and what
+        # it knows. A program that carries what the receiving ring may not know
+        # does not compile, so the last line says what the listed calls carry:
+        # nothing
+        found = Warden.channels(checked.rings, checked.graph, checked.effects)
+        watch = Warden.watch(checked)
+        floor = Warden.floor(checked.entry, checked.effects)
+        table = Effects.of_statements()
+        refused = 0
+        rows = 0
+
+        walk count through checked.rows:
+            rows = rows + count
+
+        call Runtime.put_line("WARDEN " + path) as opened
+
+        walk place through counting(0, measure(checked.placements)):
+            module = checked.placements[place]
+            call Runtime.put_line("module " + module.path + "  ring " + to_phrase(module.ring) + " (" + Rings.name_of(module.ring) + "), " + to_phrase(checked.rows[place]) + " rows of code: " + module.rule) as shown_module
+
+        call Runtime.put_line("WATCHED " + to_phrase(rows) + " rows of code in " + to_phrase(measure(checked.placements)) + " modules, " + to_phrase(watch.jobs) + " jobs, " + to_phrase(watch.sites) + " places that can bring something in (statements with effects, and calls), " + to_phrase(measure(watch.reaching)) + " of them reach a sector, and " + to_phrase(measure(found)) + " calls between rings") as watched
+
+        provided measure(floor.names) == 0:
+            call Runtime.put_line("FLOOR the program reads no sector, so it holds nothing back: every call may go to any ring") as no_floor
+        otherwise:
+            call Runtime.put_line("FLOOR the program reads " + Inspect.names_text(floor.names) + ", which every job that runs holds, so no call may go to a ring beyond " + to_phrase(floor.limit)) as said_floor
+
+        walk reach through watch.reaching:
+            call Runtime.put_line("reach " + Inspect.module_path(checked,
+                    reach.job) + ":" + to_phrase(reach.line) + "  " + reach.job + "  " + reach.what + "  " + Inspect.names_text(reach.sectors)) as reached
+
+        walk channel through found:
+            line = 0
+            operation = Warden.operation_named(checked.user.operations, channel.caller)
+
+            provided operation != absent:
+                line = Warden.call_line(operation, channel.target, table)
+
+            call Runtime.put_line("channel " + Inspect.module_path(checked,
+                    channel.caller) + ":" + to_phrase(line) + "  " + channel.caller + " (ring " + to_phrase(channel.caller_ring) + ") -> "
+                    + channel.target + " (ring " + to_phrase(channel.target_ring) + "), " + channel.direction) as opened_channel
+
+            call Runtime.put_line("  caller: ring " + to_phrase(channel.caller_ring) + " may know "
+                    + Inspect.names_text(Rings.knowledge(channel.caller_ring)) + "; it knows "
+                    + Inspect.names_text(channel.caller_knows)) as caller_said
+
+            call Runtime.put_line("  target: ring " + to_phrase(channel.target_ring) + " may know "
+                    + Inspect.names_text(Rings.knowledge(channel.target_ring)) + "; it knows "
+                    + Inspect.names_text(channel.target_knows) + "; it reaches "
+                    + Inspect.names_text(channel.target_reaches)) as target_said
+
+            call Runtime.put_line("  holds: whatever the caller holds, handed down by its callers included, may go as far as ring " + to_phrase(channel.caller_limit)) as held_said
+
+            call Runtime.put_line("  passes to the target: " + Inspect.names_text(channel.passes)
+                    + "; comes back to the caller: " + Inspect.names_text(channel.returns)) as passed
+
+            provided lacking channel.allowed:
+                refused = refused + 1
+
+        call Runtime.put_line("WARDEN " + to_phrase(measure(found)) + " calls between rings, "
+                + to_phrase(refused) + " carry what the receiver may not know; no job reaches a sector its ring may not use") as closed
+
+        give 0
+
+    job between(first: Whole, second: Whole):
+        # `bcc rings between A B`: two rings side by side (Rings.between)
+        pair = Rings.between(first, second)
+        one = to_phrase(first) + " (" + Rings.name_of(first) + ")"
+        two = to_phrase(second) + " (" + Rings.name_of(second) + ")"
+        call Runtime.put_line("RINGS BETWEEN " + one + " AND " + two) as ignored
+        call Runtime.put_line(to_phrase(first) + " may know: " + Inspect.names_text(pair.first_knows)) as known_first
+        call Runtime.put_line(to_phrase(second) + " may know: " + Inspect.names_text(pair.second_knows)) as known_second
+        call Runtime.put_line("both may know: " + Inspect.names_text(pair.shared) + " (these may pass either way)") as shared
+
+        call Runtime.put_line("only " + to_phrase(first) + " may know: " + Inspect.names_text(pair.first_only)
+                + " (these never pass to " + to_phrase(second) + ")") as only_first
+
+        call Runtime.put_line("only " + to_phrase(second) + " may know: " + Inspect.names_text(pair.second_only)
+                + " (these never pass to " + to_phrase(first) + ")") as only_second
+
+        call Runtime.put_line(to_phrase(first) + " calling " + to_phrase(second) + ": " + pair.first_calling) as calling_first
+        call Runtime.put_line(to_phrase(second) + " calling " + to_phrase(first) + ": " + pair.second_calling) as calling_second
+        give 0
+
+    job between_command(first: Phrase, second: Phrase):
+        # `bcc rings between A B` with A and B as typed: two digits from 0 to 9
+        provided (measure(first) != 1
+                alternatively measure(second) != 1
+                alternatively lacking (first among "0123456789")
+                alternatively lacking (second among "0123456789")):
+            call Runtime.warn_line("bcc rings between A B: A and B are rings, each one digit from 0 to 9") as usage
+            give 2
+
+        call Inspect.between(to_whole(first), to_whole(second)) as code
+        give code
+
+    job raised(statements: Series, names: Series, targets: Series):
+        # the named failures `statements` raise themselves (fail, require,
+        # expect) and the jobs they call, leaving out everything inside an
+        # attempt's body (it recovers them all); a transaction's guarded attempt
+        # raises again, so its body counts
+        walk statement through statements:
+            kind = statement.kind
+
+            provided kind == "attempt" also lacking keeps_key(statement, "guard"):
+                call Inspect.raised(statement.recover, names, targets) as ignored
+            otherwise:
+                provided (kind among ["fail", "require", "expect"]
+                        also keeps_key(statement, "name")
+                        also kind_of(statement.name) == "Phrase"):
+                    provided lacking (statement.name among names):
+                        add statement.name to names
+
+                walk key through field_names(statement):
+                    child = statement[key]
+
+                    provided (key among ["body", "then", "otherwise", "recover"]
+                            also kind_of(child) == "Series"):
+                        call Inspect.raised(child, names, targets) as ignored
+                    otherwise provided (kind_of(child) == "Series"
+                            alternatively kind_of(child) == "Card"):
+                        call Parser.call_targets(child, targets) as ignored
+
+        give 0
+
+    job escaping(checked: Card):
+        # job -> the named failures that can leave it: its own, and those of
+        # every program or library job it calls outside an attempt (a fixpoint
+        # over the call graph). Runtime errors are not named failures and are
+        # not listed.
+        failures = {}
+        edges = {}
+
+        walk group through [checked.user.operations, checked.runtime.operations]:
+            walk operation through group:
+                provided lacking begins_with(operation.full, "Runtime."):
+                    names = []
+                    targets = []
+                    call Inspect.raised(operation.body, names, targets) as ignored
+                    failures = card_set(failures, operation.full, names)
+                    edges = card_set(edges, operation.full, targets)
+
+        changed = yes
+
+        during changed:
+            changed = no
+
+            walk name through field_names(failures):
+                walk target through edges[name]:
+                    provided keeps_key(failures, target):
+                        walk failure through failures[target]:
+                            provided lacking (failure among failures[name]):
+                                failures = card_set(failures, name, failures[name] + [failure])
+                                changed = yes
+
+        give failures
+
+    job describe(operation: Card, checked: Card, failures: Card, table: Card, declared: Card):
+        # `table` and `declared` are Effects.of_statements() and
+        # Effects.declared(), built once by explain for all its jobs
+        call Runtime.put_line("job " + operation.full + " (line " + to_phrase(operation.line) + ")") as ignored
+        call Runtime.put_line("  shape: " + Inspect.shape(operation)) as ignored
+
+        provided operation.full == checked.entry:
+            call Runtime.put_line("  the entry job: the program starts here") as ignored
+
+        callers = []
+
+        walk other through checked.user.operations:
+            provided (operation.full among checked.graph[other.full]
+                    also lacking (other.full among callers)):
+                add other.full to callers
+
+        call Runtime.put_line("  called by: " + Inspect.listing(callers)) as ignored
+        sites = Warden.sites_of(operation, table)
+        calls = []
+
+        walk site through sites:
+            provided site.call also lacking begins_with(site.what, "Runtime."):
+                entry = site.what + " (line " + to_phrase(site.line) + ")"
+
+                provided lacking (entry among calls):
+                    add entry to calls
+
+        call Runtime.put_line("  calls: " + Inspect.listing(calls)) as ignored
+        call Runtime.put_line("  authorities: " + Inspect.listing(checked.effects[operation.full])) as ignored
+
+        walk site through sites:
+            brought = Warden.gives(site, checked.effects, table, declared)
+
+            provided measure(brought) > 0:
+                call Runtime.put_line("    line " + to_phrase(site.line) + ": " + Vocabulary.statement_word(site.what) + " -> " + stitch(in_order(brought),
+                        ", ")) as ignored
+
+        known = []
+
+        provided keeps_key(failures, operation.full):
+            known = failures[operation.full]
+
+        call Runtime.put_line("  can fail with: " + Inspect.listing(in_order(known))) as ignored
+        call Runtime.put_line("  variables: " + Inspect.listing(Inspect.variables(operation))) as ignored
+        give 0
+
+    job explain(path: Phrase, checked: Card, name: Phrase):
+        # `bcc explain`: one job (by full or short name), or every job when
+        # `name` is ""
+        failures = Inspect.escaping(checked)
+        chosen = []
+
+        walk operation through checked.user.operations:
+            provided (name == ""
+                    alternatively operation.full == name
+                    alternatively operation.name == name):
+                add operation to chosen
+
+        provided measure(chosen) == 0:
+            names = []
+
+            walk operation through checked.user.operations:
+                add operation.full to names
+
+            call Runtime.warn_line("no job " + name + " in " + path + "; jobs: " + stitch(names,
+                    ", ")) as ignored
+
+            give 1
+
+        call Runtime.put_line("EXPLAIN " + path) as ignored
+        table = Effects.of_statements()
+        declared = Effects.declared()
+
+        walk operation through chosen:
+            call Inspect.describe(operation, checked, failures, table, declared) as ignored
+
+        give 0
+
+    job chains(name: Phrase, prefix: Phrase, visited: Series, context: Card):
+        # every route from `name` to a site that brings in context.authority,
+        # written OPERATION:LINE -> ... SITE; stops at 100
+        found = context.found
+
+        provided measure(found) >= 100:
+            give 0
+
+        operation = context.users[name]
+
+        walk site through Warden.sites_of(operation, context.table):
+            label = prefix + name + ":" + to_phrase(site.line)
+
+            provided site.call also keeps_key(context.users, site.what):
+                provided (context.authority among context.checked.effects[site.what]
+                        also lacking (site.what among visited)):
+                    call Inspect.chains(site.what, label + " -> ", visited + [site.what],
+                            context) as ignored
+            otherwise provided context.authority among Warden.gives(site, context.checked.effects,
+                    context.table, context.declared):
+                route = label + " " + Vocabulary.statement_word(site.what)
+
+                provided lacking (route among found) also measure(found) < 100:
+                    add route to found
+
+        give 0
+
+    job why(path: Phrase, checked: Card, authority: Phrase):
+        # `bcc why`: the call routes from the entry job to each line that makes
+        # the program need `authority`
+        users = {}
+
+        walk operation through checked.user.operations:
+            users = card_set(users, operation.full, operation)
+
+        found = []
+
+        context = {"authority": authority, "users": users, "checked": checked,
+                "table": Effects.of_statements(), "declared": Effects.declared(), "found": found}
+
+        call Runtime.put_line("WHY " + authority + " " + path) as ignored
+
+        provided authority among checked.effects[checked.entry]:
+            call Inspect.chains(checked.entry, "", [checked.entry], context) as ignored
+
+        walk route through found:
+            call Runtime.put_line(route) as ignored
+
+        reached = [checked.entry]
+        index = 0
+
+        during index < measure(reached):
+            walk target through checked.graph[reached[index]]:
+                provided keeps_key(users, target) also lacking (target among reached):
+                    add target to reached
+
+            index = index + 1
+
+        unreached = []
+
+        walk operation through checked.user.operations:
+            provided (authority among checked.effects[operation.full]
+                    also lacking (operation.full among reached)):
+                add operation.full to unreached
+
+        provided measure(unreached) > 0:
+            call Runtime.put_line("not reached from " + checked.entry + " but needing it: " + stitch(unreached,
+                    ", ")) as ignored
+
+        provided measure(found) == 0 also measure(unreached) == 0:
+            call Runtime.put_line("WHY none: nothing in this program needs " + authority) as ignored
+            give 1
+
+        call Runtime.put_line("WHY " + to_phrase(measure(found)) + " route(s)") as ignored
+        give 0

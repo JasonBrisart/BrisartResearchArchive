@@ -1,0 +1,255 @@
+## Purpose:
+##     Tests, written in BCC, for the words BCC writes to choose, repeat, give
+##     back, and combine conditions (compiler/vocabulary.bcc):
+##     `provided`, `otherwise provided`, `otherwise`, `during`, `walk NAME
+##     through VALUES`, `give`, `show`, `also`, `alternatively`, `lacking`,
+##     `among`, `outside`, and `provided CONDITION then VALUE otherwise OTHER`.
+##     This file is itself written in those words, and each check compares what
+##     the compiled program computes. What the parser and the expression grammar
+##     read each word as is tests/compiler.bcc's.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\vocabulary.bcc
+##     build\vocabulary-tests.exe`;
+##     `bcc verify` does that for every tests\*.bcc file and runs the result.
+##     The words are read by compiler/parser.bcc (statements) and
+##     compiler/expressions.bcc (conditions), which compiler/vocabulary.bcc
+##     keeps one list of. The jobs at the top are called as Program.NAME from
+##     the tests.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     `also` and `alternatively` do not work out their right side when the left
+##     decides (Program.blow fails by name if it is ever run, so a test that
+##     reaches it fails); `provided ... then ... otherwise ...` works out only
+##     the value it chooses; `lacking` takes a whole comparison (`lacking a
+##     among b`); `walk` over a Phrase walks its characters and over a Card its
+##     keys.
+##
+## Known limitations:
+##     These tests need a compiler that already reads the words, so the first
+##     `bcc verify` after the release that introduces them is run by the
+##     compiler of the release before (which refuses this file) and the second,
+##     after reseeding, is the real one.
+##
+## Examples:
+##     bcc.exe test tests\vocabulary.bcc build\vocabulary-tests.exe
+
+job classify(n: Whole):
+    provided n < 0:
+        give "negative"
+    otherwise provided n == 0:
+        give "zero"
+    otherwise:
+        give "positive"
+
+job blow():
+    fail Blown
+
+job triple(n: Whole):
+    give n * 3
+
+job count_up(limit: Whole):
+    total = 0
+    step = 1
+
+    during step <= limit:
+        total = total + step
+        step = step + 1
+
+    give total
+
+job first_over(items, limit: Whole):
+    walk item through items:
+        provided item > limit:
+            give item
+
+    give absent
+
+job label(n: Whole):
+    give provided n > 0 gives "above" otherwise provided n == 0 gives "level" otherwise "below"
+
+test "provided, otherwise provided, and otherwise choose one block":
+    claim Program.classify(-3) == "negative" as the_first_condition
+    claim Program.classify(0) == "zero" as the_next_condition
+    claim Program.classify(9) == "positive" as and_otherwise_when_none_held
+    ran = 0
+
+    provided no:
+        ran = ran + 1
+
+    claim ran == 0 as a_block_that_is_not_chosen_does_not_run
+
+    provided 1 == 1:
+        ran = ran + 1
+    otherwise:
+        ran = ran + 10
+
+    claim ran == 1 as the_otherwise_after_a_true_condition_does_not_run
+
+    provided "":
+        ran = 100
+    otherwise provided [1]:
+        ran = 5
+
+    claim ran == 5 as an_empty_text_is_false_and_a_list_with_an_item_is_true
+
+test "during repeats while the condition holds":
+    claim Program.count_up(10) == 55 as ten_passes
+    claim Program.count_up(0) == 0 as a_condition_that_is_false_at_the_start_runs_never
+    n = 3
+    passes = 0
+
+    during n > 0:
+        n -= 1
+
+        provided n == 1:
+            skip
+
+        passes += 1
+
+    claim passes == 2 also n == 0 as skip_goes_to_the_next_pass
+    count = 0
+
+    during yes:
+        count += 1
+
+        provided count == 4:
+            leave
+
+    claim count == 4 as stop_leaves_the_loop
+
+test "each takes every item of a Series, a Phrase, or a Card":
+    seen = []
+
+    walk item through [10, 20, 30]:
+        add item to seen
+
+    claim seen == [10, 20, 30] as the_items_of_a_list
+    letters = ""
+
+    walk letter through "abc":
+        letters = in_capitals(letter) + letters
+
+    claim letters == "CBA" as the_characters_of_a_text
+    keys = []
+
+    walk key through {"x": 1, "y": 2}:
+        add key to keys
+
+    claim keys == ["x", "y"] as the_keys_of_a_record
+    positions = []
+
+    walk position, item through ["a", "b", "c"]:
+        add position to positions
+
+    claim (measure(positions) == 3
+            also positions[0] == 0
+            also positions[2] == 2) as two_names_give_the_position
+
+    pairs = []
+
+    walk key, value through {"x": 1, "y": 2}:
+        add key + to_phrase(value) to pairs
+
+    claim pairs == ["x1", "y2"] as or_the_key_and_the_value
+    total = 0
+
+    walk row through [[1, 2], [3]]:
+        walk cell through row:
+            total = total + cell
+
+    claim total == 6 as an_each_inside_an_each
+
+    claim (Program.first_over([3, 8, 20], 5) == 8
+            also Program.first_over([1], 5) == absent) as give_inside_an_each_leaves_the_operation
+
+test "also, alternatively, and lacking combine conditions":
+    claim ((yes also yes) == yes
+            also (yes also no) == no
+            also (no also yes) == no
+            also (no also no) == no) as also_needs_both
+
+    claim ((yes alternatively no) == yes
+            also (no alternatively yes) == yes
+            also (no alternatively no) == no
+            also (yes alternatively yes) == yes) as alternatively_needs_one
+
+    claim (lacking yes) == no also (lacking no) == yes as lacking_turns_it_round
+    claim lacking 1 == 2 as lacking_covers_the_whole_comparison
+    claim (yes alternatively no also no) == yes as also_binds_tighter_than_alternatively
+
+    claim ((yes alternatively Program.blow()) == yes
+    ) as alternatively_does_not_look_at_its_right_when_the_left_is_true
+
+    claim (no also Program.blow()) == no as and_also_does_not_when_the_left_is_false
+    claim (lacking no also 3 > 2) == yes as lacking_binds_tighter_than_also
+
+test "among and outside ask whether a value is in a Series, a Phrase, or a Card":
+    claim (2 among [1, 2, 3]) == yes also (5 among [1, 2, 3]) == no as among_a_list
+
+    claim (("b" among "abc") == yes
+            also ("bc" among "abcd") == yes
+            also ("z" among "abc") == no) as among_a_text
+
+    claim ("x" among {"x": 1}) == yes also ("y" among {"x": 1}) == no as among_the_keys_of_a_record
+    claim (5 outside [1, 2, 3]) == yes also (2 outside [1, 2, 3]) == no as outside_a_list
+    claim ("z" outside "abc") == yes also ("a" outside "abc") == no as outside_a_text
+    claim (lacking 2 among [1, 2]) == (2 outside [1, 2]) as lacking_among_is_outside
+    found = []
+
+    walk word through ["red", "green", "red", "blue"]:
+        provided word outside found:
+            add word to found
+
+    claim found == ["red", "green", "blue"] as outside_keeps_the_first_of_each
+
+test "provided then otherwise chooses a value":
+    claim ((provided 3 > 2 gives "yes" otherwise "no") == "yes"
+    ) as the_first_value_when_the_condition_holds
+
+    claim (provided 3 < 2 gives "yes" otherwise "no") == "no" as the_other_when_it_does_not
+
+    claim (Program.label(5) == "above"
+            also Program.label(0) == "level"
+            also Program.label(-5) == "below") as a_chain_of_choices
+
+    claim ((provided yes gives 1 otherwise Program.blow()) == 1
+    ) as only_the_chosen_value_is_worked_out
+
+    claim (provided no gives Program.blow() otherwise 2) == 2 as and_not_the_other_one
+    claim 1 + (provided yes gives 10 otherwise 20) == 11 as in_brackets_it_is_part_of_more
+    claim Program.triple(provided yes gives 2 otherwise 3) == 6 as a_choice_is_an_argument
+
+    claim ([provided yes gives 1 otherwise 2, provided no gives 3 otherwise 4] == [1, 4]
+    ) as and_a_list_item
+
+test "match ends with otherwise":
+    pick = 7
+    chosen = ""
+
+    pick pick:
+        one of 1, 2:
+            chosen = "low"
+
+        one of 7:
+            chosen = "seven"
+        otherwise:
+            chosen = "other"
+
+    claim chosen == "seven" as the_first_case_that_matches
+    pick = 99
+
+    pick pick:
+        one of 1:
+            chosen = "one"
+        otherwise:
+            chosen = "other"
+
+    claim chosen == "other" as otherwise_when_no_case_matches
+
+test "give ends an operation and show writes a line":
+    claim Program.triple(4) == 12 as give_returns_a_value
+    show "vocabulary test line"

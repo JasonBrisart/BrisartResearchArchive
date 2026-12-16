@@ -1,0 +1,382 @@
+## Purpose:
+##     BCC's own text form for a value, written in raw mode: encoding any value
+##     as value text, and reading value text back into a value.
+##     Value text is what `deposit` writes for anything that is not a Phrase and
+##     what `retrieve` reads from a file whose name ends in .bccv, and what the
+##     helpers to_value_text, from_value_text, and is_value_text work with. It
+##     is length-prefixed, so a Phrase is copied byte for byte and nothing is
+##     escaped: absent is `~`; a Truth is `y` or `n`; a Whole is `w` then its
+##     digits (with a leading `-` when negative) and `;`; an Exact is `x`, the
+##     mantissa, `,`, the scale, and `;`; a Phrase is `p`, its byte count, `:`,
+##     and the bytes; a Series is `s`, its item count, `:`, and the items one
+##     after another; a Card is `c`, its field count, `:`, and for each field a
+##     Phrase key and then the value, in the Card's own order.
+##
+## Communication / relationships:
+##     runtime/helpers.bcc calls value_encode and value_decode for the
+##     to_value_text, from_value_text, and is_value_text helpers;
+##     runtime/storage.bcc calls them when it saves or retrieves a value;
+##     runtime/library/gui/run.bcc reads the scripted input of a headless run
+##     through from_value_text. Values are Mixed boxes (runtime/values.bcc);
+##     Series and Cards are built with runtime/list.bcc and runtime/record.bcc,
+##     and an Exact with runtime/decimal.bcc.
+##
+## Settings / parameters:
+##     value_decode(text) returns the box of the value, 0 for absent, and -1
+##     when the text is not value text. value_encode(value, tag) returns the
+##     Phrase. Between values (never inside a number, a count, or the bytes of a
+##     Phrase) a space, tab, carriage return, or line feed is allowed and
+##     ignored when reading, so a file may end with a line break; the writer
+##     writes none.
+##
+## Edge cases:
+##     Reading is strict: a number or a count is written the one way (no plus
+##     sign, no leading zero, no -0, at most 18 digits in a count or a scale and
+##     a Whole that fits 64 bits), so every value has exactly one text and a
+##     round trip gives the same bytes. A count larger than the bytes that
+##     remain is refused before anything is built, so a short text cannot ask
+##     for a huge Series. A Card with the same key twice is refused, a Series or
+##     Card nested deeper than 512 levels is refused, and so is anything after
+##     the value other than white space. An Exact has a scale from 0 to 18 and a
+##     mantissa that fits a Whole.
+##
+## Known limitations:
+##     The encoder builds the Phrase by concatenation, which is quadratic in the
+##     size of a very large value. The text is not meant to be written by hand:
+##     counts and byte counts must be right.
+##
+## Examples:
+##     to_value_text({"name": "Ada", "age": 36, "tags": [yes, absent]})   ->   c3:p4:namep3:Adap3:agew36;p4:tagss2:y~
+##     from_value_text("s2:w1;w2;")                                       ->   [1, 2]
+##     is_value_text("w01;")                                              ->   no
+
+raw mode
+
+# ---------- reading ----------
+job value_byte(text_value: Whole, cell: Whole):
+    # the byte at the current position, or -1 at the end
+    position = Memory.read(cell)
+
+    provided position >= Memory.read(text_value):
+        give -1
+
+    give Memory.read_byte(text_value + 8 + position)
+
+job value_skip(text_value: Whole, cell: Whole):
+    byte = Runtime.value_byte(text_value, cell)
+
+    during byte == 32 alternatively byte == 9 alternatively byte == 10 alternatively byte == 13:
+        call Memory.write(cell, Memory.read(cell) + 1)
+        byte = Runtime.value_byte(text_value, cell)
+
+    give byte
+
+job value_count(text_value: Whole, cell: Whole, stop: Whole):
+    # a count: digits without a leading zero, at most 18 of them, then the byte
+    # `stop`, which is read too; or -1
+    first = Runtime.value_byte(text_value, cell)
+
+    provided first < 48 alternatively first > 57:
+        give -1
+
+    result = 0
+    digits = 0
+    byte = first
+
+    during byte >= 48 also byte <= 57:
+        provided digits == 18:
+            give -1
+
+        result = result * 10 + (byte - 48)
+        digits += 1
+        call Memory.write(cell, Memory.read(cell) + 1)
+        byte = Runtime.value_byte(text_value, cell)
+
+    provided first == 48 also digits > 1:
+        give -1
+
+    provided byte != stop:
+        give -1
+
+    call Memory.write(cell, Memory.read(cell) + 1)
+    give result
+
+job value_fits(result: Whole, digit: Whole, negative_flag: Whole):
+    # 1 when result * 10 + digit (or - digit when negative) still fits a Whole
+    provided negative_flag == 1:
+        provided (result < -922337203685477580
+                alternatively (result == -922337203685477580 also digit > 8)):
+            give 0
+
+        give 1
+
+    provided (result > 922337203685477580
+            alternatively (result == 922337203685477580 also digit > 7)):
+        give 0
+
+    give 1
+
+job value_signed(text_value: Whole, cell: Whole, stop: Whole):
+    # a Whole written the one way (an optional -, digits without a leading zero,
+    # no -0) then the byte `stop`, which is read too. The second word of the
+    # cell is raised when the text is not that, and the result is then 0
+    negative_flag = 0
+
+    provided Runtime.value_byte(text_value, cell) == 45:
+        negative_flag = 1
+        call Memory.write(cell, Memory.read(cell) + 1)
+
+    first = Runtime.value_byte(text_value, cell)
+
+    provided first < 48 alternatively first > 57:
+        call Memory.write(cell + 8, 1)
+        give 0
+
+    result = 0
+    digits = 0
+    byte = first
+
+    during byte >= 48 also byte <= 57:
+        provided Runtime.value_fits(result, byte - 48, negative_flag) == 0:
+            call Memory.write(cell + 8, 1)
+            give 0
+
+        provided negative_flag == 1:
+            result = result * 10 - (byte - 48)
+        otherwise:
+            result = result * 10 + (byte - 48)
+
+        digits += 1
+        call Memory.write(cell, Memory.read(cell) + 1)
+        byte = Runtime.value_byte(text_value, cell)
+
+    provided ((first == 48 also digits > 1)
+            alternatively (first == 48 also negative_flag == 1)
+            alternatively byte != stop):
+        call Memory.write(cell + 8, 1)
+        give 0
+
+    call Memory.write(cell, Memory.read(cell) + 1)
+    give result
+
+job value_decode(text_value: Whole):
+    # the box of the decoded value, 0 for absent, or -1 when the text is not
+    # value text. The cell holds the read position and, in its second word, the
+    # flag a malformed number raises
+    cell = Runtime.allocate(16)
+    call Memory.write(cell, 0)
+    call Memory.write(cell + 8, 0)
+    value = Runtime.value_read(text_value, cell, 0)
+
+    provided value < 0 also value != -3:
+        give -1
+
+    provided Runtime.value_skip(text_value, cell) != -1:
+        give -1
+
+    provided value == -3:
+        give 0
+
+    give value
+
+job value_read(text_value: Whole, cell: Whole, depth: Whole):
+    # the box of the value at the current position; -3 for absent (whose box is
+    # 0); -1 when the text is not value text
+    provided depth > 512:
+        give -1
+
+    byte = Runtime.value_skip(text_value, cell)
+
+    provided byte == 126:
+        call Memory.write(cell, Memory.read(cell) + 1)
+        give -3
+
+    provided byte == 121 alternatively byte == 110:
+        call Memory.write(cell, Memory.read(cell) + 1)
+
+        provided byte == 121:
+            give Runtime.box(1, 2)
+
+        give Runtime.box(0, 2)
+
+    provided byte == 119:
+        call Memory.write(cell, Memory.read(cell) + 1)
+        number = Runtime.value_signed(text_value, cell, 59)
+
+        provided Memory.read(cell + 8) != 0:
+            give -1
+
+        give Runtime.box(number, 1)
+
+    provided byte == 120:
+        call Memory.write(cell, Memory.read(cell) + 1)
+        mantissa = Runtime.value_signed(text_value, cell, 44)
+
+        provided Memory.read(cell + 8) != 0:
+            give -1
+
+        scale = Runtime.value_count(text_value, cell, 59)
+
+        provided scale < 0 alternatively scale > 18:
+            give -1
+
+        give Runtime.box(Runtime.dec_cell(mantissa, scale), 7)
+
+    provided byte == 112:
+        give Runtime.value_phrase(text_value, cell)
+
+    provided byte == 115:
+        give Runtime.value_series(text_value, cell, depth)
+
+    provided byte == 99:
+        give Runtime.value_card(text_value, cell, depth)
+
+    give -1
+
+job value_phrase(text_value: Whole, cell: Whole):
+    # a Phrase at the current position (at its `p`), boxed, or -1
+    call Memory.write(cell, Memory.read(cell) + 1)
+    size = Runtime.value_count(text_value, cell, 58)
+    start = Memory.read(cell)
+
+    provided size < 0 alternatively size > Memory.read(text_value) - start:
+        give -1
+
+    call Memory.write(cell, start + size)
+    give Runtime.box(Runtime.text_slice(text_value, start, start + size), 3)
+
+job value_series(text_value: Whole, cell: Whole, depth: Whole):
+    call Memory.write(cell, Memory.read(cell) + 1)
+    item_count = Runtime.value_count(text_value, cell, 58)
+
+    provided item_count < 0 alternatively item_count > Memory.read(text_value) - Memory.read(cell):
+        give -1
+
+    list = Runtime.list_new(item_count, 6)
+    index = 0
+
+    during index < item_count:
+        item = Runtime.value_read(text_value, cell, depth + 1)
+
+        provided item == -3:
+            item = 0
+        otherwise provided item < 0:
+            give item
+
+        call Runtime.list_push(list, item, 6)
+        index += 1
+
+    give Runtime.box(list, 4)
+
+job value_card(text_value: Whole, cell: Whole, depth: Whole):
+    call Memory.write(cell, Memory.read(cell) + 1)
+    field_count = Runtime.value_count(text_value, cell, 58)
+
+    provided (field_count < 0
+            alternatively field_count > Memory.read(text_value) - Memory.read(cell)):
+        give -1
+
+    record = Runtime.record_new(field_count)
+    index = 0
+
+    during index < field_count:
+        provided Runtime.value_skip(text_value, cell) != 112:
+            give -1
+
+        key_box = Runtime.value_phrase(text_value, cell)
+
+        provided key_box < 0:
+            give key_box
+
+        key = Runtime.any_payload(key_box)
+
+        provided Runtime.record_find(record, key) >= 0:
+            give -1
+
+        item = Runtime.value_read(text_value, cell, depth + 1)
+
+        provided item == -3:
+            item = 0
+        otherwise provided item < 0:
+            give item
+
+        call Runtime.record_put(record, key, item)
+        index += 1
+
+    give Runtime.box(record, 5)
+
+# ---------- writing ----------
+job value_encode(value: Whole, tag: Whole):
+    # the Phrase that is the value text of the value (with the given tag; Mixed
+    # boxes are opened)
+    provided tag == 6:
+        provided value == 0:
+            give Memory.address("~")
+
+        give Runtime.value_encode(Runtime.any_payload(value), Runtime.any_tag(value))
+
+    provided tag == 1:
+        give Runtime.text_concat(Runtime.text_concat(Memory.address("w"),
+                Runtime.integer_text(value)), Memory.address(";"))
+
+    provided tag == 2:
+        provided value == 0:
+            give Memory.address("n")
+
+        give Memory.address("y")
+
+    provided tag == 3:
+        give Runtime.text_concat(Runtime.value_phrase_head(value), value)
+
+    provided tag == 7:
+        text = Runtime.text_concat(Memory.address("x"), Runtime.integer_text(Memory.read(value)))
+        text = Runtime.text_concat(text, Memory.address(","))
+
+        give Runtime.text_concat(Runtime.text_concat(text,
+                Runtime.integer_text(Memory.read(value + 8))), Memory.address(";"))
+
+    provided tag == 4:
+        item_count = Memory.read(value)
+
+        result = Runtime.text_concat(Runtime.text_concat(Memory.address("s"),
+                Runtime.integer_text(item_count)), Memory.address(":"))
+
+        index = 0
+
+        during index < item_count:
+            item = Memory.read(Memory.read(value + 16) + 8 * index)
+
+            result = Runtime.text_concat(result,
+                    Runtime.value_encode(item, Memory.read(value + 24)))
+
+            index += 1
+
+        give result
+
+    provided tag == 5:
+        field_count = Memory.read(value)
+
+        result = Runtime.text_concat(Runtime.text_concat(Memory.address("c"),
+                Runtime.integer_text(field_count)), Memory.address(":"))
+
+        index = 0
+
+        during index < field_count:
+            key = Memory.read(Memory.read(value + 16) + 8 * index)
+
+            result = Runtime.text_concat(result,
+                    Runtime.text_concat(Runtime.value_phrase_head(key), key))
+
+            result = Runtime.text_concat(result,
+                    Runtime.value_encode(Memory.read(Memory.read(value + 24) + 8 * index), 6))
+
+            index += 1
+
+        give result
+
+    give Memory.address("~")
+
+job value_phrase_head(value: Whole):
+    # `p`, the byte count of the Phrase, and `:`: what comes before its bytes
+    give Runtime.text_concat(Runtime.text_concat(Memory.address("p"),
+            Runtime.integer_text(Memory.read(value))), Memory.address(":"))

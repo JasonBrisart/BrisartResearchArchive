@@ -1,0 +1,149 @@
+## Purpose:
+##     The runtime errors and named failures of compiled BCC, written in BCC raw
+##     mode. Each error job prints the ERROR line BCC defines for that condition
+##     to standard error and exits with code 5, BCC's runtime-error code.
+##     named_failure prints "FAIL Name"; inside an `attempt` it also prints
+##     "RECOVER Name" and jumps to the recover block (Process.recover),
+##     otherwise it prints "RESULT failure" and exits 5.
+##
+## Communication / relationships:
+##     compiler/codegen.bcc jumps here from compiled code: overflow after + - *
+##     unary minus and Math.quotient, loop_limit from every `during` loop guard
+##     in user jobs, depth_limit from the prologue of every user and library
+##     job, and division_by_zero from Math.quotient, Math.remainder, and Whole
+##     `/`. runtime/memory.bcc calls out_of_memory, runtime/list.bcc
+##     list_index_error and range_error, and runtime/text.bcc text_index_error.
+##     fail_message is the one exit for errors whose text is built at run time
+##     (runtime/record.bcc, runtime/dynamic.bcc, runtime/text.bcc), which first
+##     rolls back any open transaction (runtime/transaction.bcc);
+##     type_error and layout_error report an Mixed value of the wrong type;
+##     codegen calls named_failure for `fail` and an unmet `require`.
+##
+## Settings / parameters:
+##     Every error job first rolls back any open transaction
+##     (runtime/transaction.bcc), except out_of_memory, which has no memory left
+##     to do it with. Messages are BCC's own;
+##     Process.exit(5) ends the process.
+##     Runtime.memory_limit(ceiling) ends a process that reached the ceiling it
+##     was given (runtime/memory.bcc): the ceiling is taken off, the ledger gets
+##     a failure line with the ceiling and the bytes held, and the process exits
+##     with code 5 after "ERROR memory limit exceeded (BCC_MEMORY_LIMIT_MB)".
+##
+## Edge cases:
+##     These jobs are entered by jumps from the middle of expression evaluation,
+##     with values still on the stack; they never return, and the platform
+##     routines realign the stack before calling Windows. The message of
+##     Runtime.fail_message is written as one line (Runtime.one_line), so a
+##     value a program put into it (a field name, a key) cannot add a line to
+##     what a failure prints.
+##
+## Known limitations:
+##     A runtime error does not say which source line it came from ("ERROR ...",
+##     never "ERROR line 3: ..."): compiled code does not track lines. `bcc
+##     trace` shows the statement that was running.
+##
+## Examples:
+##     9223372036854775807 + 1   (prints "ERROR integer overflow: native Wholes are 64-bit" and exits 5)
+
+raw mode
+
+job overflow():
+    call Runtime.tx_rollback_all()
+    call Console.error_text("ERROR integer overflow: native Wholes are 64-bit\n")
+    call Process.exit(5)
+
+job loop_limit():
+    call Runtime.tx_rollback_all()
+    call Console.error_text("ERROR loop safety limit exceeded\n")
+    call Process.exit(5)
+
+job depth_limit():
+    call Runtime.tx_rollback_all()
+    call Console.error_text("ERROR call depth limit exceeded\n")
+    call Process.exit(5)
+
+job memory_limit(ceiling: Whole):
+    # the ceiling a process was given (BCC_MEMORY_LIMIT_MB, set for bcc.exe by
+    # Driver.watch) is reached: the process ends, with the ceiling and how much
+    # it held said on its error channel and in the ledger. The ceiling is taken
+    # off first, since saying so allocates
+    held = Memory.read(Memory.heap() + 16)
+    call Memory.write(Memory.state() + 168, 0)
+    call Runtime.tx_rollback_all()
+
+    call Runtime.ledger_note("failure",
+            "the memory ceiling of " + to_phrase(ceiling) + " bytes was reached, with " + to_phrase(held) + " bytes held")
+
+    call Console.error_text("ERROR memory limit exceeded (BCC_MEMORY_LIMIT_MB)\n")
+    call Process.exit(5)
+
+job division_by_zero():
+    call Runtime.tx_rollback_all()
+    call Console.error_text("ERROR division by zero\n")
+    call Process.exit(5)
+
+job out_of_memory():
+    call Console.error_text("ERROR out of memory\n")
+    call Process.exit(5)
+
+job list_index_error():
+    call Runtime.tx_rollback_all()
+    call Console.error_text("ERROR list index out of range\n")
+    call Process.exit(5)
+
+job text_index_error():
+    call Runtime.tx_rollback_all()
+    call Console.error_text("ERROR text index out of range\n")
+    call Process.exit(5)
+
+job range_error():
+    call Runtime.tx_rollback_all()
+    call Console.error_text("ERROR counting() is limited to 10000000 values\n")
+    call Process.exit(5)
+
+job write_error(value: Whole):
+    call Console.error_write(value + 8, Memory.read(value))
+
+job fail_message(message: Whole):
+    # the program's last line: ERROR and the message, on one line whatever the
+    # message holds (Runtime.one_line)
+    call Runtime.ledger_note("failure", Memory.text(message))
+    call Runtime.tx_rollback_all()
+    call Console.error_text("ERROR ")
+    call Runtime.write_error(Memory.address(Runtime.one_line(Memory.text(message))))
+    call Console.error_text("\n")
+    call Process.exit(5)
+
+job type_error(expected: Whole, actual: Whole):
+    message = Runtime.text_concat(Memory.address("expected "), Runtime.type_name(expected))
+
+    call Runtime.fail_message(Runtime.text_concat(Runtime.text_concat(message,
+            Memory.address(", received ")), Runtime.type_name(actual)))
+
+job layout_error(expected: Whole, actual: Whole):
+    message = Runtime.text_concat(Memory.address("expected a Series of "),
+            Runtime.type_name(expected))
+
+    call Runtime.fail_message(Runtime.text_concat(Runtime.text_concat(message,
+            Memory.address(", received a Series of ")), Runtime.type_name(actual)))
+
+job named_failure(name: Whole):
+    call Runtime.ledger_note("failure", Memory.text(name))
+    call Console.error_text("FAIL ")
+    call Runtime.write_error(name)
+    call Console.error_text("\n")
+
+    provided Process.handler() != 0:
+        call Console.error_text("RECOVER ")
+        call Runtime.write_error(name)
+        call Console.error_text("\n")
+        call Process.recover(name)
+
+    call Console.text("RESULT failure\n")
+    call Process.exit(5)
+
+job raise(name: Phrase):
+    # raises the named failure `name` (a failure whose name is only known at run
+    # time, such as one caught by `attempt` and raised again after cleaning up)
+    call Runtime.named_failure(Memory.address(name))
+    give 0

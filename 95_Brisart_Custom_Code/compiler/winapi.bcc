@@ -1,0 +1,149 @@
+## Purpose:
+##     The one list of the Windows functions a compiled BCC program can reach,
+##     written in BCC: for each function, the system library that exports it,
+##     the name of the Windows.* intrinsic that calls it (if any), how many
+##     arguments the intrinsic takes, and how wide its result is. Two places
+##     need these facts: the checker, which turns `Windows.create_file(...)`
+##     into a call of CreateFileA with the right arity and result width, and the
+##     executable writer, which must import exactly the functions the program
+##     reaches, from the library that exports them. Both read this table, so a
+##     function is added in one place and cannot be known to one of them and not
+##     the other.
+##
+## Communication / relationships:
+##     compiler/intrinsics.bcc finds the rows that name an intrinsic
+##     (Intrinsics.windows_entry gives one intrinsic's record to the code
+##     generator, Intrinsics.table all of them for `bcc reference`), and
+##     compiler/pe.bcc builds Pe.catalog, the imports by library, from every row
+##     (Pe.layout writes the import tables, and Codegen.discover finds which
+##     functions the code reaches). Neither keeps a second copy. No other file
+##     names a Windows function; runtime/*.bcc and the libraries reach them only
+##     as Windows.NAME. CreatePipe, SetHandleInformation, GetConsoleOutputCP,
+##     and SetConsoleOutputCP are in the table and no code reaches them yet: a
+##     compiler that does not know an intrinsic refuses a source that uses it,
+##     and the compiler that builds a release is the seed of the one before, so
+##     the row of a function and the first use of it are two releases; they are
+##     for a program to be typed to while it runs in Studio, and for a console
+##     to be switched to UTF-8 and back. FlushFileBuffers is reached only by
+##     Runtime.write_file, which every write of a file goes through, and
+##     GetCurrentDirectoryA only by Runtime.working_folder, so an executable
+##     imports each only when it reaches it. BCC reaches the system through four
+##     libraries only: KERNEL32, USER32, and GDI32 (files, memory, processes,
+##     the clock, and the window and the drawing of the toolkit) and ADVAPI32
+##     (random bytes). It has no row for networking, and the two rows that find
+##     a window and post a message to it (FindWindowA, PostMessageA) are called
+##     from one file only, tests/gui_messages.bcc, which drives the window of
+##     its own fixture; tests/structure.bcc holds that no other file of BCC
+##     calls them, and no program that is not BCC's own can reach a Windows
+##     function at all.
+##
+## Settings / parameters:
+##     WinApi.functions() returns the rows in the order the import table lists
+##     them: library by library (KERNEL32.dll first, and in it the three
+##     functions the platform routines always need, GetStdHandle, WriteFile, and
+##     ExitProcess, before the rest).
+##     A row is [library, function, intrinsic, arguments, width] and has a sixth
+##     item, true, only when the intrinsic yields the function's address instead
+##     of calling it (the window procedure). intrinsic is the name after
+##     Windows. (absent for a function only the code generator calls,
+##     ExitProcess); arguments is how many the intrinsic takes (up to 12); width
+##     is the result's size in bits, with 0 meaning the full 64.
+##
+## Edge cases:
+##     A function name appears in exactly one row and an intrinsic name in at
+##     most one: the checker's table is a Card keyed by intrinsic name, so a
+##     repeat would hide the earlier row.
+##     tests/compiler.bcc checks both, that every row is well formed, and that
+##     the checker and the executable writer agree with the table. The order of
+##     the rows is the order of the import table, so reordering them changes the
+##     bytes of every executable (never what it does).
+##
+## Known limitations:
+##     Functions are imported by name, never by ordinal, and all are the ANSI
+##     (A) forms where Windows has two. No delay-loading and no forwarders: a
+##     function Windows does not export under that name from that library stops
+##     the program at load.
+##
+## Examples:
+##     WinApi.functions()[4]     -> ["KERNEL32.dll", "CreateFileA", "create_file", 7, 0]
+##     Intrinsics.windows_entry("create_file")   -> {"arguments": 7, "value": true, "effect": "windows.call", "kernel": "CreateFileA", "width": 0}
+##     Pe.catalog()["GDI32.dll"][0]           -> "SetDIBitsToDevice"
+
+library WinApi:
+    job functions():
+        give [
+            ["KERNEL32.dll", "GetStdHandle", "std_handle", 1, 0],
+            ["KERNEL32.dll", "WriteFile", "write_file", 5, 32],
+            ["KERNEL32.dll", "ExitProcess", absent, 0, 0],
+            ["KERNEL32.dll", "GetCommandLineA", "command_line", 0, 0],
+            ["KERNEL32.dll", "CreateFileA", "create_file", 7, 0],
+            ["KERNEL32.dll", "ReadFile", "read_file", 5, 32],
+            ["KERNEL32.dll", "GetFileSizeEx", "file_size", 2, 32],
+            ["KERNEL32.dll", "CloseHandle", "close", 1, 32],
+            ["KERNEL32.dll", "VirtualAlloc", "virtual_alloc", 4, 0],
+            ["KERNEL32.dll", "CreateDirectoryA", "create_directory", 2, 32],
+            ["KERNEL32.dll", "DeleteFileA", "delete_file", 1, 32],
+            ["KERNEL32.dll", "RemoveDirectoryA", "remove_directory", 1, 32],
+            ["KERNEL32.dll", "CopyFileA", "copy_file", 3, 32],
+            ["KERNEL32.dll", "MoveFileExA", "move_file", 3, 32],
+            ["KERNEL32.dll", "GetFileAttributesA", "file_attributes", 1, 32],
+            ["KERNEL32.dll", "FindFirstFileA", "find_first", 2, 0],
+            ["KERNEL32.dll", "FindNextFileA", "find_next", 2, 32],
+            ["KERNEL32.dll", "FindClose", "find_close", 1, 32],
+            ["KERNEL32.dll", "CreateProcessA", "create_process", 10, 32],
+            ["KERNEL32.dll", "WaitForSingleObject", "wait", 2, 32],
+            ["KERNEL32.dll", "GetExitCodeProcess", "exit_code", 2, 32],
+            ["KERNEL32.dll", "GetModuleFileNameA", "module_path", 3, 32],
+            ["KERNEL32.dll", "GetSystemTimeAsFileTime", "system_time", 1, 32],
+            ["KERNEL32.dll", "GetModuleHandleA", "module_handle", 1, 0],
+            ["KERNEL32.dll", "GetEnvironmentVariableA", "get_environment", 3, 32],
+            ["KERNEL32.dll", "SetEnvironmentVariableA", "set_environment", 2, 32],
+            ["KERNEL32.dll", "Sleep", "sleep", 1, 32],
+            ["KERNEL32.dll", "GetTickCount64", "tick_count", 0, 0],
+            ["KERNEL32.dll", "TerminateProcess", "terminate_process", 2, 32],
+            ["KERNEL32.dll", "GlobalAlloc", "global_alloc", 2, 0],
+            ["KERNEL32.dll", "GlobalLock", "global_lock", 1, 0],
+            ["KERNEL32.dll", "GlobalUnlock", "global_unlock", 1, 32],
+            ["KERNEL32.dll", "GetLastError", "last_error", 0, 32],
+            ["KERNEL32.dll", "FlushFileBuffers", "flush_file", 1, 32],
+            ["KERNEL32.dll", "GetCurrentDirectoryA", "current_folder", 2, 32],
+            ["KERNEL32.dll", "CreatePipe", "create_pipe", 4, 32],
+            ["KERNEL32.dll", "SetHandleInformation", "handle_flags", 3, 32],
+            ["KERNEL32.dll", "GetConsoleOutputCP", "console_code_page", 0, 32],
+            ["KERNEL32.dll", "SetConsoleOutputCP", "set_console_code_page", 1, 32],
+            ["USER32.dll", "RegisterClassA", "register_class", 1, 32],
+            ["USER32.dll", "CreateWindowExA", "create_window", 12, 0],
+            ["USER32.dll", "ShowWindow", "show_window", 2, 32],
+            ["USER32.dll", "PeekMessageA", "peek_message", 5, 32],
+            ["USER32.dll", "TranslateMessage", "translate_message", 1, 32],
+            ["USER32.dll", "DispatchMessageA", "dispatch_message", 1, 0],
+            ["USER32.dll", "IsWindow", "is_window", 1, 32],
+            ["USER32.dll", "GetClientRect", "client_rect", 2, 32],
+            ["USER32.dll", "GetDC", "get_dc", 1, 0],
+            ["USER32.dll", "ReleaseDC", "release_dc", 2, 32],
+            ["USER32.dll", "DestroyWindow", "destroy_window", 1, 32],
+            ["USER32.dll", "SetWindowTextA", "set_window_text", 2, 32],
+            ["USER32.dll", "DefWindowProcA", "def_window_proc", 0, 0, yes],
+            ["USER32.dll", "LoadCursorA", "load_cursor", 2, 0],
+            ["USER32.dll", "GetKeyState", "key_state", 1, 16],
+            ["USER32.dll", "AdjustWindowRect", "adjust_window_rect", 3, 32],
+            ["USER32.dll", "OpenClipboard", "open_clipboard", 1, 32],
+            ["USER32.dll", "CloseClipboard", "close_clipboard", 0, 32],
+            ["USER32.dll", "EmptyClipboard", "empty_clipboard", 0, 32],
+            ["USER32.dll", "GetClipboardData", "get_clipboard", 1, 0],
+            ["USER32.dll", "SetClipboardData", "set_clipboard", 2, 0],
+            ["USER32.dll", "MsgWaitForMultipleObjects", "wait_input", 5, 32],
+            ["USER32.dll", "FindWindowA", "find_window", 2, 0],
+            ["USER32.dll", "PostMessageA", "post_message", 4, 32],
+            ["USER32.dll", "SetCapture", "set_capture", 1, 0],
+            ["USER32.dll", "SetClassLongPtrA", "set_class_pointer", 3, 0],
+            ["USER32.dll", "ReleaseCapture", "release_capture", 0, 32],
+            ["USER32.dll", "SetProcessDpiAwarenessContext", "set_dpi_awareness", 1, 32],
+            ["USER32.dll", "GetDpiForWindow", "dpi_for_window", 1, 32],
+            ["USER32.dll", "GetDpiForSystem", "dpi_for_system", 0, 32],
+            ["USER32.dll", "SetWindowPos", "set_window_pos", 7, 32],
+            ["USER32.dll", "IsZoomed", "is_zoomed", 1, 32],
+            ["USER32.dll", "GetSystemMetrics", "system_metric", 1, 32],
+            ["GDI32.dll", "SetDIBitsToDevice", "draw_bits", 12, 32],
+            ["ADVAPI32.dll", "SystemFunction036", "random_bytes", 2, 8]
+        ]

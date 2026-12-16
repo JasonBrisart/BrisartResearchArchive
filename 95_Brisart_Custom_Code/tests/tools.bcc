@@ -1,0 +1,916 @@
+## Purpose:
+##     Tests, written in BCC, for the small tools that have no test file of
+##     their own: `bcc fmt` (Format.canonical, the one canonical layout of a
+##     file), the lines `bcc types` and `bcc explain` print for a job
+##     (Inspect.shape, Inspect.listing, Inspect.variables), `bcc help`
+##     (Reference: every topic has a name, a syntax, and a summary, no two share
+##     a name, every command is written as `bcc` and its arguments, and the
+##     commands the help documents are exactly the commands cli.bcc dispatches),
+##     what BCC's tools do with documents (tools/documents.bcc: the colours of a
+##     line for Studio, the jobs, commands, and files a document names in
+##     backticks, and a source file written as a document of itself), and the
+##     report bcc verify writes, failures first. The help test keeps the help
+##     and the dispatcher from drifting apart: a command that is dispatched and
+##     not documented, or documented and not dispatched, fails it. A second such
+##     test keeps the `studio-keys` guide from drifting away from BCC Studio:
+##     every shortcut tools/studio.bcc registers is named in the guide, the
+##     Studio command's summary stays one short line, and the guides are listed
+##     last. The document format itself is tested in tests/bccdoc.bcc. And that
+##     bcc record refuses an expectation that would be written into the audit
+##     trail before anything is built or run.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\tools.bcc
+##     build\tools-tests.exe`; `bcc verify` does that for every tests\*.bcc file
+##     and runs the result. It is a raw-mode test because the tools it imports
+##     are (they reach the runtime). It calls the pure jobs of tools/format.bcc,
+##     tools/inspect.bcc, and tools/reference.bcc; Format.run, Inspect.types,
+##     Inspect.audit, Inspect.explain, Inspect.why, and Reference.help read and
+##     write files and print, and are tested by the recorded command tests in
+##     tests/commands.
+##     The files it reads are cli.bcc and tools/studio.bcc, as text, from the
+##     BCC folder (where `bcc verify` runs the tests).
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     by_lines (what Format.canonical splits with) ends a line at a line feed,
+##     a carriage return, or both together, and a final line break does not add
+##     an empty line, so "a\r\n" and "a\n" and "a\r" are each the one line a.
+##     The command names are found in cli.bcc by their two spellings there,
+##     `command == "NAME"` and `command among ["A", "B"]`. The exit code a
+##     recorded command expects: a number, or -1 for a file that holds anything
+##     else. A comment row with a tab after its ## signs is wrapped with the tab
+##     kept and formats to itself.
+##
+## Known limitations:
+##     The cli.bcc check reads the dispatcher's text, so a command compared some
+##     other way would be missed in one direction (a documented command that is
+##     never named in cli.bcc is still caught). It does not run any command; the
+##     recorded command tests do. Inspect.variables is tested on a job written
+##     by hand, not on the output of the checker.
+##
+## Examples:
+##     bcc.exe test tests\tools.bcc build\tools-tests.exe
+
+raw mode
+needs "../tools/format.bcc"
+needs "../tools/documents.bcc"
+needs "../tools/inspect.bcc"
+needs "../tools/reference.bcc"
+needs "../tools/verify.bcc"
+needs "../version.bcc"
+
+library Tools:
+    job dispatched(source: Phrase):
+        # every command name cli.bcc compares `command` with, written command ==
+        # "NAME" or in a list, command among ["A", "B"]
+        found = []
+
+        walk position, part through cut_at(source, "command == \""):
+            provided position >= 1:
+                name = cut_at(part, "\"")[0]
+
+                provided lacking (name among found):
+                    add name to found
+
+        walk position, part through cut_at(source, "command among ["):
+            provided position >= 1:
+                walk slot, word through cut_at(cut_at(part, "]")[0], "\""):
+                    provided slot % 2 == 1 also lacking (word among found):
+                        add word to found
+
+        give found
+
+test "bcc fmt writes the one canonical layout":
+    claim Format.canonical("") == "" as an_empty_file_stays_empty
+
+    claim (Format.canonical("a  \n") == "a\n"
+            also Format.canonical("a\t \nb\n") == "a\nb\n") as trailing_spaces_and_tabs_go
+
+    claim (Format.canonical("a\r\nb\r\n") == "a\nb\n"
+            also Format.canonical("a\rb") == "a\nb\n") as every_line_ending_becomes_a_line_feed
+
+    claim Format.canonical("a") == "a\n" as a_final_line_break_is_added
+    claim Format.canonical("a\n\n\n") == "a\n" as blank_lines_at_the_end_go
+
+    claim (Format.canonical("a\n\nb") == "a\nb\n"
+    ) as a_blank_line_between_two_statements_of_one_row_goes
+
+    claim (Format.canonical("   \n\t\n") == ""
+            also Format.canonical("\n") == "") as a_file_of_blank_lines_is_empty
+
+    claim Format.canonical("    x = 1  ") == "    x = 1\n" as indentation_is_the_authors
+
+    claim (Format.canonical("show \"a  \"  \n") == "show \"a  \"\n"
+    ) as only_the_end_of_a_line_is_trimmed_never_a_text
+
+    claim Format.canonical("a\nb\n") == "a\nb\n" as a_canonical_file_is_unchanged
+
+    claim (Format.right_trim("a \t ") == "a"
+            also Format.right_trim("   ") == ""
+            also Format.right_trim("") == ""
+            also Format.right_trim("a b") == "a b") as right_trim_takes_spaces_and_tabs_from_the_end
+
+    samples = ["", "a", "a  \n\n", "  x \t\r\n\r\ny\n\n\n", "\n", "z\r", "q\n  \n",
+            "one\r\ntwo  \r\n\r\n"]
+
+    unstable = []
+
+    walk sample through samples:
+        once = Format.canonical(sample)
+
+        provided Format.canonical(once) != once:
+            add sample to unstable
+
+    claim unstable == [] as formatting_twice_changes_nothing
+
+test "bcc fmt wraps a comment at a space, breaks code after a comma inside a bracket, and puts a hand-broken sentence back together":
+    claim Format.wrap_comment("# aaa bbb ccc ddd eee fff", 14) == ["# aaa bbb ccc",
+            "# ddd eee fff"] as a_comment_is_filled_into_rows_that_fit_each_with_its_prefix
+
+    claim Format.wrap_comment("        # aaa bbb ccc ddd eee fff", 22) == ["        # aaa bbb ccc",
+            "        # ddd eee fff"] as and_the_indent_of_the_comment_is_kept
+
+    claim (Format.wrap_comment("##     aaa bbb ccc ddd", 14) == ["##     aaa bbb", "##     ccc ddd"]
+    ) as a_documentation_comment_keeps_its_five_spaces
+
+    claim (Format.wrap_comment("# short", 14) == ["# short"]
+            also Format.wrap_comment("code(x)", 3) == ["code(x)"]
+    ) as a_comment_that_fits_and_a_line_that_is_not_a_comment_are_returned_as_they_are
+
+    claim (Format.wrap_comment("# a  b c d e f g h", 8) == ["# a  b c d e f g h"]
+    ) as a_comment_with_aligned_columns_two_spaces_in_a_row_is_left_alone
+
+    claim (Format.wrap_comment("# abcdefghijklmnopqrstuvwxyz",
+            10) == ["# abcdefghijklmnopqrstuvwxyz"]
+            also Format.wrap_comment("#", 0) == ["#"]
+    ) as and_so_is_one_with_no_space_to_wrap_at_and_one_with_no_words
+
+    claim Format.wrap_comment("# aaa bbbbbbbbbbbbbbbbbbbbbbbb ccc", 12) == ["# aaa",
+            "# bbbbbbbbbbbbbbbbbbbbbbbb",
+            "# ccc"] as a_word_longer_than_the_width_has_a_row_to_itself
+
+    claim (Format.comment_prefix("    #   x") == "    #   "
+            also Format.comment_prefix("##     x") == "##     "
+            also Format.comment_prefix("x # y") == ""
+            also Format.comment_prefix("") == ""
+            also Format.comment_prefix("   ") == ""
+    ) as the_prefix_of_a_comment_is_its_spaces_its_signs_and_the_spaces_after_them
+
+    claim (Format.indent_of("    x") == 4
+            also Format.indent_of("x") == 0
+            also Format.indent_of("   ") == 3
+            also Format.indent_of("") == 0) as the_indent_of_a_line_is_the_spaces_it_begins_with
+
+    claim Format.reflow_code("    give [1, 2, 3, 4, 5, 6, 7, 8]", 0,
+            24) == ["    give [1, 2, 3, 4, 5,",
+            "            6, 7, 8]"] as code_is_broken_after_a_comma_inside_a_bracket_and_the_next_rows_are_eight_spaces_further_in
+
+    claim Format.reflow_code("    give [[1, 2], [3, 4], [5, 6]]", 0, 24) == ["    give [[1, 2],",
+            "            [3, 4],",
+            "            [5, 6]]"] as the_commas_of_the_outer_bracket_are_used_before_the_ones_inside_it
+
+    claim Format.reflow_code("    give [\"a, b\", \"c, d\", \"e, f\"]", 0,
+            18) == ["    give [\"a, b\",", "            \"c, d\",",
+            "            \"e, f\"]"] as a_comma_inside_a_Phrase_is_never_where_a_line_is_broken
+
+    claim Format.reflow_code("    give [1, 2, 3, 4]  # note", 0, 16) == ["    give [1, 2,",
+            "            3,",
+            "            4]  # note"] as a_trailing_comment_stays_with_the_last_row
+
+    claim Format.reflow_code("        1, 2, 3, 4, 5, 6]", 1, 14) == ["        1, 2,",
+            "        3, 4,",
+            "        5, 6]"] as a_row_that_continues_a_statement_keeps_its_own_indent
+
+    claim (Format.reflow_code("    give [1, 2]", 0, 100) == ["    give [1, 2]"]
+            also Format.reflow_code("    give a also b also c also d", 0,
+                    10) == ["    give a also b also c also d"]
+            also Format.reflow_code("    give 1, 2, 3, 4", 0, 8) == ["    give 1, 2, 3, 4"]
+    ) as a_line_that_fits_or_has_no_comma_inside_a_bracket_is_left_as_it_is
+
+    claim Format.reflow_code("    give [1, 2]  # a long trailing comment that makes the line longer",
+            0,
+            20) == ["    give [1, 2]  # a long trailing comment that makes the line longer"] as and_a_line_whose_code_fits_and_only_whose_comment_is_long_is_too
+
+    claim Format.scan_cuts("f(a, [b, c], \"x, y\")  # z, w", 0) == {"cuts": [[4, 1], [8, 2], [12,
+            1]],
+            "end": 22} as the_cuts_of_a_line_are_the_places_after_commas_in_brackets_outside_Phrases_and_comments
+
+    claim (Format.scan_cuts("a, b", 0) == {"cuts": [], "end": 4}
+            also Format.scan_cuts("a, b", 1) == {"cuts": [[2, 1]], "end": 4}
+            also Format.scan_cuts("\"a\\\", b\", c)", 1) == {"cuts": [[9, 1]], "end": 12}
+    ) as a_comma_at_depth_zero_is_not_a_cut_a_line_that_begins_inside_a_bracket_counts_it_and_an_escaped_quote_does_not_end_a_Phrase
+
+    words = []
+
+    walk number through counting(0, 40):
+        add "word" + to_phrase(number) to words
+
+    long_comment = "##     " + stitch(words, " ")
+    wrapped = Format.wrap_comment(long_comment, 100)
+    longest = 0
+    prefixed = yes
+    rejoined = []
+
+    walk row through wrapped:
+        provided measure(row) > longest:
+            longest = measure(row)
+
+        provided lacking begins_with(row, "##     "):
+            prefixed = no
+
+        add excerpt(row, 7, measure(row)) to rejoined
+
+    claim (measure(wrapped) == 3
+            also longest <= 100
+            also prefixed
+            also stitch(rejoined, " ") == stitch(words, " ")
+    ) as a_long_comment_becomes_rows_of_at_most_100_columns_with_the_same_words_in_the_same_order
+
+    statement = "    give [" + stitch(words, ", ") + "]"
+    broken = Format.reflow_code(statement, 0, 100)
+    longest_code = 0
+    joined = []
+
+    walk row through broken:
+        provided measure(row) > longest_code:
+            longest_code = measure(row)
+
+        add clear_edges(row) to joined
+
+    claim (measure(broken) > 1
+            also longest_code <= 100
+            also stitch(joined, " ") == clear_edges(statement)
+    ) as a_long_statement_becomes_rows_of_at_most_100_columns_that_the_compiler_joins_back_into_the_same_statement
+
+test "bcc fmt puts a sentence that was broken by hand back together, keeps paragraphs, tables, and examples, and leaves a tidy file alone":
+    words = []
+
+    walk number through counting(0, 40):
+        add "word" + to_phrase(number) to words
+
+    statement = "    give [" + stitch(words, ", ") + "]"
+    one = copies("aaaa ", 25)
+    text = "# " + one + "\n# bbbb cccc.\n# new paragraph here.\n"
+    rows = by_lines(Format.canonical(text))
+
+    claim (measure(rows) == 3
+            also rows[0] == "# " + clear_edges(copies("aaaa ", 15))
+            also rows[1] == "# " + copies("aaaa ", 10) + "bbbb cccc."
+            also rows[2] == "# new paragraph here."
+    ) as a_row_that_does_not_end_a_sentence_is_continued_by_the_next_and_the_paragraph_is_filled_again_while_a_row_that_does_starts_a_new_one
+
+    tidy = "# one two three four five.\n# six seven eight nine ten eleven.\n# twelve.\n# next paragraph starts here.\n"
+
+    claim (Format.canonical(tidy) == tidy
+    ) as a_run_of_comment_rows_that_each_end_a_sentence_is_left_exactly_as_it_is
+
+    claim (Format.canonical("# one two\n# three four\n") == "# one two three four\n"
+            also Format.canonical("    # one two\n    # three four.\n    # five\n") == "    # one two three four.\n    # five\n"
+    ) as a_comment_whose_rows_were_broken_early_is_filled_again_up_to_the_end_of_its_sentence
+
+    filled = "# " + copies("word ", 14) + "word\n# " + copies("word ", 5) + "word.\n"
+    claim Format.canonical(filled) == filled as and_rows_filled_to_the_width_are_left_as_they_are
+
+    claim (Format.needs_fill(["# one two", "# three"], 0, 2, "# ", 100) == yes
+    ) as a_row_with_room_for_the_next_rows_first_word_needs_filling
+
+    claim (Format.needs_fill(["# one two.", "# three"], 0, 2, "# ", 100) == no
+    ) as and_a_row_that_ends_a_sentence_does_not
+
+    table = "##     name  " + copies("x", 100) + "\n##     other row\n"
+    claim Format.canonical(table) == table as rows_with_aligned_columns_are_not_joined_or_wrapped
+    examples = "## Examples:\n##     " + copies("a ", 60) + "\n##     bcc.exe two\n"
+    parts = by_lines(Format.canonical(examples))
+
+    claim (parts[measure(parts) - 1] == "##     bcc.exe two"
+            also measure(parts) == 4
+    ) as the_Examples_section_is_never_joined_so_two_commands_stay_two_rows
+
+    claim by_lines(Format.canonical("## Purpose:\n##     " + copies("w ",
+            60) + "\n##\n## Edge cases:\n##     short.\n"))[measure(by_lines(Format.canonical("## Purpose:\n##     " + copies("w ",
+            60) + "\n##\n## Edge cases:\n##     short.\n"))) - 1] == "##     short." as a_heading_and_the_row_of_another_section_are_not_joined_to_a_paragraph
+
+    claim (Format.canonical("a\n\n\n\nb\n") == "a\nb\n"
+            also Format.canonical("a\n   \n\t\nb\n") == "a\nb\n") as and_so_do_several
+
+    code_text = "job start():\n" + statement + "\n    give 1\n"
+    once = Format.canonical(code_text)
+
+    claim (Format.canonical(once) == once
+            also holds(once, "\n    give 1\n")
+    ) as formatting_a_file_with_a_broken_statement_twice_changes_nothing
+
+    samples = [text, tidy, table, examples, code_text, "# " + one + "\n",
+            "x = [1,\n    2,\n    3]\n", "    y = (\"a, b\", \"c\")  # " + one + "\n"]
+
+    unstable = []
+
+    walk sample through samples:
+        first = Format.canonical(sample)
+
+        provided Format.canonical(first) != first:
+            add sample to unstable
+
+    claim unstable == [] as every_sample_is_stable_under_a_second_pass
+    claim Format.width() == 100 as the_width_is_100_columns
+    claim Format.comment_width() == 80 as and_a_comment_is_filled_to_80
+
+    claim (Format.long_lines("a\n" + copies("x", 101) + "\nb\n" + copies("y",
+            100) + "\n" + copies("z", 150), 100) == [2, 5]
+            also Format.long_lines("", 100) == []
+            also Format.long_lines("short\n", 100) == []
+    ) as the_lines_still_over_the_width_are_numbered_from_one
+
+test "an editor colours a document by what carries meaning, and leaves the words of a paragraph plain":
+    claim (Documents.runs("note a `x y` b") == [[0, 4, 1], [7, 12, 3]]
+    ) as the_word_that_begins_a_row_and_a_name_in_backticks
+
+    claim (Documents.runs("item Name :: what it does") == [[0, 4, 1], [10, 12, 1]]
+    ) as and_the_colons_that_part_an_items_name_from_what_it_does
+
+    claim (Documents.runs("item `a :: b` :: c") == [[0, 4, 1], [5, 13, 3], [14, 16, 1]]
+    ) as colons_inside_backticks_are_not_the_separator
+
+    claim Documents.runs("item a :: b :: c") == [[0, 4, 1], [7, 9, 1]] as and_only_the_first_pair_is
+    claim Documents.runs("note a :: b") == [[0, 4, 1]] as the_colons_are_only_coloured_in_an_item
+
+    claim (Documents.runs("    continuation `cmd` here") == [[17, 22, 3]]
+    ) as a_continuation_has_only_its_backticks
+
+    claim (Documents.runs("    note a `x`") == [[11, 14, 3]]
+    ) as a_continuation_that_begins_with_a_word_is_not_a_row
+
+    claim (Documents.runs("code seed\\bcc.exe verify") == [[0, 4, 1], [5, 24, 3]]
+    ) as the_text_of_a_code_row_is_one_piece
+
+    claim Documents.runs("code") == [[0, 4, 1]] as a_code_row_with_no_text_is_only_its_word
+
+    claim (Documents.runs("release 1.130.0 headline") == [[0, 7, 1], [8, 15, 4]]
+    ) as a_release_has_its_version_in_the_colour_of_a_number
+
+    claim (Documents.runs("  item nested `x`") == [[2, 6, 1], [14, 17, 3]]
+    ) as a_nested_row_is_coloured_from_where_it_begins
+
+    claim (Documents.runs("plain prose give also to from") == []
+    ) as a_line_that_begins_with_no_word_of_the_format_is_plain
+
+    claim (Documents.runs("note give also provided to") == [[0, 4, 1]]
+    ) as and_the_words_of_the_language_in_a_paragraph_are_not_coloured
+
+    claim Documents.runs("note `open") == [[0, 4, 1]] as a_backtick_never_closed_colours_nothing
+    claim Documents.runs("") == [] also Documents.runs("   ") == [] as a_blank_line_has_nothing
+
+test "bcc reference builds the rows of a part for the same layout":
+    claim Reference.section("Verbs", [{"syntax": "a b", "summary": "does it"}]) == ["part Verbs",
+            "item a b :: does it"] as a_part_is_its_heading_and_an_item_for_each_topic
+
+    claim (Reference.section("Empty", []) == ["part Empty"]
+    ) as a_part_with_no_topic_is_only_its_heading
+
+test "bcc fmt sets a note two spaces off the code it follows, and puts a space after the # of a note":
+    claim (Format.spaced_comment("#note") == "# note"
+            also Format.spaced_comment("    #note") == "    # note"
+            also Format.spaced_comment("# note") == "# note"
+            also Format.spaced_comment("##note") == "##note"
+            also Format.spaced_comment("#") == "#"
+            also Format.spaced_comment("x = 1") == "x = 1"
+    ) as a_note_on_its_own_line_gets_a_space_after_its_hash_and_a_line_of_double_hash_is_left_alone
+
+    claim (Format.spaced_note("#note") == "# note"
+            also Format.spaced_note("# note") == "# note"
+            also Format.spaced_note("#") == "#"
+            also Format.spaced_note("## note") == "## note"
+    ) as a_note_after_code_gets_the_same_space
+
+    claim (Format.noted_line("x = 1 # note", 0) == "x = 1  # note"
+            also Format.noted_line("x = 1   #note", 0) == "x = 1  # note"
+            also Format.noted_line("x = 1  # note", 0) == "x = 1  # note"
+    ) as code_with_a_note_has_two_spaces_before_it_and_one_after_the_hash
+
+    claim (Format.noted_line("x = \"# not a note\"", 0) == "x = \"# not a note\""
+            also Format.noted_line("    y = 2", 0) == "    y = 2"
+            also Format.noted_line("# only a note", 0) == "# only a note"
+    ) as a_hash_in_a_phrase_a_line_with_no_note_and_a_line_of_only_a_note_are_left_as_they_are
+
+    claim Format.canonical("x = 1 # a\n#b\n    y = 2   #c\n") == "x = 1  # a\n# b\n    y = 2  # c\n" as in_a_file
+
+test "bcc fmt finds the words that join the parts of a condition, and reads a statement that was broken over lines":
+    claim (Format.condition_head("claim x as y") == "claim "
+            also Format.condition_head("provided x:") == "provided "
+            also Format.condition_head("otherwise provided x:") == "otherwise provided "
+            also Format.condition_head("during x:") == "during "
+            also Format.condition_head("barring x:") == "barring "
+            also Format.condition_head("otherwise barring x:") == "otherwise barring "
+            also Format.condition_head("awaiting x:") == "awaiting "
+            also Format.condition_head("give x") == ""
+            also Format.condition_head("give x provided y") == ""
+            also Format.condition_head("providedx") == ""
+    ) as only_claim_provided_barring_during_and_awaiting_are_conditions_and_a_guard_is_not
+
+    claim Format.marks("x also y alternatively z as w") == [[2, "also"], [9, "alternatively"],
+            [25, "as"]] as the_places_of_also_alternatively_and_as
+
+    claim (Format.marks("f(a also b) also \"x also y\" also c") == [[12, "also"], [28, "also"]]
+    ) as none_inside_brackets_or_a_Phrase
+
+    claim Format.marks("alsoable also x") == [[9, "also"]] as and_only_whole_words
+
+    claim (Format.strip_parens("(a also b)") == "a also b"
+            also Format.strip_parens("(a) also (b)") == "(a) also (b)"
+            also Format.strip_parens("a") == "a"
+            also Format.strip_parens("(\"(\")") == "\"(\""
+            also Format.strip_parens("(f(x))") == "f(x)"
+    ) as one_pair_of_brackets_that_holds_all_of_it_is_taken_off_and_nothing_else
+
+    claim (Format.join_rows(["foo(", "a,", "b)"]) == "foo(a, b)"
+            also Format.join_rows(["x = 1", "+ 2"]) == "x = 1 + 2"
+            also Format.join_rows(["f(a", ")"]) == "f(a)"
+            also Format.join_rows(["a", "", "b"]) == "a b"
+    ) as the_rows_of_a_statement_are_joined_with_one_space_and_none_just_inside_a_bracket
+
+test "bcc fmt sets a long condition out one part to a row":
+    claim (Format.condition_rows(4, "provided a also b:", "", 100) == ["    provided a also b:"]
+    ) as a_condition_that_fits_is_one_row
+
+    claim (Format.condition_rows(4, "provided a:", "# why", 100) == ["    provided a:  # why"]
+    ) as with_its_note
+
+    claim Format.condition_rows(4, "claim (a also b) as ok", "",
+            100) == ["    claim a also b as ok"] as and_brackets_around_all_of_it_are_not_kept_when_it_fits
+
+    long = "provided aaaaaaaaaa == 1 also bbbbbbbbbb == 2 also cccccccccc == 3:"
+
+    claim Format.condition_rows(0, long, "", 40) == ["provided (aaaaaaaaaa == 1",
+            "        also bbbbbbbbbb == 2",
+            "        also cccccccccc == 3):"] as a_long_condition_is_in_brackets_with_each_part_after_the_first_beginning_with_the_word_that_joins_it
+
+    claim Format.condition_rows(0,
+            "provided aaaaaaaaaa == 1 also bbbbbbbbbb == 2 alternatively cccccccccc == 3:", "",
+            60) == ["provided (aaaaaaaaaa == 1 also bbbbbbbbbb == 2",
+            "        alternatively cccccccccc == 3):"] as alternatively_is_broken_at_before_also_since_also_holds_tighter
+
+    claim Format.condition_rows(4, long, "# why", 40) == ["    provided (aaaaaaaaaa == 1",
+            "            also bbbbbbbbbb == 2",
+            "            also cccccccccc == 3):  # why"] as an_indented_statement_keeps_its_indent_and_its_note_goes_after_the_last_part
+
+    claim Format.condition_rows(0, "claim aaaaaaaaaa == 1 also bbbbbbbbbb == 2 as ok", "",
+            40) == ["claim (aaaaaaaaaa == 1",
+            "        also bbbbbbbbbb == 2) as ok"] as a_claim_has_its_label_after_the_closing_bracket
+
+    claim Format.condition_rows(0,
+            "claim aaaaaaaaaa == 1 also bbbbbbbbbb == 2 as a_very_long_label_name_that_does_not_fit",
+            "", 40) == ["claim (aaaaaaaaaa == 1", "        also bbbbbbbbbb == 2",
+            ") as a_very_long_label_name_that_does_not_fit"] as and_on_a_row_of_its_own_when_it_would_not_fit
+
+    claim Format.condition_rows(0,
+            "claim Foo.bar(a, b) == 1 as a_label_long_enough_to_overflow_forty", "",
+            40) == ["claim (Foo.bar(a, b) == 1",
+            ") as a_label_long_enough_to_overflow_forty"] as a_claim_with_nothing_to_break_at_keeps_its_condition_whole_and_the_label_on_the_next_row
+
+    claim (Format.condition_rows(0, "provided Foo.bar(aaaa, bbbb, cccc, dddd) == 1:", "", 30) == []
+            also Format.condition_rows(0, "give a also b", "", 5) == []
+            also Format.condition_rows(0, "claim a also b", "", 5) == []
+            also Format.condition_rows(0, "provided a also b", "", 5) == []
+    ) as a_statement_with_nothing_to_break_at_that_is_not_a_condition_has_no_label_or_has_no_colon_is_left_to_the_other_rules
+
+    claim Format.condition_rows(0,
+            "provided (aaaaaaaaaa == 1 also bbbbbbbbbb == 2 also cccccccccc == 3):", "",
+            40) == ["provided (aaaaaaaaaa == 1", "        also bbbbbbbbbb == 2",
+            "        also cccccccccc == 3):"] as a_condition_already_in_brackets_is_not_put_in_two_pairs
+
+    set = Format.canonical("job f():\n    claim Scene.pixel(ctx, 2, 2) == 16777215 also Scene.pixel(ctx, 3, 2) == 0 also Scene.pixel(ctx, 7, 2) == 0 as the_label\n")
+    claim set == "job f():\n    claim (Scene.pixel(ctx, 2, 2) == 16777215\n            also Scene.pixel(ctx, 3, 2) == 0\n            also Scene.pixel(ctx, 7, 2) == 0) as the_label\n" as in_a_file
+    claim Format.canonical(set) == set as and_a_second_pass_changes_nothing
+    broken = Format.canonical("job f():\n    claim Scene.pixel(ctx,\n            2, 2) == 1 also b == 2 as the_label_that_is_long_enough_to_make_the_row_too_long_for_a_row_of_a_hundred_columns_yes\n")
+
+    claim holds(broken,
+            "claim (Scene.pixel(ctx, 2, 2) == 1\n            also b == 2\n    ) as the_label") as a_condition_that_was_broken_somewhere_else_is_set_out_again
+
+test "bcc fmt reads the rows of a condition from every line it is written over":
+    claim Format.gather(["    claim (a", "            also b) as ok", "    give 1"], 0,
+            100) == {"stop": 1,
+            "rows": ["    claim a also b as ok"]} as the_rows_and_the_line_it_ends_on
+
+    claim Format.gather(["    provided (a", "            also b):  #why"], 0, 100) == {"stop": 1,
+            "rows": ["    provided a also b:  # why"]} as a_note_after_the_last_row_is_kept_and_spaced
+
+    claim (Format.gather(["claim (a  # why", "also b) as ok"], 0, 100) == absent
+            also Format.gather(["claim (a", "also b"], 0, 100) == absent
+            also Format.gather(["give 1"], 0, 100) == absent
+            also Format.gather(["provided a"], 0, 100) == absent
+    ) as a_note_in_the_middle_a_statement_that_is_never_closed_a_statement_that_is_not_a_condition_and_one_with_no_colon_are_left_alone
+
+    claim (Format.gather(["provided a:"], 0, 100) == {"stop": 0, "rows": ["provided a:"]}
+    ) as a_one_row_condition_is_its_own_statement
+
+test "bcc fmt spaces every file by rule: blocks and notes begin paragraphs, statements of one row run together, and the author's other blank rows go":
+    big = "job f():\n    x = 1\n    provided x:\n        a = 1\n        b = 2\n        c = 3\n        d = 4\n    y = 2\n"
+    claim Format.canonical(big) == "job f():\n    x = 1\n\n    provided x:\n        a = 1\n        b = 2\n        c = 3\n        d = 4\n\n    y = 2\n" as a_block_of_five_rows_has_a_blank_row_above_and_below
+    small = "job f():\n    x = 1\n    provided x:\n        a = 1\n    y = 2\n"
+
+    claim (Format.canonical(small) == "job f():\n    x = 1\n\n    provided x:\n        a = 1\n\n    y = 2\n"
+    ) as and_so_has_a_block_of_two
+
+    claim Format.canonical("library L:\n    job a():\n        give 1\n    job b():\n        give 2\n") == "library L:\n    job a():\n        give 1\n\n    job b():\n        give 2\n" as jobs_are_always_apart
+
+    claim (Format.canonical("job f():\n\n    give 1\n") == "job f():\n    give 1\n"
+    ) as no_blank_row_comes_straight_after_the_row_that_begins_a_block
+
+    claim Format.canonical("job f():\n    provided x:\n        a = 1\n\n    otherwise:\n        a = 2\n") == "job f():\n    provided x:\n        a = 1\n    otherwise:\n        a = 2\n" as nor_before_otherwise_which_belongs_to_the_block_above
+    chain = "job f():\n    x = 1\n    provided x:\n        a = 1\n        b = 1\n    otherwise:\n        a = 2\n        b = 2\n    y = 3\n"
+    claim Format.canonical(chain) == "job f():\n    x = 1\n\n    provided x:\n        a = 1\n        b = 1\n    otherwise:\n        a = 2\n        b = 2\n\n    y = 3\n" as a_provided_with_its_otherwise_rows_is_one_block_of_six_rows
+    chain_short = "job f():\n    x = 1\n    provided x:\n        a = 1\n    otherwise:\n        a = 2\n    y = 3\n"
+
+    claim (Format.canonical(chain_short) == "job f():\n    x = 1\n\n    provided x:\n        a = 1\n    otherwise:\n        a = 2\n\n    y = 3\n"
+    ) as and_so_has_one_of_four
+
+    claim Format.canonical("job f():\n    x = 1\n    # about the block\n    provided x:\n        a = 1\n        b = 2\n        c = 3\n        d = 4\n") == "job f():\n    x = 1\n\n    # about the block\n    provided x:\n        a = 1\n        b = 2\n        c = 3\n        d = 4\n" as the_blank_row_goes_above_the_note_that_belongs_to_the_block
+    kept = "job f():\n    x = 1\n\n    y = 2\n"
+    tight = "job f():\n    x = 1\n    y = 2\n"
+
+    claim (Format.canonical(kept) == tight
+    ) as a_blank_row_the_author_put_between_statements_of_one_row_goes
+
+    claim (Format.canonical("job f():\n    x = 1\n    # then y\n    y = 2\n") == "job f():\n    x = 1\n\n    # then y\n    y = 2\n"
+    ) as a_note_above_a_statement_begins_a_new_paragraph
+
+    claim (Format.canonical("# one.\n\n# two.\nx = 1\n") == "# one.\n\n# two.\nx = 1\n"
+            also Format.canonical("## Purpose:\n##     A.\nraw mode\n") == "## Purpose:\n##     A.\n\nraw mode\n"
+    ) as the_header_is_followed_by_one_blank_row_and_two_paragraphs_of_notes_keep_theirs
+
+    claim (Format.canonical("x = [1,\n\n    2]\n") == "x = [1,\n    2]\n"
+    ) as and_one_inside_the_brackets_of_a_statement_does_not
+
+    claim Format.canonical("raw mode\nneeds \"a.bcc\"\nneeds \"b.bcc\"\n\nlibrary L:\n    job a():\n        give 1\n") == "raw mode\nneeds \"a.bcc\"\nneeds \"b.bcc\"\n\nlibrary L:\n    job a():\n        give 1\n" as the_lines_at_the_top_of_a_file_are_left_as_they_are
+
+    samples = [big, small, chain, chain_short, kept, "job f():\n\n    give 1\n",
+            "x = [1,\n\n    2]\n"]
+
+    unstable = []
+
+    walk sample through samples:
+        once = Format.canonical(sample)
+
+        provided Format.canonical(once) != once:
+            add sample to unstable
+
+    claim unstable == [] as every_sample_is_stable_under_a_second_pass
+
+test "a comment in the body of a file is filled as a paragraph even when the header of the file ends with Examples":
+    words = copies("word ", 22)
+    source = "## Examples:\n##     bcc.exe one\n\nraw mode\n\njob f():\n    # " + words + "\n    # tail words.\n    give 1\n"
+    rows = by_lines(Format.canonical(source))
+    comment = []
+
+    walk row through rows:
+        provided begins_with(row, "    # "):
+            add row to comment
+
+    claim (measure(comment) == 2
+            also measure(comment[0]) <= 80
+            also measure(comment[1]) <= 80
+            also finishes_with(comment[1], "tail words.")
+    ) as the_comment_is_two_rows_and_not_a_short_leftover_row_for_each_of_its_rows
+
+    claim measure(by_lines(Format.canonical("## Examples:\n##     bcc.exe one\n##     bcc.exe two\n"))) == 3 as but_the_rows_of_the_Examples_section_itself_are_never_joined
+
+test "a comment is filled to 80 columns while code and the rows of an Examples section keep 100":
+    long_comment = "    # " + copies("word ", 30)
+    source = "job f():\n" + long_comment + "\n    give 1\n"
+    comment = by_lines(Format.canonical(source))
+
+    claim (measure(comment) == 4
+            also measure(comment[1]) == 80
+            also measure(comment[2]) == 80
+            also comment[3] == "    give 1") as a_long_comment_becomes_rows_of_at_most_80_columns
+
+    example = "## Examples:\n##     " + copies("x", 85) + " y\n"
+    claim Format.canonical(example) == example as an_example_row_of_up_to_100_columns_is_left_whole
+    code = "x = [" + copies("1, ", 28) + "1]\n"
+    claim Format.canonical(code) == code as and_so_is_a_row_of_code_of_up_to_100_columns
+
+test "a comment row that begins with a dash is an item of a list and is never joined to the row above":
+    claim Format.list_item("- one") as an_item_begins_with_a_dash_and_a_space
+    claim lacking Format.list_item("-one") as and_a_dash_alone_is_not_one
+    listed = "# It checks that:\n# - one\n# - two\n"
+    claim Format.canonical(listed) == listed as a_short_list_is_left_as_it_is
+    unended = "# the parts\n# - one\n# - two\n"
+    claim Format.canonical(unended) == unended as an_item_is_not_joined_to_an_unfinished_sentence
+    long_item = "# - " + copies("word ", 20) + "end\n# - two\n"
+    rows = by_lines(Format.canonical(long_item))
+
+    claim (measure(rows) == 3
+            also begins_with(rows[0], "# - word")
+            also measure(rows[0]) <= 80
+            also rows[2] == "# - two") as a_long_item_is_filled_and_the_next_item_keeps_its_own_row
+
+    once = Format.canonical(long_item)
+    claim Format.canonical(once) == once as formatting_a_list_twice_changes_nothing
+
+test "bcc fmt knows what begins a block and what goes on one":
+    claim (Format.first_word("    attempt:") == "attempt"
+            also Format.first_word("give x") == "give"
+            also Format.first_word("  otherwise:") == "otherwise"
+            also Format.first_word("    ") == "") as the_first_word_of_a_row
+
+    claim (Format.continues("otherwise:")
+            also Format.continues("    otherwise provided x:")
+            also Format.continues("on failure as e:")
+            also lacking Format.continues("on_x = 1")
+            also lacking Format.continues("give 1")
+    ) as otherwise_and_on_failure_go_on_the_block_above
+
+    claim (Format.unit("job f():")
+            also Format.unit("test \"x\":")
+            also Format.unit("library L:")
+            also lacking Format.unit("    record = 1")
+            also lacking Format.unit("library += 2")
+            also lacking Format.unit("give 1")
+    ) as a_job_a_test_a_library_and_a_record_begin_a_unit_but_a_name_that_is_one_of_those_words_does_not
+
+    claim (Format.row_kinds(["", "# c", "x = (", "  1)", "y"]) == [0, 1, 2, 3, 2]
+    ) as the_kinds_of_rows
+
+    claim (Format.header_end(["## a", "## b", "", "x"], [1, 1, 0, 2]) == 1
+            also Format.header_end(["x", "# a"], [2, 1]) == -1
+            also Format.paragraph_break(["# a", "", "# b"], [1, 0, 1], 0, 2)
+            also lacking Format.paragraph_break(["# a", "", "    # b"], [1, 0, 1], 0, 2)
+            also lacking Format.paragraph_break(["x", "", "# b"], [2, 0, 1], 0, 2)
+    ) as the_header_ends_at_its_last_note_and_a_paragraph_break_is_between_two_notes_at_one_indent
+
+    rows = ["provided x:", "    a", "otherwise:", "    b", "y"]
+    kinds = Format.row_kinds(rows)
+
+    claim (Format.extent_end(rows, kinds, 0) == 1
+            also Format.chain_end(rows, kinds, 0) == 3
+            also Format.extent_end(rows, kinds, 2) == 3
+            also Format.statement_end(kinds, 0) == 0
+            also Format.rows_between(kinds, 0, 3) == 4
+    ) as a_block_ends_where_the_indent_comes_back_and_its_otherwise_rows_go_on_it
+
+    claim (Format.next_row(kinds, 1) == 2
+            also Format.next_row(kinds, 4) == -1
+            also Format.next_kind([2, 0, 0, 3], 0) == 3) as the_next_row_that_is_not_blank
+
+test "bcc types and bcc explain show a job as the program wrote it":
+    kept = {"full": "Shop.keep", "parameters": [{"name": "path", "declared": "Phrase"},
+            {"name": "words", "declared": "Phrase"}], "result": "Whole"}
+
+    claim (Inspect.shape(kept) == "Shop.keep(path: Phrase, words: Phrase) -> Whole"
+    ) as the_shape_is_the_name_the_parameters_and_the_result
+
+    claim Inspect.shape({"full": "Shop.start", "parameters": [],
+            "result": "?"}) == "Shop.start() -> absent" as a_job_that_gives_nothing_shows_absent
+
+    claim (Inspect.listing([]) == "none"
+            also Inspect.listing(["a"]) == "a"
+            also Inspect.listing(["a", "b", "c"]) == "a, b, c"
+    ) as a_list_is_comma_separated_and_an_empty_one_says_none
+
+    typed = {"parameters": [{"name": "p"}],
+            "types": {"b": "Whole", "a": "Phrase", "p": "Whole", "#hidden": "Series<Whole>"}}
+
+    claim (Inspect.variables(typed) == ["a: Phrase", "b: Whole"]
+    ) as variables_are_sorted_and_leave_out_parameters_and_the_names_the_parser_made
+
+    claim (Inspect.variables({"parameters": [], "types": {}}) == []
+    ) as a_job_with_no_variables_lists_none
+
+test "bcc help describes every topic once":
+    names = []
+    unfinished = []
+
+    walk item through Reference.topics():
+        add item.name to names
+
+        provided (measure(item.name) == 0
+                alternatively measure(item.syntax) == 0
+                alternatively measure(item.summary) == 0):
+            add item.name to unfinished
+
+    claim measure(names) > 80 as there_are_commands_statements_types_and_libraries
+    claim unfinished == [] as every_topic_has_a_name_a_syntax_and_a_summary
+    claim measure(names) == measure(without_repeats(names)) as no_two_topics_share_a_name
+
+    claim (Reference.find_topic("record").syntax == "bcc record PROGRAM.bcc | FOLDER [RUNTIME_FOLDER]"
+            also Reference.find_topic("record-type").syntax == "record Name:  field: Type"
+    ) as the_command_record_and_the_statement_record_can_each_be_asked_for
+
+    unwritten = []
+
+    walk item through Reference.commands():
+        provided lacking begins_with(item.syntax, "bcc "):
+            add item.name to unwritten
+
+    claim unwritten == [] as every_command_is_written_as_bcc_and_its_arguments
+
+    claim (Reference.find_topic("seal").syntax == "bcc seal FILE"
+            also Reference.find_topic("test").syntax == "bcc test SOURCE.bcc OUTPUT.exe [RUNTIME_FOLDER]"
+    ) as a_topic_is_found_by_its_name
+
+    claim (Reference.find_topic("test-block").syntax != Reference.find_topic("test").syntax
+    ) as the_statement_test_and_the_command_test_are_two_topics
+
+    claim Reference.find_topic("nonesuch") == absent as an_unknown_topic_is_absent
+    command_names = []
+
+    walk item through Reference.commands():
+        add item.name to command_names
+
+    claim (Reference.find_topic("license") == absent
+            also "license" outside command_names) as bcc_has_no_license_command
+
+test "the commands bcc help documents are the commands cli.bcc dispatches":
+    retrieve "cli.bcc" as source
+    documented = []
+
+    walk item through Reference.commands():
+        add item.name to documented
+
+    reached = Tools.dispatched(source)
+    claim measure(reached) > 15 as the_dispatcher_was_read
+    missing = []
+
+    walk name through documented:
+        provided lacking (name among reached):
+            add name to missing
+
+    claim missing == [] as every_documented_command_is_dispatched
+    undocumented = []
+
+    walk name through reached:
+        provided lacking (name among documented):
+            add name to undocumented
+
+    claim undocumented == [] as and_every_dispatched_command_is_documented
+
+test "the Studio help names every key Studio registers":
+    retrieve "tools/studio.bcc" as source
+    registered = []
+
+    walk position, part through cut_at(source, "GUI.shortcut(main, \""):
+        provided position >= 1:
+            add cut_at(part, "\"")[0] to registered
+
+    claim measure(registered) == 23 as the_shortcuts_were_read_from_studio
+    guide = Reference.find_topic("studio-keys")
+    claim guide != absent as the_keys_have_a_guide
+    missing = []
+
+    walk key through registered:
+        provided lacking holds(guide.syntax, key):
+            add key to missing
+
+    claim missing == [] as the_guide_names_every_shortcut_studio_registers
+
+    claim (measure(Reference.find_topic("studio").summary) < 200
+    ) as the_command_summary_is_one_short_line
+
+    claim holds(Reference.find_topic("studio").summary, "studio-keys") as and_points_at_the_guide
+
+    claim (holds(guide.summary, "recovery files")
+            also holds(guide.summary, "Ctrl+/")
+            also holds(guide.summary, "Tab and Shift+Tab")
+    ) as the_guide_explains_the_editor_keys_and_recovery
+
+    topics = Reference.topics()
+
+    claim (topics[measure(topics) - 2].name == "studio-keys"
+            also topics[measure(topics) - 1].name == "words"
+            also topics[measure(topics) - 3].name == "operator-words"
+    ) as guides_are_listed_after_the_libraries
+
+    words = Reference.find_topic("operator-words")
+
+    claim (words != absent
+            also holds(words.syntax, "differs from")
+            also holds(words.syntax, "remainder after dividing by")
+            also holds(words.summary, "equals is ==")
+            also holds(words.summary, "remainder after dividing by is %")
+    ) as the_guide_to_the_words_of_the_operators_names_every_one
+
+test "the exit code a recorded command expects is read from its .exit file, and a file that is not a number is a failed step and not a stop":
+    claim (Verify.exit_code("0\n") == 0
+            also Verify.exit_code("1") == 1
+            also Verify.exit_code("  2 \r\n") == 2
+            also Verify.exit_code("123456789") == 123456789
+    ) as a_number_with_white_space_around_it_is_read
+
+    claim (Verify.exit_code("") == 0 - 1
+            also Verify.exit_code("\n") == 0 - 1
+            also Verify.exit_code("one") == 0 - 1
+            also Verify.exit_code("1 # note") == 0 - 1
+            also Verify.exit_code("-1") == 0 - 1
+            also Verify.exit_code("1.5") == 0 - 1
+            also Verify.exit_code("1234567890") == 0 - 1
+            also Verify.exit_code("99999999999999999999") == 0 - 1) as anything_else_is_minus_one
+
+test "a comment row with a tab after its signs is wrapped with the tab kept, and formats to itself":
+    long = "##\t " + copies("word ", 30)
+    once = Format.canonical(long)
+    claim Format.canonical(once) == once as formatting_twice_changes_nothing
+
+    claim (begins_with(once, "##\t word")
+            also lacking holds(once, "\n##word")
+            also lacking holds(once, " \t\n")) as every_row_keeps_the_tab_and_none_ends_with_one
+
+    claim (Format.canonical("##\tshort tab comment\n") == "##\tshort tab comment\n"
+    ) as a_short_row_is_left_as_it_is
+
+    claim (Format.comment_prefix("##\t\t  text") == "##\t\t  "
+    ) as the_gap_after_the_signs_is_spaces_and_tabs
+
+test "the jobs a document names are read from its backticks":
+    claim Documents.names("See `Paper.read` and `Paper.read`, `bcc fmt`, `x.y`, `A.b.c`, and `History.add`.") == ["Paper.read",
+            "History.add"] as only_Library_job_names_each_once
+
+    claim (Documents.is_name("job_1")
+            also lacking Documents.is_name("1job")
+            also lacking Documents.is_name("a-b")) as a_name_is_letters_digits_and_underscores
+
+test "a document's backticks name commands and files, and a source file is a document of itself":
+    text = "note run `bcc rings verify`, `bcc  doc x`, `bcc SOURCE.bcc`, `bcc FILE`, and `bcc.exe buildall .`\nnote see `tools/format.bcc`, `docs\\GUIDE.bccdoc`, `build/x.bcc`, `.bcc-ledger/a.bcc`, `a b/c.bcc`, `tools/format.bcc`, and `Chain.read`\n"
+
+    claim (Documents.commands(text) == ["rings", "doc", "buildall"]
+    ) as each_command_is_the_word_after_bcc_and_a_placeholder_is_not
+
+    claim (Documents.paths(text) == ["tools/format.bcc", "docs/GUIDE.bccdoc"]
+    ) as each_file_once_and_none_that_bcc_makes_as_it_runs
+
+    claim Documents.quoted("a `x  y` b `z`") == ["x y", "z"] as the_spaces_in_backticks_are_gathered
+    source = "## Purpose:\n##     Keeps one thing.\n##\n##     And another.\n##\n## Examples:\n##     Shop.keep(1)   ->  2\n\nneeds \"x.bcc\"\n\nlibrary Shop:\n    job keep(amount: Whole,\n            extra: Whole):\n        # keeps it\n        # and gives it\n        give amount\n\n    job drop():\n        give 0\n\njob start():\n    give 0\n\ntest \"keeping\":\n    claim yes as fine\n"
+    made = Documents.of_source("p/shop.bcc", source)
+    rows = Bccdoc.rows(made)
+    texts = []
+
+    walk row through rows:
+        add row.text to texts
+
+    wanted = ["title p/shop.bcc", "part Purpose", "note Keeps one thing.", "note And another.",
+            "part Examples", "code Shop.keep(1)   ->  2", "part needs", "item `\"x.bcc\"`",
+            "part library Shop",
+            "item `Shop.keep(amount: Whole, extra: Whole)` :: keeps it and gives it",
+            "item `Shop.drop()`", "item `Program.start()`", "part tests", "item \"keeping\""]
+
+    claim texts == wanted as each_section_paragraph_example_library_job_and_test_becomes_its_row
+
+    claim (Bccdoc.problems(made) == []
+            also Bccdoc.canonical(made) == made) as the_document_is_sound_and_in_its_one_layout
+
+    claim holds(Documents.of_source("runtime/x.bcc", "job helper():\n    give 0\n"),
+            "item `Runtime.helper()`") as a_runtime_job_is_named_as_the_runtime_names_it
+
+test "bcc verify writes what it proved as a document, failures first":
+    steps = ["PASS rebuild the compiler (stage 2)",
+            "FAIL run tests/files.bcc (exit 1, results in build/files-tests.out)",
+            "PASS VERIFY one more"]
+
+    files = {"source": "tests/files.bcc", "line": "9 run, 8 passed, 1 failed",
+            "failed": ["a file is written whole"]}
+
+    clock = {"source": "tests/clock.bcc", "line": "6 run, 6 passed, 0 failed", "failed": []}
+    made = Verify.report_text(steps, [files, clock], "seed\\bcc.exe")
+    texts = []
+
+    walk row through Bccdoc.rows(made):
+        add row.text to texts
+
+    claim (Bccdoc.problems(made) == []
+            also Bccdoc.canonical(made) == made) as the_report_is_a_sound_document_in_its_one_layout
+
+    claim (texts[0] == "title BCC verify"
+            also begins_with(texts[1],
+                    "note VERIFY FAILED: 1 of 3 steps failed, with the compiler seed\\bcc.exe of version " + Version.current())
+    ) as it_says_first_what_came_of_it
+
+    claim (texts[2] == "part What failed"
+            also texts[3] == "item run tests/files.bcc (exit 1, results in build/files-tests.out)"
+            also texts[4] == "item tests/files.bcc :: a file is written whole"
+    ) as the_failed_steps_and_the_failed_claims_come_next
+
+    claim (texts[5] == "part Tests"
+            also texts[6] == "row tests/files.bcc | 9 run, 8 passed, 1 failed"
+            also texts[7] == "row tests/clock.bcc | 6 run, 6 passed, 0 failed"
+    ) as each_test_program_has_its_count
+
+    claim (texts[8] == "part Steps"
+            also texts[9] == "row PASS | rebuild the compiler (stage 2)"
+            also measure(texts) == 12) as and_every_step_in_order
+
+    passed = Verify.report_text(["PASS a", "PASS b"], [clock], "x")
+
+    claim (holds(passed, "note VERIFY OK: all 2 steps passed")
+            also lacking holds(passed, "part What failed")
+    ) as a_verify_that_passed_says_so_and_lists_no_failures
+
+test "bcc record refuses an expectation that would be written into the reserved folders, before anything is built or run":
+    call Verify.record(".bcc-ledger/probe.bcc", "runtime", "build") as in_the_run_log
+    call Verify.record("bcc-le~1/probe.bcc", "runtime", "build") as short_named
+    claim in_the_run_log == 1 as a_program_in_the_run_log_is_not_recorded
+    claim short_named == 1 as nor_one_reached_by_a_short_name
+    claim Runtime.attributes(".bcc-ledger/probe.expected") < 0 as and_nothing_is_written_there
+    call Verify.record("notes/probe.txt", "runtime", "build") as not_a_bcc_file
+    claim not_a_bcc_file == 1 as while_what_is_not_a_bcc_file_is_still_refused_as_before

@@ -1,0 +1,1862 @@
+## Purpose:
+##     The input handling of BCC's graphical toolkit, written in BCC: it turns
+##     raw mouse and keyboard events into what a widget does (a button is
+##     pressed and released, a check box toggles, a field takes typed text, a
+##     list moves its selection, a slider follows the mouse, Tab moves the
+##     focus) and into the events a program receives (click, change, submit,
+##     select, focus, blur, key, shortcut, and for a code editor pointer, typed,
+##     keypress, and scroll). It also decides which widget is under the pointer,
+##     which is how a click finds its target.
+##
+## Communication / relationships:
+##     GUIHost (host.bcc) and the scripted input of a headless run call
+##     GUIInput.handle(state, event) with raw events. A raw event is a Card with
+##     a "type": mouse_down, mouse_up, mouse_move (x, y, held: whether the left
+##     button is down), wheel (x, y, delta, sideways), char (text), key (name,
+##     ctrl, shift), and resize (width, height: the window has this size now;
+##     the program is told with the event `resize`, whose value is [width,
+##     height]). The rectangles come from GUILayout, which GUI keeps up to date;
+##     widget changes and events go through GUI (model.bcc), so a program sees
+##     the same effects whether a person or a script produced them.
+##
+## Settings / parameters:
+##     Key names: Enter, Escape, Tab, Backspace, Delete, Left, Right, Up, Down,
+##     Home, End, PageUp, PageDown, Space, Slash (with Ctrl), F1 to F12, or the
+##     letter or digit itself (upper case).
+##     With ctrl true a letter key is a shortcut or a clipboard command (C, X, V
+##     in a text field).
+##     Registered shortcuts are written "Ctrl+S" or "Ctrl+Shift+Z", and a
+##     function key needs no Ctrl ("F5", "Shift+F3").
+##     Events produced: click (buttons, menu items), change (new value of a
+##     field, check box, radio, slider), submit (Enter in a text field), select
+##     (new choice in a list, table, tree, select, or tab), open (a select's
+##     list or the menu of a menu_item was opened), menu (an entry of a menu was
+##     chosen: the value is its id), close_tab (the close button of a tab of a
+##     strip with `closable` was pressed: the value is the tab's index), split
+##     (a splitter was dragged or let go: the value is {"x", "y", "done"}),
+##     context (the right button was pressed over a widget:
+##     {"x", "y"}), zoom (the wheel turned with Ctrl held: the value is the
+##     delta, and nothing is scrolled), focus and blur, key (only for widgets
+##     with a key handler), shortcut (value is the combination, widget is the
+##     window). A code editor (the `code` control) edits nothing itself and
+##     hands the program everything: typed (value the character), keypress
+##     (value {"name", "ctrl", "shift"}, and it keeps Tab for itself instead of
+##     moving the focus), pointer (value {"row", "column", "gutter", "phase"}
+##     with phase down, drag, or up; row counts from the first row shown, column
+##     from the start of the line, and for a press clicks (2 for the second of a
+##     double-click) and shift), scroll (value the wheel's delta; positive is
+##     toward the start), hscroll (the same, for the wheel turned sideways, or
+##     with Shift), scrollbar (value the first row its scroll bar wants: a code
+##     editor shows only what its program gives it, so the program is told to
+##     show from that row), and hscrollbar (the same for the bar along the
+##     bottom, with the first column). A turn of the wheel that the window
+##     reports without a position (the host sends 0, 0) goes to the widget the
+##     pointer is over.
+##
+## Edge cases:
+##     The right button over a usable widget sends it the event `context` ({"x",
+##     "y"}, and for a code editor the "row", "column", and "gutter" as
+##     `pointer` has them) and does nothing else. A program answers it with
+##     GUI.popup_menu, which opens a menu_item's entries at that place; the menu
+##     is then like any other (the pointer lights entries, Up and Down move,
+##     Enter chooses, Escape or a press outside closes it).
+##     A splitter is taken by a press and sends the event `split` ({"x", "y",
+##     "done"}: where the middle of the bar is in the window, which is the
+##     pointer less where on the bar it was taken) as the pointer moves, and
+##     again with done yes when the button is let go; the mouse is captured for
+##     the window while it is held, as for a scroll bar, so the drag goes on
+##     outside the window. A double-click on it sends x and y of -1 (put the
+##     panes back). The pointer is a size arrow over it (GUIHost.set_cursor).
+##     A text field or area has a selection: its `anchor` is where it is held
+##     and its `cursor` where it ends (nothing is selected when they are the
+##     same, or when there is no anchor). A press puts both under the pointer
+##     and a drag moves the cursor; Shift with a press, or with Left, Right,
+##     Home, End, Up, or Down, grows it; a double-click selects the word, the
+##     spaces, or the punctuation under the pointer; Ctrl+A selects everything.
+##     Typing and pasting take the place of the selection, Backspace and Delete
+##     take it away, and Ctrl+C and Ctrl+X use only it (a password field never
+##     copies). A program that gives a field a new value (GUI.set, GUI.assign)
+##     gives it no selection. Escape in a field sends the event `cancel`.
+##     A menu_item with `entries` drops a menu down when it is pressed (or Enter
+##     or Space on it).
+##     While it is open the entry under the pointer is lit (a line between
+##     groups and a disabled entry are not), the pointer over another menu of
+##     the bar opens that one in its place, Up and Down move the highlight
+##     (skipping lines and disabled entries, and wrapping), Left and Right open
+##     the menu beside it, Enter and Space choose the lit entry, Escape closes
+##     it, and every other key does nothing.
+##     Pressing an entry chooses it (the event `menu`, with its id); pressing a
+##     line or a disabled entry leaves the menu open; pressing anywhere else
+##     closes it and does nothing more.
+##     GUIPaint.menu_geometry is where the menu is, for the painter and the
+##     mouse alike.
+##     The scroll bar of a code editor, list, tree, or table is taken with the
+##     mouse: a press on it never chooses the row under it. A press on the thumb
+##     takes hold of it and the box follows the pointer (the thumb stays under
+##     the point it was taken at, and the drag goes on outside the window
+##     because the host captures the mouse); a press above or below the thumb
+##     moves a page toward it, less one row;
+##     a drag ends when the button is let go, or when the window says the button
+##     is up (a release that was lost). GUIInput.bar_for gives the bar as it is
+##     drawn, so the two cannot disagree. A code editor whose text is wider than
+##     it (its `wide` property) has a second bar along the bottom
+##     (GUIInput.hbar_for), taken the same way.
+##     A disabled or hidden widget ignores everything. A click outside an open
+##     drop-down list closes it and does nothing else. While a dialog is showing
+##     only the dialog takes input. Pressing a button and releasing elsewhere
+##     does not click it. Typing into a field keeps the caret where it was and
+##     moves it after the new text. Selection moves clamp at the ends; they do
+##     not wrap.
+##
+## Known limitations:
+##     No drag and drop of selected text, no context menus, no key repeat
+##     control (the host's repeat is used), and no input method editors: text
+##     arrives as ASCII characters.
+##
+## Examples:
+##     call GUIInput.handle(state, {"type": "char", "text": "A"}) as ignored
+
+raw mode
+
+library GUIInput:
+    job props_of(ident: Phrase):
+        give GUI.record_of(GUI.widget(ident).props)
+
+    job usable(ident: Phrase):
+        props = GUIInput.props_of(ident)
+        give GUILayout.flag(props, "enabled", yes) also GUILayout.flag(props, "visible", yes)
+
+    job scan(ids: Series<Phrase>, left: Series<Whole>, top: Series<Whole>, right: Series<Whole>,
+            bottom: Series<Whole>, x: Whole, y: Whole):
+        # the last widget (the one drawn on top) whose clipped rectangle holds
+        # the point, or absent.
+        # The lists are typed, so the comparisons allocate nothing: this runs on
+        # every mouse move.
+        index = measure(ids) - 1
+
+        during index >= 0:
+            provided (x >= left[index]
+                    also x < right[index]
+                    also y >= top[index]
+                    also y < bottom[index]):
+                give ids[index]
+
+            index = index - 1
+
+        give absent
+
+    job hit(state: Card, ident: Phrase, x: Whole, y: Whole):
+        # the deepest widget under the point, or absent: GUILayout built a table
+        # of every visible widget in drawing order with its rectangle clipped by
+        # its parents' (so a child that overflows its parent cannot be clicked
+        # outside it)
+        table = GUI.record_of(state.hits)
+
+        provided lacking keeps_key(table, "ids"):
+            give absent
+
+        give GUIInput.scan(table.ids, table.left, table.top, table.right, table.bottom, x, y)
+
+    job focusable(ident: Phrase):
+        kind = GUI.widget(ident).kind
+
+        provided (kind == "button"
+                alternatively kind == "input"
+                alternatively kind == "password"
+                alternatively kind == "textarea"
+                alternatively kind == "code"
+                alternatively kind == "checkbox"
+                alternatively kind == "radio"):
+            give GUIInput.usable(ident)
+
+        provided (kind == "select"
+                alternatively kind == "listbox"
+                alternatively kind == "table"
+                alternatively kind == "tree"
+                alternatively kind == "slider"
+                alternatively kind == "menu_item"):
+            give GUIInput.usable(ident)
+
+        give no
+
+    job function_key(name: Phrase):
+        # F1 to F12: the keys that are shortcuts without Ctrl
+        give measure(name) >= 2 also phrase_at(name, 0) == "F" also phrase_at(name,
+                1) among "123456789"
+
+    job keeps_tab(state: Card):
+        # whether the focused widget wants the Tab key for itself (a code editor
+        # indents with it) and not for moving the focus
+        ident = state.focus
+
+        provided (ident == absent
+                alternatively lacking GUI.exists(ident)
+                alternatively lacking GUIInput.usable(ident)):
+            give no
+
+        give GUI.widget(ident).kind == "code"
+
+    job code_cell(state: Card, ident: Phrase, rect: Series, x: Whole, y: Whole):
+        # where a point is in a code editor: the row (counting from the first
+        # one shown), the column (counting from the first column of the program,
+        # whatever has been scrolled away), and whether the point is in the
+        # column of numbers
+        props = GUIInput.props_of(ident)
+        cell = GUIInput.cell(state)
+        gutter_width = GUILayout.number(props, "gutter", 0) * cell + 8
+        down = y - rect[1] - 4
+        across = x - rect[0] - gutter_width - 6 + quotient(cell, 2)
+        row = 0
+
+        provided down > 0:
+            row = quotient(down, GUIInput.line_height(state))
+
+        column = 0
+
+        provided across > 0:
+            column = quotient(across, cell)
+
+        give {"row": row, "column": column + GUILayout.number(props, "left", 0),
+                "gutter": x < rect[0] + gutter_width}
+
+    job code_pointer(state: Card, ident: Phrase, rect: Series, x: Whole, y: Whole, phase: Phrase,
+            clicks: Whole, shift: Truth):
+        # tells the program where the pointer is over its code editor; the
+        # editor keeps no selection of its own. `clicks` is 1, or 2 for the
+        # second press of a double-click, and `shift` whether Shift was held at
+        # the press: both are for the phase down only (a drag and a release say
+        # 1 and no)
+        found = GUIInput.code_cell(state, ident, rect, x, y)
+
+        call GUI.emit(ident, "pointer", {"row": found.row, "column": found.column,
+                "gutter": found.gutter, "phase": phase, "clicks": clicks,
+                "shift": shift}) as pointed
+
+        give 0
+
+    job focus_order(state: Card, ident: Phrase, found: Series):
+        # focusable widgets in the order a person tabs through them: the tree,
+        # top to bottom
+        provided GUIPaint.rect_of(state, ident) == absent:
+            give found
+
+        provided GUIInput.focusable(ident):
+            add ident to found
+
+        walk child through GUILayout.visible_children(state, ident):
+            call GUIInput.focus_order(state, child, found) as ignored
+
+        give found
+
+    job window_of(ident: Phrase):
+        current = ident
+        guard = 0
+
+        during GUI.widget(current).parent != absent also guard < 100:
+            current = GUI.widget(current).parent
+            guard = guard + 1
+
+        give current
+
+    job set_focus(state: Card, ident: Mixed):
+        old = state.focus
+
+        provided old == ident:
+            give 0
+
+        call Runtime.record_assign(state, "focus", ident) as stored
+
+        provided old != absent also GUI.exists(old):
+            call GUI.emit(old, "blur", absent) as blurred
+
+        provided ident != absent also GUI.exists(ident):
+            call GUI.emit(ident, "focus", absent) as focused
+
+        call GUI.repaint() as touched
+        give 0
+
+    job move_focus(state: Card, window: Phrase, backwards: Truth):
+        order = GUIInput.focus_order(state, window, [])
+
+        provided measure(order) == 0:
+            give 0
+
+        position = place_of(order, state.focus)
+
+        provided backwards:
+            position = position - 1
+
+            provided position < 0:
+                position = measure(order) - 1
+        otherwise:
+            position = position + 1
+
+            provided position >= measure(order):
+                position = 0
+
+        call GUIInput.set_focus(state, order[position]) as moved
+        give 0
+
+    # ---------- helpers on values ----------
+    job put(ident: Phrase, key: Phrase, value: Mixed):
+        # sets a property because of what the user did; only a tab strip's
+        # selection changes the layout (which tab is laid out)
+        call Runtime.record_assign(GUIInput.props_of(ident), key, value) as ignored
+
+        provided key == "selection" also GUI.widget(ident).kind == "tabs":
+            call GUI.touch() as laid
+        otherwise:
+            call GUI.repaint() as painted
+
+        give 0
+
+    job cell(state: Card):
+        give 3 * state.scale
+
+    job line_height(state: Card):
+        give 5 * state.scale
+
+    job keep_visible(state: Card, ident: Phrase, rect: Series, item_count: Whole, index: Whole,
+            header: Whole):
+        # adjusts a list's scroll so row `catalog` is on screen
+        props = GUIInput.props_of(ident)
+        row = GUILayout.row_height(state, GUIInput.line_height(state))
+
+        provided header > 0:
+            row = GUIInput.line_height(state) + 6
+
+        shown = quotient(rect[3] - header - 4, row)
+
+        provided shown < 1:
+            shown = 1
+
+        first_row = GUILayout.first_row(GUILayout.number(props, "scroll", 0), item_count, shown)
+
+        provided index < first_row:
+            first_row = index
+
+        provided index >= first_row + shown:
+            first_row = index - shown + 1
+
+        provided first_row < 0:
+            first_row = 0
+
+        call GUIInput.put(ident, "scroll", first_row) as ignored
+        give 0
+
+    job choice_value(kind: Phrase, props: Card, index: Whole):
+        provided kind == "table":
+            give GUILayout.table_rows(props)[index]
+
+        provided kind == "tree":
+            give props.nodes[index]
+
+        give props.items[index]
+
+    job choice_count(kind: Phrase, props: Card):
+        provided kind == "table":
+            give measure(GUILayout.table_rows(props))
+
+        provided kind == "tree":
+            provided keeps_key(props, "nodes") also kind_of(props.nodes) == "Series":
+                give measure(props.nodes)
+
+            give 0
+
+        provided keeps_key(props, "items") also kind_of(props.items) == "Series":
+            give measure(props.items)
+
+        give 0
+
+    job has_entries(ident: Mixed):
+        # whether a widget is a menu_item that drops a menu down (it has
+        # entries)
+        provided ident == absent alternatively lacking GUI.exists(ident):
+            give no
+
+        provided GUI.widget(ident).kind != "menu_item":
+            give no
+
+        give measure(GUIPaint.series_of(GUIInput.props_of(ident), "entries")) > 0
+
+    job open_menu(state: Card, ident: Phrase):
+        call Runtime.record_assign(state, "open", ident) as opened
+        call Runtime.record_assign(state, "pick", -1) as unpicked
+        call Runtime.record_assign(state, "menu_at", absent) as in_the_bar
+        call GUI.repaint() as touched
+        give 0
+
+    job close_menu(state: Card):
+        call Runtime.record_assign(state, "open", absent) as closed
+        call Runtime.record_assign(state, "pick", -1) as unpicked
+        call Runtime.record_assign(state, "menu_at", absent) as unplaced
+        call GUI.repaint() as touched
+        give 0
+
+    job context_press(state: Card, window: Phrase, x: Whole, y: Whole):
+        # the right button was pressed: the widget under the pointer is told
+        # (the event `context`, with {"x", "y"} and, for a code editor, the
+        # "row", "column", and "gutter" under the pointer as in `pointer`), and
+        # nothing else happens: what a context menu offers, and whether the
+        # selection moves, is the program's to say
+        found = GUIInput.hit(state, window, x, y)
+
+        provided found == absent alternatively lacking GUIInput.usable(found):
+            give 0
+
+        provided GUI.widget(found).kind == "code":
+            cell = GUIInput.code_cell(state, found, GUIPaint.rect_of(state, found), x, y)
+
+            call GUI.emit(found, "context", {"x": x, "y": y, "row": cell.row,
+                    "column": cell.column, "gutter": cell.gutter}) as told_editor
+
+            give 0
+
+        call GUI.emit(found, "context", {"x": x, "y": y}) as told
+
+    job menu_index(state: Card, x: Whole, y: Whole):
+        # the entry of the open menu under the point (a line between groups
+        # counts as an entry), or -1 when the point is outside the menu
+        ident = state.open
+
+        provided ident == absent alternatively lacking GUI.exists(ident):
+            give -1
+
+        box = GUIPaint.menu_geometry(state, ident)
+
+        provided (box == absent
+                alternatively x < box[0]
+                alternatively x >= box[0] + box[2]
+                alternatively y < box[1] + 2
+                alternatively y >= box[1] + box[3] - 2):
+            give -1
+
+        top = box[1] + 2
+        index = 0
+
+        walk entry through GUIPaint.series_of(GUIInput.props_of(ident), "entries"):
+            tall = GUIPaint.menu_entry_height(entry, state.scale)
+
+            provided y < top + tall:
+                give index
+
+            top = top + tall
+            index = index + 1
+
+        give -1
+
+    job menu_choosable(ident: Phrase, index: Whole):
+        # whether entry `index` of a menu can be chosen: it is there, it is not
+        # a line between groups, and it is not disabled
+        entries = GUIPaint.series_of(GUIInput.props_of(ident), "entries")
+
+        provided index < 0 alternatively index >= measure(entries):
+            give no
+
+        give lacking GUIPaint.menu_rule(entries[index]) also GUIPaint.menu_enabled(entries[index])
+
+    job menu_choose(state: Card, ident: Phrase, index: Whole):
+        # entry `index` was chosen: the menu closes and the program is told,
+        # with the event `menu` on the menu_item and the id of the entry as its
+        # value
+        entries = GUIPaint.series_of(GUIInput.props_of(ident), "entries")
+        chosen_id = GUIPaint.menu_id(entries[index])
+        call GUIInput.close_menu(state) as closed
+        call GUI.emit(ident, "menu", chosen_id) as announced
+        give 0
+
+    job menu_neighbour(ident: Phrase, step: Whole):
+        # the menu next to `ident` in its menu bar that has entries (step 1 the
+        # one after, -1 the one before), wrapping round; the menu itself when
+        # there is no other
+        parent = GUI.widget(ident).parent
+
+        provided parent == absent:
+            give ident
+
+        siblings = GUI.widget(parent).children
+        count = measure(siblings)
+        position = place_of(siblings, ident)
+        tries = 0
+
+        during tries < count:
+            position = position + step
+
+            provided position < 0:
+                position = count - 1
+
+            provided position >= count:
+                position = 0
+
+            provided GUIInput.has_entries(siblings[position]):
+                give siblings[position]
+
+            tries = tries + 1
+
+        give ident
+
+    job menu_step(state: Card, step: Whole):
+        # the highlight moves to the next entry that can be chosen (step 1) or
+        # the one before (step -1), wrapping round
+        ident = state.open
+        count = measure(GUIPaint.series_of(GUIInput.props_of(ident), "entries"))
+        position = state.pick
+        tries = 0
+
+        during tries < count:
+            position = position + step
+
+            provided position < 0:
+                position = count - 1
+
+            provided position >= count:
+                position = 0
+
+            provided GUIInput.menu_choosable(ident, position):
+                call Runtime.record_assign(state, "pick", position) as picked
+                call GUI.repaint() as touched
+                give 0
+
+            tries = tries + 1
+
+        give 0
+
+    job menu_key(state: Card, name: Phrase):
+        # the keys while a menu is open: Escape closes it, Up and Down move the
+        # highlight, Enter and Space choose the highlighted entry, Left and
+        # Right open the menu beside it, and every other key does nothing (an
+        # open menu is not the place to type)
+        ident = state.open
+
+        provided name == "Escape":
+            call GUIInput.close_menu(state) as closed
+        otherwise provided name == "Down":
+            call GUIInput.menu_step(state, 1) as down
+        otherwise provided name == "Up":
+            call GUIInput.menu_step(state, -1) as up
+        otherwise provided name == "Enter" alternatively name == "Space":
+            provided GUIInput.menu_choosable(ident, state.pick):
+                call GUIInput.menu_choose(state, ident, state.pick) as chosen
+        otherwise provided ((name == "Left" alternatively name == "Right")
+                also state.menu_at == absent):
+            step = 1
+
+            provided name == "Left":
+                step = -1
+
+            beside = GUIInput.menu_neighbour(ident, step)
+
+            provided beside != ident:
+                call GUIInput.open_menu(state, beside) as switched
+                call GUI.emit(beside, "open", absent) as announced
+
+        give 0
+
+    job menu_hover(state: Card, window: Phrase, x: Whole, y: Whole):
+        # the pointer moved while a menu is open: the entry under it is
+        # highlighted, and over another menu of the bar that menu opens in its
+        # place
+        index = GUIInput.menu_index(state, x, y)
+        pick = -1
+
+        provided GUIInput.menu_choosable(state.open, index):
+            pick = index
+
+        provided pick != state.pick:
+            call Runtime.record_assign(state, "pick", pick) as picked
+            call GUI.repaint() as touched
+
+        provided index < 0:
+            found = GUIInput.hit(state, window, x, y)
+
+            provided found != absent also found != state.open also GUIInput.has_entries(found):
+                call GUIInput.open_menu(state, found) as switched
+                call GUI.emit(found, "open", absent) as announced
+
+        give 0
+
+    job bar_for(state: Card, ident: Phrase, rect: Series):
+        # the scroll bar of a code editor, list, tree, or table as it is drawn
+        # now (GUIPaint.bar_layout), or absent when it has none or everything
+        # fits. The counts are the cheap ones (a measure of the items, not a
+        # copy of them), since the pointer asks this on every move over such a
+        # widget
+        item = GUI.widget(ident)
+        props = GUIInput.props_of(ident)
+        scale = state.scale
+        kind = item.kind
+
+        provided kind == "code":
+            total = GUILayout.number(props, "total", measure(GUIPaint.series_of(props, "lines")))
+
+            sideways = GUILayout.number(props, "wide", 0) > GUIPaint.code_columns(rect[2],
+                    GUILayout.number(props, "gutter", 0), scale)
+
+            height = rect[3]
+
+            provided sideways:
+                height = rect[3] - GUIPaint.bar_width(scale) - 4
+
+            give GUIPaint.bar_layout(rect[0], rect[1], rect[2], height, scale, total,
+                    GUIPaint.code_rows(rect[3], scale, sideways), GUILayout.number(props, "top", 0))
+
+        provided kind == "table":
+            row = 5 * scale + 6
+
+            give GUIPaint.bar_layout(rect[0], rect[1] + row, rect[2], rect[3] - row, scale,
+                    measure(GUILayout.table_rows(props)), quotient(rect[3] - row - 4, row),
+                    GUILayout.number(props, "scroll", 0))
+
+        provided kind == "listbox" alternatively kind == "tree":
+            give GUIPaint.bar_layout(rect[0], rect[1], rect[2], rect[3], scale,
+                    GUIInput.choice_count(kind, props),
+                    quotient(rect[3] - 4, GUILayout.row_height(state, 5 * scale)),
+                    GUILayout.number(props, "scroll", 0))
+
+        give absent
+
+    job hbar_for(state: Card, ident: Phrase, rect: Series):
+        # the scroll bar along the bottom of a code editor whose text is wider
+        # than it, as it is drawn now, or absent
+        props = GUIInput.props_of(ident)
+
+        provided GUI.widget(ident).kind != "code":
+            give absent
+
+        gutter = GUILayout.number(props, "gutter", 0)
+
+        give GUIPaint.hbar_layout(rect[0], rect[1], rect[2], rect[3], state.scale, gutter,
+                GUILayout.number(props, "wide", 0),
+                GUIPaint.code_columns(rect[2], gutter, state.scale),
+                GUILayout.number(props, "left", 0))
+
+    job on_hbar(bar: Mixed, x: Whole, y: Whole, rect: Series):
+        # whether a point is on the scroll bar along the bottom: its length and
+        # three pixels more each side, and its thickness and three pixels more
+        # above it
+        provided bar == absent:
+            give no
+
+        give y >= bar.y - 3 also y < rect[1] + rect[3] also x >= bar.x - 3 also x < bar.x + bar.w + 3
+
+    job on_bar(bar: Mixed, x: Whole, y: Whole, rect: Series):
+        # whether a point is on a scroll bar: its width and three pixels more to
+        # its left, the whole height of the box, so the bar is easy to take
+        provided bar == absent:
+            give no
+
+        give x >= bar.x - 3 also x < rect[0] + rect[2]
+
+    job hot_bar(state: Card, found: Mixed, x: Whole, y: Whole):
+        # the widget whose scroll bar the pointer is over, or absent. This runs
+        # on every mouse move, so it allocates nothing until the pointer is in
+        # the strip at the right edge where a bar could be (no list of kinds, no
+        # Card): the rest of the time it is a few comparisons
+        provided found == absent alternatively lacking GUI.exists(found):
+            give absent
+
+        kind = GUI.widget(found).kind
+
+        provided kind != "code" also kind != "listbox" also kind != "table" also kind != "tree":
+            give absent
+
+        rect = GUIPaint.rect_of(state, found)
+
+        provided rect == absent:
+            give absent
+
+        provided x >= rect[0] + rect[2] - GUIPaint.bar_width(state.scale) - 5:
+            provided GUIInput.on_bar(GUIInput.bar_for(state, found, rect), x, y, rect):
+                give found
+
+        provided kind == "code" also y >= rect[1] + rect[3] - GUIPaint.bar_width(state.scale) - 5:
+            provided GUIInput.on_hbar(GUIInput.hbar_for(state, found, rect), x, y, rect):
+                give GUIPaint.bar_key(found, yes)
+
+        give absent
+
+    job split_value(x: Whole, y: Whole, done: Truth):
+        give {"x": x, "y": y, "done": done}
+
+    job pointer_shape(state: Card, found: Mixed):
+        # the shape the pointer should have: a size arrow over a splitter
+        # (sideways for a bar in a row, up and down for one in a column) and
+        # while one is dragged, the arrow elsewhere. It is changed only when it
+        # is not already that
+        shape = "arrow"
+
+        provided state.drag != absent also keeps_key(GUI.record_of(state.drag), "split"):
+            shape = state.cursor
+        otherwise provided (found != absent
+                also GUI.exists(found)
+                also GUI.widget(found).kind == "splitter"):
+            shape = "ns"
+
+            provided GUI.widget(GUI.widget(found).parent).kind == "row":
+                shape = "ew"
+
+        provided shape != state.cursor:
+            call GUIHost.set_cursor(state, shape) as changed
+
+        give 0
+
+    job end_drag(state: Card):
+        provided state.drag == absent:
+            give 0
+
+        call Runtime.record_assign(state, "drag", absent) as ended
+        call GUIHost.capture(state, no) as released
+        call GUI.repaint() as touched
+        give 0
+
+    job bar_scroll(state: Card, ident: Phrase, bar: Card, wanted: Whole):
+        # moves a box to show from row `wanted` (kept between 0 and the last
+        # that fills the box): a list scrolls itself; a code editor shows only
+        # what its program gives it, so the program is told (the event
+        # `scrollbar`, the row wanted; a bar along the bottom says `hscrollbar`
+        # and the column) and draws that row first
+        target = wanted
+
+        provided target > bar.last:
+            target = bar.last
+
+        provided target < 0:
+            target = 0
+
+        provided target == bar.first:
+            give 0
+
+        provided GUI.widget(ident).kind == "code" also bar.across:
+            call GUI.emit(ident, "hscrollbar", target) as told_sideways
+        otherwise provided GUI.widget(ident).kind == "code":
+            call GUI.emit(ident, "scrollbar", target) as told
+        otherwise:
+            call GUIInput.put(ident, "scroll", target) as scrolled
+
+        call GUI.repaint() as touched
+        give 0
+
+    job bar_press(state: Card, ident: Phrase, bar: Card, x: Whole, y: Whole):
+        # a press on a scroll bar: on the thumb it takes hold of it (the
+        # pointer's place on the thumb is kept, so the thumb does not jump),
+        # above or below it (left or right of it, for a bar along the bottom) it
+        # moves a page toward the pointer
+        at = y
+        top = bar.y + bar.offset
+
+        provided bar.across:
+            at = x
+            top = bar.x + bar.offset
+
+        provided at >= top also at < top + bar.thumb:
+            call Runtime.record_assign(state, "drag",
+                    {"widget": ident, "grab": at - top, "across": bar.across}) as grabbed
+
+            call GUIHost.capture(state, yes) as captured
+            call GUI.repaint() as touched
+            give 0
+
+        page = greatest(1, bar.shown - 1)
+
+        provided at < top:
+            call GUIInput.bar_scroll(state, ident, bar, bar.first - page) as up
+        otherwise:
+            call GUIInput.bar_scroll(state, ident, bar, bar.first + page) as down
+
+        give 0
+
+    job bar_drag(state: Card, x: Whole, y: Whole):
+        # the pointer moved with the thumb held: the box shows the row (or
+        # column) the thumb's new place stands for
+        drag = GUI.record_of(state.drag)
+
+        provided lacking GUI.exists(drag.widget):
+            call GUIInput.end_drag(state) as gone
+            give 0
+
+        bar = GUIInput.bar_for(state, drag.widget, GUIPaint.rect_of(state, drag.widget))
+
+        provided drag.across:
+            bar = GUIInput.hbar_for(state, drag.widget, GUIPaint.rect_of(state, drag.widget))
+
+        provided bar == absent:
+            give 0
+
+        provided bar.room < 1:
+            give 0
+
+        offset = y - drag.grab - bar.y
+
+        provided bar.across:
+            offset = x - drag.grab - bar.x
+
+        provided offset < 0:
+            offset = 0
+
+        provided offset > bar.room:
+            offset = bar.room
+
+        call GUIInput.bar_scroll(state, drag.widget, bar,
+                quotient(offset * bar.last + quotient(bar.room, 2), bar.room)) as moved
+
+        give 0
+
+    job choose(state: Card, ident: Phrase, index: Whole):
+        # selects entry `catalog` of a list, table, tree, or select and tells
+        # the program
+        item = GUI.widget(ident)
+        props = GUIInput.props_of(ident)
+        choice_total = GUIInput.choice_count(item.kind, props)
+
+        provided choice_total == 0:
+            give 0
+
+        provided index < 0:
+            index = 0
+
+        provided index >= choice_total:
+            index = choice_total - 1
+
+        call GUIInput.put(ident, "selection", index) as selected
+        value = GUIInput.choice_value(item.kind, GUIInput.props_of(ident), index)
+
+        provided item.kind == "select":
+            call GUIInput.put(ident, "value", value) as shown
+
+        header = 0
+
+        provided item.kind == "table":
+            header = 5 * state.scale + 6
+
+        rect = GUIPaint.rect_of(state, ident)
+
+        provided rect != absent also item.kind != "select":
+            call GUIInput.keep_visible(state, ident, rect, choice_total, index, header) as visible
+
+        call GUI.emit(ident, "select", value) as announced
+        give 0
+
+    # ---------- activating ----------
+    job activate(state: Card, ident: Phrase):
+        item = GUI.widget(ident)
+        kind = item.kind
+        props = GUIInput.props_of(ident)
+
+        provided kind == "menu_item" also GUIInput.has_entries(ident):
+            provided state.open == ident:
+                call GUIInput.close_menu(state) as closed_menu
+            otherwise:
+                call GUIInput.open_menu(state, ident) as opened_menu
+                call GUI.emit(ident, "open", absent) as announced_menu
+        otherwise provided kind == "button" alternatively kind == "menu_item":
+            call GUI.emit(ident, "click", absent) as clicked
+        otherwise provided kind == "checkbox":
+            flipped = lacking GUILayout.flag(props, "value", no)
+            call GUIInput.put(ident, "value", flipped) as stored
+            call GUI.emit(ident, "change", flipped) as changed
+        otherwise provided kind == "radio":
+            option = GUILayout.words(props, "option")
+            call GUIInput.put(ident, "value", option) as stored
+            parent = item.parent
+
+            provided parent != absent:
+                walk sibling through GUI.widget(parent).children:
+                    provided GUI.widget(sibling).kind == "radio":
+                        call GUIInput.put(sibling, "value", option) as grouped
+
+            call GUI.emit(ident, "change", option) as changed
+        otherwise provided kind == "select":
+            provided state.open == ident:
+                call Runtime.record_assign(state, "open", absent) as closed
+            otherwise:
+                call Runtime.record_assign(state, "open", ident) as opened
+                call GUI.emit(ident, "open", absent) as announced
+
+            call GUI.repaint() as touched
+
+        give 0
+
+    # ---------- mouse ----------
+    job text_position(state: Card, ident: Phrase, rect: Series, x: Whole, y: Whole):
+        # the caret position (a character index) a click at x, y means for a
+        # text field or area
+        props = GUIInput.props_of(ident)
+        value = GUILayout.words(props, "value")
+        cell = GUIInput.cell(state)
+        taken = GUILayout.caption_width(state, ident, cell)
+
+        provided GUI.widget(ident).kind == "textarea":
+            row = quotient(y - rect[1] - 4, GUIInput.line_height(state))
+            line_list = cut_at(value, "\n")
+
+            provided row < 0:
+                row = 0
+
+            provided row >= measure(line_list):
+                row = measure(line_list) - 1
+
+            before = 0
+
+            walk index through counting(0, row):
+                before = before + measure(line_list[index]) + 1
+
+            column = quotient(x - rect[0] - taken - 6 + quotient(cell, 2), cell)
+
+            provided column < 0:
+                column = 0
+
+            provided column > measure(line_list[row]):
+                column = measure(line_list[row])
+
+            give before + column
+
+        room = quotient(rect[2] - taken - 12, cell)
+        cursor = GUILayout.number(props, "cursor", measure(value))
+        first_index = 0
+
+        provided cursor >= room:
+            first_index = cursor - room + 1
+
+        column = first_index + quotient(x - rect[0] - taken - 6 + quotient(cell, 2), cell)
+
+        provided column < 0:
+            column = 0
+
+        provided column > measure(value):
+            column = measure(value)
+
+        give column
+
+    job list_index(state: Card, ident: Phrase, rect: Series, y: Whole):
+        props = GUIInput.props_of(ident)
+        row = GUILayout.row_height(state, GUIInput.line_height(state))
+        header = 0
+
+        provided GUI.widget(ident).kind == "table":
+            row = GUIInput.line_height(state) + 6
+            header = row
+
+        shown = quotient(rect[3] - header - 4, row)
+
+        first_row = GUILayout.first_row(GUILayout.number(props, "scroll", 0),
+                GUIInput.choice_count(GUI.widget(ident).kind, props), shown)
+
+        give first_row + quotient(y - rect[1] - 2 - header, row)
+
+    job tab_spot(state: Card, ident: Phrase, rect: Series, x: Whole):
+        # which tab of a strip is under x, as one number: twice its index, plus
+        # one when x is on its close button (the last three characters of a tab
+        # of a `closable` strip); -1 when no tab is. The tabs are those the
+        # painter shows (GUIPaint.tabs_first)
+        item = GUI.widget(ident)
+        props = GUIInput.props_of(ident)
+        fw = GUIInput.cell(state)
+        first = GUIPaint.tabs_first(item, props, rect, fw, GUILayout.number(props, "selection", 0))
+        closable = GUILayout.flag(props, "closable", no)
+        left = rect[0]
+        position = 0
+
+        walk tab through item.children:
+            provided position >= first:
+                width = GUILayout.tab_width(props, GUIInput.props_of(tab), fw)
+
+                provided x >= left also x < left + width:
+                    provided closable also x >= left + width - 3 * fw:
+                        give 2 * position + 1
+
+                    give 2 * position
+
+                left = left + width
+
+            position = position + 1
+
+        give -1
+
+    job tab_at(state: Card, ident: Phrase, rect: Series, x: Whole):
+        # the index of the tab whose name is under x in a tab strip, or -1
+        spot = GUIInput.tab_spot(state, ident, rect, x)
+
+        provided spot < 0:
+            give -1
+
+        give quotient(spot, 2)
+
+    job slider_set(state: Card, ident: Phrase, rect: Series, x: Whole):
+        props = GUIInput.props_of(ident)
+        low = GUILayout.number(props, "minimum", 0)
+        high = GUILayout.number(props, "maximum", 100)
+        span = rect[2] - 12
+
+        provided span < 1 alternatively high <= low:
+            give 0
+
+        offset = x - rect[0] - 6
+
+        provided offset < 0:
+            offset = 0
+
+        provided offset > span:
+            offset = span
+
+        value = low + quotient(offset * (high - low) + quotient(span, 2), span)
+
+        provided GUILayout.number(props, "value", low) != value:
+            call GUIInput.put(ident, "value", value) as stored
+            call GUI.emit(ident, "change", value) as changed
+
+        give 0
+
+    job popup_index(state: Card, x: Whole, y: Whole):
+        # the entry of the open drop-down list under the point: its index, -1
+        # when the point is outside the list
+        ident = state.open
+
+        provided ident == absent alternatively lacking GUI.exists(ident):
+            give -1
+
+        rect = GUIPaint.rect_of(state, ident)
+
+        provided rect == absent:
+            give -1
+
+        props = GUIInput.props_of(ident)
+        labels = GUIPaint.item_labels(props, "items")
+        taken = GUILayout.caption_width(state, ident, GUIInput.cell(state))
+        left = rect[0] + taken
+        top = rect[1] + rect[3]
+        row = GUILayout.row_height(state, GUIInput.line_height(state))
+
+        provided (x < left
+                alternatively x >= rect[0] + rect[2]
+                alternatively y < top + 2
+                alternatively y >= top + 2 + measure(labels) * row):
+            give -1
+
+        give quotient(y - top - 2, row)
+
+    job modal_click(state: Card, x: Whole, y: Whole):
+        geometry = GUIPaint.modal_geometry(state, state.frame_width, state.frame_height,
+                state.scale)
+
+        walk button through geometry.buttons:
+            provided (x >= button[1]
+                    also x < button[1] + button[3]
+                    also y >= button[2]
+                    also y < button[2] + button[4]):
+                call Runtime.record_assign(GUI.record_of(state.modal), "answer",
+                        button[0]) as answered
+
+        give 0
+
+    job mouse_down(state: Card, window: Phrase, x: Whole, y: Whole, clicks: Whole, shift: Truth,
+            button: Whole):
+        provided state.modal != absent:
+            call GUIInput.modal_click(state, x, y) as handled
+            give 0
+
+        provided (state.open != absent
+                also GUI.exists(state.open)
+                also GUI.widget(state.open).kind == "menu_item"):
+            menu = state.open
+            index = GUIInput.menu_index(state, x, y)
+
+            provided GUIInput.menu_choosable(menu, index):
+                call GUIInput.menu_choose(state, menu, index) as picked_entry
+                give 0
+
+            provided index >= 0:
+                give 0
+
+            over = GUIInput.hit(state, window, x, y)
+            call GUIInput.close_menu(state) as closed_menu
+
+            provided over != absent also over != menu also GUIInput.has_entries(over):
+                call GUIInput.open_menu(state, over) as switched_menu
+                call GUI.emit(over, "open", absent) as announced_menu
+
+            give 0
+
+        provided state.open != absent:
+            index = GUIInput.popup_index(state, x, y)
+            chosen = state.open
+            call Runtime.record_assign(state, "open", absent) as closed
+            call GUI.repaint() as touched
+
+            provided index >= 0:
+                call GUIInput.choose(state, chosen, index) as picked
+
+            give 0
+
+        provided button == 2:
+            call GUIInput.context_press(state, window, x, y) as context
+            give 0
+
+        taken = GUIInput.hit(state, window, x, y)
+
+        provided taken != absent also GUI.exists(taken) also GUI.widget(taken).kind == "splitter":
+            provided clicks >= 2:
+                call GUI.emit(taken, "split", GUIInput.split_value(-1, -1, yes)) as reset
+                give 0
+
+            # where on the bar it was taken, from its middle: what the program
+            # is told is where the bar's middle is, so that taking it at its
+            # edge does not move it
+            bar_rect = GUIPaint.rect_of(state, taken)
+
+            call Runtime.record_assign(state, "drag", {"widget": taken,
+                    "grab": x - bar_rect[0] - quotient(bar_rect[2], 2),
+                    "grab_y": y - bar_rect[1] - quotient(bar_rect[3], 2), "across": no,
+                    "split": yes}) as grabbed_splitter
+
+            call GUIHost.capture(state, yes) as captured_splitter
+            call GUI.repaint() as touched_splitter
+            give 0
+
+        ident = GUIInput.hit(state, window, x, y)
+
+        provided ident == absent alternatively lacking GUIInput.usable(ident):
+            call Runtime.record_assign(state, "pressed", absent) as cleared
+            give 0
+
+        item = GUI.widget(ident)
+        kind = item.kind
+        rect = GUIPaint.rect_of(state, ident)
+
+        # a press on the scroll bar of a box is the bar's: it takes the thumb or
+        # moves a page, and does not choose the row or put the caret under it
+        provided (kind == "code"
+                alternatively kind == "listbox"
+                alternatively kind == "table"
+                alternatively kind == "tree"):
+            bar = GUIInput.bar_for(state, ident, rect)
+            sideways = GUIInput.hbar_for(state, ident, rect)
+
+            provided (GUIInput.on_bar(bar, x, y, rect)
+                    alternatively GUIInput.on_hbar(sideways, x, y, rect)):
+                call Runtime.record_assign(state, "pressed", absent) as not_pressed
+
+                provided GUIInput.focusable(ident):
+                    call GUIInput.set_focus(state, ident) as focused_by_bar
+
+                provided GUIInput.on_hbar(sideways, x, y, rect):
+                    call GUIInput.bar_press(state, ident, sideways, x, y) as barred_sideways
+                    give 0
+
+                call GUIInput.bar_press(state, ident, bar, x, y) as barred
+                give 0
+
+        call Runtime.record_assign(state, "pressed", ident) as pressed
+
+        provided GUIInput.focusable(ident):
+            call GUIInput.set_focus(state, ident) as focused
+
+        provided kind among ["input", "password", "textarea"]:
+            call GUIInput.field_press(state, ident, rect, x, y, clicks, shift) as placed
+        otherwise provided kind == "code":
+            call GUIInput.code_pointer(state, ident, rect, x, y, "down", clicks, shift) as pointed
+        otherwise provided kind among ["listbox", "table", "tree"]:
+            call GUIInput.choose(state, ident,
+                    GUIInput.list_index(state, ident, rect, y)) as picked
+        otherwise provided kind == "select":
+            call GUIInput.activate(state, ident) as opened
+        otherwise provided kind == "slider":
+            call GUIInput.slider_set(state, ident, rect, x) as moved
+        otherwise provided kind == "tabs":
+            provided y < rect[1] + 5 * state.scale + 12:
+                spot = GUIInput.tab_spot(state, ident, rect, x)
+                index = quotient(spot, 2)
+
+                provided spot >= 0 also Math.bit_and(spot, 1) == 1:
+                    call GUI.emit(ident, "close_tab", index) as closing_tab
+                otherwise provided (spot >= 0
+                        also index != GUILayout.number(GUIInput.props_of(ident), "selection", 0)):
+                    call GUIInput.put(ident, "selection", index) as chosen_tab
+                    call GUI.emit(ident, "select", item.children[index]) as announced
+
+        call GUI.repaint() as touched
+        give 0
+
+    job mouse_up(state: Card, window: Phrase, x: Whole, y: Whole):
+        provided state.drag != absent:
+            dragged = GUI.record_of(state.drag)
+
+            provided keeps_key(dragged, "split") also GUI.exists(dragged.widget):
+                call GUI.emit(dragged.widget, "split",
+                        GUIInput.split_value(x - dragged.grab, y - dragged.grab_y, yes)) as settled
+
+            call GUIInput.end_drag(state) as dropped
+            call GUIInput.pointer_shape(state, GUIInput.hit(state, window, x, y)) as arrow_again
+            give 0
+
+        pressed = state.pressed
+        call Runtime.record_assign(state, "pressed", absent) as cleared
+        call GUI.repaint() as touched
+
+        provided (pressed != absent
+                also GUI.exists(pressed)
+                also state.modal == absent
+                also GUI.widget(pressed).kind == "code"):
+            call GUIInput.code_pointer(state, pressed, GUIPaint.rect_of(state, pressed), x, y,
+                    "up", 1, no) as released
+
+            give 0
+
+        provided (pressed == absent
+                alternatively lacking GUI.exists(pressed)
+                alternatively state.modal != absent):
+            give 0
+
+        provided (GUIInput.hit(state, window, x, y) == pressed
+                also GUI.widget(pressed).kind among ["button", "menu_item", "checkbox", "radio"]):
+            call GUIInput.activate(state, pressed) as done
+
+        give 0
+
+    job mouse_move(state: Card, window: Phrase, x: Whole, y: Whole, held: Truth):
+        # `held` is whether the left button is down, as the window says it is: a
+        # thumb that is being dragged is let go when it is not (the button was
+        # let go outside the window)
+        found = GUIInput.hit(state, window, x, y)
+
+        provided state.modal != absent:
+            give 0
+
+        provided (state.open != absent
+                also GUI.exists(state.open)
+                also GUI.widget(state.open).kind == "menu_item"):
+            call GUIInput.menu_hover(state, window, x, y) as hovered_menu
+            give 0
+
+        provided state.drag != absent:
+            provided held:
+                provided keeps_key(GUI.record_of(state.drag), "split"):
+                    call GUI.emit(GUI.record_of(state.drag).widget, "split",
+                            GUIInput.split_value(x - GUI.record_of(state.drag).grab,
+                            y - GUI.record_of(state.drag).grab_y, no)) as dragged_splitter
+                otherwise:
+                    call GUIInput.bar_drag(state, x, y) as dragged_bar
+            otherwise:
+                call GUIInput.end_drag(state) as let_go
+                call GUIInput.pointer_shape(state, found) as arrow_back
+
+            give 0
+
+        provided found != state.hover:
+            call Runtime.record_assign(state, "hover", found) as moved
+            call GUIInput.pointer_shape(state, found) as shaped
+            call GUI.repaint() as touched
+
+        hot = GUIInput.hot_bar(state, found, x, y)
+
+        provided hot != state.bar_hot:
+            call Runtime.record_assign(state, "bar_hot", hot) as lit
+            call GUI.repaint() as lit_up
+
+        pressed = state.pressed
+
+        provided (pressed != absent
+                also GUI.exists(pressed)
+                also GUI.widget(pressed).kind == "slider"):
+            call GUIInput.slider_set(state, pressed, GUIPaint.rect_of(state, pressed),
+                    x) as dragged
+
+        provided pressed != absent also GUI.exists(pressed) also GUI.widget(pressed).kind == "code":
+            call GUIInput.code_pointer(state, pressed, GUIPaint.rect_of(state, pressed), x, y,
+                    "drag", 1, no) as selecting
+
+        # a drag that began in a text field grows its selection to where the
+        # pointer is, which may be outside the field
+        provided (held
+                also pressed != absent
+                also GUI.exists(pressed)
+                also GUI.widget(pressed).kind among ["input", "password", "textarea"]):
+            call GUIInput.put(pressed, "cursor", GUIInput.text_position(state, pressed,
+                    GUIPaint.rect_of(state, pressed), x, y)) as dragged_selection
+
+        give 0
+
+    job wheel(state: Card, window: Phrase, x: Whole, y: Whole, delta: Whole, sideways: Truth,
+            ctrl: Truth):
+        # Ctrl with the wheel is for the program as a whole (the event `zoom`
+        # from the window, with the delta: a program that has a size to change
+        # changes it); nothing is scrolled
+        provided ctrl:
+            call GUI.emit(window, "zoom", delta) as zoomed
+            give 0
+
+        found = GUIInput.hit(state, window, x, y)
+
+        # the window reports a turn of the wheel without a position (the host
+        # sends 0, 0): it turns what the pointer is over
+        provided x == 0 also y == 0 also state.hover != absent also GUI.exists(state.hover):
+            found = state.hover
+
+        provided (found != absent
+                also GUI.exists(found)
+                also GUI.widget(found).kind == "code"
+                also GUIInput.usable(found)):
+            provided sideways:
+                call GUI.emit(found, "hscroll", delta) as turned_sideways
+            otherwise:
+                call GUI.emit(found, "scroll", delta) as turned
+
+            give 0
+
+        provided (found == absent
+                alternatively lacking (GUI.widget(found).kind among ["listbox", "table", "tree",
+                        "textarea"])):
+            give 0
+
+        props = GUIInput.props_of(found)
+        choice_total = GUIInput.choice_count(GUI.widget(found).kind, props)
+
+        provided GUI.widget(found).kind == "textarea":
+            choice_total = measure(cut_at(GUILayout.words(props, "value"), "\n"))
+
+        first_row = GUILayout.number(props, "scroll", 0)
+        found_kind = GUI.widget(found).kind
+
+        provided (found_kind == "listbox"
+                alternatively found_kind == "tree"
+                alternatively found_kind == "table"):
+            # the first row the box shows now, so a turn of the wheel starts
+            # from what is on the screen and the end of the list is the end the
+            # wheel stops at
+            header = 0
+            row = GUILayout.row_height(state, GUIInput.line_height(state))
+
+            provided found_kind == "table":
+                row = GUIInput.line_height(state) + 6
+                header = row
+
+            box = GUIPaint.rect_of(state, found)
+
+            provided box != absent:
+                first_row = GUILayout.first_row(first_row, choice_total,
+                        quotient(box[3] - header - 4, row))
+
+        provided delta > 0:
+            first_row = first_row - 3
+        otherwise:
+            first_row = first_row + 3
+
+        provided first_row > choice_total - 1:
+            first_row = choice_total - 1
+
+        provided first_row < 0:
+            first_row = 0
+
+        call GUIInput.put(found, "scroll", first_row) as scrolled
+        give 0
+
+    # ---------- keyboard ----------
+    job edit(state: Card, ident: Phrase, value: Phrase, cursor: Whole):
+        # the field's text is `value` and its caret `cursor`, with nothing
+        # selected, and the program is told
+        call GUIInput.put(ident, "value", value) as stored
+        call GUIInput.put(ident, "cursor", cursor) as placed
+        call GUIInput.put(ident, "anchor", absent) as unselected
+        call GUI.emit(ident, "change", value) as changed
+        give 0
+
+    job insert_text(state: Card, ident: Phrase, added: Phrase):
+        # text typed or pasted: it takes the place of the selection, or goes in
+        # at the caret
+        props = GUIInput.props_of(ident)
+        value = GUILayout.words(props, "value")
+        low = GUILayout.select_low(props, measure(value))
+        high = GUILayout.select_high(props, measure(value))
+
+        call GUIInput.edit(state, ident,
+                excerpt(value, 0, low) + added + excerpt(value, high, measure(value)),
+                low + measure(added)) as done
+
+        give 0
+
+    job char_class(character: Phrase):
+        # 0 a space, 1 part of a name (a letter, a digit, or _), 2 anything
+        # else: the runs a jump by a word moves over, as Studio's editor sees
+        # them
+        provided character == " ":
+            give 0
+
+        provided character among "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_":
+            give 1
+
+        give 2
+
+    job word_before(value: Phrase, position: Whole):
+        # where Ctrl+Left goes: back over spaces, then over the run of the same
+        # kind before them
+        at = position
+
+        during at > 0 also GUIInput.char_class(phrase_at(value, at - 1)) == 0:
+            at = at - 1
+
+        provided at > 0:
+            kind = GUIInput.char_class(phrase_at(value, at - 1))
+
+            during at > 0 also GUIInput.char_class(phrase_at(value, at - 1)) == kind:
+                at = at - 1
+
+        give at
+
+    job word_after(value: Phrase, position: Whole):
+        # where Ctrl+Right goes: forward over the run of the same kind, then
+        # over the spaces after it
+        size = measure(value)
+        at = position
+
+        provided at < size:
+            kind = GUIInput.char_class(phrase_at(value, at))
+
+            during at < size also GUIInput.char_class(phrase_at(value, at)) == kind:
+                at = at + 1
+
+        during at < size also GUIInput.char_class(phrase_at(value, at)) == 0:
+            at = at + 1
+
+        give at
+
+    job run_start(value: Phrase, position: Whole):
+        # the start of the run of characters of one kind that holds the
+        # character at `position` (or the one before it, at the end)
+        size = measure(value)
+
+        provided size == 0:
+            give 0
+
+        at = least(position, size - 1)
+        kind = GUIInput.char_class(phrase_at(value, at))
+
+        during at > 0 also GUIInput.char_class(phrase_at(value, at - 1)) == kind:
+            at = at - 1
+
+        give at
+
+    job run_stop(value: Phrase, position: Whole):
+        size = measure(value)
+
+        provided size == 0:
+            give 0
+
+        at = least(position, size - 1)
+        kind = GUIInput.char_class(phrase_at(value, at))
+
+        during at < size also GUIInput.char_class(phrase_at(value, at)) == kind:
+            at = at + 1
+
+        give at
+
+    job move_caret(state: Card, ident: Phrase, target: Whole, extend: Truth):
+        # the caret goes to `target`. With `extend` the selection grows from
+        # where it was held (the anchor, or the caret when nothing was
+        # selected); without, nothing is selected
+        props = GUIInput.props_of(ident)
+        length = measure(GUILayout.words(props, "value"))
+
+        provided extend:
+            call GUIInput.put(ident, "anchor", GUILayout.anchor_of(props, length)) as held
+        otherwise:
+            call GUIInput.put(ident, "anchor", absent) as released
+
+        call GUIInput.put(ident, "cursor", target) as moved
+        give 0
+
+    job field_press(state: Card, ident: Phrase, rect: Series, x: Whole, y: Whole, clicks: Whole,
+            shift: Truth):
+        # a press in a text field or area: the caret goes under the pointer and
+        # the selection starts there (a drag then grows it); with Shift the
+        # selection grows from where it was held; the second press of a
+        # double-click selects the word, or the spaces, or the punctuation under
+        # the pointer
+        position = GUIInput.text_position(state, ident, rect, x, y)
+        props = GUIInput.props_of(ident)
+        value = GUILayout.words(props, "value")
+
+        provided shift:
+            call GUIInput.move_caret(state, ident, position, yes) as extended
+            give 0
+
+        provided clicks >= 2:
+            call GUIInput.put(ident, "anchor", GUIInput.run_start(value, position)) as word_start
+            call GUIInput.put(ident, "cursor", GUIInput.run_stop(value, position)) as word_end
+            give 0
+
+        call GUIInput.put(ident, "anchor", position) as started
+        call GUIInput.put(ident, "cursor", position) as placed
+        give 0
+
+    job char(state: Card, text_value: Phrase):
+        ident = state.focus
+
+        provided (state.modal != absent
+                alternatively ident == absent
+                alternatively lacking GUI.exists(ident)
+                alternatively lacking GUIInput.usable(ident)):
+            give 0
+
+        provided GUI.widget(ident).kind among ["input", "password", "textarea"]:
+            call GUIInput.insert_text(state, ident, text_value) as typed
+        otherwise provided GUI.widget(ident).kind == "code":
+            call GUI.emit(ident, "typed", text_value) as forwarded
+
+        give 0
+
+    job line_start(value: Phrase, cursor: Whole):
+        position = cursor
+
+        during position > 0 also excerpt(value, position - 1, position) != "\n":
+            position = position - 1
+
+        give position
+
+    job line_stop(value: Phrase, cursor: Whole):
+        position = cursor
+
+        during position < measure(value) also excerpt(value, position, position + 1) != "\n":
+            position = position + 1
+
+        give position
+
+    job line_offset(line_list: Series, row: Whole):
+        # how many characters come before line `row` (each earlier line counts
+        # its line break)
+        total = 0
+
+        walk index through counting(0, row):
+            total = total + measure(line_list[index]) + 1
+
+        give total
+
+    job text_key(state: Card, ident: Phrase, name: Phrase, ctrl: Truth, shift: Truth):
+        # editing keys in a text field or area; true when the key was used.
+        # Ctrl+A selects everything; Ctrl+C and Ctrl+X take the selected text
+        # (and do nothing when nothing is selected, so a field is never emptied
+        # by mistake; a password field never gives its text to the clipboard);
+        # Ctrl+V and typing take the place of the selection; Backspace and
+        # Delete take it away, or one character, or with Ctrl a word; Left,
+        # Right, Home, End, Up, and Down move the caret, or with Shift grow the
+        # selection, and with Ctrl go by words (or to the ends of the text);
+        # Escape says `cancel`
+        kind = GUI.widget(ident).kind
+        props = GUIInput.props_of(ident)
+        value = GUILayout.words(props, "value")
+        length = measure(value)
+        cursor = GUILayout.caret_of(props, length)
+        low = GUILayout.select_low(props, length)
+        high = GUILayout.select_high(props, length)
+        selected = high > low
+
+        provided ctrl also name == "A":
+            call GUIInput.put(ident, "anchor", 0) as from_the_start
+            call GUIInput.put(ident, "cursor", length) as to_the_end
+            give yes
+
+        provided ctrl also name == "V":
+            call GUI.pasted() as pasted
+            call GUIInput.insert_text(state, ident, pasted) as inserted
+            give yes
+
+        provided ctrl also (name == "C" alternatively name == "X"):
+            provided selected:
+                provided kind != "password":
+                    call GUI.copied(excerpt(value, low, high)) as copied
+
+                provided name == "X":
+                    call GUIInput.edit(state, ident,
+                            excerpt(value, 0, low) + excerpt(value, high, length), low) as cut
+
+            give yes
+
+        provided name == "Escape":
+            call GUI.emit(ident, "cancel", value) as cancelled
+            give yes
+
+        provided name == "Backspace" alternatively name == "Delete":
+            first = low
+            last = high
+
+            provided lacking selected:
+                provided name == "Backspace":
+                    first = cursor - 1
+
+                    provided ctrl:
+                        first = GUIInput.word_before(value, cursor)
+
+                    last = cursor
+                otherwise:
+                    last = cursor + 1
+
+                    provided ctrl:
+                        last = GUIInput.word_after(value, cursor)
+
+                    first = cursor
+
+                first = greatest(0, first)
+                last = least(length, last)
+
+            provided last > first:
+                call GUIInput.edit(state, ident,
+                        excerpt(value, 0, first) + excerpt(value, last, length), first) as erased
+
+            give yes
+
+        provided name == "Left" alternatively name == "Right":
+            target = cursor
+
+            provided name == "Left":
+                provided ctrl:
+                    target = GUIInput.word_before(value, cursor)
+                otherwise provided selected also lacking shift:
+                    target = low
+                otherwise:
+                    target = greatest(0, cursor - 1)
+            otherwise:
+                provided ctrl:
+                    target = GUIInput.word_after(value, cursor)
+                otherwise provided selected also lacking shift:
+                    target = high
+                otherwise:
+                    target = least(length, cursor + 1)
+
+            call GUIInput.move_caret(state, ident, target, shift) as moved
+            give yes
+
+        provided name == "Home" alternatively name == "End":
+            target = 0
+
+            provided name == "End":
+                target = length
+
+            provided kind == "textarea" also lacking ctrl:
+                target = GUIInput.line_start(value, cursor)
+
+                provided name == "End":
+                    target = GUIInput.line_stop(value, cursor)
+
+            call GUIInput.move_caret(state, ident, target, shift) as moved
+            give yes
+
+        provided name == "Enter":
+            provided kind == "textarea":
+                call GUIInput.insert_text(state, ident, "\n") as newline
+            otherwise:
+                call GUI.emit(ident, "submit", value) as submitted
+
+            give yes
+
+        provided kind == "textarea" also (name == "Up" alternatively name == "Down"):
+            line_list = cut_at(value, "\n")
+            row = 0
+            counted = 0
+
+            walk index through counting(0, measure(line_list)):
+                provided cursor >= counted also cursor <= counted + measure(line_list[index]):
+                    row = index
+
+                counted = counted + measure(line_list[index]) + 1
+
+            column = cursor - GUIInput.line_offset(line_list, row)
+            target_row = row - 1
+
+            provided name == "Down":
+                target_row = row + 1
+
+            provided target_row >= 0 also target_row < measure(line_list):
+                provided column > measure(line_list[target_row]):
+                    column = measure(line_list[target_row])
+
+                call GUIInput.move_caret(state, ident,
+                        GUIInput.line_offset(line_list, target_row) + column, shift) as moved
+
+            give yes
+
+        give no
+
+    job list_key(state: Card, ident: Phrase, name: Phrase):
+        kind = GUI.widget(ident).kind
+        props = GUIInput.props_of(ident)
+        choice_total = GUIInput.choice_count(kind, props)
+        current = GUILayout.number(props, "selection", -1)
+
+        provided name == "Down":
+            call GUIInput.choose(state, ident, current + 1) as moved
+            give yes
+
+        provided name == "Up":
+            call GUIInput.choose(state, ident, greatest(0, current - 1)) as moved
+            give yes
+
+        provided name == "Home":
+            call GUIInput.choose(state, ident, 0) as moved
+            give yes
+
+        provided name == "End":
+            call GUIInput.choose(state, ident, choice_total - 1) as moved
+            give yes
+
+        give no
+
+    job combination(name: Phrase, ctrl: Truth, shift: Truth):
+        out = name
+
+        provided shift:
+            out = "Shift+" + out
+
+        provided ctrl:
+            out = "Ctrl+" + out
+
+        give out
+
+    job key(state: Card, window: Phrase, name: Phrase, ctrl: Truth, shift: Truth):
+        provided state.modal != absent:
+            call Runtime.record_assign(GUI.record_of(state.modal), "key", name) as noted
+            give 0
+
+        provided (state.open != absent
+                also GUI.exists(state.open)
+                also GUI.widget(state.open).kind == "menu_item"):
+            call GUIInput.menu_key(state, name) as used_menu
+            give 0
+
+        provided state.open != absent:
+            provided name == "Escape":
+                call Runtime.record_assign(state, "open", absent) as closed
+                call GUI.repaint() as touched
+                give 0
+
+        shortcut = GUIInput.combination(name, ctrl, shift)
+        key = window + ":" + shortcut
+
+        provided ((ctrl alternatively GUIInput.function_key(name))
+                also keeps_key(state.shortcuts, key)):
+            call GUI.push({"type": "shortcut", "widget": window, "value": shortcut,
+                    "operation": state.shortcuts[key]}) as fired
+
+            give 0
+
+        ident = state.focus
+
+        provided name == "Tab" also lacking GUIInput.keeps_tab(state):
+            call GUIInput.move_focus(state, window, shift) as moved
+            give 0
+
+        provided (ident == absent
+                alternatively lacking GUI.exists(ident)
+                alternatively lacking GUIInput.usable(ident)):
+            give 0
+
+        item = GUI.widget(ident)
+        kind = item.kind
+
+        provided keeps_key(item.handlers, "key"):
+            call GUI.emit(ident, "key", name) as keyed
+
+        provided kind among ["input", "password", "textarea"]:
+            call GUIInput.text_key(state, ident, name, ctrl, shift) as used
+        otherwise provided kind == "code":
+            call GUI.emit(ident, "keypress",
+                    {"name": name, "ctrl": ctrl, "shift": shift}) as forwarded
+        otherwise provided kind among ["button", "checkbox", "radio", "menu_item"]:
+            provided name == "Enter" alternatively name == "Space":
+                call GUIInput.activate(state, ident) as pressed
+        otherwise provided kind == "select":
+            provided name == "Enter" alternatively name == "Space":
+                call GUIInput.activate(state, ident) as toggled
+            otherwise provided name == "Down" alternatively name == "Up":
+                props = GUIInput.props_of(ident)
+                current = GUILayout.number(props, "selection", -1)
+                step = 1
+
+                provided name == "Up":
+                    step = -1
+
+                call GUIInput.choose(state, ident, greatest(0, current + step)) as moved
+        otherwise provided kind among ["listbox", "table", "tree"]:
+            call GUIInput.list_key(state, ident, name) as used
+        otherwise provided kind == "slider":
+            props = GUIInput.props_of(ident)
+            low = GUILayout.number(props, "minimum", 0)
+            high = GUILayout.number(props, "maximum", 100)
+            value = GUILayout.number(props, "value", low)
+            step = greatest(1, quotient(high - low, 20))
+            target = value
+
+            provided name == "Left" alternatively name == "Down":
+                target = greatest(low, value - step)
+
+            provided name == "Right" alternatively name == "Up":
+                target = least(high, value + step)
+
+            provided name == "Home":
+                target = low
+
+            provided name == "End":
+                target = high
+
+            provided target != value:
+                call GUIInput.put(ident, "value", target) as stored
+                call GUI.emit(ident, "change", target) as changed
+
+        call GUI.repaint() as touched
+        give 0
+
+    # ---------- the entry point ----------
+    job resize(state: Card, window: Phrase, width: Whole, height: Whole):
+        # the window has a new size: its width and height are noted, the widgets
+        # will be laid out again, and the program is told (the event `resize`,
+        # with [width, height]) so that it can show what now fits: a code editor
+        # shows only the rows its program gives it, and the program learns how
+        # many fit from the picture made at the new size
+        props = GUIInput.props_of(window)
+
+        provided (width == GUILayout.number(props, "width", 0)
+                also height == GUILayout.number(props, "height", 0)):
+            give 0
+
+        call Runtime.record_assign(props, "width", width) as w
+        call Runtime.record_assign(props, "height", height) as h
+        call GUI.touch() as laid_out_again
+        call GUI.emit(window, "resize", [width, height]) as told
+        give 0
+
+    job handle(state: Card, window: Phrase, event: Card):
+        kind = event.type
+
+        provided kind == "resize" also keeps_key(event, "width") also keeps_key(event, "height"):
+            call GUIInput.resize(state, window, event.width, event.height) as resized
+        otherwise provided kind == "mouse_down":
+            clicks = 1
+
+            provided keeps_key(event, "clicks"):
+                clicks = event.clicks
+
+            button = 1
+
+            provided keeps_key(event, "button"):
+                button = event.button
+
+            call GUIInput.mouse_down(state, window, event.x, event.y, clicks,
+                    keeps_key(event, "shift") also event.shift == yes, button) as handled
+        otherwise provided kind == "mouse_up":
+            call GUIInput.mouse_up(state, window, event.x, event.y) as handled
+        otherwise provided kind == "mouse_move":
+            held = yes
+
+            provided keeps_key(event, "held"):
+                held = event.held == yes
+
+            call GUIInput.mouse_move(state, window, event.x, event.y, held) as handled
+        otherwise provided kind == "wheel":
+            call GUIInput.wheel(state, window, event.x, event.y, event.delta,
+                    keeps_key(event, "sideways") also event.sideways == yes,
+                    keeps_key(event, "ctrl") also event.ctrl == yes) as handled
+        otherwise provided kind == "char":
+            call GUIInput.char(state, event.text) as handled
+        otherwise provided kind == "key":
+            ctrl = keeps_key(event, "ctrl") also event.ctrl == yes
+            shift = keeps_key(event, "shift") also event.shift == yes
+            call GUIInput.key(state, window, event.name, ctrl, shift) as handled
+
+        give 0

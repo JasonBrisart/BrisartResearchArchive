@@ -1,0 +1,355 @@
+## Purpose:
+##     The colours of a BCC program in BCC Studio, written in BCC raw mode: it
+##     cuts one line of source into the pieces an editor colours (a
+##     documentation note, a note, a phrase, a number, a word of the language, a
+##     plain word that stands for an operator, a type, a helper, a library, a
+##     job being called, and yes, no, and absent) and says which class each
+##     piece is. The words come from the language's own list
+##     (compiler/vocabulary.bcc), so the colours can never disagree with what
+##     the compiler accepts or refuses. A line is cut up on its own, so
+##     colouring one line never needs the lines around it, and the answer for a
+##     line is kept by the text of the line, so typing re-colours one line and
+##     not the screen.
+##
+## Communication / relationships:
+##     tools/studio/view.bcc asks Syntax.cached for every visible line of a
+##     program, and Syntax.cached_document for every visible line of a document
+##     (a .bccdoc file, whose colours are Documents.runs in
+##     tools/documents.bcc), while it builds what the editor control shows; the
+##     window paints each class in the colour runtime/library/gui/paint.bcc
+##     (GUIPaint.syntax_colors) gives its number. Uses Vocabulary.words,
+##     Vocabulary.helpers, and Vocabulary.operator_words from
+##     compiler/vocabulary.bcc. tests/studio_syntax.bcc checks every class and
+##     the cases that are easy to get wrong.
+##
+## Settings / parameters:
+##     Syntax.tables() -> the sets of names to look in (words, helpers, types,
+##     literals) and the plain words of the operators (operators), built once;
+##     the words are the language's list plus `as`, `to`, `from`, `down`,
+##     `where`, and `against`, which the list leaves out because no statement
+##     begins with them; Syntax.phrase_after(line, start, words) -> the index
+##     after `words` written one after another from `start`, or -1;
+##     Syntax.operator_end(tables, line, start) -> the index after the plain
+##     words of an operator that begin at `start`, or -1; Syntax.runs(tables,
+##     line) -> a Series of [start, stop, class] in order, for the pieces that
+##     are not plain, where start is the index of the first character and stop
+##     the index after the last. Classes: 1 a word of the language, or the plain
+##     words of an operator (equals, differs from, below, above, at most, at
+##     least, plus, minus, times, divided by, remainder after dividing by) as
+##     one piece, 2 a type (Whole, Exact, Truth, Phrase, Series, Card, Mixed), 3
+##     a phrase (text in quotes, with its quotes), 4 a number, 5 a note (from a
+##     # to the end of the line), 10 a documentation note (a line whose first
+##     characters are ##, which is how every file's header is written), 6 a
+##     helper called as in size(x), 7 a library (a Name before a point), 8 a job
+##     being called (a name after a point and before a bracket), 9 yes, no, or
+##     absent. Syntax.cache() -> the holder Syntax.cached keeps answers in, by
+##     the text of the line.
+##
+## Edge cases:
+##     A # inside a phrase does not begin a note, and a quote inside a note does
+##     not begin a phrase. The plain words of an operator are coloured only
+##     where the compiler's lexer reads them as one: straight after something
+##     that has a value, which here is a number, a phrase, a closing bracket,
+##     yes, no, absent, or a name that is not a word of the language, so `below`
+##     first on a line, after a point, after a comma or an opening bracket, or
+##     after a word of the language such as `show` is a plain name, and a phrase
+##     is coloured whole or not at all (`a differs b` has no operator in it).
+##     Two # begin a documentation note only as the first thing on a line; after
+##     code they are an ordinary note. A phrase with no closing quote runs to
+##     the end of the line, and a backslash inside a phrase hides the character
+##     after it. A word of the language that is being assigned to (`note = 1`,
+##     `folder = x`) is a plain name, and so is a name after a point that is not
+##     called (`item.folder`). The cache keeps 3000 lines and then starts again.
+##
+## Known limitations:
+##     Colouring looks at one line, so it cannot know that a word is a name in a
+##     context where a word of the language could not be (the word after `walk`,
+##     for example, is coloured as the word it is when it spells one). A helper
+##     is coloured only when it is called with a bracket straight after its
+##     name. The rule for the plain words of an operator is the lexer's, read
+##     from one line: a name after a word of the language is taken to begin a
+##     value, as it does there, where the statement word is not part of the
+##     expression. There is no colour for an error: the compiler's own messages
+##     are shown as problems (tools/studio/problems.bcc).
+##
+## Examples:
+##     Syntax.runs(Syntax.tables(), "give 1  # done")   ->  [[0, 4, 1], [5, 6, 4], [8, 14, 5]]
+##     Syntax.runs(Syntax.tables(), "## Purpose:")      ->  [[0, 11, 10]]
+
+raw mode
+needs "../../compiler/vocabulary.bcc"
+needs "../documents.bcc"
+
+library Syntax:
+    job tables():
+        words = {"as": 1, "to": 1, "from": 1, "down": 1, "where": 1, "against": 1}
+
+        walk word through Vocabulary.words():
+            words = card_set(words, word, 1)
+
+        helpers = {}
+
+        walk name through Vocabulary.helpers():
+            helpers = card_set(helpers, name, 1)
+
+        give {"words": words, "helpers": helpers, "operators": Vocabulary.operator_words(),
+                "types": {"Whole": 1, "Exact": 1, "Truth": 1,
+                "Phrase": 1, "Series": 1, "Card": 1, "Mixed": 1}, "literals": {"yes": 1, "no": 1,
+                "absent": 1}}
+
+    job is_start(character: Phrase):
+        give character among "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_"
+
+    job is_word(character: Phrase):
+        give character among "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789"
+
+    job is_digit(character: Phrase):
+        give character among "0123456789"
+
+    job word_end(line: Phrase, start: Whole):
+        size = measure(line)
+        position = start
+
+        during position < size also Syntax.is_word(phrase_at(line, position)):
+            position = position + 1
+
+        give position
+
+    job digits_end(line: Phrase, start: Whole):
+        # the index after the digits that begin at `start`, taking a single _
+        # that stands between two digits (1_000_000), as the compiler's lexer
+        # does
+        size = measure(line)
+        position = start
+
+        during position < size:
+            character = phrase_at(line, position)
+
+            provided Syntax.is_digit(character):
+                position = position + 1
+            otherwise provided (character == "_"
+                    also position > start
+                    also position + 1 < size
+                    also Syntax.is_digit(phrase_at(line, position + 1))):
+                position = position + 1
+            otherwise:
+                give position
+
+        give position
+
+    job number_end(line: Phrase, start: Whole):
+        position = Syntax.digits_end(line, start)
+
+        provided (position + 1 < measure(line)
+                also phrase_at(line, position) == "."
+                also Syntax.is_digit(phrase_at(line, position + 1))):
+            position = Syntax.digits_end(line, position + 1)
+
+        give position
+
+    job phrase_end(line: Phrase, start: Whole):
+        # the index after the closing quote of the phrase that opens at `start`,
+        # or the end of the line when it is never closed
+        size = measure(line)
+        position = start + 1
+
+        during position < size:
+            character = phrase_at(line, position)
+
+            provided character == "\\":
+                position = position + 2
+            otherwise provided character == "\"":
+                give position + 1
+            otherwise:
+                position = position + 1
+
+        give size
+
+    job phrase_after(line: Phrase, start: Whole, words: Series):
+        # the index after `words` written one after another from `start`, with
+        # spaces between them, or -1 when they are not there in that order
+        size = measure(line)
+        position = start
+        step = 0
+
+        during step < measure(words):
+            provided lacking (position < size also Syntax.is_start(phrase_at(line, position))):
+                give -1
+
+            after = Syntax.word_end(line, position)
+
+            provided excerpt(line, position, after) != words[step]:
+                give -1
+
+            position = after
+            step = step + 1
+
+            provided step < measure(words):
+                provided lacking (position < size also phrase_at(line, position) == " "):
+                    give -1
+
+                during position < size also phrase_at(line, position) == " ":
+                    position = position + 1
+
+        give position
+
+    job operator_end(tables: Card, line: Phrase, start: Whole):
+        # the index after the plain words of the operator that begin at `start`
+        # (the first phrase of Vocabulary.operator_words that is all there,
+        # which is the longest), or -1 when none does
+        walk entry through tables.operators:
+            found = Syntax.phrase_after(line, start, entry.words)
+
+            provided found >= 0:
+                give found
+
+        give -1
+
+    job classify(tables: Card, line: Phrase, start: Whole, finish: Whole):
+        # the class of the name at line[start:finish]; 0 when it is plain
+        name = excerpt(line, start, finish)
+        size = measure(line)
+        before = ""
+
+        provided start > 0:
+            before = phrase_at(line, start - 1)
+
+        next_at = finish
+
+        during next_at < size also phrase_at(line, next_at) == " ":
+            next_at = next_at + 1
+
+        next_character = ""
+
+        provided next_at < size:
+            next_character = phrase_at(line, next_at)
+
+        called = next_character == "(" also next_at == finish
+
+        provided before == ".":
+            provided called:
+                give 8
+
+            give 0
+
+        provided keeps_key(tables.literals, name):
+            give 9
+
+        provided keeps_key(tables.types, name):
+            give 2
+
+        provided keeps_key(tables.words, name):
+            provided (next_character == "="
+                    also lacking (next_at + 1 < size also phrase_at(line, next_at + 1) == "=")):
+                give 0
+
+            give 1
+
+        provided called also keeps_key(tables.helpers, name):
+            give 6
+
+        provided (phrase_at(name, 0) among "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                also next_character == "."
+                also next_at == finish):
+            give 7
+
+        give 0
+
+    job runs(tables: Card, line: Phrase):
+        # `has_value` is whether what came just before could end a value, which
+        # is when the plain words of an operator are read as one
+        # (compiler/lexer.bcc): a number, a phrase, a closing bracket, yes, no,
+        # absent, or a name that is not a word of the language
+        out = []
+        size = measure(line)
+        position = 0
+        has_value = no
+
+        during position < size:
+            character = phrase_at(line, position)
+
+            provided character == "#":
+                kind = 5
+
+                provided (position + 1 < size
+                        also phrase_at(line, position + 1) == "#"
+                        also clear_edges(excerpt(line, 0, position)) == ""):
+                    kind = 10
+
+                add [position, size, kind] to out
+                position = size
+            otherwise provided character == "\"":
+                after = Syntax.phrase_end(line, position)
+                add [position, after, 3] to out
+                position = after
+                has_value = yes
+            otherwise provided Syntax.is_digit(character):
+                after = Syntax.number_end(line, position)
+                add [position, after, 4] to out
+                position = after
+                has_value = yes
+            otherwise provided Syntax.is_start(character):
+                provided has_value:
+                    operator_stop = Syntax.operator_end(tables, line, position)
+
+                    provided operator_stop >= 0:
+                        add [position, operator_stop, 1] to out
+                        position = operator_stop
+                        has_value = no
+                        skip
+
+                after = Syntax.word_end(line, position)
+                kind = Syntax.classify(tables, line, position, after)
+
+                provided kind > 0:
+                    add [position, after, kind] to out
+
+                position = after
+                has_value = kind != 1 also kind != 2
+            otherwise:
+                provided character among ")]}":
+                    has_value = yes
+                otherwise provided character != " ":
+                    has_value = no
+
+                position = position + 1
+
+        give out
+
+    job cache():
+        give {"map": {}, "size": 0}
+
+    job keep(holder: Card, key: Phrase, found: Series):
+        # remembers the pieces of a line under `key`; the memory is emptied when
+        # it holds 3000
+        provided holder.size >= 3000:
+            call Runtime.record_assign(holder, "map", {}) as emptied
+            call Runtime.record_assign(holder, "size", 0) as recounted
+
+        call Runtime.record_assign(holder.map, key, found) as kept
+        call Runtime.record_assign(holder, "size", holder.size + 1) as counted
+        give 0
+
+    job cached(tables: Card, holder: Card, line: Phrase):
+        # the pieces of a line, from what was worked out before for the same
+        # text
+        provided keeps_key(holder.map, line):
+            give holder.map[line]
+
+        found = Syntax.runs(tables, line)
+        call Syntax.keep(holder, line, found) as remembered
+        give found
+
+    job cached_document(holder: Card, line: Phrase):
+        # the same for a line of a document (Documents.runs): under a key that
+        # begins with a control character, which no line of a program has, so a
+        # document and a program that are open at once never take each other's
+        # colours
+        key = Runtime.char_text(1) + line
+
+        provided keeps_key(holder.map, key):
+            give holder.map[key]
+
+        found = Documents.runs(line)
+        call Syntax.keep(holder, key, found) as remembered
+        give found

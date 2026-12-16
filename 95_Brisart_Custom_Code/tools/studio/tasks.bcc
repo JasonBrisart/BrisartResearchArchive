@@ -1,0 +1,410 @@
+## Purpose:
+##     The work BCC Studio hands to the compiler, written in BCC raw mode: which
+##     command lines each action (Check, Run, Build, Build all, Test, Format,
+##     Lint, Audit) starts and in what order, starting one without waiting for
+##     it, asking whether it is still going, reading what it has printed so far,
+##     and ending it. The window never freezes while a program builds or runs,
+##     because it starts the compiler (the same bcc.exe that started Studio)
+##     alongside itself and looks at it on a timer. Everything is a command of
+##     bcc.exe: the program of a Run is started by `bcc run`, not by Studio.
+##
+## Communication / relationships:
+##     tools/studio.bcc calls Tasks.steps for the command lines, Tasks.begin to
+##     start one, Tasks.running and Tasks.output on every tick of its timer,
+##     Tasks.finish when the process has ended, and Tasks.stop (a build, check,
+##     or test) or Tasks.stop_program (a run) for the Stop button; Tasks.plan,
+##     Tasks.input_for, Tasks.stop_name, and Tasks.arm for a run's arguments,
+##     its input, and its stop file. Starts processes with
+##     Runtime.start_command_with, asks with Runtime.command_running, ends one
+##     with Runtime.finish_command, and reads a file another process still
+##     writes with Runtime.read_shared (runtime/process.bcc,
+##     runtime/storage.bcc). The Paths library names a build's executable.
+##     tests/studio_tasks.bcc checks the command lines and runs a small command
+##     to its end.
+##
+## Settings / parameters:
+##     Tasks.plan(compiler, action, path, arguments) -> what Studio starts:
+##     Tasks.steps, with `arguments` (text as a command line has it: `one "two
+##     words" 3`) added to the one command of a run. Tasks.input_for(path,
+##     chosen) -> the file a run reads as standard input: `chosen` when it is
+##     not empty, else PATH with the extension .input when that file exists (the
+##     same convention `bcc verify` uses for a parity program), else "".
+##     Tasks.stop_name() -> build/studio-stop-NNNNNNNN.txt, a name for each
+##     Studio (Studio.fresh makes it, app.stop). Tasks.arm(stop_file) removes a
+##     stop file left over and sets BCC_STOP_FILE to it in Studio's environment,
+##     which every command Studio starts inherits; `bcc run` ends the program it
+##     started, with the exit code 3221225786, when that file appears.
+##     Tasks.stop_program(handle, stop_file) writes it, waits up to three
+##     seconds for `bcc run` to end, and ends `bcc run` itself if it has not.
+##     Tasks.keep_typed(text) writes the text typed in the Input panel to
+##     Tasks.typed_file() (build/studio-input.txt), with a last line break added
+##     if it has none, and returns that name. Tasks.begin_with(line, source)
+##     starts a command with `source` as its standard input.
+##     Tasks.steps(compiler, action, path) -> the command lines of an action,
+##     one after another: check, run, fmt, and lint are one command on the file;
+##     build names its executable beside the file; export builds it to
+##     Tasks.export_target(path), build/export/NAME/NAME.exe, where NAME is the
+##     file's name, or its folder's for a run.bcc (Tasks.export_name); buildall
+##     is `bcc buildall FOLDER` (`path` is the folder, which Studio gives as "."
+##     so it builds the folder it works in); test builds the file's tests to
+##     build/studio-tests.exe and then runs that; audit is `bcc audit` on the
+##     file, what the program may touch; Tasks.output_file() is where a
+##     command's standard output and standard error go together
+##     (build/studio-task.out). Tasks.label(action) -> the name the status line
+##     uses for an action: the action, Build all for buildall, and Export for
+##     export. Tasks.begin(line) -> the process handle, or -1;
+##     Tasks.running(handle); Tasks.finish(handle) -> its exit code (-2 when it
+##     was still running and was ended); Tasks.stop(handle) ends it;
+##     Tasks.output() -> what the command has written so far;
+##     Tasks.verdict(action, code) -> the status line text.
+##     Tasks.summary(action, path, code, problems) -> the lines that end the
+##     output of a Check, Build, or Export: `Build succeeded` or `Build failed`
+##     (Check passed or failed, Export succeeded or failed), then Program, and
+##     either Target, Output, and Warden, or how many Problems are listed; []
+##     for any other action and for a command stopped or not started.
+##     Tasks.audit_summary(path, code, text, problems) -> the lines that end an
+##     Audit (`bcc audit`): What the program may touch, then one row for each
+##     IMPACT row it printed (Runs, Adds, Removes, Reads, Changes, Shows,
+##     Internet), its ASKS row, and what the warden holds it to; Audit failed
+##     and the count of problems when it did not work.
+##
+##     Tasks.is_program(text) -> whether a source's first job, the job that
+##     runs, is `job start(`, at the left edge or inside a library;
+##     Tasks.run_target(path, text, sibling) -> the file a Run starts: the open
+##     file when it is a program, else Tasks.sibling_run(path), the run.bcc in
+##     its folder, when `sibling` says there is one, else the open file.
+##
+## Edge cases:
+##     A command that cannot be started gives the handle -1 and Tasks.running
+##     says no. A run with an input file that is shorter than the program asks
+##     for ends with the program's own error (`ask` at the end of input is "EOF
+##     when reading a line"), not a wait. The stop file is looked for by `bcc
+##     run` every 200 milliseconds, so Stop takes up to that long; a build,
+##     check, test, lint, or format has no program to end, and Stop ends its
+##     compiler at once. A test run (the second step of Test) is ended at once
+##     too, and what it started is not ended with it: Stop on a Build all ends
+##     `bcc buildall` and lets the one build it had started finish by itself. A
+##     program that starts another program leaves that one running when it is
+##     stopped. Output is read while the process still has the file open
+##     (shared), so a read can end half way through a line, and the window shows
+##     complete lines until the process has finished. Only one command's output
+##     file exists: Studio runs one command at a time, and keeps the output of
+##     the steps before it in memory.
+##
+## Known limitations:
+##     Input is read from a file, or from what was typed in Studio's Input panel
+##     before the run, and not typed while the program runs (that needs a pipe,
+##     which BCC cannot make yet:
+##     tools/studio.bcc says why). A program with its own window runs, and
+##     Studio stays usable meanwhile.
+##     A command other than a run has Studio's own standard input.
+##
+## Examples:
+##     Tasks.steps("bcc.exe", "build", "a.bcc")   ->   ["bcc.exe build a.bcc a.exe"]
+
+raw mode
+
+library Tasks:
+    job output_file():
+        give "build/studio-task.out"
+
+    job steps(compiler: Phrase, action: Phrase, path: Phrase):
+        tool = Runtime.quote_argument(compiler)
+        file = Runtime.quote_argument(path)
+
+        provided action == "build":
+            give [tool + " build " + file + " " + Runtime.quote_argument(Paths.with_extension(path,
+                    "exe"))]
+
+        provided action == "export":
+            give [tool + " build " + file + " " + Runtime.quote_argument(Tasks.export_target(path))]
+
+        provided action == "test":
+            # build/studio-task-tests.exe and not build/studio-tests.exe, which
+            # is the executable `bcc verify` builds from tests/studio.bcc: while
+            # that runs, Windows will not let Test write over it, and Test
+            # failed every time it was checked
+            give [tool + " test " + file + " build/studio-task-tests.exe",
+                    "build/studio-task-tests.exe"]
+
+        provided action == "buildall":
+            give [tool + " buildall " + file]
+
+        provided action among ["check", "run", "fmt", "lint", "audit"]:
+            give [tool + " " + action + " " + file]
+
+        give []
+
+    job is_program(text: Phrase):
+        # whether a source is a program that runs on its own: its first job, the
+        # one the compiler runs, is called start, whether it is written at the
+        # left edge or inside a library (examples/records.bcc and
+        # tools/studio.bcc are both). A file whose first job has another name,
+        # such as a library of helpers, is not
+        walk row through by_lines(substitute(text, "\r", "")):
+            provided begins_with(clear_edges(row), "job "):
+                give begins_with(clear_edges(row), "job start(")
+
+        give no
+
+    job run_target(path: Phrase, text: Phrase, sibling: Truth):
+        # the file a Run starts: the open file when it is a program, else the
+        # run.bcc beside it when there is one (`sibling`), the file a program of
+        # several files is started from, so Run works from any file of the
+        # program; else the open file, and the compiler says why it cannot run
+        provided Tasks.is_program(text):
+            give path
+
+        provided sibling also in_lowercase(Paths.name(path)) != "run.bcc":
+            give Tasks.sibling_run(path)
+
+        give path
+
+    job sibling_run(path: Phrase):
+        # the run.bcc in the folder of `path`
+        folder = Paths.parent(path)
+
+        provided folder == "" alternatively folder == ".":
+            give "run.bcc"
+
+        give folder + "/run.bcc"
+
+    job export_name(path: Phrase):
+        # the name an exported program is given: the file's own, except that a
+        # run.bcc, the file a program is started from, gives its folder's name
+        name = Paths.stem(path)
+        folder = Paths.name(Paths.parent(path))
+
+        provided in_lowercase(name) == "run" also folder != "" also folder != ".":
+            give folder
+
+        give name
+
+    job export_target(path: Phrase):
+        # where Export writes the program: build/export/NAME/NAME.exe of the
+        # folder Studio works in, a folder of its own that holds the program and
+        # its seal and nothing else, ready to copy to another computer
+        name = Tasks.export_name(path)
+        give "build/export/" + name + "/" + name + ".exe"
+
+    job plan(compiler: Phrase, action: Phrase, path: Phrase, arguments: Phrase):
+        # what Studio starts for an action: Tasks.steps, with the program's own
+        # arguments (written the way a command line has them) added to a run
+        lines = Tasks.steps(compiler, action, path)
+
+        provided action == "run" also measure(lines) == 1 also clear_edges(arguments) != "":
+            give [lines[0] + " " + clear_edges(arguments)]
+
+        give lines
+
+    job input_for(path: Phrase, chosen: Phrase):
+        # the file a run reads as its standard input: the one chosen, else the
+        # file beside the program with the same name and the extension .input
+        # (the file `bcc verify` gives a parity program), else "" for none
+        provided clear_edges(chosen) != "":
+            give clear_edges(chosen)
+
+        sibling = Paths.with_extension(path, "input")
+
+        provided Runtime.attributes(sibling) >= 0:
+            give sibling
+
+        give ""
+
+    job typed_file():
+        # where the text typed in Studio's Input panel is written for a run to
+        # read
+        give "build/studio-input.txt"
+
+    job keep_typed(typed: Phrase):
+        # writes what was typed as the file a run reads (a last line break added
+        # when it has none, so the last line is a whole line), and returns the
+        # file's name
+        content = typed
+
+        provided lacking finishes_with(content, "\n"):
+            content = content + "\n"
+
+        call Runtime.make_parents(Tasks.typed_file()) as made
+        call Runtime.save_text(Tasks.typed_file(), content) as written
+        give Tasks.typed_file()
+
+    job stop_name():
+        # a name for the file whose appearance ends the program a `bcc run`
+        # started (BCC_STOP_FILE, runtime/process.bcc): one for each Studio,
+        # made when it starts, so a Stop in one window never ends a program of
+        # another (or of the Studio that started this one)
+        give "build/studio-stop-" + fill_front(to_phrase(Runtime.unique_number()), 8, "0") + ".txt"
+
+    job arm(stop_file: Phrase):
+        # before a run: no stop file left over from another run, and the
+        # environment of everything Studio starts names this one
+        call Runtime.make_parents(stop_file) as made
+        call Runtime.remove_tree(stop_file) as cleared
+        call Runtime.set_env("BCC_STOP_FILE", stop_file) as exported
+        give 0
+
+    job label(action: Phrase):
+        # an action as the status line names it: its own word, except Build all
+        provided action == "buildall":
+            give "Build all"
+
+        provided action == "export":
+            give "Export"
+
+        give action
+
+    job verdict(action: Phrase, code: Whole):
+        provided code == -2:
+            give Tasks.label(action) + ": stopped"
+
+        provided code == -1:
+            give Tasks.label(action) + ": could not be started"
+
+        give Tasks.label(action) + ": exit " + to_phrase(code)
+
+    job summary(action: Phrase, path: Phrase, code: Whole, problems: Whole):
+        # the few lines that end the output of a Check, a Build, or an Export,
+        # so what happened is read at a glance and not dug out of what the
+        # compiler printed: whether it worked, the program, and for a build the
+        # target and the file it wrote, or, when it did not work, how many
+        # problems the Problems tab lists. A successful compile has passed the
+        # warden, which is part of every compile. Nothing for any other action,
+        # or for a command that was stopped (-2) or could not be started (-1),
+        # which Tasks.verdict already says
+        provided lacking (action among ["check", "build", "export"]):
+            give []
+
+        provided code < 0:
+            give []
+
+        words = {"check": ["Check passed", "Check failed"], "build": ["Build succeeded",
+                "Build failed"], "export": ["Export succeeded", "Export failed"]}
+
+        rows = []
+
+        provided code == 0:
+            add words[action][0] to rows
+        otherwise:
+            add words[action][1] to rows
+
+        add "  " + fill_back("Program", 10, " ") + path to rows
+
+        provided code != 0:
+            provided problems > 0:
+                add "  " + fill_back("Problems", 10,
+                        " ") + to_phrase(problems) + ", listed in the Problems tab; a click on one goes to its line" to rows
+            otherwise:
+                add "  " + fill_back("Problems", 10,
+                        " ") + "none with a line to go to: the output above says what went wrong" to rows
+
+            give rows
+
+        provided action == "build":
+            add "  " + fill_back("Target", 10,
+                    " ") + "Windows on ARM64 (a PE32+ executable)" to rows
+
+            add "  " + fill_back("Output", 10, " ") + Paths.with_extension(path, "exe") to rows
+
+        provided action == "export":
+            add "  " + fill_back("Target", 10,
+                    " ") + "Windows on ARM64 (a PE32+ executable)" to rows
+
+            add "  " + fill_back("Output", 10, " ") + Tasks.export_target(path) to rows
+
+        add "  " + fill_back("Warden", 10, " ") + "passed (the warden checks every compile)" to rows
+        give rows
+
+    job audit_summary(path: Phrase, code: Whole, text: Phrase, problems: Whole):
+        # the lines that end an Audit: what the program may touch, in plain
+        # words, from the IMPACT rows and the ASKS row `bcc audit` printed (the
+        # warden's own words, Warden.impact_lines and Warden.asks_line), so the
+        # reach of a program is read before it is ever run; when the audit
+        # failed, how many problems the Problems tab lists. [] for a command
+        # stopped or not started
+        provided code < 0:
+            give []
+
+        provided code != 0:
+            rows = ["Audit failed", "  " + fill_back("Program", 10, " ") + path]
+
+            provided problems > 0:
+                add "  " + fill_back("Problems", 10,
+                        " ") + to_phrase(problems) + ", listed in the Problems tab; a click on one goes to its line" to rows
+            otherwise:
+                add "  " + fill_back("Problems", 10,
+                        " ") + "none with a line to go to: the output above says what went wrong" to rows
+
+            give rows
+
+        rows = ["What the program may touch", "  " + fill_back("Program", 10, " ") + path]
+
+        walk line through cut_at(substitute(text, "\r", ""), "\n"):
+            provided begins_with(line, "IMPACT "):
+                rest = excerpt(line, 7, measure(line))
+                colon = place_of(rest, ": ")
+
+                provided colon > 0:
+                    key = excerpt(rest, 0, colon)
+                    named = in_capitals(excerpt(key, 0, 1)) + excerpt(key, 1, measure(key))
+
+                    add "  " + fill_back(named, 10, " ") + excerpt(rest, colon + 2,
+                            measure(rest)) to rows
+            otherwise provided begins_with(line, "ASKS "):
+                add "  " + fill_back("Asks", 10, " ") + excerpt(line, 5, measure(line)) to rows
+
+        add "  " + fill_back("Warden", 10,
+                " ") + "refuses the program if it reaches anything its needs lines do not ask for" to rows
+
+        give rows
+
+    job begin_with(line: Phrase, source: Phrase):
+        # starts the command alongside and returns its handle (-1 when it could
+        # not be started);
+        # `source` is the file the program reads as its standard input, or ""
+        # for Studio's own
+        call Runtime.make_parents(Tasks.output_file()) as made
+        call Runtime.start_command_with(line, source, Tasks.output_file()) as handle
+        give handle
+
+    job begin(line: Phrase):
+        call Tasks.begin_with(line, "") as handle
+        give handle
+
+    job running(handle: Whole):
+        provided handle < 0:
+            give no
+
+        give Runtime.command_running(handle) == 1
+
+    job finish(handle: Whole):
+        give Runtime.finish_command(handle, 0)
+
+    job stop(handle: Whole):
+        provided handle < 0:
+            give -1
+
+        give Runtime.finish_command(handle, 0)
+
+    job stop_program(handle: Whole, stop_file: Phrase):
+        # Stop for a run: asks the program to end by writing the stop file (`bcc
+        # run` is watching for it and ends the program), waits up to three
+        # seconds for `bcc run` to finish, and ends `bcc run` itself if it has
+        # not. Returns what finish_command does: the exit code, or -2 when it
+        # had to be ended; -1 when there is nothing to stop
+        provided handle < 0:
+            give -1
+
+        call Runtime.make_parents(stop_file) as made
+        call Runtime.save_text(stop_file, "stop\n") as written
+        call Runtime.finish_command(handle, 3000) as code
+        call Runtime.remove_tree(stop_file) as cleared
+        give code
+
+    job output():
+        found = Runtime.read_shared(Tasks.output_file())
+
+        provided found == -1:
+            give ""
+
+        give Memory.text(found)

@@ -1,0 +1,13 @@
+changed new
+recovered Abort
+changed new leaf
+inner undone
+outer
+outer
+outer undoes committed inner
+no
+yes
+["sub"]
+7
+no
+RESULT 1

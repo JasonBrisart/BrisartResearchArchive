@@ -1,0 +1,265 @@
+## Purpose:
+##     Jobs that apply to a value of any type, written in raw mode: boxing and
+##     unboxing Mixed values, equality, type names, and rendering to Phrase
+##     (what `show`, text(), join(), and the RESULT line print) and to the
+##     quoted display of a value inside a Series or Card.
+##
+## Communication / relationships:
+##     compiler/codegen.bcc calls box and unbox wherever a statically typed
+##     value meets a Mixed position, and render for text(). runtime/console.bcc
+##     renders through render;
+##     runtime/dynamic.bcc, runtime/list.bcc, and runtime/record.bcc compare
+##     through equal and any_equal. Tags come from Types.tag in
+##     compiler/types.bcc: Whole 1, Truth 2, Phrase 3, Series 4, Card 5, Mixed
+##     6, Exact 7. Phrase, Series, and Card layouts are owned by
+##     runtime/text.bcc, runtime/list.bcc, and runtime/record.bcc.
+##
+## Settings / parameters:
+##     A Mixed value is the address of a 16-byte box {tag, payload}, or 0 for
+##     absent. Boxing never nests: box(v, 6) returns v. Rendering is: Wholes in
+##     decimal, Truths as yes or no, Phrase unchanged, absent as absent, and
+##     Series and Cards as [1,2,3] and {"name":"Ada"} (no spaces) where a Phrase
+##     is quoted and everything else, a Truth and absent included, is written as
+##     it is written alone.
+##
+## Edge cases:
+##     Equality is: values of different types are never equal (yes is not 1),
+##     absent equals only absent, Series compare item by item and Cards key by
+##     key whatever their item layout. A quoted Phrase escapes only the quote,
+##     the backslash, the line feed, the carriage return, and the tab; every
+##     other byte is written as it is. unbox of a Series also checks the item
+##     layout, so a Series<Phrase> can never be read as a Series<Whole>.
+##
+## Known limitations:
+##     Rendering concatenates Phrase piece by piece, which is quadratic in the
+##     length of the result.
+##     Every box is a new allocation, and the bump allocator never frees it.
+##
+## Examples:
+##     Runtime.render(Runtime.range(0, 3), 4)  -> "[0,1,2]"
+
+raw mode
+
+job box(value: Whole, tag: Whole):
+    provided tag == 6:
+        give value
+
+    cell = Runtime.allocate(16)
+    call Memory.write(cell, tag)
+    call Memory.write(cell + 8, value)
+    give cell
+
+job any_tag(value: Whole):
+    provided value == 0:
+        give 0
+
+    give Memory.read(value)
+
+job any_payload(value: Whole):
+    give Memory.read(value + 8)
+
+job unbox(value: Whole, tag: Whole, item: Whole):
+    # payload of a Mixed whose run-time type must be `tag` (and, for Series,
+    # item layout `item` unless 0)
+    provided tag == 6:
+        give value
+
+    actual = Runtime.any_tag(value)
+
+    provided actual != tag:
+        call Runtime.type_error(tag, actual)
+
+    payload = Runtime.any_payload(value)
+
+    provided tag == 4 also item != 0:
+        layout = Memory.read(payload + 24)
+
+        provided layout != 0 also layout != item:
+            call Runtime.layout_error(item, layout)
+
+    give payload
+
+job type_name(tag: Whole):
+    provided tag == 1:
+        give Memory.address("Whole")
+
+    provided tag == 2:
+        give Memory.address("Truth")
+
+    provided tag == 3:
+        give Memory.address("Phrase")
+
+    provided tag == 4:
+        give Memory.address("Series")
+
+    provided tag == 5:
+        give Memory.address("Card")
+
+    provided tag == 6:
+        give Memory.address("Mixed")
+
+    provided tag == 7:
+        give Memory.address("Exact")
+
+    give Memory.address("absent")
+
+job equal(left: Whole, right: Whole, tag: Whole):
+    provided tag == 3:
+        give Runtime.text_equal(left, right)
+
+    provided tag == 4:
+        give Runtime.list_equal(left, right)
+
+    provided tag == 5:
+        give Runtime.record_equal(left, right)
+
+    provided tag == 6:
+        give Runtime.any_equal(left, right)
+
+    provided tag == 7:
+        provided Runtime.dec_compare(left, right) == 0:
+            give 1
+
+        give 0
+
+    provided left == right:
+        give 1
+
+    give 0
+
+job any_equal(left: Whole, right: Whole):
+    tag = Runtime.any_tag(left)
+
+    provided tag != Runtime.any_tag(right):
+        provided Runtime.numeric_pair(tag, Runtime.any_tag(right)) == 1:
+            provided Runtime.dec_compare(Runtime.any_number(left), Runtime.any_number(right)) == 0:
+                give 1
+
+        give 0
+
+    provided tag == 0:
+        give 1
+
+    give Runtime.equal(Runtime.any_payload(left), Runtime.any_payload(right), tag)
+
+job render(value: Whole, tag: Whole):
+    provided tag == 1:
+        give Runtime.integer_text(value)
+
+    provided tag == 2:
+        provided value == 0:
+            give Memory.address("no")
+
+        give Memory.address("yes")
+
+    provided tag == 3:
+        give value
+
+    provided tag == 4:
+        give Runtime.render_list(value)
+
+    provided tag == 5:
+        give Runtime.render_record(value)
+
+    provided tag == 7:
+        give Runtime.dec_text(value)
+
+    provided value == 0:
+        give Memory.address("absent")
+
+    give Runtime.render(Runtime.any_payload(value), Runtime.any_tag(value))
+
+job shown_value(value: Whole, tag: Whole):
+    # how a value appears inside a Series or Card: a Phrase quoted, absent as
+    # absent, everything else as it is shown alone
+    provided tag == 3:
+        give Runtime.quoted_text(value)
+
+    provided tag == 6:
+        provided value == 0:
+            give Memory.address("absent")
+
+        give Runtime.shown_value(Runtime.any_payload(value), Runtime.any_tag(value))
+
+    give Runtime.render(value, tag)
+
+job render_list(value: Whole):
+    item_count = Memory.read(value)
+    items = Memory.read(value + 16)
+    tag = Memory.read(value + 24)
+    result = Memory.address("[")
+    index = 0
+
+    during index < item_count:
+        provided index > 0:
+            result = Runtime.text_concat(result, Memory.address(","))
+
+        result = Runtime.text_concat(result,
+                Runtime.shown_value(Memory.read(items + 8 * index), tag))
+
+        index += 1
+
+    give Runtime.text_concat(result, Memory.address("]"))
+
+job render_record(value: Whole):
+    item_count = Memory.read(value)
+    key_cells = Memory.read(value + 16)
+    value_cells = Memory.read(value + 24)
+    result = Memory.address("{")
+    index = 0
+
+    during index < item_count:
+        provided index > 0:
+            result = Runtime.text_concat(result, Memory.address(","))
+
+        result = Runtime.text_concat(result,
+                Runtime.quoted_text(Memory.read(key_cells + 8 * index)))
+
+        result = Runtime.text_concat(result, Memory.address(":"))
+
+        result = Runtime.text_concat(result,
+                Runtime.shown_value(Memory.read(value_cells + 8 * index), 6))
+
+        index += 1
+
+    give Runtime.text_concat(result, Memory.address("}"))
+
+job quote_escape(byte: Whole):
+    # the escape sequence for one byte of a quoted Phrase, or 0 when the byte is
+    # written as it is
+    provided byte == 34:
+        give Memory.address("\\\"")
+
+    provided byte == 92:
+        give Memory.address("\\\\")
+
+    provided byte == 10:
+        give Memory.address("\\n")
+
+    provided byte == 13:
+        give Memory.address("\\r")
+
+    provided byte == 9:
+        give Memory.address("\\t")
+
+    give 0
+
+job quoted_text(value: Whole):
+    size = Memory.read(value)
+    result = Memory.address("\"")
+    start = 0
+    index = 0
+
+    during index < size:
+        escape = Runtime.quote_escape(Memory.read_byte(value + 8 + index))
+
+        provided escape != 0:
+            result = Runtime.text_concat(Runtime.text_concat(result,
+                    Runtime.text_slice(value, start, index)), escape)
+
+            start = index + 1
+
+        index += 1
+
+    result = Runtime.text_concat(result, Runtime.text_slice(value, start, size))
+    give Runtime.text_concat(result, Memory.address("\""))

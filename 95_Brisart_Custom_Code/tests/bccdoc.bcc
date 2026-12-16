@@ -1,0 +1,355 @@
+## Purpose:
+##     Tests, written in BCC, for the document format
+##     (runtime/library/bccdoc.bcc): that a document is read as rows, a line
+##     indented four spaces or more continuing the row above it, with Windows
+##     line endings and spaces at the ends of lines read the same; that a
+##     document with a mistake is told the line and what is wrong (a tab, an
+##     indent of 1 or 3 spaces, a continuation with no row above it or under a
+##     code row, a row that begins with another word), and that a text that is
+##     not a document is found; that a row's words are split at single spaces,
+##     and what is in backticks or holds two spaces in a row stays one word;
+##     that a row is filled into lines of at most the width, every line after
+##     the first four spaces in, a code row and a row with an unclosed backtick
+##     never wrapped, and a word wider than the width given a line of its own;
+##     that the one layout puts one blank line between every two blocks and none
+##     elsewhere, keeps a list of one-line items, a run of code rows, a run of
+##     table rows, and an example with what it prints together, and sets apart
+##     an item of more than one line; that a second pass changes nothing;
+##     and that a document's examples are read as programs with what they must
+##     print.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\bccdoc.bcc
+##     build\bccdoc-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file. Calls only the Bccdoc library, which the compiler adds because the
+##     tests name it; tests/registry.bcc requires a library to have a test file
+##     named for it, and this is the Bccdoc library's.
+##
+## Settings / parameters:
+##     None. Every document is written in the test as a Phrase, so the test
+##     reads and writes no file.
+##
+## Edge cases:
+##     The widths given to Bccdoc.layout_row are small on purpose (12 to 60
+##     columns), so a short row shows how a long one wraps.
+##
+## Known limitations:
+##     How BCC's tools use documents (colouring, the names, commands, and files
+##     a document gives, a source as a document, the verify report) is tested in
+##     tests/tools.bcc, and the documents of the BCC folder themselves in
+##     tests/structure.bcc.
+##
+## Examples:
+##     bcc.exe test tests\bccdoc.bcc build\bccdoc-tests.exe
+
+test "a BCC document is read as rows: a line indented four spaces continues the row above":
+    text = "title T\nnote one two\n    three four\n  item nested\n      more\n\npart P\nnote last\n"
+    rows = Bccdoc.rows(text)
+    claim measure(rows) == 5 as eight_lines_with_a_blank_one_are_five_rows
+
+    claim (rows[1].text == "note one two three four"
+            also rows[1].lines == 2) as a_continuation_is_joined_with_one_space
+
+    claim (rows[1].line == 2
+            also rows[3].line == 7) as the_line_of_a_row_is_its_first_line_in_the_file
+
+    claim (rows[2].indent == 2
+            also rows[2].text == "item nested more") as a_nested_row_continues_the_same_way
+
+    claim rows[0].indent == 0 also lacking rows[0].orphan as a_row_at_the_left_is_not_an_orphan
+    claim Bccdoc.rows("") == [] also Bccdoc.rows("\n\n") == [] as an_empty_document_has_no_rows
+
+    claim (Bccdoc.rows("    lost\nnote a\n")[0].orphan
+    ) as a_continuation_with_no_row_above_is_an_orphan
+
+    claim Bccdoc.rows("note a\r\n    b\r\n")[0].text == "note a b" as Windows_line_endings_are_read
+
+    claim (Bccdoc.rows("note a   \n    b  \n")[0].text == "note a b"
+    ) as spaces_at_the_end_of_a_line_do_not_count
+
+    claim (Bccdoc.rows("note a\n    note b\n")[0].text == "note a note b"
+    ) as a_continuation_may_begin_with_a_word_of_the_format
+
+    claim (measure(Bccdoc.words()) == 9
+            also Bccdoc.width() == 80
+            also Bccdoc.step() == 4) as the_format_has_nine_words_a_width_of_80_and_a_step_of_4
+
+test "a BCC document with a mistake is told where it is":
+    claim (Bccdoc.problems("title T\nnote a\n    b\ncode x\n  item n\n      m\n") == []
+    ) as a_good_document_has_no_problem
+
+    wrong = Bccdoc.problems("note ok\nquote x\n")
+
+    claim (measure(wrong) == 1
+            also wrong[0].line == 2
+            also holds(wrong[0].message, "not quote")
+    ) as a_row_that_begins_with_another_word_is_named
+
+    odd = Bccdoc.problems("note a\n   b\n note c\n")
+
+    claim (measure(odd) == 2
+            also odd[0].line == 2
+            also odd[1].line == 3) as an_indent_of_1_or_3_spaces_is_wrong
+
+    claim holds(odd[0].message, "0 or 2") as and_the_message_says_what_is_allowed
+    orphan = Bccdoc.problems("    nothing above\n")
+
+    claim (measure(orphan) == 1
+            also holds(orphan[0].message, "no row above")
+    ) as a_continuation_with_no_row_above_is_wrong
+
+    coded = Bccdoc.problems("code seed\\bcc.exe verify\n    more\n")
+
+    claim (measure(coded) == 1
+            also holds(coded[0].message, "code row")
+    ) as a_code_row_cannot_continue_since_it_is_a_command_to_copy
+
+    claim measure(Bccdoc.problems("note a\n\tb\n")) == 1 as a_tab_is_wrong
+
+    claim (measure(Bccdoc.problems("plain text\nversion: 1\n")) == 2
+    ) as a_text_that_is_not_a_document_is_found
+
+    claim (Bccdoc.problems("note a\n\n\n    b\n") == []
+    ) as blank_lines_between_a_row_and_its_continuation_are_ignored
+
+test "the words of a row are split at single spaces, and what is in backticks or has two spaces is kept whole":
+    claim (Bccdoc.tokens("a `b c` d") == {"tokens": ["a", "`b c`", "d"], "regular": yes}
+    ) as a_name_in_backticks_is_one_word
+
+    claim (Bccdoc.tokens("say \"Run  F5\" now").tokens == ["say", "\"Run  F5\"", "now"]
+    ) as two_spaces_in_a_row_hold_the_words_around_them_together
+
+    claim Bccdoc.tokens("a  b   c").tokens == ["a  b   c"] as and_so_do_three
+
+    claim (Bccdoc.tokens("a `x  y` b").tokens == ["a", "`x  y`", "b"]
+    ) as and_the_spaces_inside_backticks_are_kept
+
+    claim (Bccdoc.tokens("a `b c").regular == no
+            also Bccdoc.tokens("a `b c").tokens == ["a", "`b c"]
+    ) as a_backtick_never_closed_makes_the_row_irregular
+
+    claim (Bccdoc.tokens("") == {"tokens": [], "regular": yes}
+            also Bccdoc.tokens("one").tokens == ["one"]) as no_words_and_one_word
+
+test "a row is filled as far as each line goes, and every line after the first is four spaces in":
+    row = "note aa bb cc dd ee ff gg hh ii jj kk"
+    tokens = cut_at(row, " ")
+    pairs = []
+
+    walk number through counting(0, 13):
+        add "ab" to pairs
+
+    claim Bccdoc.fill_row("", "    ", tokens, 20) == ["note aa bb cc dd ee", "    ff gg hh ii jj",
+            "    kk"] as filled_as_far_as_each_line_goes
+
+    claim (Bccdoc.layout_row(0, row, 20) == ["note aa bb cc dd ee", "    ff gg hh ii jj", "    kk"]
+    ) as and_a_row_is_written_that_way_with_no_reshaping_of_its_lines
+
+    claim Bccdoc.layout_row(2, "item " + stitch(pairs, " "),
+            40) == ["  item ab ab ab ab ab ab ab ab ab ab ab",
+            "      ab ab"] as a_nested_row_keeps_its_indent_and_its_continuation_is_four_further
+
+    claim Bccdoc.layout_row(0, "note " + copies("x", 30) + " aa bb", 20) == ["note",
+            "    " + copies("x", 30),
+            "    aa bb"] as a_word_wider_than_the_width_keeps_a_line_to_itself_and_is_never_split
+
+    one_line = "note short row"
+    claim Bccdoc.layout_row(0, one_line, 20) == [one_line] as a_row_that_fits_is_not_touched
+    words = "aaaaaaaaa bbbbbbbbb ccccccccc ddddddddd eeeeeeeee fffffffff ggggggggg"
+
+    claim Bccdoc.layout_row(0, "item Name :: " + words,
+            60) == ["item Name :: aaaaaaaaa bbbbbbbbb ccccccccc ddddddddd",
+            "    eeeeeeeee fffffffff ggggggggg"] as an_item_wraps_as_every_other_row_does
+
+    claim (Bccdoc.rows("item Name :: aaa\n             bbb\n")[0].text == "item Name :: aaa bbb"
+            also Bccdoc.problems("item Name :: aaa\n             bbb\n") == []
+    ) as a_continuation_written_further_in_is_still_read_as_the_same_row
+
+test "a row is written in lines of at most the width, each after the first indented four spaces further":
+    claim (Bccdoc.layout_row(0, "note aaa bbb ccc ddd", 12) == ["note aaa bbb", "    ccc ddd"]
+    ) as the_words_are_filled_into_lines_that_fit
+
+    claim (Bccdoc.layout_row(2, "item aaa bbb ccc", 12) == ["  item aaa", "      bbb", "      ccc"]
+    ) as a_nested_row_keeps_its_indent_and_its_continuation_is_four_further_in
+
+    claim Bccdoc.layout_row(0, "note short", 100) == ["note short"] as a_row_that_fits_is_one_line
+    spans = Bccdoc.layout_row(0, "note aaa `b c d` eee", 14)
+    claim spans == ["note aaa", "    `b c d`", "    eee"] as a_command_in_backticks_is_never_broken
+    label = Bccdoc.layout_row(0, "note see \"Run  F5\" here ok", 14)
+    claim label == ["note see", "    \"Run  F5\"", "    here ok"] as nor_are_two_spaces_in_a_label
+    long_word = copies("y", 30)
+
+    claim Bccdoc.layout_row(0, "note x " + long_word + " z", 12) == ["note x", "    " + long_word,
+            "    z"] as a_word_longer_than_the_width_has_a_line_to_itself
+
+    command = "code seed\\bcc.exe verify and then more words after it to make it long"
+    claim Bccdoc.layout_row(0, command, 20) == [command] as a_code_row_is_never_wrapped
+    open_span = "note `unclosed " + copies("word ", 10)
+
+    claim (Bccdoc.layout_row(0, clear_edges(open_span), 20) == [clear_edges(open_span)]
+    ) as a_row_with_an_unclosed_backtick_is_left_as_it_is
+
+    words = []
+
+    walk number through counting(0, 60):
+        add "word" + to_phrase(number) to words
+
+    text = "note " + stitch(words, " ")
+    wrapped = Bccdoc.layout_row(0, text, 100)
+    longest = 0
+    rejoined = [wrapped[0]]
+
+    walk piece through excerpt(wrapped, 1, measure(wrapped)):
+        add clear_edges(piece) to rejoined
+
+    walk piece through wrapped:
+        provided measure(piece) > longest:
+            longest = measure(piece)
+
+    claim (measure(wrapped) > 2
+            also longest <= 100
+            also stitch(rejoined, " ") == text
+    ) as a_long_row_fits_and_has_the_same_words_in_the_same_order
+
+test "bcc fmt gives a document one layout: one blank line between every two blocks, nothing else blank, rows wrapped":
+    claim (Bccdoc.canonical("") == ""
+            also Bccdoc.canonical("\n\n") == "") as an_empty_document_stays_empty
+
+    plain = "title T\nnote a\npart P\nnote b\nrelease 1.0.0 d\npart Q\n"
+    claim Bccdoc.canonical(plain) == "title T\n\nnote a\n\npart P\n\nnote b\n\nrelease 1.0.0 d\n\npart Q\n" as one_blank_line_goes_between_every_two_blocks_but_not_before_the_first
+
+    claim (Bccdoc.canonical("part P\nnote a\n") == "part P\n\nnote a\n"
+    ) as a_heading_and_its_paragraph_are_two_blocks
+
+    claim (Bccdoc.canonical("note a\n\n\n\nnote b\n") == "note a\n\nnote b\n"
+            also Bccdoc.canonical("note a\nnote b\n") == "note a\n\nnote b\n"
+    ) as two_paragraphs_have_one_blank_line_between_them_however_they_were_written
+
+    claim (Bccdoc.canonical("note a  \r\nnote b\r\n") == "note a\n\nnote b\n"
+    ) as line_endings_and_spaces_at_the_end_of_lines_are_made_the_same
+
+    claim (Bccdoc.canonical("note a\n  part nested\n") == "note a\n  part nested\n"
+    ) as a_nested_part_has_no_blank_line_before_it
+
+    claim (Bccdoc.canonical("item a\n\nitem b\n  note n\nitem c\nnote d\n") == "item a\nitem b\n  note n\n\nitem c\n\nnote d\n"
+            also Bccdoc.grouped("item")
+            also Bccdoc.grouped("code")
+            also Bccdoc.grouped("row")
+            also lacking Bccdoc.grouped("note")
+    ) as a_list_stays_together_and_an_entry_with_more_under_it_stands_apart
+
+    claim (Bccdoc.canonical("note a\n    b\n") == "note a b\n"
+    ) as a_continuation_that_fits_is_joined_back_to_its_row
+
+    long_row = "note " + copies("word ", 40) + "end"
+    wrapped = by_lines(Bccdoc.canonical(long_row + "\n"))
+    longest = 0
+
+    walk line through wrapped:
+        provided measure(line) > longest:
+            longest = measure(line)
+
+    claim (measure(wrapped) == 3
+            also longest <= 80
+            also begins_with(wrapped[1], "    word")
+    ) as a_long_row_becomes_lines_of_at_most_80_columns
+
+    mixed = "title T\nnote `a b c` and \"x  y\" " + copies("filler ",
+            25) + "\n  item nested " + copies("text ", 30) + "\npart P\ncode a  b\n"
+
+    once = Bccdoc.canonical(mixed)
+    before = Bccdoc.rows(mixed)
+    after = Bccdoc.rows(once)
+    same = measure(before) == measure(after)
+
+    walk position through counting(0, measure(before)):
+        provided position < measure(after):
+            provided (before[position].text != after[position].text
+                    alternatively before[position].indent != after[position].indent):
+                same = no
+
+    claim same as the_rows_are_the_same_before_and_after_with_the_same_words_spacing_and_nesting
+    claim Bccdoc.canonical(once) == once as a_second_pass_changes_nothing
+    claim Bccdoc.problems(once) == [] as and_what_it_writes_is_a_document
+
+    samples = ["", "title T", "note " + copies("x ", 80), "part A\npart B\n",
+            "release 1 d\n    cont\n", "item a\n  item b\n      c\n", mixed]
+
+    unstable = []
+
+    walk sample through samples:
+        first = Bccdoc.canonical(sample)
+
+        provided Bccdoc.canonical(first) != first:
+            add sample to unstable
+
+    claim unstable == [] as every_sample_is_stable_under_a_second_pass
+
+test "an item of one line is an entry of a list, an item of more stands apart, and code and tables are set apart":
+    long = "item " + stitch(cut_at(copies("x ", 45), " "), " ")
+    listed = "item one\nitem two\n" + long + "\nitem four\nitem five\n"
+    once = Bccdoc.canonical(listed)
+
+    claim (begins_with(once, "item one\nitem two\n\nitem x x x")
+            also finishes_with(once, "\n\nitem four\nitem five\n")
+    ) as a_long_item_has_a_blank_line_on_each_side_and_short_ones_stay_together
+
+    claim Bccdoc.canonical(once) == once as and_a_second_pass_changes_nothing
+
+    claim (Bccdoc.together("item", "item", 1, 1)
+            also lacking Bccdoc.together("item", "item", 2, 1)
+            also lacking Bccdoc.together("item", "item", 1, 2)
+            also Bccdoc.together("row", "row", 3, 3)
+            also Bccdoc.together("code", "code", 1, 1)
+            also Bccdoc.together("prints", "example", 1, 1)
+            also lacking Bccdoc.together("note", "note", 1, 1)
+            also lacking Bccdoc.together("item", "row", 1, 1)
+    ) as which_rows_follow_one_another_with_no_blank_line
+
+    doc = "title T\nnote a\ncode x\ncode y\nnote b\nrow a | b\nrow c | d\nnote c\n"
+    claim Bccdoc.canonical(doc) == "title T\n\nnote a\n\ncode x\ncode y\n\nnote b\n\nrow a | b\nrow c | d\n\nnote c\n" as a_run_of_code_rows_and_a_run_of_table_rows_are_each_one_block
+
+    claim (Bccdoc.canonical(Bccdoc.canonical(doc)) == Bccdoc.canonical(doc)
+    ) as and_a_second_pass_changes_nothing
+
+    claim (Bccdoc.canonical("part P\ncode x\npart Q\n") == "part P\n\ncode x\n\npart Q\n"
+            also Bccdoc.canonical("code x\nnote a\n") == "code x\n\nnote a\n"
+    ) as a_code_row_beside_a_part_or_at_the_start_has_one_blank_row_only
+
+test "a document's examples are programs, and what they must print is read beside them":
+    text = "title T\nexample job start():\nexample     show \"hi\"\nprints hi\nprints\nnote between\nexample job start():\nexample     give 0\n"
+    found = Bccdoc.examples(text)
+    claim measure(found) == 2 as each_run_of_example_rows_is_one_program
+
+    claim (found[0].program == "job start():\n    show \"hi\"\n"
+            also found[0].printed == "hi\n\n"
+            also found[0].checked
+            also found[0].line == 2
+    ) as the_indent_of_a_line_is_kept_and_an_empty_prints_row_is_an_empty_line
+
+    claim (lacking found[1].checked
+            also found[1].line == 7) as an_example_with_nothing_printed_must_only_run
+
+    two = Bccdoc.examples("example a\nprints 1\nexample b\nprints 2\n")
+
+    claim (measure(two) == 2
+            also two[1].program == "b\n"
+            also two[1].printed == "2\n") as an_example_after_prints_rows_begins_another
+
+    claim (Bccdoc.examples("note no examples\nprints stray\n") == []
+    ) as a_prints_row_with_no_example_is_not_an_example
+
+test "the literal rows are kept exactly, and an example with what it prints is one block":
+    claim (Bccdoc.literal("example")
+            also Bccdoc.literal("prints")
+            also Bccdoc.literal("code")
+            also lacking Bccdoc.literal("note")) as code_example_and_prints_are_literal
+
+    long = "example " + copies("x ", 70)
+    claim Bccdoc.layout_row(0, long, 100) == [long] as an_example_row_is_never_wrapped
+    claim Bccdoc.canonical("note a\nexample job start():\nexample     give 0\nprints 1\nnote b\n") == "note a\n\nexample job start():\nexample     give 0\nprints 1\n\nnote b\n" as an_example_and_its_prints_rows_are_one_block
+
+    claim (holds(Bccdoc.problems("example a\n    b\n")[0].message, "example row is one line")
+    ) as an_example_row_cannot_continue
+
+    claim Bccdoc.problems("example a\nprints b\n") == [] as the_new_words_are_words_of_the_format

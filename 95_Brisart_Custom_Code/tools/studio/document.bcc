@@ -1,0 +1,1072 @@
+## Purpose:
+##     The text of one file being edited in BCC Studio, written in BCC raw mode:
+##     its lines, the caret and the selection, every edit that changes the text
+##     (typing, deleting, pasting, new lines that keep the indent, Tab and
+##     Shift+Tab, commenting), undo and redo, and where the window is scrolled
+##     to. It is pure: a job takes a document and answers the next one, and
+##     nothing here reads a file or draws anything, so every behaviour of the
+##     editor can be tested without a window. The line the caret is on is kept
+##     apart while it is typed on (the live line), and is put back among the
+##     others only when the caret leaves it or another kind of edit begins, so
+##     typing costs the length of one line and not of the file;
+##     that run of typing is one step of undo.
+##
+## Communication / relationships:
+##     tools/studio/view.bcc cuts a document up for the editor control
+##     (View.props) and tools/studio/search.bcc finds and replaces in one;
+##     tools/studio.bcc owns the open documents and calls these jobs for every
+##     key, character, and pointer event the editor control reports. Uses only
+##     the language's own helpers.
+##     tests/studio_document.bcc checks every job against a plain model of a
+##     text editor.
+##
+## Settings / parameters:
+##     A document is a Card: path, eol ("\n" or "\r\n", what the file used),
+##     tabs (true when tabs were turned into spaces on opening), lines (the
+##     settled lines, none holding a line break), row and col (the caret), arow
+##     and acol (the other end of the selection; equal to the caret when nothing
+##     is selected), wanted (the column Up and Down aim for, -1 for none),
+##     edited, live, base and run (the live line: whether there is one, its
+##     text, its text when the run began, and the caret then), undo and redo
+##     (edits: {"at", "removed", "added", "before", "after"}, the lines that
+##     replaced which lines, and the caret before and after), changes and
+##     clean_at (what the file was when it was last saved), top and left (the
+##     first row and column shown). Document.make(text, path) opens a text;
+##     Document.text(doc) is the text back (without the eol conversion:
+##     Document.file_text adds it); Document.insert_text, backspace,
+##     delete_forward, newline, move(doc, name, shift, ctrl, page), place(doc,
+##     row, column, extend), select_all, select_word(doc, row, column),
+##     select_line(doc, row), tab(doc, shift), toggle_comment, undo, redo,
+##     mark_saved, dirty, goto, scroll_to_caret(doc, rows, columns),
+##     scroll_by(doc, rows), scroll_to(doc, row), scroll_left(doc, columns),
+##     widest, duplicate, delete_line, insert_line(doc, below), move_lines(doc,
+##     up), delete_word(doc, forward), lines_edit (the one place the commands on
+##     whole rows make their edit), code_mask(line), and bracket_match(doc) ->
+##     [row, column, row, column] or absent answer the next document.
+##     Document.span(doc) is the selection as {"empty", "r1", "c1", "r2", "c2"}
+##     with the start first; Document.selected_text(doc) its text.
+##
+## Edge cases:
+##     A text with \r\n is opened with eol \r\n and saved the same way; a text
+##     with tabs is opened with four spaces for each and `tabs` set, since the
+##     toolkit draws a tab as a box. Typed characters are never line breaks:
+##     Enter is Document.newline. A caret and a selection are always inside the
+##     text (every job clamps), and Document.undo after the last save makes
+##     `dirty` false again. The undo history holds at most 500 edits; older ones
+##     are dropped. Moving the caret out of the live line puts it back first, so
+##     Left and Right at the ends of a line move across lines correctly.
+##
+## Known limitations:
+##     Columns count characters (a character is one position, as in the rest of
+##     the language) but a character outside ASCII is drawn as a box and a tab
+##     inside a pasted text becomes four spaces.
+##     One document keeps every undo edit in memory, and memory is never freed,
+##     so a very long session in one file costs memory in proportion to the
+##     number of edits. A selection that is a whole line cannot be told apart
+##     from one that ends at the start of the next line.
+##
+## Examples:
+##     doc = Document.make("job start():\n    give 1\n", "program.bcc")
+##     doc = Document.insert_text(Document.place(doc, 1, 4, no), "show 2\n")
+
+raw mode
+needs "../../compiler/vocabulary.bcc"
+needs "../../compiler/shorthand.bcc"
+
+library Document:
+    job make(text: Phrase, path: Phrase):
+        eol = "\n"
+
+        provided holds(text, "\r\n"):
+            eol = "\r\n"
+
+        flat = substitute(text, "\r", "")
+        spaced = substitute(flat, "\t", "    ")
+        lines = cut_at(spaced, "\n")
+
+        provided measure(lines) == 0:
+            lines = [""]
+
+        give {"path": path, "eol": eol, "tabs": spaced != flat, "lines": lines, "row": 0, "col": 0,
+                "arow": 0, "acol": 0, "wanted": -1, "edited": no, "live": "", "base": "",
+                "run": [0, 0], "undo": [], "redo": [], "changes": 0, "clean_at": 0, "top": 0,
+                "left": 0}
+
+    job line_of(doc: Card, row: Whole):
+        provided doc.edited also row == doc.row:
+            give doc.live
+
+        give doc.lines[row]
+
+    job row_count(doc: Card):
+        give measure(doc.lines)
+
+    job text(doc: Card):
+        out = []
+
+        walk position, line through doc.lines:
+            provided doc.edited also position == doc.row:
+                add doc.live to out
+            otherwise:
+                add line to out
+
+        give stitch(out, "\n")
+
+    job file_text(doc: Card):
+        provided doc.eol == "\n":
+            give Document.text(doc)
+
+        give substitute(Document.text(doc), "\n", doc.eol)
+
+    job splice(lines: Series, at: Whole, removed: Whole, added: Series):
+        give excerpt(lines, 0, at) + added + excerpt(lines, at + removed, measure(lines))
+
+    job dirty(doc: Card):
+        provided doc.edited also doc.live != doc.base:
+            give yes
+
+        give doc.changes != doc.clean_at
+
+    job settle(doc: Card):
+        # puts the live line back among the others, as one step of undo
+        provided lacking doc.edited:
+            give doc
+
+        provided doc.live == doc.base:
+            give overlay(doc, {"edited": no})
+
+        edit = {"at": doc.row, "removed": [doc.base], "added": [doc.live], "before": doc.run,
+                "after": [doc.row, doc.col]}
+
+        give overlay(doc, {"lines": Document.splice(doc.lines, doc.row, 1, [doc.live]),
+                "edited": no, "undo": Document.remember(doc.undo, edit), "redo": [],
+                "changes": doc.changes + 1})
+
+    job remember(undo: Series, edit: Card):
+        kept = undo + [edit]
+
+        provided measure(kept) > 500:
+            give excerpt(kept, measure(kept) - 500, measure(kept))
+
+        give kept
+
+    job mark_saved(doc: Card):
+        settled = Document.settle(doc)
+        give overlay(settled, {"clean_at": settled.changes})
+
+    job span(doc: Card):
+        forward = doc.arow < doc.row alternatively (doc.arow == doc.row also doc.acol <= doc.col)
+
+        provided forward:
+            give {"empty": doc.arow == doc.row also doc.acol == doc.col, "r1": doc.arow,
+                    "c1": doc.acol, "r2": doc.row, "c2": doc.col}
+
+        give {"empty": no, "r1": doc.row, "c1": doc.col, "r2": doc.arow, "c2": doc.acol}
+
+    job range_text(doc: Card, r1: Whole, c1: Whole, r2: Whole, c2: Whole):
+        first = Document.line_of(doc, r1)
+
+        provided r1 == r2:
+            give excerpt(first, c1, c2)
+
+        pieces = [excerpt(first, c1, measure(first))]
+        position = r1 + 1
+
+        during position < r2:
+            add Document.line_of(doc, position) to pieces
+            position = position + 1
+
+        add excerpt(Document.line_of(doc, r2), 0, c2) to pieces
+        give stitch(pieces, "\n")
+
+    job selected_text(doc: Card):
+        sel = Document.span(doc)
+
+        provided sel.empty:
+            give ""
+
+        give Document.range_text(doc, sel.r1, sel.c1, sel.r2, sel.c2)
+
+    job clean(text: Phrase):
+        # text to be put in a document: no carriage returns, and a tab is four
+        # spaces
+        give substitute(substitute(text, "\r", ""), "\t", "    ")
+
+    job replace_range(doc: Card, r1: Whole, c1: Whole, r2: Whole, c2: Whole, text: Phrase):
+        # replaces the text between two places of a settled document; the caret
+        # ends after what was put in
+        head = excerpt(doc.lines[r1], 0, c1)
+        tail = excerpt(doc.lines[r2], c2, measure(doc.lines[r2]))
+        pieces = cut_at(text, "\n")
+        last = measure(pieces) - 1
+        added = [head + pieces[0] + tail]
+        end_row = r1
+        end_column = c1 + measure(pieces[0])
+
+        provided last > 0:
+            added = [head + pieces[0]] + excerpt(pieces, 1, last) + [pieces[last] + tail]
+            end_row = r1 + last
+            end_column = measure(pieces[last])
+
+        edit = {"at": r1, "removed": excerpt(doc.lines, r1, r2 + 1), "added": added,
+                "before": [r1, c1], "after": [end_row, end_column]}
+
+        give overlay(doc, {"lines": Document.splice(doc.lines, r1, r2 - r1 + 1, added),
+                "row": end_row, "col": end_column, "arow": end_row, "acol": end_column,
+                "wanted": -1, "undo": Document.remember(doc.undo, edit), "redo": [],
+                "changes": doc.changes + 1})
+
+    job replace_selection(doc: Card, text: Phrase):
+        sel = Document.span(doc)
+        settled = Document.settle(doc)
+        give Document.replace_range(settled, sel.r1, sel.c1, sel.r2, sel.c2, text)
+
+    job type_live(doc: Card, line: Phrase, column: Whole):
+        # the live line becomes `line` with the caret at `column`
+        provided doc.edited:
+            give overlay(doc,
+                    {"live": line, "col": column, "arow": doc.row, "acol": column, "wanted": -1})
+
+        give overlay(doc, {"edited": yes, "base": doc.lines[doc.row], "live": line,
+                "run": [doc.row, doc.col], "col": column, "arow": doc.row, "acol": column,
+                "wanted": -1})
+
+    job insert_text(doc: Card, given: Phrase):
+        text = Document.clean(given)
+        sel = Document.span(doc)
+
+        provided text == "":
+            give doc
+
+        provided lacking sel.empty alternatively holds(text, "\n"):
+            give Document.replace_selection(doc, text)
+
+        current = Document.line_of(doc, doc.row)
+
+        give Document.type_live(doc,
+                excerpt(current, 0, doc.col) + text + excerpt(current, doc.col, measure(current)),
+                doc.col + measure(text))
+
+    job indent_of(line: Phrase):
+        size = measure(line)
+        position = 0
+
+        during position < size also phrase_at(line, position) == " ":
+            position = position + 1
+
+        give position
+
+    job backspace(doc: Card):
+        sel = Document.span(doc)
+
+        provided lacking sel.empty:
+            give Document.replace_selection(doc, "")
+
+        provided doc.col > 0:
+            current = Document.line_of(doc, doc.row)
+            step = 1
+
+            provided Document.indent_of(current) >= doc.col:
+                step = doc.col % 4
+
+                provided step == 0:
+                    step = 4
+
+            give Document.type_live(doc, excerpt(current, 0, doc.col - step) + excerpt(current,
+                    doc.col, measure(current)), doc.col - step)
+
+        provided doc.row > 0:
+            settled = Document.settle(doc)
+
+            give Document.replace_range(settled, doc.row - 1, measure(settled.lines[doc.row - 1]),
+                    doc.row, 0, "")
+
+        give doc
+
+    job delete_forward(doc: Card):
+        sel = Document.span(doc)
+
+        provided lacking sel.empty:
+            give Document.replace_selection(doc, "")
+
+        current = Document.line_of(doc, doc.row)
+
+        provided doc.col < measure(current):
+            give Document.type_live(doc,
+                    excerpt(current, 0, doc.col) + excerpt(current, doc.col + 1, measure(current)),
+                    doc.col)
+
+        provided doc.row < Document.row_count(doc) - 1:
+            settled = Document.settle(doc)
+
+            give Document.replace_range(settled, doc.row, measure(settled.lines[doc.row]),
+                    doc.row + 1, 0, "")
+
+        give doc
+
+    job opens_block(text: Phrase):
+        # whether the text before the caret ends by opening something that the
+        # next row belongs inside: a colon, or an opening bracket ( [ {
+        trimmed = clear_edges(text)
+
+        give finishes_with(trimmed, ":") alternatively finishes_with(trimmed,
+                "(") alternatively finishes_with(trimmed,
+                "[") alternatively finishes_with(trimmed, "{")
+
+    job ends_block(text: Phrase):
+        # whether a row of a BCC program ends the block it is in, so the row
+        # after it belongs one level out: give, leave, skip, or fail, and not
+        # one that ends with a guard (`give 1 provided done` goes on when the
+        # condition does not hold). A note after the code is not part of the row
+        notes = Vocabulary.marker_places(text, "#")
+        code = text
+
+        provided measure(notes) > 0:
+            code = excerpt(text, 0, notes[0])
+
+        row = clear_edges(code)
+        head = Vocabulary.row_head(row)
+
+        provided lacking (head among ["give", "leave", "skip", "fail"]):
+            give no
+
+        provided Vocabulary.starts_assignment(excerpt(row, measure(head), measure(row))):
+            give no
+
+        give Shorthand.guard_of(row) == absent
+
+    job newline(doc: Card):
+        # a line break that keeps the indent of the line, adds four spaces after
+        # a line that ends with a colon or an opening bracket, and, in a .bcc
+        # file, takes four away after a row that ends its block
+        # (Document.ends_block) when the caret is at the end of that row
+        sel = Document.span(doc)
+        settled = Document.settle(doc)
+        before = excerpt(settled.lines[sel.r1], 0, sel.c1)
+        width = Document.indent_of(before)
+
+        provided Document.opens_block(before):
+            width = width + 4
+        otherwise provided (sel.empty
+                also sel.c1 == measure(settled.lines[sel.r1])
+                also width >= 4
+                also finishes_with(doc.path, ".bcc")
+                also Document.ends_block(before)):
+            width = width - 4
+
+        give Document.replace_range(settled, sel.r1, sel.c1, sel.r2, sel.c2,
+                "\n" + fill_front("", width, " "))
+
+    job kind_of_character(character: Phrase):
+        # 0 a space, 1 part of a name, 2 anything else
+        provided character == " ":
+            give 0
+
+        provided character among "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_":
+            give 1
+
+        give 2
+
+    job word_left(line: Phrase, column: Whole):
+        position = column
+
+        during position > 0 also Document.kind_of_character(phrase_at(line, position - 1)) == 0:
+            position = position - 1
+
+        provided position > 0:
+            kind = Document.kind_of_character(phrase_at(line, position - 1))
+
+            during (position > 0
+                    also Document.kind_of_character(phrase_at(line, position - 1)) == kind):
+                position = position - 1
+
+        give position
+
+    job word_right(line: Phrase, column: Whole):
+        size = measure(line)
+        position = column
+
+        provided position < size:
+            kind = Document.kind_of_character(phrase_at(line, position))
+
+            during (position < size
+                    also Document.kind_of_character(phrase_at(line, position)) == kind):
+                position = position + 1
+
+        during position < size also Document.kind_of_character(phrase_at(line, position)) == 0:
+            position = position + 1
+
+        give position
+
+    job put_caret(doc: Card, row: Whole, column: Whole, extend: Truth, wanted: Whole):
+        # the caret at a place that is inside the text; the selection grows from
+        # where it was when `extend`
+        last = Document.row_count(doc) - 1
+        target_row = row
+
+        provided target_row < 0:
+            target_row = 0
+
+        provided target_row > last:
+            target_row = last
+
+        settled = doc
+
+        provided target_row != doc.row:
+            settled = Document.settle(doc)
+
+        target_column = column
+
+        provided target_column < 0:
+            target_column = 0
+
+        size = measure(Document.line_of(settled, target_row))
+
+        provided target_column > size:
+            target_column = size
+
+        anchor_row = target_row
+        anchor_column = target_column
+
+        provided extend:
+            anchor_row = settled.arow
+            anchor_column = settled.acol
+
+        give overlay(settled, {"row": target_row, "col": target_column, "arow": anchor_row,
+                "acol": anchor_column, "wanted": wanted})
+
+    job place(doc: Card, row: Whole, column: Whole, extend: Truth):
+        give Document.put_caret(doc, row, column, extend, -1)
+
+    job lines_edit(doc: Card, at: Whole, count: Whole, added: Series, row: Whole, col: Whole,
+            arow: Whole, acol: Whole):
+        # the `count` rows from row `at` of a settled document become `added` (a
+        # document keeps at least one row), as one step of undo, and the caret
+        # is at row, col afterwards with the other end of the selection at arow,
+        # acol. This is the one place the commands that work on whole rows make
+        # their edit, so that each is one step of undo and redo and never leaves
+        # the caret outside the text
+        kept = added
+
+        provided measure(doc.lines) - count + measure(added) == 0:
+            kept = [""]
+
+        edit = {"at": at, "removed": excerpt(doc.lines, at, at + count), "added": kept,
+                "before": [doc.row, doc.col], "after": [row, col]}
+
+        # the caret and the other end of the selection are put inside the text
+        # (Document.fit): a selection that ends at the start of the row after a
+        # block, moved down, would otherwise end past the last row
+        give Document.fit(overlay(doc, {"lines": Document.splice(doc.lines, at, count, kept),
+                "row": row, "col": col, "arow": arow, "acol": acol, "wanted": -1,
+                "undo": Document.remember(doc.undo, edit), "redo": [], "changes": doc.changes + 1}))
+
+    job duplicate(doc: Card):
+        # the rows of the selection (or the row of the caret) copied below
+        # themselves, and the caret and the selection on the copy
+        settled = Document.settle(doc)
+        rows = Document.block_rows(settled)
+        count = rows[1] - rows[0] + 1
+        copies = excerpt(settled.lines, rows[0], rows[1] + 1)
+
+        give Document.lines_edit(settled, rows[1] + 1, 0, copies, settled.row + count, settled.col,
+                settled.arow + count, settled.acol)
+
+    job delete_line(doc: Card):
+        # the rows of the selection (or the row of the caret) taken away; the
+        # caret goes to the start of the row that took their place (the last row
+        # when the rows were the last)
+        settled = Document.settle(doc)
+        rows = Document.block_rows(settled)
+        count = rows[1] - rows[0] + 1
+        remaining = measure(settled.lines) - count
+        row = least(rows[0], greatest(0, remaining - 1))
+        give Document.lines_edit(settled, rows[0], count, [], row, 0, row, 0)
+
+    job insert_line(doc: Card, below: Truth):
+        # a new row under the caret's row (or above it), with the indent of the
+        # caret's row and four more after a row that ends with a colon (as Enter
+        # does below), and the caret in it
+        settled = Document.settle(doc)
+        current = settled.lines[settled.row]
+        width = Document.indent_of(current)
+
+        provided below also Document.opens_block(current):
+            width = width + 4
+
+        spaces = fill_front("", width, " ")
+        at = settled.row
+
+        provided below:
+            at = settled.row + 1
+
+        give Document.lines_edit(settled, at, 0, [spaces], at, width, at, width)
+
+    job move_lines(doc: Card, up: Truth):
+        # the rows of the selection (or the row of the caret) moved up or down
+        # past the row beside them, with the caret and the selection going with
+        # them; the first row cannot go up nor the last down
+        settled = Document.settle(doc)
+        rows = Document.block_rows(settled)
+        last = measure(settled.lines) - 1
+
+        provided up also rows[0] == 0:
+            give settled
+
+        provided lacking up also rows[1] >= last:
+            give settled
+
+        block = excerpt(settled.lines, rows[0], rows[1] + 1)
+        count = rows[1] - rows[0] + 1
+
+        provided up:
+            give Document.lines_edit(settled, rows[0] - 1, count + 1,
+                    block + [settled.lines[rows[0] - 1]], settled.row - 1, settled.col,
+                    settled.arow - 1, settled.acol)
+
+        give Document.lines_edit(settled, rows[0], count + 1, [settled.lines[rows[1] + 1]] + block,
+                settled.row + 1, settled.col, settled.arow + 1, settled.acol)
+
+    job delete_word(doc: Card, forward: Truth):
+        # Ctrl+Backspace and Ctrl+Delete: the selection, or else the word before
+        # the caret (or after it), or at the ends of a row the line break; one
+        # step of undo
+        sel = Document.span(doc)
+
+        provided lacking sel.empty:
+            give Document.replace_selection(doc, "")
+
+        settled = Document.settle(doc)
+        line = settled.lines[settled.row]
+        last = measure(settled.lines) - 1
+
+        provided forward:
+            provided settled.col < measure(line):
+                give Document.replace_range(settled, settled.row, settled.col, settled.row,
+                        Document.word_right(line, settled.col), "")
+
+            provided settled.row < last:
+                give Document.replace_range(settled, settled.row, settled.col, settled.row + 1, 0,
+                        "")
+
+            give settled
+
+        provided settled.col > 0:
+            give Document.replace_range(settled, settled.row, Document.word_left(line, settled.col),
+                    settled.row, settled.col, "")
+
+        provided settled.row > 0:
+            give Document.replace_range(settled, settled.row - 1,
+                    measure(settled.lines[settled.row - 1]), settled.row, 0, "")
+
+        give settled
+
+    job code_mask(line: Phrase):
+        # for each character of a row, 1 when it is code and 0 when it is inside
+        # a phrase in quotes or in a note (from # to the end of the row): a
+        # bracket in either is not a bracket of the program
+        mask = []
+        quoted = no
+        noted = no
+        escaped = no
+
+        walk character through line:
+            provided noted:
+                add 0 to mask
+            otherwise provided quoted:
+                add 0 to mask
+
+                provided escaped:
+                    escaped = no
+                otherwise provided character == "\\":
+                    escaped = yes
+                otherwise provided character == "\"":
+                    quoted = no
+            otherwise provided character == "\"":
+                quoted = yes
+                add 0 to mask
+            otherwise provided character == "#":
+                noted = yes
+                add 0 to mask
+            otherwise:
+                add 1 to mask
+
+        give mask
+
+    job bracket_match(doc: Card):
+        # the bracket at the caret (or just before it) and the one that closes
+        # or opens it: [row, column, row, column], or absent when the caret is
+        # not by a bracket of the program or it has no partner within 300 rows.
+        # Brackets inside quotes and notes are not counted (Document.code_mask)
+        line = Document.line_of(doc, doc.row)
+        mask = Document.code_mask(line)
+        spot = -1
+
+        provided (doc.col > 0
+                also doc.col <= measure(line)
+                also mask[doc.col - 1] == 1
+                also phrase_at(line, doc.col - 1) among "()[]{}"):
+            spot = doc.col - 1
+        otherwise provided (doc.col < measure(line)
+                also mask[doc.col] == 1
+                also phrase_at(line, doc.col) among "()[]{}"):
+            spot = doc.col
+
+        provided spot < 0:
+            give absent
+
+        here = phrase_at(line, spot)
+        opening = here among "([{"
+        partner = ")"
+
+        provided here == "[":
+            partner = "]"
+
+        provided here == "{":
+            partner = "}"
+
+        provided here == ")":
+            partner = "("
+
+        provided here == "]":
+            partner = "["
+
+        provided here == "}":
+            partner = "{"
+
+        depth = 1
+
+        provided opening:
+            row = doc.row
+            column = spot + 1
+            reach_row = least(Document.row_count(doc) - 1, doc.row + 300)
+
+            during row <= reach_row:
+                current = Document.line_of(doc, row)
+                current_mask = Document.code_mask(current)
+
+                during column < measure(current):
+                    provided current_mask[column] == 1:
+                        character = phrase_at(current, column)
+
+                        provided character == here:
+                            depth = depth + 1
+                        otherwise provided character == partner:
+                            depth = depth - 1
+
+                            provided depth == 0:
+                                give [doc.row, spot, row, column]
+
+                    column = column + 1
+
+                row = row + 1
+                column = 0
+
+            give absent
+
+        row = doc.row
+        column = spot - 1
+        reach_row = greatest(0, doc.row - 300)
+
+        during row >= reach_row:
+            current = Document.line_of(doc, row)
+            current_mask = Document.code_mask(current)
+
+            provided row != doc.row:
+                column = measure(current) - 1
+
+            during column >= 0:
+                provided current_mask[column] == 1:
+                    character = phrase_at(current, column)
+
+                    provided character == here:
+                        depth = depth + 1
+                    otherwise provided character == partner:
+                        depth = depth - 1
+
+                        provided depth == 0:
+                            give [row, column, doc.row, spot]
+
+                column = column - 1
+
+            row = row - 1
+
+        give absent
+
+    job select_word(doc: Card, row: Whole, column: Whole):
+        # the word at a place selected, the caret at its end: the run of
+        # characters of the same kind (name, space, or other) that holds the
+        # character at the place, or just before it at the end of a line
+        base = Document.settle(doc)
+        placed = Document.put_caret(base, row, column, no, -1)
+        line = Document.line_of(placed, placed.row)
+        size = measure(line)
+
+        provided size == 0:
+            give placed
+
+        at = placed.col
+
+        provided at >= size:
+            at = size - 1
+
+        kind = Document.kind_of_character(phrase_at(line, at))
+        start = at
+
+        during start > 0 also Document.kind_of_character(phrase_at(line, start - 1)) == kind:
+            start = start - 1
+
+        stop = at + 1
+
+        during stop < size also Document.kind_of_character(phrase_at(line, stop)) == kind:
+            stop = stop + 1
+
+        give overlay(placed, {"arow": placed.row, "acol": start, "col": stop, "wanted": -1})
+
+    job select_line(doc: Card, row: Whole):
+        # a line selected whole, with its line break (the caret at the start of
+        # the next line); the last line has none, so the caret goes to its end
+        base = Document.settle(doc)
+        placed = Document.put_caret(base, row, 0, no, -1)
+
+        provided placed.row < Document.row_count(placed) - 1:
+            give overlay(placed,
+                    {"arow": placed.row, "acol": 0, "row": placed.row + 1, "col": 0, "wanted": -1})
+
+        give overlay(placed, {"arow": placed.row, "acol": 0,
+                "col": measure(Document.line_of(placed, placed.row)), "wanted": -1})
+
+    job goto(doc: Card, row: Whole):
+        give Document.put_caret(doc, row, 0, no, -1)
+
+    job move(doc: Card, name: Phrase, shift: Truth, ctrl: Truth, page: Whole):
+        sel = Document.span(doc)
+        row = doc.row
+        column = doc.col
+        current = Document.line_of(doc, row)
+        last = Document.row_count(doc) - 1
+
+        provided (lacking shift
+                also lacking sel.empty
+                also lacking ctrl
+                also (name == "Left" alternatively name == "Right")):
+            provided name == "Left":
+                give Document.put_caret(doc, sel.r1, sel.c1, no, -1)
+
+            give Document.put_caret(doc, sel.r2, sel.c2, no, -1)
+
+        wanted = -1
+        target_row = row
+        target_column = column
+
+        provided name == "Left":
+            provided ctrl also column > 0:
+                target_column = Document.word_left(current, column)
+            otherwise provided column > 0:
+                target_column = column - 1
+            otherwise provided row > 0:
+                target_row = row - 1
+                target_column = measure(Document.line_of(doc, row - 1))
+        otherwise provided name == "Right":
+            provided ctrl also column < measure(current):
+                target_column = Document.word_right(current, column)
+            otherwise provided column < measure(current):
+                target_column = column + 1
+            otherwise provided row < last:
+                target_row = row + 1
+                target_column = 0
+        otherwise provided (name == "Up"
+                alternatively name == "Down"
+                alternatively name == "PageUp"
+                alternatively name == "PageDown"):
+            wanted = doc.wanted
+
+            provided wanted < 0:
+                wanted = column
+
+            step = 1
+
+            provided name == "PageUp" alternatively name == "PageDown":
+                step = greatest(1, page - 1)
+
+            provided name == "Up" alternatively name == "PageUp":
+                target_row = row - step
+            otherwise:
+                target_row = row + step
+
+            provided target_row < 0:
+                target_row = 0
+
+            provided target_row > last:
+                target_row = last
+
+            target_column = wanted
+        otherwise provided name == "Home":
+            provided ctrl:
+                target_row = 0
+                target_column = 0
+            otherwise:
+                first = Document.indent_of(current)
+                target_column = 0
+
+                provided column != first also first < measure(current):
+                    target_column = first
+        otherwise provided name == "End":
+            provided ctrl:
+                target_row = last
+                target_column = measure(Document.line_of(doc, last))
+            otherwise:
+                target_column = measure(current)
+
+        give Document.put_caret(doc, target_row, target_column, shift, wanted)
+
+    job select_all(doc: Card):
+        settled = Document.settle(doc)
+        last = Document.row_count(settled) - 1
+
+        give overlay(settled, {"arow": 0, "acol": 0, "row": last,
+                "col": measure(settled.lines[last]), "wanted": -1})
+
+    job block_rows(doc: Card):
+        # the first and last row an edit of whole lines reaches: the rows of the
+        # selection, but not a last row the selection only touches
+        sel = Document.span(doc)
+        last = sel.r2
+
+        provided last > sel.r1 also sel.c2 == 0:
+            last = last - 1
+
+        give [sel.r1, last]
+
+    job block_edit(doc: Card, rows: Series, added: Series, moves: Series):
+        # replaces the lines rows[0] to rows[1] with `added`; `moves` is how far
+        # the text of each row moved sideways, which moves the caret and the
+        # other end of the selection that are on those rows
+        settled = Document.settle(doc)
+        first = rows[0]
+        last = rows[1]
+        caret_column = settled.col
+        anchor_column = settled.acol
+
+        provided settled.row >= first also settled.row <= last:
+            caret_column = least(greatest(0, caret_column + moves[settled.row - first]),
+                    measure(added[settled.row - first]))
+
+        provided settled.arow >= first also settled.arow <= last:
+            anchor_column = least(greatest(0, anchor_column + moves[settled.arow - first]),
+                    measure(added[settled.arow - first]))
+
+        edit = {"at": first, "removed": excerpt(settled.lines, first, last + 1), "added": added,
+                "before": [settled.row, settled.col], "after": [settled.row, caret_column]}
+
+        give overlay(settled,
+                {"lines": Document.splice(settled.lines, first, last - first + 1, added),
+                "col": caret_column, "acol": anchor_column, "wanted": -1,
+                "undo": Document.remember(settled.undo, edit), "redo": [],
+                "changes": settled.changes + 1})
+
+    job tab(doc: Card, shift: Truth):
+        sel = Document.span(doc)
+
+        provided sel.empty also lacking shift:
+            width = 4 - doc.col % 4
+            give Document.insert_text(doc, fill_front("", width, " "))
+
+        settled = Document.settle(doc)
+        rows = Document.block_rows(settled)
+        added = []
+        moves = []
+        position = rows[0]
+
+        during position <= rows[1]:
+            line = settled.lines[position]
+
+            provided shift:
+                width = least(4, Document.indent_of(line))
+                add excerpt(line, width, measure(line)) to added
+                add 0 - width to moves
+            otherwise:
+                add "    " + line to added
+                add 4 to moves
+
+            position = position + 1
+
+        give Document.block_edit(settled, rows, added, moves)
+
+    job toggle_comment(doc: Card):
+        settled = Document.settle(doc)
+        rows = Document.block_rows(settled)
+        every = yes
+        seen = no
+        shallowest = 1000000
+        position = rows[0]
+
+        during position <= rows[1]:
+            line = settled.lines[position]
+
+            provided clear_edges(line) != "":
+                seen = yes
+                shallowest = least(shallowest, Document.indent_of(line))
+
+                provided lacking begins_with(clear_edges(line), "#"):
+                    every = no
+
+            position = position + 1
+
+        provided lacking seen:
+            give settled
+
+        added = []
+        moves = []
+        position = rows[0]
+
+        during position <= rows[1]:
+            line = settled.lines[position]
+            indent = Document.indent_of(line)
+
+            provided clear_edges(line) == "":
+                add line to added
+                add 0 to moves
+            otherwise provided every:
+                width = 1
+
+                provided begins_with(excerpt(line, indent + 1, measure(line)), " "):
+                    width = 2
+
+                add excerpt(line, 0, indent) + excerpt(line, indent + width,
+                        measure(line)) to added
+
+                add 0 - width to moves
+            otherwise:
+                add excerpt(line, 0, shallowest) + "# " + excerpt(line, shallowest,
+                        measure(line)) to added
+
+                add 2 to moves
+
+            position = position + 1
+
+        give Document.block_edit(settled, rows, added, moves)
+
+    job fit(doc: Card):
+        # the caret and the other end of the selection put inside the text
+        last = Document.row_count(doc) - 1
+        row = least(doc.row, last)
+        anchor_row = least(doc.arow, last)
+
+        # and the first row shown too: rows that were taken away (an undo of a
+        # big paste, Delete line, Replace all) must not leave the window
+        # scrolled past the end
+        give overlay(doc, {"row": row, "col": least(doc.col, measure(doc.lines[row])),
+                "arow": anchor_row, "acol": least(doc.acol, measure(doc.lines[anchor_row])),
+                "top": greatest(0, least(doc.top, last)), "wanted": -1})
+
+    job undo(doc: Card):
+        settled = Document.settle(doc)
+
+        provided measure(settled.undo) == 0:
+            give settled
+
+        edit = settled.undo[measure(settled.undo) - 1]
+
+        restored = overlay(settled, {"lines": Document.splice(settled.lines, edit.at,
+                measure(edit.added), edit.removed), "undo": excerpt(settled.undo, 0,
+                measure(settled.undo) - 1), "redo": settled.redo + [edit],
+                "changes": settled.changes - 1, "row": edit.before[0], "col": edit.before[1],
+                "arow": edit.before[0], "acol": edit.before[1]})
+
+        give Document.fit(restored)
+
+    job redo(doc: Card):
+        settled = Document.settle(doc)
+
+        provided measure(settled.redo) == 0:
+            give settled
+
+        edit = settled.redo[measure(settled.redo) - 1]
+
+        restored = overlay(settled, {"lines": Document.splice(settled.lines, edit.at,
+                measure(edit.removed), edit.added), "redo": excerpt(settled.redo, 0,
+                measure(settled.redo) - 1), "undo": settled.undo + [edit],
+                "changes": settled.changes + 1, "row": edit.after[0], "col": edit.after[1],
+                "arow": edit.after[0], "acol": edit.after[1]})
+
+        give Document.fit(restored)
+
+    job scroll_to_caret(doc: Card, rows: Whole, columns: Whole):
+        # the window scrolled the least that shows the caret
+        top = doc.top
+        left = doc.left
+
+        provided doc.row < top:
+            top = doc.row
+
+        provided doc.row >= top + rows:
+            top = doc.row - rows + 1
+
+        provided doc.col < left:
+            left = greatest(0, doc.col - 4)
+
+        provided doc.col >= left + columns - 1:
+            left = doc.col - columns + 6
+
+        give overlay(doc, {"top": greatest(0, least(top, Document.row_count(doc) - 1)),
+                "left": greatest(0, left)})
+
+    job widest(doc: Card):
+        # how many columns the document needs to show its longest line, one more
+        # than that line has so that a caret at its end is in view: the scroll
+        # bar along the bottom of the editor is for this
+        longest = 0
+
+        walk line through doc.lines:
+            provided measure(line) > longest:
+                longest = measure(line)
+
+        provided doc.edited also measure(doc.live) > longest:
+            longest = measure(doc.live)
+
+        give longest + 1
+
+    job scroll_left(doc: Card, columns: Whole):
+        # the document shown from `columns` columns further along (or back, when
+        # negative), kept between the first column and the last that has any
+        # text
+        widest = 0
+
+        walk line through doc.lines:
+            provided measure(line) > widest:
+                widest = measure(line)
+
+        left = doc.left + columns
+
+        provided left > widest - 1:
+            left = widest - 1
+
+        provided left < 0:
+            left = 0
+
+        give overlay(doc, {"left": left})
+
+    job scroll_to(doc: Card, row: Whole):
+        # the document shown from row `row`, kept between the first row and the
+        # last
+        top = row
+
+        provided top > Document.row_count(doc) - 1:
+            top = Document.row_count(doc) - 1
+
+        provided top < 0:
+            top = 0
+
+        give overlay(doc, {"top": top})
+
+    job scroll_by(doc: Card, rows: Whole):
+        top = doc.top + rows
+
+        provided top > Document.row_count(doc) - 1:
+            top = Document.row_count(doc) - 1
+
+        provided top < 0:
+            top = 0
+
+        give overlay(doc, {"top": top})

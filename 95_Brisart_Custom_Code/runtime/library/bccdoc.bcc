@@ -1,0 +1,364 @@
+## Purpose:
+##     BCC's document format, written in BCC, for every program: how a
+##     document's rows are read, what makes one wrong, the one layout a document
+##     is written in, and the example rows a document runs. A document is plain
+##     text of rows; a row begins with a word that says what it is (title,
+##     release, part, item, note, row, code, example, prints), and a row too
+##     long for one line goes on over the lines under it, each indented four
+##     spaces. Its one layout is for reading: lines of at most 80 columns, every
+##     line after the first of a row four spaces in, one blank line between
+##     every two blocks, a list of one-line items kept together, and an item of
+##     more than one line set apart as a paragraph. A program that writes a
+##     report, a record, or a description for a person can write it as a
+##     document with Bccdoc.canonical and check it with Bccdoc.problems, and bcc
+##     fmt, BCC Studio, and every tool of BCC then read it as they read BCC's
+##     own.
+##
+## Communication / relationships:
+##     A runtime library of ring 3 (compiler/rings.bcc), compiled into a program
+##     that calls it (Pipeline.libraries); every job is pure and none reaches
+##     the machine. BCC's own tools build on it: tools/format.bcc lays out a
+##     document for `bcc fmt`, tools/evidence.bcc writes and reads the evidence
+##     of the BCC folder, tools/verify.bcc writes the verify report and runs
+##     every document's examples, tools/reference.bcc lays out `bcc reference`,
+##     and tools/documents.bcc holds what only BCC's tools do with documents
+##     (colouring for Studio, the checks of the names, commands, and files a
+##     document gives, and a source file as a document). tests/bccdoc.bcc checks
+##     every job.
+##
+## Settings / parameters:
+##     Bccdoc.words() -> the nine words; Bccdoc.literal(word) -> whether its
+##     rows are kept exactly as written, one line each (code, example, prints).
+##     Bccdoc.width() -> 80. Bccdoc.step() -> 4. Bccdoc.rows(text) -> a Series
+##     of {"line", "indent", "text", "lines", "orphan"}, one a row.
+##     Bccdoc.problems(text) -> a Series of {"line", "message"}, empty for a
+##     sound document. Bccdoc.tokens, Bccdoc.layout_row, and Bccdoc.fill_row lay
+##     a row out; Bccdoc.grouped(word) says which rows may follow one another
+##     with no blank line between them (item, row, and the literal words) and
+##     Bccdoc.together(word, before, lines, earlier) whether one does;
+##     Bccdoc.canonical(text) is the document in its one layout.
+##     Bccdoc.examples(text) -> {"line", "program", "printed", "checked"} for
+##     each run of example rows, the program being the text of each row after
+##     "example " (its indent kept) and printed the text after "prints " of the
+##     rows that follow it.
+##
+## Edge cases:
+##     A line indented four or more spaces continues the row above it, whatever
+##     it begins with; a code, example, or prints row cannot be continued,
+##     because it is copied or run exactly. Rows are indented 0 or 2 spaces
+##     only. Blank lines are not kept: the layout puts exactly one blank line
+##     between every two blocks. A block is a title, release, part, or note row;
+##     a run of table, code, or example rows; a run of items of one line each,
+##     or one item of more lines with what is nested under it; and an example
+##     with the prints rows right after it is one block. An example with no
+##     prints row must build and end with exit code 0. A prints row with nothing
+##     after the word is an empty line. Joining the lines of a row never changes
+##     a word, and a word wider than the width keeps a line to itself and is
+##     never split.
+##
+## Known limitations:
+##     Nothing is nested deeper than one level. A backtick that is never closed
+##     makes the rest of its row one word. The width is counted in characters,
+##     so a line of characters that are wide on screen is wider than it looks.
+##     Every job builds a new Phrase, and BCC never frees memory, so laying out
+##     a document of many megabytes takes memory in proportion to it.
+##
+## Examples:
+##     Bccdoc.rows("note one\n    two\n")[0].text == "note one two"
+##     Bccdoc.canonical("title Report\nnote " + summary + "\n")      (a report any program can write)
+##     Bccdoc.examples("example job start():\nexample     show 1\nprints 1\n")[0].printed == "1\n"
+
+raw mode
+
+library Bccdoc:
+    job words():
+        give ["title", "release", "part", "item", "note", "row", "code", "example", "prints"]
+
+    job literal(word: Phrase):
+        # whether rows that begin with `word` are kept exactly as written, one
+        # line each: a command (code), a line of a program the document runs
+        # (example), and a line that program must print (prints)
+        give word == "code" alternatively word == "example" alternatively word == "prints"
+
+    job width():
+        # the longest line a document is written with, where a row can be
+        # wrapped: 80 columns, the measure of a line of prose that is read
+        # without losing the place, and the width of BCC's own comments
+        give 80
+
+    job step():
+        # how many spaces a continuation line is indented, further than the row
+        # it continues
+        give 4
+
+    job make_row(line: Whole, indent: Whole, pieces: Series, orphan: Truth):
+        give {"line": line, "indent": indent, "text": stitch(pieces, " "), "lines": measure(pieces),
+                "orphan": orphan}
+
+    job rows(text: Phrase):
+        # the rows of a document: a line that begins with a word starts one, and
+        # each line indented four or more spaces is joined to the row above it
+        # with one space
+        found = []
+        number = 0
+        line = 0
+        indent = 0
+        orphan = no
+        pieces = []
+
+        walk raw through by_lines(text):
+            number = number + 1
+            body = clear_edges(raw)
+
+            provided body == "":
+                skip
+
+            leading = place_of(raw, body)
+
+            provided leading >= Bccdoc.step() also measure(pieces) > 0:
+                add body to pieces
+                skip
+
+            provided measure(pieces) > 0:
+                add Bccdoc.make_row(line, indent, pieces, orphan) to found
+
+            line = number
+            indent = leading
+            orphan = leading >= Bccdoc.step()
+            pieces = [body]
+
+        provided measure(pieces) > 0:
+            add Bccdoc.make_row(line, indent, pieces, orphan) to found
+
+        give found
+
+    job problems(text: Phrase):
+        # what is wrong with a document, one {"line", "message"} for each: a
+        # tab, an indent that is not 0, 2, or four or more spaces, a
+        # continuation with no row above it or under a code row, and a row that
+        # does not begin with one of the words of the format
+        found = []
+        number = 0
+        last = ""
+        words = Bccdoc.words()
+
+        walk raw through by_lines(text):
+            number = number + 1
+            body = clear_edges(raw)
+
+            provided body == "":
+                skip
+
+            provided place_of(raw, "\t") >= 0:
+                add {"line": number,
+                        "message": "a tab is not allowed: indent with spaces"} to found
+
+                skip
+
+            leading = place_of(raw, body)
+
+            provided leading >= Bccdoc.step():
+                provided last == "":
+                    add {"line": number,
+                            "message": "a continuation has no row above it"} to found
+                otherwise provided Bccdoc.literal(last):
+                    add {"line": number,
+                            "message": "a " + last + " row is one line and cannot continue"} to found
+
+                skip
+
+            provided leading != 0 also leading != 2:
+                add {"line": number,
+                        "message": "a row is indented 0 or 2 spaces and a continuation "
+                        + "four or more"} to found
+
+                skip
+
+            last = cut_at(body, " ")[0]
+
+            provided lacking (last among words):
+                add {"line": number,
+                        "message": "a row begins with title, release, part, item, note, "
+                        + "row, code, example, or prints, not " + last} to found
+
+        give found
+
+    job tokens(text: Phrase):
+        # the words of a row's text: split at single spaces outside backticks. A
+        # name or command in backticks is kept whole with its spaces, and so is
+        # a run of two or more spaces outside them (as in a quoted label), which
+        # is glued to the words on either side of it, so that no spacing is ever
+        # changed and the words around it are never separated. `regular` is no
+        # only when a backtick is never closed: such a row is written as it is
+        found = []
+        current = ""
+        inside = no
+        gap = 0
+
+        walk character through text:
+            provided character == " " also lacking inside:
+                gap = gap + 1
+                skip
+
+            provided gap == 1 also current != "":
+                add current to found
+                current = ""
+            otherwise provided gap > 1 also current != "":
+                current = current + fill_front("", gap, " ")
+
+            gap = 0
+            current = current + character
+
+            provided character == "`":
+                inside = lacking inside
+
+        provided current != "":
+            add current to found
+
+        give {"tokens": found, "regular": lacking inside}
+
+    job layout_row(indent: Whole, text: Phrase, width: Whole):
+        # the lines a row is written as: its words filled into lines of at most
+        # `width` columns, the first indented `indent` and each after it four
+        # spaces further, the same for every kind of row, so the left edge of a
+        # paragraph is one straight line. A row that fits, a code row, and a row
+        # with a backtick that is never closed are returned as one line
+        pad = fill_front("", indent, " ")
+        parsed = Bccdoc.tokens(text)
+        is_code = Bccdoc.literal(cut_at(text, " ")[0])
+        fits = measure(pad) + measure(text) <= width
+
+        provided is_code alternatively lacking parsed.regular alternatively fits:
+            give [pad + text]
+
+        carry = pad + fill_front("", Bccdoc.step(), " ")
+        give Bccdoc.fill_row(pad, carry, parsed.tokens, width)
+
+    job fill_row(pad: Phrase, carry: Phrase, tokens: Series, width: Whole):
+        # the words filled into lines of at most `width` columns as far as each
+        # will go: the first begins with `pad` and each after it with `carry`. A
+        # word wider than a line has a line to itself
+        lines = []
+        current = ""
+
+        walk token through tokens:
+            provided current == "":
+                current = pad + token
+            otherwise provided measure(current) + 1 + measure(token) <= width:
+                current = current + " " + token
+            otherwise:
+                add current to lines
+                current = carry + token
+
+        add current to lines
+        give lines
+
+    job grouped(word: Phrase):
+        # whether rows that begin with `word` may be kept together with no blank
+        # line between them when they follow one another: the entries of a list
+        # (item), the lines of a command (code), and the rows of a table (row).
+        # Items stay together only while each is one line
+        give word == "item" alternatively word == "row" alternatively Bccdoc.literal(word)
+
+    job together(word: Phrase, before: Phrase, lines: Whole, earlier: Whole):
+        # whether a row that begins with `word` and takes `lines` lines follows
+        # the row before it (which began with `before` and, with what is nested
+        # under it, took `earlier` lines) with no blank line between them: a
+        # command, a table, or an example and what it prints always do; a list
+        # does while its entries are one line each, and an entry that takes more
+        # is a paragraph of its own, set apart so it can be read as one
+        provided word == "prints" also before == "example":
+            give yes
+
+        provided word != before alternatively lacking Bccdoc.grouped(word):
+            give no
+
+        provided word == "item":
+            give lines == 1 also earlier == 1
+
+        give yes
+
+    job canonical(text: Phrase):
+        # the document in its one layout: every row wrapped to the width, and
+        # one blank line between every two blocks. A block is one title,
+        # release, part, or note; a run of code or table rows; a run of items of
+        # one line each; or an item that takes more than one line. A row nested
+        # under another (indented two spaces) belongs to the block above it. No
+        # other blank line is kept
+        out = []
+        before = ""
+        earlier = 0
+
+        walk row through Bccdoc.rows(text):
+            word = cut_at(row.text, " ")[0]
+            pieces = Bccdoc.layout_row(row.indent, row.text, Bccdoc.width())
+
+            provided row.indent == 0:
+                provided (measure(out) > 0
+                        also lacking Bccdoc.together(word, before, measure(pieces), earlier)):
+                    add "" to out
+
+                before = word
+                earlier = 0
+
+            walk piece through pieces:
+                add piece to out
+
+            earlier = earlier + measure(pieces)
+
+        provided measure(out) == 0:
+            give ""
+
+        give stitch(out, "\n") + "\n"
+
+    job after_word(text: Phrase, word: Phrase):
+        # the rest of a literal row after its word and one space, kept exactly
+        provided measure(text) <= measure(word) + 1:
+            give ""
+
+        give excerpt(text, measure(word) + 1, measure(text))
+
+    job examples(text: Phrase):
+        # the programs a document runs: each run of example rows is a program,
+        # and the prints rows right after it are what it must print, one line
+        # each; {"line", "program", "printed", "checked"}, where checked is no
+        # when no prints row follows (the program must then only build and end
+        # with exit code 0)
+        found = []
+        program = []
+        printed = []
+        first = 0
+        state = ""
+
+        walk row through Bccdoc.rows(text):
+            word = cut_at(row.text, " ")[0]
+
+            provided word == "example" also state == "prints":
+                add Bccdoc.example_of(first, program, printed) to found
+                program = []
+                printed = []
+                state = ""
+
+            provided word == "example":
+                provided state == "":
+                    first = row.line
+
+                add Bccdoc.after_word(row.text, "example") to program
+                state = "example"
+            otherwise provided word == "prints" also state != "":
+                add Bccdoc.after_word(row.text, "prints") to printed
+                state = "prints"
+            otherwise provided state != "":
+                add Bccdoc.example_of(first, program, printed) to found
+                program = []
+                printed = []
+                state = ""
+
+        provided state != "":
+            add Bccdoc.example_of(first, program, printed) to found
+
+        give found
+
+    job example_of(first: Whole, program: Series, printed: Series):
+        give {"line": first, "program": stitch(program, "\n") + "\n",
+                "printed": stitch(printed, "\n") + "\n", "checked": measure(printed) > 0}

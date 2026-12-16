@@ -1,0 +1,41 @@
+## Purpose:
+##     A parity program for tools/verify.bcc (`bcc verify`): text literals that
+##     hold letters outside ASCII, written as UTF-8 into the program and printed
+##     byte for byte, with measure counting characters and not bytes: a word
+##     with an accent, a word joined to it, two characters of Japanese, and a
+##     face outside the first plane of Unicode, joined and compared.
+##
+## Communication / relationships:
+##     Compiled by bcc and run by `bcc verify`; its standard output must equal
+##     the sibling .expected file, which compares bytes, so what a console shows
+##     for these characters does not matter here.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     café is five bytes and four characters; the face is four bytes and one
+##     character. A literal is compared with one built from two literals, which
+##     is the same bytes.
+##
+## Known limitations:
+##     A console window shows these characters only when its code page is UTF-8
+##     (chcp 65001), and BCC Studio's font draws a character outside ASCII as a
+##     box; the bytes are right either way, and this test compares bytes.
+##
+## Examples:
+##     seed\bcc.exe tests\programs\unicode.bcc build\unicode.exe
+
+job start():
+    word = "café"
+    show word
+    show measure(word)
+    show "naïve " + word
+    pair = "日本"
+    show pair
+    show measure(pair)
+    face = "🙂"
+    show face
+    show measure(face)
+    show word == "caf" + "é"
+    give measure(word + pair + face)

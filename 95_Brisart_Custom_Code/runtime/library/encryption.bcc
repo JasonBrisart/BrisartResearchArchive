@@ -1,0 +1,156 @@
+## Purpose:
+##     Encryption for BCC programs, written in BCC: hashing and message
+##     authentication, password-based key derivation, authenticated encryption,
+##     random numbers, and the text encodings that go with them. The everyday
+##     pair is Encryption.encrypt(text, passphrase) and
+##     Encryption.decrypt(token, passphrase): a self-contained token that can be
+##     stored or sent, which only the passphrase opens and which fails loudly if
+##     a single character was changed.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls an Encryption job. A thin
+##     layer over runtime/crypto.bcc (HMAC-SHA-256, PBKDF2, ChaCha20-Poly1305,
+##     hexadecimal, the operating system's random generator) and
+##     runtime/sha256.bcc. The two jobs that draw randomness (random_hex and
+##     encrypt) have the authority random.read and are called with `call`;
+##     everything else is pure and can be used inside expressions. User programs
+##     may not define a library named Encryption.
+##
+## Settings / parameters:
+##     Binary values travel as lowercase hexadecimal Phrase: keys are 64
+##     characters (32 bytes), nonces 24 (12 bytes), salts any even length.
+##     hash(text) is SHA-256; hmac(key, message) is HMAC-SHA-256 (the key is
+##     Phrase); derive_key(passphrase, salt_hex, iterations) is
+##     PBKDF2-HMAC-SHA-256 giving a 64-character key. seal(plaintext, key_hex,
+##     nonce_hex, aad) and open(sealed_hex, key_hex, nonce_hex, aad) are
+##     ChaCha20-Poly1305: the result of seal is the ciphertext followed by a
+##     16-byte tag, in hex. encrypt uses PBKDF2 with 100000 iterations (about
+##     two seconds) and a random 16-byte salt and 12-byte nonce, and returns
+##     "bccenc1.ITERATIONS.SALT.NONCE.CIPHERTEXTANDTAG" in lowercase hex; the
+##     header is authenticated too.
+##     encrypt(text, passphrase) takes an optional third argument, the iteration
+##     count (1000 to 5000000).
+##
+## Edge cases:
+##     Named failures: EncryptionBadInput (a key or nonce of the wrong length,
+##     text that is not hexadecimal, a count out of range),
+##     EncryptionAuthenticationFailed (wrong key or passphrase, or the data was
+##     changed; the two cannot be told apart), EncryptionBadToken (not a bccenc1
+##     token, or iterations outside 1000 to 5000000), and
+##     EncryptionRandomUnavailable.
+##     Nothing is returned for a failed open: no partial plaintext. Never reuse
+##     a nonce with one key: random_hex(12) is the safe way to get one, and
+##     encrypt does it for you.
+##
+## Known limitations:
+##     No public-key cryptography (key exchange and signatures) and no TLS in
+##     this module (BCC has no networking to need it). The implementation is
+##     checked against independent ones but has not been audited and is not
+##     hardened against an attacker who can observe timing or memory of this
+##     process. Keep secrets short-lived.
+##
+## Examples:
+##     call Encryption.encrypt("meet at noon", "correct horse") as token
+##     Encryption.decrypt(token, "correct horse")  ->  "meet at noon"
+
+raw mode
+
+library Encryption:
+    job hex_encode(value: Phrase):
+        give Runtime.bytes_hex(value)
+
+    job hex_decode(value: Phrase):
+        provided Runtime.hex_valid(value) == 0:
+            fail EncryptionBadInput
+
+        give Runtime.hex_bytes(value)
+
+    job hash(value: Phrase):
+        give Runtime.sha256_of(value)
+
+    job hmac(key: Phrase, message: Phrase):
+        give Runtime.bytes_hex(Runtime.hmac_raw(Runtime.hmac_prepare(key), message))
+
+    job secrets_equal(left_text: Phrase, right_text: Phrase):
+        # compares two Phrases in time that does not depend on where they first
+        # differ
+        give Runtime.bytes_equal(left_text, right_text) == 1
+
+    job fixed(value_hex: Phrase, bytes: Whole):
+        # the raw bytes of a hexadecimal value that must be exactly `bytes` long
+        provided Runtime.hex_valid(value_hex) == 0 alternatively measure(value_hex) != 2 * bytes:
+            fail EncryptionBadInput
+
+        give Runtime.hex_bytes(value_hex)
+
+    job derive_key(passphrase: Phrase, salt_hex: Phrase, iterations: Whole):
+        provided (Runtime.hex_valid(salt_hex) == 0
+                alternatively iterations < 1
+                alternatively iterations > 5000000):
+            fail EncryptionBadInput
+
+        give Runtime.bytes_hex(Runtime.pbkdf2(passphrase, Runtime.hex_bytes(salt_hex), iterations,
+                32))
+
+    job seal(plaintext: Phrase, key_hex: Phrase, nonce_hex: Phrase, associated: Phrase):
+        key = Encryption.fixed(key_hex, 32)
+        nonce = Encryption.fixed(nonce_hex, 12)
+        give Runtime.bytes_hex(Runtime.aead_seal(key, nonce, associated, plaintext))
+
+    job open(sealed_hex: Phrase, key_hex: Phrase, nonce_hex: Phrase, associated: Phrase):
+        key = Encryption.fixed(key_hex, 32)
+        nonce = Encryption.fixed(nonce_hex, 12)
+
+        provided Runtime.hex_valid(sealed_hex) == 0:
+            fail EncryptionBadInput
+
+        opened = Runtime.aead_open(key, nonce, associated, Runtime.hex_bytes(sealed_hex))
+
+        provided lacking opened.ok:
+            fail EncryptionAuthenticationFailed
+
+        give opened.text
+
+    job random_hex(bytes: Whole):
+        provided bytes < 1 alternatively bytes > 1048576:
+            fail EncryptionBadInput
+
+        give Runtime.bytes_hex(Runtime.random_raw(bytes))
+
+    job header(iterations: Whole, salt_hex: Phrase):
+        give "bccenc1." + to_phrase(iterations) + "." + salt_hex
+
+    job encrypt_with(plaintext: Phrase, passphrase: Phrase, iterations: Whole):
+        provided iterations < 1000 alternatively iterations > 5000000:
+            fail EncryptionBadInput
+
+        call Encryption.random_hex(16) as salt
+        call Encryption.random_hex(12) as nonce
+        key = Encryption.derive_key(passphrase, salt, iterations)
+        header = Encryption.header(iterations, salt)
+        give header + "." + nonce + "." + Encryption.seal(plaintext, key, nonce, header)
+
+    job encrypt(plaintext: Phrase, passphrase: Phrase):
+        call Encryption.encrypt_with(plaintext, passphrase, 100000) as token
+        give token
+
+    job decrypt(token: Phrase, passphrase: Phrase):
+        parts = cut_at(token, ".")
+
+        provided measure(parts) != 5 alternatively parts[0] != "bccenc1":
+            fail EncryptionBadToken
+
+        walk character through parts[1]:
+            provided lacking (character among "0123456789"):
+                fail EncryptionBadToken
+
+        provided measure(parts[1]) == 0 alternatively measure(parts[1]) > 8:
+            fail EncryptionBadToken
+
+        iterations = to_whole(parts[1])
+
+        provided iterations < 1000 alternatively iterations > 5000000:
+            fail EncryptionBadToken
+
+        key = Encryption.derive_key(passphrase, parts[2], iterations)
+        give Encryption.open(parts[4], key, parts[3], Encryption.header(iterations, parts[2]))

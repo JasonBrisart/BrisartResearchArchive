@@ -1,0 +1,99 @@
+## Purpose:
+##     Tests, written in BCC, for one promise about bcc.exe, the compiler and
+##     every tool that runs in it (cli.bcc and the modules it needs): it carries
+##     only the authorities written out here, and none of those that BCC keeps
+##     for programs it must not touch the machine through (the clipboard, a
+##     window, a call into Windows from a tool), so that a new authority in the
+##     toolchain fails here until a person decides it belongs. BCC has no
+##     networking, so none of the authorities is one. BCC Studio's own list is
+##     in tests/studio_authorities.bcc.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test` (the file is
+##     tests\toolchain_authorities.bcc); `bcc verify` does that for every
+##     tests\*.bcc file and runs the result from the BCC folder. It reads
+##     cli.bcc and everything it needs (Driver.modules), and checks it the way
+##     `bcc audit cli.bcc` does (Pipeline.inspect, whose effects are the
+##     transitive authorities of every job, the runtime's and the libraries'
+##     included), as tests/studio_authorities.bcc does for Studio.
+##
+## Settings / parameters:
+##     Toolchain.allowed() is the whole list of authorities bcc.exe may carry,
+##     in the order the compiler gives them, and Toolchain.forbidden() the ones
+##     it may never carry.
+##
+## Edge cases:
+##     The claim is that bcc.exe carries nothing outside the list, and not that
+##     it carries all of it: a toolchain that needs less is no failure, and one
+##     that needs more is. The authorities of the list are what the tools do:
+##     read and write and delete files, start the compiler and the programs it
+##     builds, read its own arguments and the environment, read the clock, ask
+##     at the console, make random numbers (Rings.fingerprint calls
+##     Encryption.hash, which loads the library Encryption, and the library
+##     carries that authority), and end the process.
+##
+## Known limitations:
+##     An authority is a name the compiler gives a job, and the claims are as
+##     good as that table (compiler/effects.bcc). The claims do not run the
+##     tools, so they say what bcc.exe can do and not what it did: the ledger
+##     (`bcc ledger summary`) says that.
+##
+## Examples:
+##     bcc.exe test tests\toolchain_authorities.bcc build\toolchain-tests.exe
+
+raw mode
+needs "../compiler/driver.bcc"
+
+library Toolchain:
+    job allowed():
+        give ["clock.read", "console.read", "environment.read", "memory.write", "process.exit",
+                "process.read", "process.run", "random.read", "storage.delete", "storage.read",
+                "storage.write"]
+
+    job forbidden():
+        give ["clipboard.read", "clipboard.write", "gui.use", "windows.call"]
+
+    job checked():
+        # the program checked as `bcc audit cli.bcc` checks it
+        call Driver.modules("cli.bcc") as sources
+        call Driver.prepared_for(sources, "runtime") as runtime
+        give Pipeline.inspect(sources, runtime)
+
+    job seen(found: Card):
+        # every authority any job of the checked program carries, each once
+        authorities = []
+
+        walk name through field_names(found.effects):
+            walk authority through found.effects[name]:
+                provided lacking (authority among authorities):
+                    add authority to authorities
+
+        give in_order(authorities)
+
+test "bcc.exe carries these authorities and no other":
+    call Toolchain.checked() as found
+    claim found.error == absent as the_toolchain_checks
+    seen = Toolchain.seen(found)
+    unlisted = []
+
+    walk authority through seen:
+        provided lacking (authority among Toolchain.allowed()):
+            add authority to unlisted
+
+    claim unlisted == [] as bcc_exe_carries_no_authority_outside_the_list
+
+    claim (measure(seen) > 5
+            also "storage.write" among seen
+            also "process.run" among seen
+    ) as and_the_check_looked_at_what_the_tools_do_and_not_at_nothing
+
+test "bcc.exe never carries the clipboard, a window, or a call into Windows of its own":
+    call Toolchain.checked() as found
+    seen = Toolchain.seen(found)
+    carried = []
+
+    walk authority through Toolchain.forbidden():
+        provided authority among seen:
+            add authority to carried
+
+    claim carried == [] as none_of_the_authorities_it_may_never_carry_is_carried

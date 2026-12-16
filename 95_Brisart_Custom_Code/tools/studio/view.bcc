@@ -1,0 +1,202 @@
+## Purpose:
+##     What the editor control of BCC Studio shows, written in BCC raw mode:
+##     View.props cuts a document (tools/studio/document.bcc) down to the rows
+##     that fit the window and answers everything the control paints
+##     (runtime/library/gui/paint.bcc, GUIPaint.code_view): those lines, their
+##     numbers, the pieces to colour in each (tools/studio/syntax.bcc), the
+##     selected stretches, the rows the compiler has complained about, the
+##     caret, the row the caret is on, how wide the column of numbers is, and
+##     how far the text is scrolled. It is pure, so what a person would see
+##     after any edit can be tested without a window.
+##
+## Communication / relationships:
+##     tools/studio.bcc calls View.props after every key, character, pointer,
+##     and wheel event and gives the answer to the control with GUI.assign;
+##     the control reports back how many rows and columns fit (its `capacity`
+##     property), which Studio passes in. Uses Document.line_of, Document.span,
+##     Document.row_count, Document.bracket_match, Search.hits_in_line,
+##     Syntax.cached and, for a .bccdoc file, Syntax.cached_document.
+##     tests/studio_syntax.bcc checks the answer for a program that is scrolled,
+##     selected, and marked, and the indent guides.
+##
+## Settings / parameters:
+##     View.props(doc, capacity, tables, cache, flagged) -> {"lines", "numbers",
+##     "spans", "picks", "marks", "caret", "current", "gutter", "left", "top",
+##     "total", "wide"}: capacity is [rows, columns]; flagged is the Series of
+##     rows (counting from 0) that have a problem; lines are the rows top to top
+##     + rows (one more than fit, so a half-shown row is drawn), numbers start
+##     at 1;
+##     picks are [row, from, to] for every selected stretch with row counted
+##     from the first shown, where a row that the selection goes on past is
+##     selected one column beyond its last character (the line break); marks are
+##     [row, 1] for the flagged rows; caret is [row, column] with the row
+##     counted from the first shown (it can be outside the control when the
+##     caret is scrolled away); current is the caret's row, or -1 when it is not
+##     shown; gutter is the number of characters the column of numbers needs.
+##     View.gutter(total) is that number. View.guides(lines, left, columns) ->
+##     the indent guides of the rows shown, [row, column] for every fourth
+##     column inside a row's indentation from column 4; View.indent_of(line) ->
+##     the spaces a row begins with, or -1 for an empty row.
+##
+##     View.hits(doc, capacity, needle, match_case) -> the marks drawn behind
+##     the text, each [row (counted from the first shown), first column, last
+##     column, kind]: kind 1 is every place the needle is in the rows shown
+##     (none with no needle), kind 2 the bracket at the caret and its partner
+##     (Document.bracket_match), and the rows searched are those shown and one
+##     more. Studio gives them to the editor as its `hits`.
+##
+## Edge cases:
+##     An empty document is one empty row. A window too small for a row still
+##     gets the one row it asks for. The control is told the document's `top`
+##     and `left`; scrolling to keep the caret on screen is
+##     Document.scroll_to_caret, which the caller applies first.
+##
+## Known limitations:
+##     Only the visible rows are cut up, so a very wide selection costs nothing,
+##     but a document with very long lines pays for each long line it shows.
+##     There is no wrapping: a long line is cut at the edge of the control and
+##     scrolled sideways. Indent guides are drawn only for rows shown, so an
+##     empty row at the very bottom of the editor takes no guide from a row
+##     below it that is not shown.
+##
+## Examples:
+##     View.props(doc, [30, 100], Syntax.tables(), Syntax.cache(), [4])
+
+raw mode
+needs "document.bcc"
+needs "search.bcc"
+needs "syntax.bcc"
+
+library View:
+    job gutter(total: Whole):
+        give measure(to_phrase(total)) + 2
+
+    job indent_of(line: Phrase):
+        # how many spaces a row begins with, or -1 for a row with nothing but
+        # spaces on it
+        size = measure(line)
+        position = 0
+
+        during position < size also phrase_at(line, position) == " ":
+            position = position + 1
+
+        provided position == size:
+            give -1
+
+        give position
+
+    job guides(lines: Series, left: Whole, columns: Whole):
+        # the faint lines the editor draws down the indentation of a block, as
+        # [row (counted from the first shown), column]: one at every fourth
+        # column inside a row's indentation, from column 4 (the width bcc fmt
+        # indents a block by, so a guide runs under the first letter of the row
+        # that opened the block). A row with nothing on it takes the indentation
+        # of the next row that has something, so a guide is not broken by an
+        # empty row inside a block; a guide scrolled out of sight sideways (at
+        # or left of `left`, or past `left` + `columns`) is left out
+        found = []
+        size = measure(lines)
+
+        walk row, line through lines:
+            depth = View.indent_of(line)
+            ahead = row + 1
+
+            during depth < 0 also ahead < size:
+                depth = View.indent_of(lines[ahead])
+                ahead = ahead + 1
+
+            column = 4
+
+            during column < depth:
+                provided column > left also column < left + columns:
+                    add [row, column] to found
+
+                column = column + 4
+
+        give found
+
+    job hits(doc: Card, capacity: Series, needle: Phrase, match_case: Truth):
+        # what the editor draws behind the text besides the selection, as [row
+        # (counted from the first shown), first column, last column, kind]:
+        # every place the needle is in the rows shown (kind 1, only when there
+        # is a needle), and the bracket at the caret and its partner (kind 2,
+        # when the caret is by a bracket of the program and the partner is
+        # within 300 rows)
+        found = []
+        top = doc.top
+        last = least(Document.row_count(doc) - 1, top + greatest(1, capacity[0]))
+
+        provided needle != "":
+            row = top
+
+            during row <= last:
+                walk hit through Search.hits_in_line(Document.line_of(doc, row), needle,
+                        match_case):
+                    add [row - top, hit[0], hit[1], 1] to found
+
+                row = row + 1
+
+        pair = Document.bracket_match(doc)
+
+        provided pair != absent:
+            provided pair[0] >= top also pair[0] <= last:
+                add [pair[0] - top, pair[1], pair[1] + 1, 2] to found
+
+            provided pair[2] >= top also pair[2] <= last:
+                add [pair[2] - top, pair[3], pair[3] + 1, 2] to found
+
+        give found
+
+    job props(doc: Card, capacity: Series, tables: Card, cache: Card, flagged: Series):
+        rows = greatest(1, capacity[0])
+        top = doc.top
+        total = Document.row_count(doc)
+        sel = Document.span(doc)
+        shown = []
+        numbers = []
+        spans = []
+        picks = []
+        marks = []
+        last = least(total - 1, top + rows)
+        document = finishes_with(doc.path, ".bccdoc")
+        row = top
+
+        during row <= last:
+            line = Document.line_of(doc, row)
+            add line to shown
+            add to_phrase(row + 1) to numbers
+
+            provided document:
+                call Syntax.cached_document(cache, line) as found_document
+                add found_document to spans
+            otherwise:
+                call Syntax.cached(tables, cache, line) as found
+                add found to spans
+
+            provided lacking sel.empty also row >= sel.r1 also row <= sel.r2:
+                from_column = 0
+
+                provided row == sel.r1:
+                    from_column = sel.c1
+
+                to_column = measure(line) + 1
+
+                provided row == sel.r2:
+                    to_column = sel.c2
+
+                provided to_column > from_column:
+                    add [row - top, from_column, to_column] to picks
+
+            provided row among flagged:
+                add [row - top, 1] to marks
+
+            row = row + 1
+
+        current = doc.row - top
+
+        provided current < 0 alternatively current > rows:
+            current = -1
+
+        give {"lines": shown, "numbers": numbers, "spans": spans, "picks": picks, "marks": marks,
+                "caret": [doc.row - top, doc.col], "current": current, "gutter": View.gutter(total),
+                "left": doc.left, "top": top, "total": total, "wide": Document.widest(doc)}

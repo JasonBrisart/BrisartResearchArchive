@@ -1,0 +1,427 @@
+## Purpose:
+##     Jobs on Mixed values, written in raw mode: everything compiled code does
+##     with a value whose type is only known at run time. Arithmetic,
+##     comparison, membership, indexing, field access, length, slicing,
+##     index_of, integer(), unique(), sorted(), type_name(), truthiness,
+##     iteration, and `add`, each dispatching on the run-time type, plus the
+##     Whole and Exact division and modulo shared with statically typed code.
+##
+## Communication / relationships:
+##     compiler/codegen.bcc calls these jobs whenever an operand's static type
+##     is Mixed (and for ordering Phrase, comparing Series or Cards, and every
+##     `/` and `%`). Values are boxed and unboxed by runtime/values.bcc; Phrase,
+##     Series, and Card work is delegated to runtime/text.bcc, runtime/list.bcc,
+##     and runtime/record.bcc; failures go to runtime/errors.bcc.
+##
+## Settings / parameters:
+##     Arithmetic codes: 1 +, 2 -, 3 *, 4 /, 5 %; a pair of numbers with an
+##     Exact in it goes to runtime/decimal.bcc. Comparison codes: 1 ==, 2 !=, 3
+##     <, 4 <=, 5 >, 6 >=. Results that are values come back boxed; truth values
+##     and Wholes come back raw.
+##
+## Edge cases:
+##     Whole `/` is a Whole when exact and an Exact otherwise (1 / 4 is 0.25, 6
+##     / 3 is 2); `%` takes the sign of the divisor and x % -1 is 0. Whole + - *
+##     overflow is reported by the compiled arithmetic itself. Ordering accepts
+##     two Wholes or two Phrases only ("cannot order X and Y" otherwise),
+##     membership in a Card or Phrase needs a Phrase, and iterating a Card
+##     yields its keys, Adding an item of another type to a Series that holds
+##     raw items is refused, because the Series keeps its item layout.
+##
+## Known limitations:
+##     Error messages carry no source line.
+##
+## Examples:
+##     Runtime.any_binary(1, Runtime.box(2, 1), Runtime.box(3, 1))  -> box of 5
+
+raw mode
+
+job int_quotient(left: Whole, right: Whole):
+    # quotient(a, b): the Whole quotient, truncated toward zero; a zero divisor
+    # is "division by zero"
+    provided right == 0:
+        call Runtime.division_by_zero()
+
+    give Math.quotient(left, right)
+
+job int_divide(left: Whole, right: Whole):
+    # Whole / Whole: a Whole box when the division is exact, otherwise an Exact
+    # box
+    provided right == 0:
+        call Runtime.division_by_zero()
+
+    provided Math.remainder(left, right) == 0:
+        give Runtime.box(Math.quotient(left, right), 1)
+
+    give Runtime.box(Runtime.dec_div(Runtime.dec_from_int(left), Runtime.dec_from_int(right)), 7)
+
+job int_modulo(left: Whole, right: Whole):
+    provided right == 0:
+        call Runtime.fail_message(Memory.address("modulo by zero"))
+
+    result = Math.remainder(left, right)
+
+    provided result != 0 also (result < 0) != (right < 0):
+        result += right
+
+    give result
+
+job operand_error(left: Whole, right: Whole):
+    message = Runtime.text_concat(Memory.address("unsupported operand types "),
+            Runtime.type_name(Runtime.any_tag(left)))
+
+    call Runtime.fail_message(Runtime.text_concat(Runtime.text_concat(message,
+            Memory.address(" and ")), Runtime.type_name(Runtime.any_tag(right))))
+
+job numeric_pair(left_tag: Whole, right_tag: Whole):
+    # 1 when both tags are numbers (Whole or Exact) and at least one is an Exact
+    provided ((left_tag == 1 alternatively left_tag == 7)
+            also (right_tag == 1 alternatively right_tag == 7)
+            also (left_tag == 7 alternatively right_tag == 7)):
+        give 1
+
+    give 0
+
+job any_number(value: Whole):
+    # the Exact cell of a numeric Mixed value (a Whole becomes a scale-0 cell)
+    provided Runtime.any_tag(value) == 1:
+        give Runtime.dec_from_int(Runtime.any_payload(value))
+
+    give Runtime.any_payload(value)
+
+job any_binary(operation: Whole, left: Whole, right: Whole):
+    left_tag = Runtime.any_tag(left)
+    right_tag = Runtime.any_tag(right)
+
+    provided left_tag == 1 also right_tag == 1:
+        a = Runtime.any_payload(left)
+        b = Runtime.any_payload(right)
+
+        provided operation == 1:
+            give Runtime.box(a + b, 1)
+
+        provided operation == 2:
+            give Runtime.box(a - b, 1)
+
+        provided operation == 3:
+            give Runtime.box(a * b, 1)
+
+        provided operation == 4:
+            give Runtime.int_divide(a, b)
+
+        give Runtime.box(Runtime.int_modulo(a, b), 1)
+
+    provided Runtime.numeric_pair(left_tag, right_tag) == 1:
+        give Runtime.dec_binary(operation, Runtime.any_number(left), Runtime.any_number(right))
+
+    provided operation == 3 also left_tag == 3 also right_tag == 1:
+        give Runtime.box(Runtime.text_repeat(Runtime.any_payload(left), Runtime.any_payload(right)),
+                3)
+
+    provided operation == 3 also left_tag == 1 also right_tag == 3:
+        give Runtime.box(Runtime.text_repeat(Runtime.any_payload(right), Runtime.any_payload(left)),
+                3)
+
+    provided operation == 1 also left_tag == 3 also right_tag == 3:
+        give Runtime.box(Runtime.text_concat(Runtime.any_payload(left), Runtime.any_payload(right)),
+                3)
+
+    provided operation == 1 also left_tag == 4 also right_tag == 4:
+        a = Runtime.any_payload(left)
+        b = Runtime.any_payload(right)
+        layout = Memory.read(a + 24)
+        other = Memory.read(b + 24)
+
+        provided layout == 0:
+            layout = other
+
+        provided other != 0 also other != layout:
+            layout = 6
+
+        give Runtime.box(Runtime.list_concat(a, b, layout), 4)
+
+    call Runtime.operand_error(left, right)
+    give 0
+
+job any_order(left: Whole, right: Whole):
+    left_tag = Runtime.any_tag(left)
+    right_tag = Runtime.any_tag(right)
+
+    provided left_tag == 1 also right_tag == 1:
+        a = Runtime.any_payload(left)
+        b = Runtime.any_payload(right)
+
+        provided a < b:
+            give -1
+
+        provided a > b:
+            give 1
+
+        give 0
+
+    provided left_tag == 3 also right_tag == 3:
+        give Runtime.text_compare(Runtime.any_payload(left), Runtime.any_payload(right))
+
+    provided Runtime.numeric_pair(left_tag, right_tag) == 1:
+        give Runtime.dec_compare(Runtime.any_number(left), Runtime.any_number(right))
+
+    message = Runtime.text_concat(Memory.address("cannot order "), Runtime.type_name(left_tag))
+
+    call Runtime.fail_message(Runtime.text_concat(Runtime.text_concat(message,
+            Memory.address(" and ")), Runtime.type_name(right_tag)))
+
+    give 0
+
+job any_compare(operation: Whole, left: Whole, right: Whole):
+    provided operation == 1:
+        give Runtime.any_equal(left, right)
+
+    provided operation == 2:
+        give 1 - Runtime.any_equal(left, right)
+
+    order = Runtime.any_order(left, right)
+    contained = 0
+
+    provided ((operation == 3 also order < 0)
+            alternatively (operation == 4 also order <= 0)
+            alternatively (operation == 5 also order > 0)
+            alternatively (operation == 6 also order >= 0)):
+        contained = 1
+
+    give contained
+
+job any_truth(value: Whole):
+    tag = Runtime.any_tag(value)
+
+    provided tag == 0:
+        give 0
+
+    payload = Runtime.any_payload(value)
+
+    provided tag == 1 alternatively tag == 2:
+        provided payload != 0:
+            give 1
+
+        give 0
+
+    provided Memory.read(payload) != 0:
+        give 1
+
+    give 0
+
+job needs_text(value: Whole, helper: Whole):
+    tag = Runtime.any_tag(value)
+
+    provided tag != 3:
+        message = Runtime.text_concat(helper, Memory.address("() expected Phrase, received "))
+        call Runtime.fail_message(Runtime.text_concat(message, Runtime.type_name(tag)))
+
+    give Runtime.any_payload(value)
+
+job any_contains(needle: Whole, haystack: Whole):
+    tag = Runtime.any_tag(haystack)
+    payload = Runtime.any_payload(haystack)
+
+    provided tag == 4:
+        index = 0
+
+        during index < Memory.read(payload):
+            provided Runtime.any_equal(Runtime.list_item_any(payload, index), needle) == 1:
+                give 1
+
+            index += 1
+
+        give 0
+
+    provided tag == 5:
+        give Runtime.record_has(payload, Runtime.needs_text(needle, Memory.address("in")))
+
+    provided tag == 3:
+        give Runtime.text_contains(Runtime.needs_text(needle, Memory.address("in")), payload)
+
+    call Runtime.fail_message(Runtime.text_concat(Memory.address("membership needs a Series, Card, or Phrase, received "),
+            Runtime.type_name(tag)))
+
+    give 0
+
+job any_index(base: Whole, key: Whole):
+    tag = Runtime.any_tag(base)
+    key_tag = Runtime.any_tag(key)
+    payload = Runtime.any_payload(base)
+
+    provided tag == 4 also key_tag == 1:
+        give Runtime.box(Runtime.list_get(payload, Runtime.any_payload(key)),
+                Memory.read(payload + 24))
+
+    provided tag == 3 also key_tag == 1:
+        give Runtime.box(Runtime.text_at(payload, Runtime.any_payload(key)), 3)
+
+    provided tag == 5 also key_tag == 3:
+        give Runtime.record_get(payload, Runtime.any_payload(key), 0)
+
+    message = Runtime.text_concat(Memory.address("cannot index "), Runtime.type_name(tag))
+
+    call Runtime.fail_message(Runtime.text_concat(Runtime.text_concat(message,
+            Memory.address(" with ")), Runtime.type_name(key_tag)))
+
+    give 0
+
+job any_field(base: Whole, name: Whole):
+    provided Runtime.any_tag(base) != 5:
+        call Runtime.fail_message(Runtime.text_concat(Memory.address("field not found: "), name))
+
+    give Runtime.record_get(Runtime.any_payload(base), name, 1)
+
+job any_length(value: Whole):
+    tag = Runtime.any_tag(value)
+
+    provided tag == 3:
+        give Runtime.text_length(Runtime.any_payload(value))
+
+    provided tag == 4 alternatively tag == 5:
+        give Memory.read(Runtime.any_payload(value))
+
+    call Runtime.fail_message(Runtime.text_concat(Memory.address("measure() needs a Series, Card, or Phrase, received "),
+            Runtime.type_name(tag)))
+
+    give 0
+
+job any_slice(value: Whole, start: Whole, stop: Whole):
+    tag = Runtime.any_tag(value)
+
+    provided tag == 3:
+        give Runtime.box(Runtime.text_slice_points(Runtime.any_payload(value), start, stop), 3)
+
+    provided tag == 4:
+        give Runtime.box(Runtime.list_slice(Runtime.any_payload(value), start, stop), 4)
+
+    call Runtime.fail_message(Runtime.text_concat(Memory.address("excerpt() needs a Series or Phrase, received "),
+            Runtime.type_name(tag)))
+
+    give 0
+
+job any_index_of(haystack: Whole, needle: Whole):
+    tag = Runtime.any_tag(haystack)
+    payload = Runtime.any_payload(haystack)
+
+    provided tag == 3:
+        give Runtime.text_index_of(payload, Runtime.needs_text(needle, Memory.address("index_of")))
+
+    provided tag == 4:
+        index = 0
+
+        during index < Memory.read(payload):
+            provided Runtime.any_equal(Runtime.list_item_any(payload, index), needle) == 1:
+                give index
+
+            index += 1
+
+        give -1
+
+    call Runtime.fail_message(Memory.address("place_of() needs a Series or Phrase"))
+    give 0
+
+job any_integer(value: Whole):
+    tag = Runtime.any_tag(value)
+
+    provided tag == 1 alternatively tag == 2:
+        give Runtime.any_payload(value)
+
+    provided tag == 3:
+        give Runtime.text_integer(Runtime.any_payload(value))
+
+    provided tag == 7:
+        give Runtime.dec_trunc(Runtime.any_payload(value))
+
+    call Runtime.fail_message(Runtime.text_concat(Memory.address("to_whole() cannot convert "),
+            Runtime.type_name(tag)))
+
+    give 0
+
+job any_iterable(value: Whole):
+    # a Series of Mixed items to loop over: the Series, the keys of a Card, or
+    # the characters of a Phrase
+    tag = Runtime.any_tag(value)
+    payload = Runtime.any_payload(value)
+
+    provided tag == 4:
+        give Runtime.list_any(payload)
+
+    provided tag == 5:
+        give Runtime.list_any(Runtime.record_keys(payload))
+
+    provided tag == 3:
+        give Runtime.list_any(Runtime.text_characters(payload))
+
+    call Runtime.fail_message(Runtime.text_concat(Memory.address("walk needs a Series, Card, or Phrase, received "),
+            Runtime.type_name(tag)))
+
+    give 0
+
+job any_add_item(target: Whole, item: Whole):
+    provided Runtime.any_tag(target) != 4:
+        call Runtime.fail_message(Memory.address("tack target must be a Series"))
+
+    list = Runtime.any_payload(target)
+    layout = Memory.read(list + 24)
+    item_tag = Runtime.any_tag(item)
+
+    provided layout == 6 alternatively (layout == 0 also item_tag == 0):
+        call Runtime.list_push(list, item, 6)
+        give 0
+
+    provided layout == 0 alternatively layout == item_tag:
+        call Runtime.list_push(list, Runtime.any_payload(item), item_tag)
+        give 0
+
+    message = Runtime.text_concat(Memory.address("this list holds "), Runtime.type_name(layout))
+
+    call Runtime.fail_message(Runtime.text_concat(message,
+            Memory.address(" items; a compiled list keeps one item type")))
+
+    give 0
+
+job any_list(value: Whole, helper: Whole):
+    tag = Runtime.any_tag(value)
+
+    provided tag != 4:
+        message = Runtime.text_concat(helper, Memory.address("() expected Series, received "))
+        call Runtime.fail_message(Runtime.text_concat(message, Runtime.type_name(tag)))
+
+    give Runtime.any_payload(value)
+
+job any_unique(value: Whole):
+    give Runtime.box(Runtime.list_unique(Runtime.any_list(value, Memory.address("unique"))), 4)
+
+job any_sorted(value: Whole):
+    give Runtime.box(Runtime.list_sorted(Runtime.any_list(value, Memory.address("sorted"))), 4)
+
+job any_type_name(value: Whole):
+    give Runtime.type_name(Runtime.any_tag(value))
+
+job any_decimal(value: Whole):
+    # decimal(value): an Exact box from a Whole, an Exact, or Phrase such as
+    # "12.50"
+    tag = Runtime.any_tag(value)
+
+    provided tag == 7:
+        give value
+
+    provided tag == 1:
+        give Runtime.box(Runtime.dec_from_int(Runtime.any_payload(value)), 7)
+
+    provided tag == 3:
+        cell = Runtime.dec_parse(Runtime.any_payload(value))
+
+        provided cell == -2:
+            call Runtime.dec_overflow()
+
+        provided cell == -1:
+            call Runtime.fail_message(Memory.address("to_exact() cannot convert Phrase"))
+
+        give Runtime.box(cell, 7)
+
+    call Runtime.fail_message(Runtime.text_concat(Memory.address("to_exact() cannot convert "),
+            Runtime.type_name(tag)))
+
+    give 0

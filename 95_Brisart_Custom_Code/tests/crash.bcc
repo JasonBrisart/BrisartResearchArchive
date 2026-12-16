@@ -1,0 +1,271 @@
+## Purpose:
+##     Tests, written in BCC, for the crash report of BCC Studio
+##     (tools/crash.bcc): what each exit code a compiled program can end with is
+##     said to mean (0, 5, the Windows exceptions, a program that could not
+##     start or was stopped), the trail of what Studio was doing (a line for
+##     each action, the oldest dropped at the limit), the name of a report file,
+##     the report itself (every line begins with a word of the document format,
+##     it carries the exit code, the failure, what Studio printed, the trail,
+##     and the recovery files, and it says plainly when there is nothing to
+##     say), the headline and the lines of a report as Studio shows them in its
+##     Output panel, and the two jobs that read and write files, against files
+##     made under build/.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\crash.bcc
+##     build\crash-tests.exe`; `bcc verify` does that for every tests\*.bcc file
+##     and runs the result. It imports tools/crash.bcc and calls its jobs;
+##     Crash.gather and Crash.write are given the files they read and write by
+##     their own names under build/ (the errors and trail files of Crash, the
+##     report folder), which this test makes before and removes after, so a
+##     Studio that is open on the same folder is left alone only when no Studio
+##     crashed in the last minute (the files are the real ones).
+##
+## Settings / parameters:
+##     Writes build/studio-errors.txt, build/studio-trail.txt, and a report
+##     under build/studio-crash/; it removes the report it wrote and puts the
+##     other two back as they were.
+##
+## Edge cases:
+##     A trail longer than the limit keeps its newest lines. A line of what
+##     Studio printed longer than 300 characters is cut with three dots. A
+##     report for a failure Studio caught has a `failure` item and no exit code,
+##     and a report for a Studio that ended has an exit code and no failure. A
+##     printed line, a failure name, a compiler path, and a recovery file name
+##     with a control character or a line break are written as spaces, so none
+##     can carry an escape sequence or start a row of the report.
+##
+## Known limitations:
+##     No test ends a real Studio with a runtime error: that needs a window and
+##     a second process, and is `bcc studio` run on a machine (tests/run.bcc and
+##     tests/studio.bcc show the pieces it is made of).
+##
+## Examples:
+##     bcc.exe test tests\crash.bcc build\crash-tests.exe
+
+raw mode
+needs "../tools/crash.bcc"
+
+library Facts:
+    job ended(code: Whole):
+        give {"kind": "ended", "code": code, "failure": "", "attempt": 1,
+                "stamp": "2026-11-30T14:05:01Z", "compiler": "C:\\bcc\\bcc.exe",
+                "errors": "ERROR division by zero\n",
+                "trail": "000001 click run\n000002 key Enter\n",
+                "recovery": ["a.bcc.recovery", "b.bcc.recovery"]}
+
+    job caught():
+        give {"kind": "caught", "code": 0, "failure": "GuiNoSuchWidget", "attempt": 2,
+                "stamp": "2026-11-30T14:05:01Z", "compiler": "C:\\bcc\\bcc.exe", "errors": "",
+                "trail": "", "recovery": []}
+
+test "what each exit code says":
+    claim (Crash.clean(0)
+            also lacking Crash.clean(5)
+            also lacking Crash.clean(-1)
+            also lacking Crash.clean(3221225477)) as only_zero_is_a_clean_end
+
+    claim Crash.meaning(0) == "ended normally" as zero
+
+    claim (holds(Crash.meaning(5), "BCC runtime error")
+            also holds(Crash.meaning(5), "message is below")) as five_is_a_bcc_runtime_error
+
+    claim holds(Crash.meaning(3221225477), "access violation (0xC0000005)") as an_access_violation
+
+    claim (holds(Crash.meaning(3221225725), "stack overflow (0xC00000FD)")
+            also holds(Crash.meaning(3221226505), "fail-fast (0xC0000409)")
+            also holds(Crash.meaning(2147483651), "breakpoint (0x80000003)")
+    ) as the_other_exceptions_it_knows
+
+    claim holds(Crash.meaning(3221225786), "interrupted") as interrupted
+
+    claim (Crash.meaning(3221225620) == "stopped by the Windows exception 0xC0000094"
+    ) as an_exception_it_does_not_know_is_named_by_its_number
+
+    claim (Crash.meaning(-1) == "could not be started"
+            also Crash.meaning(-2) == "was ended by Stop") as the_two_codes_the_runner_makes_up
+
+    claim (Crash.meaning(1) == "ended with the exit code 1"
+            also Crash.meaning(7) == "ended with the exit code 7"
+    ) as any_other_code_is_just_the_code
+
+    claim (Crash.hex(0) == "0x0"
+            also Crash.hex(255) == "0xFF"
+            also Crash.hex(3221225477) == "0xC0000005"
+            also Crash.hex(4294967295) == "0xFFFFFFFF") as hexadecimal
+
+test "the trail keeps the newest lines and never what was typed":
+    claim (Crash.trail_line(12, "click", "run") == "000012 click run"
+    ) as a_line_has_its_number_its_kind_and_its_detail
+
+    claim Crash.trail_line(3, "typed", "") == "000003 typed" as and_a_kind_with_no_detail_has_none
+
+    claim (Crash.add_trail([], "a", 3) == ["a"]
+            also Crash.add_trail(["a", "b"], "c", 3) == ["a", "b", "c"]) as a_line_is_added_last
+
+    claim (Crash.add_trail(["a", "b", "c"], "d", 3) == ["b", "c", "d"]
+            also Crash.add_trail(["a", "b", "c"], "d", 1) == ["d"]
+    ) as and_the_oldest_are_dropped_at_the_limit
+
+    rows = []
+    number = 1
+
+    during number <= 100:
+        rows = Crash.add_trail(rows, Crash.trail_line(number, "click", "x"), Crash.trail_limit())
+        number = number + 1
+
+    claim (measure(rows) == 40
+            also rows[0] == "000061 click x"
+            also rows[39] == "000100 click x") as a_long_session_keeps_forty_lines_the_last_ones
+
+test "the name of a report":
+    claim Crash.file_name("2026-11-30T14:05:01Z",
+            2) == "build/studio-crash/studio-crash-20261130-140501-2.bccdoc" as a_name_with_no_character_windows_refuses
+
+    claim (Crash.file_name("2026-11-30T14:05:01Z", 1) != Crash.file_name("2026-11-30T14:05:01Z", 2)
+    ) as two_crashes_in_one_second_do_not_share_a_name
+
+test "the report of a Studio that ended":
+    text = Crash.report(Facts.ended(5))
+    rows = by_lines(text)
+    words = ["title", "part", "item", "note"]
+    stray = []
+
+    walk row through rows:
+        provided lacking (cut_at(row, " ")[0] among words):
+            add row to stray
+
+    claim stray == [] as every_line_begins_with_a_word_of_the_document_format
+    claim rows[0] == "title BCC Studio ended unexpectedly: stopped on a BCC runtime error (the message is below)" as the_title_says_what_happened
+
+    claim (holds(text, "item exit code :: 5 (stopped on a BCC runtime error")
+    ) as it_gives_the_exit_code
+
+    claim (holds(text, "item when :: 2026-11-30T14:05:01Z")
+            also holds(text, "item compiler :: C:\\bcc\\bcc.exe")
+            also holds(text, "item Studio :: version " + Version.current() + ", start 1 of 3")
+    ) as and_when_and_what_and_which_release
+
+    claim holds(text, "note ERROR division by zero") as it_carries_what_studio_printed
+
+    claim (holds(text, "note 000001 click run")
+            also holds(text, "note 000002 key Enter")) as and_the_last_actions
+
+    claim (holds(text, "item a.bcc.recovery")
+            also holds(text, "item b.bcc.recovery")) as and_the_recovery_files
+
+    claim lacking holds(text, "item failure ::") as but_no_failure_item
+    claim holds(text, "item machine :: " + Evidence.machine()) as and_the_machine
+
+test "the report says plainly when there is nothing to say":
+    facts = overlay(Facts.ended(-1), {"errors": "", "trail": "", "recovery": []})
+    text = Crash.report(facts)
+    claim holds(text, "note nothing: it printed no line to standard error") as nothing_printed
+
+    claim (holds(text, "note nothing was recorded: Studio ended before its first action")
+    ) as nothing_done
+
+    claim holds(text, "note Studio had written no recovery file") as no_recovery_file
+    claim holds(text, "could not be started") as and_the_code_is_still_explained
+
+test "the report of a failure Studio caught itself":
+    text = Crash.report(Facts.caught())
+
+    claim (by_lines(text)[0] == "title BCC Studio recovered from an error: GuiNoSuchWidget"
+    ) as the_title_names_the_failure
+
+    claim (holds(text, "item failure :: GuiNoSuchWidget")
+            also lacking holds(text, "item exit code")) as it_has_a_failure_and_no_exit_code
+
+    claim holds(text, "Studio caught this itself and went on") as and_says_it_went_on
+    claim holds(text, "start 2 of 3") as and_which_start_it_was
+
+test "long and odd lines of what Studio printed":
+    long = "x" * 400
+
+    claim (measure(Crash.cut_row(long)) == 300
+            also finishes_with(Crash.cut_row(long), "...")) as a_long_line_is_cut_with_three_dots
+
+    claim Crash.cut_row("  ERROR a\r") == "ERROR a" as spaces_and_a_carriage_return_go
+
+    claim (Crash.words_for("a\n\n  \nb\r\nc\n", "note", 2) == ["note a", "note b"]
+    ) as blank_lines_are_left_out_and_the_limit_is_kept
+
+    claim Crash.words_for("", "note", 5) == [] as nothing_gives_nothing
+
+test "a report as Studio shows it":
+    text = Crash.report(Facts.ended(3221225477))
+    claim Crash.headline_of(text) == "BCC Studio ended unexpectedly: stopped by a Windows access violation (0xC0000005): it touched memory that was not its own" as the_headline_is_the_title
+
+    claim (Crash.headline_of("not a report\nat all\n") == ""
+            also Crash.headline_of("") == "") as a_text_that_is_not_a_report_has_none
+
+    shown = Crash.rows_of(text, 100)
+    claim shown[0] == "BCC STUDIO ENDED UNEXPECTEDLY: STOPPED BY A WINDOWS ACCESS VIOLATION (0XC0000005): IT TOUCHED MEMORY THAT WAS NOT ITS OWN" as the_title_comes_first_in_capitals
+
+    claim ("WHAT HAPPENED" among shown
+            also "WHAT STUDIO PRINTED" among shown) as each_part_is_a_heading
+
+    claim ("  ERROR division by zero" among shown
+            also "  exit code :: 3221225477 (stopped by a Windows access violation (0xC0000005): it touched memory that was not its own)" among shown
+    ) as and_its_lines_are_indented_without_their_words
+
+    claim measure(Crash.rows_of(text, 5)) == 5 as and_the_limit_is_kept
+
+test "gathering and writing, against files under build":
+    call Crash.read_text(Crash.errors_file()) as old_errors
+    call Crash.read_text(Crash.trail_file()) as old_trail
+    call Runtime.make_parents(Crash.errors_file()) as made
+    call Runtime.save_text(Crash.errors_file(), "ERROR list index out of range\n") as wrote_errors
+    call Runtime.save_text(Crash.trail_file(), "000001 click run\n") as wrote_trail
+    call Crash.gather(5, 1, "C:\\bcc\\bcc.exe") as facts
+
+    claim (facts.kind == "ended"
+            also facts.code == 5
+            also facts.attempt == 1
+            also facts.compiler == "C:\\bcc\\bcc.exe") as the_facts_name_the_end
+
+    claim (facts.errors == "ERROR list index out of range\n"
+            also facts.trail == "000001 click run\n") as and_hold_what_was_printed_and_done
+
+    claim measure(facts.stamp) == 20 as with_a_time_to_the_second
+    call Crash.write(facts) as path
+
+    claim (path != ""
+            also begins_with(path, "build/studio-crash/studio-crash-")
+    ) as the_report_is_written_where_it_says
+
+    call Crash.read_text(path) as written
+
+    claim (holds(written, "note ERROR list index out of range")
+            also holds(written, "note 000001 click run")) as and_holds_what_it_was_given
+
+    call Runtime.remove_tree(path) as removed
+    call Runtime.save_text(Crash.errors_file(), old_errors) as put_back_errors
+    call Runtime.save_text(Crash.trail_file(), old_trail) as put_back_trail
+    call Crash.read_text("build/nonesuch.txt") as nothing
+    claim nothing == "" as a_missing_file_reads_as_nothing
+
+test "what Studio printed cannot start a row of the report or carry an escape sequence":
+    escape = Runtime.char_text(27)
+
+    claim (Crash.printable("a" + escape + "[2Jb") == "a [2Jb"
+            also Crash.printable("a" + Runtime.char_text(0) + "b") == "a b"
+            also Crash.printable("a" + Runtime.char_text(127) + "b") == "a b"
+            also Crash.printable("a\tb") == "a\tb"
+            also Crash.printable("plain") == "plain") as control_characters_but_a_tab_become_spaces
+
+    claim (Crash.cut_row("part Evil" + escape + "[31m") == "part Evil [31m"
+            also Crash.words_for("part A\nitem b", "note", 5) == ["note part A", "note item b"]
+    ) as a_printed_line_is_a_note_whatever_it_says
+
+    facts = {"kind": "caught", "failure": "Bad\npart Forged", "code": 0,
+            "stamp": "2026-12-02T12:00:00Z", "attempt": 1, "compiler": "bcc" + escape + "x.exe",
+            "errors": "", "trail": "", "recovery": ["a" + escape + "b"]}
+
+    report = Crash.report(facts)
+
+    claim (lacking holds(report, escape)
+            also lacking holds(report, "\npart Forged")
+            also holds(report, "title BCC Studio recovered from an error: Bad part Forged")
+    ) as the_report_holds_no_escape_and_no_forged_row

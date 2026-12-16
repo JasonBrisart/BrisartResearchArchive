@@ -1,0 +1,348 @@
+## Purpose:
+##     The software renderer of BCC's graphical toolkit, written in BCC: a pixel
+##     buffer, filled rectangles, outlines, text in the toolkit's bitmap font,
+##     clipping, and saving the picture as a BCC picture file (.bccpic). Every
+##     widget the toolkit shows is drawn with these few jobs, so a window looks
+##     the same whatever draws it onto the screen and the same picture can be
+##     compared byte for byte in a test. Drawing allocates nothing (compiled BCC
+##     never gives memory back, and a picture is thousands of characters): a
+##     character is one number from GUIDraw.next_code, a space is not drawn, a
+##     character that the clip rectangle would cut away is stepped over, and the
+##     rows of a glyph that are the same are one rectangle. A clip rectangle is
+##     one number (GUIDraw.clip_box, 15 bits for each edge), which clip_to gives
+##     back and clip_set puts back.
+##
+## Communication / relationships:
+##     Used by GUIPaint (runtime/library/gui/paint.bcc) and by the host that
+##     presents a frame (runtime/library/gui/host.bcc). Pixels are 32-bit
+##     0x00RRGGBB values (the layout Windows expects for a 32-bit
+##     device-independent bitmap) written with Memory.write32. A drawing context
+##     is a block of eight 8-byte cells: 0 the address of the pixels, 1 the
+##     width, 2 the height, 3 to 6 the clip rectangle (left, top, right, bottom;
+##     right and bottom exclusive), 7 the scale of the font in halves of a font
+##     pixel (2: each pixel of the font is one pixel of the picture; 3: one and
+##     a half; 4: two; up to 8).
+##
+## Settings / parameters:
+##     GUIDraw.context(width, height, scale) makes a context with a cleared
+##     buffer; rect, frame, text, and glyph take the context first; colours are
+##     numbers 0xRRGGBB. GUIDraw.text returns the width in pixels it drew.
+##     GUIDraw.text_width(value, scale) measures without drawing.
+##     GUIDraw.save_picture(context, path) writes a BCC picture.
+##
+## Edge cases:
+##     Everything is clipped to the clip rectangle and to the buffer, so drawing
+##     outside either is harmless. A rectangle with a width or height of zero or
+##     less draws nothing. Phrase that contains a character outside printable
+##     ASCII draws one "unknown" box per character; UTF-8 sequences count as one
+##     character. GUIDraw.save_picture, and so GUI.save_frame and a `frame`
+##     entry of a scripted run, writes only where `deposit` may (a relative path
+##     inside the storage root; an absolute path, a drive, .., a device or
+##     stream name, and a .bcc- folder stop the program with the reason), and
+##     writes all or nothing, so a program that can draw a window cannot
+##     overwrite any file the user could, and a script file does not choose
+##     where.
+##
+## Known limitations:
+##     Filled rectangles and text only: no lines at an angle, no curves, no
+##     images, no anti-aliasing, and no alpha blending.
+##
+## Examples:
+##     ctx = GUIDraw.context(200, 40, 2)
+##     call GUIDraw.rect(ctx, 0, 0, 200, 40, 16777215) as a
+##     call GUIDraw.text(ctx, 4, 4, "Hello", 0) as b
+
+raw mode
+
+library GUIDraw:
+    job context(width: Whole, height: Whole, scale: Whole):
+        cells = Runtime.allocate(64)
+        pixels = Runtime.allocate(width * height * 4)
+        call Memory.write(cells, pixels)
+        call Memory.write(cells + 8, width)
+        call Memory.write(cells + 16, height)
+        call Memory.write(cells + 24, 0)
+        call Memory.write(cells + 32, 0)
+        call Memory.write(cells + 40, width)
+        call Memory.write(cells + 48, height)
+        call Memory.write(cells + 56, scale)
+        give cells
+
+    job clip_box(left: Whole, top: Whole, right: Whole, bottom: Whole):
+        # a clip rectangle as one number: its four edges of 15 bits each (0 to
+        # 32767, so a picture of up to 32767 by 32767 pixels), kept inside that.
+        # A Series of four was made for every widget drawn, and compiled BCC
+        # never gives memory back
+        packed = Math.bit_or(greatest(0, least(32767, left)),
+                Math.shift_left(greatest(0, least(32767, top)), 15))
+
+        packed = Math.bit_or(packed, Math.shift_left(greatest(0, least(32767, right)), 30))
+        give Math.bit_or(packed, Math.shift_left(greatest(0, least(32767, bottom)), 45))
+
+    job clip_get(ctx: Whole):
+        # the clip rectangle as one number, to be given back to clip_set
+        give GUIDraw.clip_box(Memory.read(ctx + 24), Memory.read(ctx + 32), Memory.read(ctx + 40),
+                Memory.read(ctx + 48))
+
+    job clip_set(ctx: Whole, area: Whole):
+        call Memory.write(ctx + 24, Math.bit_and(area, 32767))
+        call Memory.write(ctx + 32, Math.bit_and(Math.shift_right(area, 15), 32767))
+        call Memory.write(ctx + 40, Math.bit_and(Math.shift_right(area, 30), 32767))
+        call Memory.write(ctx + 48, Math.bit_and(Math.shift_right(area, 45), 32767))
+        give 0
+
+    job clip_to(ctx: Whole, x: Whole, y: Whole, w: Whole, h: Whole):
+        # narrows the clip rectangle to its overlap with the given rectangle;
+        # returns the previous clip (one number) to restore with clip_set
+        left = greatest(x, Memory.read(ctx + 24))
+        top = greatest(y, Memory.read(ctx + 32))
+        right = least(x + w, Memory.read(ctx + 40))
+        bottom = least(y + h, Memory.read(ctx + 48))
+        old = GUIDraw.clip_get(ctx)
+        call Memory.write(ctx + 24, greatest(0, left))
+        call Memory.write(ctx + 32, greatest(0, top))
+        call Memory.write(ctx + 40, greatest(0, right))
+        call Memory.write(ctx + 48, greatest(0, bottom))
+        give old
+
+    job rect(ctx: Whole, x: Whole, y: Whole, w: Whole, h: Whole, color: Whole):
+        left = x
+
+        provided Memory.read(ctx + 24) > left:
+            left = Memory.read(ctx + 24)
+
+        top = y
+
+        provided Memory.read(ctx + 32) > top:
+            top = Memory.read(ctx + 32)
+
+        right = x + w
+
+        provided Memory.read(ctx + 40) < right:
+            right = Memory.read(ctx + 40)
+
+        bottom = y + h
+
+        provided Memory.read(ctx + 48) < bottom:
+            bottom = Memory.read(ctx + 48)
+
+        provided left >= right alternatively top >= bottom:
+            give 0
+
+        pixels = Memory.read(ctx)
+        stride = Memory.read(ctx + 8) * 4
+
+        # two pixels in each store: the colour is 0x00RRGGBB, so the pair is the
+        # colour and the colour shifted up by 32 bits. A row that starts half
+        # way through a word writes its first pixel alone
+        low = Math.bit_and(color, 16777215)
+        pair = low + low * 4294967296
+        row = top
+
+        during row < bottom:
+            at = pixels + row * stride + left * 4
+            stop = pixels + row * stride + right * 4
+
+            provided at < stop also Math.bit_and(at, 4) != 0:
+                call Memory.write32(at, low)
+                at = at + 4
+
+            during at + 8 <= stop:
+                call Memory.write(at, pair)
+                at = at + 8
+
+            provided at < stop:
+                call Memory.write32(at, low)
+
+            row = row + 1
+
+        give 0
+
+    job frame(ctx: Whole, x: Whole, y: Whole, w: Whole, h: Whole, color: Whole):
+        call GUIDraw.rect(ctx, x, y, w, 1, color) as top
+        call GUIDraw.rect(ctx, x, y + h - 1, w, 1, color) as bottom
+        call GUIDraw.rect(ctx, x, y, 1, h, color) as left
+        call GUIDraw.rect(ctx, x + w - 1, y, 1, h, color) as right
+        give 0
+
+    job half(count: Whole, scale: Whole):
+        # the pixels that `count` font pixels take at `scale` (halves of a font
+        # pixel), rounded to the nearest and up at a half: the edge of a shape
+        # that is `count` font pixels from its start. Neighbouring shapes that
+        # use it meet exactly. Rounded up and not down because at one and a half
+        # (scale 3) rounding down gave the rows 1, 2, 1, 2, ... so that the
+        # opening of a c, one row of the font, was one pixel tall beside corners
+        # of two and the letter looked like an o (cli.bcc read as oli.boo);
+        # rounded up the rows are 2, 1, 2, 1, ...
+        # and the opening, which is on the middle row, is two. At the whole
+        # sizes (2, 4, 6, 8) nothing changes, since count * scale is even there.
+        # The font draws its own edges with the same rule, written out in
+        # `glyph` because it runs for every character of every picture
+        give quotient(count * scale + 1, 2)
+
+    job thick(scale: Whole):
+        # how many pixels one font pixel takes at `scale` (halves of a font
+        # pixel), rounded up: the width of a caret
+        give quotient(scale + 1, 2)
+
+    job glyph(ctx: Whole, x: Whole, y: Whole, code: Whole, color: Whole):
+        # a character, each font pixel `scale` halves of a pixel wide and tall:
+        # the edges are placed as GUIDraw.half places them (rounded up at a
+        # half), so neighbours meet exactly and a scale of 3 (one and a half)
+        # makes the pixels alternately two and one wide. A run of pixels in a
+        # row is one rectangle, and rows of the font that are the same (the stem
+        # of an I) are drawn as one taller one.
+        # The font's table is read once here, not once for every row, and a row
+        # with no pixels costs one read
+        scale = Memory.read(ctx + 56)
+        base = GUIFont.table() + GUIFont.index_of(code) * 8
+        row = 0
+
+        during row < 8:
+            bits = Memory.read_byte(base + row)
+            last = row
+
+            provided bits != 0:
+                during last < 7 also Memory.read_byte(base + last + 1) == bits:
+                    last = last + 1
+
+                top = quotient(row * scale + 1, 2)
+                tall = quotient((last + 1) * scale + 1, 2) - top
+                start = -1
+                column = 0
+
+                during column < 6:
+                    set = no
+
+                    provided column < 5:
+                        set = Math.bit_and(Math.shift_right(bits, 4 - column), 1) == 1
+
+                    provided set also start < 0:
+                        start = column
+
+                    provided lacking set also start >= 0:
+                        left = quotient(start * scale + 1, 2)
+
+                        call GUIDraw.rect(ctx, x + left, y + top,
+                                quotient(column * scale + 1, 2) - left, tall, color) as ignored
+
+                        start = -1
+
+                    column = column + 1
+
+            row = last + 1
+
+        give 0
+
+    job next_code(source: Whole, at: Whole, size: Whole):
+        # the UTF-8 character at byte `at` as one number: its code point times
+        # 8, plus the bytes it uses (1 to 4); invalid bytes are the code 0
+        # (drawn as the unknown box). One number and not a Series of two,
+        # because compiled BCC never gives memory back and this runs for every
+        # character of every picture
+        first_byte = Memory.read_byte(source + 8 + at)
+
+        provided first_byte < 128:
+            give first_byte * 8 + 1
+
+        width = 1
+
+        provided first_byte >= 240:
+            width = 4
+        otherwise provided first_byte >= 224:
+            width = 3
+        otherwise provided first_byte >= 192:
+            width = 2
+
+        give width
+
+    job text(ctx: Whole, x: Whole, y: Whole, value: Phrase, color: Whole):
+        # draws `value` with its top left at x, y and gives the width it took. A
+        # space draws nothing, and a character that is wholly outside the clip
+        # rectangle (to the left or right of it, or when the whole line is above
+        # or below it) is stepped over: the rectangles would have been clipped
+        # away, so the picture is the same
+        source = Memory.address(value)
+        size = Memory.read(source)
+        scale = Memory.read(ctx + 56)
+        advance = 3 * scale
+        visible = y < Memory.read(ctx + 48) also y + 4 * scale > Memory.read(ctx + 32)
+        left_edge = Memory.read(ctx + 24)
+        right_edge = Memory.read(ctx + 40)
+        at = 0
+        cursor = x
+
+        during at < size:
+            packed = GUIDraw.next_code(source, at, size)
+            code = quotient(packed, 8)
+
+            provided (visible
+                    also code != 32
+                    also cursor < right_edge
+                    also cursor + advance > left_edge):
+                call GUIDraw.glyph(ctx, cursor, y, code, color) as ignored
+
+            cursor = cursor + advance
+            at = at + Math.bit_and(packed, 7)
+
+        give cursor - x
+
+    job characters(value: Phrase):
+        # how many characters (not bytes) a Phrase has
+        source = Memory.address(value)
+        size = Memory.read(source)
+        character_count = 0
+        at = 0
+
+        during at < size:
+            character_count = character_count + 1
+            at = at + Math.bit_and(GUIDraw.next_code(source, at, size), 7)
+
+        give character_count
+
+    job text_width(value: Phrase, scale: Whole):
+        give GUIDraw.characters(value) * 3 * scale
+
+    job save_picture(ctx: Whole, path: Phrase):
+        # writes the whole buffer as a BCC picture (`picture WIDTH HEIGHT`, a
+        # line break, then three bytes, red green blue, for each pixel row by
+        # row); 1 on success. The path follows the storage rules of `deposit`
+        # (relative, inside the storage root, no device or stream name), and the
+        # picture is written all or nothing. It was written to any path at all,
+        # so a program that could only draw a window could overwrite a file
+        # anywhere, and a scripted run named the path in a data file
+        name = Runtime.storage_path(path)
+        width = Memory.read(ctx + 8)
+        height = Memory.read(ctx + 16)
+        header = "picture " + to_phrase(width) + " " + to_phrase(height) + "\n"
+        head_size = Runtime.byte_length(header)
+        total = head_size + width * height * 3
+        out = Runtime.allocate(total)
+        call Runtime.copy_bytes(out, Memory.address(header) + 8, head_size)
+        pixels = Memory.read(ctx)
+        pixel_count = width * height
+        index = 0
+
+        during index < pixel_count:
+            color = Memory.read32(pixels + index * 4)
+
+            call Memory.write_byte(out + head_size + index * 3,
+                    Math.bit_and(Math.shift_right(color, 16), 255))
+
+            call Memory.write_byte(out + head_size + index * 3 + 1,
+                    Math.bit_and(Math.shift_right(color, 8), 255))
+
+            call Memory.write_byte(out + head_size + index * 3 + 2, Math.bit_and(color, 255))
+            index = index + 1
+
+        call Runtime.make_parents(name) as parents
+        give Runtime.write_atomic(name, out, total)
+
+    job checksum(ctx: Whole):
+        # the SHA-256 of the pixels, as hexadecimal text: one short value that
+        # stands for a whole picture in a test
+        pixels = Memory.read(ctx)
+        size = Memory.read(ctx + 8) * Memory.read(ctx + 16) * 4
+        copy = Runtime.text_new(size)
+        call Runtime.copy_bytes(copy + 8, pixels, size)
+        give Runtime.sha256_of(Memory.text(copy))

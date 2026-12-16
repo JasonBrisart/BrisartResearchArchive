@@ -1,0 +1,273 @@
+## Purpose:
+##     Which authorities a job brings with it, written in BCC: what each
+##     statement kind and each machine-reaching job is allowed to touch
+##     (storage.read, storage.write, clock.read, process.read, process.run, and
+##     the rest), what a job inherits from everything it calls (a fixpoint over
+##     the call graph), and the rule that a job with effects is called with
+##     `call` and never inside an expression, so every effect stays visible in
+##     the source. It is the whole of "what can this program do to the machine",
+##     separate from "is this program well typed", which is
+##     compiler/checker.bcc.
+##
+## Communication / relationships:
+##     compiler/checker.bcc calls Effects.of_statements while it types a block,
+##     and Effects.closure, Effects.purity, and Effects.edge_target when it
+##     checks a whole program (Checker.runtime for the runtime and libraries,
+##     Checker.program for the user's jobs). tools/inspect.bcc (explain, why,
+##     audit) reads the same tables, Effects.of_statements, Effects.declared,
+##     and Effects.of_call, so those commands cannot disagree with the compiler
+##     about what a job may touch. tests/effects.bcc tests every job here
+##     directly and the effects of the real libraries through the compiler. This
+##     file uses no other compiler module and no runtime job: it is data and a
+##     walk over it.
+##
+## Settings / parameters:
+##     A job's call report (what Checker records) lists each call it makes as
+##     TARGET, and also as "statement:TARGET" for a `call` statement or
+##     "expression:TARGET:LINE" for a call inside an expression.
+##     Effects.edge_target(edge) reads the target out of any form.
+##     Effects.of_statements() -> Card: statement kind -> authorities.
+##     Effects.declared() -> Card: job name -> authorities, for the jobs whose
+##     effect cannot be derived from their code (see its comment for the rule).
+##     Effects.gui_jobs() -> Series: the GUI jobs that have the authority
+##     gui.use. Effects.of_call(effects, name, declared) -> Series: the
+##     authorities calling `name` gives, from the declared table, the public GUI
+##     jobs, or the computed effects. Effects.closure(reports, seed) -> Card:
+##     every job's effects, transitive through calls, starting from `seed` (the
+##     effects already known for the runtime and libraries), except that a
+##     public GUI job is gui.use and takes nothing from what it calls.
+##     Effects.purity(reports, effects, declared) -> Phrase or absent: the first
+##     expression call that has effects, as "line N: X has effects (A, B); use
+##     `call X(...) as NAME` so the effect stays visible". GUI.clipboard_get and
+##     GUI.clipboard_set are declared gui.use and clipboard.read or
+##     clipboard.write, before the rule that every public GUI job is gui.use,
+##     because the clipboard is shared with every other program.
+##     Effects.authorities() -> every authority the statements and the declared
+##     jobs bring, in order, each once: what `bcc rings verify` classifies, so a
+##     new authority has to be put in a sector or made open before the rings
+##     accept it (Rings.unclassified).
+##
+## Edge cases:
+##     Runtime.* jobs are the trusted primitives of raw-mode code: they bring no
+##     effects of their own (each allocates memory and may print an error, which
+##     a program author does not need to see) except those listed in
+##     Effects.declared, and calls to them are exempt from the expression rule.
+##     A call to a job that is not in any table has no effects. The closure
+##     repeats until nothing changes, so recursion and mutual recursion are fine
+##     and the result does not depend on the order of the reports.
+##     Runtime.write_atomic and Runtime.write_new are storage.write and
+##     Runtime.is_link is storage.read, declared like the other storage jobs,
+##     since an undeclared Runtime job has no authority and a job moved onto one
+##     would lose its authority from the audit.
+##     A public GUI job (one of Effects.gui_jobs, written GUI.NAME) is gui.use
+##     and nothing else in the closure too, as it is for the job that calls it
+##     (Effects.of_call): GUI.run reads the script a host names in
+##     BCC_GUI_SCRIPT and GUIHost saves a frame the host asks for, and if
+##     GUI.run took those from the jobs it calls, the warden would find a ring 3
+##     job that knows storage handing its answer to the program at ring 9, and
+##     no program at ring 9 could open a window. What the host chose is the
+##     host's, and the program cannot name a file to either. A helper that is
+##     not a public job, and a question such as GUI.get, keep what they compute.
+##
+## Known limitations:
+##     Effects are names, not amounts: nothing here says how much storage a job
+##     writes, only that it can. An effect that depends on a value (a path, a
+##     host) is not tracked: storage.write is the authority whatever the path. A
+##     library job built directly on a Windows.* function needs an entry in
+##     Effects.declared, because the function itself (CreateFileA serves a read
+##     and a write alike) carries no authority.
+##
+## Examples:
+##     Effects.edge_target("expression:Files.exists:12")  -> "Files.exists"
+##     Effects.of_call({}, "Files.lease", Effects.declared())  -> ["storage.write"]
+##     Effects.purity(reports, closure, Effects.declared())    -> absent, or "line 9: Files.exists has effects (storage.read); ..."
+
+library Effects:
+    job of_statements():
+        # the effects of the statements that have any, by statement kind; `show`
+        # (console.write) is added where it is typed.
+        # tools/inspect.bcc (explain, why) reads this table to say which line
+        # gives a job an authority.
+        give {"show": ["console.write"], "ask": ["console.read", "console.write"],
+                "load": ["storage.read"], "save": ["storage.write"],
+                "make_folder": ["storage.write"], "delete": ["storage.delete"],
+                "copy": ["storage.read", "storage.write"],
+                "move": ["storage.read", "storage.write", "storage.delete"]}
+
+    job authorities():
+        # every authority the statements and the declared jobs bring, in order,
+        # each once: what the rings have to say a ring may know or not
+        # (Rings.unclassified), and what `bcc rings verify` asks of them
+        found = []
+        statements = Effects.of_statements()
+        declared = Effects.declared()
+
+        walk name through field_names(statements):
+            walk authority through statements[name]:
+                provided lacking (authority among found):
+                    add authority to found
+
+        walk name through field_names(declared):
+            walk authority through declared[name]:
+                provided lacking (authority among found):
+                    add authority to found
+
+        give in_order(found)
+
+    job declared():
+        # the externally visible effects of the jobs that reach the machine,
+        # which the closure cannot work out for itself.
+        # Every runtime job allocates memory and may print an error, so those
+        # internal effects are not what a program author needs to see; storage,
+        # process, clock, and console input are. An entry is here only when the
+        # effect cannot be derived from the job's own code: the Runtime.*
+        # primitives that touch storage, processes, or the console, and the
+        # library jobs built directly on a Windows.* intrinsic, which carries no
+        # authority of its own (CreateFileA serves a read and a write alike). A
+        # library job written in BCC on top of those primitives is not listed:
+        # its effects are the closure of what it calls (Files.exists is
+        # storage.read because it calls Runtime.attributes, Log.write is
+        # clock.read, storage.read, and storage.write because of Clock.now,
+        # Runtime.read_file, and Runtime.make_parents), so they cannot drift
+        # from its code. tests/effects.bcc checks the effects of every library
+        # job that has any.
+        give {
+            "GUIFont.row": [], "GUIFont.table": [],
+            "Runtime.read_file": ["storage.read"], "Runtime.read_shared": ["storage.read"],
+            "Runtime.file_size": ["storage.read"], "Runtime.replace_file": ["storage.write"],
+            "Runtime.attributes": ["storage.read"], "Runtime.is_folder": ["storage.read"],
+            "Runtime.is_link": ["storage.read"], "Runtime.file_stamp": ["storage.read"],
+            "Runtime.folder_names": ["storage.read"], "Runtime.write_file": ["storage.write"],
+            "Runtime.write_atomic": ["storage.write"], "Runtime.write_new": ["storage.write"],
+            "Runtime.make_parents": ["storage.write"],
+            "Runtime.remove_tree": ["storage.delete"], "Runtime.run_command": ["process.run"],
+            "Runtime.run_command_until": ["process.run"], "Runtime.start_command": ["process.run"],
+            "Runtime.start_command_with": ["process.run"],
+            "Runtime.start_detached": ["process.run"], "Runtime.finish_command": ["process.run"],
+            "Runtime.command_running": ["process.run"], "Runtime.module_path": ["process.read"],
+            "Runtime.ask": ["console.read"], "Runtime.ledger_open": ["storage.write"],
+            "Runtime.ledger_note": ["storage.write"], "Clock.now": ["clock.read"],
+            "Command.arguments": ["process.read"], "Command.environment": ["environment.read"],
+            "Encryption.random_hex": ["random.read"], "Encryption.encrypt_with": ["random.read"],
+            "Encryption.encrypt": ["random.read"],
+            "Files.lease": ["storage.write"], "Files.release": ["storage.write"],
+            "Files.holds": ["storage.read"],
+            # the clipboard is shared with every other program, so reading and
+            # writing it are authorities of their own and not only gui.use
+            "GUI.clipboard_get": ["gui.use", "clipboard.read"],
+            "GUI.clipboard_set": ["gui.use", "clipboard.write"]
+        }
+
+    job gui_jobs():
+        # every job a program may call on the GUI library that has the authority
+        # gui.use (the internal helpers keep the effects they compute). The
+        # read-only questions (get, exists, snapshot, validate, rect_of) are not
+        # in it, so a program may ask them inside an expression: asking changes
+        # nothing the program can see (rect_of only fills the layout cache).
+        give ["window", "column", "row", "group", "tabs", "tab", "label", "button", "input",
+                "password", "textarea", "checkbox", "radio", "select", "listbox", "table", "slider",
+                "progress", "separator", "splitter", "spacer", "status", "toolbar", "tree",
+                "canvas", "code", "menu", "menu_item", "make", "set", "assign", "enable", "show",
+                "focus", "on", "emit", "next", "run", "close", "destroy", "append", "remove",
+                "clear", "select_index", "dialog", "file_dialog", "clipboard_get", "clipboard_set",
+                "shortcut", "timer", "cancel_timer", "theme", "scale", "look", "maximize",
+                "popup_menu", "open_menu", "prepare", "screen", "title", "reset", "wait", "press",
+                "type", "key", "feed", "frame", "frame_hash", "save_frame", "pop", "idle"]
+
+    job edge_target(edge: Phrase):
+        # the job a call report names. A job's report lists each call it makes
+        # as the target alone, and also as "statement:TARGET" when the call is a
+        # `call` statement, or "expression:TARGET:LINE" when it is inside an
+        # expression (Effects.purity needs the line of those); this reads the
+        # target out of any of the three forms
+        parts = cut_at(edge, ":")
+
+        provided measure(parts) > 1:
+            give parts[1]
+
+        give parts[0]
+
+    job of_call(effects: Card, name: Phrase, declared: Card):
+        # the visible effects of calling job `name`: declared ones (the table,
+        # built once by the caller, or any public GUI job), none for other
+        # runtime primitives, otherwise whatever the closure computed
+        provided keeps_key(declared, name):
+            give declared[name]
+
+        provided (begins_with(name, "GUI.")
+                also excerpt(name, 4, measure(name)) among Effects.gui_jobs()):
+            give ["gui.use"]
+
+        provided begins_with(name, "Runtime."):
+            give []
+
+        provided keeps_key(effects, name):
+            give effects[name]
+
+        give []
+
+    job closure(reports: Card, seed: Card):
+        # the effects of every job, transitive through call statements and
+        # expression calls (a fixpoint over the call graph), starting from
+        # `seed`: the already known effects of the runtime and library jobs
+        effects = seed
+        declared = Effects.declared()
+        gui = Effects.gui_jobs()
+
+        walk name through field_names(reports):
+            known = without_repeats(reports[name].effects)
+
+            provided keeps_key(declared, name):
+                known = declared[name]
+            otherwise provided begins_with(name, "Runtime."):
+                known = []
+            otherwise provided (begins_with(name, "GUI.")
+                    also excerpt(name, 4, measure(name)) among gui):
+                known = ["gui.use"]
+
+            effects = card_set(effects, name, known)
+
+        changed = yes
+
+        during changed:
+            changed = no
+
+            walk name through field_names(reports):
+                # a public GUI job is gui.use and nothing else, for what calls
+                # it (Effects.of_call) and for the warden: what its helpers do
+                # inside, such as reading the script a host named in
+                # BCC_GUI_SCRIPT, is the host's and not something it hands back
+                provided (lacking keeps_key(declared, name)
+                        also begins_with(name, "GUI.")
+                        also excerpt(name, 4, measure(name)) among gui):
+                    skip
+
+                walk edge through reports[name].calls:
+                    walk effect through Effects.of_call(effects, Effects.edge_target(edge),
+                            declared):
+                        provided lacking (effect among effects[name]):
+                            effects = card_set(effects, name, effects[name] + [effect])
+                            changed = yes
+
+        give effects
+
+    job purity(reports: Card, effects: Card, declared: Card):
+        # a job called inside an expression must have no effects, so every
+        # effect stays visible in a `call`;
+        # Runtime.* jobs are the trusted primitives of raw-mode code and are
+        # exempt
+        walk name through field_names(reports):
+            provided lacking begins_with(name, "Runtime."):
+                walk edge through reports[name].calls:
+                    parts = cut_at(edge, ":")
+
+                    provided (measure(parts) == 3
+                            also parts[0] == "expression"
+                            also lacking begins_with(parts[1], "Runtime.")
+                            also measure(Effects.of_call(effects, parts[1], declared)) > 0):
+                        message = parts[1] + " has effects (" + stitch(in_order(effects[parts[1]]),
+                                ", ") + "); use `call " + parts[1] + "(...) as NAME` so the effect stays visible"
+
+                        give "line " + parts[2] + ": " + message
+
+        give absent

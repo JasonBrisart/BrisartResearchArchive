@@ -1,0 +1,348 @@
+## Purpose:
+##     Series values for compiled BCC, written in raw mode: creation, appending,
+##     indexing, membership, slicing, concatenation, joining, equality, boxed
+##     views of items, and range().
+##
+## Communication / relationships:
+##     compiler/codegen.bcc calls list_new and list_push for list literals and
+##     `add`, list_get for list[i], list_contains for `among`, list_slice,
+##     list_join, and range for the helpers of those names, and list_concat for
+##     Series + Series; it reads the count and items directly for length() and
+##     `walk` loops. runtime/values.bcc reads the same layout to render Series;
+##     list_unique and list_sorted back unique() and sorted(); list_remove_any
+##     backs `remove`;
+##     list_get_any and list_add_any read and extend a list whose item type is
+##     unknown when compiling; runtime/dynamic.bcc uses list_item_any and
+##     list_any to treat items as Mixed values.
+##
+## Settings / parameters:
+##     A Series is the address of a 32-byte header: count, capacity, address of
+##     the item block, element tag (the tags of compiler/checker.bcc; 0 until
+##     the first item arrives). Items are one word each: Wholes and Truths
+##     directly, Phrase and Series items by address. The item block doubles when
+##     full, starting at 4 items.
+##
+## Edge cases:
+##     The header never moves, so every name bound to a Series sees `add` from
+##     every other name.
+##     Negative indexes count from the end; an index outside the Series calls
+##     Runtime.list_index_error.
+##     range(a, b) with b <= a is empty, and more than 10000000 values calls
+##     Runtime.range_error, the language limit.
+##     Slices clamp to the Series. join renders every item as text() would, and
+##     makes the Phrase once at its final size (list_join measures first, then
+##     copies), so the cost of a join is the size of its result and not the
+##     square of it. list_concat converts every item to the layout of its
+##     result, and takes the sources' layout when the compiler does not know it
+##     (0): a Mixed item that holds another type than the result's stops the
+##     program with the type error, as unboxing does everywhere.
+##
+## Known limitations:
+##     Items are never removed, and the old item block is not reused after
+##     growth. A Series keeps the item layout it was created with (raw Wholes,
+##     Truths, addresses, or Mixed boxes), so list_concat and list_any copy
+##     rather than convert in place.
+##
+## Examples:
+##     numbers = Runtime.range(0, 5)
+
+raw mode
+
+job list_new(capacity: Whole, tag: Whole):
+    provided capacity < 4:
+        capacity = 4
+
+    value = Runtime.allocate(32)
+    call Memory.write(value, 0)
+    call Memory.write(value + 8, capacity)
+    call Memory.write(value + 16, Runtime.allocate(8 * capacity))
+    call Memory.write(value + 24, tag)
+    give value
+
+job list_push(value: Whole, item: Whole, tag: Whole):
+    item_count = Memory.read(value)
+    capacity = Memory.read(value + 8)
+
+    provided item_count == capacity:
+        grown = Runtime.allocate(16 * capacity)
+        call Runtime.copy_bytes(grown, Memory.read(value + 16), 8 * item_count)
+        call Memory.write(value + 8, 2 * capacity)
+        call Memory.write(value + 16, grown)
+
+    provided Memory.read(value + 24) == 0:
+        call Memory.write(value + 24, tag)
+
+    call Memory.write(Memory.read(value + 16) + 8 * item_count, item)
+    call Memory.write(value, item_count + 1)
+    give value
+
+job list_get(value: Whole, position: Whole):
+    item_count = Memory.read(value)
+
+    provided position < 0:
+        position += item_count
+
+    provided position < 0 alternatively position >= item_count:
+        call Runtime.list_index_error()
+
+    give Memory.read(Memory.read(value + 16) + 8 * position)
+
+job list_contains(item: Whole, value: Whole):
+    item_count = Memory.read(value)
+    items = Memory.read(value + 16)
+    index = 0
+
+    during index < item_count:
+        provided Runtime.equal(Memory.read(items + 8 * index), item, Memory.read(value + 24)) == 1:
+            give 1
+
+        index += 1
+
+    give 0
+
+job range(start: Whole, stop: Whole):
+    provided stop - start > 10000000:
+        call Runtime.range_error()
+
+    value = Runtime.list_new(stop - start, 1)
+
+    during start < stop:
+        call Runtime.list_push(value, start, 1)
+        start += 1
+
+    give value
+
+job list_item_any(value: Whole, position: Whole):
+    give Runtime.box(Memory.read(Memory.read(value + 16) + 8 * position), Memory.read(value + 24))
+
+job list_any(value: Whole):
+    # the Series itself when it already holds Mixed items, otherwise a copy
+    # whose items are boxed
+    provided Memory.read(value + 24) == 6:
+        give value
+
+    item_count = Memory.read(value)
+    copy = Runtime.list_new(item_count, 6)
+    index = 0
+
+    during index < item_count:
+        call Runtime.list_push(copy, Runtime.list_item_any(value, index), 6)
+        index += 1
+
+    give copy
+
+job list_slice(value: Whole, start: Whole, stop: Whole):
+    item_count = Memory.read(value)
+    start = Runtime.clamp_position(start, item_count)
+    stop = Runtime.clamp_position(stop, item_count)
+    tag = Memory.read(value + 24)
+    copy = Runtime.list_new(stop - start, tag)
+
+    during start < stop:
+        call Runtime.list_push(copy, Memory.read(Memory.read(value + 16) + 8 * start), tag)
+        start += 1
+
+    give copy
+
+job list_concat(left: Whole, right: Whole, tag: Whole):
+    # a new Series with item layout `tag`. The compiler passes 0 when it does
+    # not know the item type of either side (a parameter typed only Series), and
+    # then the layout is the sources' own:
+    # theirs when they agree or one is empty, Mixed when they differ. Each item
+    # is converted to the layout of the result: boxed when the result holds
+    # Mixed items and a source does not, unboxed (checked) when a source holds
+    # Mixed items and the result does not. Copying the words as they were made a
+    # Series whose layout was 0 (every item read back as absent) or whose words
+    # were boxes read as Wholes and Phrases (excerpt(items, 0, i) +
+    # excerpt(items, i + 1, n) of such a parameter, which bcc fmt and Studio's
+    # documents do)
+    left_tag = Memory.read(left + 24)
+    right_tag = Memory.read(right + 24)
+
+    provided tag == 0:
+        tag = left_tag
+
+        provided left_tag == 0:
+            tag = right_tag
+        otherwise provided right_tag != 0 also right_tag != left_tag:
+            tag = 6
+
+    joined = Runtime.list_new(Memory.read(left) + Memory.read(right), tag)
+
+    walk source through [left, right]:
+        index = 0
+        item_count = Memory.read(source)
+        source_tag = Memory.read(source + 24)
+
+        during index < item_count:
+            item = Memory.read(Memory.read(source + 16) + 8 * index)
+
+            provided tag == 6:
+                item = Runtime.box(item, source_tag)
+            otherwise provided source_tag == 6 also item != 0:
+                item = Runtime.unbox(item, tag, 0)
+
+            call Runtime.list_push(joined, item, tag)
+            index += 1
+
+    give joined
+
+job list_join(value: Whole, separator: Whole):
+    # the items written as text with the separator between them, as one Phrase
+    # made once: every item is written and measured first, and then the bytes
+    # are copied into a Phrase of the size they come to. Adding each item to a
+    # growing result would copy everything built so far at every step: joining
+    # the 8,000 lines of a 600 KB file would copy 5 GB (and so would every
+    # replace of a text with many matches, which is a split and a join), and a
+    # copy is never given back, so Studio would freeze for ten seconds when it
+    # opened such a file
+    item_count = Memory.read(value)
+
+    provided item_count == 0:
+        give Memory.address("")
+
+    tag = Memory.read(value + 24)
+    items = Memory.read(value + 16)
+    separator_size = Memory.read(separator)
+    written = Runtime.allocate(8 * item_count)
+    total = separator_size * (item_count - 1)
+    index = 0
+
+    during index < item_count:
+        text = Runtime.render(Memory.read(items + 8 * index), tag)
+        call Memory.write(written + 8 * index, text)
+        total += Memory.read(text)
+        index += 1
+
+    result = Runtime.text_new(total)
+    at = result + 8
+    index = 0
+
+    during index < item_count:
+        provided index > 0:
+            at = Runtime.copy_bytes(at, separator + 8, separator_size)
+
+        text = Memory.read(written + 8 * index)
+        at = Runtime.copy_bytes(at, text + 8, Memory.read(text))
+        index += 1
+
+    give result
+
+job list_equal(left: Whole, right: Whole):
+    item_count = Memory.read(left)
+
+    provided item_count != Memory.read(right):
+        give 0
+
+    index = 0
+
+    during index < item_count:
+        provided Runtime.any_equal(Runtime.list_item_any(left, index),
+                Runtime.list_item_any(right, index)) == 0:
+            give 0
+
+        index += 1
+
+    give 1
+
+job list_unique(value: Whole):
+    # a new Series with the first of each group of equal items, in order
+    tag = Memory.read(value + 24)
+    result = Runtime.list_new(Memory.read(value), tag)
+    index = 0
+
+    during index < Memory.read(value):
+        item = Memory.read(Memory.read(value + 16) + 8 * index)
+
+        provided Runtime.list_contains(item, result) == 0:
+            call Runtime.list_push(result, item, tag)
+
+        index += 1
+
+    give result
+
+job item_order(left: Whole, right: Whole, tag: Whole):
+    provided tag == 1:
+        provided left < right:
+            give -1
+
+        provided left > right:
+            give 1
+
+        give 0
+
+    provided tag == 3:
+        give Runtime.text_compare(left, right)
+
+    provided tag == 6:
+        give Runtime.any_order(left, right)
+
+    message = Runtime.text_concat(Runtime.text_concat(Memory.address("cannot order "),
+            Runtime.type_name(tag)), Memory.address(" and "))
+
+    call Runtime.fail_message(Runtime.text_concat(message, Runtime.type_name(tag)))
+    give 0
+
+job list_sorted(value: Whole):
+    # a new Series in ascending order: a stable insertion sort that compares
+    # each new item with the one before it, as the usual stable sort does, so a
+    # failed comparison names the new item first
+    tag = Memory.read(value + 24)
+    result = Runtime.list_slice(value, 0, Memory.read(value))
+    items = Memory.read(result + 16)
+    item_count = Memory.read(result)
+    index = 1
+
+    during index < item_count:
+        item = Memory.read(items + 8 * index)
+        position = index
+
+        during (position > 0
+                also Runtime.item_order(item, Memory.read(items + 8 * (position - 1)), tag) < 0):
+            call Memory.write(items + 8 * position, Memory.read(items + 8 * (position - 1)))
+            position -= 1
+
+        call Memory.write(items + 8 * position, item)
+        index += 1
+
+    give result
+
+job list_get_any(value: Whole, position: Whole):
+    # list[position] boxed by the list's own item layout, for a list whose item
+    # type is not known when compiling
+    item_count = Memory.read(value)
+
+    provided position < 0:
+        position += item_count
+
+    provided position < 0 alternatively position >= item_count:
+        call Runtime.list_index_error()
+
+    give Runtime.list_item_any(value, position)
+
+job list_add_any(value: Whole, item: Whole):
+    # `add` to a list whose item type is not known when compiling; the item must
+    # fit the list's layout
+    call Runtime.any_add_item(Runtime.box(value, 4), item)
+    give 0
+
+job list_remove_any(value: Whole, item: Whole):
+    # `remove ITEM from NAME`: removes the first item equal to the Mixed value
+    # `item`, in place;
+    # nothing when none is
+    item_count = Memory.read(value)
+    items = Memory.read(value + 16)
+    index = 0
+
+    during index < item_count:
+        provided Runtime.any_equal(Runtime.list_item_any(value, index), item) == 1:
+            during index + 1 < item_count:
+                call Memory.write(items + 8 * index, Memory.read(items + 8 * (index + 1)))
+                index += 1
+
+            call Memory.write(value, item_count - 1)
+            give 1
+
+        index += 1
+
+    give 0

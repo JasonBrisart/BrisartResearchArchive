@@ -1,0 +1,399 @@
+## Purpose:
+##     More that a program does with a Series, written in BCC: cutting it into
+##     pieces, sliding a window over it, rotating it, turning rows into columns,
+##     flattening nested Series, counting runs and the most common values, every
+##     way to pick from it (the combinations, the permutations, the product of
+##     several Series), the running total, and a slice with a step. It is what
+##     the loops and the itertools of other languages are for.
+##     BCC has no lambda, so what they do with a function BCC does with a field
+##     name or leaves to `collect` and `filter`.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Lists job. Pure: no job here
+##     has an effect, so each can be used inside an expression, and none changes
+##     what it is given. It uses the helpers measure, excerpt, without_repeats,
+##     tally_of, in_order_by, keep_first, counting, kind_of, series_insert,
+##     quotient, and the Series operators. User programs may not define a
+##     library named Lists. tests/lists.bcc checks every job against the results
+##     of Python's itertools, bisect, and collections.Counter, and of slicing a
+##     list with a step.
+##
+## Settings / parameters:
+##     Lists.chunks(items, size) -> Series of Series of at most `size` items.
+##     Lists.windows(items, size) -> every run of `size` neighbours.
+##     Lists.rotated(items, places) -> the first `places` items moved to the end
+##     (a negative count moves the last ones to the front).
+##     Lists.transposed(rows) -> the columns of rows that are all as long as the
+##     first. Lists.flattened(items) -> the items with every nested Series
+##     opened, however deep. Lists.runs(items) -> [{"value", "count"}] for each
+##     stretch of equal neighbours. Lists.most_common(items, count) -> the
+##     `count` values that occur most, each as {"value", "count"}, the commonest
+##     first and equals in the order they were first seen.
+##     Lists.cartesian(lists) -> every Series that takes one item from each of
+##     `lists`, the last list varying fastest. Lists.permutations(items, size)
+##     and Lists.combinations(items, size) -> the ways to pick `size` items by
+##     place, in order, so equal items are different picks, as in itertools.
+##     Lists.running_total(numbers) and Lists.differences(numbers) -> the totals
+##     so far and the gaps between neighbours. Lists.interleave(left, right) ->
+##     one item of each in turn, then what is left of the longer.
+##     Lists.stepped(items, start, stop, step) -> a[start:stop:step], with
+##     absent for a bound that is left out, a negative bound counted from the
+##     end, and a negative step going backwards. Lists.index_of_greatest(items)
+##     and Lists.index_of_least(items) -> the place of the first greatest or
+##     least item. Lists.sorted_place(items, value) -> where `value` would go in
+##     the ordered Series, before equal items (bisect_left); Lists.with_sorted(
+##     items, value) -> the ordered Series with the value in, after equal items
+##     (insort). Lists.is_sorted(items), Lists.repeated(items, times), and
+##     Lists.filled(count, value).
+##
+## Edge cases:
+##     A size under 1 is the failure ListsBadSize, rows of unequal length are
+##     ListsRaggedRows, a step of 0 is ListsBadStep, and the greatest of no
+##     items is ListsNoItems. A count over the number of items gives the empty
+##     Series (Lists.permutations, Lists.combinations) or all of them
+##     (Lists.most_common). The empty Series has no windows, no chunks, one
+##     combination of size 0, and no run. Ordering is by < and ==, so a Series
+##     of numbers and Phrases mixed cannot be ordered.
+##
+## Known limitations:
+##     Everything is built in memory: Lists.permutations of 10 items is 3.6
+##     million Series, which a program does not want. Lists.most_common takes
+##     time in proportion to the items times the different values. Nested Series
+##     are opened by a job that calls itself, so one nested more than about a
+##     hundred deep reaches the runtime's depth limit.
+##
+## Examples:
+##     Lists.chunks([1, 2, 3, 4, 5], 2)         -> [[1, 2], [3, 4], [5]]
+##     Lists.windows([1, 2, 3, 4], 3)           -> [[1, 2, 3], [2, 3, 4]]
+##     Lists.rotated([1, 2, 3, 4], 1)           -> [2, 3, 4, 1]
+##     Lists.stepped([0, 1, 2, 3, 4, 5], absent, absent, -2)   -> [5, 3, 1]
+
+raw mode
+
+library Lists:
+    job chunks(items: Series, size: Whole):
+        provided size < 1:
+            fail ListsBadSize
+
+        found = []
+        start = 0
+
+        during start < measure(items):
+            add excerpt(items, start, start + size) to found
+            start += size
+
+        give found
+
+    job windows(items: Series, size: Whole):
+        provided size < 1:
+            fail ListsBadSize
+
+        found = []
+
+        walk start through counting(0, measure(items) - size + 1):
+            add excerpt(items, start, start + size) to found
+
+        give found
+
+    job rotated(items: Series, places: Whole):
+        size = measure(items)
+
+        provided size == 0:
+            give []
+
+        shift = places % size
+        give excerpt(items, shift, size) + excerpt(items, 0, shift)
+
+    job transposed(rows: Series):
+        provided measure(rows) == 0:
+            give []
+
+        width = measure(rows[0])
+
+        walk row through rows:
+            provided measure(row) != width:
+                fail ListsRaggedRows
+
+        found = []
+
+        walk cursor through counting(0, width):
+            column = []
+
+            walk row through rows:
+                add row[cursor] to column
+
+            add column to found
+
+        give found
+
+    job flattened(items: Series):
+        found = []
+
+        walk item through items:
+            provided kind_of(item) == "Series":
+                found = found + Lists.flattened(item)
+            otherwise:
+                add item to found
+
+        give found
+
+    job runs(items: Series):
+        found = []
+        current = absent
+        count = 0
+        started = no
+
+        walk item through items:
+            provided started also item == current:
+                count += 1
+            otherwise:
+                provided started:
+                    add {"value": current, "count": count} to found
+
+                current = item
+                count = 1
+                started = yes
+
+        provided started:
+            add {"value": current, "count": count} to found
+
+        give found
+
+    job most_common(items: Series, count: Whole):
+        counted = []
+
+        walk value through without_repeats(items):
+            seen = tally_of(items, value)
+            add {"value": value, "count": seen, "rank": 0 - seen} to counted
+
+        found = []
+
+        walk entry through keep_first(in_order_by(counted, "rank"), count):
+            add {"value": entry.value, "count": entry.count} to found
+
+        give found
+
+    job cartesian(lists: Series):
+        found = [[]]
+
+        walk options through lists:
+            grown = []
+
+            walk prefix through found:
+                walk option through options:
+                    add prefix + [option] to grown
+
+            found = grown
+
+        give found
+
+    job arrange(items: Series, size: Whole, chosen: Series):
+        provided measure(chosen) == size:
+            picked = []
+
+            walk cursor through chosen:
+                add items[cursor] to picked
+
+            give [picked]
+
+        found = []
+
+        walk cursor through counting(0, measure(items)):
+            provided cursor outside chosen:
+                found = found + Lists.arrange(items, size, chosen + [cursor])
+
+        give found
+
+    job permutations(items: Series, size: Whole):
+        provided size < 0:
+            fail ListsBadSize
+
+        provided size > measure(items):
+            give []
+
+        give Lists.arrange(items, size, [])
+
+    job choose_from(items: Series, size: Whole, start: Whole, chosen: Series):
+        provided measure(chosen) == size:
+            picked = []
+
+            walk cursor through chosen:
+                add items[cursor] to picked
+
+            give [picked]
+
+        found = []
+
+        walk cursor through counting(start, measure(items)):
+            found = found + Lists.choose_from(items, size, cursor + 1, chosen + [cursor])
+
+        give found
+
+    job combinations(items: Series, size: Whole):
+        provided size < 0:
+            fail ListsBadSize
+
+        provided size > measure(items):
+            give []
+
+        give Lists.choose_from(items, size, 0, [])
+
+    job running_total(numbers: Series):
+        found = []
+        total = 0
+
+        walk number through numbers:
+            total = total + number
+            add total to found
+
+        give found
+
+    job differences(numbers: Series):
+        found = []
+
+        walk cursor through counting(1, measure(numbers)):
+            add numbers[cursor] - numbers[cursor - 1] to found
+
+        give found
+
+    job interleave(left: Series, right: Series):
+        found = []
+
+        walk cursor through counting(0, greatest(measure(left), measure(right))):
+            provided cursor < measure(left):
+                add left[cursor] to found
+
+            provided cursor < measure(right):
+                add right[cursor] to found
+
+        give found
+
+    job bound(value, size: Whole, lower: Whole, upper: Whole, fallback: Whole):
+        # one end of a slice: the fallback when it is left out, else the value
+        # counted from the end when it is negative, and held between the bounds
+        provided value == absent:
+            give fallback
+
+        at = value
+
+        provided at < 0:
+            at += size
+
+        provided at < lower:
+            give lower
+
+        provided at > upper:
+            give upper
+
+        give at
+
+    job stepped(items: Series, start, stop, step: Whole):
+        provided step == 0:
+            fail ListsBadStep
+
+        size = measure(items)
+        lower = 0
+        upper = size
+
+        provided step < 0:
+            lower = 0 - 1
+            upper = size - 1
+
+        first = upper
+        last = lower
+
+        provided step > 0:
+            first = lower
+            last = upper
+
+        cursor = Lists.bound(start, size, lower, upper, first)
+        stop_at = Lists.bound(stop, size, lower, upper, last)
+        found = []
+
+        provided step > 0:
+            during cursor < stop_at:
+                add items[cursor] to found
+                cursor += step
+        otherwise:
+            during cursor > stop_at:
+                add items[cursor] to found
+                cursor += step
+
+        give found
+
+    job index_of_greatest(items: Series):
+        provided measure(items) == 0:
+            fail ListsNoItems
+
+        best = 0
+
+        walk cursor through counting(1, measure(items)):
+            provided items[cursor] > items[best]:
+                best = cursor
+
+        give best
+
+    job index_of_least(items: Series):
+        provided measure(items) == 0:
+            fail ListsNoItems
+
+        best = 0
+
+        walk cursor through counting(1, measure(items)):
+            provided items[cursor] < items[best]:
+                best = cursor
+
+        give best
+
+    job sorted_place(items: Series, value):
+        low = 0
+        high = measure(items)
+
+        during low < high:
+            middle = quotient(low + high, 2)
+
+            provided items[middle] < value:
+                low = middle + 1
+            otherwise:
+                high = middle
+
+        give low
+
+    job with_sorted(items: Series, value):
+        low = 0
+        high = measure(items)
+
+        during low < high:
+            middle = quotient(low + high, 2)
+
+            provided value < items[middle]:
+                high = middle
+            otherwise:
+                low = middle + 1
+
+        give series_insert(items, low, value)
+
+    job is_sorted(items: Series):
+        walk cursor through counting(1, measure(items)):
+            provided items[cursor] < items[cursor - 1]:
+                give no
+
+        give yes
+
+    job repeated(items: Series, times: Whole):
+        found = []
+
+        provided times > 0:
+            rounds times:
+                found = found + items
+
+        give found
+
+    job filled(count: Whole, value):
+        found = []
+
+        provided count > 0:
+            rounds count:
+                add value to found
+
+        give found

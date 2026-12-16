@@ -1,0 +1,559 @@
+## Purpose:
+##     Tests, written in BCC, for the Stats library (runtime/library/stats.bcc):
+##     the mean, the three medians, the spread, the mode and modes, the variance
+##     and deviation of a sample and of a population, percentiles, quantiles,
+##     covariance, correlation, and the weighted, geometric, and harmonic means.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\stats.bcc
+##     build\stats-tests.exe`; `bcc verify` does that for every tests\*.bcc file
+##     and runs the result. Stats is pure, so the tests call it directly and
+##     need no setup. Every expected value in this file was computed by Python's
+##     statistics module, worked out exactly with fractions and, for roots,
+##     logarithms, and exponentials, with mpmath at fifty digits when the file
+##     was written, and not worked out by hand and not taken from the library;
+##     each claim was also run against the library then.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     Results that are not exact decimals are compared with a tolerance of a
+##     few parts in 10^15 (an Exact has 18 digits); what cannot be computed (no
+##     values, too few values, series of different lengths, no variation, a
+##     percentile outside 0 to 100) is a named failure; the median of an even
+##     count of Wholes can be an Exact; the mode is the first of the most common
+##     values in the order of the Series.
+##     An Exact has a mantissa of 63 bits and a scale of at most 18, so the
+##     expected values are written as the Exact nearest to what the reference
+##     gave: trailing zeros are dropped (55.0 and not 55.000000000000000000) and
+##     a value of more than 18 significant digits is rounded to 18. The
+##     tolerances are as they were, and are larger than that rounding.
+##
+## Known limitations:
+##     Python's statistics module works in fractions and floating point, so the
+##     results of the geometric mean, deviation, and correlation, which pass
+##     through a root, a logarithm, or an exponential, are compared to 15 digits
+##     and not 18. A wider comparison, of 17,406 calls on random Series of
+##     Wholes and Exact numbers, whose worst relative error was 4.4e-17, was
+##     made when the library was written and is not repeated here.
+##
+## Examples:
+##     bcc.exe test tests\stats.bcc build\stats-tests.exe
+
+raw mode
+
+test "the mean and the middle: median, low median, high median, and spread":
+    claim magnitude(Stats.mean([2, 4, 4, 4, 5, 5, 7,
+            9]) - 5.000000000000000000) < 0.000000000000000005 as mean_0
+
+    claim magnitude(Stats.median([2, 4, 4, 4, 5, 5, 7,
+            9]) - 4.500000000000000000) < 0.000000000000000004 as median_0
+
+    claim magnitude(Stats.median_low([2, 4, 4, 4, 5, 5, 7,
+            9]) - 4.000000000000000000) < 0.000000000000000004 as median_low_0
+
+    claim magnitude(Stats.median_high([2, 4, 4, 4, 5, 5, 7,
+            9]) - 5.000000000000000000) < 0.000000000000000005 as median_high_0
+
+    claim magnitude(Stats.spread([2, 4, 4, 4, 5, 5, 7,
+            9]) - 7.000000000000000000) < 0.000000000000000007 as spread_0
+
+    claim (magnitude(Stats.mean([1, 2, 3, 4]) - 2.500000000000000000) < 0.000000000000000002
+    ) as mean_1
+
+    claim (magnitude(Stats.median([1, 2, 3, 4]) - 2.500000000000000000) < 0.000000000000000002
+    ) as median_1
+
+    claim (magnitude(Stats.median_low([1, 2, 3, 4]) - 2.000000000000000000) < 0.000000000000000002
+    ) as median_low_1
+
+    claim (magnitude(Stats.median_high([1, 2, 3, 4]) - 3.000000000000000000) < 0.000000000000000003
+    ) as median_high_1
+
+    claim (magnitude(Stats.spread([1, 2, 3, 4]) - 3.000000000000000000) < 0.000000000000000003
+    ) as spread_1
+
+    claim magnitude(Stats.mean([3]) - 3.000000000000000000) < 0.000000000000000003 as mean_2
+    claim magnitude(Stats.median([3]) - 3.000000000000000000) < 0.000000000000000003 as median_2
+
+    claim (magnitude(Stats.median_low([3]) - 3.000000000000000000) < 0.000000000000000003
+    ) as median_low_2
+
+    claim (magnitude(Stats.median_high([3]) - 3.000000000000000000) < 0.000000000000000003
+    ) as median_high_2
+
+    claim magnitude(Stats.spread([3]) - 0.000000000000000000) < 0.000000000000000001 as spread_2
+    claim magnitude(Stats.mean([5, 1]) - 3.000000000000000000) < 0.000000000000000003 as mean_3
+    claim magnitude(Stats.median([5, 1]) - 3.000000000000000000) < 0.000000000000000003 as median_3
+
+    claim (magnitude(Stats.median_low([5, 1]) - 1.000000000000000000) < 0.000000000000000001
+    ) as median_low_3
+
+    claim (magnitude(Stats.median_high([5, 1]) - 5.000000000000000000) < 0.000000000000000005
+    ) as median_high_3
+
+    claim magnitude(Stats.spread([5, 1]) - 4.000000000000000000) < 0.000000000000000004 as spread_3
+    claim magnitude(Stats.mean([-3, 0, 3]) - 0.000000000000000000) < 0.000000000000000001 as mean_4
+
+    claim (magnitude(Stats.median([-3, 0, 3]) - 0.000000000000000000) < 0.000000000000000001
+    ) as median_4
+
+    claim (magnitude(Stats.median_low([-3, 0, 3]) - 0.000000000000000000) < 0.000000000000000001
+    ) as median_low_4
+
+    claim (magnitude(Stats.median_high([-3, 0, 3]) - 0.000000000000000000) < 0.000000000000000001
+    ) as median_high_4
+
+    claim (magnitude(Stats.spread([-3, 0, 3]) - 6.000000000000000000) < 0.000000000000000006
+    ) as spread_4
+
+    claim (magnitude(Stats.mean([0.1, 0.2, 0.3]) - 0.200000000000000000) < 0.000000000000000001
+    ) as mean_5
+
+    claim (magnitude(Stats.median([0.1, 0.2, 0.3]) - 0.200000000000000000) < 0.000000000000000001
+    ) as median_5
+
+    claim magnitude(Stats.median_low([0.1, 0.2,
+            0.3]) - 0.200000000000000000) < 0.000000000000000001 as median_low_5
+
+    claim magnitude(Stats.median_high([0.1, 0.2,
+            0.3]) - 0.200000000000000000) < 0.000000000000000001 as median_high_5
+
+    claim (magnitude(Stats.spread([0.1, 0.2, 0.3]) - 0.200000000000000000) < 0.000000000000000001
+    ) as spread_5
+
+    claim (magnitude(Stats.mean([1, 2, 2, 3, 3]) - 2.200000000000000000) < 0.000000000000000002
+    ) as mean_6
+
+    claim (magnitude(Stats.median([1, 2, 2, 3, 3]) - 2.000000000000000000) < 0.000000000000000002
+    ) as median_6
+
+    claim magnitude(Stats.median_low([1, 2, 2, 3,
+            3]) - 2.000000000000000000) < 0.000000000000000002 as median_low_6
+
+    claim magnitude(Stats.median_high([1, 2, 2, 3,
+            3]) - 2.000000000000000000) < 0.000000000000000002 as median_high_6
+
+    claim (magnitude(Stats.spread([1, 2, 2, 3, 3]) - 2.000000000000000000) < 0.000000000000000002
+    ) as spread_6
+
+    claim magnitude(Stats.mean([10, 20, 30, 40, 50, 60, 70, 80, 90,
+            100]) - 55.0) < 0.000000000000000055 as mean_7
+
+    claim magnitude(Stats.median([10, 20, 30, 40, 50, 60, 70, 80, 90,
+            100]) - 55.0) < 0.000000000000000055 as median_7
+
+    claim magnitude(Stats.median_low([10, 20, 30, 40, 50, 60, 70, 80, 90,
+            100]) - 50.0) < 0.000000000000000050 as median_low_7
+
+    claim magnitude(Stats.median_high([10, 20, 30, 40, 50, 60, 70, 80, 90,
+            100]) - 60.0) < 0.000000000000000060 as median_high_7
+
+    claim magnitude(Stats.spread([10, 20, 30, 40, 50, 60, 70, 80, 90,
+            100]) - 90.0) < 0.000000000000000090 as spread_7
+
+    claim (Stats.median([3, 1, 4, 2]) == 2.5
+    ) as the_median_of_an_even_count_is_the_mean_of_the_middle_two
+
+    claim Stats.median([1, 3]) == 2 as and_can_be_a_whole
+    claim Stats.mean([0.1, 0.2, 0.3]) == 0.2 as the_mean_of_three_tenths_is_exact
+
+test "the mode and the modes of any values that compare equal":
+    claim Stats.mode([1, 1, 2, 3, 3]) == 1 as mode_0
+    claim Stats.modes([1, 1, 2, 3, 3]) == [1, 3] as modes_0
+    claim Stats.mode(["a", "b", "b", "a"]) == "a" as mode_1
+    claim Stats.modes(["a", "b", "b", "a"]) == ["a", "b"] as modes_1
+    claim Stats.mode([5]) == 5 as mode_2
+    claim Stats.modes([5]) == [5] as modes_2
+    claim Stats.mode([2, 2, 3, 3, 1]) == 2 as mode_3
+    claim Stats.modes([2, 2, 3, 3, 1]) == [2, 3] as modes_3
+    claim Stats.mode([1, 2, 3]) == 1 as mode_4
+    claim Stats.modes([1, 2, 3]) == [1, 2, 3] as modes_4
+
+test "variance and deviation, of a sample and of a population":
+    claim magnitude(Stats.variance([2, 4, 4, 4, 5, 5, 7,
+            9]) - 4.571428571428571429) < 0.000000000000005 as variance_0
+
+    claim magnitude(Stats.population_variance([2, 4, 4, 4, 5, 5, 7,
+            9]) - 4.000000000000000000) < 0.000000000000004 as population_variance_0
+
+    claim magnitude(Stats.deviation([2, 4, 4, 4, 5, 5, 7,
+            9]) - 2.138089935299395077) < 0.000000000000002 as deviation_0
+
+    claim magnitude(Stats.population_deviation([2, 4, 4, 4, 5, 5, 7,
+            9]) - 2.000000000000000000) < 0.000000000000002 as population_deviation_0
+
+    claim (magnitude(Stats.variance([1, 2, 3, 4]) - 1.666666666666666667) < 0.000000000000002
+    ) as variance_1
+
+    claim magnitude(Stats.population_variance([1, 2, 3,
+            4]) - 1.250000000000000000) < 0.000000000000001 as population_variance_1
+
+    claim (magnitude(Stats.deviation([1, 2, 3, 4]) - 1.290994448735805628) < 0.000000000000001
+    ) as deviation_1
+
+    claim magnitude(Stats.population_deviation([1, 2, 3,
+            4]) - 1.118033988749894848) < 0.000000000000001 as population_deviation_1
+
+    claim magnitude(Stats.variance([5, 1]) - 8.000000000000000000) < 0.000000000000008 as variance_2
+
+    claim (magnitude(Stats.population_variance([5, 1]) - 4.000000000000000000) < 0.000000000000004
+    ) as population_variance_2
+
+    claim (magnitude(Stats.deviation([5, 1]) - 2.828427124746190098) < 0.000000000000003
+    ) as deviation_2
+
+    claim (magnitude(Stats.population_deviation([5, 1]) - 2.000000000000000000) < 0.000000000000002
+    ) as population_deviation_2
+
+    claim (magnitude(Stats.variance([-3, 0, 3]) - 9.000000000000000000) < 0.000000000000009
+    ) as variance_3
+
+    claim magnitude(Stats.population_variance([-3, 0,
+            3]) - 6.000000000000000000) < 0.000000000000006 as population_variance_3
+
+    claim (magnitude(Stats.deviation([-3, 0, 3]) - 3.000000000000000000) < 0.000000000000003
+    ) as deviation_3
+
+    claim magnitude(Stats.population_deviation([-3, 0,
+            3]) - 2.449489742783178098) < 0.000000000000002 as population_deviation_3
+
+    claim (magnitude(Stats.variance([0.1, 0.2, 0.3]) - 0.010000000000000000) < 0.000000000000001
+    ) as variance_4
+
+    claim magnitude(Stats.population_variance([0.1, 0.2,
+            0.3]) - 0.006666666666666667) < 0.000000000000001 as population_variance_4
+
+    claim (magnitude(Stats.deviation([0.1, 0.2, 0.3]) - 0.100000000000000000) < 0.000000000000001
+    ) as deviation_4
+
+    claim magnitude(Stats.population_deviation([0.1, 0.2,
+            0.3]) - 0.081649658092772603) < 0.000000000000001 as population_deviation_4
+
+    claim (magnitude(Stats.variance([1, 2, 2, 3, 3]) - 0.700000000000000000) < 0.000000000000001
+    ) as variance_5
+
+    claim magnitude(Stats.population_variance([1, 2, 2, 3,
+            3]) - 0.560000000000000000) < 0.000000000000001 as population_variance_5
+
+    claim (magnitude(Stats.deviation([1, 2, 2, 3, 3]) - 0.836660026534075548) < 0.000000000000001
+    ) as deviation_5
+
+    claim magnitude(Stats.population_deviation([1, 2, 2, 3,
+            3]) - 0.748331477354788277) < 0.000000000000001 as population_deviation_5
+
+    claim magnitude(Stats.variance([10, 20, 30, 40, 50, 60, 70, 80, 90,
+            100]) - 916.6666666666666667) < 0.000000000000917 as variance_6
+
+    claim magnitude(Stats.population_variance([10, 20, 30, 40, 50, 60, 70, 80, 90,
+            100]) - 825.0) < 0.000000000000825 as population_variance_6
+
+    claim magnitude(Stats.deviation([10, 20, 30, 40, 50, 60, 70, 80, 90,
+            100]) - 30.27650354097491665) < 0.000000000000030 as deviation_6
+
+    claim magnitude(Stats.population_deviation([10, 20, 30, 40, 50, 60, 70, 80, 90,
+            100]) - 28.7228132326901433) < 0.000000000000029 as population_deviation_6
+
+    claim (Stats.variance([2, 4, 4, 4, 5, 5, 7, 9]) == 4.571428571428571429
+    ) as a_sample_variance_to_18_digits
+
+    claim (Stats.population_deviation([2, 4, 4, 4, 5, 5, 7, 9]) == 2.0
+    ) as a_population_deviation_that_is_exact
+
+test "percentiles and quantiles":
+    claim magnitude(Stats.percentile([1, 2, 3, 4],
+            0) - 1.000000000000000000) < 0.000000000000000001 as percentile_0_0
+
+    claim magnitude(Stats.percentile([1, 2, 3, 4],
+            25) - 1.750000000000000000) < 0.000000000000000002 as percentile_0_25
+
+    claim magnitude(Stats.percentile([1, 2, 3, 4],
+            50) - 2.500000000000000000) < 0.000000000000000002 as percentile_0_50
+
+    claim magnitude(Stats.percentile([1, 2, 3, 4],
+            90) - 3.700000000000000000) < 0.000000000000000004 as percentile_0_90
+
+    claim magnitude(Stats.percentile([1, 2, 3, 4],
+            100) - 4.000000000000000000) < 0.000000000000000004 as percentile_0_100
+
+    cuts = Stats.quantiles([1, 2, 3, 4], 2)
+    claim measure(cuts) == 1 as quantiles_count_0_2
+    claim magnitude(cuts[0] - 2.500000000000000000) < 0.000000000000000001 as quantile_0_2_0
+    cuts = Stats.quantiles([1, 2, 3, 4], 4)
+    claim measure(cuts) == 3 as quantiles_count_0_4
+    claim magnitude(cuts[0] - 1.750000000000000000) < 0.000000000000000001 as quantile_0_4_0
+    claim magnitude(cuts[1] - 2.500000000000000000) < 0.000000000000000001 as quantile_0_4_1
+    claim magnitude(cuts[2] - 3.250000000000000000) < 0.000000000000000001 as quantile_0_4_2
+    cuts = Stats.quantiles([1, 2, 3, 4], 10)
+    claim measure(cuts) == 9 as quantiles_count_0_10
+    claim magnitude(cuts[0] - 1.300000000000000000) < 0.000000000000000001 as quantile_0_10_0
+    claim magnitude(cuts[1] - 1.600000000000000000) < 0.000000000000000001 as quantile_0_10_1
+    claim magnitude(cuts[2] - 1.900000000000000000) < 0.000000000000000001 as quantile_0_10_2
+    claim magnitude(cuts[3] - 2.200000000000000000) < 0.000000000000000001 as quantile_0_10_3
+    claim magnitude(cuts[4] - 2.500000000000000000) < 0.000000000000000001 as quantile_0_10_4
+    claim magnitude(cuts[5] - 2.800000000000000000) < 0.000000000000000001 as quantile_0_10_5
+    claim magnitude(cuts[6] - 3.100000000000000000) < 0.000000000000000001 as quantile_0_10_6
+    claim magnitude(cuts[7] - 3.400000000000000000) < 0.000000000000000001 as quantile_0_10_7
+    claim magnitude(cuts[8] - 3.700000000000000000) < 0.000000000000000001 as quantile_0_10_8
+
+    claim (magnitude(Stats.percentile([15, 20, 35, 40, 50], 0) - 15.0) < 0.000000000000000015
+    ) as percentile_1_0
+
+    claim (magnitude(Stats.percentile([15, 20, 35, 40, 50], 25) - 20.0) < 0.000000000000000020
+    ) as percentile_1_25
+
+    claim (magnitude(Stats.percentile([15, 20, 35, 40, 50], 50) - 35.0) < 0.000000000000000035
+    ) as percentile_1_50
+
+    claim (magnitude(Stats.percentile([15, 20, 35, 40, 50], 90) - 46.0) < 0.000000000000000046
+    ) as percentile_1_90
+
+    claim (magnitude(Stats.percentile([15, 20, 35, 40, 50], 100) - 50.0) < 0.000000000000000050
+    ) as percentile_1_100
+
+    cuts = Stats.quantiles([15, 20, 35, 40, 50], 2)
+    claim measure(cuts) == 1 as quantiles_count_1_2
+    claim magnitude(cuts[0] - 35.0) < 0.000000000000000001 as quantile_1_2_0
+    cuts = Stats.quantiles([15, 20, 35, 40, 50], 4)
+    claim measure(cuts) == 3 as quantiles_count_1_4
+    claim magnitude(cuts[0] - 20.0) < 0.000000000000000001 as quantile_1_4_0
+    claim magnitude(cuts[1] - 35.0) < 0.000000000000000001 as quantile_1_4_1
+    claim magnitude(cuts[2] - 40.0) < 0.000000000000000001 as quantile_1_4_2
+    cuts = Stats.quantiles([15, 20, 35, 40, 50], 10)
+    claim measure(cuts) == 9 as quantiles_count_1_10
+    claim magnitude(cuts[0] - 17.0) < 0.000000000000000001 as quantile_1_10_0
+    claim magnitude(cuts[1] - 19.0) < 0.000000000000000001 as quantile_1_10_1
+    claim magnitude(cuts[2] - 23.0) < 0.000000000000000001 as quantile_1_10_2
+    claim magnitude(cuts[3] - 29.0) < 0.000000000000000001 as quantile_1_10_3
+    claim magnitude(cuts[4] - 35.0) < 0.000000000000000001 as quantile_1_10_4
+    claim magnitude(cuts[5] - 37.0) < 0.000000000000000001 as quantile_1_10_5
+    claim magnitude(cuts[6] - 39.0) < 0.000000000000000001 as quantile_1_10_6
+    claim magnitude(cuts[7] - 42.0) < 0.000000000000000001 as quantile_1_10_7
+    claim magnitude(cuts[8] - 46.0) < 0.000000000000000001 as quantile_1_10_8
+
+    claim (magnitude(Stats.percentile([7], 0) - 7.000000000000000000) < 0.000000000000000007
+    ) as percentile_2_0
+
+    claim (magnitude(Stats.percentile([7], 25) - 7.000000000000000000) < 0.000000000000000007
+    ) as percentile_2_25
+
+    claim (magnitude(Stats.percentile([7], 50) - 7.000000000000000000) < 0.000000000000000007
+    ) as percentile_2_50
+
+    claim (magnitude(Stats.percentile([7], 90) - 7.000000000000000000) < 0.000000000000000007
+    ) as percentile_2_90
+
+    claim (magnitude(Stats.percentile([7], 100) - 7.000000000000000000) < 0.000000000000000007
+    ) as percentile_2_100
+
+    cuts = Stats.quantiles([7], 2)
+    claim measure(cuts) == 1 as quantiles_count_2_2
+    claim magnitude(cuts[0] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_2_0
+    cuts = Stats.quantiles([7], 4)
+    claim measure(cuts) == 3 as quantiles_count_2_4
+    claim magnitude(cuts[0] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_4_0
+    claim magnitude(cuts[1] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_4_1
+    claim magnitude(cuts[2] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_4_2
+    cuts = Stats.quantiles([7], 10)
+    claim measure(cuts) == 9 as quantiles_count_2_10
+    claim magnitude(cuts[0] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_10_0
+    claim magnitude(cuts[1] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_10_1
+    claim magnitude(cuts[2] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_10_2
+    claim magnitude(cuts[3] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_10_3
+    claim magnitude(cuts[4] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_10_4
+    claim magnitude(cuts[5] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_10_5
+    claim magnitude(cuts[6] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_10_6
+    claim magnitude(cuts[7] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_10_7
+    claim magnitude(cuts[8] - 7.000000000000000000) < 0.000000000000000001 as quantile_2_10_8
+
+    claim magnitude(Stats.percentile([10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+            0) - 10.0) < 0.000000000000000010 as percentile_3_0
+
+    claim magnitude(Stats.percentile([10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+            25) - 32.5) < 0.000000000000000032 as percentile_3_25
+
+    claim magnitude(Stats.percentile([10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+            50) - 55.0) < 0.000000000000000055 as percentile_3_50
+
+    claim magnitude(Stats.percentile([10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+            90) - 91.0) < 0.000000000000000091 as percentile_3_90
+
+    claim magnitude(Stats.percentile([10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+            100) - 100.0) < 0.000000000000000100 as percentile_3_100
+
+    cuts = Stats.quantiles([10, 20, 30, 40, 50, 60, 70, 80, 90, 100], 2)
+    claim measure(cuts) == 1 as quantiles_count_3_2
+    claim magnitude(cuts[0] - 55.0) < 0.000000000000000001 as quantile_3_2_0
+    cuts = Stats.quantiles([10, 20, 30, 40, 50, 60, 70, 80, 90, 100], 4)
+    claim measure(cuts) == 3 as quantiles_count_3_4
+    claim magnitude(cuts[0] - 32.5) < 0.000000000000000001 as quantile_3_4_0
+    claim magnitude(cuts[1] - 55.0) < 0.000000000000000001 as quantile_3_4_1
+    claim magnitude(cuts[2] - 77.5) < 0.000000000000000001 as quantile_3_4_2
+    cuts = Stats.quantiles([10, 20, 30, 40, 50, 60, 70, 80, 90, 100], 10)
+    claim measure(cuts) == 9 as quantiles_count_3_10
+    claim magnitude(cuts[0] - 19.0) < 0.000000000000000001 as quantile_3_10_0
+    claim magnitude(cuts[1] - 28.0) < 0.000000000000000001 as quantile_3_10_1
+    claim magnitude(cuts[2] - 37.0) < 0.000000000000000001 as quantile_3_10_2
+    claim magnitude(cuts[3] - 46.0) < 0.000000000000000001 as quantile_3_10_3
+    claim magnitude(cuts[4] - 55.0) < 0.000000000000000001 as quantile_3_10_4
+    claim magnitude(cuts[5] - 64.0) < 0.000000000000000001 as quantile_3_10_5
+    claim magnitude(cuts[6] - 73.0) < 0.000000000000000001 as quantile_3_10_6
+    claim magnitude(cuts[7] - 82.0) < 0.000000000000000001 as quantile_3_10_7
+    claim magnitude(cuts[8] - 91.0) < 0.000000000000000001 as quantile_3_10_8
+
+test "covariance, correlation, and the weighted, geometric, and harmonic means":
+    claim magnitude(Stats.covariance([1, 2, 3, 4, 5],
+            [2, 4, 5, 4, 5]) - 1.500000000000000000) < 0.000000000000002 as covariance_0
+
+    claim magnitude(Stats.correlation([1, 2, 3, 4, 5],
+            [2, 4, 5, 4, 5]) - 0.774596669241483377) < 0.000000000000001 as correlation_0
+
+    claim magnitude(Stats.covariance([1, 2, 3],
+            [3, 2, 1]) - -1.000000000000000000) < 0.000000000000001 as covariance_1
+
+    claim magnitude(Stats.correlation([1, 2, 3],
+            [3, 2, 1]) - -1.000000000000000000) < 0.000000000000001 as correlation_1
+
+    claim (magnitude(Stats.covariance([10, 20, 30], [1, 2, 3]) - 10.0) < 0.000000000000010
+    ) as covariance_2
+
+    claim magnitude(Stats.correlation([10, 20, 30],
+            [1, 2, 3]) - 1.000000000000000000) < 0.000000000000001 as correlation_2
+
+    claim magnitude(Stats.covariance([1.5, 2.5, 3.5],
+            [2, 4, 7]) - 2.500000000000000000) < 0.000000000000002 as covariance_3
+
+    claim magnitude(Stats.correlation([1.5, 2.5, 3.5],
+            [2, 4, 7]) - 0.993399267798782855) < 0.000000000000001 as correlation_3
+
+    claim magnitude(Stats.weighted_average([1, 2, 3],
+            [1, 1, 1]) - 2.000000000000000000) < 0.000000000000000002 as weighted_average_0
+
+    claim (magnitude(Stats.weighted_average([10, 20], [1, 3]) - 17.5) < 0.000000000000000018
+    ) as weighted_average_1
+
+    claim (magnitude(Stats.weighted_average([5], [2]) - 5.000000000000000000) < 0.000000000000000005
+    ) as weighted_average_2
+
+    claim (magnitude(Stats.geometric_mean([1, 2, 4]) - 2.000000000000000000) < 0.000000000000002
+    ) as geometric_mean_0
+
+    claim (magnitude(Stats.geometric_mean([2, 8]) - 4.000000000000000000) < 0.000000000000004
+    ) as geometric_mean_1
+
+    claim (magnitude(Stats.geometric_mean([5]) - 5.000000000000000000) < 0.000000000000005
+    ) as geometric_mean_2
+
+    claim (magnitude(Stats.geometric_mean([1, 10, 100]) - 10.0) < 0.000000000000010
+    ) as geometric_mean_3
+
+    claim (magnitude(Stats.harmonic_mean([1, 2, 4]) - 1.714285714285714286) < 0.000000000000002
+    ) as harmonic_mean_0
+
+    claim magnitude(Stats.harmonic_mean([40, 60]) - 48.0) < 0.000000000000048 as harmonic_mean_1
+
+    claim (magnitude(Stats.harmonic_mean([3]) - 3.000000000000000000) < 0.000000000000003
+    ) as harmonic_mean_2
+
+    claim magnitude(Stats.harmonic_mean([1, 2, 3, 4,
+            5]) - 2.189781021897810219) < 0.000000000000002 as harmonic_mean_3
+
+    claim Stats.harmonic_mean([2, 0, 5]) == 0 as a_zero_makes_the_harmonic_mean_zero
+
+test "what cannot be computed is a named failure":
+    attempt:
+        broken = Stats.mean([])
+        claim no as the_mean_of_nothing_fails
+    on failure as why:
+        claim why == "StatsNoValues" as the_mean_of_nothing_is_named
+
+    attempt:
+        broken = Stats.median([])
+        claim no as the_median_of_nothing_fails
+    on failure as why:
+        claim why == "StatsNoValues" as the_median_of_nothing_is_named
+
+    attempt:
+        broken = Stats.mode([])
+        claim no as the_mode_of_nothing_fails
+    on failure as why:
+        claim why == "StatsNoValues" as the_mode_of_nothing_is_named
+
+    attempt:
+        broken = Stats.spread([])
+        claim no as the_spread_of_nothing_fails
+    on failure as why:
+        claim why == "StatsNoValues" as the_spread_of_nothing_is_named
+
+    attempt:
+        broken = Stats.variance([1])
+        claim no as the_variance_of_one_fails
+    on failure as why:
+        claim why == "StatsTooFew" as the_variance_of_one_is_named
+
+    attempt:
+        broken = Stats.deviation([])
+        claim no as the_deviation_of_nothing_fails
+    on failure as why:
+        claim why == "StatsTooFew" as the_deviation_of_nothing_is_named
+
+    attempt:
+        broken = Stats.covariance([1, 2], [1])
+        claim no as series_of_two_lengths_fails
+    on failure as why:
+        claim why == "StatsBadValue" as series_of_two_lengths_is_named
+
+    attempt:
+        broken = Stats.covariance([1], [1])
+        claim no as the_covariance_of_one_fails
+    on failure as why:
+        claim why == "StatsTooFew" as the_covariance_of_one_is_named
+
+    attempt:
+        broken = Stats.correlation([1, 1], [2, 3])
+        claim no as no_variation_fails
+    on failure as why:
+        claim why == "StatsBadValue" as no_variation_is_named
+
+    attempt:
+        broken = Stats.percentile([1, 2], 101)
+        claim no as a_percentile_over_100_fails
+    on failure as why:
+        claim why == "StatsBadPart" as a_percentile_over_100_is_named
+
+    attempt:
+        broken = Stats.percentile([1, 2], -1)
+        claim no as a_percentile_under_0_fails
+    on failure as why:
+        claim why == "StatsBadPart" as a_percentile_under_0_is_named
+
+    attempt:
+        broken = Stats.quantiles([1, 2], 0)
+        claim no as no_parts_fails
+    on failure as why:
+        claim why == "StatsBadPart" as no_parts_is_named
+
+    attempt:
+        broken = Stats.geometric_mean([1, 0])
+        claim no as a_zero_in_a_geometric_mean_fails
+    on failure as why:
+        claim why == "StatsBadValue" as a_zero_in_a_geometric_mean_is_named
+
+    attempt:
+        broken = Stats.harmonic_mean([1, -2])
+        claim no as a_negative_in_a_harmonic_mean_fails
+    on failure as why:
+        claim why == "StatsBadValue" as a_negative_in_a_harmonic_mean_is_named
+
+    attempt:
+        broken = Stats.weighted_average([1, 2], [0, 0])
+        claim no as weights_of_none_fails
+    on failure as why:
+        claim why == "StatsBadValue" as weights_of_none_is_named
+
+    attempt:
+        broken = Stats.weighted_average([1, 2], [1])
+        claim no as weights_of_another_count_fails
+    on failure as why:
+        claim why == "StatsBadValue" as weights_of_another_count_is_named

@@ -1,0 +1,106 @@
+## Purpose:
+##     Tests, written in BCC, for the Paths library: tidying, joining, the name,
+##     the parent, the extension, the stem, and changing an extension, with both
+##     separators, roots, drives, and ".." that climbs out of a relative path.
+##     Every expected text was worked out by hand from the rule the header
+##     states.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\paths.bcc
+##     build\paths-tests.exe`; `bcc verify` does that for every tests\*.bcc file
+##     and runs the result. Paths (runtime/library/paths.bcc) is pure, so the
+##     tests call it directly and need no setup.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     A name with only a leading dot (.gitignore) has no extension; a root
+##     cannot be climbed above;
+##     Paths.with_extension on a root is PathsNoName. Names that begin with
+##     several dots.
+##
+## Known limitations:
+##     Paths are Phrase and are not checked against the machine, so nothing here
+##     tests that a path exists or is valid on Windows.
+##
+## Examples:
+##     bcc.exe test tests\paths.bcc build\paths-tests.exe
+
+test "paths are tidied and joined":
+    claim (Paths.normalize("a\\b/../c/./d.txt") == "a/c/d.txt"
+            also Paths.normalize("") == "."
+            also Paths.normalize("a//b") == "a/b") as tidying
+
+    claim Paths.normalize("../x/../../y") == "../../y" as climbing_out_of_a_relative_path_is_kept
+
+    claim (Paths.normalize("/a/../..") == "/"
+            also Paths.normalize("C:\\Users\\..\\x") == "C:/x") as roots_cannot_be_climbed
+
+    claim (Paths.join("reports", "2026/nov.bccv") == "reports/2026/nov.bccv"
+            also Paths.join("a", "/b") == "/b") as joining
+
+    claim Paths.join("", "x/./y") == "x/y" also Paths.join(".", "a") == "a" as joining_with_nothing
+
+    claim (Paths.join_all(["a", "b", "../c"]) == "a/c"
+            also Paths.join_all([]) == ".") as joining_a_list
+
+    claim Paths.parts("a//b/./c") == ["a", "b", "c"] as pieces
+
+    claim (Paths.is_absolute("/a")
+            also Paths.is_absolute("C:/a")
+            also Paths.is_absolute("C:\\a")) as absolute
+
+    claim lacking Paths.is_absolute("a/b") also lacking Paths.is_absolute("C:a") as relative
+
+test "the name, the parent, and the extension of a path":
+    claim (Paths.name("a/b/c.txt") == "c.txt"
+            also Paths.name("/") == ""
+            also Paths.name("a/..") == ""
+            also Paths.name("..") == "") as names
+
+    claim (Paths.parent("a/b/c.txt") == "a/b"
+            also Paths.parent("a") == "."
+            also Paths.parent("/a") == "/") as parents
+
+    claim (Paths.parent("C:/x") == "C:/"
+            also Paths.parent("/") == "/"
+            also Paths.parent("..") == "../..") as parents_of_roots_and_climbs
+
+    claim (Paths.extension("data/archive.tar.gz") == ".gz"
+            also Paths.extension("noext") == ""
+            also Paths.extension("a.b/c") == "") as extensions
+
+    claim (Paths.extension(".gitignore") == ""
+            also Paths.extension("x.") == ".") as a_leading_dot_is_not_an_extension
+
+    claim (Paths.stem("data/archive.tar.gz") == "archive.tar"
+            also Paths.stem(".gitignore") == ".gitignore"
+            also Paths.stem("noext") == "noext") as stems
+
+    claim (Paths.with_extension("notes/todo", "bccdoc") == "notes/todo.bccdoc"
+            also Paths.with_extension("a/b.txt", ".bccv") == "a/b.bccv") as changing_the_extension
+
+    claim (Paths.with_extension("a/b.txt", "") == "a/b"
+            also Paths.with_extension("/x.y", "z") == "/x.z") as removing_it_and_rooted_paths
+
+    attempt:
+        broken = Paths.with_extension("/", "x")
+        claim no as a_root_has_no_extension_to_change
+    on failure as why:
+        claim why == "PathsNoName" as the_failure_is_named
+
+test "the dots a name begins with are part of the name, however many there are":
+    claim (Paths.extension("..x") == ""
+            also Paths.stem("..x") == "..x"
+            also Paths.extension("...a") == ""
+            also Paths.stem("...a") == "...a"
+            also Paths.extension("x/..y") == ""
+            also Paths.stem("x/..y") == "..y") as leading_dots_start_no_extension
+
+    claim (Paths.extension("a..b") == ".b"
+            also Paths.stem("a..b") == "a."
+            also Paths.extension("..a.b") == ".b"
+            also Paths.stem("..a.b") == "..a"
+            also Paths.extension("a...b") == ".b"
+            also Paths.stem("a...b") == "a..") as and_the_last_dot_after_a_letter_still_does

@@ -1,0 +1,717 @@
+## Purpose:
+##     `bcc verify`: the BCC-native check that the toolchain is sound, with no
+##     other language involved. It rebuilds the compiler with the running
+##     compiler, rebuilds it again with that result and requires identical
+##     bytes, runs the BCC tests (every tests\*.bcc file), compiles and runs
+##     every parity program comparing what each prints with its recorded
+##     expectation, runs every recorded command line (tests\commands) comparing
+##     its output and exit code, and checks that the rings hold (`bcc rings
+##     verify` with the stage 2 just built: the ring tables, the gates, and the
+##     sectors keep their rules), checks that BCC's evidence can be written and
+##     then verified (`bcc evidence` and `bcc evidence verify` with the stage 2
+##     just built: the check of what the files are), checks that the ledger of
+##     everything BCC has done, this verify included, is whole (`bcc ledger`
+##     with that stage 2: every line follows the one before it), checks BCC
+##     Studio (tools/studio.bcc: `bcc check` with that stage 2, so the program
+##     that BCC runs from a .bcc file is read by the compiler that has just been
+##     built; no executable of it is written, and it is not started, since
+##     starting Studio needs a window; tests/studio.bcc starts Studio without a
+##     window), checks every program put in programs/ (its run.bcc compiles, and
+##     its tests.bcc is built and run, Verify.programs; BCC ships none), runs
+##     every example of the documents in docs/ and compares what it prints with
+##     the prints rows after it (Verify.document_examples, Bccdoc.examples),
+##     builds examples\values.bcc twice in fresh processes, requiring identical
+##     bytes (the same check `bcc reproducible FILE` makes of any program,
+##     Verify.reproduce). It prints one line per step and a final VERIFY
+##     verdict. `bcc record` is the other side of the parity step: it builds and
+##     runs a program and keeps what it printed as the program's .expected file,
+##     the one thing the parity step compares with. Every step is also kept as
+##     it is decided (build/verify-steps.txt), and at the end verify writes
+##     build/verify-report.bccdoc (Verify.report): one document of the document
+##     format that says what came of the run in its first paragraph, then each
+##     step that failed and each claim of a test program that failed, each test
+##     program with its count of claims, and every step in order, so the whole
+##     of a verify is read in one place and laid out and coloured like every
+##     other document.
+##
+## Communication / relationships:
+##     Called by cli.bcc for `bcc verify`, `bcc reproducible`, and `bcc record`.
+##     Uses no other BCC module: it runs bcc itself as separate processes
+##     (Runtime.run_command, Runtime.module_path from runtime/process.bcc) so
+##     that each build starts with a fresh heap, reads files with
+##     runtime/storage.bcc, and makes and clears its build folder with
+##     Runtime.make_parents and Runtime.remove_tree (like every tool, it reaches
+##     the machine only through the runtime; tests/structure.bcc checks that).
+##     The parity programs are the `.bcc` files in tests/programs and examples
+##     that have a sibling `.expected` file (the standard output the program
+##     must print, including the RESULT line) and optionally a `.input` file
+##     (its standard input). Command tests are tests/commands/NAME.args (the
+##     arguments after `bcc`), NAME.expected (standard output), and NAME.exit
+##     (the exit code). Everything is written under build/. The rings step runs
+##     `bcc rings verify` with the stage 2 just built (output in
+##     build/rings.out).
+##
+## Settings / parameters:
+##     Verify.run(folder) takes the runtime folder (default "runtime") and
+##     returns the process exit code: 0 when every step passed, 1 otherwise.
+##     Verify.reproducible(source, folder) is `bcc reproducible`: it prints each
+##     build's SHA-256, size, and path (build/reproducible-1.exe and -2.exe),
+##     then REPRODUCIBLE and exit 0, or NOT REPRODUCIBLE or BUILD FAILED and
+##     exit 1. Verify.recorded(path, folder) is `bcc record`: a .bcc file is
+##     recorded, or every .bcc file of a folder that has no .expected;
+##     Verify.record(source, folder, builder) does one file and
+##     Verify.expected_name(source) is the name of its .expected file ("" for a
+##     path that is not a .bcc file). A recorded line is RECORDED NAME (N bytes,
+##     exit CODE); a file that is not recorded is RECORD REFUSED or RECORD
+##     FAILED with the reason; a folder ends with RECORD N recorded, M kept, K
+##     failed. Verify.report_text(steps, tests, builder) -> the report: steps
+##     are the PASS or FAIL lines of Verify.steps_file, tests {"source", "line",
+##     "failed"} for each test program (Verify.test_summary reads its TESTS and
+##     FAIL lines from build/NAME-tests.out).
+##
+## Edge cases:
+##     verify sets the environment variable BCC_COMPILER to the running
+##     compiler's path before it runs the tests, and the tests that start a
+##     program they have to compile read it through tests/support/fixture.bcc.
+##     "seed is current" compares the running executable with a fresh build of
+##     the sources: after editing the compiler, verify fails that step and
+##     prints a line that names `bcc reseal`, which makes the compiler of the
+##     tree the seed, and then it passes.
+##     reproduce compares two builds by the same compiler on the same machine;
+##     it does not show that another copy of the compiler or another machine
+##     gives the same bytes (the stage 2 and stage 3 comparison and the seed
+##     hash cover the compiler itself). Programs are run with their standard
+##     input, output, and error redirected to files (build/parity.err keeps the
+##     evidence lines), so the comparison of standard output is byte for byte;
+##     carriage returns are not normalised. A recorded command whose NAME.exit
+##     holds anything but a number (empty, text, a comment) is a failed step
+##     (Verify.exit_code is -1), and one whose NAME.args cannot be read is a
+##     failed step too, and neither stops `bcc verify` with a runtime error
+##     (to_whole of text, or a read of a file that is not there), which would
+##     hide every step after it. `bcc record` refuses an .expected file that
+##     would be written into the reserved folders (a .bcc- folder, or a short
+##     8.3 name that may be one) before anything is built or run.
+##
+## Known limitations:
+##     Runs from the BCC folder. A program that never ends blocks verify (no
+##     time limit).
+##     `bcc record` keeps what the compiler that is running makes the program
+##     print, so the expectation is a baseline of that behaviour and not an
+##     independent proof that it is right:
+##     a fault of the compiler at the time is recorded with it, and an .expected
+##     file that is wrong has to be deleted by hand and recorded again. It
+##     records the standard output only (not the exit code or standard error),
+##     and a program that never ends blocks it, as it blocks verify.
+##
+## Examples:
+##     seed\bcc.exe verify
+##     seed\bcc.exe record tests\programs
+
+raw mode
+needs "../version.bcc"
+
+library Verify:
+    job exists(path: Phrase):
+        give Runtime.attributes(path) >= 0
+
+    job same_file(left: Phrase, right: Phrase):
+        first_file = Runtime.read_file(left)
+        second = Runtime.read_file(right)
+        give first_file != -1 also second != -1 also Runtime.text_equal(first_file, second) == 1
+
+    job steps_file():
+        # where each step is kept as it is decided, for the report at the end
+        give "build/verify-steps.txt"
+
+    job report_file():
+        give "build/verify-report.bccdoc"
+
+    job step(label: Phrase, ok: Truth):
+        # prints PASS or FAIL for one step, keeps it for the report
+        # (Verify.steps_file), and returns the number of failures it adds (0 or
+        # 1)
+        verdict = "FAIL"
+
+        provided ok:
+            verdict = "PASS"
+
+        call Runtime.put_line(verdict + " " + label) as ignored
+        kept = ""
+        found = Runtime.read_file(Verify.steps_file())
+
+        provided found != -1:
+            kept = Memory.text(found)
+
+        call Runtime.save_text(Verify.steps_file(), kept + verdict + " " + label + "\n") as written
+
+        provided ok:
+            give 0
+
+        give 1
+
+    job test_summary(output: Phrase):
+        # what a test program printed, as {"line": its TESTS line without the
+        # word, or why there is none, "failed": its FAIL lines}
+        found = Runtime.read_file(output)
+
+        provided found == -1:
+            give {"line": "not run (it did not build, or verify stopped before it)", "failed": []}
+
+        line = "stopped before it printed its result (a crash, not a failed claim: see the .err file beside it)"
+        failed = []
+
+        walk row through by_lines(Memory.text(found)):
+            provided begins_with(row, "TESTS "):
+                line = excerpt(row, 6, measure(row))
+            otherwise provided begins_with(row, "FAIL "):
+                add excerpt(row, 5, measure(row)) to failed
+
+        give {"line": line, "failed": failed}
+
+    job report_text(steps: Series, tests: Series, builder: Phrase):
+        # the report of one verify as a document: what came of it in one
+        # paragraph, every step that failed and every claim of a test that
+        # failed, each test program with its count, and every step in order.
+        # `steps` are the lines of Verify.steps_file, `tests` {"source", "line",
+        # "failed"} for each test program
+        failed = []
+
+        walk line through steps:
+            provided begins_with(line, "FAIL "):
+                add excerpt(line, 5, measure(line)) to failed
+
+        total = to_phrase(measure(steps))
+        summary = "VERIFY OK: all " + total + " steps passed"
+
+        provided measure(failed) > 0:
+            summary = "VERIFY FAILED: " + to_phrase(measure(failed)) + " of " + total + " steps failed"
+
+        rows = ["title BCC verify",
+                "note " + summary + ", with the compiler " + builder + " of version " + Version.current() + ". Each step is one thing bcc verify proves; a test program's own output is build/NAME-tests.out."]
+
+        provided measure(failed) > 0:
+            add "part What failed" to rows
+
+            walk label through failed:
+                add "item " + label to rows
+
+            walk program through tests:
+                walk claim through program.failed:
+                    add "item " + program.source + " :: " + claim to rows
+
+        add "part Tests" to rows
+
+        walk program through tests:
+            add "row " + program.source + " | " + program.line to rows
+
+        add "part Steps" to rows
+
+        walk line through steps:
+            gap = place_of(line, " ")
+
+            provided gap > 0:
+                add "row " + excerpt(line, 0, gap) + " | " + excerpt(line, gap + 1,
+                        measure(line)) to rows
+
+        give Bccdoc.canonical(stitch(rows, "\n") + "\n")
+
+    job report(builder: Phrase):
+        # writes build/verify-report.bccdoc from the steps kept and the output
+        # of every test program, so one document says what a verify proved and
+        # what it did not
+        steps = []
+        found = Runtime.read_file(Verify.steps_file())
+
+        provided found != -1:
+            walk line through by_lines(Memory.text(found)):
+                provided line != "":
+                    add line to steps
+
+        tests = []
+
+        walk name through in_order(Runtime.folder_names("tests")):
+            provided finishes_with(name, ".bcc"):
+                base = excerpt(name, 0, measure(name) - 4)
+                call Verify.test_summary("build/" + base + "-tests.out") as summary
+                add card_set(summary, "source", "tests/" + name) to tests
+
+        text = Verify.report_text(steps, tests, builder)
+        call Runtime.save_text(Verify.report_file(), text) as written
+        call Runtime.put_line("REPORT " + Verify.report_file()) as said
+        give 0
+
+    job build_tool(source: Phrase, output: Phrase, folder: Phrase, builder: Phrase, mode: Phrase):
+        # runs `builder [mode] source output folder`; returns the exit code
+        line = Runtime.quote_argument(builder) + " " + mode + " " + Runtime.quote_argument(source) + " " + Runtime.quote_argument(output) + " " + Runtime.quote_argument(folder)
+        give Runtime.run_command(line, "", "", "")
+
+    job reproduce(source: Phrase, folder: Phrase, builder: Phrase):
+        # builds `source` twice with `builder`, each build in a fresh process
+        # (so no heap is shared between them), and compares the bytes: {"same",
+        # "rows"}, where rows are the lines `bcc reproducible` prints (each
+        # build's SHA-256, size, and path, then REPRODUCIBLE or NOT
+        # REPRODUCIBLE). A build that fails ends it at once with the one row
+        # "BUILD FAILED SOURCE".
+        outputs = ["build/reproducible-1.exe", "build/reproducible-2.exe"]
+        call Runtime.make_parents(outputs[0]) as made
+        rows = []
+
+        walk output through outputs:
+            call Runtime.remove_tree(output) as cleared
+            call Verify.build_tool(source, output, folder, builder, "build") as code
+            found = Runtime.read_file(output)
+
+            provided code != 0 alternatively found == -1:
+                give {"same": no, "rows": ["BUILD FAILED " + source]}
+
+            add output + " sealed " + Runtime.sha256_of(Memory.text(found)) + " size " + to_phrase(Memory.read(found)) + " by " + source to rows
+
+        call Verify.same_file(outputs[0], outputs[1]) as same
+
+        provided same:
+            add "REPRODUCIBLE " + source to rows
+        otherwise:
+            add "NOT REPRODUCIBLE " + source to rows
+
+        give {"same": same, "rows": rows}
+
+    job reproducible(source: Phrase, folder: Phrase):
+        # `bcc reproducible SOURCE [RUNTIME_FOLDER]`: prints what
+        # Verify.reproduce found; exit 0 only when the two builds are identical
+        call Runtime.module_path() as builder
+        call Verify.reproduce(source, folder, builder) as repeated
+
+        walk row through repeated.rows:
+            call Runtime.put_line(row) as ignored
+
+        provided repeated.same:
+            give 0
+
+        give 1
+
+    job expected_name(source: Phrase):
+        # the file that holds what a program must print: the program's path with
+        # .expected in place of .bcc; "" for a path that is not a .bcc file
+        provided lacking finishes_with(source, ".bcc"):
+            give ""
+
+        give excerpt(source, 0, measure(source) - 4) + ".expected"
+
+    job input_of(base: Phrase):
+        # what a parity program reads as its standard input: BASE.input when
+        # there is one, and otherwise NUL, the empty input Windows keeps for
+        # every program. It was the console, so a program that asks
+        # (tests/programs/ask.bcc) without its .input file waited on the
+        # keyboard and `bcc record` and `bcc verify` sat there with nothing on
+        # the screen
+        call Verify.exists(base + ".input") as present
+
+        provided present:
+            give base + ".input"
+
+        give "NUL"
+
+    job record(source: Phrase, folder: Phrase, builder: Phrase):
+        # `bcc record SOURCE.bcc`: builds the program, runs it (with SOURCE's
+        # .input file as its standard input when there is one), and keeps what
+        # it printed as SOURCE's .expected file, which `bcc verify` then
+        # compares every run with. One line says what was done; 0 when the file
+        # was written, 1 when it was refused (a file that is not a .bcc file, or
+        # an .expected file that is already there, which is never replaced) or
+        # the program could not be built or run
+        expected = Verify.expected_name(source)
+
+        provided expected == "":
+            call Runtime.put_line("RECORD REFUSED " + source + ": a program is a .bcc file") as told
+            give 1
+
+        # nothing is written into the reserved folders, which only BCC's own
+        # records are written to; asked before anything is built or run
+        provided Runtime.reserved_named(expected) != "":
+            call Runtime.put_line("RECORD REFUSED " + expected + ": " + Runtime.reserved_named(expected)) as told_trail
+            give 1
+
+        call Verify.exists(expected) as there
+
+        provided there:
+            call Runtime.put_line("RECORD REFUSED " + expected + " exists: delete it to record again") as told
+            give 1
+
+        call Verify.build_tool(source, "build/record.exe", folder, builder, "build") as built
+
+        provided built != 0:
+            call Runtime.put_line("RECORD FAILED " + source + ": it did not build") as told
+            give 1
+
+        base = excerpt(expected, 0, measure(expected) - 9)
+        call Verify.input_of(base) as input
+
+        call Runtime.run_command(Runtime.quote_argument("build/record.exe"), input,
+                "build/record.out", "build/record.err") as code
+
+        call Runtime.read_file("build/record.out") as printed
+
+        provided code < 0 alternatively printed == -1:
+            call Runtime.put_line("RECORD FAILED " + source + ": it could not be run") as told
+            give 1
+
+        call Runtime.save_text(expected, Memory.text(printed)) as written
+
+        provided written != 1:
+            call Runtime.put_line("RECORD FAILED " + expected + " could not be written") as told
+            give 1
+
+        call Runtime.put_line("RECORDED " + expected + " (" + to_phrase(Memory.read(printed)) + " bytes, exit " + to_phrase(code) + ")") as told
+        give 0
+
+    job recorded(path: Phrase, folder: Phrase):
+        # `bcc record PATH [RUNTIME_FOLDER]`: PATH is one .bcc program, which is
+        # recorded and refused when it already has an expectation, or a folder,
+        # whose every .bcc file that has no .expected yet is recorded (the
+        # others are left as they are and counted); 0 when none failed
+        call Runtime.module_path() as builder
+        call Runtime.is_folder(path) as is_folder
+
+        provided lacking is_folder:
+            call Verify.record(path, folder, builder) as code
+            give code
+
+        recorded = 0
+        kept = 0
+        failed = 0
+
+        walk name through Runtime.folder_names(path):
+            provided finishes_with(name, ".bcc"):
+                call Verify.exists(path + "/" + excerpt(name, 0,
+                        measure(name) - 4) + ".expected") as there
+
+                provided there:
+                    kept = kept + 1
+                otherwise:
+                    call Verify.record(path + "/" + name, folder, builder) as code
+
+                    provided code == 0:
+                        recorded = recorded + 1
+                    otherwise:
+                        failed = failed + 1
+
+        call Runtime.put_line("RECORD " + to_phrase(recorded) + " recorded, " + to_phrase(kept) + " kept, " + to_phrase(failed) + " failed") as told
+
+        provided failed > 0:
+            give 1
+
+        give 0
+
+    job parity(source: Phrase, base: Phrase, folder: Phrase, builder: Phrase):
+        # compiles `source`, runs it with `base`.input (when present) as input,
+        # and compares its output with `base`.expected; returns 0 when they
+        # match
+        call Verify.build_tool(source, "build/parity.exe", folder, builder, "build") as built
+
+        provided built != 0:
+            give 1
+
+        call Verify.input_of(base) as input
+
+        call Runtime.run_command(Runtime.quote_argument("build/parity.exe"), input,
+                "build/parity.out", "build/parity.err") as code
+
+        call Verify.same_file("build/parity.out", base + ".expected") as same
+
+        provided code < 0 alternatively lacking same:
+            give 1
+
+        give 0
+
+    job test_files(folder: Phrase, builder: Phrase, failures: Whole):
+        # every tests/*.bcc is built into a test executable (`bcc test`) and
+        # run; it must exit 0
+        walk name through Runtime.folder_names("tests"):
+            provided finishes_with(name, ".bcc"):
+                base = excerpt(name, 0, measure(name) - 4)
+
+                call Verify.build_tool("tests/" + name, "build/" + base + "-tests.exe",
+                        folder,
+                        builder, "test") as built
+
+                call Verify.step("build tests/" + name, built == 0) as added
+                failures = failures + added
+
+                provided built == 0:
+                    call Runtime.run_command(Runtime.quote_argument("build/" + base + "-tests.exe"),
+                            "", "build/" + base + "-tests.out",
+                            "build/" + base + "-tests.err") as code
+
+                    call Verify.step("run tests/" + name + " (exit " + to_phrase(code) + ", results in build/" + base + "-tests.out)",
+                            code == 0) as added
+
+                    failures = failures + added
+
+        give failures
+
+    job approved(folder: Phrase, builder: Phrase, failures: Whole):
+        # the programs in programs/, each a folder: its run.bcc must compile
+        # with the stage 2 just built, and its tests.bcc is built and run under
+        # the name program-NAME, so a program that is put there is checked as
+        # soon as it is there. BCC ships none, and a folder with none checks
+        # nothing
+        walk name through Runtime.folder_names("programs"):
+            home = "programs/" + name
+            call Verify.exists(home + "/run.bcc") as present
+
+            provided present:
+                call Verify.checked(home + "/run.bcc", folder, "build/stage2.exe") as checked_code
+
+                call Verify.step(home + "/run.bcc compiles (bcc check with the stage 2 just built)",
+                        checked_code == 0) as added
+
+                failures = failures + added
+
+            call Verify.exists(home + "/tests.bcc") as tested
+
+            provided tested:
+                base = "program-" + name
+
+                call Verify.build_tool(home + "/tests.bcc", "build/" + base + "-tests.exe", folder,
+                        builder, "test") as built
+
+                call Verify.step("build " + home + "/tests.bcc", built == 0) as built_added
+                failures = failures + built_added
+
+                provided built == 0:
+                    call Runtime.run_command(Runtime.quote_argument("build/" + base + "-tests.exe"),
+                            "",
+                            "build/" + base + "-tests.out", "build/" + base + "-tests.err") as code
+
+                    call Verify.step("run " + home + "/tests.bcc (exit " + to_phrase(code) + ", results in build/" + base + "-tests.out)",
+                            code == 0) as ran_added
+
+                    failures = failures + ran_added
+
+        give failures
+
+    job document_examples(folder: Phrase, builder: Phrase, failures: Whole):
+        # every example of every document in docs/ (Bccdoc.examples) is written
+        # to build/doc-examples/NAME-LINE.bcc, built, and run; its output must
+        # be the lines of the prints rows after it, or, with none, it must end
+        # with exit code 0. So a document's examples cannot go out of date
+        walk name through Runtime.folder_names("docs"):
+            provided finishes_with(name, ".bccdoc"):
+                call Runtime.read_file("docs/" + name) as found
+
+                provided found != -1:
+                    stem = excerpt(name, 0, measure(name) - 7)
+
+                    walk example through Bccdoc.examples(Memory.text(found)):
+                        base = "build/doc-examples/" + stem + "-" + to_phrase(example.line)
+                        call Runtime.make_parents(base + ".bcc") as made
+                        call Runtime.save_text(base + ".bcc", example.program) as written
+
+                        call Verify.build_tool(base + ".bcc", base + ".exe", folder, builder,
+                                "build") as built
+
+                        ok = built == 0
+
+                        provided ok:
+                            call Runtime.run_command(Runtime.quote_argument(base + ".exe"), "",
+                                    base + ".out", base + ".err") as code
+
+                            ok = code == 0
+
+                            provided ok also example.checked:
+                                call Runtime.save_text(base + ".expected", example.printed) as kept
+                                call Verify.same_file(base + ".out", base + ".expected") as same
+                                ok = same
+
+                        call Verify.step("docs/" + name + " line " + to_phrase(example.line) + ": the example runs and prints what the document says (" + base + ".out)",
+                                ok) as added
+
+                        failures = failures + added
+
+        give failures
+
+    job programs(folder: Phrase, builder: Phrase, failures: Whole):
+        walk place through ["tests/programs", "examples"]:
+            walk name through Runtime.folder_names(place):
+                provided finishes_with(name, ".expected"):
+                    base = place + "/" + excerpt(name, 0, measure(name) - 9)
+                    call Verify.parity(base + ".bcc", base, folder, builder) as outcome
+                    call Verify.step("parity " + base + ".bcc", outcome == 0) as added
+                    failures = failures + added
+
+        give failures
+
+    job exit_code(text: Phrase):
+        # the exit code a NAME.exit file holds: its digits (white space at the
+        # ends is ignored), or -1 when it holds anything else, is empty, or is
+        # longer than 9 digits. A hand-written file that is not a number is a
+        # failed step, and does not stop `bcc verify` with a runtime error
+        typed = clear_edges(text)
+
+        provided typed == "" alternatively measure(typed) > 9:
+            give -1
+
+        walk character through typed:
+            provided lacking (character among "0123456789"):
+                give -1
+
+        give to_whole(typed)
+
+    job commands(builder: Phrase, failures: Whole):
+        # every tests/commands/NAME.args is a command line (everything after
+        # `bcc`); running it must print exactly NAME.expected on standard output
+        # and exit with the number in NAME.exit
+        walk name through Runtime.folder_names("tests/commands"):
+            provided finishes_with(name, ".args"):
+                base = "tests/commands/" + excerpt(name, 0, measure(name) - 5)
+                call Runtime.read_file(base + ".args") as arguments
+
+                provided arguments == -1:
+                    call Verify.step("command " + excerpt(name, 0,
+                            measure(name) - 5) + " (its .args cannot be read)", no) as unread
+
+                    failures = failures + unread
+                    skip
+
+                line = Runtime.quote_argument(builder) + " " + clear_edges(Memory.text(arguments))
+
+                call Runtime.run_command(line, "", "build/command.out",
+                        "build/command.err") as code
+
+                call Verify.same_file("build/command.out", base + ".expected") as same
+                call Runtime.read_file(base + ".exit") as wanted
+                awaited = -1
+
+                provided wanted != -1:
+                    awaited = Verify.exit_code(Memory.text(wanted))
+
+                ok = same also awaited != -1 also code == awaited
+
+                call Verify.step("command " + excerpt(name, 0,
+                        measure(name) - 5) + " (exit " + to_phrase(code) + ")", ok) as added
+
+                failures = failures + added
+
+        give failures
+
+    job rings_hold(compiler: Phrase):
+        # `bcc rings verify` in a fresh process of `compiler` (the stage 2 just
+        # built): 0 when the ring tables keep their own rules
+        # (Rings.consistency:
+        # every library at a ring, every gate a gate of a library, every sector
+        # closed to ring 9). Its output is kept in build/rings.out, so a failure
+        # can be read after the step says FAIL
+        line = Runtime.quote_argument(compiler) + " rings verify"
+        give Runtime.run_command(line, "", "build/rings.out", "build/rings.err")
+
+    job checked(source: Phrase, folder: Phrase, compiler: Phrase):
+        # `bcc check SOURCE FOLDER` in a fresh process of `compiler`: 0 when the
+        # program (and every module and library it uses) type-checks. It writes
+        # no executable: BCC Studio is a .bcc file that bcc runs, and verify
+        # shows that the compiler that has just been built can read it. The
+        # output is kept in build/check.out and build/check.err
+        give Runtime.run_command(Runtime.quote_argument(compiler) + " check " + Runtime.quote_argument(source) + " " + Runtime.quote_argument(folder),
+                "", "build/check.out", "build/check.err")
+
+    job ledger_holds(compiler: Phrase):
+        # `bcc ledger` in a fresh process of `compiler` (the stage 2 just
+        # built): 0 when every line of every file of the ledger follows the one
+        # before it, the lines of this very verify among them. Its output is
+        # kept in build/ledger.out, so a failure can be read after the step says
+        # FAIL
+        line = Runtime.quote_argument(compiler) + " ledger"
+        give Runtime.run_command(line, "", "build/ledger.out", "build/ledger.err")
+
+    job evidence_round_trip(compiler: Phrase):
+        # `bcc evidence build/verify-evidence.bccdoc`, then `bcc evidence verify
+        # build/verify-evidence.bccdoc`, each in a fresh process of `compiler`
+        # (the stage 2 just built, which has the evidence check even when the
+        # running compiler does not yet): 0 when the evidence was written and
+        # nothing in the BCC folder differs from it. The outputs are kept in
+        # build/evidence-trail.out and build/evidence-check.out, so a failure
+        # can be read after the step says FAIL
+        written = Runtime.run_command(Runtime.quote_argument(compiler) + " evidence build/verify-evidence.bccdoc",
+                "", "build/evidence-trail.out", "build/evidence-trail.err")
+
+        provided written != 0:
+            give written
+
+        give Runtime.run_command(Runtime.quote_argument(compiler) + " evidence verify build/verify-evidence.bccdoc",
+                "", "build/evidence-check.out", "build/evidence-check.err")
+
+    job run(folder: Phrase):
+        call Runtime.module_path() as builder
+
+        # the tests that build a fixture read this (tests/support/fixture.bcc)
+        call Runtime.set_env("BCC_COMPILER", builder) as ignored
+        failures = 0
+        call Runtime.make_parents("build/stage2.exe") as made
+        call Runtime.remove_tree(Verify.steps_file()) as forgotten
+        call Runtime.put_line("VERIFY bcc " + builder) as ignored
+        call Verify.build_tool("cli.bcc", "build/stage2.exe", folder, builder, "build") as code
+        call Verify.step("rebuild the compiler (stage 2)", code == 0) as added
+        failures = failures + added
+
+        call Verify.build_tool("cli.bcc", "build/stage3.exe", folder, "build/stage2.exe",
+                "build") as code
+
+        call Verify.step("rebuild it with itself (stage 3)", code == 0) as added
+        failures = failures + added
+        call Verify.same_file("build/stage2.exe", "build/stage3.exe") as same
+        call Verify.step("stage 2 and stage 3 are the same bytes", same) as added
+        failures = failures + added
+        call Verify.same_file(builder, "build/stage2.exe") as current
+        call Verify.step("seed is current (the running compiler equals stage 2)", current) as added
+        failures = failures + added
+
+        provided lacking current:
+            call Runtime.put_line("    bcc reseal makes this tree's compiler the seed") as ignored
+
+        call Verify.test_files(folder, builder, failures) as failures
+        call Verify.programs(folder, builder, failures) as failures
+        call Verify.commands(builder, failures) as failures
+        call Verify.document_examples(folder, builder, failures) as failures
+        call Verify.rings_hold("build/stage2.exe") as ringed
+
+        call Verify.step("the rings hold (bcc rings verify with the stage 2 just built, results in build/rings.out)",
+                ringed == 0) as added
+
+        failures = failures + added
+        call Verify.evidence_round_trip("build/stage2.exe") as evidenced
+
+        call Verify.step("BCC's evidence is written and verifies (bcc evidence, bcc evidence verify, results in build/evidence-check.out)",
+                evidenced == 0) as added
+
+        failures = failures + added
+        call Verify.ledger_holds("build/stage2.exe") as recorded
+
+        call Verify.step("the ledger is whole (bcc ledger with the stage 2 just built, results in build/ledger.out)",
+                recorded == 0) as added
+
+        failures = failures + added
+        call Verify.checked("tools/studio.bcc", folder, "build/stage2.exe") as studio_checked
+
+        call Verify.step("BCC Studio compiles (bcc check tools/studio.bcc with the stage 2 just built; no executable is written)",
+                studio_checked == 0) as added
+
+        failures = failures + added
+        call Verify.approved(folder, builder, failures) as failures
+        call Verify.reproduce("examples/values.bcc", folder, builder) as repeated
+
+        call Verify.step("a program builds to the same bytes twice (bcc reproducible)",
+                repeated.same) as added
+
+        failures = failures + added
+
+        provided lacking repeated.same:
+            walk row through repeated.rows:
+                call Runtime.put_line("    " + row) as ignored
+
+        call Verify.report(builder) as reported
+
+        provided failures == 0:
+            call Runtime.put_line("VERIFY OK") as ignored
+            give 0
+
+        call Runtime.put_line("VERIFY FAILED: " + to_phrase(failures) + " step(s)") as ignored
+        give 1

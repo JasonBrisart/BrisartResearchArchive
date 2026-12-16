@@ -1,0 +1,32 @@
+# Cards, absent, and Mixed values in a library block: compiled to a Windows
+# ARM64 executable.
+# Compile with: seed\bcc.exe examples\records.bcc build\records.exe
+
+library Library:
+    job start():
+        books = [{"title": "Dune", "year": 1965, "tags": ["sf"]},
+                {"title": "Emma", "year": 1815, "tags": []}]
+
+        add {"title": "Ubik", "year": 1969, "tags": ["sf", "classic"]} to books
+
+        walk book through books:
+            show Library.describe(book)
+
+        found = Library.find(books, "Emma")
+        show found
+        show Library.find(books, "Nope")
+        require measure(books) == 3 otherwise LostABook
+        give field_names(found)
+
+    job describe(book: Card):
+        label = book.title + " (" + to_phrase(book.year) + ")"
+
+        provided measure(book.tags) > 0:
+            label = label + ": " + stitch(book.tags, ", ")
+
+        give label
+
+    job find(books: Series<Card>, title: Phrase):
+        walk book through books:
+            provided book.title == title:
+                give book

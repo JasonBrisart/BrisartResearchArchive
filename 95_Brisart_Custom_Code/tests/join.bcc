@@ -1,0 +1,117 @@
+## Purpose:
+##     Tests, written in BCC, for joining and replacing text (`stitch`,
+##     `substitute`): that the result is right for no item, one item, empty
+##     items, and numbers, and that the memory a join takes is about the size of
+##     its result and not the square of it. The second is the reason the file
+##     exists: adding each item to a growing result would copy everything built
+##     so far at every step, so joining the 8,000 lines of a 600 KB file would
+##     copy 5 GB, and since compiled BCC never gives memory back, BCC Studio
+##     would take ten seconds to open the file; nothing else measures it.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\join.bcc
+##     build\join-tests.exe`; `bcc verify` does that for every tests\*.bcc file,
+##     from the BCC folder. It calls the helpers as a program does (stitch and
+##     substitute, which are Runtime.list_join in runtime/list.bcc and
+##     Runtime.helper_replace in runtime/helpers.bcc), and reads how much memory
+##     the runtime has handed out so far from the word at Memory.heap() + 16, as
+##     tests/gui_paint.bcc and tests/gui_input.bcc do. It is a raw-mode file
+##     because it reads memory.
+##
+## Settings / parameters:
+##     Join.spent(before) -> how many bytes the runtime has handed out since
+##     `before`, which is what Memory.read(Memory.heap() + 16) was then. The
+##     limits are in the claims: a join of 4,000 lines takes less than 3 times
+##     its result, and a replace of 4,000 matches less than 8 times the text (it
+##     is a split, a join, and the pieces between).
+##
+## Edge cases:
+##     The count is exact and the same on every run, so the test never depends
+##     on how fast a machine is. A join that copies as it did before takes about
+##     4,000 times its result (a gigabyte for the 4,000 lines here), which is
+##     far over the limit; the limits are loose enough that a different but
+##     still linear way of joining passes.
+##
+## Known limitations:
+##     Measures memory and not time, and only for Series of text and of Wholes.
+##     Text made by `+` in a loop is still copied at every step, as it must be,
+##     and is not tested here.
+##
+## Examples:
+##     bcc.exe test tests\join.bcc build\join-tests.exe
+
+raw mode
+
+library Join:
+    job spent(before: Whole):
+        give Memory.read(Memory.heap() + 16) - before
+
+    job lines(count: Whole):
+        found = []
+
+        walk number through counting(0, count):
+            add "line " + number + " of a paragraph that is about as long as a line of a document" to found
+
+        give found
+
+test "a join is right for no item, one, empty items, numbers, and a separator that is empty":
+    claim stitch([], ",") == "" also stitch([], "") == "" as nothing_joins_to_nothing
+    claim stitch(["a"], ",") == "a" also stitch(["a"], "") == "a" as one_item_has_no_separator
+
+    claim (stitch(["a", "b"], ", ") == "a, b"
+            also stitch(["a", "b", "c"], "") == "abc") as items_with_and_without_a_separator
+
+    claim (stitch(["", ""], "x") == "x"
+            also stitch(["", "a", ""], "-") == "-a-"
+            also stitch([""], "x") == "") as empty_items_still_have_their_separators
+
+    claim (stitch([1, 22, 333], "-") == "1-22-333"
+            also stitch([yes, no], " ") == "yes no") as numbers_and_truths_are_written_as_text_would
+
+    letter = Runtime.char_text(233)
+
+    claim (stitch([letter, letter], letter) == letter + letter + letter
+    ) as characters_of_more_than_one_byte_are_kept_whole
+
+    claim measure(stitch([letter, "ab"], "")) == 3 as and_counted_as_characters
+
+test "replacing text is right for no match, one, many, a match that is the whole text, and an empty text":
+    claim (substitute("abc", "x", "y") == "abc"
+            also substitute("", "x", "y") == "") as nothing_to_replace
+
+    claim (substitute("a-b-c", "-", "+") == "a+b+c"
+            also substitute("-", "-", "") == "") as one_or_many_matches
+
+    claim (substitute("aaa", "a", "bb") == "bbbbbb"
+            also substitute("abab", "ab", "") == "") as matches_next_to_each_other
+
+    claim substitute("x" + Runtime.char_text(13) + Runtime.char_text(10), Runtime.char_text(13),
+            "") == "x" + Runtime.char_text(10) as the_line_endings_studio_takes_away
+
+test "the memory a join takes is about the size of its result, and not the square of it":
+    pieces = Join.lines(4000)
+    before = Memory.read(Memory.heap() + 16)
+    joined = stitch(pieces, Runtime.char_text(10))
+    spent = Join.spent(before)
+    size = Runtime.byte_length(joined)
+    claim size > 200000 as the_result_is_a_document_of_some_hundreds_of_kilobytes
+    claim spent < 3 * size as a_join_of_four_thousand_lines_takes_less_than_three_times_its_result
+    claim spent >= size as and_at_least_the_result_itself_so_the_measure_is_reading_something
+    again = Memory.read(Memory.heap() + 16)
+    joined_twice = stitch(pieces, Runtime.char_text(10))
+    claim Join.spent(again) < 3 * size as and_a_second_join_takes_the_same_and_not_more
+    claim joined_twice == joined as and_the_same_text
+
+test "replacing many matches takes memory in proportion to the text, and not its square":
+    document = stitch(Join.lines(4000), Runtime.char_text(10))
+    before = Memory.read(Memory.heap() + 16)
+
+    windows = substitute(document, Runtime.char_text(10),
+            Runtime.char_text(13) + Runtime.char_text(10))
+
+    spent = Join.spent(before)
+    size = Runtime.byte_length(document)
+    claim Runtime.byte_length(windows) == size + 3999 as every_line_break_gained_a_carriage_return
+    claim spent < 8 * size as four_thousand_matches_take_less_than_eight_times_the_text
+    again = substitute(windows, Runtime.char_text(13), "")
+    claim again == document as and_taking_them_away_gives_the_text_back

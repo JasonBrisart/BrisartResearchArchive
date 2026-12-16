@@ -1,0 +1,308 @@
+## Purpose:
+##     Tests, written in BCC, for folder leases in the Files library
+##     (runtime/library/files.bcc): a lease is held until released, does not
+##     nest, hides its lock file from Files.list, is deleted on release, makes a
+##     second holder wait and then fail with StorageLeaseBusy, and can be taken
+##     as soon as the other holder lets go.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\files.bcc
+##     build\files-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file. It is a raw-mode test so it can stand in for another program: it
+##     opens FOLDER/.bcc-lease itself with Windows.create_file, with the same
+##     access, sharing, and flags Files.lease uses, which is exactly what a
+##     second program holding the lease looks like to Windows.
+##
+## Settings / parameters:
+##     Works in build/lease-test and build/lease-busy (created when missing).
+##     The busy case waits 300 ms.
+##
+## Edge cases:
+##     Both folders are left behind, empty, for the next run; each test releases
+##     what it leased, so a rerun starts clean. The storage path rule
+##     (Runtime.path_problem): ordinary paths, names that only begin like a
+##     device, and every kind of path it refuses (a hidden audit folder reached
+##     by ./ or by case, a device, a stream, a trailing dot or space, a control
+##     character, a reserved character, a long, empty, absolute, or climbing
+##     path, a short 8.3 name, and com or lpt with a superscript digit). A path
+##     that is not a link is not one, a tree is still removed whole, and a file
+##     is written all or nothing (the old file stays whole, and no temporary
+##     file is left). The first NUL of a name, text cut at a NUL, and a file
+##     made only when nothing is there. Runtime.file_stamp of a missing file, a
+##     folder, and a wildcard is "", and the stamp of a file changes when it is
+##     written (the size is first in it). A plain file has one name, a missing
+##     file and a folder none (Runtime.link_count). A path into a folder of the
+##     reserved folder is refused at any depth and in any case
+##     (Runtime.reserved_named). A short 8.3 name, which may be an audit folder
+##     under another name, is refused there too, and a tilde that is not before
+##     a digit is not.
+##
+## Known limitations:
+##     The other holder is a handle in this process, not a second process;
+##     Windows applies sharing per open handle, so the result is the same, but
+##     process exit releasing a lease is not exercised here.
+##
+## Examples:
+##     bcc.exe test tests\files.bcc build\files-tests.exe
+
+raw mode
+
+test "a folder lease is held, does not nest, and is gone after release":
+    call Windows.create_directory(Runtime.c_text("build"), 0) as made_build
+    call Windows.create_directory(Runtime.c_text("build/lease-test"), 0) as made_folder
+    call Files.lease("build/lease-test", 0) as leased
+    claim leased == "build/lease-test" as lease_returns_the_folder
+    call Files.holds("build/lease-test") as holding
+    claim holding as this_program_holds_it
+    call Files.exists("build/lease-test/.bcc-lease") as lock_present
+    claim lock_present as the_lock_file_exists_while_held
+    call Files.list("build/lease-test") as names
+    claim names == [] as the_lock_file_is_not_listed
+
+    attempt:
+        call Files.lease("build/lease-test", 0) as again
+        claim no as a_second_lease_is_refused
+    on failure as why:
+        claim why == "StorageLeaseHeld" as leases_do_not_nest
+
+    call Files.release("build/lease-test") as released
+    claim released as release_answers_true
+    call Files.release("build/lease-test") as released_twice
+    claim lacking released_twice as a_second_release_answers_false
+    call Files.holds("build/lease-test") as still_holding
+    claim lacking still_holding as no_longer_held
+    call Files.exists("build/lease-test/.bcc-lease") as lock_left
+    claim lacking lock_left as the_lock_file_is_deleted_on_release
+
+test "another holder makes a lease wait, fail by name, and succeed once it lets go":
+    call Windows.create_directory(Runtime.c_text("build"), 0) as made_build
+    call Windows.create_directory(Runtime.c_text("build/lease-busy"), 0) as made_folder
+
+    # the other program: the lease file opened as Files.lease opens it
+    other = Windows.create_file(Runtime.c_text("build/lease-busy/.bcc-lease"), 1073807360, 0, 0, 4,
+            67108866, 0)
+
+    claim other != -1 as the_other_holder_has_it
+    call Windows.tick_count() as started
+
+    attempt:
+        call Files.lease("build/lease-busy", 300) as taken
+        claim no as the_lease_is_busy
+    on failure as why:
+        claim why == "StorageLeaseBusy" as busy_is_a_named_failure
+
+    call Windows.tick_count() as ended
+    claim ended - started >= 300 as it_waited_for_the_holder
+    call Windows.close(other) as closed
+    call Files.lease("build/lease-busy", 2000) as taken_after
+    claim taken_after == "build/lease-busy" as it_is_leased_once_the_holder_lets_go
+    call Files.release("build/lease-busy") as released
+    claim released as and_released
+
+library StoragePaths:
+    job refused(path: Phrase):
+        give Runtime.path_problem(path) != ""
+
+test "a storage path may not name a device, a stream, a hidden audit folder, or a name Windows would change":
+    nothing = Runtime.char_text(0)
+    escape = Runtime.char_text(27)
+
+    claim (Runtime.path_problem("a.txt") == ""
+            also Runtime.path_problem("dir/sub/a.bcc") == ""
+            also Runtime.path_problem("dir\\sub\\a.bcc") == ""
+            also Runtime.path_problem("./a.txt") == ""
+            also Runtime.path_problem("a//b") == ""
+            also Runtime.path_problem("sp ace/file name.txt") == ""
+            also Runtime.path_problem("a..b") == ""
+            also Runtime.path_problem(".hidden") == ""
+            also Runtime.path_problem("build/out.exe") == "") as ordinary_paths_are_allowed
+
+    claim (Runtime.path_problem("conx") == ""
+            also Runtime.path_problem("console.txt") == ""
+            also Runtime.path_problem("com10") == ""
+            also Runtime.path_problem("nulled") == ""
+            also Runtime.path_problem("x/.bcc-tmp") == ""
+            also Runtime.path_problem(copies("a", 240)) == ""
+    ) as names_that_only_begin_like_one_are_allowed
+
+    claim (StoragePaths.refused("./.bcc-ledger/x")
+            also StoragePaths.refused(".\\.bcc-ledger\\x")
+            also StoragePaths.refused("././.bcc-extra/c")
+            also StoragePaths.refused(".BCC-ledger/x")
+            also StoragePaths.refused(".Bcc-Extra/x")
+            also StoragePaths.refused(".bcc-lease")
+    ) as the_audit_folders_cannot_be_reached_by_a_dot_or_by_case
+
+    claim (StoragePaths.refused("con")
+            also StoragePaths.refused("CON")
+            also StoragePaths.refused("nul.txt")
+            also StoragePaths.refused("x/aux.bcc")
+            also StoragePaths.refused("COM1")
+            also StoragePaths.refused("lpt9.log")
+            also StoragePaths.refused("Conin$")
+            also StoragePaths.refused("con .txt")
+    ) as a_device_name_with_or_without_an_extension_is_refused
+
+    claim (StoragePaths.refused("a:b")
+            also StoragePaths.refused("a.txt::$DATA")
+            also StoragePaths.refused("C:x")
+            also StoragePaths.refused("x/y:stream")) as a_drive_or_an_alternate_stream_is_refused
+
+    claim (StoragePaths.refused("a.")
+            also StoragePaths.refused("a ")
+            also StoragePaths.refused("x/b./c")
+            also StoragePaths.refused("a...")) as a_name_that_ends_with_a_dot_or_a_space_is_refused
+
+    claim (StoragePaths.refused("a" + nothing + "b")
+            also StoragePaths.refused("a" + escape + "b")
+            also StoragePaths.refused("a" + Runtime.char_text(127) + "b")
+            also StoragePaths.refused("a\nb")
+            also StoragePaths.refused("a\tb")) as a_control_character_is_refused
+
+    claim (StoragePaths.refused("a*")
+            also StoragePaths.refused("a?")
+            also StoragePaths.refused("a<b")
+            also StoragePaths.refused("a>b")
+            also StoragePaths.refused("a|b")
+            also StoragePaths.refused("a\"b")
+    ) as a_character_windows_does_not_allow_in_a_name_is_refused
+
+    claim (StoragePaths.refused(copies("a", 241))
+            also StoragePaths.refused("")
+            also StoragePaths.refused(".")
+            also StoragePaths.refused("./")
+            also StoragePaths.refused("/")
+            also StoragePaths.refused("..")
+            also StoragePaths.refused("a/../b")
+            also StoragePaths.refused("/abs")
+            also StoragePaths.refused("\\\\host\\share")
+    ) as a_long_empty_absolute_or_climbing_path_is_refused
+
+    claim (StoragePaths.refused("BCC-LE~1/events.led")
+            also StoragePaths.refused("x/PROGRA~2")
+            also StoragePaths.refused("a~9.txt")
+            also Runtime.path_problem("a~b.txt") == ""
+            also Runtime.path_problem("a~") == ""
+    ) as a_short_8_3_name_is_refused_and_a_tilde_alone_is_not
+
+    claim (StoragePaths.refused("com" + Runtime.char_text(185))
+            also StoragePaths.refused("LPT" + Runtime.char_text(178) + ".txt")
+            also StoragePaths.refused("com" + Runtime.char_text(179))
+            also Runtime.path_problem("commit" + Runtime.char_text(185)) == ""
+    ) as com_and_lpt_with_a_superscript_digit_are_devices
+
+test "a path that is not a link is not one, and a tree is still removed whole":
+    call Runtime.remove_tree("build/linkless") as cleared
+    call Runtime.make_parents("build/linkless/deep/er/x.txt") as made
+    call Runtime.save_text("build/linkless/a.txt", "a") as wrote_a
+    call Runtime.save_text("build/linkless/deep/er/x.txt", "x") as wrote_x
+
+    claim (Runtime.is_link("build/linkless") == 0
+            also Runtime.is_link("build/linkless/a.txt") == 0
+            also Runtime.is_link("build/linkless/deep") == 0
+            also Runtime.is_link("build/linkless/nothing") == 0
+            also Runtime.is_link("") == 0
+            also Runtime.is_link("build/linkless/*") == 0
+            also Runtime.is_link("build/linkless/?.txt") == 0
+    ) as files_folders_and_missing_paths_are_not_links
+
+    call Runtime.remove_tree("build/linkless") as removed
+
+    claim (removed == 1
+            also Runtime.attributes("build/linkless") < 0
+    ) as a_tree_of_ordinary_folders_and_files_is_removed_whole
+
+test "a file is written all or nothing: the old one stays whole when the new one cannot be written":
+    call Runtime.remove_tree("build/atomic") as cleared
+    call Runtime.make_parents("build/atomic/f.txt") as made
+    claim Runtime.save_text("build/atomic/f.txt", "first") == 1 as a_new_file_is_written
+    claim Runtime.save_text("build/atomic/f.txt", "second, longer") == 1 as and_replaced
+    call Runtime.read_file("build/atomic/f.txt") as found
+    claim Memory.text(found) == "second, longer" as with_what_was_written
+    call Runtime.make_parents("build/atomic/folder/x.txt") as folder_made
+
+    claim (Runtime.save_text("build/atomic/folder", "no") == 0
+    ) as a_target_that_cannot_be_replaced_is_refused
+
+    claim Runtime.is_folder("build/atomic/folder") as and_is_left_as_it_was
+
+    claim (Runtime.attributes("build/atomic/folder.bcc-tmp") < 0
+    ) as and_no_temporary_file_is_left_behind
+
+    claim Runtime.attributes("build/atomic/f.txt.bcc-tmp") < 0 as nor_after_a_write_that_worked
+    call Runtime.read_file("build/atomic/f.txt") as unchanged
+
+    claim (Memory.text(unchanged) == "second, longer"
+    ) as and_a_failed_write_of_another_file_changes_nothing_here
+
+    call Runtime.remove_tree("build/atomic") as tidy
+
+test "a NUL in a name given to Windows is found, and a file that must be new is made only when nothing is there":
+    nothing = Runtime.char_text(0)
+
+    claim (Runtime.nul_at("plain") == 0 - 1
+            also Runtime.nul_at("") == 0 - 1
+            also Runtime.nul_at(nothing) == 0
+            also Runtime.nul_at("a" + nothing) == 1
+            also Runtime.nul_at("build/a" + nothing + "../../x") == 7
+            also Runtime.nul_at("a" + nothing + "b" + nothing) == 1) as the_first_nul_is_found
+
+    claim (Runtime.without_nul("title") == "title"
+            also Runtime.without_nul("") == ""
+            also Runtime.without_nul("ab" + nothing + "cd") == "ab"
+            also Runtime.without_nul(nothing + "x") == ""
+    ) as text_that_is_only_shown_is_cut_at_the_first_nul
+
+    call Runtime.remove_tree("build/new-file") as cleared
+    call Runtime.make_parents("build/new-file/k.key") as made
+    first = "first key"
+    second = "second key"
+
+    claim Runtime.write_new("build/new-file/k.key", Memory.address(first) + 8,
+            Memory.read(Memory.address(first))) == 1 as a_file_that_is_not_there_is_made
+
+    claim Runtime.write_new("build/new-file/k.key", Memory.address(second) + 8,
+            Memory.read(Memory.address(second))) == 0 as and_one_that_is_there_is_not_replaced
+
+    call Runtime.read_file("build/new-file/k.key") as held
+    claim Memory.text(held) == "first key" as it_still_holds_what_it_held
+    claim Runtime.attributes("build/new-file/k.key.bcc-tmp") < 0 as and_no_temporary_file_is_left
+    call Runtime.remove_tree("build/new-file") as tidy
+
+test "a file's stamp is its size and last-write time, and changes when the file is written":
+    call Runtime.remove_tree("build/stamp-test") as cleared
+    call Runtime.make_parents("build/stamp-test/a.txt") as made
+    claim Runtime.file_stamp("build/stamp-test/a.txt") == "" as a_file_that_is_not_there_has_none
+    claim Runtime.file_stamp("build/stamp-test") == "" as and_a_folder_has_none
+
+    claim (Runtime.file_stamp("") == ""
+            also Runtime.file_stamp("build/stamp-test/*") == ""
+    ) as and_nothing_or_a_wildcard_names_no_file
+
+    call Runtime.save_text("build/stamp-test/a.txt", "four") as written
+    first = Runtime.file_stamp("build/stamp-test/a.txt")
+    claim begins_with(first, "4.") as the_stamp_begins_with_the_size
+
+    claim (Runtime.file_stamp("build/stamp-test/a.txt") == first
+    ) as and_is_the_same_while_nothing_writes_it
+
+    call Runtime.save_text("build/stamp-test/a.txt", "eleven bytes") as rewritten
+    claim Runtime.file_stamp("build/stamp-test/a.txt") != first as writing_the_file_changes_it
+    claim begins_with(Runtime.file_stamp("build/stamp-test/a.txt"), "12.") as to_the_new_size
+    call Runtime.remove_tree("build/stamp-test") as tidy
+
+test "a file a command is told to write is never inside a reserved folder (a name that begins .bcc-)":
+    claim (Runtime.reserved_named("build/out.exe") == ""
+            also Runtime.reserved_named("C:/Users/ada/x.bccdoc") == ""
+            also Runtime.reserved_named("notes/a.bcc-tmp") == "") as an_ordinary_path_may_be_written
+
+    claim (Runtime.reserved_named(".bcc-more/more.led") != ""
+            also Runtime.reserved_named("C:\\Lab\\BCC\\.BCC-LEDGER\\events.led") != ""
+            also Runtime.reserved_named("x/.bcc-extra/y") != ""
+    ) as a_path_into_an_audit_folder_is_refused_at_any_depth_and_in_any_case
+
+    claim (Runtime.reserved_named("BCC-LE~1/events.led") != ""
+            also Runtime.reserved_named("C:/Lab/BCC/BCC-MO~2/more.led") != ""
+            also Runtime.reserved_named("build/a~b.exe") == ""
+            also Runtime.reserved_named("build/a~") == ""
+    ) as a_short_name_that_may_be_an_audit_folder_is_refused_and_a_tilde_alone_is_not

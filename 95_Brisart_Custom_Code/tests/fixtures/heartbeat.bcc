@@ -1,0 +1,43 @@
+## Purpose:
+##     A program written in BCC raw mode that never ends by itself, used by
+##     tests/studio.bcc to show that Stop in BCC Studio ends the program a Run
+##     started and not only the compiler that started it. Every tenth of a
+##     second it writes how many times it has done so to
+##     build/studio-heartbeat.txt, so a test can see whether it is still alive.
+##
+## Communication / relationships:
+##     Started by `bcc run tests/fixtures/heartbeat.bcc` from the Studio test,
+##     which presses Run and then Stop. It uses Runtime.save_text
+##     (runtime/storage.bcc) and Windows.sleep, so it is raw mode like the
+##     tools. Nothing imports it.
+##
+## Settings / parameters:
+##     None: no arguments, no input, and the file it writes is fixed.
+##
+## Edge cases:
+##     A reader can find the file empty or missing at the instant the program
+##     rewrites it, so the test treats that as no beats yet. The program never
+##     exits on its own; started by hand it runs until it is ended (Ctrl+C).
+##
+## Known limitations:
+##     The count is how many loops have run, not a time; a machine that is very
+##     busy makes the beats further apart, which only slows the test.
+##
+## Examples:
+##     bcc.exe run tests\fixtures\heartbeat.bcc
+
+raw mode
+
+library Heartbeat:
+    job start():
+        count = 0
+
+        during yes:
+            count = count + 1
+
+            call Runtime.save_text("build/studio-heartbeat.txt",
+                    to_phrase(count) + "\n") as written
+
+            call Windows.sleep(100) as slept
+
+        give 0

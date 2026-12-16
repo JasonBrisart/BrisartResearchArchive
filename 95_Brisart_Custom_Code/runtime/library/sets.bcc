@@ -1,0 +1,130 @@
+## Purpose:
+##     Sets of values, written in BCC: a set is a Series in which no value is
+##     there twice, so a program that wants the union, the common members, or
+##     what one group has and another lacks says it in one call and does not
+##     write the loops. It is BCC's answer to the set of other languages without
+##     a second kind of value: a set is a plain Series, it keeps the order in
+##     which its members were first seen, and it can be printed, compared,
+##     deposited, and walked like any other.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Sets job. Pure: no job here
+##     has an effect, so each can be used inside an expression, and none changes
+##     what it is given. It uses the helper without_repeats and the operators
+##     among and outside, so two members are the same when they are equal (1 and
+##     1.0 are the same member, [1, 2] and [1, 2] are the same).
+##     User programs may not define a library named Sets. tests/sets.bcc checks
+##     every job against the results of Python's set.
+##
+## Settings / parameters:
+##     Sets.members(items) -> the items with every repeat left out.
+##     Sets.union(left, right) -> every member of either, once.
+##     Sets.intersection(left, right) -> the members of left that are in right.
+##     Sets.difference(left, right) -> the members of left that are not in
+##     right. Sets.symmetric_difference(left, right) -> the members of exactly
+##     one of them (left's first, then right's). Sets.is_subset(left, right) ->
+##     whether every member of left is in right. Sets.is_superset(left, right)
+##     -> the same the other way. Sets.is_disjoint(left, right) -> whether they
+##     have no member in common. Sets.same_members(left, right) -> whether each
+##     has every member of the other, whatever the order and the repeats.
+##     Sets.with_member(items, value) and Sets.without_member(items, value) ->
+##     the set with the value added (when it was not there) or taken out.
+##
+## Edge cases:
+##     Every job accepts a Series with repeats and treats it as the set of its
+##     members, so Sets.union([1, 1], [2]) is [1, 2]. The empty Series is the
+##     empty set: it is a subset of every set and disjoint from every set.
+##     Order is the order of first appearance, left before right, because BCC's
+##     Series is ordered; a program that compares two sets compares them with
+##     Sets.same_members and not with ==.
+##     with_member walks the members and adds the value when none is equal to
+##     it, the way without_member and difference are written. Its first form
+##     added to the Series that without_repeats gave back and asked whether the
+##     value was outside it, and four claims of tests/sets.bcc failed on the
+##     first run of that form; why was not found, since nothing could be run,
+##     and the form that is here uses only what the claims that passed use.
+##
+## Known limitations:
+##     Membership is a scan, so each job takes time in proportion to the product
+##     of the two sizes: it is for the sets of a program and not for millions of
+##     members.
+##
+## Examples:
+##     Sets.union([3, 1], [1, 2])               -> [3, 1, 2]
+##     Sets.intersection([3, 1, 2], [2, 3, 9])  -> [3, 2]
+##     Sets.difference([3, 1, 2], [1])          -> [3, 2]
+##     Sets.same_members([1, 2, 2], [2, 1])     -> yes
+
+raw mode
+
+library Sets:
+    job members(items: Series):
+        give without_repeats(items)
+
+    job union(left: Series, right: Series):
+        give without_repeats(left + right)
+
+    job intersection(left: Series, right: Series):
+        found = []
+
+        walk item through without_repeats(left):
+            provided item among right:
+                add item to found
+
+        give found
+
+    job difference(left: Series, right: Series):
+        found = []
+
+        walk item through without_repeats(left):
+            provided item outside right:
+                add item to found
+
+        give found
+
+    job symmetric_difference(left: Series, right: Series):
+        give Sets.difference(left, right) + Sets.difference(right, left)
+
+    job is_subset(left: Series, right: Series):
+        walk item through left:
+            provided item outside right:
+                give no
+
+        give yes
+
+    job is_superset(left: Series, right: Series):
+        give Sets.is_subset(right, left)
+
+    job is_disjoint(left: Series, right: Series):
+        walk item through left:
+            provided item among right:
+                give no
+
+        give yes
+
+    job same_members(left: Series, right: Series):
+        give Sets.is_subset(left, right) also Sets.is_subset(right, left)
+
+    job with_member(items: Series, value):
+        found = []
+        present = no
+
+        walk item through without_repeats(items):
+            add item to found
+
+            provided item == value:
+                present = yes
+
+        provided lacking present:
+            add value to found
+
+        give found
+
+    job without_member(items: Series, value):
+        found = []
+
+        walk item through without_repeats(items):
+            provided item != value:
+                add item to found
+
+        give found

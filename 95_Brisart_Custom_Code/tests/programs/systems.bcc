@@ -1,0 +1,62 @@
+## Purpose:
+##     A parity program for tools/verify.bcc (`bcc verify`): Declared record
+##     types, parameters that may be absent or are Cards, together, index ...
+##     by, and find ... where (including an outer `item` that find must not
+##     change) in a library block.
+##
+## Communication / relationships:
+##     Compiled by bcc and run by `bcc verify`; its standard output must equal
+##     the sibling .expected file.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     The record type Point is checked when Geometry.size is called.
+##
+## Known limitations:
+##     Covers each form once; the helpers and statements are covered in depth by
+##     tests/*.bcc and the other programs here.
+##
+## Examples:
+##     seed\bcc.exe tests\programs\systems.bcc build\systems.exe
+
+record Point:
+    x: Whole
+    y: Whole
+
+library Geometry:
+    job start():
+        together:
+            call Geometry.size({"x": 3, "y": 4}) as first
+            call Geometry.size({"x": 6, "y": 8}) as second
+
+        show first + second
+
+        points = [{"x": 1, "y": 9, "name": "a"}, {"x": 5, "y": 2, "name": "b"},
+                {"x": 7, "y": 7, "name": "c"}]
+
+        lookup points by name as by_name
+        show by_name.b.y
+        filter points where item.x > 2 as right
+        show right
+        item = "kept"
+        filter points where item.y == 7 also item.x == 7 as diagonal
+        show item
+        show measure(diagonal)
+        show Geometry.label(absent)
+        show Geometry.label("x")
+        show Geometry.mapped({"a": 1})
+        give Geometry.size({"x": 2, "y": 3})
+
+    job size(point: Point):
+        give point.x * point.x + point.y * point.y
+
+    job label(value: Mixed):
+        provided value == absent:
+            give "none"
+
+        give "text " + value
+
+    job mapped(table: Card):
+        give field_names(table)

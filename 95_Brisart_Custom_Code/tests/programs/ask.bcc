@@ -1,0 +1,27 @@
+## Purpose:
+##     A parity program for tools/verify.bcc (`bcc verify`): ask reads lines
+##     from standard input; the test feeds "Ada\r\n35\n" so a Windows line break
+##     is dropped too.
+##
+## Communication / relationships:
+##     Compiled by bcc and run by `bcc verify`; its standard output must equal
+##     the sibling .expected file.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     The prompts go to standard output and are removed before comparing.
+##
+## Known limitations:
+##     Covers each form once; the helpers and statements are covered in depth by
+##     tests/*.bcc and the other programs here.
+##
+## Examples:
+##     seed\bcc.exe tests\programs\ask.bcc build\ask.exe
+
+job start():
+    ask "Name?" as name
+    ask "Age?" as age
+    show "Hello " + name + ", " + to_phrase(to_whole(age) + 1)
+    give measure(name)

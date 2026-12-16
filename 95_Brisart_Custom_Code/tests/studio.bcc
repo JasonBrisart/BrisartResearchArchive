@@ -1,0 +1,3824 @@
+## Purpose:
+##     Tests, written in BCC, for BCC Studio (tools/studio.bcc) as a whole: the
+##     command lines it starts, saving and opening a program, what each of
+##     Check, Run, and Build does and shows when run to the end without the
+##     window, what Studio remembers about what it is doing (the trail, and
+##     never what was typed), how a file given as a full path is resolved or
+##     refused, the lines it writes into its Output panel when it starts, a
+##     failure it can catch being written up and shown, what happens when the
+##     compiler is not known, and then the window itself, driven without a
+##     person through the toolkit's own event queue with the events a real key,
+##     click, and wheel produce: every control is there and has a name; opening
+##     a file shows it in the editor; typing, moving, undo, and the pointer
+##     change what the editor shows; Save writes the file and clears the changes
+##     (a file with tabs or \r\n keeps its line endings); New, Close, and
+##     Revert; finding and replacing; the project, open-file, and problem lists
+##     and what a click on each does; a compile error is marked in the editor
+##     and listed and a click on it goes there; Check, Run, and Test run
+##     alongside the window to their end and show their output; a Run gives the
+##     program its arguments and the input file it reads (the one beside it or
+##     the one named), and a missing input file stops it before it starts; Build
+##     says what it made; Stop ends a command, and ends the program a Run
+##     started; and unsaved edits survive a restart as recovery files. Export
+##     writes the program's own document beside it.
+##     A Save that left the recovery file is made again, up to three times, and
+##     says what the status line said each time.
+##     A message too long for the Output or Problems panel is several rows, the
+##     lines of what a command printed are kept as they were, and a click on any
+##     row of a long problem goes to that problem (Studio.show_output,
+##     Studio.show_lists, Studio.problem_at, tools/studio/readable.bcc).
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\studio.bcc
+##     build\studio-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file and sets BCC_COMPILER, which Studio reads to find the compiler
+##     (tests/support/fixture.bcc describes the protocol). The tests call
+##     Studio's jobs directly (the file is a program with its own entry,
+##     Studio.start, which a test never calls) and start the real compiler on
+##     files under build/. The window is built headless (BCC_GUI=headless). It
+##     is a raw-mode test because Studio is. The modules under tools/studio have
+##     tests of their own (tests/studio_document.bcc, studio_syntax.bcc,
+##     studio_problems.bcc, studio_search.bcc, studio_tasks.bcc), and the editor
+##     control has tests/gui_code.bcc.
+##
+## Settings / parameters:
+##     Writes files under build/ (studio-*.bcc, studio-ui/, studio-recovery/,
+##     studio-session.txt, studio-task.out) and leaves them there for
+##     inspection. Every test that needs the compiler records one passing check
+##     and does nothing when BCC_COMPILER is not set (the test run by hand). A
+##     command is run by ticking Studio (Studio.tick) with a short sleep between
+##     ticks, at most 600 ticks of 50 ms, so a command that never ends fails the
+##     test and does not hang it.
+##
+## Edge cases:
+##     The output the compiler writes is compared by what it contains (the
+##     verdict, the program's lines, the message), not whole, because it also
+##     holds the exit line. The "no compiler" tests unset BCC_COMPILER for the
+##     length of one action and put it back. A dirty file closed with the
+##     confirm dialog unanswered stays open, since the dialog's default answer
+##     is no. Studio.unify refuses a device, a stream, a name ending with a dot
+##     or a space, a control character, and a .bcc- folder in any case or behind
+##     ./. Two documents whose paths looked alike (a__b/c.bcc and a/b__c.bcc)
+##     never share a recovery file.
+##     The test of Save and the recovery file makes the Save again, up to three
+##     times in all, when the first left the recovery file, and says each time
+##     what the status line said (note): Save replaces the file with a new copy,
+##     and a file that a sync client or a virus scanner has open for a moment
+##     cannot be replaced at that moment, which Studio reports in its status
+##     line and answers by keeping the recovery file. 1.193.0's run failed this
+##     one claim, with nothing of Studio changed since a run that passed it.
+##     Studio itself does not repeat a Save that could not replace the file,
+##     because a tool cannot wait (only the runtime can, and a job of it that
+##     waits is not there yet), so a person who sees Cannot write ...
+##     in the status line saves again.
+##
+## Known limitations:
+##     The open window and a real mouse are not tested here:
+##     tests/gui_messages.bcc covers a real toolkit window, tests/gui_code.bcc
+##     the editor control, and tests/gui_input.bcc the rest of the toolkit's
+##     events. Format is not tested, because its result is the compiler's own
+##     layout (tests of `bcc fmt` are the compiler's). Stop is tested on a task
+##     with no process (Tasks.stop of a handle that never started) and, for a
+##     program, by the heartbeat fixture (tests/fixtures/heartbeat.bcc), which
+##     never ends by itself: its test asks the window to Stop it and then checks
+##     that the program no longer writes (the one place a timing is involved:
+##     800 milliseconds without a new beat; a machine that is stalled that long
+##     without the program running would pass it wrongly, never fail it).
+##
+## Examples:
+##     bcc.exe test tests\studio.bcc build\studio-tests.exe
+
+raw mode
+needs "../tools/studio.bcc"
+needs "../tools/crash.bcc"
+needs "../version.bcc"
+needs "../tools/studio/document.bcc"
+needs "../tools/studio/project.bcc"
+needs "../tools/format.bcc"
+needs "support/fixture.bcc"
+
+test "the command lines Studio starts are the compiler's own commands, quoted":
+    claim (Studio.command("bcc.exe", "check", "a.bcc") == "bcc.exe check a.bcc"
+    ) as check_has_no_quotes_when_none_are_needed
+
+    claim (Studio.command("bcc.exe", "run", "tests/hello.bcc") == "bcc.exe run tests/hello.bcc"
+    ) as run
+
+    claim Studio.command("bcc.exe", "fmt", "a.bcc") == "bcc.exe fmt a.bcc" as format_is_fmt
+
+    claim Studio.command("bcc.exe", "build",
+            "tests/hello.bcc") == "bcc.exe build tests/hello.bcc tests/hello.exe" as build_names_its_executable_beside_the_source
+
+    claim (Studio.command("bcc.exe", "build", "prog") == "bcc.exe build prog prog.exe"
+    ) as and_a_name_with_no_extension_gets_one
+
+    claim Studio.command("C:/Program Files/bcc.exe", "run",
+            "my program.bcc") == "\"C:/Program Files/bcc.exe\" run \"my program.bcc\"" as a_space_in_the_compiler_or_the_file_is_quoted
+
+    claim (finishes_with(Studio.template(),
+            "\n\njob start():\n    show \"Hello from BCC\"\n    give success\n")
+            also begins_with(Studio.template(), "# A first BCC program.")
+            also holds(Studio.template(), "F5 runs it")
+            also holds(Studio.template(), "F7 builds it")
+    ) as the_new_program_says_how_to_run_and_build_it
+
+    claim (holds(stitch(Studio.welcome().lines, "\n"), "press F5 to run it and F7 to build it")
+            also holds(stitch(Studio.welcome().lines, "\n"), "F4")
+    ) as and_the_empty_editor_says_a_new_file_is_a_program_already
+
+test "a program is saved to its file, with its folders, and opened again":
+    call Studio.save("build/studio-saved/inner/program.bcc", "job start():\n    give 1\n") as saved
+    claim saved as the_file_is_written_and_its_folders_made
+    call Studio.open("build/studio-saved/inner/program.bcc") as opened
+    claim opened.ok also opened.text == "job start():\n    give 1\n" as it_reads_back_exactly
+    call Studio.open("build/studio-saved/missing.bcc") as missing
+    claim lacking missing.ok also missing.text == "" as a_missing_file_is_not_an_error
+
+test "without the compiler every action says so and writes nothing":
+    call Runtime.env("BCC_COMPILER") as original
+    call Runtime.remove_tree("build/studio-none.bcc") as cleared_file
+    call Runtime.set_env("BCC_COMPILER", "") as unset
+    call Studio.act("run", "build/studio-none.bcc", "job start():\n    give 1\n") as result
+    call Runtime.set_env("BCC_COMPILER", original) as restored
+
+    claim (result.code == -1
+            also holds(result.text, "not known")) as it_says_the_compiler_is_not_known
+
+    call Files.exists("build/studio-none.bcc") as written
+    claim lacking written as and_nothing_was_saved
+
+test "Check reports the verdict of the compiler":
+    call Studio.compiler() as compiler
+
+    provided compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Studio.act("check", "build/studio-check.bcc", Studio.template()) as good
+        claim good.code == 0 as the_new_program_compiles
+
+        claim (holds(good.text, "OK build/studio-check.bcc")
+                also holds(good.text, "[exit 0]")) as and_the_verdict_and_exit_code_are_shown
+
+        call Studio.act("check", "build/studio-error.bcc",
+                "job start():\n    give missing + 1\n") as bad
+
+        claim bad.code == 1 as a_compile_error_is_exit_1
+        claim holds(bad.text, "unknown name missing") as and_the_message_is_shown
+
+test "Run builds the program, runs it, and shows what it printed":
+    call Studio.compiler() as compiler
+
+    provided compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Studio.act("run", "build/studio-run.bcc",
+                "job start():\n    show \"hello\"\n    give 7\n") as result
+
+        claim result.code == 0 as the_program_ran
+
+        claim (holds(result.text, "hello\nRESULT 7\n")
+                also holds(result.text, "[exit 0]")) as and_its_lines_are_shown
+
+test "Build writes the program's own executable, which runs by itself":
+    call Studio.compiler() as compiler
+
+    provided compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Runtime.remove_tree("build/studio-built.exe") as removed
+
+        call Studio.act("build", "build/studio-built.bcc",
+                "job start():\n    show \"hello\"\n    give 7\n") as result
+
+        claim result.code == 0 as the_build_succeeds
+        call Files.exists("build/studio-built.exe") as built
+        claim built as the_executable_is_beside_the_source
+
+        call Runtime.run_command("build/studio-built.exe", "", "build/studio-built.out",
+                "build/studio-built.err") as ran
+
+        claim ran == 0 as and_it_runs_without_the_compiler
+        call Fixture.read("build/studio-built.out") as printed
+        claim printed == "hello\nRESULT 7\n" as and_prints_what_the_source_says
+
+test "Build all builds every program under a folder, and says which file did not compile":
+    call Studio.compiler() as compiler
+
+    provided compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Runtime.remove_tree("build/studio-all") as cleared
+        call Studio.save("build/studio-all/good.bcc", Studio.template()) as made_good
+
+        call Studio.save("build/studio-all/bad.bcc",
+                "job start():\n    give missing + 1\n") as made_bad
+
+        call Runtime.make_parents("build/studio-all.out") as folder
+        line = Tasks.steps(compiler, "buildall", "build/studio-all")[0]
+        call Runtime.run_command(line, "", "build/studio-all.out", "build/studio-all.err") as code
+        call Fixture.read("build/studio-all.out") as printed
+        claim code == 1 as one_file_did_not_compile_so_the_exit_code_is_1
+        claim holds(printed, "BUILT   good.bcc  (program, ") as the_good_program_was_built
+
+        claim holds(printed,
+                "FAILED  bad.bcc  (program)  build/studio-all/bad.bcc: line 2: unknown name missing") as and_the_bad_one_is_named_with_the_compilers_message
+
+        claim (holds(printed, "BUILDALL FAILED: 1 of 2 builds did not compile")
+        ) as and_the_last_row_says_so
+
+        call Files.exists("build/studio-all/build/all/good.exe") as there
+        claim there as the_executable_is_in_build_all_at_the_same_path
+        found = Problems.parse(printed, "")
+
+        claim (measure(found) == 1
+                also found[0].path == "bad.bcc"
+                also found[0].row == 1) as and_the_failed_file_is_the_one_problem_Studio_lists
+
+library Harness:
+    job begin():
+        # a headless Studio with a window, and nothing open; the compiler is the
+        # one that started this test
+        call GUI.reset() as clean
+        call Runtime.set_env("BCC_GUI", "headless") as headless
+        call Runtime.env("BCC_COMPILER") as compiler
+        app = Studio.fresh(compiler)
+        call Studio.build_window(app) as _main
+        call Studio.refresh(app) as shown
+        give app
+
+    job file(path: Phrase, text: Phrase):
+        call Studio.save(path, text) as saved
+        give path
+
+    job drain(app: Card):
+        # lets Studio handle every event the window has, in order, as the loop
+        # in Studio.start does
+        call GUI.pop() as got
+
+        during got != absent:
+            call Studio.handle(app, got) as handled
+            call GUI.pop() as got
+
+        give 0
+
+    job event(app: Card, widget: Phrase, kind: Phrase, value: Mixed):
+        # sends the window an event and lets Studio handle it (and anything it
+        # makes), as the loop in Studio.start does
+        call GUI.emit(widget, kind, value) as pushed
+        call Harness.drain(app) as drained
+        give pushed
+
+    job shortcut(app: Card, name: Phrase, ctrl: Truth, shift: Truth):
+        # a key pressed anywhere in the window, through the toolkit's own key
+        # path, which turns a registered shortcut into an event
+        call GUI.key("studio", name, ctrl, shift) as pressed
+        call Harness.drain(app) as drained
+        give 0
+
+    job key(app: Card, name: Phrase, ctrl: Truth, shift: Truth):
+        call Harness.event(app, "editor", "keypress",
+                {"name": name, "ctrl": ctrl, "shift": shift}) as sent
+
+        give sent
+
+    job type_text(app: Card, text: Phrase):
+        walk character through text:
+            call Harness.event(app, "editor", "typed", character) as sent
+
+        give 0
+
+    job click(app: Card, ident: Phrase):
+        call Harness.event(app, ident, "click", absent) as sent
+        give sent
+
+    job wait(app: Card):
+        # ticks Studio until its command has ended; the number of ticks it took,
+        # or -1 when 600 were not enough
+        ticks = 0
+
+        during app.task != absent also ticks < 600:
+            call Studio.tick(app) as ticked
+
+            provided app.task != absent:
+                call Windows.sleep(50) as slept
+
+            ticks = ticks + 1
+
+        provided app.task != absent:
+            give -1
+
+        give ticks
+
+    job lines():
+        found = GUI.get("editor", "lines")
+        give found
+
+    job count():
+        # the number the heartbeat program (tests/fixtures/heartbeat.bcc) last
+        # wrote, or 0 when there is none yet
+        call Fixture.read("build/studio-heartbeat.txt") as written
+
+        provided clear_edges(written) == "":
+            give 0
+
+        give to_whole(clear_edges(written))
+
+    job beats(app: Card, wanted: Whole):
+        # ticks Studio until the heartbeat program has beaten `wanted` times, at
+        # most 400 ticks of 50 ms (the compile is part of that); the beats
+        # counted
+        ticks = 0
+        call Harness.count() as seen
+
+        during ticks < 400 also seen < wanted:
+            call Studio.tick(app) as ticked
+            call Windows.sleep(50) as slept
+            ticks = ticks + 1
+            call Harness.count() as seen
+
+        give seen
+
+test "Build all is a button and F9, needs no open file, and says so when the compiler is not known":
+    call Harness.begin() as app
+
+    claim (GUI.exists("build_all")
+            also keeps_key(GUI.state().shortcuts, "studio:F9")) as it_is_a_button_and_a_key
+
+    call Studio.keep(app, "compiler", "") as unset
+    call Harness.click(app, "build_all") as clicked
+
+    claim (holds(app.status, "compiler is not known")
+            also app.task == absent) as without_the_compiler_it_says_so_and_starts_nothing
+
+    claim lacking holds(app.status, "Open a file") as and_it_does_not_ask_for_a_file
+    call Studio.say(app, "Ready") as reset
+    call Harness.shortcut(app, "F9", no, no) as key
+    claim holds(app.status, "compiler is not known") as and_so_does_the_key
+
+test "when Build all ends, the files that did not compile are problems, and the status line says how it ended":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/all.bcc", "job start():\n    give missing + 1\n") as path
+    call Studio.open_file(app, path) as opened
+    printed = "BUILDALL . to ./build/all: 2 builds from 2 files\nBUILT   ok.bcc  (program, 41472 bytes)  ./build/all/ok.exe\nFAILED  build/studio-ui/all.bcc  (program)  build/studio-ui/all.bcc: line 2: unknown name missing\nBUILDALL FAILED: 1 of 2 builds did not compile\n"
+
+    task = {"action": "buildall", "path": "", "steps": [], "step": 0, "handle": -1, "stopped": no,
+            "input": ""}
+
+    call Studio.finished(app, task, printed, 1) as done
+
+    claim (measure(app.problems) == 1
+            also app.problems[0].path == "build/studio-ui/all.bcc"
+            also app.problems[0].row == 1) as the_failed_build_is_a_problem_in_its_file
+
+    claim (holds(app.status, "Build all: exit 1")
+            also holds(app.status, "1 problem(s)")) as and_the_status_line_says_how_it_ended
+
+    claim GUI.get("editor", "marks") == [[1, 1]] as and_the_row_is_marked_in_the_editor
+
+test "the window has every control, each with a name":
+    call Harness.begin() as app
+
+    walk ident through ["tools", "new", "open", "save", "save_all", "close_file", "revert", "check",
+            "run", "build", "build_all", "test", "format", "lint", "audit", "stop",
+            "theme", "tools_more", "interface_size", "replacing", "files", "filetabs", "split_side",
+            "split_panels", "path", "find", "find_prev", "find_next", "replace", "replace_one",
+            "replace_all", "find_files", "case", "menubar", "menu_file", "menu_edit", "menu_view",
+            "menu_run", "menu_tools", "menu_help", "editor", "panels", "problems", "output",
+            "goto_line", "typed_input", "stdin", "arguments", "find_tab", "input_tab", "status"]:
+        claim GUI.exists(ident) as a_control_of_the_window
+
+    claim GUI.validate().valid as every_control_has_a_name_a_screen_reader_could_use
+
+    walk key through ["studio:Ctrl+S", "studio:Ctrl+Shift+S", "studio:Ctrl+N", "studio:Ctrl+W",
+            "studio:F3", "studio:Shift+F3", "studio:F5", "studio:F6", "studio:F7", "studio:F8",
+            "studio:F9", "studio:F4", "studio:Ctrl+Equals", "studio:Ctrl+Shift+Equals",
+            "studio:Ctrl+Minus",
+            "studio:Ctrl+0", "studio:Ctrl+G"]:
+        claim keeps_key(GUI.state().shortcuts, key) as a_shortcut_of_the_window
+
+    claim (GUI.get("editor", "lines") == Studio.welcome().lines
+            also GUI.state().focus == "editor"
+    ) as nothing_is_open_and_the_editor_says_where_to_begin_and_has_the_focus
+
+    claim (GUI.get("editor", "numbers") == []
+            also GUI.get("editor", "caret") == [-1, 0]) as with_no_line_numbers_and_no_caret
+
+test "opening a file shows it in the editor":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/a.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+    claim opened also app.active == "build/studio-ui/a.bcc" as the_file_is_the_active_one
+    claim Harness.lines() == ["job start():", "    give 1", ""] as the_editor_shows_its_lines
+
+    claim (GUI.get("editor", "numbers") == ["1", "2", "3"]
+            also GUI.get("editor", "gutter") == 3) as numbered_with_room_for_the_numbers
+
+    claim (GUI.get("editor", "caret") == [0, 0]
+            also GUI.get("path", "value") == "build/studio-ui/a.bcc"
+    ) as the_caret_and_the_name_are_shown
+
+    claim (GUI.get("ftab0", "text") == "a.bcc"
+            also GUI.get("filetabs", "selection") == 0
+    ) as and_the_file_is_on_a_tab_of_the_strip_named_without_its_folder
+
+    claim holds(GUI.get("status", "detail"), "Ln 1, Col 1") as the_status_says_where_the_caret_is
+
+    claim (GUI.get("editor_title", "text") == "build/studio-ui/a.bcc"
+    ) as and_the_heading_over_the_editor_names_the_file
+
+    call Studio.open_file(app, "../outside.bcc") as refused
+
+    claim (lacking refused
+            also holds(GUI.get("status", "text"), "inside the folder")
+    ) as a_path_outside_the_folder_is_refused
+
+    call Studio.open_file(app, ".bcc-extra/sessions.led") as records
+
+    claim (lacking records
+            also lacking keeps_key(app.docs, ".bcc-extra/sessions.led")
+    ) as the_audit_records_cannot_be_opened_for_editing
+
+    claim (Studio.unify("C:\\work\\a.bcc") == ""
+            also Studio.unify("/etc/a.bcc") == ""
+            also Studio.unify("a/../b.bcc") == ""
+            also Studio.unify("") == "") as other_paths_that_leave_the_folder_are_refused
+
+    claim (Studio.unify(".\\tools\\a.bcc") == "tools/a.bcc"
+            also Studio.unify("tools//./a.bcc") == "tools/a.bcc") as and_a_path_is_named_one_way
+
+    call Studio.open_file(app, "build/studio-ui/a.bcc") as again
+    claim measure(app.order) == 1 as opening_a_file_twice_opens_it_once
+    call Studio.open_file(app, "build/studio-ui/missing.bcc") as made
+
+    claim (made
+            also app.active == "build/studio-ui/missing.bcc"
+            also Document.dirty(app.docs["build/studio-ui/missing.bcc"])
+    ) as a_file_that_does_not_exist_opens_as_a_new_one
+
+    claim (Document.text(app.docs["build/studio-ui/missing.bcc"]) == Studio.template()
+    ) as with_the_new_program_in_it
+
+test "typing, moving, and undo, through the events keys make":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/typing.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Harness.type_text(app, "x") as typed
+    claim Harness.lines()[0] == "xjob start():" as a_typed_character_is_in_the_text
+
+    claim (GUI.get("editor", "caret") == [0, 1]
+            also holds(GUI.get("status", "detail"), "(changed)")
+    ) as the_caret_moved_and_the_file_is_changed
+
+    claim GUI.get("editor_title", "text") == path + "  *" as and_the_heading_marks_it_changed
+    call Harness.key(app, "Z", yes, no) as undone
+    claim Harness.lines()[0] == "job start():" as ctrl_z_undoes_it
+    call Harness.key(app, "Y", yes, no) as redone
+    claim Harness.lines()[0] == "xjob start():" as ctrl_y_does_it_again
+    call Harness.key(app, "Down", no, no) as down
+    call Harness.key(app, "End", no, no) as end
+    call Harness.key(app, "Enter", no, no) as enter
+
+    claim (Harness.lines()[2] == ""
+            also GUI.get("editor", "caret") == [2, 0]
+    ) as enter_after_a_row_that_ends_its_block_takes_the_indent_out
+
+    call Harness.key(app, "A", yes, no) as all
+    claim measure(GUI.get("editor", "picks")) == 3 as ctrl_a_selects_every_row
+    call Harness.key(app, "Backspace", no, no) as erased
+    claim Harness.lines() == [""] as and_backspace_deletes_the_selection
+    call Harness.key(app, "Z", yes, no) as back
+    claim measure(Harness.lines()) == 4 as and_undo_brings_it_back
+
+test "copy, cut, and paste use the clipboard, and never empty it by copying nothing":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/clip.bcc", "one\ntwo\n") as path
+    call Studio.open_file(app, path) as opened
+    call GUI.clipboard_set("kept") as filled
+    call Harness.key(app, "C", yes, no) as copy_nothing
+    call GUI.clipboard_get() as after_copy
+    claim after_copy == "kept" as copying_with_nothing_selected_leaves_the_clipboard_alone
+    call Harness.key(app, "X", yes, no) as cut_nothing
+    call GUI.clipboard_get() as after_cut
+    claim after_cut == "kept" also Harness.lines()[0] == "one" as and_so_does_cutting
+    call Harness.key(app, "Right", no, no) as right
+    call Harness.key(app, "Right", yes, yes) as select_the_word
+
+    claim (GUI.get("editor", "picks") == [[0, 1, 3]]
+    ) as ctrl_shift_right_selects_to_the_end_of_the_word
+
+    call Harness.key(app, "C", yes, no) as copied
+    call GUI.clipboard_get() as clip
+    claim clip == "ne" as copy_puts_the_selection_on_the_clipboard
+    call Harness.key(app, "X", yes, no) as cut_it
+    call GUI.clipboard_get() as after
+    claim Harness.lines()[0] == "o" also after == "ne" as cut_removes_it
+    call Harness.key(app, "V", yes, no) as paste
+    claim Harness.lines()[0] == "one" as paste_puts_it_back_at_the_caret
+
+test "the pointer places the caret and drags a selection, and the wheel scrolls":
+    call Harness.begin() as app
+
+    call Harness.file("build/studio-ui/pointer.bcc",
+            "job start():\n    give 1\n    give 2\n") as path
+
+    call Studio.open_file(app, path) as opened
+
+    call Harness.event(app, "editor", "pointer",
+            {"row": 1, "column": 4, "gutter": no, "phase": "down"}) as down
+
+    claim GUI.get("editor", "caret") == [1, 4] as a_press_places_the_caret
+
+    call Harness.event(app, "editor", "pointer",
+            {"row": 2, "column": 9, "gutter": no, "phase": "drag"}) as drag
+
+    claim GUI.get("editor", "picks") == [[1, 4, 11], [2, 0, 9]] as a_drag_selects_up_to_where_it_is
+
+    call Harness.event(app, "editor", "pointer",
+            {"row": 2, "column": 9, "gutter": no, "phase": "up"}) as up
+
+    claim GUI.get("editor", "picks") == [[1, 4, 11], [2, 0, 9]] as letting_go_changes_nothing
+    call Harness.event(app, "editor", "scroll", -120) as wheel
+    claim GUI.get("editor", "top") == 3 as the_wheel_scrolls_down_three_rows
+    call Harness.event(app, "editor", "scroll", 120) as back
+    claim GUI.get("editor", "top") == 0 as and_up
+
+test "Save writes the file as a new copy, keeps its line endings, and clears the changes":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/save.bcc", "a\tb\r\nc\r\n") as path
+    call Studio.open_file(app, path) as opened
+    claim holds(GUI.get("status", "text"), "tabs were turned into spaces") as tabs_are_noticed
+    call Harness.type_text(app, "Z") as typed
+    call Harness.click(app, "save") as saved
+    call Fixture.read(path) as on_disk
+    claim on_disk == "Za    b\r\nc\r\n" as the_file_has_the_edit_and_its_own_line_endings
+
+    claim (lacking Document.dirty(app.docs[path])
+            also holds(GUI.get("status", "text"), "Saved build/studio-ui/save.bcc")
+    ) as and_is_no_longer_changed
+
+    call Files.exists("build/studio-ui/save.bcc.bcc-tmp") as leftover
+    claim lacking leftover as the_new_copy_replaced_the_old_one
+    call Harness.type_text(app, "Q") as more
+    call Harness.shortcut(app, "S", yes, no) as pressed
+    call Fixture.read(path) as again
+    claim holds(again, "ZQa") as Ctrl_S_saves_whatever_has_the_focus
+
+test "a write that fails is an answer and loses nothing":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/fails/inner.bcc", "x\n") as inner
+    call Studio.write_file("build/studio-ui/fails", "text") as why
+    claim why != "" as writing_over_a_folder_is_refused
+    call Files.exists("build/studio-ui/fails.bcc-tmp") as leftover
+    claim lacking leftover as and_no_half_written_copy_is_left
+    call Studio.write_file("build/studio-ui/fine.bcc", "ok\n") as good
+    call Fixture.read("build/studio-ui/fine.bcc") as written
+    claim good == "" also written == "ok\n" as a_good_write_answers_with_nothing
+    call Studio.write_file(".bcc-work/notes.txt", "forged") as into_audit
+    claim holds(into_audit, "reserved folder") as a_save_into_a_folder_of_the_audit_trail_is_refused
+    claim Runtime.attributes(".bcc-work/notes.txt.bcc-tmp") < 0 as and_nothing_is_written_there
+    call Harness.file("build/studio-ui/held.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Harness.type_text(app, "EDIT") as typed
+    call Studio.keep(app, "docs", {"build/studio-ui/fails": app.docs[path]}) as renamed
+    call Studio.keep(app, "order", ["build/studio-ui/fails"]) as ordered
+    call Studio.keep(app, "active", "build/studio-ui/fails") as chosen
+    call Harness.click(app, "save") as failed
+
+    claim (holds(GUI.get("status", "text"), "Cannot write build/studio-ui/fails")
+    ) as a_save_that_fails_says_so
+
+    claim (Document.dirty(app.docs["build/studio-ui/fails"])
+            also Document.text(app.docs["build/studio-ui/fails"]) == "EDITjob start():\n    give 1\n"
+    ) as and_the_text_is_still_changed_and_still_there
+
+test "New, Close, and Revert":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/keep.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call GUI.set("path", "value", "build/studio-ui/brand-new.bcc") as named
+    call Harness.click(app, "new") as made
+
+    claim (app.active == "build/studio-ui/brand-new.bcc"
+            also "job start():" among Harness.lines()
+            also begins_with(Harness.lines()[0], "# A first BCC program.")
+    ) as new_opens_the_new_program_under_the_name_in_the_field
+
+    claim Document.dirty(app.docs[app.active]) as and_it_is_not_saved_yet
+    call Files.exists("build/studio-ui/brand-new.bcc") as written
+    claim lacking written as nothing_is_written_until_Save
+    call Harness.click(app, "close_file") as close_dirty
+
+    claim (keeps_key(app.docs, "build/studio-ui/brand-new.bcc")
+    ) as closing_a_changed_file_asks_and_the_default_answer_is_no
+
+    call Harness.click(app, "revert") as reverted
+    call Studio.open_file(app, path) as back_to_the_first
+    call Studio.refresh(app) as shown
+    call Harness.type_text(app, "Z") as typed
+    call Harness.click(app, "revert") as reverted_again
+
+    claim (Harness.lines()[0] == "job start():"
+            also lacking Document.dirty(app.docs[path])) as revert_goes_back_to_the_saved_file
+
+    call Harness.click(app, "close_file") as closed
+
+    claim (lacking keeps_key(app.docs, path)
+            also app.active == "build/studio-ui/brand-new.bcc"
+    ) as closing_a_clean_file_closes_it_and_shows_another
+
+test "finding and replacing":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/find.bcc", "give 1\nshow x\nGive 2\ngive 3") as path
+    call Studio.open_file(app, path) as opened
+    call GUI.set("find", "value", "give") as needle
+    call GUI.set("case", "value", yes) as matching_case
+    call Harness.click(app, "find_next") as first
+
+    claim (GUI.get("editor", "picks") == [[0, 0, 4]]
+            also holds(GUI.get("status", "text"), "Match 1 of 2")
+    ) as next_selects_a_match_and_says_which_of_how_many
+
+    call Harness.click(app, "find_next") as second
+
+    claim (GUI.get("editor", "picks") == [[3, 0, 4]]
+    ) as and_the_next_one_skips_a_different_case_when_case_matters
+
+    call GUI.set("case", "value", no) as ignoring_case
+    call Harness.click(app, "find_prev") as previous
+
+    claim (GUI.get("editor", "picks") == [[2, 0, 4]]
+    ) as previous_goes_back_and_ignores_case_when_told_to
+
+    call GUI.set("find", "value", "zzz") as nothing
+    call Harness.click(app, "find_next") as missing
+
+    claim (holds(GUI.get("status", "text"), "Not found: zzz")
+    ) as a_text_that_is_not_there_is_said_not_to_be
+
+    call GUI.set("find", "value", "give") as again
+    call GUI.set("replace", "value", "G") as with_text
+    call Harness.click(app, "replace_all") as everything
+
+    claim (Harness.lines() == ["G 1", "show x", "G 2", "G 3"]
+            also holds(GUI.get("status", "text"), "Replaced 3")) as replace_all_replaces_every_match
+
+    call Harness.key(app, "Z", yes, no) as undone
+    claim Harness.lines() == ["give 1", "show x", "Give 2", "give 3"] as and_is_one_step_of_undo
+
+test "the lists and what a click on each does":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/one.bcc", "one\n") as one
+    call Harness.file("build/studio-ui/sub/two.bcc", "two\n") as two
+
+    call Studio.keep(app, "files",
+            ["build/studio-ui/one.bcc", "build/studio-ui/sub/two.bcc"]) as listed
+
+    call Studio.keep(app, "rows", Project.rows(app.files, app.expanded)) as rows
+    call Studio.refresh(app) as shown
+    claim GUI.get("files", "items") == ["[+] build"] as folders_start_closed
+    call GUI.set("files", "selection", 0) as picked_folder
+    call Harness.event(app, "files", "select", "x") as clicked_folder
+
+    claim (GUI.get("files", "items") == ["[-] build", "  [+] studio-ui"]
+    ) as a_click_on_a_folder_opens_it
+
+    call Studio.keep(app, "expanded", {"build/": yes, "build/studio-ui/": yes}) as opened_all
+    call Studio.keep(app, "rows", Project.rows(app.files, app.expanded)) as reopened
+    call Studio.refresh(app) as redrawn
+
+    claim GUI.get("files", "items") == ["[-] build", "  [-] studio-ui", "        one.bcc",
+            "    [+] sub"] as an_open_folder_lists_what_is_in_it
+
+    call GUI.set("files", "selection", 2) as picked_file
+    call Harness.event(app, "files", "select", "x") as clicked_file
+
+    claim (app.active == "build/studio-ui/one.bcc"
+            also keeps_key(app.docs, "build/studio-ui/one.bcc")) as a_click_on_a_file_opens_it
+
+    call Studio.open_file(app, two) as second
+    call Studio.refresh(app) as both
+
+    claim (GUI.get("ftab0", "text") == "one.bcc"
+            also GUI.get("ftab1", "text") == "two.bcc"
+            also GUI.get("filetabs", "selection") == 1
+    ) as open_files_are_tabs_in_the_order_they_were_opened_and_the_active_one_is_chosen
+
+    call GUI.set("filetabs", "selection", 0) as picked_open
+    call Harness.event(app, "filetabs", "select", "ftab0") as clicked_open
+    claim app.active == "build/studio-ui/one.bcc" as a_click_on_a_tab_switches_to_its_file
+
+test "a message too long for a panel is several rows, a short one is one row as it was, and a click on any row of a long problem goes to that problem":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/wrap_a.bcc", "job start():\n    give 1\n") as first_path
+
+    call Harness.file("build/studio-ui/wrap_b.bcc",
+            "job start():\n    give 2\n    give 3\n") as second_path
+
+    limit = Studio.wrap_width()
+    claim limit >= 60 also limit <= 140 as the_panels_have_a_width_to_wrap_at
+    padding = ""
+
+    walk number through counting(0, 60):
+        padding = padding + "word" + to_phrase(number) + " "
+
+    long_text = "the first part of the message. " + padding + "the end"
+    short_problem = {"path": first_path, "row": 0, "text": "short", "kind": "error"}
+    long_problem = {"path": second_path, "row": 2, "text": long_text, "kind": "error"}
+    call Studio.keep(app, "listed", [short_problem, long_problem]) as listed
+    call Studio.show_lists(app) as shown
+    items = GUI.get("problems", "items")
+
+    claim (measure(items) > 3
+            also items[0] == Problems.label(short_problem)
+            also begins_with(items[1], second_path + ":3  the first part of the message.")
+            also begins_with(items[2], "  ")
+            also lacking begins_with(items[2], "   ")
+    ) as the_long_problem_is_several_rows_the_short_one_is_one_as_it_was_and_the_rest_are_indented
+
+    all_fit = yes
+
+    walk row through items:
+        provided measure(row) > limit:
+            all_fit = no
+
+    claim all_fit as and_no_row_is_wider_than_the_panel
+
+    claim (measure(app.owners) == measure(items)
+            also app.owners[0] == 0
+            also app.owners[1] == 1
+            also app.owners[measure(items) - 1] == 1) as each_row_says_which_problem_it_belongs_to
+
+    claim (Studio.problem_at(app, 0) == 0
+            also Studio.problem_at(app, 1) == 1
+            also Studio.problem_at(app, measure(items) - 1) == 1
+            also Studio.problem_at(app, measure(items)) == -1) as and_a_row_past_the_end_is_none
+
+    call GUI.set("problems", "selection", measure(items) - 1) as picked
+    call Harness.event(app, "problems", "select", "x") as clicked
+
+    claim (keeps_key(app.docs, second_path)
+            also app.docs[second_path].row == 2
+            also app.active == second_path
+    ) as a_click_on_the_last_row_of_a_long_problem_goes_to_that_problem
+
+    call GUI.set("problems", "selection", 0) as first_row
+    call Harness.event(app, "problems", "select", "x") as clicked_again
+
+    claim (keeps_key(app.docs, first_path)
+            also app.docs[first_path].row == 0
+            also app.active == first_path) as and_one_on_the_short_problem_goes_to_it
+
+    call Studio.keep(app, "listed", [short_problem]) as only_the_short_one
+    call Studio.show_lists(app) as shown_again
+
+    claim (GUI.get("problems", "items") == [Problems.label(short_problem)]
+            also app.owners == []
+            also Studio.problem_at(app, 0) == 0
+            also Studio.problem_at(app, 1) == -1
+    ) as with_nothing_too_long_the_list_is_the_labels_as_they_are_and_a_row_is_the_problem_of_its_own_number
+
+test "a line of output too long for the panel is several rows, and the lines of what a command printed are not changed":
+    call Harness.begin() as app
+    limit = Studio.wrap_width()
+    padding = ""
+
+    walk number through counting(0, 60):
+        padding = padding + "word" + to_phrase(number) + " "
+
+    printed = ["first line", "a warning. " + padding + "the end", "[exit 0]"]
+    call Studio.keep(app, "output", printed) as kept
+    call Studio.show_output(app) as shown
+    items = GUI.get("output", "items")
+
+    claim (measure(items) > 4
+            also items[0] == "first line"
+            also begins_with(items[1], "a warning.")
+            also begins_with(items[2], "  ")
+            also items[measure(items) - 1] == "[exit 0]"
+    ) as the_long_line_is_several_rows_between_the_lines_before_and_after_it
+
+    claim app.output == printed as and_what_the_command_printed_is_kept_as_it_was
+    short_lines = ["one", "two", "[exit 0]"]
+    call Studio.keep(app, "output", short_lines) as short_kept
+    call Studio.show_output(app) as short_shown
+
+    claim (GUI.get("output", "items") == short_lines
+    ) as with_nothing_too_long_the_panel_has_the_lines_as_they_are
+
+test "a compile error is marked in the editor, listed, and a click on it goes there":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/bad.bcc", "job start():\n    give missing + 1\n") as path
+    call Studio.open_file(app, path) as opened
+    task = {"action": "check", "path": path, "steps": ["x"], "step": 0, "handle": -1, "stopped": no}
+
+    call Studio.finished(app, task,
+            "build/studio-ui/bad.bcc: line 2: unknown name missing\n[exit 1]\n", 1) as done
+
+    claim (measure(app.problems) == 1
+            also app.problems[0].row == 1) as the_compilers_refusal_is_a_problem_on_its_row
+
+    claim GUI.get("editor", "marks") == [[1, 1]] as the_row_is_marked_in_the_editor
+
+    claim (GUI.get("problems", "items") == ["build/studio-ui/bad.bcc:2  unknown name missing"]
+    ) as and_listed
+
+    claim (holds(GUI.get("status", "text"), "check: exit 1  1 problem(s)")
+    ) as the_status_says_how_it_ended
+
+    call GUI.set("problems", "selection", 0) as picked
+    call Harness.event(app, "problems", "select", "x") as clicked
+
+    claim (app.docs[path].row == 1
+            also GUI.get("editor", "caret") == [1, 0]
+            also GUI.state().focus == "editor"
+    ) as a_click_goes_to_the_row_and_gives_the_editor_the_focus
+
+    call Studio.goto_place(app, "runtime", 11) as not_a_file
+
+    claim (lacking keeps_key(app.docs, "runtime")
+            also holds(GUI.get("status", "text"), "not a file Studio can open")
+    ) as a_problem_in_the_runtime_does_not_begin_a_new_file
+
+    call Harness.file("build/studio-ui/needs.bcc",
+            "raw mode\nneeds \"x.bcc\"\njob start():\n    give 1\n") as needing
+
+    call Studio.open_file(app, needing) as needs_opened
+
+    call Studio.finished(app, {"action": "check", "path": needing, "steps": ["x"], "step": 0,
+            "handle": -1, "stopped": no}, "build/studio-ui/needs.bcc: line 3: bad\n",
+            1) as module_error
+
+    claim (holds(GUI.get("status", "text"), "may be in a module")
+    ) as a_program_that_needs_modules_says_the_line_may_be_in_one
+
+    call Studio.finished(app, task, "OK build/studio-ui/bad.bcc\n[exit 0]\n", 0) as fine
+
+    claim (app.problems == []
+            also GUI.get("editor", "marks") == []) as a_command_that_finds_nothing_clears_the_marks
+
+test "the commands say what is wrong when they cannot run":
+    call Harness.begin() as app
+    call Harness.click(app, "check") as nothing_open
+    claim holds(GUI.get("status", "text"), "Open a file first") as a_command_needs_a_file
+    call Harness.file("build/studio-ui/nocompiler.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.keep(app, "compiler", "") as unknown
+    call Harness.click(app, "run") as no_compiler
+
+    claim (holds(GUI.get("status", "text"), "compiler is not known")
+            also app.task == absent) as without_the_compiler_nothing_starts
+
+    call Studio.keep(app, "compiler", "x") as pretend
+
+    call Studio.keep(app, "task", {"action": "run", "path": path, "steps": ["x"], "step": 0,
+            "handle": -1, "stopped": no}) as busy
+
+    call Harness.click(app, "check") as second
+    claim holds(GUI.get("status", "text"), "still running") as one_command_runs_at_a_time
+
+test "Stop ends a command and the status says it was stopped":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/stop.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+
+    call Studio.keep(app, "task", {"action": "run", "path": path, "steps": ["x"], "step": 0,
+            "handle": -1, "stopped": no}) as running
+
+    call Harness.click(app, "stop") as stopped
+    claim app.task.stopped as the_command_is_marked_stopped
+    call Studio.tick(app) as ticked
+
+    claim (app.task == absent
+            also holds(GUI.get("status", "text"), "run: stopped")) as and_the_next_tick_ends_it
+
+    claim (GUI.get("output", "items")[measure(GUI.get("output", "items")) - 1] == "[exit -2]"
+    ) as with_its_exit_code_in_the_output
+
+test "Check, Run, and Test run alongside the window and show their output":
+    call Harness.begin() as app
+
+    provided app.compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Harness.file("build/studio-ui/bad-run.bcc",
+                "job start():\n    give missing + 1\n") as bad
+
+        call Studio.open_file(app, bad) as opened_bad
+        call Harness.click(app, "check") as started
+        claim app.task != absent as the_command_starts_and_studio_does_not_wait
+        call Harness.wait(app) as ticks
+        claim ticks >= 0 as and_it_ends
+
+        claim (measure(app.problems) == 1
+                also app.problems[0].row == 1
+                also holds(app.problems[0].text, "unknown name missing")
+        ) as the_error_is_a_problem_on_its_row
+
+        claim (GUI.get("editor", "marks") == [[1, 1]]
+                also holds(GUI.get("status", "text"), "check: exit 1")) as marked_and_reported
+
+        output = GUI.get("output", "items")
+        claim output[measure(output) - 1] == "[exit 1]" as the_output_ends_with_the_exit_code
+
+        call Harness.file("build/studio-ui/good-run.bcc",
+                "job start():\n    show \"hello\"\n    give 7\n") as good
+
+        call Studio.open_file(app, good) as opened_good
+        call Harness.type_text(app, "# edited\n") as edited
+        call Harness.click(app, "run") as run_started
+        call Fixture.read(good) as saved_first
+
+        claim (holds(saved_first, "# edited")
+        ) as a_command_that_compiles_saves_the_changed_files_first
+
+        call Harness.wait(app) as run_ticks
+        claim run_ticks >= 0 as the_run_ends
+        shown = GUI.get("output", "items")
+
+        claim ("hello" among shown
+                also "RESULT 7" among shown
+                also shown[measure(shown) - 1] == "[exit 0]") as the_programs_lines_are_shown
+
+        claim (app.problems == []
+                also holds(GUI.get("status", "text"), "run: exit 0")) as and_there_are_no_problems
+
+        call Harness.file("build/studio-ui/tested.bcc",
+                "job start():\n    give 1\n\ntest \"it holds\":\n    claim 1 == 1 as one_is_one\n") as with_tests
+
+        call Studio.open_file(app, with_tests) as opened_tests
+        call Harness.click(app, "test") as test_started
+        call Harness.wait(app) as test_ticks
+        claim test_ticks >= 0 as the_test_builds_and_runs_to_its_end
+        claim holds(GUI.get("status", "text"), "test: exit 0") as and_passes
+
+test "Run gives the program its arguments and its input file, and says when the file is missing":
+    call Harness.begin() as app
+
+    provided app.compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Harness.file("build/studio-ui/asks.bcc",
+                "job start():\n    ask \"name?\" as name\n    call Command.arguments() as given\n    show \"hello \" + name + \" \" + stitch(given, \"+\")\n    give 0\n") as program
+
+        call Harness.file("build/studio-ui/asks.input", "Ada\n") as beside
+        call Harness.file("build/studio-ui/other-answers.txt", "Grace\n") as chosen
+        call Studio.open_file(app, program) as opened
+
+        call GUI.assign("arguments",
+                {"value": "one \"two words\" 3", "cursor": 0}) as typed_arguments
+
+        call Harness.click(app, "run") as started
+
+        claim (app.task != absent
+                also holds(app.output[0], "run build/studio-ui/asks.bcc one \"two words\" 3")
+                also holds(app.output[0], "standard input from build/studio-ui/asks.input")
+        ) as the_command_line_and_the_input_are_shown
+
+        call Harness.wait(app) as ticks
+        claim ticks >= 0 as the_run_ends
+        shown = stitch(GUI.get("output", "items"), "\n")
+
+        claim (holds(shown, "hello Ada one+two words+3")
+        ) as the_program_read_the_file_beside_it_and_its_arguments_arrived_whole
+
+        claim holds(GUI.get("status", "text"), "run: exit 0") as and_ended_well
+
+        call GUI.assign("stdin",
+                {"value": "build/studio-ui/other-answers.txt", "cursor": 0}) as named
+
+        call Harness.click(app, "run") as again
+        call Harness.wait(app) as more_ticks
+        claim more_ticks >= 0 as the_second_run_ends
+
+        claim (holds(stitch(GUI.get("output", "items"), "\n"), "hello Grace one+two words+3")
+        ) as a_named_input_file_wins_over_the_one_beside_the_program
+
+        call GUI.assign("stdin", {"value": "build/studio-ui/nonesuch.txt", "cursor": 0}) as missing
+        call Harness.click(app, "run") as refused
+
+        claim (app.task == absent
+                also holds(GUI.get("status", "text"), "was not found")
+        ) as a_named_file_that_is_not_there_stops_the_run_before_it_starts
+
+        call GUI.assign("stdin", {"value": "", "cursor": 0}) as cleared
+        call GUI.assign("typed_input", {"value": "Linus\n", "cursor": 0}) as typed
+        call Studio.open_file(app, program) as asking_again
+        call Harness.click(app, "run") as with_typed_input
+        call Harness.wait(app) as typed_ticks
+
+        claim (typed_ticks >= 0
+                also holds(stitch(GUI.get("output", "items"), "\n"), "hello Linus one+two words+3")
+        ) as what_was_typed_in_the_input_panel_is_read_and_wins_over_the_file_beside_the_program
+
+        call GUI.assign("typed_input", {"value": "", "cursor": 0}) as emptied
+
+        call Harness.file("build/studio-ui/asks-twice.bcc",
+                "job start():\n    ask \"first?\" as one\n    ask \"second?\" as two\n    show one + two\n    give 0\n") as twice
+
+        call Harness.file("build/studio-ui/asks-twice.input", "Ada\n") as one_answer
+        call Studio.open_file(app, twice) as opened_twice
+        call Harness.click(app, "run") as without_enough
+        call Harness.wait(app) as last_ticks
+        claim last_ticks >= 0 as the_run_that_runs_out_of_input_ends
+
+        claim (holds(stitch(GUI.get("output", "items"), "\n"), "EOF when reading a line")
+                also lacking holds(GUI.get("status", "text"), "run: exit 0")
+        ) as an_ask_with_no_input_left_ends_the_program_with_an_error_and_does_not_wait
+
+test "Stop ends the program and not only the compiler that started it":
+    call Harness.begin() as app
+
+    provided app.compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Runtime.remove_tree("build/studio-heartbeat.txt") as cleared
+        call Studio.open_file(app, "tests/fixtures/heartbeat.bcc") as opened
+        call Harness.click(app, "run") as started
+        claim app.task != absent as the_program_starts
+        call Harness.beats(app, 3) as beating
+        claim beating >= 3 as and_is_alive
+        call Harness.click(app, "stop") as stopped
+        call Harness.wait(app) as ticks
+
+        claim (ticks >= 0
+                also holds(GUI.get("status", "text"), "run: stopped")) as stop_ends_the_command
+
+        call Harness.count() as first
+        call Windows.sleep(800) as waited
+        call Harness.count() as second
+        claim first == second as the_program_has_stopped_beating
+        call Files.exists(app.stop) as left
+        claim lacking left as and_the_stop_file_is_gone
+
+test "Build says what it made":
+    call Harness.begin() as app
+
+    provided app.compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Harness.file("build/studio-ui/made.bcc",
+                "job start():\n    show \"made\"\n    give 0\n") as program
+
+        call Studio.open_file(app, program) as opened
+        call Runtime.remove_tree("build/studio-ui/made.exe") as removed
+        call Harness.click(app, "build") as started
+        call Harness.wait(app) as ticks
+        claim ticks >= 0 as the_build_ends
+        shown = GUI.get("output", "items")
+
+        # what the command printed is read from the lines as they were written
+        # (app.output), and the panel is read for the digest only. The built
+        # line is the path, the size, and a digest of 64 characters, which is
+        # longer than the panel is wide, so the panel breaks it between words
+        # (Readable.rows_of) and the space after SHA-256 is where it breaks:
+        # the panel has "SHA-256" at the end of one row and the digest on the
+        # next, which is as it should be and is held by the tests of Readable
+        printed = stitch(app.output, "\n")
+
+        claim (holds(printed, "built build/studio-ui/made.exe (")
+                also holds(printed, " bytes, SHA-256 ")
+        ) as the_output_names_the_executable_its_size_and_its_digest
+
+        call Runtime.read_file("build/studio-ui/made.exe") as written
+
+        claim (written != -1
+                also holds(stitch(shown, "\n"), Runtime.sha256_of(Memory.text(written)))
+        ) as and_the_digest_is_the_executables
+
+        claim shown[measure(shown) - 1] == "[exit 0]" as and_the_exit_code_still_ends_the_output
+
+library Where:
+    job root():
+        # the folder the tests run from (the BCC folder), taken from where this
+        # test executable is (BUILD/NAME.exe under it) and checked by looking
+        # for cli.bcc there; "" when the test was started from somewhere else
+        call Runtime.module_path() as own
+        pieces = cut_at(stitch(cut_at(own, "\\"), "/"), "/")
+
+        provided measure(pieces) < 3:
+            give ""
+
+        root = stitch(excerpt(pieces, 0, measure(pieces) - 2), "/")
+        call Runtime.attributes(root + "/cli.bcc") as there
+
+        provided there < 0:
+            give ""
+
+        give root
+
+test "what Studio remembers about an event, and never what was typed":
+    claim (Studio.detail_of({"type": "click", "widget": "run"}) == "run"
+            also Studio.detail_of({"type": "select", "widget": "files"}) == "files"
+            also Studio.detail_of({"type": "submit", "widget": "find"}) == "find"
+    ) as a_widget_is_named
+
+    claim (Studio.detail_of({"type": "shortcut", "operation": "save"}) == "save"
+    ) as a_shortcut_is_named
+
+    claim (Studio.detail_of({"type": "keypress",
+            "value": {"name": "Enter", "ctrl": no, "shift": no}}) == "Enter"
+            also Studio.detail_of({"type": "keypress",
+                    "value": {"name": "S", "ctrl": yes, "shift": no}}) == "Ctrl+S"
+    ) as a_key_is_named_with_ctrl_when_it_was_held
+
+    claim (Studio.detail_of({"type": "typed", "value": "a secret password"}) == ""
+            also Studio.detail_of({"type": "scroll", "value": 3}) == ""
+    ) as what_was_typed_is_never_kept
+
+    app = Studio.fresh("x")
+    call Studio.note(app, {"type": "click", "widget": "run"}) as first
+    call Studio.note(app, {"type": "timer", "operation": "tick"}) as ignored
+    call Studio.note(app, {"type": "typed", "value": "a secret password"}) as second
+
+    call Studio.note(app,
+            {"type": "keypress", "value": {"name": "Enter", "ctrl": no, "shift": no}}) as third
+
+    claim (app.trail == ["000001 click run", "000002 typed", "000003 keypress Enter"]
+    ) as the_trail_has_a_line_for_each_event_but_a_timer
+
+    claim app.events == 3 as and_counts_them
+    call Crash.read_text(Crash.trail_file()) as written
+
+    claim (holds(written, "000001 click run")
+            also lacking holds(written, "secret")
+    ) as the_file_has_the_click_at_once_and_not_the_typing
+
+    call Runtime.remove_tree(Crash.trail_file()) as cleared
+
+test "a file given as a full path is opened by its name only when it is that file":
+    call Studio.resolve("a/b.bcc") as relative_path
+    call Studio.resolve("b.bcc") as bare_name
+
+    claim (relative_path == {"path": "a/b.bcc", "problem": ""}
+            also bare_name == {"path": "b.bcc", "problem": ""}) as a_relative_path_is_left_alone
+
+    call Studio.resolve("C:\\no-such-folder\\a.bcc") as gone
+
+    claim (gone.path == ""
+            also holds(gone.problem, "there is no file C:\\no-such-folder\\a.bcc")
+    ) as a_full_path_with_no_file_is_refused_and_named
+
+    call Studio.resolve("/no-such-folder/a.bcc") as unix_looking
+    claim unix_looking.path == "" as and_so_is_a_unix_looking_one
+    call Where.root() as root
+
+    provided root == "":
+        claim yes as not_started_from_bcc_so_the_full_paths_cannot_be_made
+    otherwise:
+        call Runtime.make_parents("build/studio-resolve/x.bcc") as made
+        call Studio.save("studio-resolve-probe.bcc", "job start():\n    give 1\n") as in_the_folder
+
+        call Studio.save("build/studio-resolve-other.bcc",
+                "job start():\n    give 2\n") as only_in_build
+
+        call Studio.save("build/studio-resolve-probe.bcc",
+                "job start():\n    give 3\n") as other_file
+
+        call Studio.resolve(root + "/studio-resolve-probe.bcc") as same
+
+        claim (same == {"path": "studio-resolve-probe.bcc", "problem": ""}
+        ) as the_file_in_the_folder_is_opened_by_its_name
+
+        call Studio.resolve(stitch(cut_at(root + "/studio-resolve-probe.bcc", "/"),
+                "\\")) as windows_form
+
+        claim windows_form.path == "studio-resolve-probe.bcc" as whichever_way_the_slashes_go
+        call Studio.resolve(root + "/build/studio-resolve-other.bcc") as elsewhere
+
+        claim (elsewhere.path == ""
+                also holds(elsewhere.problem, "is not in the folder Studio was started in")
+                also holds(elsewhere.problem, "bcc studio studio-resolve-other.bcc")
+        ) as a_file_that_is_in_another_folder_is_refused_with_what_to_do
+
+        call Studio.resolve(root + "/build/studio-resolve-probe.bcc") as different
+
+        claim (different.path == ""
+                also holds(different.problem,
+                        "is not the studio-resolve-probe.bcc of the folder Studio was started in")
+        ) as and_so_is_one_with_the_name_of_a_file_here_that_is_not_that_file
+
+        call Runtime.remove_tree("studio-resolve-probe.bcc") as removed_probe
+        call Runtime.remove_tree("build/studio-resolve-other.bcc") as removed_other
+        call Runtime.remove_tree("build/studio-resolve-probe.bcc") as removed_third
+
+test "the lines Studio writes when it starts":
+    plain = Studio.startup_rows("C:/bcc/bcc.exe", no, "", "", "")
+
+    claim (plain == ["BCC Studio " + Version.current(), "Compiler: C:/bcc/bcc.exe"]
+    ) as a_plain_start_names_the_release_and_the_compiler
+
+    none = Studio.startup_rows("", no, "", "", "")
+
+    claim (measure(none) == 2
+            also holds(none[1], "No compiler was found")
+            also holds(none[1], "bcc studio")) as no_compiler_is_said_with_what_to_do
+
+    safe = Studio.startup_rows("x", yes, "", "", "")
+
+    claim (holds(safe[2], "Safe start")
+            also holds(safe[2], "build/studio-recovery")
+    ) as a_safe_start_says_nothing_was_opened_and_where_the_edits_are
+
+    refused = Studio.startup_rows("x", no, "C:\\a.bcc is not in the folder", "", "")
+
+    claim ("Not opened: C:\\a.bcc is not in the folder" among refused
+    ) as a_file_that_was_refused_is_named
+
+    report = Crash.report({"kind": "ended", "code": 5, "failure": "", "attempt": 1,
+            "stamp": "2026-11-30T14:05:01Z", "compiler": "x", "errors": "ERROR division by zero\n",
+            "trail": "000001 click run\n", "recovery": []})
+
+    shown = Studio.startup_rows("x", no, "", "build/studio-crash/studio-crash-1.bccdoc", report)
+
+    claim ("BCC STUDIO ENDED UNEXPECTEDLY: STOPPED ON A BCC RUNTIME ERROR (THE MESSAGE IS BELOW)" among shown
+            also "  ERROR division by zero" among shown
+    ) as the_report_of_the_studio_before_this_one_is_shown
+
+    claim (shown[measure(shown) - 1] == "Report: build/studio-crash/studio-crash-1.bccdoc"
+    ) as with_where_it_is
+
+    unreadable = Studio.startup_rows("x", no, "", "build/studio-crash/gone.bccdoc", "")
+
+    claim (holds(unreadable[measure(unreadable) - 1], "could not be read")
+    ) as and_a_report_that_cannot_be_read_is_said_so
+
+test "a failure Studio can catch is written up, shown, and Studio goes on":
+    call Harness.begin() as app
+    call Runtime.folder_names("build/studio-crash") as before
+    call Studio.note(app, {"type": "click", "widget": "check"}) as noted
+    call Studio.failed(app, "NoSuchThing") as reported
+    claim app.crashes == 1 as it_is_counted
+
+    claim (holds(GUI.get("status", "text"), "recovered from an error: NoSuchThing")
+            also holds(GUI.get("status", "text"), "nothing was lost")
+    ) as the_status_line_says_what_happened
+
+    shown = GUI.get("output", "items")
+
+    claim (shown[0] == "BCC STUDIO RECOVERED FROM AN ERROR: NOSUCHTHING"
+    ) as and_the_output_panel_has_the_report
+
+    claim ("  failure :: NoSuchThing" among shown
+            also "  000001 click check" among shown) as with_the_failure_and_the_last_action
+
+    call Runtime.folder_names("build/studio-crash") as after
+    fresh = []
+
+    walk name through after:
+        provided lacking (name among before):
+            add name to fresh
+
+    claim measure(fresh) == 1 also finishes_with(fresh[0], "-1.bccdoc") as one_report_was_written
+
+    walk name through fresh:
+        call Runtime.remove_tree("build/studio-crash/" + name) as removed
+
+    call Runtime.remove_tree(Crash.trail_file()) as cleared
+
+test "a file with long lines has a scroll bar along the bottom of the editor, and dragging it moves the text sideways":
+    call Harness.begin() as app
+    long_line = ""
+
+    walk number through counting(0, 40):
+        long_line = long_line + "0123456789"
+
+    call Harness.file("build/studio-ui/across.bcc", long_line + "\nshort\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+    call GUI.frame("studio") as drawn
+    call GUI.rect_of("editor") as box
+    along = GUIInput.hbar_for(GUI.state(), "editor", box)
+
+    claim (GUI.get("editor", "wide") == 401
+            also along != absent
+            also along.total == 401) as the_editor_is_told_how_wide_the_text_is_and_has_a_bar_for_it
+
+    x = along.x + quotient(along.thumb, 2)
+    y = along.y + quotient(along.h, 2)
+    call GUI.feed("studio", {"type": "mouse_down", "x": x, "y": y, "button": 1}) as grab
+
+    call GUI.feed("studio",
+            {"type": "mouse_move", "x": x + quotient(along.room, 2), "y": y, "held": yes}) as drag
+
+    call Harness.drain(app) as handled
+
+    claim (app.docs[path].left > 100
+            also app.docs[path].left < 300
+            also GUI.get("editor", "left") == app.docs[path].left
+    ) as dragging_the_thumb_half_way_shows_the_middle_of_the_line
+
+    claim app.docs[path].col == 0 as and_the_caret_did_not_move
+
+    call GUI.feed("studio",
+            {"type": "mouse_move", "x": x + 3000, "y": y, "held": yes}) as to_the_end
+
+    call Harness.drain(app) as handled_end
+
+    claim (app.docs[path].left == along.last
+    ) as and_the_end_of_the_bar_is_the_last_column_that_fills_the_editor
+
+    call GUI.feed("studio", {"type": "mouse_up", "x": x, "y": y, "button": 1}) as let_go
+    call Harness.file("build/studio-ui/narrow.bcc", "job start():\n    give 1\n") as other
+    call Studio.open_file(app, other) as opened_other
+    call Studio.refresh(app) as shown_other
+    call GUI.frame("studio") as drawn_other
+
+    claim (GUIInput.hbar_for(GUI.state(), "editor", GUI.rect_of("editor")) == absent
+    ) as a_file_that_fits_has_none
+
+test "Go to line moves the caret to a line, puts it in the middle when it was out of view, and says what is wrong with what was typed":
+    call Harness.begin() as app
+    lines = []
+
+    walk number through counting(0, 300):
+        add "line " + to_phrase(number + 1) to lines
+
+    call Harness.file("build/studio-ui/jump.bcc", stitch(lines, "\n") + "\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+
+    claim (Studio.number_in("12") == 12
+            also Studio.number_in("  7 ") == 7
+            also Studio.number_in("") == -1
+            also Studio.number_in("1a") == -1
+            also Studio.number_in("-3") == -1
+            also Studio.number_in("12345678") == -1
+            also Studio.number_in("0") == 0) as a_line_number_is_digits_and_nothing_else
+
+    call Harness.shortcut(app, "G", yes, no) as ctrl_g
+
+    claim (GUI.state().focus == "goto_line"
+            also holds(app.status, "Type a line number")) as Ctrl_G_goes_to_the_Line_field
+
+    call Harness.event(app, "goto_line", "submit", "150") as typed
+
+    claim (app.docs[path].row == 149
+            also app.docs[path].col == 0
+            also holds(app.status, "Line 150")) as Enter_puts_the_caret_at_the_start_of_the_line
+
+    capacity = Studio.capacity()
+
+    claim (app.docs[path].top <= 149
+            also app.docs[path].top + capacity[0] > 149
+            also app.docs[path].top > 100
+    ) as and_the_line_is_in_view_nearer_the_middle_than_the_edge
+
+    claim GUI.state().focus == "editor" as and_the_editor_has_the_focus_again
+    call Harness.event(app, "goto_line", "submit", "99999") as past
+
+    claim (app.docs[path].row == 300
+            also holds(app.status, "Line 301")) as a_number_past_the_end_is_the_last_line
+
+    call Harness.event(app, "goto_line", "submit", "1") as first
+    claim app.docs[path].row == 0 also app.docs[path].top == 0 as and_line_one_is_the_first
+    call Harness.event(app, "goto_line", "submit", "abc") as nonsense
+
+    claim (app.docs[path].row == 0
+            also holds(app.status, "A line number is digits")
+    ) as text_that_is_not_a_number_says_so_and_moves_nothing
+
+    call Harness.event(app, "goto_line", "submit", "0") as zero
+    claim app.docs[path].row == 0 also holds(app.status, "from 1 to 301") as and_so_does_zero
+    call Studio.close_file(app, path) as closed
+    call Harness.event(app, "goto_line", "submit", "5") as no_file
+    claim holds(app.status, "Open a file first") as with_no_file_open_it_says_so
+
+test "the window's title names the open file and whether it has unsaved changes":
+    call Harness.begin() as app
+
+    claim (GUI.state().title == "BCC Studio " + Version.current()
+    ) as with_no_file_it_is_Studio_and_its_release
+
+    call Harness.file("build/studio-ui/titled.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+
+    claim (GUI.state().title == "titled.bcc - BCC Studio " + Version.current()
+    ) as with_a_file_it_is_the_name_of_the_file_without_its_folder
+
+    call Harness.type_text(app, "x") as typed
+
+    claim (GUI.state().title == "titled.bcc * - BCC Studio " + Version.current()
+    ) as and_an_edit_puts_a_star_after_it
+
+    call Harness.shortcut(app, "S", yes, no) as saved
+
+    claim (GUI.state().title == "titled.bcc - BCC Studio " + Version.current()
+    ) as which_saving_takes_away
+
+    call Studio.close_file(app, path) as closed
+    call Studio.refresh(app) as emptied
+
+    claim (GUI.state().title == "BCC Studio " + Version.current()
+    ) as and_closing_the_file_takes_the_name_away
+
+    attempt:
+        call GUI.title("") as nothing
+        claim no as an_empty_title_is_refused
+    on failure as why:
+        claim why == "GUIBadArgument" as an_empty_title_is_refused
+
+test "a double-click selects the word, a third press the line, Shift extends the selection, and the numbers select a line":
+    call Harness.begin() as app
+
+    call Harness.file("build/studio-ui/clicks.bcc",
+            "job start():\n    give 12\n    give 3\n") as path
+
+    call Studio.open_file(app, path) as opened
+
+    call Harness.event(app, "editor", "pointer", {"row": 0, "column": 5, "gutter": no,
+            "phase": "down", "clicks": 1, "shift": no}) as single
+
+    claim (GUI.get("editor", "caret") == [0, 5]
+            also GUI.get("editor", "picks") == []) as a_single_press_places_the_caret
+
+    call Harness.event(app, "editor", "pointer", {"row": 0, "column": 5, "gutter": no,
+            "phase": "down", "clicks": 2, "shift": no}) as double
+
+    claim (GUI.get("editor", "picks") == [[0, 4, 9]]
+            also Document.selected_text(app.docs[path]) == "start"
+    ) as the_second_press_of_a_double_click_selects_the_word
+
+    call Harness.event(app, "editor", "pointer", {"row": 0, "column": 5, "gutter": no,
+            "phase": "down", "clicks": 1, "shift": no}) as third
+
+    claim (Document.selected_text(app.docs[path]) == "job start():\n"
+    ) as a_third_press_right_after_on_the_same_row_selects_the_line
+
+    call Harness.event(app, "editor", "pointer", {"row": 1, "column": 6, "gutter": no,
+            "phase": "down", "clicks": 1, "shift": no}) as elsewhere
+
+    claim (GUI.get("editor", "picks") == []
+            also GUI.get("editor", "caret") == [1, 6]
+    ) as a_press_on_another_row_is_a_plain_press_again
+
+    call Harness.event(app, "editor", "pointer", {"row": 2, "column": 7, "gutter": no,
+            "phase": "down", "clicks": 1, "shift": yes}) as shifted
+
+    claim (Document.selected_text(app.docs[path]) == "ve 12\n    giv"
+            also app.docs[path].arow == 1
+            also app.docs[path].acol == 6
+    ) as a_press_with_Shift_extends_the_selection_from_where_the_caret_was
+
+    call Harness.event(app, "editor", "pointer", {"row": 1, "column": 2, "gutter": yes,
+            "phase": "down", "clicks": 1, "shift": no}) as numbers
+
+    claim (Document.selected_text(app.docs[path]) == "    give 12\n"
+    ) as a_press_in_the_column_of_numbers_selects_the_line
+
+    call Harness.event(app, "editor", "pointer",
+            {"row": 0, "column": 3, "gutter": no, "phase": "down"}) as old_style
+
+    claim (GUI.get("editor", "caret") == [0, 3]
+    ) as an_event_without_clicks_or_shift_is_a_plain_press_as_before
+
+test "the wheel turned sideways shows the text further along and back":
+    call Harness.begin() as app
+    wide = "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\nshort\n"
+    call Harness.file("build/studio-ui/wide.bcc", wide) as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+    call Harness.event(app, "editor", "hscroll", -120) as right
+
+    claim (app.docs[path].left == 6
+            also GUI.get("editor", "left") == 6
+    ) as turning_the_wheel_to_the_right_shows_six_columns_further_along
+
+    call Harness.event(app, "editor", "hscroll", -120) as more
+    claim app.docs[path].left == 12 as and_again
+    call Harness.event(app, "editor", "hscroll", 120) as back
+    claim app.docs[path].left == 6 as and_the_other_way_back
+    call Harness.event(app, "editor", "hscroll", 120) as home
+    call Harness.event(app, "editor", "hscroll", 120) as past
+    claim app.docs[path].left == 0 as it_stops_at_the_first_column
+    call Harness.event(app, "editor", "scroll", -120) as vertical
+    claim app.docs[path].left == 0 as and_the_ordinary_wheel_does_not_scroll_sideways
+
+library Menus:
+    job find(entries: Series, id: Phrase):
+        # the entry of a menu with that id, or absent
+        walk entry through entries:
+            provided keeps_key(entry, "id") also entry.id == id:
+                give entry
+
+        give absent
+
+    job ids(entries: Series):
+        # the ids of the entries of a menu, in order (a line between groups has
+        # none)
+        found = []
+
+        walk entry through entries:
+            provided keeps_key(entry, "id"):
+                add entry.id to found
+
+        give found
+
+test "a window that is made taller shows the rows that now fit, and a shorter one no more than fit":
+    call Harness.begin() as app
+    rows = []
+
+    walk number through counting(0, 300):
+        add "row " + to_phrase(number) to rows
+
+    call Harness.file("build/studio-ui/resize.bcc", stitch(rows, "\n") + "\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+    call GUI.frame("studio") as drawn
+    call Studio.capacity() as small
+
+    claim (measure(GUI.get("editor", "lines")) == small[0] + 1
+    ) as the_editor_shows_the_rows_that_fit_and_one_more
+
+    call GUI.feed("studio", {"type": "resize", "width": 1040, "height": 1400}) as taller
+    call Harness.drain(app) as handled
+    call Studio.capacity() as large
+
+    claim (large[0] > small[0]
+            also measure(GUI.get("editor", "lines")) == large[0] + 1
+    ) as after_a_resize_it_shows_the_rows_that_now_fit_where_it_showed_an_empty_space_until_a_key_was_pressed
+
+    call GUI.feed("studio", {"type": "resize", "width": 1040, "height": 660}) as shorter
+    call Harness.drain(app) as handled_again
+    call Studio.capacity() as back
+
+    claim (back[0] == small[0]
+            also measure(GUI.get("editor", "lines")) == small[0] + 1
+    ) as and_when_it_is_made_shorter_again_it_shows_fewer
+
+    call GUI.feed("studio", {"type": "resize", "width": 1040, "height": 660}) as unchanged
+    call Harness.drain(app) as nothing_to_do
+    claim measure(GUI.get("editor", "lines")) == small[0] + 1 as the_same_size_again_changes_nothing
+
+test "Escape in a field of the window returns to the editor":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/escape.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.show_find(app) as in_find
+    claim GUI.state().focus == "find" as Find_has_the_focus
+    call GUI.key("studio", "Escape", no, no) as escape
+    call Harness.drain(app) as handled
+    claim GUI.state().focus == "editor" as Escape_gives_the_focus_back_to_the_editor
+    call Studio.ask_line(app) as in_line
+    call GUI.key("studio", "Escape", no, no) as escape_again
+    call Harness.drain(app) as handled_again
+    claim GUI.state().focus == "editor" as from_the_Line_field_too
+    call GUI.focus("path") as in_the_file_field
+    call Harness.event(app, "path", "cancel", "x") as the_event
+    claim GUI.state().focus == "editor" as the_event_cancel_does_the_same
+
+test "typing in Find marks every match and selects the first without leaving the field, and Enter, F3, and Shift+F3 number them":
+    call Harness.begin() as app
+
+    call Harness.file("build/studio-ui/live.bcc",
+            "job start():\n    give 1\n    give 2\n    show \"give\"\n    give 3\n") as path
+
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+    call Studio.show_find(app) as in_find
+    call GUI.type("studio", "give") as typed
+    call Harness.drain(app) as handled
+
+    claim (GUI.get("editor", "hits") == [[1, 4, 8, 1], [2, 4, 8, 1], [3, 10, 14, 1], [4, 4, 8, 1]]
+    ) as every_match_in_view_is_marked
+
+    claim (GUI.state().focus == "find"
+            also app.docs[path].row == 1
+            also app.docs[path].acol == 4
+    ) as the_first_match_is_selected_and_the_field_keeps_the_focus
+
+    claim app.status == "Match 1 of 4" as and_the_status_says_which_match_of_how_many
+    call GUI.key("studio", "Enter", no, no) as next
+    call Harness.drain(app) as handled_next
+    claim app.status == "Match 2 of 4" also app.docs[path].row == 2 as Enter_goes_to_the_next_match
+    call Harness.shortcut(app, "F3", no, no) as f3
+    claim app.status == "Match 3 of 4" as F3_to_the_one_after
+    call Harness.shortcut(app, "F3", no, yes) as shift_f3
+    claim app.status == "Match 2 of 4" as and_Shift_F3_goes_back
+    call GUI.set("panels", "selection", 1) as another_panel
+    call Studio.refresh(app) as shown_again
+    claim GUI.get("editor", "hits") == [] as with_another_panel_shown_the_matches_are_not_marked
+    call GUI.set("panels", "selection", 3) as find_panel
+    call Studio.refresh(app) as marked_again
+    claim measure(GUI.get("editor", "hits")) == 4 as and_with_Find_shown_again_they_are
+    call GUI.focus("find") as focus_find
+
+    walk number through counting(0, 4):
+        call GUI.key("studio", "Backspace", no, no) as erased
+        call Harness.drain(app) as handled_erase
+
+    claim (app.status == "Ready"
+            also GUI.get("editor", "hits") == []) as clearing_the_field_says_Ready_and_marks_nothing
+
+    call GUI.type("studio", "zzz") as missing
+    call Harness.drain(app) as handled_missing
+    claim app.status == "Not found: zzz" as and_a_needle_that_is_not_there_says_so
+    call GUI.set("find", "value", "GIVE") as upper
+    call GUI.emit("find", "change", "GIVE") as changed
+    call Harness.drain(app) as handled_upper
+    claim holds(app.status, "Match") as case_does_not_matter_by_default
+    call GUI.set("case", "value", yes) as match_case
+    call GUI.emit("case", "change", yes) as case_changed
+    call Harness.drain(app) as handled_case
+
+    claim (app.status == "Not found: GIVE"
+            also GUI.get("editor", "hits") == []) as and_ticking_Match_case_looks_again
+
+test "the keys and the Edit menu duplicate, delete, open, and move rows, and delete words, each as one step of undo":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/rows.bcc", "job start():\n    give 1\n    give 2\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.goto_line(app, "2") as second_row
+    call Harness.key(app, "D", yes, no) as duplicate
+
+    claim (Harness.lines() == ["job start():", "    give 1", "    give 1", "    give 2", ""]
+            also app.docs[path].row == 2
+    ) as Ctrl_D_duplicates_the_row_and_the_caret_goes_to_the_copy
+
+    call Harness.key(app, "Z", yes, no) as undo
+
+    claim (Harness.lines() == ["job start():", "    give 1", "    give 2", ""]
+    ) as and_Ctrl_Z_takes_the_copy_away_in_one_step
+
+    call Harness.key(app, "K", yes, yes) as delete_line
+
+    claim (Harness.lines() == ["job start():", "    give 2", ""]
+            also app.docs[path].row == 1) as Ctrl_Shift_K_deletes_the_row
+
+    call Harness.key(app, "Enter", yes, no) as below
+
+    claim (Harness.lines() == ["job start():", "    give 2", "    ", ""]
+            also app.docs[path].row == 2
+            also app.docs[path].col == 4) as Ctrl_Enter_opens_a_row_below_with_the_indent
+
+    call Harness.key(app, "Enter", yes, yes) as above
+
+    claim (Harness.lines() == ["job start():", "    give 2", "    ", "    ", ""]
+            also app.docs[path].row == 2) as and_with_Shift_above
+
+    call Harness.key(app, "Up", yes, yes) as up
+
+    claim (Harness.lines() == ["job start():", "    ", "    give 2", "    ", ""]
+            also app.docs[path].row == 1) as Ctrl_Shift_Up_moves_the_row_up
+
+    call Harness.key(app, "Down", yes, yes) as down
+    claim app.docs[path].row == 2 as and_Down_moves_it_back
+    call Harness.file("build/studio-ui/words.bcc", "give two words\n") as words_path
+    call Studio.open_file(app, words_path) as opened_words
+    call Harness.key(app, "End", no, no) as end
+    call Harness.key(app, "Backspace", yes, no) as erase_word
+    claim Harness.lines() == ["give two ", ""] as Ctrl_Backspace_deletes_the_word_before_the_caret
+    call Harness.key(app, "Home", yes, no) as top
+    call Harness.key(app, "Delete", yes, no) as erase_next
+    claim Harness.lines() == ["two ", ""] as and_Ctrl_Delete_the_word_after_it
+    call Harness.key(app, "Z", yes, no) as undo_word
+    claim Harness.lines() == ["give two ", ""] as each_is_one_step_of_undo
+    call Harness.event(app, "menu_edit", "menu", "edit_duplicate") as from_the_menu
+
+    claim (Harness.lines() == ["give two ", "give two ", ""]
+    ) as the_Edit_menu_does_the_same_as_the_keys
+
+    call Harness.event(app, "menu_edit", "menu", "edit_delete_line") as delete_from_the_menu
+    call Harness.event(app, "menu_edit", "menu", "edit_line_below") as open_from_the_menu
+    call Harness.event(app, "menu_edit", "menu", "edit_move_up") as move_from_the_menu
+    claim measure(Harness.lines()) == 3 as for_every_one_of_its_entries
+
+test "the strip of tabs shows the open files, names them by file or by path when two have the same name, marks the changed ones, and goes when none is open":
+    call Harness.begin() as app
+
+    claim (GUI.get("filetabs", "visible") == no
+            also app.tab_titles == []) as with_no_file_open_there_is_no_strip
+
+    call Harness.file("build/studio-ui/a/same.bcc", "job start():\n    give 1\n") as first_same
+    call Harness.file("build/studio-ui/b/same.bcc", "job start():\n    give 2\n") as second_same
+    call Harness.file("build/studio-ui/other.bcc", "job start():\n    give 3\n") as other
+    call Studio.open_file(app, other) as opened_other
+    call Studio.refresh(app) as shown_one
+
+    claim (GUI.get("filetabs", "visible") != no
+            also GUI.get("ftab0", "text") == "other.bcc"
+            also GUI.get("filetabs", "selection") == 0
+    ) as opening_a_file_shows_the_strip_with_a_tab_for_it
+
+    call Studio.open_file(app, first_same) as opened_first
+    call Studio.open_file(app, second_same) as opened_second
+    call Studio.refresh(app) as shown_three
+
+    claim app.tab_titles == ["other.bcc", "build/studio-ui/a/same.bcc",
+            "build/studio-ui/b/same.bcc"] as two_files_with_the_same_name_are_told_apart_by_their_paths
+
+    claim (GUI.get("filetabs", "selection") == 2
+            also GUI.get("ftab2", "text") == "build/studio-ui/b/same.bcc"
+    ) as and_the_tab_of_the_active_file_is_the_chosen_one
+
+    call Harness.type_text(app, "x") as edited
+
+    claim (GUI.get("ftab2", "text") == "build/studio-ui/b/same.bcc *"
+    ) as a_changed_file_has_a_star_on_its_tab
+
+    call Harness.shortcut(app, "S", yes, no) as saved
+    claim GUI.get("ftab2", "text") == "build/studio-ui/b/same.bcc" as which_saving_takes_away
+    call GUI.set("filetabs", "selection", 0) as picked
+    call Harness.event(app, "filetabs", "select", "ftab0") as clicked
+
+    claim (app.active == "build/studio-ui/other.bcc"
+            also GUI.get("filetabs", "selection") == 0
+    ) as pressing_a_tab_makes_its_file_the_active_one
+
+    call Harness.event(app, "filetabs", "close_tab", 1) as close_second
+
+    claim (app.order == ["build/studio-ui/other.bcc", "build/studio-ui/b/same.bcc"]
+            also app.tab_titles == ["other.bcc", "same.bcc"]
+    ) as the_close_button_closes_that_file_and_a_name_that_is_no_longer_shared_is_the_name_alone
+
+    call Harness.event(app, "filetabs", "close_tab", 0) as close_first
+    call Harness.event(app, "filetabs", "close_tab", 0) as close_last
+
+    claim (app.order == []
+            also GUI.get("filetabs", "visible") == no
+            also app.tab_titles == []) as and_when_the_last_is_closed_the_strip_goes
+
+    call Harness.event(app, "filetabs", "close_tab", 7) as no_such_tab
+    claim app.order == [] as a_tab_that_is_not_there_closes_nothing
+
+test "Ctrl+Tab and Ctrl+Shift+Tab go round the open files, and closing the active file goes to the one beside it":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/ring-one.bcc", "x\n") as one
+    call Harness.file("build/studio-ui/ring-two.bcc", "y\n") as two
+    call Harness.file("build/studio-ui/ring-three.bcc", "z\n") as three
+    call Studio.open_file(app, one) as opened_one
+    call Studio.open_file(app, two) as opened_two
+    call Studio.open_file(app, three) as opened_three
+    claim app.active == three as the_last_opened_is_active
+    call Harness.shortcut(app, "Tab", yes, no) as forward
+    claim app.active == one as Ctrl_Tab_goes_to_the_next_file_and_after_the_last_to_the_first
+    call Harness.shortcut(app, "Tab", yes, yes) as backward
+    claim app.active == three as and_Ctrl_Shift_Tab_goes_back_round_to_the_last
+    call Harness.shortcut(app, "Tab", yes, yes) as backward_again
+    claim app.active == two also GUI.get("filetabs", "selection") == 1 as and_the_strip_follows
+    call Harness.event(app, "menu_view", "menu", "next_file") as from_the_menu
+    claim app.active == three as the_View_menu_has_both
+    call Studio.close_file(app, two) as close_the_middle
+    claim app.active == three as closing_a_file_that_is_not_active_leaves_the_active_one
+    call Studio.keep(app, "active", one) as to_first
+    call Studio.close_file(app, one) as close_the_first
+
+    claim (app.active == three
+            also app.order == [three]) as closing_the_active_file_goes_to_the_file_that_was_after_it
+
+    call Studio.open_file(app, two) as reopened_two
+    call Studio.open_file(app, one) as reopened_one
+    claim app.order == [three, two, one] as files_are_opened_after_the_others
+    call Studio.close_file(app, one) as close_the_last
+
+    claim (app.active == two
+    ) as closing_the_active_file_when_it_was_the_last_goes_to_the_one_before_it
+
+    call Studio.close_file(app, two) as close_two
+    call Studio.close_file(app, three) as close_three
+    call Harness.shortcut(app, "Tab", yes, no) as with_none_open
+    claim app.active == "" as and_with_no_file_open_Ctrl_Tab_does_nothing
+
+test "the right button over the editor opens a menu where it was pressed, with Cut and Copy for a selection, and F10 opens the menu bar":
+    call Harness.begin() as app
+
+    call Harness.file("build/studio-ui/context.bcc",
+            "job start():\n    give 1\n    give 2\n") as path
+
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+    call GUI.frame("studio") as drawn
+    area = GUI.rect_of("editor")
+    x = area[0] + 44 + 6 + 12 * 6 + 3
+    y = area[1] + 4 + 20 + 5
+    call GUI.feed("studio", {"type": "mouse_down", "x": x, "y": y, "button": 2}) as right_press
+    call Harness.drain(app) as handled
+
+    claim (GUI.state().open == "menu_context"
+            also GUI.state().menu_at == [x, y]) as a_right_press_opens_the_menu_at_the_pointer
+
+    claim (app.docs[path].row == 1
+            also app.docs[path].col == 6) as and_the_caret_goes_under_the_pointer
+
+    entries = GUI.get("menu_context", "entries")
+
+    claim (entries[0].id == "edit_cut"
+            also entries[0].enabled == no
+            also entries[1].enabled == no
+            also entries[2].enabled == yes
+            also entries[3].enabled == yes
+    ) as with_nothing_selected_Cut_and_Copy_are_not_available_and_Paste_and_Select_all_are
+
+    call GUI.key("studio", "Escape", no, no) as escape
+    claim GUI.state().open == absent as Escape_closes_it
+    call Harness.key(app, "A", yes, no) as select_all
+
+    call GUI.feed("studio",
+            {"type": "mouse_down", "x": x, "y": y, "button": 2}) as right_press_inside
+
+    call Harness.drain(app) as handled_inside
+
+    claim (lacking Document.span(app.docs[path]).empty
+            also GUI.get("menu_context", "entries")[0].enabled == yes
+            also GUI.get("menu_context", "entries")[1].enabled == yes
+    ) as a_right_press_inside_the_selection_keeps_it_and_Cut_and_Copy_work_on_it
+
+    call Harness.event(app, "menu_context", "menu", "edit_duplicate") as chosen
+
+    claim (measure(Harness.lines()) == 7
+    ) as choosing_Duplicate_line_does_what_the_key_does_which_for_a_selection_of_everything_copies_every_row_but_the_empty_one_it_ends_with
+
+    call GUI.key("studio", "Escape", no, no) as close
+
+    call GUI.feed("studio", {"type": "mouse_down", "x": area[0] + 5, "y": area[1] + area[3] - 3,
+            "button": 2}) as below_the_text
+
+    call Harness.drain(app) as handled_below
+
+    claim (GUI.state().open == "menu_context"
+    ) as and_a_press_below_the_last_row_puts_the_caret_at_its_end_and_still_opens_it
+
+    call GUI.key("studio", "Escape", no, no) as close_again
+    call Harness.shortcut(app, "F10", no, no) as f10
+
+    claim (GUI.state().open == "menu_file"
+            also GUI.state().menu_at == absent
+            also GUI.get("menu_file", "entries") == Studio.file_entries(app)
+    ) as F10_opens_the_File_menu_with_its_entries_made_again
+
+    call GUI.key("studio", "Right", no, no) as right
+    claim GUI.state().open == "menu_edit" as and_Right_goes_on_to_the_Edit_menu
+
+test "dragging the bars between the panes sets their sizes within limits, a double-click puts them back, and a new interface size does too":
+    call Harness.begin() as app
+    call GUI.frame("studio") as drawn
+    call GUI.rect_of("side") as side
+    call GUI.rect_of("studio") as whole
+    default_side = Studio.side_width(app.scale)
+
+    claim (side[2] == default_side
+            also app.side_px == -1) as the_side_column_starts_at_the_width_the_interface_size_gives
+
+    call Harness.event(app, "split_side", "split", {"x": 400, "y": 100, "done": no}) as dragged
+
+    claim (GUI.get("side", "width") == 400 - side[0] - 6
+            also app.side_px == 400 - side[0] - 6
+    ) as dragging_makes_the_column_as_wide_as_the_pointer_is_far_from_the_left_of_the_window
+
+    call Harness.event(app, "split_side", "split", {"x": 5, "y": 100, "done": no}) as far_left
+    claim GUI.get("side", "width") == 120 as it_is_never_narrower_than_120
+    call Harness.event(app, "split_side", "split", {"x": 5000, "y": 100, "done": no}) as far_right
+
+    claim (GUI.get("side", "width") == whole[2] - 360
+    ) as nor_so_wide_that_the_editor_has_less_than_360_pixels_beside_it
+
+    call Harness.event(app, "split_side", "split", {"x": -1, "y": -1, "done": yes}) as reset
+
+    claim (GUI.get("side", "width") == default_side
+            also app.side_px == -1) as a_double_click_puts_it_back_and_keeps_no_size
+
+    call GUI.frame("studio") as drawn_again
+    call GUI.rect_of("panels") as panels
+    call GUI.rect_of("editor") as editor
+    bottom = panels[1] + panels[3]
+
+    call Harness.event(app, "split_panels", "split",
+            {"x": 300, "y": bottom - 200, "done": no}) as raised
+
+    claim (GUI.get("panels", "height") == 196
+            also app.panels_px == 196
+    ) as dragging_up_makes_the_panels_as_tall_as_the_pointer_is_far_above_their_bottom
+
+    call Harness.event(app, "split_panels", "split",
+            {"x": 300, "y": bottom + 100, "done": no}) as sunk
+
+    claim GUI.get("panels", "height") == 60 as they_are_never_shorter_than_60
+    call Harness.event(app, "split_panels", "split", {"x": 300, "y": 0, "done": no}) as to_the_top
+
+    claim (GUI.get("panels", "height") == bottom - editor[1] - 15 - 120
+    ) as nor_so_tall_that_the_editor_has_less_than_120_pixels
+
+    call Harness.event(app, "split_panels", "split",
+            {"x": 300, "y": bottom - 200, "done": yes}) as let_go
+
+    call GUI.frame("studio") as after
+
+    claim (GUI.rect_of("editor")[3] >= 120
+            also measure(GUI.get("editor", "lines")) >= 1
+    ) as when_it_is_let_go_the_editor_is_drawn_again_at_its_new_size
+
+    call Harness.event(app, "interface_size", "select", "150%") as new_size
+
+    claim (app.side_px == -1
+            also app.panels_px == -1
+            also GUI.get("side", "width") == Studio.side_width(3)
+            also GUI.get("panels", "height") == Studio.panels_height(3)
+    ) as a_new_interface_size_gives_the_panes_the_sizes_that_size_gives
+
+    call Harness.event(app, "split_panels", "split",
+            {"x": -1, "y": -1, "done": yes}) as panels_reset
+
+    claim app.panels_px == -1 as and_a_double_click_on_the_lower_bar_keeps_no_size_either
+
+test "the sizes of the panes are kept in the settings only when they were dragged, and read back with anything wrong ignored":
+    claim (Studio.layout_text(-1, -1) == ""
+            also Studio.layout_text(300, -1) == "side 300\n"
+            also Studio.layout_text(-1, 150) == "panels 150\n"
+            also Studio.layout_text(300, 150) == "side 300\npanels 150\n"
+    ) as the_lines_are_there_only_for_a_pane_that_was_dragged
+
+    claim (Studio.layout_from("side 300\npanels 150\n") == {"side": 300, "panels": 150}
+            also Studio.layout_from("zoom auto\ntheme dark\nside 250\n") == {"side": 250,
+                    "panels": -1}
+    ) as and_read_back_among_the_other_lines
+
+    claim (Studio.layout_from("") == {"side": -1, "panels": -1}
+            also Studio.layout_from("side 20\npanels 99999\n") == {"side": -1, "panels": -1}
+            also Studio.layout_from("side wide\npanels\nside 1 2\n") == {"side": -1, "panels": -1}
+    ) as a_size_that_is_not_60_to_4000_or_not_a_number_is_left_out
+
+    claim (Studio.layout_from("side 300\r\npanels 150\r\n") == {"side": 300, "panels": 150}
+    ) as line_endings_made_by_Windows_are_read
+
+    claim (Studio.settings_from("zoom 4\ntheme dark\nside 300\n") == {"zoom": 4, "dark": yes}
+    ) as and_the_zoom_and_the_theme_are_read_as_before_whatever_follows
+
+    call Harness.begin() as app
+    call Runtime.remove_tree("build/studio-ui/settings-layout.txt") as clean
+    call Studio.keep(app, "settings", "build/studio-ui/settings-layout.txt") as given_a_file
+    call Studio.keep(app, "side_px", 300) as side
+    call Studio.keep(app, "panels_px", 150) as panels
+    call Studio.save_settings(app) as written
+    call Studio.open("build/studio-ui/settings-layout.txt") as read
+
+    claim (read.text == "zoom auto\ntheme light\nside 300\npanels 150\n"
+    ) as the_settings_file_has_the_two_lines_after_the_zoom_and_the_theme
+
+    call Studio.keep(app, "side_px", -1) as none
+    call Studio.keep(app, "panels_px", -1) as no_panels
+    call Studio.save_settings(app) as written_again
+    call Studio.open("build/studio-ui/settings-layout.txt") as read_again
+    claim read_again.text == "zoom auto\ntheme light\n" as and_nothing_more_when_none_was_dragged
+    call Runtime.remove_tree("build/studio-ui/settings-layout.txt") as cleaned
+
+test "the status line says how much is selected and how the lines end, and refreshing what has not changed does not lay the window out again":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/status.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+
+    claim (holds(Studio.status_detail(app), "LF")
+            also lacking holds(Studio.status_detail(app), "selected")
+    ) as an_ordinary_file_says_LF_and_nothing_is_selected
+
+    call Harness.event(app, "editor", "pointer", {"row": 0, "column": 0, "gutter": no,
+            "phase": "down", "clicks": 1, "shift": no}) as placed
+
+    call Harness.event(app, "editor", "pointer",
+            {"row": 0, "column": 3, "gutter": no, "phase": "drag"}) as dragged
+
+    claim holds(Studio.status_detail(app), "3 selected") as three_characters_selected_says_so
+
+    call Harness.event(app, "editor", "pointer",
+            {"row": 1, "column": 2, "gutter": no, "phase": "drag"}) as dragged_down
+
+    claim (holds(Studio.status_detail(app), "2 lines selected")
+    ) as and_a_selection_over_rows_says_how_many_rows
+
+    call Harness.file("build/studio-ui/windows.bcc", "a\r\nb\r\n") as crlf_path
+    call Studio.open_file(app, crlf_path) as opened_crlf
+    claim holds(Studio.status_detail(app), "CRLF") as a_file_with_Windows_line_endings_says_CRLF
+    call Studio.open_file(app, path) as back
+    call Studio.refresh(app) as first_refresh
+    call GUI.frame("studio") as drawn
+    call Studio.refresh(app) as refreshed
+
+    claim (lacking GUI.state().relayout
+    ) as refreshing_what_has_not_changed_does_not_lay_the_window_out_again
+
+    call Studio.keep(app, "listed",
+            [{"path": path, "row": 0, "text": "x", "kind": "error"}]) as problems
+
+    call Studio.refresh(app) as refreshed_with_a_problem
+    claim GUI.state().relayout as but_a_new_list_of_problems_does
+
+test "files with names Windows cannot make, or that are devices, are refused with the reason, and a name that differs only in case is the file that is open":
+    call Harness.begin() as app
+
+    claim (Studio.name_refusal("tools/helper.bcc") == ""
+            also Studio.name_refusal("a b.bcc") == ""
+            also Studio.name_refusal("caf" + Runtime.char_text(233) + ".bcc") == ""
+    ) as ordinary_names_are_fine
+
+    claim (begins_with(Studio.name_refusal("a<b.bcc"), "A name cannot have")
+            also begins_with(Studio.name_refusal("a|b"), "A name cannot have")
+            also begins_with(Studio.name_refusal("what?"), "A name cannot have")
+            also begins_with(Studio.name_refusal("a*b"), "A name cannot have")
+            also begins_with(Studio.name_refusal("a\"b"), "A name cannot have")
+            also begins_with(Studio.name_refusal("a:b"), "A name cannot have")
+    ) as the_characters_Windows_does_not_allow_are_refused
+
+    claim (begins_with(Studio.name_refusal("tab" + Runtime.char_text(9) + "here"),
+            "A name cannot have")
+            also begins_with(Studio.name_refusal("line" + Runtime.char_text(10) + "break"),
+                    "A name cannot have")
+    ) as and_a_tab_or_a_line_break
+
+    claim (finishes_with(Studio.name_refusal("con"),
+            "a name Windows keeps for a device, so no file can have it")
+            also finishes_with(Studio.name_refusal("tools/NUL.bcc"), "so no file can have it")
+            also finishes_with(Studio.name_refusal("com1"), "so no file can have it")
+            also finishes_with(Studio.name_refusal("lpt9.txt"), "so no file can have it")
+            also finishes_with(Studio.name_refusal("Aux.x.y"), "so no file can have it")
+    ) as a_device_is_refused_with_or_without_an_ending_and_in_any_case
+
+    claim (Studio.name_refusal("console.bcc") == ""
+            also Studio.name_refusal("auxiliary") == ""
+            also Studio.name_refusal("com10") == "") as but_a_name_that_only_starts_like_one_is_fine
+
+    claim (begins_with(Studio.name_refusal("a./b"), "A part of a name cannot end")
+            also begins_with(Studio.name_refusal("a /b"), "A part of a name cannot end")
+    ) as a_folder_name_that_ends_with_a_dot_or_a_space_is_refused_since_Windows_would_drop_it
+
+    claim (Studio.name_refusal("a//b") == "A name cannot have an empty part"
+            also begins_with(Studio.name_refusal(copies("x", 201)),
+                    "A part of a name has more than 200")
+            also begins_with(Studio.name_refusal(copies("a/", 130)), "That name is too long")
+    ) as an_empty_part_a_long_part_and_a_long_path_are_refused
+
+    claim (Studio.bcc_name("con") == ""
+            also Studio.bcc_name("a<b") == ""
+            also Studio.bcc_name("nul.bcc") == ""
+            also Studio.bcc_name("ok") == "ok.bcc") as bcc_name_gives_nothing_for_a_refused_name
+
+    claim (finishes_with(Studio.bcc_reason("con"), "so no file can have it")
+            also begins_with(Studio.bcc_reason("../x"), "A name is a path inside")
+    ) as and_bcc_reason_says_why
+
+    call Studio.new_file(app, "build/studio-ui/what?") as made_odd
+
+    claim (lacking made_odd
+            also holds(app.status, "cannot have any of")
+            also lacking keeps_key(app.docs, "build/studio-ui/what?.bcc")
+    ) as New_with_such_a_name_says_why_and_makes_no_file
+
+    call Studio.new_file(app, "con") as made_device
+
+    claim (lacking made_device
+            also holds(app.status, "Windows keeps for a device")) as and_for_a_device
+
+    call Studio.open_file(app, "con") as opened_device
+
+    claim (lacking opened_device
+            also holds(app.status, "Windows keeps for a device")
+            also app.order == []
+    ) as Open_with_a_device_name_reads_nothing_since_reading_one_waits_on_the_hardware
+
+    call Harness.file("build/studio-ui/Case.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as first
+    call Studio.open_file(app, "build/studio-ui/CASE.bcc") as second
+
+    claim (app.order == ["build/studio-ui/Case.bcc"]
+            also app.active == "build/studio-ui/Case.bcc"
+    ) as opening_the_same_file_in_another_case_activates_the_open_one_and_does_not_open_a_second
+
+    claim (Studio.known_as(app, "BUILD/STUDIO-UI/case.bcc") == "build/studio-ui/Case.bcc"
+            also Studio.known_as(app, "other.bcc") == "other.bcc") as known_as_finds_the_open_name
+
+    call Studio.save_as(app, "build/studio-ui/CASE") as same_name_again
+
+    claim (lacking same_name_again
+            also holds(app.status, "already exists")
+    ) as and_Save_as_to_a_name_that_is_the_open_file_in_another_case_is_refused
+
+test "a file that is not text is not opened, and neither is one that is too large":
+    call Harness.begin() as app
+
+    call Harness.file("build/studio-ui/binary.bcc",
+            "MZ" + Runtime.char_text(0) + "data" + Runtime.char_text(0)) as binary_path
+
+    call Studio.open_file(app, binary_path) as opened_binary
+
+    claim (lacking opened_binary
+            also holds(app.status, "is not a text file")
+            also app.order == []
+    ) as a_file_with_a_zero_in_its_first_8000_characters_is_refused_since_saving_it_would_damage_it
+
+    claim (Studio.is_text("plain text")
+            also Studio.is_text("")
+            also Studio.is_text("caf" + Runtime.char_text(233))
+            also lacking Studio.is_text("a" + Runtime.char_text(0))
+    ) as text_is_text_and_a_zero_is_not
+
+    claim (lacking Studio.is_text(copies("x", 4000001))
+            also Studio.is_text(copies("x", 4000000))) as and_four_million_characters_is_the_most
+
+    claim (Studio.is_text(copies("x", 9000) + Runtime.char_text(0))
+    ) as a_zero_after_8000_characters_is_not_looked_for
+
+test "a file that another program changed is read again when it has no edits here, left alone with a warning when it has, and Save asks before replacing it":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/outside.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+
+    claim (keeps_key(app.disk, path)
+            also app.disk[path] == Studio.disk_mark("job start():\n    give 1\n")
+    ) as opening_a_file_notes_what_the_disk_holds
+
+    call Studio.check_disk(app) as nothing
+    claim nothing == 0 as with_nothing_changed_nothing_is_read_again
+    call Studio.changed_on_disk(app, path, yes) as same
+    claim lacking same as and_the_file_is_not_said_to_differ
+    call Harness.file(path, "job start():\n    give 2\n    give 3\n") as rewritten
+    call Studio.changed_on_disk(app, path, yes) as differs
+    claim differs as after_another_program_writes_it_it_differs
+    call Studio.check_disk(app) as reloaded
+
+    claim (reloaded == 1
+            also Document.text(app.docs[path]) == "job start():\n    give 2\n    give 3\n"
+            also holds(app.status, "has been read again")) as a_file_without_edits_is_read_again
+
+    claim measure(GUI.get("editor", "lines")) >= 3 as and_the_editor_shows_the_new_text
+    call Harness.type_text(app, "zz") as edited
+    call Harness.file(path, "job start():\n    give 9\n") as changed_again
+    call Studio.check_disk(app) as left_alone
+
+    claim (left_alone == 0
+            also holds(Document.text(app.docs[path]), "zz")
+            also holds(app.status, "unsaved changes here")
+    ) as a_file_with_edits_is_left_alone_and_a_person_is_told
+
+    call Studio.say(app, "something else") as other_status
+    call Studio.check_disk(app) as again
+    claim app.status == "something else" as and_is_told_only_once
+    call Studio.save_file(app, path) as refused
+    call Studio.open(path) as on_disk
+
+    claim (lacking refused
+            also holds(on_disk.text, "give 9")
+            also holds(app.status, "Not saved")
+    ) as Save_asks_and_with_no_yes_does_not_replace_what_is_on_disk
+
+    call Runtime.record_assign(GUI.state(), "dialogs", GUI.state().dialogs + [yes]) as answered_yes
+    call Studio.save_file(app, path) as accepted
+    call Studio.open(path) as written
+    claim accepted also holds(written.text, "zz") as and_with_yes_it_does
+    call Studio.changed_on_disk(app, path, yes) as known_again
+    claim lacking known_again as after_which_the_disk_is_known_again
+    call Harness.file(path, "job start():\n    give 5\n") as outside_once_more
+    call Studio.revert(app) as reverted
+    claim holds(Document.text(app.docs[path]), "give 5") as Revert_reads_the_disk
+    call Harness.file("build/studio-ui/tabsfile.bcc", "x\tb\r\ny\n") as tabs_path
+    call Studio.open_file(app, tabs_path) as opened_tabs
+    call Studio.changed_on_disk(app, tabs_path, yes) as tabs_differ
+
+    claim (lacking tabs_differ
+    ) as a_file_with_tabs_and_Windows_line_endings_does_not_look_changed_by_being_opened
+
+    call Runtime.remove_tree(path) as vanished
+    call Studio.changed_on_disk(app, path, yes) as gone
+    call Studio.check_disk(app) as checked_gone
+    claim lacking gone also checked_gone == 0 as a_file_that_is_gone_is_left_alone
+    call Studio.changed_on_disk(app, "build/studio-ui/never-opened.bcc", yes) as never
+    claim lacking never as and_one_that_was_never_opened_does_not_differ
+
+test "changes on disk are noticed by size first, and by text only for the active file and only when it is small":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/size-a.bcc", "job start():\n    give 1\n") as first
+    call Harness.file("build/studio-ui/size-b.bcc", "job start():\n    give 1\n") as second
+    call Studio.open_file(app, first) as opened_first
+    call Studio.open_file(app, second) as opened_second
+
+    claim (app.disk_size[first] == 24
+            also app.disk_size[second] == 24) as opening_notes_how_many_bytes_the_file_has
+
+    call Runtime.file_size(first) as size_a
+    call Runtime.file_size("build/studio-ui/does-not-exist.bcc") as size_missing
+
+    claim (size_a == 24
+            also size_missing == -1
+    ) as Runtime_file_size_gives_the_size_and_minus_one_for_a_file_that_is_not_there
+
+    claim app.active == second as the_file_opened_last_is_the_active_one
+    call Harness.file(first, "job start():\n    give 2\n") as same_size_other
+    call Studio.changed_on_disk(app, first, no) as not_deep
+    call Studio.changed_on_disk(app, first, yes) as deep
+
+    claim (lacking not_deep
+            also deep) as a_change_that_keeps_the_size_is_found_only_by_reading_the_file
+
+    call Studio.check_disk(app) as checked
+
+    claim (checked == 0
+            also holds(Document.text(app.docs[first]), "give 1")
+    ) as and_a_file_that_is_not_the_active_one_is_not_read_for_it
+
+    call Studio.keep(app, "active", first) as made_active
+    call Studio.check_disk(app) as checked_active
+
+    claim (checked_active == 1
+            also holds(Document.text(app.docs[first]), "give 2")) as the_active_one_is
+
+    call Harness.file(second, "job start():\n    give 1\n    give 4\n") as longer
+    call Studio.check_disk(app) as checked_by_size
+
+    claim (checked_by_size == 1
+            also holds(Document.text(app.docs[second]), "give 4")
+    ) as a_change_of_size_is_found_for_any_open_file_without_reading_the_others
+
+    claim app.disk_size[second] == 35 as and_the_new_size_is_noted
+    call Harness.file("build/studio-ui/size-big.bcc", copies("x\n", 40000)) as big
+    call Studio.open_file(app, "build/studio-ui/size-big.bcc") as opened_big
+    call Harness.file("build/studio-ui/size-big.bcc", copies("y\n", 40000)) as big_same_size
+    call Studio.changed_on_disk(app, "build/studio-ui/size-big.bcc", yes) as big_differs
+
+    claim (lacking big_differs
+    ) as a_file_of_65536_bytes_or_more_is_not_read_to_look_for_a_change_that_keeps_its_size_which_Save_still_checks_by_its_size_alone
+
+test "a command does not start when a changed file could not be saved":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/unsaveable.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.keep(app, "compiler", "bcc.exe") as compiler
+    call Harness.type_text(app, "x") as edited
+    call Runtime.record_assign(GUI.state(), "dialogs", GUI.state().dialogs + [no]) as declined
+    call Harness.file(path, "job start():\n    give 8\n") as changed_outside
+    call Studio.begin(app, "check") as started
+
+    claim (lacking started
+            also holds(app.status, "check did not start")
+            also holds(app.status, "could not be saved")
+            also app.task == absent
+    ) as Check_does_not_start_while_a_changed_file_is_not_saved_so_the_compiler_never_reads_an_old_file
+
+test "the panes are kept inside a short window, and a window that shrinks takes the panes in with it":
+    call Harness.begin() as app
+    call GUI.feed("studio", {"type": "resize", "width": 1040, "height": 420}) as short
+    call Harness.drain(app) as handled
+
+    claim (GUI.get("panels", "height") <= 168
+            also GUI.get("panels", "height") >= 60
+    ) as the_panels_take_at_most_40_percent_of_the_window_and_at_least_60_pixels
+
+    call GUI.feed("studio", {"type": "resize", "width": 1040, "height": 660}) as tall
+    call Harness.drain(app) as handled_tall
+
+    claim (GUI.get("panels", "height") == Studio.panels_height(app.scale)
+    ) as and_in_a_taller_window_they_are_the_size_they_were_asked_for
+
+    call GUI.feed("studio", {"type": "resize", "width": 500, "height": 660}) as narrow
+    call Harness.drain(app) as handled_narrow
+
+    claim (GUI.get("side", "width") == 140
+    ) as a_narrow_window_leaves_360_pixels_for_the_editor_and_the_side_column_gives_way
+
+    call GUI.feed("studio", {"type": "resize", "width": 300, "height": 660}) as very_narrow
+    call Harness.drain(app) as handled_very_narrow
+    claim GUI.get("side", "width") == 120 as but_never_goes_below_120
+    call GUI.feed("studio", {"type": "resize", "width": 1040, "height": 660}) as back
+    call Harness.drain(app) as handled_back
+    claim GUI.get("side", "width") == Studio.side_width(app.scale) as and_comes_back_with_the_window
+
+test "rows taken away while a document is scrolled down bring the window back inside the text":
+    call Harness.begin() as app
+    rows = []
+
+    walk number through counting(0, 200):
+        add "row " + to_phrase(number) to rows
+
+    call Harness.file("build/studio-ui/scrolled.bcc", stitch(rows, "\n") + "\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.scroll_to(app, 190) as scrolled
+    claim app.docs[path].top == 190 as the_document_is_scrolled_near_its_end
+    call Harness.key(app, "A", yes, no) as select_everything
+    call Harness.type_text(app, "short") as replaced
+
+    claim (Document.row_count(app.docs[path]) == 1
+            also app.docs[path].top <= 0
+    ) as replacing_everything_with_one_row_brings_the_window_back_to_it
+
+    call Studio.refresh(app) as shown
+
+    claim (measure(GUI.get("editor", "lines")) == 1
+    ) as and_the_editor_shows_that_row_and_not_an_empty_space
+
+    claim (Document.fit(overlay(app.docs[path], {"top": 99})).top == 0
+    ) as Document_fit_keeps_the_first_row_shown_inside_the_text
+
+    claim (Document.scroll_to_caret(overlay(app.docs[path], {"top": 50}), 10, 40).top == 0
+    ) as and_so_does_scrolling_to_the_caret
+
+test "the project list can be filtered: Ctrl+P goes to the Filter field, what is typed narrows the list, Enter opens the first match, and Escape puts the tree back":
+    call Harness.begin() as app
+
+    claim (GUI.exists("project_filter")
+            also GUI.get("project_filter", "label") == "Filter"
+    ) as the_window_has_a_Filter_field_over_the_project_list
+
+    call Harness.shortcut(app, "P", yes, no) as quick
+
+    claim (GUI.state().focus == "project_filter"
+            also holds(app.status, "part of a file name")) as Ctrl_P_goes_there
+
+    call Studio.scan(app) as scanned
+    call Studio.refresh(app) as shown
+    everything = measure(app.rows)
+
+    claim (everything > 5
+            also app.rows[0].path == "cli.bcc") as with_nothing_typed_the_list_is_the_tree
+
+    call GUI.set("project_filter", "value", "studio_doc") as typed
+    call GUI.emit("project_filter", "change", "studio_doc") as changed
+    call Harness.drain(app) as handled
+
+    claim (measure(app.rows) == 1
+            also app.rows[0].path == "tests/studio_document.bcc"
+            also app.rows[0].kind == "file") as typing_narrows_the_list_to_the_files_that_match
+
+    claim (GUI.get("files", "items") == ["  studio_document.bcc   (tests)"]
+            also holds(GUI.get("project_title", "text"), "1 of")
+    ) as each_shown_as_its_name_and_its_folder_and_the_heading_counts_them
+
+    call GUI.set("project_filter", "value", "STUDIO_TASKS") as two_words
+    call GUI.emit("project_filter", "change", "x") as changed_two
+    call Harness.drain(app) as handled_two
+
+    claim (measure(app.rows) == 1
+            also app.rows[0].path == "tests/studio_tasks.bcc") as the_match_is_in_any_case
+
+    call GUI.set("project_filter", "value", "no-such-file-anywhere") as nothing
+    call GUI.emit("project_filter", "change", "x") as changed_none
+    call Harness.drain(app) as handled_none
+
+    claim (measure(app.rows) == 0
+            also GUI.get("files", "items") == []) as a_filter_that_matches_nothing_shows_nothing
+
+    call GUI.key("studio", "Enter", no, no) as enter_none
+    call Harness.drain(app) as handled_enter_none
+
+    claim (holds(app.status, "No file matches")
+            also app.order == []) as and_Enter_says_so_and_opens_nothing
+
+    call GUI.set("project_filter", "value", "version") as version
+    call GUI.emit("project_filter", "change", "x") as changed_version
+    call Harness.drain(app) as handled_version
+    call Harness.event(app, "project_filter", "submit", "version") as submitted
+
+    claim (app.active == "version.bcc"
+            also GUI.state().focus == "editor"
+    ) as Enter_opens_the_first_match_and_the_editor_has_the_focus
+
+    call GUI.set("project_filter", "value", "zzz") as again
+    call GUI.emit("project_filter", "change", "x") as changed_again
+    call Harness.drain(app) as handled_again
+    call GUI.focus("project_filter") as in_the_field
+    call GUI.key("studio", "Escape", no, no) as escape
+    call Harness.drain(app) as handled_escape
+
+    claim (GUI.text_of(GUI.get("project_filter", "value")) == ""
+            also measure(app.rows) == everything
+            also GUI.state().focus == "editor"
+    ) as Escape_empties_the_field_puts_the_tree_back_and_gives_the_editor_the_focus
+
+    claim (measure(Project.matching(["a/b.bcc", "A/C.bcc", "d.bcc"], "a/")) == 2
+            also measure(Project.matching(["a.bcc"], "")) == 1
+            also measure(Project.matching(["a.bcc"], "   ")) == 1
+    ) as the_match_is_by_substring_and_an_empty_filter_matches_everything
+
+    paths = []
+
+    walk number through counting(0, 300):
+        add "f" + to_phrase(number) + ".bcc" to paths
+
+    claim measure(Project.matching(paths, "f")) == 200 as at_most_200_are_listed
+
+test "a project list scrolled down shows what the filter leaves and a click on it opens that file":
+    call Harness.begin() as app
+    call Studio.scan(app) as scanned
+    call Studio.refresh(app) as shown
+    call GUI.frame("studio") as drawn
+    call GUI.set("files", "scroll", 80) as scrolled_down
+    call GUI.set("project_filter", "value", "studio_doc") as typed
+    call GUI.emit("project_filter", "change", "studio_doc") as changed
+    call Harness.drain(app) as handled
+    call GUI.frame("studio") as drawn_again
+
+    claim (measure(GUI.get("files", "items")) == 1
+            also GUILayout.first_row(GUI.get("files", "scroll"), 1, 4) == 0
+    ) as the_list_that_was_scrolled_to_row_80_has_one_item_and_it_is_shown_from_the_first_row
+
+    call GUI.rect_of("files") as box
+
+    call GUI.feed("studio",
+            {"type": "mouse_down", "x": box[0] + 30, "y": box[1] + 8, "button": 1}) as pressed
+
+    call GUI.feed("studio",
+            {"type": "mouse_up", "x": box[0] + 30, "y": box[1] + 8, "button": 1}) as released
+
+    call Harness.drain(app) as handled_click
+
+    claim (app.active == "tests/studio_document.bcc"
+    ) as and_a_click_on_its_first_row_opens_that_file_and_not_nothing
+
+    call GUI.set("project_filter", "value", "") as cleared
+    call GUI.emit("project_filter", "change", "") as changed_back
+    call Harness.drain(app) as handled_back
+    claim measure(GUI.get("files", "items")) > 5 as and_with_the_filter_emptied_the_tree_is_back
+
+test "the window has no Buy button, no License panel, and no payment page to open":
+    call Harness.begin() as app
+
+    walk ident through ["buy", "buy_github", "buy_pay", "buy_copy", "license_tab",
+            "license_buttons",
+            "license_text"]:
+        claim lacking GUI.exists(ident) as nothing_of_a_payment_is_in_the_window
+
+    claim GUI.exists("find_tab") also GUI.exists("input_tab") as the_panels_are_still_Find_and_Input
+    claim GUI.get("panels", "selection") != 4 as and_there_is_no_fifth_to_choose
+    claim "tab_license" outside Menus.ids(Studio.view_entries(app)) as and_the_View_menu_offers_none
+    claim "buy" outside Menus.ids(Studio.help_entries(app)) as and_Help_offers_no_Buy_entry
+    claim lacking keeps_key(app, "opened") as and_a_window_remembers_no_page_it_opened
+
+test "the ruler at column 100 is off until it is turned on in View, and then it stays on":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/ruler.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+
+    claim (app.ruler == no
+            also GUI.get("editor", "ruler") == 0) as a_new_Studio_has_no_line_down_the_editor
+
+    claim Studio.ruler_column(app) == 0 as and_asks_for_no_ruler
+
+    claim (Menus.find(Studio.view_entries(app), "ruler").checked == no
+            also Menus.find(Studio.view_entries(app), "ruler").text == "Ruler at column 100"
+    ) as the_View_menu_has_it_unticked
+
+    call Harness.event(app, "menu_view", "menu", "ruler") as turned_on
+
+    claim (app.ruler == yes
+            also GUI.get("editor", "ruler") == 100
+            also holds(app.status, "Ruler at column 100 is on")
+    ) as choosing_it_turns_it_on_and_the_editor_has_the_line_at_100
+
+    claim (Menus.find(Studio.view_entries(app), "ruler").checked == yes
+            also Studio.ruler_column(app) == Format.width()
+    ) as ticked_and_at_the_width_bcc_fmt_keeps_lines_to
+
+    call Harness.event(app, "menu_view", "menu", "ruler") as turned_off
+
+    claim (app.ruler == no
+            also GUI.get("editor", "ruler") == 0
+            also app.status == "Ruler off") as and_choosing_it_again_turns_it_off
+
+test "the ruler is kept in the settings only when it is on, and read back":
+    claim (Studio.extras_text(yes) == "ruler on\n"
+            also Studio.extras_text(no) == "") as the_line_is_there_only_when_the_ruler_is_on
+
+    claim (Studio.ruler_from("ruler on\n") == yes
+            also Studio.ruler_from("zoom auto\ntheme dark\nruler on\n") == yes
+            also Studio.ruler_from("ruler on\r\n") == yes
+    ) as it_is_read_back_among_the_other_lines_and_with_Windows_line_endings
+
+    claim (Studio.ruler_from("") == no
+            also Studio.ruler_from("zoom auto\n") == no
+            also Studio.ruler_from("ruler off\n") == no
+            also Studio.ruler_from("ruler\n") == no
+            also Studio.ruler_from("ruler on please\n") == no) as anything_else_is_off
+
+    claim (Studio.settings_from("zoom 4\ntheme dark\nruler on\n") == {"zoom": 4, "dark": yes}
+            also Studio.layout_from("side 300\nruler on\n") == {"side": 300, "panels": -1}
+    ) as and_the_zoom_theme_and_panes_are_read_as_before_whatever_follows
+
+    call Harness.begin() as app
+    call Runtime.remove_tree("build/studio-ui/settings-ruler.txt") as clean
+    call Studio.keep(app, "settings", "build/studio-ui/settings-ruler.txt") as given_a_file
+    call Studio.set_ruler(app, yes) as on
+    call Studio.open("build/studio-ui/settings-ruler.txt") as read
+
+    claim (read.text == "zoom auto\ntheme light\nruler on\n"
+    ) as turning_it_on_writes_the_line_after_the_zoom_and_the_theme
+
+    call Studio.set_ruler(app, no) as off
+    call Studio.open("build/studio-ui/settings-ruler.txt") as read_again
+    claim read_again.text == "zoom auto\ntheme light\n" as and_turning_it_off_takes_it_away
+    call Runtime.remove_tree("build/studio-ui/settings-ruler.txt") as cleaned
+
+test "opening and saving a document of thousands of lines takes memory in proportion to its size":
+    call Harness.begin() as app
+    lines = []
+
+    walk number through counting(0, 6000):
+        add "row " + number + " of a paragraph that is about as long as a line of a document" to lines
+
+    text = stitch(lines, "\n") + "\n"
+    size = Runtime.byte_length(text)
+    call Harness.file("build/studio-ui/big-document.bccdoc", text) as path
+    before = Memory.read(Memory.heap() + 16)
+    call Studio.open_file(app, path) as opened
+    spent = Memory.read(Memory.heap() + 16) - before
+    claim opened also measure(app.docs[path].lines) == 6001 as the_document_is_open_with_every_row
+
+    claim (spent < 60 * size
+    ) as opening_it_takes_less_than_sixty_times_its_size_where_it_once_took_thousands
+
+    before_paint = Memory.read(Memory.heap() + 16)
+    call Studio.refresh(app) as shown
+
+    claim (Memory.read(Memory.heap() + 16) - before_paint < 20 * size
+    ) as and_drawing_it_takes_little_beside_that
+
+    before_save = Memory.read(Memory.heap() + 16)
+    call Harness.type_text(app, "x") as edited
+    call Studio.save_file(app, path) as saved
+
+    claim (saved
+            also Memory.read(Memory.heap() + 16) - before_save < 60 * size
+    ) as and_so_does_changing_one_character_and_saving_it
+
+    call Runtime.read_file(path) as written
+
+    claim (Runtime.byte_length(Memory.text(written)) == size + 1
+    ) as and_the_file_has_the_one_character_more
+
+    call Runtime.remove_tree(path) as cleaned
+
+test "Ctrl with the wheel changes the interface size and scrolls nothing":
+    call Harness.begin() as app
+    start = app.scale
+    call Harness.event(app, "studio", "zoom", 120) as larger
+
+    claim (app.scale == start + 1
+            also app.zoom == start + 1) as a_turn_away_from_you_with_Ctrl_is_one_step_larger
+
+    call Harness.event(app, "studio", "zoom", -120) as smaller
+    claim app.scale == start as and_toward_you_one_step_smaller
+
+    walk number through counting(0, 12):
+        call Harness.event(app, "studio", "zoom", -120) as many_smaller
+
+    claim app.scale == 2 as and_100_percent_is_the_least
+
+    walk number through counting(0, 12):
+        call Harness.event(app, "studio", "zoom", 120) as many_larger
+
+    claim app.scale == 8 as and_400_percent_is_the_most
+
+test "Ctrl+M goes to the bracket that pairs with the one at the caret":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/pairs.bcc", "x = (1 + (2 * 3))\nplain\n") as path
+    call Studio.open_file(app, path) as opened
+
+    call Harness.event(app, "editor", "pointer", {"row": 0, "column": 5, "gutter": no,
+            "phase": "down", "clicks": 1, "shift": no}) as before_the_opening_one
+
+    call Harness.shortcut(app, "M", yes, no) as forward
+
+    claim (app.docs[path].row == 0
+            also app.docs[path].col == 17
+    ) as from_by_an_opening_bracket_the_caret_goes_after_its_closing_one
+
+    call Harness.shortcut(app, "M", yes, no) as back
+    claim app.docs[path].col == 4 as and_from_there_back_before_the_opening_one
+
+    call Harness.event(app, "editor", "pointer", {"row": 1, "column": 2, "gutter": no,
+            "phase": "down", "clicks": 1, "shift": no}) as elsewhere
+
+    call Harness.shortcut(app, "M", yes, no) as nowhere
+
+    claim (app.docs[path].row == 1
+            also holds(app.status, "No bracket at the caret")
+    ) as with_no_bracket_by_the_caret_it_says_so_and_stays
+
+test "Close others, Close all, and Reopen closed file":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/k1.bcc", "x\n") as one
+    call Harness.file("build/studio-ui/k2.bcc", "y\n") as two
+    call Harness.file("build/studio-ui/k3.bcc", "z\n") as three
+    call Studio.open_file(app, one) as opened_one
+    call Studio.open_file(app, two) as opened_two
+    call Studio.open_file(app, three) as opened_three
+
+    claim (Menus.find(Studio.file_entries(app), "reopen_closed").enabled == no
+            also Menus.find(Studio.file_entries(app), "close_others").enabled == yes
+    ) as before_anything_is_closed_there_is_nothing_to_reopen
+
+    call Studio.keep(app, "active", two) as middle
+    call Harness.event(app, "menu_file", "menu", "close_others") as others
+
+    claim (app.order == [two]
+            also app.active == two) as Close_others_closes_every_file_but_the_active_one
+
+    claim app.closed == [one, three] as and_remembers_them_in_the_order_they_were_closed
+    call Harness.shortcut(app, "T", yes, yes) as reopen
+
+    claim (app.order == [two, three]
+            also app.active == three
+            also app.closed == [one]) as Ctrl_Shift_T_opens_the_file_closed_last_again
+
+    call Harness.event(app, "menu_file", "menu", "reopen_closed") as reopen_from_menu
+    claim app.order == [two, three, one] as and_the_menu_does_the_same
+    call Harness.event(app, "menu_file", "menu", "reopen_closed") as nothing_left
+    claim holds(app.status, "No closed file") as with_none_left_it_says_so
+    call Harness.event(app, "menu_file", "menu", "close_all") as all
+
+    claim (app.order == []
+            also app.active == ""
+            also GUI.get("filetabs", "visible") == no) as Close_all_closes_them_all
+
+    claim app.closed == [two, three, one] as the_files_are_remembered_in_the_order_they_were_closed
+    call Runtime.remove_tree(one) as deleted
+    call Harness.event(app, "menu_file", "menu", "reopen_closed") as reopen_deleted
+
+    claim (app.order == [three]
+            also lacking keeps_key(app.docs, one)
+            also app.closed == [two]
+    ) as a_closed_file_that_has_been_deleted_is_skipped_and_the_one_before_it_is_opened
+
+    call Harness.type_text(app, "d") as dirtied
+    call Harness.event(app, "menu_file", "menu", "close_all") as asked
+
+    claim (app.order == [three]
+    ) as Close_all_leaves_a_file_with_changes_open_when_the_confirm_is_not_answered_yes
+
+test "Copy output and Clear output":
+    call Harness.begin() as app
+    call Studio.keep(app, "output", ["first line", "second line"]) as output
+    call Harness.event(app, "menu_tools", "menu", "copy_output") as copied
+    call GUI.clipboard_get() as held
+
+    claim (GUI.text_of(held) == "first line\nsecond line"
+            also holds(app.status, "Copied 2 lines")
+    ) as Copy_output_puts_every_line_on_the_clipboard
+
+    call Harness.event(app, "menu_tools", "menu", "clear_output") as cleared
+
+    claim (app.output == []
+            also GUI.get("output", "items") == []
+            also holds(app.status, "Output cleared")) as Clear_output_empties_it
+
+    claim (Menus.find(Studio.tools_entries(app), "copy_output").enabled == no
+            also Menus.find(Studio.tools_entries(app), "clear_output").enabled == no
+    ) as and_both_are_greyed_while_there_is_nothing
+
+test "the files of the last session come back when they are there or have unsaved edits kept, and a file that is gone is not made again as a new one":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/session-keep.bcc", "job start():\n    give 1\n") as kept
+    call Harness.file("build/studio-ui/session-recovered.bcc", "saved\n") as recovered_file
+    call Runtime.remove_tree("build/studio-ui/session-recovered.bcc") as removed
+    call Runtime.remove_tree("build/studio-ui/session-gone.bcc") as never_there
+    call Studio.recovery_path("build/studio-ui/session-recovered.bcc") as recovery
+    call Runtime.make_parents(recovery) as made
+    call Runtime.save_text(recovery, "kept edits\n") as saved_recovery
+    call Runtime.make_parents("build/studio-session.txt") as session_folder
+
+    call Runtime.save_text("build/studio-session.txt",
+            "file build/studio-ui/session-keep.bcc\nfile build/studio-ui/session-gone.bcc\nfile build/studio-ui/session-recovered.bcc\nfile con\nfile build/studio-ui/what?.bcc\nactive build/studio-ui/session-gone.bcc\n") as written
+
+    call Studio.restore(app, []) as restored
+
+    claim app.order == ["build/studio-ui/session-keep.bcc",
+            "build/studio-ui/session-recovered.bcc"] as only_files_that_exist_or_have_kept_edits_are_opened_and_a_device_or_an_odd_name_is_not
+
+    claim (holds(Document.text(app.docs["build/studio-ui/session-recovered.bcc"]), "kept edits")
+            also Document.dirty(app.docs["build/studio-ui/session-recovered.bcc"])
+    ) as the_one_with_kept_edits_has_them
+
+    claim (lacking keeps_key(app.docs, "build/studio-ui/session-gone.bcc")
+    ) as a_file_that_is_gone_is_not_made_again_with_the_template_program_in_it
+
+    claim (app.active == "build/studio-ui/session-recovered.bcc"
+    ) as and_when_the_file_that_was_active_is_gone_the_last_one_opened_is
+
+    call Runtime.remove_tree(recovery) as cleaned_recovery
+    call Runtime.save_text("build/studio-session.txt", "") as emptied
+    call Studio.restore(Studio.fresh("x"), ["build/studio-ui/session-keep.bcc"]) as explicit
+
+test "the Problems tab says how many problems there are":
+    call Harness.begin() as app
+    claim GUI.get("problems_tab", "text") == "Problems" as with_none_it_says_Problems
+    call Harness.file("build/studio-ui/tabcount.bcc", "job start():\n    give 1\n") as path
+
+    call Studio.keep(app, "listed", [{"path": path, "row": 0, "text": "one", "kind": "error"},
+            {"path": path, "row": 1, "text": "two", "kind": "error"}]) as problems
+
+    call Studio.refresh(app) as shown
+    claim GUI.get("problems_tab", "text") == "Problems (2)" as and_with_some_how_many
+    call Studio.keep(app, "listed", []) as cleared
+    call Studio.refresh(app) as shown_again
+    claim GUI.get("problems_tab", "text") == "Problems" as and_goes_back_when_they_are_gone
+
+test "the window has a menu bar of six menus, each with its entries":
+    call Harness.begin() as app
+
+    claim (GUI.exists("menubar")
+            also GUI.get("menu_file", "text") == "File"
+            also GUI.get("menu_edit", "text") == "Edit"
+            also GUI.get("menu_view", "text") == "View"
+            also GUI.get("menu_run", "text") == "Run"
+            also GUI.get("menu_tools", "text") == "Tools"
+            also GUI.get("menu_help", "text") == "Help"
+    ) as File_Edit_View_Run_Tools_and_Help_are_in_the_bar
+
+    claim Menus.ids(Studio.file_entries(app)) == ["new", "open", "save", "save_as", "save_all",
+            "close_file", "close_others", "close_all", "reopen_closed", "revert",
+            "exit"] as File_has_what_is_done_with_files
+
+    claim Menus.ids(Studio.edit_entries(app)) == ["edit_undo", "edit_redo", "edit_cut", "edit_copy",
+            "edit_paste", "edit_select_all", "find_open", "find_next", "find_prev", "replace_open",
+            "find_files", "quick_open", "go_to", "match_bracket", "edit_comment", "edit_duplicate",
+            "edit_delete_line", "edit_line_below", "edit_move_up",
+            "edit_move_down"] as Edit_has_the_editing_and_the_finding
+
+    claim Menus.ids(Studio.view_entries(app)) == ["theme_light", "theme_dark", "size_up",
+            "size_down", "size_auto", "ruler", "next_file", "prev_file", "tab_problems",
+            "tab_output", "tab_input", "tab_find"] as View_has_the_theme_the_size_and_the_panels
+
+    claim Menus.ids(Studio.run_entries(app)) == ["run", "stop", "check", "build", "export",
+            "build_all", "test", "approved"] as Run_has_the_commands_that_run_the_program
+
+    claim (Menus.ids(Studio.tools_entries(app)) == ["format", "lint", "audit", "copy_output",
+            "clear_output"]
+    ) as Tools_has_the_rest
+
+    claim (Menus.ids(Studio.help_entries(app)) == ["help_keys", "help_files", "help_about"]
+    ) as and_Help_has_the_keys_the_files_and_the_release
+
+    claim (GUI.get("menu_file", "entries") == Studio.file_entries(app)
+            also Studio.entries_for(app, "menu_run") == Studio.run_entries(app)
+            also Studio.entries_for(app, "files") == []
+    ) as the_bar_shows_what_Studio_says_and_a_widget_that_is_no_menu_has_none
+
+    claim GUI.validate().valid as and_every_control_still_has_a_name
+
+    claim (Menus.find(Studio.file_entries(app), "new").shortcut == "Ctrl+N"
+            also Menus.find(Studio.run_entries(app), "build_all").shortcut == "F9"
+            also Menus.find(Studio.edit_entries(app), "go_to").shortcut == "Ctrl+G"
+            also Menus.find(Studio.view_entries(app), "size_auto").shortcut == "Ctrl+0"
+    ) as the_shortcuts_written_beside_the_entries_are_the_ones_Studio_registers
+
+test "what a menu offers depends on whether a file is open, whether a command is running, the theme, and the panel shown, and it is made again when the menu opens":
+    call Harness.begin() as app
+
+    claim (Menus.find(Studio.file_entries(app), "new").enabled == yes
+            also Menus.find(Studio.file_entries(app), "save").enabled == no
+            also Menus.find(Studio.file_entries(app), "close_file").enabled == no
+            also Menus.find(Studio.file_entries(app), "save_all").enabled == no
+    ) as with_no_file_open_only_New_and_Open_can_be_chosen_of_File
+
+    claim (Menus.find(Studio.edit_entries(app), "edit_undo").enabled == no
+            also Menus.find(Studio.edit_entries(app), "find_files").enabled == yes
+    ) as and_the_editing_waits_for_a_file_except_the_search_of_the_project
+
+    claim (Menus.find(Studio.run_entries(app), "run").enabled == no
+            also Menus.find(Studio.run_entries(app), "stop").enabled == no
+            also Menus.find(Studio.run_entries(app), "build_all").enabled == yes
+    ) as and_so_do_the_commands_except_Build_all
+
+    call Harness.file("build/studio-ui/menus.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+
+    claim (Menus.find(Studio.file_entries(app), "save").enabled == yes
+            also Menus.find(Studio.edit_entries(app), "edit_undo").enabled == yes
+            also Menus.find(Studio.run_entries(app), "run").enabled == yes
+    ) as with_a_file_open_they_can_be_chosen
+
+    call Studio.keep(app, "task", {"action": "run", "path": path, "steps": ["x"], "step": 0,
+            "handle": -1, "stopped": no}) as busy
+
+    claim (Menus.find(Studio.run_entries(app), "stop").enabled == yes
+            also Menus.find(Studio.run_entries(app), "run").enabled == no
+            also Menus.find(Studio.run_entries(app), "build_all").enabled == no
+            also Menus.find(Studio.tools_entries(app), "format").enabled == no
+    ) as while_a_command_runs_Stop_can_be_chosen_and_the_others_cannot
+
+    call Studio.keep(app, "task", absent) as idle
+    call Studio.keep(app, "dark", yes) as dark
+    call GUI.set("panels", "selection", 3) as find_tab
+
+    claim (Menus.find(Studio.view_entries(app), "theme_dark").checked == yes
+            also Menus.find(Studio.view_entries(app), "theme_light").checked == no
+            also Menus.find(Studio.view_entries(app), "tab_find").checked == yes
+            also Menus.find(Studio.view_entries(app), "tab_output").checked == no
+    ) as the_ticks_of_View_say_the_theme_and_the_panel_that_are_in_force
+
+    claim (Menus.find(Studio.view_entries(app), "size_auto").checked == yes
+    ) as and_that_the_size_is_Automatic
+
+    call Studio.menu_opening(app, "menu_file") as made_again
+
+    claim (GUI.get("menu_file", "entries") == Studio.file_entries(app)
+            also Menus.find(GUI.get("menu_file", "entries"), "save").enabled == yes
+    ) as opening_a_menu_makes_its_entries_again_from_what_is_true_now
+
+    call Studio.menu_opening(app, "files") as not_a_menu
+
+    claim (lacking keeps_key(GUI.snapshot().widgets["files"].props, "entries")
+    ) as and_a_list_is_left_alone
+
+test "pressing File and choosing an entry with the mouse does what the button does, and the menu is closed and the editor has the focus again":
+    call Harness.begin() as app
+    call Studio.next_untitled(app) as untitled_name
+    call Harness.file("build/studio-ui/viamouse.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+    call GUI.frame("studio") as drawn
+    call GUI.rect_of("menu_file") as file_rect
+
+    call GUI.feed("studio", {"type": "mouse_move", "x": file_rect[0] + 4, "y": file_rect[1] + 4,
+            "held": no}) as over
+
+    call GUI.feed("studio", {"type": "mouse_down", "x": file_rect[0] + 4, "y": file_rect[1] + 4,
+            "button": 1}) as down
+
+    call GUI.feed("studio",
+            {"type": "mouse_up", "x": file_rect[0] + 4, "y": file_rect[1] + 4, "button": 1}) as up
+
+    call Harness.drain(app) as handled
+    claim GUI.state().open == "menu_file" as pressing_File_opens_its_menu
+    box = GUIPaint.menu_geometry(GUI.state(), "menu_file")
+    call GUI.frame("studio") as menu_drawn
+    claim box != absent also box[1] == file_rect[1] + file_rect[3] as which_hangs_from_the_item
+
+    call GUI.feed("studio",
+            {"type": "mouse_down", "x": box[0] + 20, "y": box[1] + 2 + 5, "button": 1}) as chose_new
+
+    call Harness.drain(app) as handled_new
+
+    claim (GUI.state().open == absent
+            also app.active == untitled_name
+            also GUI.state().focus == "editor"
+    ) as choosing_New_made_a_new_file_closed_the_menu_and_gave_the_editor_the_focus
+
+    call Studio.refresh(app) as shown_new
+    call GUI.frame("studio") as drawn_again
+
+    call GUI.feed("studio", {"type": "mouse_down", "x": file_rect[0] + 4, "y": file_rect[1] + 4,
+            "button": 1}) as down_again
+
+    call GUI.feed("studio", {"type": "mouse_up", "x": file_rect[0] + 4, "y": file_rect[1] + 4,
+            "button": 1}) as up_again
+
+    call Harness.drain(app) as handled_again
+    call GUI.frame("studio") as menu_again
+    save_row = box[1] + 2 + 2 * (5 * 4 + 8) + 5
+
+    call GUI.feed("studio",
+            {"type": "mouse_down", "x": box[0] + 20, "y": save_row, "button": 1}) as chose_save
+
+    call Harness.drain(app) as handled_save
+
+    claim (holds(app.status, "Saved " + untitled_name)
+            also Runtime.attributes(untitled_name) >= 0) as and_choosing_Save_wrote_it
+
+    call Runtime.remove_tree(untitled_name) as cleaned
+
+test "New makes a new file even when a file is open":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/already.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+
+    claim (GUI.text_of(GUI.get("path", "value")) == path
+    ) as the_File_field_shows_the_name_of_the_open_file
+
+    call Studio.next_untitled(app) as first_name
+    call Harness.click(app, "new") as pressed_new
+
+    claim (app.active == first_name
+            also measure(app.order) == 2
+            also Document.dirty(app.docs[first_name])
+            also begins_with(first_name, "untitled")
+    ) as the_New_button_makes_an_untitled_file_and_not_the_open_file_again
+
+    claim (Document.text(app.docs[first_name]) == Studio.template()
+    ) as with_the_template_program_in_it
+
+    claim Runtime.attributes(first_name) < 0 as which_is_not_written_until_it_is_saved
+    call Studio.next_untitled(app) as second_name
+    call Harness.click(app, "new") as pressed_again
+
+    claim (app.active == second_name
+            also second_name != first_name
+            also measure(app.order) == 3) as and_again_makes_another_with_a_name_no_open_file_has
+
+    call Studio.next_untitled(app) as third_name
+    call Harness.event(app, "menu_file", "menu", "new") as from_the_menu
+    claim app.active == third_name also measure(app.order) == 4 as the_File_menu_does_the_same
+    call Studio.next_untitled(app) as upcoming
+    call Harness.file(upcoming, "x") as taken
+    call Studio.next_untitled(app) as after_it
+    call Harness.event(app, "menu_file", "menu", "new") as skips_it
+
+    claim (app.active == after_it
+            also after_it != upcoming
+            also lacking keeps_key(app.docs, upcoming)
+    ) as and_a_name_that_a_file_of_the_folder_has_is_skipped
+
+    call Runtime.remove_tree(upcoming) as cleaned
+
+test "a name typed for a file gets .bcc after it when it has no ending Studio edits":
+    claim (Studio.bcc_name("hello") == "hello.bcc"
+            also Studio.bcc_name("tools/helper") == "tools/helper.bcc"
+            also Studio.bcc_name("a/b/c") == "a/b/c.bcc") as a_name_with_no_ending_is_a_BCC_program
+
+    claim (Studio.bcc_name("notes.txt") == "notes.txt.bcc"
+            also Studio.bcc_name("v1.2") == "v1.2.bcc"
+            also Studio.bcc_name("archive.zip") == "archive.zip.bcc"
+    ) as an_ending_Studio_does_not_edit_is_not_an_ending
+
+    claim (Studio.bcc_name("a.bcc") == "a.bcc"
+            also Studio.bcc_name("docs/readme.bccdoc") == "docs/readme.bccdoc"
+            also Studio.bcc_name("x.bccv") == "x.bccv"
+            also Studio.bcc_name("t.args") == "t.args"
+            also Studio.bcc_name("t.expected") == "t.expected"
+            also Studio.bcc_name("t.exit") == "t.exit"
+            also Studio.bcc_name("t.input") == "t.input"
+            also Studio.bcc_name("seed.seal") == "seed.seal") as the_endings_Studio_edits_stay
+
+    claim (Studio.bcc_name("hello.") == "hello.bcc"
+            also Studio.bcc_name("hello..") == "hello.bcc"
+            also Studio.bcc_name("a.bcc.") == "a.bcc") as dots_left_at_the_end_are_taken_away
+
+    claim (Studio.bcc_name("  spaced  ") == "spaced.bcc"
+            also Studio.bcc_name("a\\b") == "a/b.bcc"
+            also Studio.bcc_name("./a") == "a.bcc"
+            also Studio.bcc_name("a//b") == "a/b.bcc"
+    ) as spaces_backslashes_and_a_leading_dot_slash_are_tidied
+
+    claim (Studio.bcc_name("") == ""
+            also Studio.bcc_name("   ") == ""
+            also Studio.bcc_name(".bcc") == ""
+            also Studio.bcc_name("..") == ""
+            also Studio.bcc_name("../x") == ""
+            also Studio.bcc_name("C:\\x") == ""
+            also Studio.bcc_name("/x") == ""
+            also Studio.bcc_name(".bcc-ledger/x") == ""
+    ) as a_name_that_is_empty_only_an_ending_or_outside_the_folder_is_refused
+
+    claim (Studio.last_part("a/b/c.bcc") == "c.bcc"
+            also Studio.last_part("c.bcc") == "c.bcc") as the_last_part_of_a_path_is_its_name
+
+test "a new file takes the name typed for it, is refused a name that a file has, and is not written until it is saved":
+    call Harness.begin() as app
+    call Runtime.remove_tree("build/studio-ui/brandnew.bcc") as clean
+    call Harness.file("build/studio-ui/exists.bcc", "job start():\n    give 7\n") as present
+    call Studio.new_file(app, "build/studio-ui/brandnew") as made
+
+    claim (made
+            also app.active == "build/studio-ui/brandnew.bcc"
+            also Document.dirty(app.docs["build/studio-ui/brandnew.bcc"])
+    ) as a_typed_name_without_an_ending_makes_a_new_bcc_file
+
+    claim (Runtime.attributes("build/studio-ui/brandnew.bcc") < 0
+            also holds(app.status, "New file build/studio-ui/brandnew.bcc")
+    ) as which_is_not_on_disk_yet
+
+    call Studio.new_file(app, "build/studio-ui/brandnew") as again
+
+    claim (lacking again
+            also app.active == "build/studio-ui/brandnew.bcc"
+            also measure(app.order) == 1) as a_name_that_is_already_open_is_not_made_twice
+
+    call Studio.new_file(app, "build/studio-ui/exists") as refused
+
+    claim (lacking refused
+            also holds(app.status, "already exists")
+            also keeps_key(app.docs, "build/studio-ui/exists.bcc") == no
+    ) as a_name_that_a_file_has_is_refused_so_Save_cannot_write_over_it
+
+    call Studio.new_file(app, "../outside") as elsewhere
+
+    claim (lacking elsewhere
+            also holds(app.status, "inside the folder")) as and_a_name_outside_the_folder_is_refused
+
+    call Studio.next_untitled(app) as expected_name
+    call Studio.new_file(app, "build/studio-ui/brandnew.bcc") as the_open_ones_name
+
+    claim (the_open_ones_name
+            also app.active == expected_name
+    ) as the_open_files_own_name_in_the_field_is_not_a_new_name_so_New_makes_an_untitled_file
+
+    call Studio.keep(app, "active", "build/studio-ui/brandnew.bcc") as back_to_it
+    call Studio.save_file(app, app.active) as saved
+
+    claim (saved
+            also Runtime.attributes("build/studio-ui/brandnew.bcc") >= 0
+    ) as and_Save_writes_it_with_the_ending
+
+    call Runtime.remove_tree("build/studio-ui/brandnew.bcc") as cleaned
+
+test "Save as writes the open file under a new name, opens the copy, and never writes over a file":
+    call Harness.begin() as app
+    call Runtime.remove_tree("build/studio-ui/copy.bcc") as clean
+    call Runtime.remove_tree("build/studio-ui/other.bcc") as clean_other
+    call Harness.file("build/studio-ui/orig.bcc", "job start():\n    give 1\n") as path
+    call Studio.save_as(app, "build/studio-ui/copy") as nothing_open
+
+    claim (lacking nothing_open
+            also holds(app.status, "Open a file first")) as with_no_file_open_it_says_so
+
+    call Studio.open_file(app, path) as opened
+    call Studio.save_as(app, "") as empty
+
+    claim (lacking empty
+            also holds(app.status, "Type the new name")
+            also GUI.state().focus == "path") as with_no_new_name_it_asks_for_one_in_the_File_field
+
+    call Studio.save_as(app, path) as same
+
+    claim (lacking same
+            also holds(app.status, "Type the new name")
+    ) as and_the_open_files_own_name_is_not_a_new_one
+
+    call Harness.type_text(app, "x") as edited
+    call Studio.save_as(app, "build/studio-ui/copy") as copied
+
+    claim (copied
+            also app.active == "build/studio-ui/copy.bcc"
+            also holds(app.status, "Saved as build/studio-ui/copy.bcc")
+    ) as Save_as_with_a_name_makes_the_copy_with_.bcc_and_opens_it
+
+    call Studio.open("build/studio-ui/copy.bcc") as written
+    call Studio.open(path) as original
+
+    claim (written.ok
+            also written.text == "xjob start():\n    give 1\n"
+            also original.text == "job start():\n    give 1\n"
+    ) as the_copy_has_the_text_on_the_screen_and_the_original_file_is_as_it_was
+
+    claim (keeps_key(app.docs, path)
+            also measure(app.order) == 2
+            also Document.dirty(app.docs[path])
+    ) as the_original_stays_open_with_its_own_unsaved_edit
+
+    claim lacking Document.dirty(app.docs["build/studio-ui/copy.bcc"]) as and_the_copy_is_saved
+    call Studio.save_as(app, "build/studio-ui/copy") as twice
+    claim lacking twice also holds(app.status, "already exists") as a_name_that_is_open_is_refused
+    call Studio.save_as(app, "build/studio-ui/orig") as over_the_original
+
+    claim (lacking over_the_original
+            also holds(app.status, "already exists")) as and_so_is_one_that_a_file_has
+
+    call Studio.save_as(app, "../outside") as elsewhere
+
+    claim (lacking elsewhere
+            also holds(app.status, "inside the folder")) as and_a_name_outside_the_folder
+
+    call Harness.event(app, "menu_file", "menu", "save_as") as from_the_menu
+    claim holds(app.status, "Type the new name") as the_File_menu_has_it_too
+
+test "Open reads the file of the name typed, and with no ending tries .bcc, and a name that no file has is a new .bcc file":
+    call Harness.begin() as app
+    call Runtime.remove_tree("build/studio-ui/missing.bcc") as clean
+    call Harness.file("build/studio-ui/hello.bcc", "job start():\n    give 1\n") as hello
+    call Harness.file("build/studio-ui/plain", "text of a file with no ending\n") as plain
+    call Studio.open_file(app, "build/studio-ui/hello") as without_ending
+
+    claim (app.active == "build/studio-ui/hello.bcc"
+            also holds(app.status, "Opened build/studio-ui/hello.bcc")) as hello_opens_hello_bcc
+
+    call Studio.open_file(app, "build/studio-ui/plain") as exact
+
+    claim (app.active == "build/studio-ui/plain"
+    ) as and_a_file_that_has_exactly_that_name_is_opened_as_it_is
+
+    call Studio.open_file(app, "build/studio-ui/missing") as nothing
+
+    claim (app.active == "build/studio-ui/missing.bcc"
+            also Document.dirty(app.docs["build/studio-ui/missing.bcc"])
+            also Runtime.attributes("build/studio-ui/missing.bcc") < 0
+    ) as a_name_that_no_file_has_is_a_new_bcc_file_not_yet_written
+
+    call Studio.open_file(app, "build/studio-ui/hello.bcc") as with_ending
+
+    claim (app.active == "build/studio-ui/hello.bcc"
+            also measure(app.order) == 3) as the_name_with_its_ending_is_the_same_open_file
+
+    call Harness.file("build/studio-ui/both", "both without") as both_plain
+    call Harness.file("build/studio-ui/both.bcc", "both with") as both_bcc
+    call Studio.open_file(app, "build/studio-ui/both") as both
+
+    claim (Document.text(app.docs[app.active]) == "both without"
+            also app.active == "build/studio-ui/both") as when_both_exist_the_exact_name_wins
+
+    call Harness.event(app, "path", "submit", "build/studio-ui/hello") as enter
+    claim app.active == "build/studio-ui/hello.bcc" as Enter_in_the_File_field_opens_the_same_way
+
+test "the Edit, View, Help, and Tools entries do what their keys and buttons do":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/edits.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Harness.event(app, "menu_edit", "menu", "edit_select_all") as everything
+    claim lacking Document.span(app.docs[path]).empty as Select_all_selects
+    call Harness.event(app, "menu_edit", "menu", "edit_comment") as comment
+
+    claim (begins_with(Document.text(app.docs[path]), "# ")
+            also Document.dirty(app.docs[path])) as Comment_comments_the_selected_lines
+
+    call Harness.event(app, "menu_edit", "menu", "edit_undo") as undo
+    claim Document.text(app.docs[path]) == "job start():\n    give 1\n" as and_Undo_takes_it_back
+    call Harness.event(app, "menu_edit", "menu", "edit_redo") as redo
+    claim begins_with(Document.text(app.docs[path]), "# ") as and_Redo_does_it_again
+    call Harness.event(app, "menu_edit", "menu", "find_open") as finding
+
+    claim (GUI.get("panels", "selection") == 3
+            also GUI.state().focus == "find") as Find_shows_the_Find_panel_with_the_field_ready
+
+    call Harness.event(app, "menu_edit", "menu", "replace_open") as replacing_field
+    claim GUI.state().focus == "replace" as and_Replace_puts_the_focus_in_the_With_field
+    call Harness.event(app, "menu_edit", "menu", "go_to") as go
+    claim GUI.state().focus == "goto_line" as and_Go_to_line_in_the_Line_field
+    call Harness.event(app, "menu_view", "menu", "theme_dark") as dark
+
+    claim (app.dark
+            also GUI.state().theme == "dark"
+            also GUI.get("theme", "text") == "Light"
+    ) as the_dark_theme_entry_switches_to_dark_and_the_button_says_Light
+
+    call Harness.event(app, "menu_view", "menu", "theme_dark") as dark_again
+    claim app.dark as choosing_the_theme_that_is_in_force_keeps_it
+    call Harness.event(app, "menu_view", "menu", "theme_light") as light
+
+    claim (lacking app.dark
+            also GUI.state().theme == "light"
+            also GUI.get("theme", "text") == "Dark") as and_the_light_theme_entry_switches_back
+
+    call Harness.event(app, "menu_view", "menu", "tab_input") as input_tab
+    claim GUI.get("panels", "selection") == 2 as a_panel_entry_shows_that_panel
+    call Harness.event(app, "menu_view", "menu", "size_up") as larger
+
+    claim (app.zoom == 5
+            also app.scale == 5) as Larger_is_a_step_of_50_percent_from_the_size_Auto_came_to
+
+    call Harness.event(app, "menu_view", "menu", "size_auto") as automatic
+    claim app.zoom == -1 as and_Automatic_size_goes_back
+    call Harness.event(app, "menu_help", "menu", "help_keys") as shown_keys
+
+    claim (app.output[0] == "BCC Studio keys"
+            also GUI.get("panels", "selection") == 1
+            also holds(app.status, "Output panel")
+            also measure(app.output) > 5) as Keyboard_shortcuts_fills_the_Output_panel_and_shows_it
+
+    call Harness.event(app, "menu_help", "menu", "help_files") as files
+
+    claim (app.output[0] == "Working with files"
+            also holds(stitch(app.output, "\n"), "hello.bcc")
+    ) as and_Working_with_files_says_how_names_get_their_ending
+
+    call Harness.event(app, "menu_help", "menu", "help_about") as about
+
+    claim (app.output[0] == "BCC Studio " + Version.current()
+            also holds(app.output[1], "Compiler: ")
+            also holds(app.output[2], "DPI")) as and_About_says_the_release_and_the_compiler
+
+    call Studio.keep(app, "compiler", "") as no_compiler
+    call Harness.event(app, "menu_run", "menu", "build_all") as build_all
+
+    claim (holds(app.status, "compiler is not known")
+            also app.task == absent) as Build_all_needs_the_compiler_but_not_a_file
+
+    call Harness.event(app, "menu_file", "menu", "exit") as left_window
+    claim GUI.state().closed as and_Exit_closes_the_window
+
+test "the window is laid out as an editor: groups, a primary Run, headings, and a status line that says how things went":
+    call Harness.begin() as app
+
+    walk ident through ["tools_gap_files", "tools_gap_build", "tools_gap_file", "editor_title"]:
+        claim GUI.exists(ident) as each_new_part_of_the_window_is_there
+
+    claim (GUI.get("run", "style") == "primary"
+            also GUI.get("theme", "style") == "quiet"
+    ) as run_is_the_primary_action_and_the_theme_button_is_quiet
+
+    claim (GUI.get("project_title", "style") == "heading"
+            also GUI.get("editor_title", "style") == "heading") as the_headings_are_headings
+
+    claim lacking GUI.get("stop", "enabled") as stop_is_off_while_nothing_runs
+
+    claim (GUI.get("editor_title", "text") == Studio.title_text(app)
+            also GUI.get("editor_title", "text") == "No file open"
+    ) as with_no_file_the_heading_says_so
+
+    claim (holds(GUI.get("status", "detail"), "BCC " + Version.current())
+            also GUI.get("status", "tone") == ""
+    ) as the_status_names_the_release_and_has_no_tone_yet
+
+    call Harness.file("build/studio-ui/look.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+    claim GUI.get("ftab0", "text") == "look.bcc" as the_strip_names_the_open_file
+
+    claim (holds(GUI.get("project_title", "text"), "PROJECT  (")
+            also holds(GUI.get("project_title", "text"), " files)")
+    ) as and_the_project_heading_counts_its_files
+
+    call Studio.keep(app, "task", {"action": "run", "path": path, "steps": ["x"], "step": 0,
+            "handle": -1, "stopped": no}) as busy
+
+    claim (GUI.get("stop", "enabled")
+            also GUI.get("status", "tone") == "busy"
+    ) as while_a_command_runs_stop_is_on_and_the_status_is_amber
+
+    call Studio.keep(app, "task", absent) as idle
+    claim lacking GUI.get("stop", "enabled") as and_stop_goes_off_again
+
+    claim (Studio.tone_for(0) == "good"
+            also Studio.tone_for(1) == "bad"
+            also Studio.tone_for(5) == "bad"
+            also Studio.tone_for(-2) == "") as an_exit_code_gives_a_tone
+
+    call Studio.finished(app, {"action": "history", "path": path, "steps": [], "step": 0,
+            "handle": -1, "stopped": no}, "", 0) as passed
+
+    claim (GUI.get("status", "tone") == "good"
+    ) as a_command_that_ends_with_zero_turns_the_status_green
+
+    call Studio.finished(app, {"action": "history", "path": path, "steps": [], "step": 0,
+            "handle": -1, "stopped": no}, "", 1) as failed
+
+    claim GUI.get("status", "tone") == "bad" as and_one_that_fails_turns_it_red
+    call Harness.click(app, "theme") as dark
+    claim GUI.get("theme", "text") == "Light" as the_theme_button_offers_the_other_theme
+    call Harness.click(app, "theme") as light
+    claim GUI.get("theme", "text") == "Dark" as and_back
+
+    claim (Studio.status_detail(Studio.fresh("x")) == "BCC " + Version.current()
+    ) as with_nothing_open_the_detail_is_the_release_alone
+
+test "unsaved edits survive a restart, and saving or reverting clears them":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/recover.bcc", "job start():\n    give 1\n") as path
+    call Runtime.remove_tree("build/studio-recovery") as cleared
+    call Studio.open_file(app, path) as opened
+    call Harness.type_text(app, "EDIT") as typed
+    call Studio.keep_recovery(app) as kept
+    call Files.exists(Studio.recovery_path(path)) as there
+    claim there as a_changed_file_has_a_recovery_file
+    call Fixture.read(Studio.recovery_path(path)) as recovery
+    claim recovery == "EDITjob start():\n    give 1\n" as holding_what_is_on_screen
+    call Fixture.read(path) as untouched
+    claim untouched == "job start():\n    give 1\n" as and_the_file_itself_is_untouched
+    call Harness.begin() as restarted
+    call Studio.open_file(restarted, path) as reopened
+
+    claim (Document.text(restarted.docs[path]) == "EDITjob start():\n    give 1\n"
+            also Document.dirty(restarted.docs[path])) as the_next_start_offers_the_edits_as_changes
+
+    call Studio.refresh(restarted) as shown
+    claim holds(GUI.get("status", "text"), "Recovered the unsaved edits") as and_says_so
+    call Harness.click(restarted, "revert") as reverted
+    call Files.exists(Studio.recovery_path(path)) as after_revert
+
+    claim (lacking after_revert
+            also Document.text(restarted.docs[path]) == "job start():\n    give 1\n"
+    ) as revert_goes_back_and_removes_the_recovery_file
+
+    call Harness.type_text(restarted, "Z") as again
+    call Studio.keep_recovery(restarted) as kept_again
+
+    # Save writes a new copy and moves it over the file. A file that a sync
+    # client or a virus scanner has open for a moment (the BCC folder is inside
+    # OneDrive here) cannot be replaced at that moment, and Studio then keeps
+    # the recovery file and says why in its status line. A Save that left the
+    # recovery file is made again, twice more, after a short wait, and each time
+    # it did is said with what the status line said (note); a Save that fails
+    # every time fails the test, with those lines to read
+    tries = 0
+    after_save = yes
+
+    during after_save also tries < 3:
+        call Harness.click(restarted, "save") as saved
+        call Files.exists(Studio.recovery_path(path)) as still_there
+        after_save = still_there
+        tries = tries + 1
+
+        provided after_save:
+            note "Save left the recovery file on try " + to_phrase(tries) + " of 3; the status line says: " + to_phrase(GUI.get("status",
+                    "text"))
+
+            call Windows.sleep(250) as waited
+
+    claim lacking after_save as saving_removes_it_too
+    call Studio.keep_recovery(restarted) as session
+    call Harness.begin() as third
+    call Studio.restore(third, []) as restored
+    claim path among third.order as the_files_that_were_open_are_open_again
+
+test "the editor takes the room and what follows it stays in the window, at every interface size":
+    call Harness.begin() as app
+
+    walk size through [2, 3, 4, 5, 6, 7, 8]:
+        call Harness.event(app, "interface_size", "select", Studio.size_label(size)) as chosen
+        call GUI.set("studio", "width", 1800) as wide
+        call GUI.set("studio", "height", 1000) as tall
+        call GUI.rect_of("editor") as editor
+        call GUI.rect_of("panels") as panels
+        call GUI.rect_of("status") as status
+        call GUI.rect_of("studio") as window
+
+        claim (editor[3] > 0
+                also editor[1] + editor[3] <= panels[1]
+                also panels[1] + panels[3] <= status[1]
+        ) as the_editor_the_panels_and_the_status_line_follow_one_another
+
+        claim status[1] + status[3] <= window[3] as and_the_status_line_ends_inside_the_window
+
+    call Harness.event(app, "interface_size", "select", "100%") as back
+    call GUI.set("studio", "width", 1040) as default_width
+    call GUI.set("studio", "height", 660) as default_height
+    call GUI.rect_of("editor") as small_window_editor
+    call GUI.rect_of("side") as side
+    call GUI.rect_of("files") as files
+
+    claim (small_window_editor[3] >= 300
+    ) as at_100_percent_the_editor_in_a_1040_by_660_window_has_300_pixels_or_more_of_height
+
+    claim (files[1] + files[3] < side[1] + side[3]
+            also side[3] > 400) as and_the_project_list_runs_down_the_side_column
+
+test "Find is brought up from the keyboard, and the program's input is in its own tab":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/find.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+    call GUI.set("panels", "selection", 0) as problems_tab
+    call Harness.key(app, "F", yes, no) as ctrl_f
+
+    claim (GUI.get("panels", "selection") == 3
+            also GUI.state().focus == "find") as Ctrl_F_selects_the_Find_tab_and_focuses_the_field
+
+    call GUI.set("panels", "selection", 0) as away
+    call Harness.shortcut(app, "F3", no, no) as f3
+
+    claim (GUI.get("panels", "selection") == 3
+            also GUI.state().focus == "find"
+            also holds(app.status, "Type what to find")) as F3_with_nothing_to_find_asks_for_it
+
+    call GUI.set("find", "value", "give") as typed
+    call GUI.set("panels", "selection", 0) as away_again
+    call Harness.shortcut(app, "F3", no, no) as f3_again
+
+    claim (GUI.get("panels", "selection") == 0
+            also holds(app.status, "Match 1 of")
+    ) as F3_with_something_typed_finds_it_and_leaves_the_tabs_alone
+
+test "a bigger interface size asks for the screen, and the empty editor tells where to begin":
+    call Harness.begin() as app
+    call Harness.event(app, "interface_size", "select", "200%") as larger
+
+    claim (app.scale == 4
+            also app.zoom == 4
+    ) as the_size_is_set_and_maximizing_in_a_headless_run_does_nothing_and_is_not_an_error
+
+    greeting = Studio.welcome()
+    claim measure(greeting.lines) == measure(greeting.spans) as every_line_has_its_spans
+
+    claim (holds(greeting.lines[1], "BCC Studio " + Version.current())
+            also holds(stitch(greeting.lines, "\n"), "Ctrl+F")
+            also holds(stitch(greeting.lines, "\n"), "F9")) as it_names_the_release_and_the_keys
+
+    walk spans through greeting.spans:
+        walk piece through spans:
+            claim piece[0] >= 0 also piece[1] > piece[0] as each_piece_is_a_real_stretch
+
+    call Harness.file("build/studio-ui/welcome.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+
+    claim (GUI.get("editor", "lines") != Studio.welcome().lines
+            also GUI.get("editor", "numbers") != []) as a_file_replaces_it
+
+    call Studio.close_file(app, path) as closed
+    call Studio.refresh(app) as emptied
+
+    claim (GUI.get("editor", "lines") == Studio.welcome().lines
+    ) as and_closing_the_file_brings_it_back
+
+test "the interface size is Auto or 100% to 400% in steps of 50%, chosen from the control or the keys, and the editor says how much fits":
+    call Harness.begin() as app
+
+    claim (app.zoom == -1
+            also app.scale == 4
+            also GUI.get("interface_size", "selection") == 0
+            also GUI.get("interface_size", "value") == "Auto"
+    ) as studio_starts_on_Auto_and_the_control_shows_it
+
+    claim (Studio.size_items() == ["Auto", "100%", "150%", "200%", "250%", "300%", "350%", "400%"]
+    ) as the_control_offers_Auto_and_seven_sizes
+
+    call Harness.event(app, "interface_size", "select", "300%") as chosen
+
+    claim (app.zoom == 6
+            also app.scale == 6
+            also GUI.state().scale == 6
+            also GUI.get("interface_size", "selection") == 5
+    ) as choosing_a_size_from_the_control_sets_it
+
+    call Studio.capacity() as large_text
+    call Harness.shortcut(app, "Equals", yes, no) as up
+
+    claim (app.scale == 7
+            also GUI.state().scale == 7
+            also GUI.get("interface_size", "value") == "350%"
+    ) as Ctrl_equals_is_one_step_up_which_is_fifty_percent
+
+    call Harness.shortcut(app, "Equals", yes, yes) as up_with_shift
+    claim app.scale == 8 as the_shifted_plus_key_is_the_same_shortcut
+    call Harness.shortcut(app, "Equals", yes, no) as past_the_end
+    claim app.scale == 8 as four_hundred_percent_is_the_most
+    call Harness.shortcut(app, "Minus", yes, no) as down
+    claim app.scale == 7 as Ctrl_minus_is_one_step_down
+    call Harness.event(app, "interface_size", "select", "100%") as smallest
+    call Harness.shortcut(app, "Minus", yes, no) as stays
+    call Studio.capacity() as small_text
+    claim app.scale == 2 also GUI.state().scale == 2 as and_one_hundred_percent_is_the_least
+
+    claim (small_text[0] > large_text[0]
+            also small_text[1] > large_text[1]) as smaller_text_shows_more_rows_and_columns
+
+    claim holds(app.status, "Interface size 100%") as and_the_status_line_says_the_size
+    call Harness.event(app, "interface_size", "select", "150%") as one_and_a_half
+    claim app.scale == 3 also GUI.state().scale == 3 as a_half_step_is_a_size_like_any_other
+    call Harness.event(app, "interface_size", "select", "Auto") as automatic
+
+    claim (app.zoom == -1
+            also GUI.get("interface_size", "selection") == 0
+            also holds(app.status, "Interface size Auto (")
+    ) as choosing_Auto_goes_back_to_what_the_display_needs
+
+    call Harness.shortcut(app, "Equals", yes, no) as up_from_auto
+
+    claim (app.zoom == 3
+            also app.scale == 3
+    ) as a_step_from_Auto_starts_from_the_size_Auto_came_to_which_is_two_at_96_DPI_and_is_then_a_chosen_size
+
+    call Harness.shortcut(app, "0", yes, no) as ctrl_zero
+    claim app.zoom == -1 as Ctrl_0_is_Auto_again
+    call Harness.event(app, "interface_size", "select", "not a size") as unknown
+    claim app.zoom == -1 as a_label_that_names_no_size_changes_nothing
+
+test "Auto is the display's scaling: the toolkit's scale for each DPI, and a window as large to look at on every display and inside the screen":
+    claim (Studio.auto_units(96) == 2
+            also Studio.auto_units(120) == 3
+            also Studio.auto_units(144) == 3
+            also Studio.auto_units(168) == 4
+            also Studio.auto_units(192) == 4
+    ) as Auto_is_the_scaling_in_halves_of_a_font_pixel_rounded_to_the_nearest_and_up_at_a_half
+
+    claim (Studio.auto_units(240) == 5
+            also Studio.auto_units(288) == 6
+            also Studio.auto_units(384) == 8
+            also Studio.auto_units(960) == 8
+            also Studio.auto_units(48) == 2
+            also Studio.auto_units(0) == 2
+    ) as and_is_kept_between_one_hundred_and_four_hundred_percent
+
+    claim (Studio.window_size(96, [0, 0]) == [1040, 660]
+            also Studio.window_size(192, [0, 0]) == [2080, 1320]
+            also Studio.window_size(144, [0, 0]) == [1560, 990]
+    ) as the_window_is_1040_by_660_at_96_and_as_large_to_look_at_at_other_DPIs_when_the_screen_is_not_known
+
+    claim (Studio.window_size(192, [2304, 1536]) == [2080, 1196]
+    ) as and_it_is_kept_inside_the_screen_with_room_for_the_frame_the_title_and_the_taskbar
+
+    claim (Studio.window_size(96, [1280, 720]) == [1040, 550]
+            also Studio.window_size(96, [800, 600]) == [760, 430]
+            also Studio.window_size(96, [200, 200]) == [640, 400]
+    ) as a_small_screen_gets_a_small_window_but_never_one_too_small_to_use
+
+    claim (Studio.side_width(2) == 200
+            also Studio.side_width(3) == 250
+            also Studio.side_width(8) == 500
+            also Studio.panels_height(2) == 130
+            also Studio.panels_height(4) == 190
+            also Studio.panels_height(8) == 310
+    ) as the_side_column_and_the_panels_grow_with_the_size_as_before_at_the_whole_sizes
+
+    walk dpi through [96, 120, 144, 192]:
+        call Runtime.env("BCC_GUI") as old_mode
+        call Runtime.env("BCC_GUI_DPI") as old_dpi
+        call Runtime.set_env("BCC_GUI", "headless") as headless
+        call Runtime.set_env("BCC_GUI_DPI", to_phrase(dpi)) as display
+        call GUI.reset() as clean
+        call GUI.prepare() as told
+        app = Studio.fresh("x")
+        call Studio.keep(app, "dpi", told) as kept
+        call Studio.apply_zoom(app, -1) as units
+        call Studio.open_window(app) as window
+
+        claim (told == dpi
+                also GUI.state().scale == Studio.auto_units(dpi)
+                also GUI.state().look == "modern"
+        ) as Studio_opens_for_the_DPI_at_the_size_that_DPI_needs_in_the_modern_look
+
+        claim (GUI.get(window, "width") == Studio.window_size(dpi, [0, 0])[0]
+                also GUI.get(window, "height") == Studio.window_size(dpi, [0, 0])[1]
+        ) as in_a_window_of_the_size_for_that_DPI
+
+        call GUI.rect_of("status") as status
+        claim status[1] + status[3] <= GUI.get(window, "height") as with_the_status_line_inside_it
+        call Runtime.set_env("BCC_GUI_DPI", old_dpi) as dpi_back
+        call Runtime.set_env("BCC_GUI", old_mode) as mode_back
+
+    call GUI.reset() as clean_again
+
+test "the display's scaling changes under the window: with Auto the size follows, and with a size that was chosen it stays":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/moved.bcc", "job start():\n    give 1\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.keep(app, "dpi", 96) as at_100
+    call Studio.apply_zoom(app, -1) as auto
+    call Harness.event(app, "studio", "dpi", 192) as moved_to_200_percent
+
+    claim (app.dpi == 192
+            also app.zoom == -1
+            also app.scale == 4
+            also GUI.state().scale == 4) as on_a_display_of_200_percent_Auto_is_scale_four
+
+    call Harness.event(app, "studio", "dpi", 144) as moved_to_150_percent
+    claim app.scale == 3 also GUI.state().scale == 3 as and_on_150_percent_it_is_three
+    call Harness.event(app, "interface_size", "select", "250%") as chosen
+    call Harness.event(app, "studio", "dpi", 96) as moved_again
+
+    claim (app.dpi == 96
+            also app.zoom == 5
+            also app.scale == 5
+            also holds(app.status, "stays 250%")) as a_chosen_size_stays_and_the_status_line_says_so
+
+test "the editor's scroll bar moves the document, and the document says so":
+    call Harness.begin() as app
+    lines = []
+
+    walk number through counting(0, 300):
+        add "line " + to_phrase(number) to lines
+
+    call Harness.file("build/studio-ui/long.bcc", stitch(lines, "\n") + "\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+    call GUI.frame("studio") as drawn
+    call GUI.rect_of("editor") as box
+    bar = GUIInput.bar_for(GUI.state(), "editor", box)
+    claim bar != absent also bar.total >= 300 as a_file_longer_than_the_editor_has_a_bar
+    x = bar.x + quotient(bar.w, 2)
+    call GUI.feed("studio", {"type": "mouse_move", "x": x, "y": bar.y + 2, "held": no}) as over
+
+    call GUI.feed("studio", {"type": "mouse_down", "x": x, "y": bar.y + quotient(bar.thumb, 2),
+            "button": 1}) as grab
+
+    call GUI.feed("studio",
+            {"type": "mouse_move", "x": x, "y": bar.y + quotient(bar.h, 2), "held": yes}) as drag
+
+    call Harness.drain(app) as handled
+
+    claim (app.docs[path].top > 100
+            also app.docs[path].top < 200
+            also GUI.get("editor", "top") == app.docs[path].top
+    ) as dragging_the_thumb_to_the_middle_shows_the_middle_of_the_file
+
+    claim (holds(GUI.get("editor", "lines")[0], "line " + to_phrase(app.docs[path].top))
+    ) as and_the_first_line_shown_is_the_one_the_document_is_at
+
+    claim app.docs[path].row == 0 as and_the_caret_did_not_move
+
+    call GUI.feed("studio",
+            {"type": "mouse_move", "x": x, "y": bar.y + bar.h + 400, "held": yes}) as to_the_end
+
+    call Harness.drain(app) as handled_end
+
+    claim (app.docs[path].top == bar.last
+    ) as dragging_past_the_end_stops_at_the_last_row_that_fills_the_editor
+
+    call GUI.feed("studio",
+            {"type": "mouse_up", "x": x, "y": bar.y + bar.h, "button": 1}) as let_go
+
+    claim GUI.state().drag == absent as letting_go_ends_it
+    call Studio.scroll_to(app, -50) as above
+    claim app.docs[path].top == 0 as a_row_above_the_first_is_the_first
+    call Studio.scroll_to(app, 100000) as below
+
+    claim (app.docs[path].top == Document.row_count(app.docs[path]) - 1
+    ) as and_below_the_last_is_the_last
+
+test "the side column and the panels are sized for the interface size, and Find, Replace, and the program's input are in tabs of their own":
+    call Harness.begin() as app
+
+    claim (GUI.get("side", "width") == Studio.side_width(app.scale)
+            also GUI.get("panels", "height") == Studio.panels_height(app.scale)
+    ) as studio_starts_with_the_sizes_for_its_scale
+
+    call Harness.event(app, "interface_size", "select", "300%") as chosen
+
+    claim (GUI.get("side", "width") == 400
+            also GUI.get("panels", "height") == 250) as choosing_a_size_resizes_them_too
+
+    call Harness.event(app, "interface_size", "select", "150%") as one_and_a_half
+
+    claim (GUI.get("side", "width") == 250
+            also GUI.get("panels", "height") == 160) as also_at_a_half_step
+
+    widgets = GUI.snapshot().widgets
+
+    claim (widgets["find"].parent == "searching"
+            also widgets["replace"].parent == "replacing"
+            also widgets["find_files"].parent == "replacing"
+    ) as Find_is_one_row_and_Replace_the_next
+
+    claim (widgets["searching"].parent == "find_tab"
+            also widgets["replacing"].parent == "find_tab"
+            also widgets["find_tab"].parent == "panels"
+    ) as both_rows_are_in_the_Find_tab_of_the_panels
+
+    claim (widgets["arguments"].parent == "running"
+            also widgets["running"].parent == "input_tab"
+            also widgets["typed_input"].parent == "input_tab"
+    ) as and_the_arguments_and_the_input_are_in_the_Input_tab
+
+    claim widgets["path"].parent == "tools_more" as the_file_field_is_in_the_second_toolbar
+
+test "the interface size and theme are written and read back, and a damaged file gives the defaults":
+    claim (Studio.settings_text(-1, no) == "zoom auto\ntheme light\n"
+            also Studio.settings_text(6, yes) == "zoom 6\ntheme dark\n"
+    ) as the_file_is_two_plain_lines
+
+    claim (Studio.settings_from(Studio.settings_text(-1, yes)) == {"zoom": -1, "dark": yes}
+    ) as Auto_is_written_and_read_back
+
+    claim (Studio.settings_from(Studio.settings_text(8, no)) == {"zoom": 8, "dark": no}
+            also Studio.settings_from(Studio.settings_text(3, yes)) == {"zoom": 3, "dark": yes}
+    ) as and_so_are_the_sizes_in_both_themes
+
+    claim Studio.settings_from("") == {"zoom": -1, "dark": no} as no_file_gives_the_defaults
+
+    claim (Studio.settings_from("zoom 9\ntheme dark\n") == {"zoom": -1, "dark": yes}
+            also Studio.settings_from("zoom 1\n") == {"zoom": -1, "dark": no}
+    ) as a_zoom_outside_two_to_eight_is_ignored_and_the_theme_still_read
+
+    claim (Studio.settings_from("nonsense\nzoom 2 3\ntheme\n") == {"zoom": -1, "dark": no}
+    ) as lines_that_are_not_understood_are_ignored
+
+    claim (Studio.settings_from("zoom 4\r\ntheme dark\r\n") == {"zoom": 4, "dark": yes}
+    ) as line_endings_made_by_windows_are_read
+
+    claim (Studio.settings_from("size 3\ntheme dark\n") == {"zoom": -1, "dark": yes}
+    ) as the_size_lines_of_1_121_to_1_125_are_not_read_since_they_meant_a_stretched_window
+
+    claim (Studio.size_from(Studio.size_label(-1)) == -1
+            also Studio.size_from(Studio.size_label(2)) == 2
+            also Studio.size_from(Studio.size_label(8)) == 8
+            also Studio.size_from("") == 0
+            also Studio.size_from("120%") == 0
+    ) as every_label_names_its_own_size_and_nothing_else_names_one
+
+    claim (Studio.size_label(1) == "100%"
+            also Studio.size_label(9) == "400%"
+            also Studio.zoom_index(-1) == 0
+            also Studio.zoom_index(5) == 4) as a_size_outside_the_range_is_labelled_as_the_nearest
+
+    call Harness.begin() as app
+    claim app.settings == "" as a_window_built_for_a_test_has_no_settings_file
+    call Harness.click(app, "theme") as toggled
+    call Harness.event(app, "interface_size", "select", "200%") as sized
+    call Harness.click(app, "theme") as back
+
+    claim (app.settings == ""
+            also GUI.state().scale == 4) as and_so_no_test_writes_what_a_person_chose
+
+test "the colours and the theme":
+    call Harness.begin() as app
+    call Harness.file("build/studio-ui/colours.bcc", "show \"hi\"  # note\n") as path
+    call Studio.open_file(app, path) as opened
+    call Studio.refresh(app) as shown
+
+    claim (GUI.get("editor", "spans")[0] == [[0, 4, 1], [5, 9, 3], [11, 17, 5]]
+    ) as a_word_a_phrase_and_a_note_have_pieces
+
+    call Harness.click(app, "theme") as dark
+    claim GUI.state().theme == "dark" as the_theme_button_switches_to_dark
+    call Harness.click(app, "theme") as light
+    claim GUI.state().theme == "light" as and_back
+
+test "Studio names no path that is a device, a stream, an audit folder in any case, or a name Windows would change":
+    claim (Studio.unify("./.BCC-ledger/x") == ""
+            also Studio.unify(".bcc-ledger/x") == ""
+            also Studio.unify("con") == ""
+            also Studio.unify("a/nul.txt") == ""
+            also Studio.unify("a.bcc:stream") == ""
+            also Studio.unify("a/b.") == ""
+            also Studio.unify("a" + Runtime.char_text(7) + "b") == "") as unsafe_names_are_refused
+
+    claim (Studio.unify("tools/a.bcc") == "tools/a.bcc"
+            also Studio.unify(".\\a b.bcc") == "a b.bcc") as and_ordinary_names_are_not
+
+test "two documents never share a recovery file":
+    claim (Studio.recovery_path("tools/a.bcc") == "build/studio-recovery/tools__a.bcc.recovery"
+            also Studio.recovery_path("a.bcc") == "build/studio-recovery/a.bcc.recovery"
+            also Studio.recovery_path("tools/gui_app.bcc") == "build/studio-recovery/tools__gui_app.bcc.recovery"
+    ) as a_path_that_could_not_collide_keeps_the_name_it_always_had
+
+    paths = ["a__b/c.bcc", "a/b__c.bcc", "a_/b.bcc", "a/_b.bcc", "x/y.bcc", "x__y.bcc", "_x.bcc",
+            "x_.bcc", "a/b/c.bcc", "a__b__c.bcc", "a/b__c/d.bcc", "a/b/__c/d.bcc", "__a.bcc",
+            "a/__.bcc", "u/_u.bcc", "_u.bcc"]
+
+    names = []
+
+    walk path through paths:
+        add Studio.recovery_path(path) to names
+
+    claim (measure(names) == measure(without_repeats(names))
+    ) as sixteen_paths_that_looked_alike_have_sixteen_files
+
+    claim (Studio.recovery_path("a__b/c.bcc") != Studio.recovery_path("a/b__c.bcc")
+            also Studio.recovery_path("a_/b.bcc") != Studio.recovery_path("a/_b.bcc")
+            also Studio.recovery_path("x/y.bcc") != Studio.recovery_path("x__y.bcc")
+    ) as the_pairs_that_collided_do_not
+
+    claim (holds(Studio.recovery_path("a__b/c.bcc"), "/___")
+            also lacking holds(Studio.recovery_path("tools/a.bcc"), "___")
+    ) as only_a_path_that_needed_it_has_three_underscores
+
+test "approving programs asks first, builds them at ring 8 until it is turned off, and gives back what the host set":
+    call Harness.begin() as app
+    call Runtime.env("BCC_RING") as host_ring
+    call Studio.keep(app, "approved", no) as off_to_begin
+    call Studio.keep(app, "ring_before", "") as none_from_the_host
+    call Runtime.set_env("BCC_RING", "") as clean_ring
+    call Studio.set_approved(app, yes) as refused
+    call Runtime.env("BCC_RING") as after_no
+
+    claim (lacking refused
+            also lacking app.approved
+            also after_no == "") as with_no_yes_nothing_is_approved
+
+    call Runtime.record_assign(GUI.state(), "dialogs", GUI.state().dialogs + [yes]) as answered_yes
+    call Studio.set_approved(app, yes) as agreed
+    call Runtime.env("BCC_RING") as after_yes
+
+    claim (agreed
+            also app.approved
+            also after_yes == "8") as with_yes_every_command_Studio_starts_builds_at_ring_8
+
+    claim (holds(Studio.status_detail(app), "ring 8")
+            also Menus.find(Studio.run_entries(app), "approved").checked
+    ) as and_the_status_line_and_the_Run_menu_say_so
+
+    call Studio.set_approved(app, no) as lowered
+    call Runtime.env("BCC_RING") as after_off
+
+    claim (lacking lowered
+            also lacking app.approved
+            also after_off == "") as turned_off_the_ring_is_the_hosts_again
+
+    call Studio.keep(app, "ring_before", "9") as host_said_nine
+
+    call Runtime.record_assign(GUI.state(), "dialogs",
+            GUI.state().dialogs + [yes]) as answered_again
+
+    call Studio.set_approved(app, yes) as again
+    call Studio.set_approved(app, no) as lowered_again
+    call Runtime.env("BCC_RING") as back_to_nine
+    claim back_to_nine == "9" as a_ring_the_host_set_is_given_back
+    call Runtime.set_env("BCC_RING", "8") as host_approves
+    call Studio.read_ring(app) as read_again
+    claim app.approved also app.ring_before == "8" as a_host_that_set_8_starts_Studio_approved
+    call Runtime.set_env("BCC_RING", host_ring) as restored_ring
+
+test "Export builds the program into a folder of its own, named for it, with its seal and its document":
+    claim (Tasks.export_name("game.bcc") == "game"
+            also Tasks.export_name("programs/lab/run.bcc") == "lab"
+            also Tasks.export_name("run.bcc") == "run") as a_run_bcc_is_named_for_its_folder
+
+    claim (Tasks.export_target("tools/x.bcc") == "build/export/x/x.exe"
+    ) as the_program_goes_to_build_export
+
+    claim (Tasks.steps("bcc.exe", "export", "a.bcc") == ["bcc.exe build a.bcc build/export/a/a.exe"]
+            also Tasks.label("export") == "Export") as it_is_a_build_with_that_target
+
+    call Harness.file("build/export/note/note.exe", "MZ-not-a-program") as faked
+    call Studio.exported_note("note.bcc") as note
+    call Studio.open("build/export/note/note.exe.seal") as seal
+
+    claim (holds(note, "exported build/export/note/note.exe (16 bytes, SHA-256 ")
+            also seal.ok
+            also seal.text == "note.exe sealed " + Runtime.sha256_of("MZ-not-a-program") + "\n"
+    ) as the_seal_is_the_line_bcc_hash_prints
+
+    call Studio.exported_note("nothing-here.bcc") as nothing_made
+    claim nothing_made == "" as and_nothing_is_said_when_there_is_no_program
+    call Harness.file("build/export/shop/shop.exe", "MZ-not-a-program") as faked_shop
+
+    call Harness.file("build/studio-export-test/shop.bcc",
+            "## Purpose:\n##     Keeps a shop.\n\njob start():\n    give 0\n") as shop_source
+
+    call Studio.exported_note("build/studio-export-test/shop.bcc") as shop_note
+    call Studio.open("build/export/shop/shop.bccdoc") as shop_document
+
+    claim (holds(shop_note, "and its document build/export/shop/shop.bccdoc")
+    ) as the_note_names_the_document
+
+    claim (shop_document.ok
+            also holds(shop_document.text, "title shop.bcc")
+            also holds(shop_document.text, "note Keeps a shop.")
+    ) as the_program_carries_its_own_document

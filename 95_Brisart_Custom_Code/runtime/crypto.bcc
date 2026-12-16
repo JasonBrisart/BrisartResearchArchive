@@ -1,0 +1,681 @@
+## Purpose:
+##     The cryptographic primitives of BCC, written in BCC raw mode from their
+##     published specifications: hexadecimal text, HMAC-SHA-256 (RFC 2104),
+##     PBKDF2-HMAC-SHA-256 (RFC 8018), the ChaCha20 stream cipher and the
+##     Poly1305 authenticator (RFC 8439), and their combination as authenticated
+##     encryption, ChaCha20-Poly1305. Randomness comes from the operating
+##     system's generator. Nothing here is a new design: each algorithm is
+##     implemented as specified and checked against independent implementations
+##     (tests/encryption.bcc).
+##
+## Communication / relationships:
+##     runtime/library/encryption.bcc is the public face (Encryption.*);
+##     runtime/helpers.bcc does not call this file. It builds on
+##     runtime/sha256.bcc (the compression function, exposed as sha_compress,
+##     sha_feed, and sha_new_state) and on the bit intrinsics Math.bit_and,
+##     bit_or, bit_xor, shift_left, and shift_right. Windows.random_bytes
+##     (SystemFunction036, the Windows cryptographic random generator) is the
+##     only operating system call. Binary data is passed as Phrase whose bytes
+##     are the data (BCC Phrase is a byte string), so a 32-byte key is a Phrase
+##     of 32 bytes.
+##
+## Settings / parameters:
+##     chacha20_xor takes a 32-byte key, a 12-byte nonce, a 32-bit block
+##     counter, and the data.
+##     aead_seal(key, nonce, aad, plaintext) returns ciphertext followed by the
+##     16-byte tag;
+##     aead_open(key, nonce, aad, sealed) returns {"ok", "text"}.
+##     pbkdf2(password, salt, iterations, bytes) returns that many bytes of key
+##     (HMAC-SHA-256 as the pseudo-random function). Words are 32-bit values
+##     held in 64-bit Wholes and reduced with a mask after every addition;
+##     Poly1305 uses five 26-bit limbs, so no product can exceed 63 bits.
+##
+## Edge cases:
+##     aead_open compares tags in constant time (every byte is examined) and
+##     decrypts nothing when the tag is wrong. Nonces must never repeat under
+##     one key; this file cannot enforce that, the public library generates them
+##     randomly. PBKDF2 keeps the HMAC state after the key block and runs two
+##     compressions per iteration, so 100,000 iterations take about two seconds.
+##     aead_seal and aead_open stop the program unless the key is 32 bytes and
+##     the nonce 12, since the cipher reads exactly that many bytes of each (the
+##     Encryption library checks the same before it calls them, and a raw-mode
+##     program that calls them directly could otherwise read past a Phrase).
+##
+## Known limitations:
+##     Not constant-time with respect to memory access patterns of the runtime
+##     itself (a bump allocator and boxed values are not a hardened
+##     environment); it protects data at rest and in transit, not against an
+##     attacker who can time or probe this process. No asymmetric cryptography
+##     (key exchange, signatures) and no TLS (BCC has no networking to need it).
+##
+## Examples:
+##     Runtime.bytes_hex(Runtime.hmac_raw(Runtime.hmac_prepare("key"), "message"))
+
+raw mode
+
+# ---------- hexadecimal ----------
+job bytes_hex(value: Phrase):
+    source = Memory.address(value)
+    size = Memory.read(source)
+    result = Runtime.text_new(2 * size)
+    digits = Memory.address("0123456789abcdef")
+    index = 0
+
+    during index < size:
+        byte = Memory.read_byte(source + 8 + index)
+
+        call Memory.write_byte(result + 8 + 2 * index,
+                Memory.read_byte(digits + 8 + Math.shift_right(byte, 4)))
+
+        call Memory.write_byte(result + 9 + 2 * index,
+                Memory.read_byte(digits + 8 + Math.bit_and(byte, 15)))
+
+        index += 1
+
+    give Memory.text(result)
+
+job hex_digit_value(byte: Whole):
+    # 0 to 15, or -1 when the byte is not a hexadecimal digit (either case)
+    provided byte >= 48 also byte <= 57:
+        give byte - 48
+
+    provided byte >= 97 also byte <= 102:
+        give byte - 87
+
+    provided byte >= 65 also byte <= 70:
+        give byte - 55
+
+    give -1
+
+job hex_valid(value: Phrase):
+    source = Memory.address(value)
+    size = Memory.read(source)
+
+    provided Math.remainder(size, 2) != 0:
+        give 0
+
+    index = 0
+
+    during index < size:
+        provided Runtime.hex_digit_value(Memory.read_byte(source + 8 + index)) < 0:
+            give 0
+
+        index += 1
+
+    give 1
+
+job hex_bytes(value: Phrase):
+    # the bytes a valid hexadecimal Phrase spells (check Runtime.hex_valid
+    # first)
+    source = Memory.address(value)
+    byte_count = Math.quotient(Memory.read(source), 2)
+    result = Runtime.text_new(byte_count)
+    index = 0
+
+    during index < byte_count:
+        high = Runtime.hex_digit_value(Memory.read_byte(source + 8 + 2 * index))
+        low = Runtime.hex_digit_value(Memory.read_byte(source + 9 + 2 * index))
+        call Memory.write_byte(result + 8 + index, high * 16 + low)
+        index += 1
+
+    give Memory.text(result)
+
+# ---------- helpers on byte Phrases ----------
+job be32_bytes(value: Whole):
+    result = Runtime.text_new(4)
+    call Memory.write_byte(result + 8, Math.bit_and(Math.shift_right(value, 24), 255))
+    call Memory.write_byte(result + 9, Math.bit_and(Math.shift_right(value, 16), 255))
+    call Memory.write_byte(result + 10, Math.bit_and(Math.shift_right(value, 8), 255))
+    call Memory.write_byte(result + 11, Math.bit_and(value, 255))
+    give Memory.text(result)
+
+job le64_bytes(value: Whole):
+    result = Runtime.text_new(8)
+    index = 0
+
+    during index < 8:
+        call Memory.write_byte(result + 8 + index,
+                Math.bit_and(Math.shift_right(value, 8 * index), 255))
+
+        index += 1
+
+    give Memory.text(result)
+
+job bytes_equal(left_text: Phrase, right_text: Phrase):
+    # 1 when both Phrases hold the same bytes; every byte is examined whatever
+    # the first difference
+    left = Memory.address(left_text)
+    right = Memory.address(right_text)
+
+    provided Memory.read(left) != Memory.read(right):
+        give 0
+
+    difference = 0
+    index = 0
+
+    during index < Memory.read(left):
+        difference = Math.bit_or(difference, Math.bit_xor(Memory.read_byte(left + 8 + index),
+                Memory.read_byte(right + 8 + index)))
+
+        index += 1
+
+    provided difference == 0:
+        give 1
+
+    give 0
+
+# ---------- SHA-256 digests and HMAC ----------
+job state_bytes(state: Whole):
+    # the 32 bytes of a finished digest held as 8 words in `state`
+    result = Runtime.text_new(32)
+    index = 0
+
+    during index < 8:
+        word = Memory.read(state + 8 * index)
+
+        call Memory.write_byte(result + 8 + 4 * index,
+                Math.bit_and(Math.shift_right(word, 24), 255))
+
+        call Memory.write_byte(result + 9 + 4 * index,
+                Math.bit_and(Math.shift_right(word, 16), 255))
+
+        call Memory.write_byte(result + 10 + 4 * index,
+                Math.bit_and(Math.shift_right(word, 8), 255))
+
+        call Memory.write_byte(result + 11 + 4 * index, Math.bit_and(word, 255))
+        index += 1
+
+    give Memory.text(result)
+
+job sha_raw(value: Phrase):
+    state = Runtime.sha_new_state()
+    address = Memory.address(value)
+    call Runtime.sha_feed(state, address + 8, Memory.read(address), 0)
+    give Runtime.state_bytes(state)
+
+job hmac_prepare(key: Phrase):
+    # the SHA-256 states after the key block XOR 0x36 (inner) and XOR 0x5c
+    # (outer), 8 cells each, inner first
+    material = key
+
+    provided Memory.read(Memory.address(key)) > 64:
+        material = Runtime.sha_raw(key)
+
+    address = Memory.address(material)
+    size = Memory.read(address)
+    prepared = Runtime.allocate(128)
+    block = Runtime.allocate(64)
+    k = Runtime.sha_load_words(Runtime.sha_constants(), 64)
+    w = Runtime.allocate(512)
+    v = Runtime.allocate(64)
+    pad = 54
+    side = 0
+
+    during side < 2:
+        index = 0
+
+        during index < 64:
+            byte = 0
+
+            provided index < size:
+                byte = Memory.read_byte(address + 8 + index)
+
+            call Memory.write_byte(block + index, Math.bit_xor(byte, pad))
+            index += 1
+
+        state = Runtime.sha_new_state()
+        call Runtime.sha_block(state, block, w, k, v)
+        call Runtime.sha_copy_state(state, prepared + 64 * side)
+        pad = 92
+        side += 1
+
+    give prepared
+
+job hmac_raw(prepared: Whole, message: Phrase):
+    inner = Runtime.sha_copy_state(prepared, Runtime.allocate(64))
+    address = Memory.address(message)
+    call Runtime.sha_feed(inner, address + 8, Memory.read(address), 64)
+    digest = Runtime.state_bytes(inner)
+    outer = Runtime.sha_copy_state(prepared + 64, Runtime.allocate(64))
+    call Runtime.sha_feed(outer, Memory.address(digest) + 8, 32, 64)
+    give Runtime.state_bytes(outer)
+
+# ---------- PBKDF2 ----------
+job pbkdf2_block(prepared: Whole, salt: Phrase, index: Whole, iterations: Whole):
+    # block `catalog` (1-based) of PBKDF2-HMAC-SHA-256 as 32 bytes: U1 =
+    # HMAC(salt + be32(index));
+    # U(j) = HMAC(U(j-1));
+    # the block is the XOR of all of them
+    first_digest = Runtime.hmac_raw(prepared, Runtime.join_bytes(salt, Runtime.be32_bytes(index)))
+    address = Memory.address(first_digest)
+    u = Runtime.allocate(64)
+    acc = Runtime.allocate(64)
+    st = Runtime.allocate(64)
+    k = Runtime.sha_load_words(Runtime.sha_constants(), 64)
+    w = Runtime.allocate(512)
+    v = Runtime.allocate(64)
+    t = 0
+
+    during t < 8:
+        word = Math.shift_left(Memory.read_byte(address + 8 + 4 * t),
+                24) + Math.shift_left(Memory.read_byte(address + 9 + 4 * t),
+                16) + Math.shift_left(Memory.read_byte(address + 10 + 4 * t),
+                8) + Memory.read_byte(address + 11 + 4 * t)
+
+        call Memory.write(u + 8 * t, word)
+        call Memory.write(acc + 8 * t, word)
+        t += 1
+
+    call Memory.write(w + 64, 2147483648)
+    t = 9
+
+    during t < 15:
+        call Memory.write(w + 8 * t, 0)
+        t += 1
+
+    call Memory.write(w + 120, 768)
+    round_number = 1
+
+    during round_number < iterations:
+        call Runtime.sha_copy_state(prepared, st)
+        t = 0
+
+        during t < 8:
+            call Memory.write(w + 8 * t, Memory.read(u + 8 * t))
+            t += 1
+
+        call Runtime.sha_compress(st, w, k, v)
+        t = 0
+
+        during t < 8:
+            call Memory.write(w + 8 * t, Memory.read(st + 8 * t))
+            t += 1
+
+        call Runtime.sha_copy_state(prepared + 64, st)
+        call Runtime.sha_compress(st, w, k, v)
+        t = 0
+
+        during t < 8:
+            word = Memory.read(st + 8 * t)
+            call Memory.write(u + 8 * t, word)
+            call Memory.write(acc + 8 * t, Math.bit_xor(Memory.read(acc + 8 * t), word))
+            t += 1
+
+        round_number += 1
+
+    give Runtime.state_bytes(acc)
+
+job pbkdf2(password: Phrase, salt: Phrase, iterations: Whole, byte_count: Whole):
+    prepared = Runtime.hmac_prepare(password)
+    blocks = Math.quotient(byte_count + 31, 32)
+    out = ""
+    index = 1
+
+    during index <= blocks:
+        out = Runtime.join_bytes(out, Runtime.pbkdf2_block(prepared, salt, index, iterations))
+        index += 1
+
+    give Runtime.slice_bytes(out, 0, byte_count)
+
+# ---------- ChaCha20 ----------
+job le32(address: Whole):
+    give Memory.read_byte(address) + Math.shift_left(Memory.read_byte(address + 1),
+            8) + Math.shift_left(Memory.read_byte(address + 2),
+            16) + Math.shift_left(Memory.read_byte(address + 3), 24)
+
+job rotl32(value: Whole, distance: Whole):
+    give Math.bit_and(Math.bit_or(Math.shift_left(value, distance),
+            Math.shift_right(value, 32 - distance)), 4294967295)
+
+job quarter(x: Whole, a: Whole, b: Whole, c: Whole, d: Whole):
+    va = Memory.read(x + 8 * a)
+    vb = Memory.read(x + 8 * b)
+    vc = Memory.read(x + 8 * c)
+    vd = Memory.read(x + 8 * d)
+    va = Math.bit_and(va + vb, 4294967295)
+    vd = Runtime.rotl32(Math.bit_xor(vd, va), 16)
+    vc = Math.bit_and(vc + vd, 4294967295)
+    vb = Runtime.rotl32(Math.bit_xor(vb, vc), 12)
+    va = Math.bit_and(va + vb, 4294967295)
+    vd = Runtime.rotl32(Math.bit_xor(vd, va), 8)
+    vc = Math.bit_and(vc + vd, 4294967295)
+    vb = Runtime.rotl32(Math.bit_xor(vb, vc), 7)
+    call Memory.write(x + 8 * a, va)
+    call Memory.write(x + 8 * b, vb)
+    call Memory.write(x + 8 * c, vc)
+    call Memory.write(x + 8 * d, vd)
+    give 0
+
+job chacha_state(key: Phrase, nonce: Phrase, counter: Whole):
+    # the 16-word initial state (8-byte cells): constants, key, counter, nonce
+    state = Runtime.allocate(128)
+    call Memory.write(state, 1634760805)
+    call Memory.write(state + 8, 857760878)
+    call Memory.write(state + 16, 2036477234)
+    call Memory.write(state + 24, 1797285236)
+    key_at = Memory.address(key) + 8
+    index = 0
+
+    during index < 8:
+        call Memory.write(state + 32 + 8 * index, Runtime.le32(key_at + 4 * index))
+        index += 1
+
+    call Memory.write(state + 96, counter)
+    nonce_at = Memory.address(nonce) + 8
+    index = 0
+
+    during index < 3:
+        call Memory.write(state + 104 + 8 * index, Runtime.le32(nonce_at + 4 * index))
+        index += 1
+
+    give state
+
+job chacha_block(initial: Whole, work: Whole, output: Whole):
+    # 20 rounds on a copy of `initial`, added back to it, written as 64
+    # little-endian bytes at `output`
+    index = 0
+
+    during index < 16:
+        call Memory.write(work + 8 * index, Memory.read(initial + 8 * index))
+        index += 1
+
+    round_number = 0
+
+    during round_number < 10:
+        call Runtime.quarter(work, 0, 4, 8, 12)
+        call Runtime.quarter(work, 1, 5, 9, 13)
+        call Runtime.quarter(work, 2, 6, 10, 14)
+        call Runtime.quarter(work, 3, 7, 11, 15)
+        call Runtime.quarter(work, 0, 5, 10, 15)
+        call Runtime.quarter(work, 1, 6, 11, 12)
+        call Runtime.quarter(work, 2, 7, 8, 13)
+        call Runtime.quarter(work, 3, 4, 9, 14)
+        round_number += 1
+
+    index = 0
+
+    during index < 16:
+        word = Math.bit_and(Memory.read(work + 8 * index) + Memory.read(initial + 8 * index),
+                4294967295)
+
+        call Memory.write_byte(output + 4 * index, Math.bit_and(word, 255))
+
+        call Memory.write_byte(output + 4 * index + 1,
+                Math.bit_and(Math.shift_right(word, 8), 255))
+
+        call Memory.write_byte(output + 4 * index + 2,
+                Math.bit_and(Math.shift_right(word, 16), 255))
+
+        call Memory.write_byte(output + 4 * index + 3,
+                Math.bit_and(Math.shift_right(word, 24), 255))
+
+        index += 1
+
+    give 0
+
+job chacha20_xor(key: Phrase, nonce: Phrase, counter: Whole, data: Phrase):
+    address = Memory.address(data)
+    size = Memory.read(address)
+    result = Runtime.text_new(size)
+    initial = Runtime.chacha_state(key, nonce, counter)
+    work = Runtime.allocate(128)
+    stream = Runtime.allocate(64)
+    at = 0
+
+    during at < size:
+        call Runtime.chacha_block(initial, work, stream)
+        byte_count = 64
+
+        provided size - at < 64:
+            byte_count = size - at
+
+        index = 0
+
+        during index < byte_count:
+            call Memory.write_byte(result + 8 + at + index,
+                    Math.bit_xor(Memory.read_byte(address + 8 + at + index),
+                    Memory.read_byte(stream + index)))
+
+            index += 1
+
+        at += 64
+        call Memory.write(initial + 96, Math.bit_and(Memory.read(initial + 96) + 1, 4294967295))
+
+    give Memory.text(result)
+
+job chacha20_block_bytes(key: Phrase, nonce: Phrase, counter: Whole):
+    # the 64-byte keystream block for `counter` (the first 32 bytes are the
+    # Poly1305 key at counter 0)
+    initial = Runtime.chacha_state(key, nonce, counter)
+    work = Runtime.allocate(128)
+    stream = Runtime.text_new(64)
+    call Runtime.chacha_block(initial, work, stream + 8)
+    give Memory.text(stream)
+
+# ---------- Poly1305 ----------
+job poly_block(h: Whole, r: Whole, address: Whole, hibit: Whole):
+    # absorbs the 16 bytes at `address` into the accumulator `h` (5 limbs) with
+    # the key limbs `r` (5 limbs, then 4 limbs of 5*r); `hibit` is 16777216 for
+    # a full block and 0 for a padded last block
+    t0 = Runtime.le32(address)
+    t1 = Runtime.le32(address + 4)
+    t2 = Runtime.le32(address + 8)
+    t3 = Runtime.le32(address + 12)
+    h0 = Memory.read(h) + Math.bit_and(t0, 67108863)
+
+    h1 = Memory.read(h + 8) + Math.bit_and(Math.bit_or(Math.shift_right(t0, 26),
+            Math.shift_left(t1, 6)), 67108863)
+
+    h2 = Memory.read(h + 16) + Math.bit_and(Math.bit_or(Math.shift_right(t1, 20),
+            Math.shift_left(t2, 12)), 67108863)
+
+    h3 = Memory.read(h + 24) + Math.bit_and(Math.bit_or(Math.shift_right(t2, 14),
+            Math.shift_left(t3, 18)), 67108863)
+
+    h4 = Memory.read(h + 32) + Math.bit_or(Math.shift_right(t3, 8), hibit)
+    r0 = Memory.read(r)
+    r1 = Memory.read(r + 8)
+    r2 = Memory.read(r + 16)
+    r3 = Memory.read(r + 24)
+    r4 = Memory.read(r + 32)
+    s1 = Memory.read(r + 40)
+    s2 = Memory.read(r + 48)
+    s3 = Memory.read(r + 56)
+    s4 = Memory.read(r + 64)
+    d0 = h0 * r0 + h1 * s4 + h2 * s3 + h3 * s2 + h4 * s1
+    d1 = h0 * r1 + h1 * r0 + h2 * s4 + h3 * s3 + h4 * s2
+    d2 = h0 * r2 + h1 * r1 + h2 * r0 + h3 * s4 + h4 * s3
+    d3 = h0 * r3 + h1 * r2 + h2 * r1 + h3 * r0 + h4 * s4
+    d4 = h0 * r4 + h1 * r3 + h2 * r2 + h3 * r1 + h4 * r0
+    carry = Math.shift_right(d0, 26)
+    h0 = Math.bit_and(d0, 67108863)
+    d1 = d1 + carry
+    carry = Math.shift_right(d1, 26)
+    h1 = Math.bit_and(d1, 67108863)
+    d2 = d2 + carry
+    carry = Math.shift_right(d2, 26)
+    h2 = Math.bit_and(d2, 67108863)
+    d3 = d3 + carry
+    carry = Math.shift_right(d3, 26)
+    h3 = Math.bit_and(d3, 67108863)
+    d4 = d4 + carry
+    carry = Math.shift_right(d4, 26)
+    h4 = Math.bit_and(d4, 67108863)
+    h0 = h0 + carry * 5
+    carry = Math.shift_right(h0, 26)
+    h0 = Math.bit_and(h0, 67108863)
+    h1 = h1 + carry
+    call Memory.write(h, h0)
+    call Memory.write(h + 8, h1)
+    call Memory.write(h + 16, h2)
+    call Memory.write(h + 24, h3)
+    call Memory.write(h + 32, h4)
+    give 0
+
+job poly1305(key: Phrase, message: Phrase):
+    # the 16-byte Poly1305 tag of `message` under a 32-byte one-time key
+    key_at = Memory.address(key) + 8
+    r = Runtime.allocate(72)
+    t0 = Runtime.le32(key_at)
+    t1 = Runtime.le32(key_at + 4)
+    t2 = Runtime.le32(key_at + 8)
+    t3 = Runtime.le32(key_at + 12)
+    r0 = Math.bit_and(t0, 67108863)
+    r1 = Math.bit_and(Math.bit_or(Math.shift_right(t0, 26), Math.shift_left(t1, 6)), 67108611)
+    r2 = Math.bit_and(Math.bit_or(Math.shift_right(t1, 20), Math.shift_left(t2, 12)), 67092735)
+    r3 = Math.bit_and(Math.bit_or(Math.shift_right(t2, 14), Math.shift_left(t3, 18)), 66076671)
+    r4 = Math.bit_and(Math.shift_right(t3, 8), 1048575)
+    call Memory.write(r, r0)
+    call Memory.write(r + 8, r1)
+    call Memory.write(r + 16, r2)
+    call Memory.write(r + 24, r3)
+    call Memory.write(r + 32, r4)
+    call Memory.write(r + 40, r1 * 5)
+    call Memory.write(r + 48, r2 * 5)
+    call Memory.write(r + 56, r3 * 5)
+    call Memory.write(r + 64, r4 * 5)
+    h = Runtime.allocate(40)
+    address = Memory.address(message)
+    size = Memory.read(address)
+    at = 0
+
+    during at + 16 <= size:
+        call Runtime.poly_block(h, r, address + 8 + at, 16777216)
+        at += 16
+
+    provided at < size:
+        last_block = Runtime.allocate(16)
+        index = 0
+
+        during index < size - at:
+            call Memory.write_byte(last_block + index, Memory.read_byte(address + 8 + at + index))
+            index += 1
+
+        call Memory.write_byte(last_block + index, 1)
+        call Runtime.poly_block(h, r, last_block, 0)
+
+    h0 = Memory.read(h)
+    h1 = Memory.read(h + 8)
+    h2 = Memory.read(h + 16)
+    h3 = Memory.read(h + 24)
+    h4 = Memory.read(h + 32)
+    carry = Math.shift_right(h1, 26)
+    h1 = Math.bit_and(h1, 67108863)
+    h2 = h2 + carry
+    carry = Math.shift_right(h2, 26)
+    h2 = Math.bit_and(h2, 67108863)
+    h3 = h3 + carry
+    carry = Math.shift_right(h3, 26)
+    h3 = Math.bit_and(h3, 67108863)
+    h4 = h4 + carry
+    carry = Math.shift_right(h4, 26)
+    h4 = Math.bit_and(h4, 67108863)
+    h0 = h0 + carry * 5
+    carry = Math.shift_right(h0, 26)
+    h0 = Math.bit_and(h0, 67108863)
+    h1 = h1 + carry
+    g0 = h0 + 5
+    carry = Math.shift_right(g0, 26)
+    g0 = Math.bit_and(g0, 67108863)
+    g1 = h1 + carry
+    carry = Math.shift_right(g1, 26)
+    g1 = Math.bit_and(g1, 67108863)
+    g2 = h2 + carry
+    carry = Math.shift_right(g2, 26)
+    g2 = Math.bit_and(g2, 67108863)
+    g3 = h3 + carry
+    carry = Math.shift_right(g3, 26)
+    g3 = Math.bit_and(g3, 67108863)
+    g4 = h4 + carry - 67108864
+
+    provided g4 >= 0:
+        h0 = g0
+        h1 = g1
+        h2 = g2
+        h3 = g3
+        h4 = g4
+
+    w0 = Math.bit_and(Math.bit_or(h0, Math.shift_left(h1, 26)), 4294967295)
+    w1 = Math.bit_and(Math.bit_or(Math.shift_right(h1, 6), Math.shift_left(h2, 20)), 4294967295)
+    w2 = Math.bit_and(Math.bit_or(Math.shift_right(h2, 12), Math.shift_left(h3, 14)), 4294967295)
+    w3 = Math.bit_and(Math.bit_or(Math.shift_right(h3, 18), Math.shift_left(h4, 8)), 4294967295)
+    f = w0 + Runtime.le32(key_at + 16)
+    w0 = Math.bit_and(f, 4294967295)
+    f = w1 + Runtime.le32(key_at + 20) + Math.shift_right(f, 32)
+    w1 = Math.bit_and(f, 4294967295)
+    f = w2 + Runtime.le32(key_at + 24) + Math.shift_right(f, 32)
+    w2 = Math.bit_and(f, 4294967295)
+    f = w3 + Runtime.le32(key_at + 28) + Math.shift_right(f, 32)
+    w3 = Math.bit_and(f, 4294967295)
+    tag = Runtime.text_new(16)
+    words = [w0, w1, w2, w3]
+    index = 0
+
+    during index < 4:
+        word = words[index]
+        call Memory.write_byte(tag + 8 + 4 * index, Math.bit_and(word, 255))
+        call Memory.write_byte(tag + 9 + 4 * index, Math.bit_and(Math.shift_right(word, 8), 255))
+        call Memory.write_byte(tag + 10 + 4 * index, Math.bit_and(Math.shift_right(word, 16), 255))
+        call Memory.write_byte(tag + 11 + 4 * index, Math.bit_and(Math.shift_right(word, 24), 255))
+        index += 1
+
+    give Memory.text(tag)
+
+# ---------- ChaCha20-Poly1305 ----------
+job aead_padding(size: Whole):
+    give Runtime.zero_bytes(Math.remainder(16 - Math.remainder(size, 16), 16))
+
+job aead_tag(key: Phrase, nonce: Phrase, aad: Phrase, ciphertext: Phrase):
+    one_time = Runtime.slice_bytes(Runtime.chacha20_block_bytes(key, nonce, 0), 0, 32)
+    aad_size = Memory.read(Memory.address(aad))
+    text_size = Memory.read(Memory.address(ciphertext))
+    data = Runtime.join_bytes(aad, Runtime.aead_padding(aad_size))
+    data = Runtime.join_bytes(data, ciphertext)
+    data = Runtime.join_bytes(data, Runtime.aead_padding(text_size))
+    data = Runtime.join_bytes(data, Runtime.le64_bytes(aad_size))
+    data = Runtime.join_bytes(data, Runtime.le64_bytes(text_size))
+    give Runtime.poly1305(one_time, data)
+
+job aead_sizes_ok(key: Phrase, nonce: Phrase):
+    # the one rule of a ChaCha20-Poly1305 key (32 bytes) and nonce (12 bytes):
+    # the cipher reads exactly that many bytes of each, so a shorter Phrase
+    # would be read past its end
+    provided (Memory.read(Memory.address(key)) != 32
+            alternatively Memory.read(Memory.address(nonce)) != 12):
+        give 0
+
+    give 1
+
+job aead_seal(key: Phrase, nonce: Phrase, aad: Phrase, plaintext: Phrase):
+    provided Runtime.aead_sizes_ok(key, nonce) == 0:
+        call Runtime.stop_with("aead_seal needs a 32-byte key and a 12-byte nonce")
+
+    ciphertext = Runtime.chacha20_xor(key, nonce, 1, plaintext)
+    give Runtime.join_bytes(ciphertext, Runtime.aead_tag(key, nonce, aad, ciphertext))
+
+job aead_open(key: Phrase, nonce: Phrase, aad: Phrase, sealed: Phrase):
+    provided Runtime.aead_sizes_ok(key, nonce) == 0:
+        call Runtime.stop_with("aead_open needs a 32-byte key and a 12-byte nonce")
+
+    size = Memory.read(Memory.address(sealed))
+
+    provided size < 16:
+        give {"ok": no, "text": ""}
+
+    ciphertext = Runtime.slice_bytes(sealed, 0, size - 16)
+    tag = Runtime.slice_bytes(sealed, size - 16, size)
+
+    provided Runtime.bytes_equal(tag, Runtime.aead_tag(key, nonce, aad, ciphertext)) == 0:
+        give {"ok": no, "text": ""}
+
+    give {"ok": yes, "text": Runtime.chacha20_xor(key, nonce, 1, ciphertext)}
+
+# ---------- randomness ----------
+job random_raw(byte_count: Whole):
+    # `byte_count` bytes from the operating system's cryptographic generator
+    result = Runtime.text_new(byte_count)
+
+    provided Windows.random_bytes(result + 8, byte_count) == 0:
+        call Runtime.raise("EncryptionRandomUnavailable")
+
+    give Memory.text(result)

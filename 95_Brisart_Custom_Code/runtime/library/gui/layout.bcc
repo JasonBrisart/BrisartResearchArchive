@@ -1,0 +1,717 @@
+## Purpose:
+##     The layout engine of BCC's graphical toolkit, written in BCC: it decides
+##     how big every widget wants to be and where it goes in the window. Columns
+##     stack their children from top to bottom, rows from left to right, a group
+##     is a column with a border and a title, tabs show one tab at a time under
+##     a strip of tab names, and a window puts its menu bar on top of a column.
+##     A child with "expand" takes its share of the space left over; "fill"
+##     decides whether a child stretches across its container.
+##
+## Communication / relationships:
+##     GUI (model.bcc) calls GUILayout.compute(state, window, width, height)
+##     whenever the tree or a size changed (not when only the look changed:
+##     hover, focus, a caret); the result is one rectangle [x, y, width, height]
+##     per visible widget, stored in the state's "rects" record, which GUIPaint
+##     (paint.bcc) draws from, and a table of every visible widget in drawing
+##     order with its rectangle clipped by its parents' ("hits"), which GUIInput
+##     (input.bcc) searches to find what is under the pointer. All sizes are in
+##     pixels and come from the font metrics: a character cell is fw wide and a
+##     line fh tall (6 and 10 pixels times the toolkit's scale, which counts
+##     halves of a font pixel: 3 and 5 pixels for each unit).
+##
+## Settings / parameters:
+##     Spec keys that change layout: width and height (a fixed size), padding
+##     (inside a container;
+##     defaults 8 for a window, group, and tab, 4 for a column, row, and
+##     toolbar), expand (true to take leftover space; spacers expand by
+##     default), fill ("x" stretches across a column, "y" down a row, "both", or
+##     "none" to keep the natural size), rows (visible lines of a list, tree, or
+##     text area, list, and code editor), columns (a table's names), and gap
+##     (space between children, default 4). A tab strip shows the tab named by
+##     the tabs widget's "selection" (a number, default 0).
+##
+## Edge cases:
+##     A splitter is 6 by 6 pixels unless it is given a width or height; in a
+##     row it runs the whole height of the row and in a column the whole width
+##     (as a separator does). GUILayout.tab_width is the width of a tab (its
+##     words, 24 pixels, and three characters for a close button when its strip
+##     is `closable`) for the natural width of a strip, the painter, and the
+##     mouse.
+##     When the children of a column or a row need more room than it has, the
+##     ones with expand give it up (GUILayout.stack): each gives back a share of
+##     the shortage in proportion to its own size, down to nothing, so what
+##     follows them stays inside; a stack whose children do not need more room
+##     than it has is laid out at their own sizes.
+##     Hidden widgets (visible false) and unselected tabs get no rectangle and
+##     take no space. A container too small for its children shrinks the ones
+##     with expand, as above, and the others overflow and are clipped when
+##     drawn. Sizes never go below zero. Expand space is shared equally, with
+##     the remainder going to the first expanders.
+##
+## Known limitations:
+##     No wrapping, no grid, no alignment other than top/left, and no minimum or
+##     maximum sizes beyond width and height. Measuring is recomputed from the
+##     tree each time (there is no cache), which is fast enough for hundreds of
+##     widgets.
+##
+## Examples:
+##     call GUILayout.compute(state, "main", 900, 600) as ignored
+##     state.rects["ok"]  ->  [12, 560, 80, 28]
+
+raw mode
+
+library GUILayout:
+    job number(props: Card, key: Phrase, fallback: Whole):
+        provided keeps_key(props, key) also kind_of(props[key]) == "Whole":
+            give props[key]
+
+        give fallback
+
+    job first_row(first: Whole, count: Whole, visible: Whole):
+        # the first row of a box of lines (a list, a tree, a table) that is
+        # shown: `first`, kept between 0 and the last that fills the box (the
+        # count less what shows at once). A list that was scrolled down and then
+        # given fewer items, or a tree whose folder was closed, would otherwise
+        # show nothing at all, and a click on it would choose a row that is not
+        # there. The painter, the mouse, the keys, and the wheel all ask this
+        result = first
+
+        provided result > count - visible:
+            result = count - visible
+
+        provided result < 0:
+            result = 0
+
+        give result
+
+    job tab_width(strip: Card, tab: Card, fw: Whole):
+        # the width of a tab in a strip of tabs: its words, 12 pixels each side,
+        # and room for a close button (three characters) when the strip has
+        # `closable`. The painter, the mouse, and the natural width of the strip
+        # all ask this
+        width = GUIDraw.characters(GUILayout.words(tab, "text")) * fw + 24
+
+        provided GUILayout.flag(strip, "closable", no):
+            width = width + 3 * fw
+
+        give width
+
+    job caret_of(props: Card, length: Whole):
+        # where the caret of a field is: its `cursor`, kept between 0 and the
+        # length of its text
+        at = GUILayout.number(props, "cursor", length)
+
+        provided at > length:
+            give length
+
+        provided at < 0:
+            give 0
+
+        give at
+
+    job anchor_of(props: Card, length: Whole):
+        # where the selection of a field is held: its `anchor` (kept between 0
+        # and the length), or the caret when nothing is selected. The text
+        # between the anchor and the caret is the selection
+        at = GUILayout.caret_of(props, length)
+
+        provided keeps_key(props, "anchor") also kind_of(props.anchor) == "Whole":
+            provided props.anchor > length:
+                give length
+
+            provided props.anchor < 0:
+                give 0
+
+            give props.anchor
+
+        give at
+
+    job select_low(props: Card, length: Whole):
+        # the first character of the selection of a field (the caret when
+        # nothing is selected). A number and not a Series, since a picture asks
+        # this for every field
+        give least(GUILayout.caret_of(props, length), GUILayout.anchor_of(props, length))
+
+    job select_high(props: Card, length: Whole):
+        give greatest(GUILayout.caret_of(props, length), GUILayout.anchor_of(props, length))
+
+    job flag(props: Card, key: Phrase, fallback: Truth):
+        provided keeps_key(props, key) also kind_of(props[key]) == "Truth":
+            give props[key]
+
+        give fallback
+
+    job words(props: Card, key: Phrase):
+        provided keeps_key(props, key) also props[key] != absent:
+            give GUI.text_of(props[key])
+
+        give ""
+
+    job row_like(kind: Phrase):
+        # a container whose children are side by side: a row, a toolbar, or a
+        # menu bar (no list of the three kinds is made each time this is asked)
+        give kind == "row" alternatively kind == "toolbar" alternatively kind == "menu"
+
+    job visible_children(state: Card, ident: Phrase):
+        # the children that take part in layout: visible ones, and for a tab
+        # strip only the selected tab. When every child is visible these are the
+        # container's own children, and nothing is made: this is asked for every
+        # container of every picture, and what is made is never given back. It
+        # must not be changed by the caller
+        item = GUI.widget(ident)
+
+        provided item.kind != "tabs":
+            hidden = no
+
+            walk child through item.children:
+                provided lacking GUILayout.flag(GUI.record_of(GUI.widget(child).props), "visible",
+                        yes):
+                    hidden = yes
+
+            provided lacking hidden:
+                give item.children
+
+        out = []
+
+        provided item.kind == "tabs":
+            call GUILayout.selected_tab(item) as chosen
+
+            provided chosen != absent:
+                add chosen to out
+
+            give out
+
+        walk child through item.children:
+            provided GUILayout.flag(GUI.record_of(GUI.widget(child).props), "visible", yes):
+                add child to out
+
+        give out
+
+    job selected_tab(item: Card):
+        props = GUI.record_of(item.props)
+        index = GUILayout.number(props, "selection", 0)
+
+        provided index < 0 alternatively index >= measure(item.children):
+            give absent
+
+        give item.children[index]
+
+    job table_columns(props: Card):
+        provided keeps_key(props, "columns") also kind_of(props.columns) == "Series":
+            give props.columns
+
+        give []
+
+    job table_rows(props: Card):
+        provided keeps_key(props, "rows") also kind_of(props.rows) == "Series":
+            give props.rows
+
+        give []
+
+    job cell_text(row: Mixed, column: Mixed):
+        provided kind_of(row) == "Card" also keeps_key(row, column):
+            give GUI.text_of(row[column])
+
+        provided kind_of(row) == "Series":
+            give ""
+
+        give ""
+
+    job column_widths(props: Card, fw: Whole):
+        # one width per table column: the widest of the name and the cells, at
+        # least 8 characters, plus padding
+        widths = []
+        columns = GUILayout.table_columns(props)
+        rows = GUILayout.table_rows(props)
+
+        walk column through columns:
+            widest = GUIDraw.characters(GUI.text_of(column))
+
+            walk row through rows:
+                size = GUIDraw.characters(GUILayout.cell_text(row, column))
+
+                provided size > widest:
+                    widest = size
+
+            provided widest < 8:
+                widest = 8
+
+            add widest * fw + 16 to widths
+
+        give widths
+
+    job items_width(props: Card, key: Phrase, fw: Whole, smallest: Whole):
+        widest = smallest
+
+        provided keeps_key(props, key) also kind_of(props[key]) == "Series":
+            walk item through props[key]:
+                label = GUI.text_of(item)
+
+                provided kind_of(item) == "Card" also keeps_key(item, "text"):
+                    label = GUI.text_of(item.text)
+
+                size = GUIDraw.characters(label)
+
+                provided size > widest:
+                    widest = size
+
+        give widest
+
+    job caption_chars(item: Card):
+        props = GUI.record_of(item.props)
+
+        provided (item.kind == "input"
+                alternatively item.kind == "password"
+                alternatively item.kind == "textarea"
+                alternatively item.kind == "select"):
+            give GUIDraw.characters(GUILayout.words(props, "label"))
+
+        give 0
+
+    job caption_width(state: Card, ident: Phrase, fw: Whole):
+        # the width taken by the caption of a field: the widest caption among
+        # its siblings, so fields in a column line up
+        item = GUI.widget(ident)
+        own = GUILayout.caption_chars(item)
+
+        provided own == 0:
+            give 0
+
+        shared = GUI.record_of(state.captions)
+
+        provided item.parent != absent also keeps_key(shared, item.parent):
+            give shared[item.parent] * fw + 8
+
+        give own * fw + 8
+
+    job padding(item: Card):
+        props = GUI.record_of(item.props)
+        fallback = 4
+
+        provided (item.kind == "window"
+                alternatively item.kind == "group"
+                alternatively item.kind == "tab"):
+            fallback = 8
+
+        give GUILayout.number(props, "padding", fallback)
+
+    job row_height(state: Card, line: Whole):
+        # the height of a row of a list, tree, or drop-down list: a line of
+        # text, and in the modern look 4 pixels more, so that the rows are not
+        # pressed together. The painter, the mouse, and the natural size of a
+        # list all ask this, so they agree
+        provided state.look == "modern":
+            give line + 4
+
+        give line
+
+    job measure(state: Card, ident: Phrase, fw: Whole, fh: Whole):
+        # the size [width, height] a widget wants; a spec width or height
+        # replaces the computed one
+        item = GUI.widget(ident)
+        props = GUI.record_of(item.props)
+        kind = item.kind
+        caption_width = GUILayout.caption_width(state, ident, fw)
+        width = 0
+        height = 0
+
+        provided kind == "label":
+            width = GUIDraw.characters(GUILayout.words(props, "text")) * fw + 4
+            height = fh + 4
+        otherwise provided kind == "status":
+            width = GUIDraw.characters(GUILayout.words(props, "text")) * fw + 8
+            height = fh + 8
+        otherwise provided kind == "button":
+            width = GUIDraw.characters(GUILayout.words(props, "text")) * fw + 24
+            height = fh + 12
+        otherwise provided kind == "menu_item":
+            width = GUIDraw.characters(GUILayout.words(props, "text")) * fw + 16
+            height = fh + 8
+        otherwise provided kind == "input" alternatively kind == "password":
+            width = caption_width + 24 * fw
+            height = fh + 10
+        otherwise provided kind == "textarea":
+            width = caption_width + 40 * fw
+            height = GUILayout.number(props, "rows", 5) * fh + 8
+        otherwise provided kind == "checkbox" alternatively kind == "radio":
+            width = GUIDraw.characters(GUILayout.words(props, "text")) * fw + 2 * fw + 8
+            height = fh + 8
+        otherwise provided kind == "select":
+            width = caption_width + GUILayout.items_width(props, "items", fw, 14) * fw + 36
+            height = fh + 10
+        otherwise provided kind == "listbox":
+            width = GUILayout.items_width(props, "items", fw, 24) * fw + 16
+            height = GUILayout.number(props, "rows", 6) * GUILayout.row_height(state, fh) + 8
+        otherwise provided kind == "tree":
+            width = GUILayout.items_width(props, "nodes", fw, 24) * fw + 16
+            height = GUILayout.number(props, "rows", 8) * GUILayout.row_height(state, fh) + 8
+        otherwise provided kind == "table":
+            total = 0
+
+            walk column_width through GUILayout.column_widths(props, fw):
+                total = total + column_width
+
+            width = total + 4
+            shown = measure(GUILayout.table_rows(props))
+
+            provided shown > 8:
+                shown = 8
+
+            height = (shown + 1) * (fh + 6) + 4
+        otherwise provided kind == "slider":
+            width = 20 * fw
+            height = fh + 10
+        otherwise provided kind == "progress":
+            width = 20 * fw
+            height = fh + 4
+        otherwise provided kind == "splitter":
+            width = 6
+            height = 6
+        otherwise provided kind == "separator":
+            width = 10
+            height = 6
+        otherwise provided kind == "spacer":
+            width = 0
+            height = 0
+        otherwise provided kind == "canvas":
+            width = 300
+            height = 200
+        otherwise provided kind == "code":
+            width = 60 * fw
+            height = GUILayout.number(props, "rows", 20) * fh + 8
+        otherwise:
+            call GUILayout.container_size(state, ident, item, fw, fh) as size
+            width = size[0]
+            height = size[1]
+
+        fixed_width = GUILayout.number(props, "width", -1)
+        fixed_height = GUILayout.number(props, "height", -1)
+
+        provided fixed_width >= 0:
+            width = fixed_width
+
+        provided fixed_height >= 0:
+            height = fixed_height
+
+        give [width, height]
+
+    job container_size(state: Card, ident: Phrase, item: Card, fw: Whole, fh: Whole):
+        props = GUI.record_of(item.props)
+        pad = GUILayout.padding(item)
+        gap = GUILayout.number(props, "gap", 4)
+        kind = item.kind
+        children = GUILayout.visible_children(state, ident)
+        across = 0
+        along = 0
+        child_count = 0
+
+        walk child through children:
+            provided lacking (kind == "window" also GUI.widget(child).kind == "menu"):
+                call GUILayout.measure(state, child, fw, fh) as size
+
+                provided GUILayout.row_like(kind):
+                    along = along + size[0]
+
+                    provided size[1] > across:
+                        across = size[1]
+                otherwise:
+                    along = along + size[1]
+
+                    provided size[0] > across:
+                        across = size[0]
+
+                child_count = child_count + 1
+
+        provided child_count > 1:
+            along = along + gap * (child_count - 1)
+
+        provided GUILayout.row_like(kind):
+            give [along + 2 * pad, across + 2 * pad]
+
+        width = across + 2 * pad
+        height = along + 2 * pad
+
+        provided kind == "group":
+            height = height + fh
+
+        provided kind == "tabs":
+            height = height + fh + 12
+            strip = 0
+
+            walk tab through GUI.widget(ident).children:
+                strip = strip + GUILayout.tab_width(props, GUI.record_of(GUI.widget(tab).props), fw)
+
+            provided strip > width:
+                width = strip
+
+        provided kind == "window":
+            walk child through children:
+                provided GUI.widget(child).kind == "menu":
+                    height = height + fh + 8
+
+        give [width, height]
+
+    job set_rect(state: Card, ident: Phrase, x: Whole, y: Whole, w: Whole, h: Whole):
+        provided w < 0:
+            w = 0
+
+        provided h < 0:
+            h = 0
+
+        call Runtime.record_assign(GUI.record_of(state.rects), ident, [x, y, w, h]) as ignored
+        give 0
+
+    job stack(state: Card, children: Series, x: Whole, y: Whole, w: Whole, h: Whole,
+            vertical: Truth, gap: Whole, fw: Whole, fh: Whole):
+        # places `children` one after another inside the rectangle; expanders
+        # share what is left
+        sizes = []
+        fixed = 0
+        expanders = 0
+        growing = 0
+
+        walk child through children:
+            call GUILayout.measure(state, child, fw, fh) as size
+            add size to sizes
+            props = GUI.record_of(GUI.widget(child).props)
+            grows = GUILayout.flag(props, "expand", GUI.widget(child).kind == "spacer")
+
+            provided vertical:
+                fixed = fixed + size[1]
+            otherwise:
+                fixed = fixed + size[0]
+
+            provided grows:
+                expanders = expanders + 1
+
+                provided vertical:
+                    growing = growing + size[1]
+                otherwise:
+                    growing = growing + size[0]
+
+        child_count = measure(children)
+
+        provided child_count > 1:
+            fixed = fixed + gap * (child_count - 1)
+
+        room = h - fixed
+
+        provided lacking vertical:
+            room = w - fixed
+
+        share = 0
+        extra = 0
+
+        # too little room: the widgets that grow give up what the others need,
+        # each in proportion to its own size and none below nothing, so what
+        # comes after them (a tab strip, a status line) stays inside the window.
+        # The shares are rounded down, so the first growers give up one more
+        # each until the whole of `owed` is taken
+        owed = 0
+        spare = 0
+
+        provided room < 0 also growing > 0:
+            owed = 0 - room
+
+            provided owed > growing:
+                owed = growing
+
+            cuts = 0
+            position = 0
+
+            walk child through children:
+                props = GUI.record_of(GUI.widget(child).props)
+
+                provided GUILayout.flag(props, "expand", GUI.widget(child).kind == "spacer"):
+                    own = sizes[position][0]
+
+                    provided vertical:
+                        own = sizes[position][1]
+
+                    cuts = cuts + quotient(owed * own, growing)
+
+                position = position + 1
+
+            spare = owed - cuts
+
+        provided room > 0 also expanders > 0:
+            share = quotient(room, expanders)
+            extra = room - share * expanders
+
+        cursor = y
+
+        provided lacking vertical:
+            cursor = x
+
+        position = 0
+
+        walk child through children:
+            item = GUI.widget(child)
+            props = GUI.record_of(item.props)
+            size = sizes[position]
+            grows = GUILayout.flag(props, "expand", item.kind == "spacer")
+            along = size[1]
+
+            provided lacking vertical:
+                along = size[0]
+
+            provided grows also expanders > 0:
+                along = along + share
+
+                provided extra > 0:
+                    along = along + 1
+                    extra = extra - 1
+
+            provided grows also owed > 0 also growing > 0:
+                give_back = quotient(owed * along, growing)
+
+                provided spare > 0 also give_back < along:
+                    give_back = give_back + 1
+                    spare = spare - 1
+
+                along = along - give_back
+
+            fill = GUILayout.words(props, "fill")
+
+            provided vertical:
+                across = size[0]
+
+                provided fill != "none" also GUILayout.number(props, "width", -1) < 0:
+                    across = w
+
+                provided fill == "none":
+                    across = size[0]
+
+                call GUILayout.place(state, child, x, cursor, across, along, fw, fh) as placed
+                cursor = cursor + along + gap
+            otherwise:
+                across = size[1]
+
+                provided (fill == "y"
+                        alternatively fill == "both"
+                        alternatively grows
+                        alternatively item.kind == "separator"
+                        alternatively item.kind == "splitter"):
+                    # a separator in a row runs the row's whole height, so that
+                    # it can be drawn as a line from top to bottom
+                    # (runtime/library/gui/paint.bcc)
+                    across = h
+
+                call GUILayout.place(state, child, cursor, y, along, across, fw, fh) as placed
+                cursor = cursor + along + gap
+
+            position = position + 1
+
+        give 0
+
+    job place(state: Card, ident: Phrase, x: Whole, y: Whole, w: Whole, h: Whole, fw: Whole,
+            fh: Whole):
+        item = GUI.widget(ident)
+        props = GUI.record_of(item.props)
+        kind = item.kind
+        call GUILayout.set_rect(state, ident, x, y, w, h) as stored
+        pad = GUILayout.padding(item)
+        gap = GUILayout.number(props, "gap", 4)
+        inner_x = x + pad
+        inner_y = y + pad
+        inner_w = w - 2 * pad
+        inner_h = h - 2 * pad
+        children = GUILayout.visible_children(state, ident)
+        widest = 0
+
+        walk child through children:
+            call GUILayout.caption_chars(GUI.widget(child)) as chars
+
+            provided chars > widest:
+                widest = chars
+
+        call Runtime.record_assign(GUI.record_of(state.captions), ident, widest) as aligned
+
+        provided kind == "window":
+            top = 0
+            rest = []
+
+            walk child through children:
+                provided GUI.widget(child).kind == "menu":
+                    call GUILayout.place(state, child, x, y, w, fh + 8, fw, fh) as bar
+                    top = fh + 8
+                otherwise:
+                    add child to rest
+
+            call GUILayout.stack(state, rest, inner_x, inner_y + top, inner_w, inner_h - top, yes,
+                    gap, fw, fh) as laid
+        otherwise provided kind == "column" alternatively kind == "tab":
+            call GUILayout.stack(state, children, inner_x, inner_y, inner_w, inner_h, yes, gap, fw,
+                    fh) as laid
+        otherwise provided (kind == "row"
+                alternatively kind == "toolbar"
+                alternatively kind == "menu"):
+            call GUILayout.stack(state, children, inner_x, inner_y, inner_w, inner_h, no, gap, fw,
+                    fh) as laid
+        otherwise provided kind == "group":
+            call GUILayout.stack(state, children, inner_x, inner_y + fh, inner_w, inner_h - fh,
+                    yes, gap, fw, fh) as laid
+        otherwise provided kind == "tabs":
+            # the chosen tab fills everything under the strip, whatever its
+            # contents need: what is in it can then expand into it
+            strip = fh + 12
+
+            walk tab through children:
+                call GUILayout.place(state, tab, x, y + strip, w, h - strip, fw, fh) as filled
+
+        give 0
+
+    job collect(state: Card, ident: Phrase, clip: Series, ids: Series<Phrase>, left: Series<Whole>,
+            top: Series<Whole>, right: Series<Whole>, bottom: Series<Whole>):
+        # adds a widget and then its visible children (drawing order: parents
+        # under children, later siblings over earlier) with the rectangle
+        # clipped to every ancestor's
+        rects = GUI.record_of(state.rects)
+
+        provided lacking keeps_key(rects, ident):
+            give 0
+
+        rect = rects[ident]
+        x0 = greatest(rect[0], clip[0])
+        y0 = greatest(rect[1], clip[1])
+        x1 = least(rect[0] + rect[2], clip[2])
+        y1 = least(rect[1] + rect[3], clip[3])
+        add ident to ids
+        add x0 to left
+        add y0 to top
+        add x1 to right
+        add y1 to bottom
+
+        walk child through GUILayout.visible_children(state, ident):
+            call GUILayout.collect(state, child, [x0, y0, x1, y1], ids, left, top, right,
+                    bottom) as below
+
+        give 0
+
+    job index_hits(state: Card, window: Phrase):
+        ids = []
+        left = []
+        top = []
+        right = []
+        bottom = []
+        rect = GUI.record_of(state.rects)[window]
+
+        call GUILayout.collect(state, window,
+                [rect[0], rect[1], rect[0] + rect[2], rect[1] + rect[3]], ids, left, top, right,
+                bottom) as built
+
+        call Runtime.record_assign(state, "hits",
+                {"ids": ids, "left": left, "top": top, "right": right, "bottom": bottom}) as stored
+
+        give 0
+
+    job compute(state: Card, window: Phrase, width: Whole, height: Whole):
+        # lays out the window and everything in it; the window itself fills the
+        # given size
+        call Runtime.record_assign(state, "rects", {}) as cleared
+        call Runtime.record_assign(state, "captions", {}) as uncaptioned
+        scale = state.scale
+        call GUILayout.place(state, window, 0, 0, width, height, 3 * scale, 5 * scale) as placed
+        call GUILayout.index_hits(state, window) as indexed
+        call Runtime.record_assign(state, "relayout", no) as laid_out
+        give 0

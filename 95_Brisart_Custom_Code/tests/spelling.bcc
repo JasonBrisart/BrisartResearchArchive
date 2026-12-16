@@ -1,0 +1,233 @@
+## Purpose:
+##     Tests, written in BCC, for how a row of a program is read: the short
+##     forms of compiler/shorthand.bcc, the markers they look for
+##     (compiler/vocabulary.bcc): that markers are found outside Phrases and
+##     brackets; that increase and decrease, barring, awaiting, a walk from one
+##     number to another, a walk that ends with where, and a guard at the end of
+##     a statement are each the rows they stand for, on the line written, and
+##     leave a variable named like the word, and every row they cannot read, for
+##     the parser; that a program written with a short form is the program
+##     written with the rows it stands for; that a `library` row is told from an
+##     assignment to a variable named library.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\spelling.bcc
+##     build\spelling-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file. Calls Vocabulary (compiler/vocabulary.bcc), Shorthand
+##     (compiler/shorthand.bcc), and Parser.program (compiler/parser.bcc) for
+##     the comparison of two whole programs, which is made on the trees they
+##     parse to with the lines taken out, so that it does not depend on where a
+##     row was written. tests/compiler.bcc builds the programs of its test of
+##     the forms to the same executable, byte for byte.
+##
+## Settings / parameters:
+##     None. The rows are written here as Phrases, so the tests need no file.
+##
+## Edge cases:
+##     The programs are only parsed, not checked: the point is that the parser
+##     sees the same statements, and the checker sees whatever the parser hands
+##     it. The expected values of the claims about single rows were derived
+##     twice, by hand and by a separate transcription of the jobs, and agree.
+##
+## Known limitations:
+##     Covers the short forms and the markers; the words, the type names, and
+##     the helper names are tested in tests/compiler.bcc.
+##
+## Examples:
+##     bcc.exe test tests\spelling.bcc build\spelling-tests.exe
+
+needs "../compiler/parser.bcc"
+needs "../compiler/vocabulary.bcc"
+needs "../compiler/shorthand.bcc"
+
+library Spelling:
+    job shape(value: Mixed):
+        # a parsed tree with the lines taken out, so two programs that differ
+        # only in where their rows were written are the same shape
+        kind = kind_of(value)
+
+        provided kind == "Series":
+            out = []
+
+            walk item through value:
+                add Spelling.shape(item) to out
+
+            give out
+
+        provided kind == "Card":
+            out = {}
+
+            walk key through value:
+                provided key != "line" also key != "at":
+                    out = card_set(out, key, Spelling.shape(value[key]))
+
+            give out
+
+        give value
+
+    job same(shorter: Phrase, longer: Phrase):
+        # whether two programs parse to the same statements, or both to the same
+        # error
+        first = Parser.program(shorter)
+        second = Parser.program(longer)
+
+        provided first.error != absent alternatively second.error != absent:
+            give first.error == second.error
+
+        give Spelling.shape(first.operations) == Spelling.shape(second.operations)
+
+test "a library row is told from an assignment to a variable named library":
+    claim (Parser.is_library("library Shop:") == yes
+            also Parser.is_library("library = 1") == no
+            also Parser.is_library("library += 1") == no
+            also Parser.is_library("librarian = 1") == no
+            also Parser.is_library("job start():") == no
+    ) as a_library_row_begins_a_library_and_an_assignment_does_not
+
+    claim (Parser.program("library = 1\nshow library\n").error == absent
+    ) as a_variable_may_be_named_library
+
+test "markers are found by position, outside Phrases and brackets":
+    claim (Vocabulary.marker_places("a to \"b to\" to [c to] to", " to ") == [1, 11]
+            also Vocabulary.marker_places("abc", "") == []
+            also Vocabulary.marker_places("", " to ") == []
+    ) as a_marker_is_found_outside_phrases_and_brackets_only_and_an_empty_one_or_an_empty_text_finds_none
+
+    claim (Vocabulary.marker_places(" to to ", " to ") == [0, 3]
+            also Vocabulary.marker_places("\"a \\\" to b\" to c", " to ") == [11]
+    ) as markers_that_share_a_space_are_each_found_and_an_escaped_quote_does_not_end_a_phrase
+
+    claim (measure(Vocabulary.marker_places(copies("a to ", 3000), " to ")) == 3000
+    ) as every_marker_of_a_long_row_is_found
+
+test "increase and decrease add to a variable and take from it, by one or by an amount":
+    claim (Shorthand.stepping_row("increase score") == "score += 1"
+            also Shorthand.stepping_row("increase score 5") == "score += 5"
+            also Shorthand.stepping_row("decrease left") == "left -= 1"
+            also Shorthand.stepping_row("decrease left 2 * n") == "left -= 2 * n"
+    ) as increase_and_decrease_are_the_assignment_they_stand_for_by_one_or_by_an_amount
+
+    claim (Shorthand.stepping_row("increase = 1") == "increase = 1"
+            also Shorthand.stepping_row("increase += 2") == "increase += 2"
+            also Shorthand.stepping_row("decrease = x") == "decrease = x"
+            also Shorthand.stepping_row("increase") == "increase"
+            also Shorthand.stepping_row("increase xs[0]") == "increase xs[0]"
+            also Shorthand.stepping_row("increase score 5:") == "increase score 5:"
+            also Shorthand.stepping_row("increase score =") == "increase score ="
+            also Shorthand.stepping_row("show 1") == "show 1"
+    ) as a_variable_named_like_the_word_a_part_missing_or_not_a_plain_name_is_left_for_the_parser
+
+test "a guard at the end of a statement is the provided block that holds it":
+    claim (Shorthand.guard_of("give 0 provided done") == {"body": "give 0", "condition": "done"}
+            also Shorthand.guard_of("increase score provided hit") == {"body": "increase score",
+                    "condition": "hit"}
+            also Shorthand.guard_of("leave provided x > 1") == {"body": "leave",
+                    "condition": "x > 1"}
+            also Shorthand.guard_of("add 1 to xs provided ready") == {"body": "add 1 to xs",
+                    "condition": "ready"}
+    ) as a_statement_that_ends_with_provided_has_a_body_and_a_condition
+
+    claim (Shorthand.guard_of("give provided done") == absent
+            also Shorthand.guard_of("show 1 provided a gives b otherwise c") == absent
+            also Shorthand.guard_of("give 1 provided a provided b") == absent
+            also Shorthand.guard_of("provided x:") == absent
+            also Shorthand.guard_of("give 1 provided x:") == absent
+            also Shorthand.guard_of("show = 1 provided y") == absent
+            also Shorthand.guard_of("x = 1 provided y") == absent
+            also Shorthand.guard_of("give 1 provided") == absent
+    ) as and_nothing_else_has_one_an_empty_body_a_value_chosen_with_gives_two_guards_a_block_header_and_an_assignment
+
+    claim Shorthand.current_rows([{"line": 5, "level": 1,
+            "text": "increase score provided hit"}]) == [{"line": 5, "level": 1,
+            "text": "provided hit:"}, {"line": 5, "level": 2,
+            "text": "score += 1"}] as the_statement_under_a_guard_is_read_as_it_would_be_alone_one_level_in_on_the_line_written
+
+    claim Shorthand.current_rows([{"line": 7, "level": 0,
+            "text": "add 1 to xs provided ready"}]) == [{"line": 7, "level": 0,
+            "text": "provided ready:"}, {"line": 7, "level": 1,
+            "text": "add 1 to xs"}] as and_the_statement_under_it_is_the_plain_row
+
+    claim Shorthand.guard_heads() == ["give", "leave", "skip", "fail", "show", "add", "remove",
+            "discard", "deposit", "duplicate", "relocate", "increase",
+            "decrease"] as the_statements_that_take_a_guard
+
+test "barring runs a block unless the whole condition holds":
+    claim (Shorthand.barring_row("barring done:") == "provided lacking (done):"
+            also Shorthand.barring_row("otherwise barring a also b:") == "otherwise provided lacking (a also b):"
+    ) as barring_runs_a_block_unless_the_whole_condition_holds
+
+    claim (Shorthand.barring_row("barring done") == "barring done"
+            also Shorthand.barring_row("barring:") == "barring:"
+            also Shorthand.barring_row("barring = 1") == "barring = 1"
+            also Shorthand.barring_row("provided x:") == "provided x:"
+    ) as and_anything_else_is_left_as_it_is
+
+test "awaiting runs a block until the whole condition holds":
+    claim (Shorthand.awaiting_row("awaiting n >= 3:") == "during lacking (n >= 3):"
+            also Shorthand.awaiting_row("awaiting a also b:") == "during lacking (a also b):"
+    ) as awaiting_runs_a_block_until_the_whole_condition_holds
+
+    claim (Shorthand.awaiting_row("awaiting x") == "awaiting x"
+            also Shorthand.awaiting_row("awaiting:") == "awaiting:"
+            also Shorthand.awaiting_row("awaiting = 1") == "awaiting = 1"
+            also Shorthand.awaiting_row("during x:") == "during x:"
+    ) as and_anything_else_is_left_as_it_is
+
+test "walk goes from a number to a number, up or down":
+    claim (Shorthand.counting_row("walk i from 1 to 3:") == "walk i through counting(1, (3) + 1):"
+            also Shorthand.counting_row("walk i from n down to 1:") == "walk i through back_to_front(counting(1, (n) + 1)):"
+            also Shorthand.counting_row("walk i from a + 1 to f(b, 2):") == "walk i through counting(a + 1, (f(b, 2)) + 1):"
+            also Shorthand.counting_row("walk i from \"a to b\" to 3:") == "walk i through counting(\"a to b\", (3) + 1):"
+    ) as a_walk_from_one_whole_number_to_another_counts_both_ends_up_or_down
+
+    claim (Shorthand.counting_row("walk i through xs:") == "walk i through xs:"
+            also Shorthand.counting_row("walk i from 1:") == "walk i from 1:"
+            also Shorthand.counting_row("walk i from to 3:") == "walk i from to 3:"
+            also Shorthand.counting_row("walk xs[0] from 1 to 3:") == "walk xs[0] from 1 to 3:"
+            also Shorthand.counting_row("walk i from 1 to 2 to 3:") == "walk i from 1 to 2 to 3:"
+            also Shorthand.counting_row("walk i from 1 to 3") == "walk i from 1 to 3"
+            also Shorthand.counting_row("show 1") == "show 1"
+    ) as and_any_other_walk_is_left_for_the_parser
+
+test "a walk may say where, and takes only the values the condition holds for":
+    claim (Shorthand.where_of("walk n through ns where n > 1:") == {"header": "walk n through ns:",
+            "condition": "n > 1"}
+            also Shorthand.where_of("walk n through f(\" where \") where n > 1:") == {"header": "walk n through f(\" where \"):",
+                    "condition": "n > 1"}
+    ) as a_walk_that_ends_with_where_is_the_walk_and_the_condition
+
+    claim (Shorthand.where_of("walk n through ns:") == absent
+            also Shorthand.where_of("walk n through ns where a where b:") == absent
+            also Shorthand.where_of("provided x where y:") == absent
+            also Shorthand.where_of("walk n through ns where:") == absent
+            also Shorthand.where_of("walk n through ns where n > 1") == absent
+    ) as and_nothing_else_has_one
+
+    claim Shorthand.current_rows([{"line": 3, "level": 1, "text": "walk n through ns where n > 1:"},
+            {"line": 4, "level": 2, "text": "show n"}, {"line": 5, "level": 1,
+            "text": "give 0"}]) == [{"line": 3, "level": 1, "text": "walk n through ns:"},
+            {"line": 3, "level": 2, "text": "provided n > 1:"}, {"line": 4, "level": 3,
+            "text": "show n"}, {"line": 5, "level": 1,
+            "text": "give 0"}] as the_condition_is_a_provided_row_one_level_in_and_the_block_is_one_level_further_in_while_the_row_after_the_walk_is_as_it_was
+
+test "a program written with a short form is the program written with the rows it stands for":
+    claim Spelling.same("job f(n: Whole):\n    increase n\n    give n\n",
+            "job f(n: Whole):\n    n += 1\n    give n\n") as increase_reads_as_exactly_the_longhand
+
+    claim Spelling.same("job f(n: Whole):\n    awaiting n >= 3:\n        n += 1\n    give n\n",
+            "job f(n: Whole):\n    during lacking (n >= 3):\n        n += 1\n    give n\n") as awaiting_reads_as_exactly_the_longhand
+
+    claim Spelling.same("job f(x: Truth):\n    barring x:\n        show 1\n    give 0\n",
+            "job f(x: Truth):\n    provided lacking (x):\n        show 1\n    give 0\n") as barring_reads_as_exactly_the_longhand
+
+    claim Spelling.same("job f():\n    walk i from 1 to 3:\n        show i\n    give 0\n",
+            "job f():\n    walk i through counting(1, (3) + 1):\n        show i\n    give 0\n") as a_counting_walk_reads_as_exactly_the_longhand
+
+    claim Spelling.same("job f(ns: Series):\n    walk n through ns where n > 1:\n        show n\n    give 0\n",
+            "job f(ns: Series):\n    walk n through ns:\n        provided n > 1:\n            show n\n    give 0\n") as a_walk_with_where_reads_as_exactly_the_longhand
+
+    claim Spelling.same("job f(done: Truth):\n    give 0 provided done\n    give 1\n",
+            "job f(done: Truth):\n    provided done:\n        give 0\n    give 1\n") as a_guard_reads_as_exactly_the_block_it_stands_for
+
+    claim (Spelling.same("job f():\n    give 1\n", "job f():\n    give 2\n") == no
+    ) as and_a_program_that_differs_is_not_the_same

@@ -1,0 +1,97 @@
+## Purpose:
+##     A parity program for tools/verify.bcc (`bcc verify`): `all or nothing:`
+##     makes storage changes all-or-nothing. It checks a commit, a rollback
+##     after a named failure (a replaced file, a deleted folder tree, a new file
+##     in new folders, and a new folder are all put back), an inner transaction
+##     failing alone, and an outer failure undoing an inner transaction that had
+##     already committed.
+##
+## Communication / relationships:
+##     Compiled by bcc and run by `bcc verify`; its standard output must equal
+##     transactions.expected. It uses the Files library module to look at the
+##     result and deletes everything it created, so it can run in any folder.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     The evidence lines TX BEGIN, TX COMMIT, and TX ROLLBACK go to standard
+##     error and are not compared.
+##
+## Known limitations:
+##     transaction_error.bcc covers the rollback after a runtime error.
+##
+## Examples:
+##     seed\bcc.exe tests\programs\transactions.bcc build\transactions.exe
+
+job start():
+    deposit "original" to "keep.txt"
+    folder "tree/sub"
+    deposit "leaf" to "tree/sub/leaf.txt"
+
+    all or nothing:
+        deposit "new" to "committed.txt"
+        deposit "changed" to "keep.txt"
+
+    retrieve "keep.txt" as a
+    retrieve "committed.txt" as b
+    show a + " " + b
+
+    attempt:
+        all or nothing:
+            deposit "rolled back" to "keep.txt"
+            deposit "never survives" to "brand/new/file.txt"
+            discard "tree"
+            discard "committed.txt"
+            folder "extra/dir"
+            fail Abort
+    on failure as why:
+        show "recovered " + why
+
+    retrieve "keep.txt" as c
+    retrieve "committed.txt" as d
+    retrieve "tree/sub/leaf.txt" as e
+    show c + " " + d + " " + e
+
+    all or nothing:
+        deposit "outer" to "layers.txt"
+
+        attempt:
+            all or nothing:
+                deposit "inner" to "layers.txt"
+                fail InnerOnly
+        on failure:
+            show "inner undone"
+
+        retrieve "layers.txt" as f
+        show f
+
+    retrieve "layers.txt" as g
+    show g
+
+    attempt:
+        all or nothing:
+            deposit "outer2" to "two.txt"
+
+            all or nothing:
+                deposit "inner2" to "two.txt"
+
+            fail Late
+    on failure:
+        show "outer undoes committed inner"
+
+    call Files.exists("two.txt") as there
+    show there
+    call Files.exists("keep.txt") as here
+    show here
+    call Files.list("tree") as names
+    show names
+    call Files.size("keep.txt") as bytes
+    show bytes
+    call Files.exists("boom.txt") as doomed
+    show doomed
+    discard "tree"
+    discard "committed.txt"
+    discard "keep.txt"
+    discard "layers.txt"
+    give 1

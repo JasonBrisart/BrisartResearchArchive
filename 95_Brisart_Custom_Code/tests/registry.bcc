@@ -1,0 +1,302 @@
+## Purpose:
+##     Tests, written in BCC, that every hand-written list of the runtime's
+##     files and the standard library's libraries agrees with the others.
+##     Adding a library or a job means touching several of them, and this file
+##     fails, with a check that says which, when one is forgotten or stale.
+##
+##     It checks that:
+##     - the registry in compiler/pipeline.bcc (Pipeline.core_files and
+##     Pipeline.libraries) matches the files in the runtime folder
+##     - each file's folder says what it defines: Runtime jobs directly in
+##     runtime, a library in runtime\library
+##     - every library has a `bcc help` topic in tools/reference.bcc and a name
+##     the parser reserves
+##     - every library has a test file: tests\NAME.bcc, the name in lower case
+##     (tests\paths.bcc tests Paths), or tests\NAME_PART.bcc when its tests are
+##     split, as the GUI's are
+##     - the jobs a library's help names are jobs the library defines, and help
+##     names every job the effects table gives an authority
+##     - every GUI job the effects table (compiler/effects.bcc) names exists.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\registry.bcc
+##     build\registry-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file, from the BCC folder, where the folders runtime and runtime\library
+##     are. It is a raw-mode test because it uses tools/reference.bcc and
+##     compiler/effects.bcc, which are. It reads the folder with Files.list and
+##     the library sources with Runtime.read_file, parses them with
+##     Parser.program, and never changes anything.
+##
+## Settings / parameters:
+##     None. The lists compared are derived from the registry itself, so the
+##     test needs no edit when a library is added.
+##
+## Edge cases:
+##     Only .bcc files in runtime, runtime\library, and runtime\library\gui
+##     count as runtime files.
+##     A file two libraries need (library/clock.bcc, which Clock and Log both
+##     load, library/files.bcc, which Files and Log both load) is one file in
+##     the comparison. Each check is named for the one thing that is wrong, so a
+##     failure names a missing registration, a missing file, a missing help
+##     topic, or an unreserved name separately.
+##
+## Known limitations:
+##     Does not check what a library does, or that its help text is accurate:
+##     only that every library has some help, that it is a reserved name, that
+##     its files exist and are registered, that a test file for it exists (not
+##     that the file tests anything), and that help and the effects table name
+##     only jobs that exist. It does not require the reverse: a library also has
+##     internal jobs (Paths.unify, Strings.is_lower_letter), which BCC cannot
+##     make private, and help rightly leaves them out. The order in which files
+##     are prepared is not tested; a runtime job may call another file's job
+##     whichever is first.
+##
+## Examples:
+##     bcc.exe test tests\registry.bcc build\registry-tests.exe
+
+raw mode
+needs "../compiler/pipeline.bcc"
+needs "../compiler/effects.bcc"
+needs "../tools/reference.bcc"
+
+library RuntimeFiles:
+    job registered():
+        # every runtime file the compiler knows, as it is written in Pipeline:
+        # the core files, then each library's files, each once
+        files = Pipeline.core_files()
+        libraries = Pipeline.libraries()
+
+        walk system through field_names(libraries):
+            walk name through libraries[system]:
+                provided lacking (name among files):
+                    add name to files
+
+        give files
+
+    job on_disk():
+        # every .bcc file in the runtime folder, written the same way (library
+        # files as library/NAME.bcc, the toolkit's as library/gui/NAME.bcc)
+        found = []
+        call Files.list("runtime") as top
+
+        walk name through top:
+            provided finishes_with(name, ".bcc"):
+                add name to found
+
+        call Files.list("runtime/library") as library_files
+
+        walk name through library_files:
+            provided finishes_with(name, ".bcc"):
+                add "library/" + name to found
+
+        call Files.list("runtime/library/gui") as toolkit
+
+        walk name through toolkit:
+            provided finishes_with(name, ".bcc"):
+                add "library/gui/" + name to found
+
+        give found
+
+    job defined(system_name: Phrase):
+        # the jobs the files of one library define for it, read from their
+        # source: {"names":
+        # ["exists", ...], "problems": files that could not be read or parsed}.
+        # A library may be defined across several files (the GUI is), and a file
+        # may also define other libraries, so only jobs of `system_name` itself
+        # count.
+        names = []
+        problems = []
+        libraries = Pipeline.libraries()
+
+        walk file_name through libraries[system_name]:
+            found = Runtime.read_file("runtime/" + file_name)
+
+            provided found == -1:
+                add file_name + ": cannot be read" to problems
+            otherwise:
+                parsed = Parser.program(Memory.text(found))
+
+                provided parsed.error != absent:
+                    add file_name + ": " + parsed.error to problems
+                otherwise:
+                    walk operation through parsed.operations:
+                        provided begins_with(operation.full, system_name + "."):
+                            add excerpt(operation.full, measure(system_name) + 1,
+                                    measure(operation.full)) to names
+
+        give {"names": names, "problems": problems}
+
+    job placed():
+        # the registered runtime files whose folder does not say what they
+        # define: a file directly in runtime defines Runtime jobs (`job
+        # NAME(...)`, which the parser names Program.NAME and Pipeline.prepare
+        # renames Runtime.NAME), and a file in runtime/library defines a
+        # library.
+        # {"wrong": [file names], "problems": [files that could not be read or
+        # parsed]}
+        wrong = []
+        problems = []
+
+        walk file_name through RuntimeFiles.registered():
+            found = Runtime.read_file("runtime/" + file_name)
+
+            provided found == -1:
+                add file_name + ": cannot be read" to problems
+            otherwise:
+                parsed = Parser.program(Memory.text(found))
+
+                provided parsed.error != absent:
+                    add file_name + ": " + parsed.error to problems
+                otherwise:
+                    in_library = begins_with(file_name, "library/")
+
+                    walk operation through parsed.operations:
+                        runtime_operation = begins_with(operation.full, "Program.")
+
+                        provided (in_library == runtime_operation
+                                also lacking (file_name among wrong)):
+                            add file_name to wrong
+
+        give {"wrong": wrong, "problems": problems}
+
+    job listed(item: Card):
+        # the jobs a help topic's syntax line names: "Paths.normalize join name"
+        # lists normalize, join, and name
+        names = []
+
+        walk word through cut_at(item.syntax, " "):
+            provided word != "":
+                provided begins_with(word, item.name + "."):
+                    add excerpt(word, measure(item.name) + 1, measure(word)) to names
+                otherwise:
+                    add word to names
+
+        give names
+
+test "every runtime file is registered and every registered file exists":
+    known = RuntimeFiles.registered()
+    call RuntimeFiles.on_disk() as present
+    unregistered = []
+
+    walk name through present:
+        provided lacking (name among known):
+            add name to unregistered
+
+    missing = []
+
+    walk name through known:
+        provided lacking (name among present):
+            add name to missing
+
+    claim unregistered == [] as no_runtime_file_is_left_out_of_the_registry
+    claim missing == [] as no_registered_file_is_missing_from_the_runtime_folder
+    claim measure(without_repeats(known)) == measure(known) as no_file_is_registered_twice
+
+test "every library system has help and a reserved name":
+    registered = field_names(Pipeline.libraries())
+    helped = []
+
+    walk item through Reference.libraries():
+        add item.name to helped
+
+    undocumented = []
+
+    walk name through registered:
+        provided lacking (name among helped):
+            add name to undocumented
+
+    unknown = []
+
+    walk name through helped:
+        provided lacking (name among registered):
+            add name to unknown
+
+    claim undocumented == [] as every_library_has_a_help_topic
+    claim unknown == [] as every_help_topic_is_a_library
+    unreserved = []
+
+    walk name through registered:
+        probe = Parser.program("library " + name + ":\n    job start():\n        give 1\n")
+
+        provided probe.error != "line 1: the library name " + name + " is reserved":
+            add name to unreserved
+
+    claim unreserved == [] as every_library_name_is_reserved_against_user_programs
+
+test "every library system has a test file named for it":
+    # tests/NAME.bcc, or tests/NAME_PART.bcc when a library's tests are split by
+    # part (the GUI's are tests/gui_model.bcc, gui_code.bcc, gui_input.bcc, and
+    # the rest; there is no tests/gui.bcc)
+    call Files.list("tests") as present
+    untested = []
+
+    walk name through field_names(Pipeline.libraries()):
+        stem = in_lowercase(name)
+        found = no
+
+        walk file_name through present:
+            provided file_name == stem + ".bcc":
+                found = yes
+
+            provided begins_with(file_name, stem + "_"):
+                provided finishes_with(file_name, ".bcc"):
+                    found = yes
+
+        provided lacking found:
+            add name to untested
+
+    claim untested == [] as every_library_is_tested_in_its_own_file
+
+test "the operations a library's help names are operations the library defines":
+    problems = []
+    absent_from_source = []
+
+    walk item through Reference.libraries():
+        call RuntimeFiles.defined(item.name) as known
+        problems = problems + known.problems
+
+        walk name through RuntimeFiles.listed(item):
+            provided lacking (name among known.names):
+                add item.name + "." + name to absent_from_source
+
+    claim problems == [] as every_library_file_can_be_read_and_parsed
+    claim absent_from_source == [] as help_never_names_an_operation_the_library_does_not_have
+
+test "every operation that has an authority is one the library's help names":
+    # the other direction of the test above: help may not leave out a job the
+    # effects table declares an effect for, or the GUI jobs it lists, because
+    # those are the jobs a program is meant to call
+    helped = {}
+
+    walk topic through Reference.libraries():
+        helped = card_set(helped, topic.name, RuntimeFiles.listed(topic))
+
+    unnamed = []
+
+    walk key through field_names(Effects.declared()):
+        owner = cut_at(key, ".")[0]
+
+        provided keeps_key(helped, owner) also lacking (cut_at(key, ".")[1] among helped[owner]):
+            add key to unnamed
+
+    walk operation_name through Effects.gui_jobs():
+        provided lacking (operation_name among helped["GUI"]):
+            add "GUI." + operation_name to unnamed
+
+    claim unnamed == [] as help_names_every_operation_the_effects_table_declares
+
+test "every operation the effects table treats as the GUI's is one the GUI defines":
+    call RuntimeFiles.defined("GUI") as known
+    stray = []
+
+    walk name through Effects.gui_jobs():
+        provided lacking (name among known.names):
+            add "GUI." + name to stray
+
+    claim known.problems == [] as the_toolkit_files_can_be_read_and_parsed
+    claim stray == [] as the_effects_table_never_names_a_gui_operation_that_does_not_exist
+
+test "a runtime file's folder says what it defines":
+    call RuntimeFiles.placed() as placed
+    claim placed.problems == [] as every_registered_file_can_be_read_and_parsed
+    claim placed.wrong == [] as runtime_operations_are_at_the_root_and_systems_are_in_library

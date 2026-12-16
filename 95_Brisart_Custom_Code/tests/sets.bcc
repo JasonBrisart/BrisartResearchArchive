@@ -1,0 +1,132 @@
+## Purpose:
+##     Tests, written in BCC, for the Sets library (runtime/library/sets.bcc):
+##     union, intersection, difference, the questions about two sets, and
+##     putting a member in or out.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\sets.bcc
+##     build\sets-tests.exe`; `bcc verify` does that for every tests\*.bcc file
+##     and runs the result. Sets is pure, so the tests call it directly and need
+##     no setup. Every expected value in this file was computed by Python's set,
+##     compared with the order of first appearance that BCC's Series has when
+##     the file was written, and not worked out by hand and not taken from the
+##     library; each claim was also run against the library then.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     Repeats in what is given are the same member, a nested Series is compared
+##     by its contents, and the empty Series is a subset of every set and
+##     disjoint from every set. A call changes nothing it is given.
+##
+## Known limitations:
+##     Python's set has no order and a BCC Series does, so the expected order
+##     here is the order of first appearance; a program that compares two sets
+##     whatever the order uses Sets.same_members. A wider comparison, of 5,600
+##     calls on random pairs of sets, was made when the library was written and
+##     is not repeated here.
+##
+## Examples:
+##     bcc.exe test tests\sets.bcc build\sets-tests.exe
+
+raw mode
+
+test "union, intersection, and difference keep the order of first appearance, left before right":
+    claim Sets.union([3, 1], [1, 2]) == [3, 1, 2] as union_0
+    claim Sets.intersection([3, 1], [1, 2]) == [1] as intersection_0
+    claim Sets.difference([3, 1], [1, 2]) == [3] as difference_0
+    claim Sets.symmetric_difference([3, 1], [1, 2]) == [3, 2] as symmetric_difference_0
+    claim Sets.union([], []) == [] as union_1
+    claim Sets.intersection([], []) == [] as intersection_1
+    claim Sets.difference([], []) == [] as difference_1
+    claim Sets.symmetric_difference([], []) == [] as symmetric_difference_1
+    claim Sets.union([1, 1], [2, 2]) == [1, 2] as union_2
+    claim Sets.intersection([1, 1], [2, 2]) == [] as intersection_2
+    claim Sets.difference([1, 1], [2, 2]) == [1] as difference_2
+    claim Sets.symmetric_difference([1, 1], [2, 2]) == [1, 2] as symmetric_difference_2
+    claim Sets.union(["a", "b"], ["b", "c"]) == ["a", "b", "c"] as union_3
+    claim Sets.intersection(["a", "b"], ["b", "c"]) == ["b"] as intersection_3
+    claim Sets.difference(["a", "b"], ["b", "c"]) == ["a"] as difference_3
+    claim Sets.symmetric_difference(["a", "b"], ["b", "c"]) == ["a", "c"] as symmetric_difference_3
+    claim Sets.union([1, 2, 3], [3, 2, 1]) == [1, 2, 3] as union_4
+    claim Sets.intersection([1, 2, 3], [3, 2, 1]) == [1, 2, 3] as intersection_4
+    claim Sets.difference([1, 2, 3], [3, 2, 1]) == [] as difference_4
+    claim Sets.symmetric_difference([1, 2, 3], [3, 2, 1]) == [] as symmetric_difference_4
+    claim Sets.union([[1, 2], [3]], [[1, 2]]) == [[1, 2], [3]] as union_5
+    claim Sets.intersection([[1, 2], [3]], [[1, 2]]) == [[1, 2]] as intersection_5
+    claim Sets.difference([[1, 2], [3]], [[1, 2]]) == [[3]] as difference_5
+    claim Sets.symmetric_difference([[1, 2], [3]], [[1, 2]]) == [[3]] as symmetric_difference_5
+    claim Sets.union([5, "5"], [5]) == [5, "5"] as union_6
+    claim Sets.intersection([5, "5"], [5]) == [5] as intersection_6
+    claim Sets.difference([5, "5"], [5]) == ["5"] as difference_6
+    claim Sets.symmetric_difference([5, "5"], [5]) == ["5"] as symmetric_difference_6
+    claim Sets.union([], [1]) == [1] as union_7
+    claim Sets.intersection([], [1]) == [] as intersection_7
+    claim Sets.difference([], [1]) == [] as difference_7
+    claim Sets.symmetric_difference([], [1]) == [1] as symmetric_difference_7
+    claim Sets.union([1, 2], []) == [1, 2] as union_8
+    claim Sets.intersection([1, 2], []) == [] as intersection_8
+    claim Sets.difference([1, 2], []) == [1, 2] as difference_8
+    claim Sets.symmetric_difference([1, 2], []) == [1, 2] as symmetric_difference_8
+
+test "the questions about two sets":
+    claim lacking Sets.is_subset([3, 1], [1, 2]) as is_subset_0
+    claim lacking Sets.is_superset([3, 1], [1, 2]) as is_superset_0
+    claim lacking Sets.is_disjoint([3, 1], [1, 2]) as is_disjoint_0
+    claim lacking Sets.same_members([3, 1], [1, 2]) as same_members_0
+    claim Sets.is_subset([], []) as is_subset_1
+    claim Sets.is_superset([], []) as is_superset_1
+    claim Sets.is_disjoint([], []) as is_disjoint_1
+    claim Sets.same_members([], []) as same_members_1
+    claim lacking Sets.is_subset([1, 1], [2, 2]) as is_subset_2
+    claim lacking Sets.is_superset([1, 1], [2, 2]) as is_superset_2
+    claim Sets.is_disjoint([1, 1], [2, 2]) as is_disjoint_2
+    claim lacking Sets.same_members([1, 1], [2, 2]) as same_members_2
+    claim lacking Sets.is_subset(["a", "b"], ["b", "c"]) as is_subset_3
+    claim lacking Sets.is_superset(["a", "b"], ["b", "c"]) as is_superset_3
+    claim lacking Sets.is_disjoint(["a", "b"], ["b", "c"]) as is_disjoint_3
+    claim lacking Sets.same_members(["a", "b"], ["b", "c"]) as same_members_3
+    claim Sets.is_subset([1, 2, 3], [3, 2, 1]) as is_subset_4
+    claim Sets.is_superset([1, 2, 3], [3, 2, 1]) as is_superset_4
+    claim lacking Sets.is_disjoint([1, 2, 3], [3, 2, 1]) as is_disjoint_4
+    claim Sets.same_members([1, 2, 3], [3, 2, 1]) as same_members_4
+    claim lacking Sets.is_subset([[1, 2], [3]], [[1, 2]]) as is_subset_5
+    claim Sets.is_superset([[1, 2], [3]], [[1, 2]]) as is_superset_5
+    claim lacking Sets.is_disjoint([[1, 2], [3]], [[1, 2]]) as is_disjoint_5
+    claim lacking Sets.same_members([[1, 2], [3]], [[1, 2]]) as same_members_5
+    claim lacking Sets.is_subset([5, "5"], [5]) as is_subset_6
+    claim Sets.is_superset([5, "5"], [5]) as is_superset_6
+    claim lacking Sets.is_disjoint([5, "5"], [5]) as is_disjoint_6
+    claim lacking Sets.same_members([5, "5"], [5]) as same_members_6
+    claim Sets.is_subset([], [1]) as is_subset_7
+    claim lacking Sets.is_superset([], [1]) as is_superset_7
+    claim Sets.is_disjoint([], [1]) as is_disjoint_7
+    claim lacking Sets.same_members([], [1]) as same_members_7
+    claim lacking Sets.is_subset([1, 2], []) as is_subset_8
+    claim Sets.is_superset([1, 2], []) as is_superset_8
+    claim Sets.is_disjoint([1, 2], []) as is_disjoint_8
+    claim lacking Sets.same_members([1, 2], []) as same_members_8
+
+test "a set is a Series with no value twice, and one member can be put in or taken out":
+    claim Sets.members([3, 1, 3]) == [3, 1] as members_0
+    claim Sets.with_member([3, 1, 3], 2) == [3, 1, 2] as with_member_0
+    claim Sets.without_member([3, 1, 3], 2) == [3, 1] as without_member_0
+    claim Sets.members([3, 1, 3]) == [3, 1] as members_1
+    claim Sets.with_member([3, 1, 3], 3) == [3, 1] as with_member_1
+    claim Sets.without_member([3, 1, 3], 3) == [1] as without_member_1
+    claim Sets.members([]) == [] as members_2
+    claim Sets.with_member([], "a") == ["a"] as with_member_2
+    claim Sets.without_member([], "a") == [] as without_member_2
+    claim Sets.members(["a", "b"]) == ["a", "b"] as members_3
+    claim Sets.with_member(["a", "b"], "b") == ["a", "b"] as with_member_3
+    claim Sets.without_member(["a", "b"], "b") == ["a"] as without_member_3
+    claim Sets.members([1, 2, 3]) == [1, 2, 3] as members_4
+    claim Sets.with_member([1, 2, 3], 9) == [1, 2, 3, 9] as with_member_4
+    claim Sets.without_member([1, 2, 3], 9) == [1, 2, 3] as without_member_4
+
+test "a call changes nothing it is given":
+    kept = [1, 2, 2]
+    call Sets.union(kept, [3]) as made
+    call Sets.with_member(kept, 9) as grown
+    claim kept == [1, 2, 2] as the_series_given_is_as_it_was

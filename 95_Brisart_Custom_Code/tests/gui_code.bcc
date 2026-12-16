@@ -1,0 +1,339 @@
+## Purpose:
+##     Tests, written in BCC, for the toolkit's code editor control
+##     (runtime/library/gui, the `code` control and GUI.assign), run headless:
+##     it has a name a screen reader could use; it takes the focus and keeps the
+##     Tab key for itself; every key (with Ctrl and Shift), every typed
+##     character, and every turn of the wheel is handed to the program as an
+##     event, a press and a drag and a release as pointer events that say the
+##     row (from the first one shown) and the column (from the start of the
+##     line, so scrolling sideways does not change it) and whether the pointer
+##     is over the numbers; a turn of the wheel the window reports without a
+##     position goes to what the pointer is over; F5 and the other function keys
+##     can be shortcuts; the control paints what the program gives it, tells the
+##     program how many rows and columns fit, and is drawn again by GUI.assign
+##     without the window being laid out again; and a disabled control ignores
+##     all of it.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\gui_code.bcc
+##     build\gui-code-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file. It is a raw-mode file like the other toolkit tests, and reads the
+##     toolkit's state record (GUI.state). Events are sent through GUI.feed,
+##     GUI.press, GUI.type, and GUI.key, the events a real mouse and keyboard
+##     produce, and read back with GUI.run. tests/studio.bcc tests the editor as
+##     Studio uses it.
+##
+## Settings / parameters:
+##     Every test begins with its own GUI.reset(), so the tests do not depend on
+##     each other. The window is 600 by 400 and the editor shows 10 rows, with a
+##     column of numbers 3 characters wide (a character is 12 pixels and a row
+##     20 at the toolkit's scale of 2).
+##
+## Edge cases:
+##     The pointer events are sent at positions worked out from the control's
+##     own rectangle (GUI.rect_of), so they do not depend on where layout puts
+##     it. Pictures are compared by their hash only to see that something
+##     changed, never against a recorded value.
+##
+## Known limitations:
+##     Colours are not checked pixel by pixel here (the palette is tested in
+##     tests/gui_paint.bcc); a real Windows window and the real wheel are
+##     tests/gui_messages.bcc's.
+##
+## Examples:
+##     bcc.exe test tests\gui_code.bcc build\gui-code-tests.exe
+
+raw mode
+
+library Editor:
+    job window():
+        # a window holding one code editor and a button, and the window's id
+        call GUI.reset() as ignored
+
+        call GUI.window({"id": "main", "title": "Code", "width": 600, "height": 400,
+                "headless": yes}) as window
+
+        call GUI.column(window, {"id": "root"}) as root
+
+        call GUI.code(root, {"id": "editor", "accessible_name": "Program editor", "rows": 10,
+                "gutter": 3, "lines": ["job x():", "    give 1"], "numbers": ["1", "2"],
+                "spans": [[[0, 3, 1]], [[4, 8, 1], [9, 10, 4]]], "picks": [], "marks": [],
+                "caret": [1, 4], "current": 1, "left": 0, "top": 0, "total": 2}) as editor
+
+        call GUI.button(root, {"id": "ok", "text": "OK"}) as ok
+        give window
+
+    job events(window: Phrase):
+        # every event for the window, as {"type", "widget", "value",
+        # "operation"} Cards
+        seen = []
+        call GUI.run(window) as event
+
+        during event.type != "idle":
+            add {"type": event.type, "widget": event.widget, "value": event.value,
+                    "operation": event.operation} to seen
+
+            call GUI.run(window) as event
+
+        give seen
+
+    job of_type(seen: Series, kind: Phrase):
+        found = []
+
+        walk event through seen:
+            provided event.type == kind:
+                add event to found
+
+        give found
+
+    job click_at(window: Phrase, column: Whole, row: Whole):
+        # a press, then a release, over a place in the editor: column and row
+        # counted from the first of each shown
+        call GUI.rect_of("editor") as rect
+        x = rect[0] + 44 + 6 + 12 * column + 3
+        y = rect[1] + 4 + 20 * row + 5
+        call GUI.feed(window, {"type": "mouse_move", "x": x, "y": y}) as moved
+        call GUI.feed(window, {"type": "mouse_down", "x": x, "y": y, "button": 1}) as down
+        call GUI.feed(window, {"type": "mouse_up", "x": x, "y": y, "button": 1}) as up
+        give 0
+
+test "the editor has a name and takes the focus":
+    call Editor.window() as window
+    claim GUI.validate().valid as the_editor_has_a_name_a_screen_reader_could_use
+
+    claim (GUI.get("editor", "gutter") == 3
+            also GUI.get("editor", "lines") == ["job x():", "    give 1"]
+    ) as what_it_was_given_is_kept
+
+    call Editor.click_at(window, 5, 2) as clicked
+    call Editor.events(window) as seen
+    claim GUI.state().focus == "editor" as a_click_focuses_it
+    claim measure(Editor.of_type(seen, "focus")) == 1 as and_says_so
+
+test "a click, a drag, and a release say where the pointer is":
+    call Editor.window() as window
+    call Editor.click_at(window, 5, 2) as clicked
+    call Editor.events(window) as seen
+    pointers = Editor.of_type(seen, "pointer")
+    claim measure(pointers) == 2 as a_press_and_a_release_are_two_events
+    claim pointers[0].value.phase == "down" also pointers[1].value.phase == "up" as in_that_order
+
+    claim (pointers[0].value.row == 2
+            also pointers[0].value.column == 5) as the_row_and_the_column_under_the_pointer
+
+    claim lacking pointers[0].value.gutter as and_it_is_not_in_the_numbers
+    call GUI.rect_of("editor") as rect
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": rect[0] + 10, "y": rect[1] + 4, "button": 1}) as in_numbers
+
+    call GUI.feed(window, {"type": "mouse_move", "x": rect[0] + 44 + 6 + 12 * 8 + 3,
+            "y": rect[1] + 4 + 20}) as dragged
+
+    call GUI.feed(window, {"type": "mouse_up", "x": rect[0] + 44 + 6 + 12 * 8 + 3,
+            "y": rect[1] + 4 + 20, "button": 1}) as released
+
+    call Editor.events(window) as later
+    drag = Editor.of_type(later, "pointer")
+
+    claim (drag[0].value.gutter
+            also drag[0].value.row == 0
+            also drag[0].value.column == 0) as a_press_in_the_numbers_says_so
+
+    claim (drag[1].value.phase == "drag"
+            also drag[1].value.row == 1
+            also drag[1].value.column == 8) as moving_with_the_button_down_is_a_drag
+
+    claim drag[2].value.phase == "up" as and_letting_go_is_the_end
+    call GUI.set("editor", "left", 20) as scrolled_sideways
+    call Editor.click_at(window, 2, 0) as clicked_again
+    call Editor.events(window) as after
+
+    claim (Editor.of_type(after, "pointer")[0].value.column == 22
+    ) as the_column_counts_from_the_start_of_the_line_whatever_is_scrolled_away
+
+test "a press says whether it was a double-click and whether Shift was held, and the wheel turned sideways is its own event":
+    call Editor.window() as window
+    call GUI.rect_of("editor") as rect
+    x = rect[0] + 44 + 6 + 12 * 3 + 3
+    y = rect[1] + 4 + 5
+
+    call GUI.feed(window, {"type": "mouse_down", "x": x, "y": y, "button": 1, "clicks": 2,
+            "shift": yes}) as double_with_shift
+
+    call GUI.feed(window, {"type": "mouse_move", "x": x + 12, "y": y, "held": yes}) as dragged
+    call GUI.feed(window, {"type": "mouse_up", "x": x + 12, "y": y, "button": 1}) as released
+    call Editor.events(window) as seen
+    pointers = Editor.of_type(seen, "pointer")
+
+    claim (pointers[0].value.clicks == 2
+            also pointers[0].value.shift
+    ) as the_press_says_it_was_the_second_of_a_double_click_and_that_Shift_was_held
+
+    claim (pointers[1].value.phase == "drag"
+            also pointers[1].value.clicks == 1
+            also lacking pointers[1].value.shift) as a_drag_says_one_click_and_no_Shift
+
+    claim (pointers[2].value.phase == "up"
+            also pointers[2].value.clicks == 1) as and_so_does_the_release
+
+    call GUI.feed(window, {"type": "mouse_down", "x": x, "y": y, "button": 1}) as plain
+    call Editor.events(window) as plain_seen
+
+    claim (Editor.of_type(plain_seen, "pointer")[0].value.clicks == 1
+            also lacking Editor.of_type(plain_seen, "pointer")[0].value.shift
+    ) as a_press_that_says_nothing_is_a_single_press_without_Shift
+
+    call GUI.feed(window, {"type": "mouse_move", "x": x, "y": y, "held": no}) as hovering
+
+    call GUI.feed(window,
+            {"type": "wheel", "x": 0, "y": 0, "delta": 120, "sideways": yes}) as sideways
+
+    call GUI.feed(window, {"type": "wheel", "x": 0, "y": 0, "delta": -120}) as upright
+    call Editor.events(window) as turned
+
+    claim (measure(Editor.of_type(turned, "hscroll")) == 1
+            also Editor.of_type(turned, "hscroll")[0].value == 120
+    ) as the_wheel_turned_sideways_is_hscroll_with_its_delta
+
+    claim (measure(Editor.of_type(turned, "scroll")) == 1
+            also Editor.of_type(turned, "scroll")[0].value == -120
+    ) as and_the_ordinary_wheel_is_scroll_as_before
+
+test "typed characters and keys are handed to the program":
+    call Editor.window() as window
+    call Editor.click_at(window, 0, 0) as clicked
+    call Editor.events(window) as ignored
+    call GUI.type(window, "ab") as typed
+    call GUI.key(window, "Left", yes, no) as with_ctrl
+    call GUI.key(window, "Enter", no, no) as enter
+    call GUI.key(window, "S", yes, yes) as ctrl_shift_s
+    call Editor.events(window) as seen
+
+    claim (Editor.of_type(seen, "typed")[0].value == "a"
+            also Editor.of_type(seen, "typed")[1].value == "b") as each_character_is_an_event
+
+    keys = Editor.of_type(seen, "keypress")
+
+    claim (measure(keys) == 3
+            also keys[0].value.name == "Left"
+            also keys[0].value.ctrl
+            also lacking keys[0].value.shift) as a_key_with_ctrl
+
+    claim keys[1].value.name == "Enter" also lacking keys[1].value.ctrl as a_plain_key
+
+    claim (keys[2].value.name == "S"
+            also keys[2].value.ctrl
+            also keys[2].value.shift) as a_key_with_ctrl_and_shift
+
+test "Tab stays in the editor, and F5 can be a shortcut":
+    call Editor.window() as window
+    call Editor.click_at(window, 0, 0) as clicked
+    call Editor.events(window) as ignored
+    call GUI.key(window, "Tab", no, no) as tab
+    call Editor.events(window) as seen
+    claim GUI.state().focus == "editor" as Tab_does_not_move_the_focus_away
+    claim Editor.of_type(seen, "keypress")[0].value.name == "Tab" as it_is_handed_to_the_program
+    call GUI.press("ok") as other
+    call Editor.events(window) as moved_focus
+    call GUI.key(window, "Tab", no, no) as tab_from_the_button
+    claim GUI.state().focus != "ok" as Tab_still_moves_the_focus_from_a_button
+    call GUI.shortcut(window, "F5", "run") as registered
+    call GUI.shortcut(window, "Shift+F3", "previous") as registered_two
+    call Editor.events(window) as drained
+    call GUI.key(window, "F5", no, no) as function_key
+    call GUI.key(window, "F3", no, yes) as shifted_function_key
+    call GUI.key(window, "F8", no, no) as unregistered
+    call Editor.events(window) as shortcuts
+    fired = Editor.of_type(shortcuts, "shortcut")
+
+    claim (measure(fired) == 2
+            also fired[0].value == "F5"
+            also fired[0].operation == "run") as a_function_key_needs_no_ctrl
+
+    claim fired[1].value == "Shift+F3" also fired[1].operation == "previous" as and_may_have_shift
+    pressed = Editor.of_type(shortcuts, "keypress")
+
+    claim (measure(pressed) == 1
+            also pressed[0].value.name == "F8"
+            also GUI.state().focus == "editor"
+    ) as an_unregistered_one_goes_to_whatever_has_the_focus_here_the_editor
+
+test "the wheel goes to the editor, even when the window gives no position":
+    call Editor.window() as window
+    call GUI.rect_of("editor") as rect
+
+    call GUI.feed(window,
+            {"type": "wheel", "x": rect[0] + 100, "y": rect[1] + 50, "delta": 120}) as positioned
+
+    call Editor.events(window) as seen
+    claim Editor.of_type(seen, "scroll")[0].value == 120 as a_turn_over_the_editor_is_an_event
+
+    call GUI.feed(window,
+            {"type": "mouse_move", "x": rect[0] + 100, "y": rect[1] + 50}) as hovering
+
+    call GUI.feed(window, {"type": "wheel", "x": 0, "y": 0, "delta": -120}) as positionless
+    call Editor.events(window) as later
+
+    claim (Editor.of_type(later, "scroll")[0].value == -120
+    ) as a_turn_with_no_position_goes_to_what_the_pointer_is_over
+
+test "the editor paints what it is given and says how much fits":
+    call Editor.window() as window
+    call GUI.frame(window) as picture
+    capacity = GUI.get("editor", "capacity")
+
+    claim (kind_of(capacity) == "Series"
+            also measure(capacity) == 2
+            also capacity[0] > 0
+            also capacity[1] > 0) as the_picture_says_how_many_rows_and_columns_fit
+
+    call GUI.frame_hash(window) as plain
+
+    call GUI.assign("editor", {"picks": [[1, 4, 9]], "marks": [[1, 1]],
+            "spans": [[[0, 3, 1]], [[4, 8, 1], [9, 10, 4]]], "caret": [1, 5]}) as assigned
+
+    call GUI.frame_hash(window) as marked
+    claim plain != marked as a_selection_a_mark_and_a_caret_change_the_picture
+    call GUI.assign("editor", {"picks": [], "marks": []}) as cleared
+    call GUI.frame_hash(window) as again
+    claim again != marked as and_clearing_them_changes_it_back
+    call GUI.assign("editor", {"left": 4}) as scrolled
+    call GUI.frame_hash(window) as moved
+    claim moved != again as scrolling_sideways_changes_the_picture
+
+test "GUI.assign draws again without laying the window out again":
+    call Editor.window() as window
+    call GUI.frame(window) as picture
+    claim GUI.state().relayout == no as the_window_is_laid_out_after_a_frame
+    call GUI.assign("editor", {"caret": [0, 2], "current": 0}) as assigned
+
+    claim (GUI.state().relayout == no
+            also GUI.state().dirty == yes) as assigning_only_asks_for_a_new_picture
+
+    call GUI.frame(window) as redrawn
+    call GUI.set("editor", "rows", 12) as resized
+    claim GUI.state().relayout == yes as setting_a_property_that_may_change_the_size_still_lays_out
+    claim GUI.get("editor", "caret") == [0, 2] as what_was_assigned_is_kept
+
+    attempt:
+        call GUI.assign("editor", 5) as bad
+        claim no as a_value_that_is_not_a_card_is_refused
+    on failure as why:
+        claim why == "GUIBadArgument" as the_refusal_is_GUIBadArgument
+
+test "a disabled editor ignores the mouse and keyboard":
+    call Editor.window() as window
+    call Editor.click_at(window, 0, 0) as focused
+    call Editor.events(window) as ignored
+    call GUI.enable("editor", no) as off
+    call GUI.type(window, "x") as typed
+    call GUI.key(window, "Enter", no, no) as enter
+    call Editor.click_at(window, 3, 3) as clicked
+    call GUI.feed(window, {"type": "wheel", "x": 0, "y": 0, "delta": 120}) as wheel
+    call Editor.events(window) as seen
+
+    claim (measure(Editor.of_type(seen, "typed")) == 0
+            also measure(Editor.of_type(seen, "keypress")) == 0
+            also measure(Editor.of_type(seen, "pointer")) == 0
+            also measure(Editor.of_type(seen, "scroll")) == 0) as nothing_reaches_it

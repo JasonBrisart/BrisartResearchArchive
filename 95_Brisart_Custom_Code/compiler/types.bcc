@@ -1,0 +1,115 @@
+## Purpose:
+##     What a BCC type is and how two types relate, written in BCC: the type
+##     texts (Whole, Truth, Phrase, Card, Mixed, Series<T> for any type T, and
+##     "?" for a type not yet known), the runtime tag each one has, which of two
+##     types with the same layout is the more specific, what a variable that has
+##     held both becomes, whether a value of one type can be stored where
+##     another is expected, and whether two types can be ordered with < <= > >=.
+##     Every job is a pure function of type text, so the checker (which decides
+##     types) and the code generator (which lays values out by type) read one
+##     definition of a type.
+##
+## Communication / relationships:
+##     compiler/checker.bcc uses every job while it infers and checks;
+##     compiler/codegen.bcc uses Types.is_series, Types.element, and Types.tag
+##     to lower a value by its type, so it needs nothing else from the checker.
+##     Types.tag is the one mapping from a type to the tag runtime/values.bcc
+##     dispatches on. This file uses no other module and no runtime job.
+##
+## Settings / parameters:
+##     Type text: "Whole", "Truth", "Phrase", "Card", "Mixed" (a boxed value of
+##     any type, absent included), "Series<T>", and "?".
+##     Types.tag(kind) -> Whole: Whole 1, Truth 2, Phrase 3, Series 4, Card 5,
+##     Mixed 6, and 0 for anything else. Types.is_series(kind) -> Truth and
+##     Types.element(kind) -> Phrase (the T of Series<T>; only for a list type).
+##     Types.exact(left, right) -> Phrase or absent: the more specific of two
+##     types with the same layout ("?" gives way to the other), absent when the
+##     layouts differ.
+##     Types.merge(left, right) -> Phrase: exact, or Mixed when there is none.
+##     Types.assignable(given, wanted) -> Truth. Types.orderable( left, right)
+##     -> Truth.
+##
+## Edge cases:
+##     Two different list types have no exact type ("a list keeps the item
+##     layout it was created with"), so merging them gives Mixed, while
+##     Series<?> and Series<Whole> merge to Series<Whole>, at any depth. Mixed
+##     is assignable both ways because it is checked at run time, and so is "?"
+##     (unknown), which gives way to whatever it is compared with. Only Whole
+##     with Whole and Phrase with Phrase order statically, and Mixed is decided
+##     at run time.
+##     Types.element of a type that is not a list is meaningless (it cuts text
+##     off a name that does not have the shape Series<T>).
+##
+## Known limitations:
+##     There is no Exact type: an Exact, and the result of `/` on two Wholes, is
+##     Mixed (the checker documents why). A Card has no the name of a declared
+##     `record` becomes Card before a type reaches this file (Parser.type_of).
+##     Types are compared as text, so Series<Mixed> and Series<Whole> are
+##     different layouts even though a Whole fits in a Mixed.
+##
+## Examples:
+##     Types.tag("Series<Phrase>")                      -> 4
+##     Types.exact("Series<?>", "Series<Whole>")      -> "Series<Whole>"
+##     Types.merge("Whole", "Phrase")               -> "Mixed"
+##     Types.assignable("Whole", "Mixed")           -> true
+
+library Types:
+    job is_series(kind: Phrase):
+        give begins_with(kind, "Series<")
+
+    job element(kind: Phrase):
+        give excerpt(kind, 7, measure(kind) - 1)
+
+    job tag(kind: Phrase):
+        tags = {"Whole": 1, "Truth": 2, "Phrase": 3, "Card": 5, "Mixed": 6}
+
+        provided keeps_key(tags, kind):
+            give tags[kind]
+
+        provided Types.is_series(kind):
+            give 4
+
+        give 0
+
+    job exact(left: Phrase, right: Phrase):
+        # the more specific of two types with the same layout, or absent when
+        # the layouts differ
+        provided left == "?":
+            give right
+
+        provided right == "?" alternatively left == right:
+            give left
+
+        provided Types.is_series(left) also Types.is_series(right):
+            inner = Types.exact(Types.element(left), Types.element(right))
+
+            provided inner == absent:
+                give absent
+
+            give "Series<" + inner + ">"
+
+        give absent
+
+    job merge(left: Phrase, right: Phrase):
+        # the type of a variable or result that has held both: the exact merge,
+        # otherwise Mixed
+        merged = Types.exact(left, right)
+
+        provided merged == absent:
+            give "Mixed"
+
+        give merged
+
+    job assignable(given: Phrase, wanted: Phrase):
+        # true when a value of type `given` can be stored where `wanted` is
+        # expected (Mixed is checked at run time)
+        give wanted == "Mixed" alternatively given == "Mixed" alternatively given == "?" alternatively Types.exact(given,
+                wanted) != absent
+
+    job orderable(left: Phrase, right: Phrase):
+        # whether < <= > >= can succeed for these static types (Mixed is decided
+        # at run time)
+        provided left == "Mixed" alternatively right == "Mixed":
+            give yes
+
+        give (left == "Whole" also right == "Whole") alternatively (left == "Phrase" also right == "Phrase")

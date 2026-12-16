@@ -1,0 +1,85 @@
+## Purpose:
+##     Tests, written in BCC, for the Command library
+##     (runtime/library/command.bcc): the arguments a program was started with
+##     and the environment variables it can see. The arguments are split by
+##     Command itself, by the rules Windows uses for a command line, so the test
+##     starts a real program with a command line that exercises each rule and
+##     compares what that program saw.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\command.bcc
+##     build\command-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file, starts it with no arguments, and sets BCC_COMPILER. The splitting
+##     test builds tests/fixtures/command_args.bcc with that compiler through
+##     tests/support/fixture.bcc (which also says which runtime folder it builds
+##     against), runs it, and reads its output file.
+##     It is a raw-mode test because it sets environment variables and starts a
+##     process, which a program may not.
+##
+## Settings / parameters:
+##     The command line is: one "two words" "" "q\"uote" back\\slash "tail\\"
+##     end. Windows reads it as seven arguments: one; two words;
+##     an empty one; q"uote (a backslash before a quote makes the quote a
+##     character); back\\slash (backslashes not before a quote are kept as
+##     written); tail\ (two backslashes before a closing quote are one backslash
+##     and the quote closes the group); end.
+##     The expected output was worked out from those rules, independently of the
+##     library.
+##
+## Edge cases:
+##     Environment names are case-insensitive on Windows, so a variable set in
+##     one case is read in another. A variable that is not set, and one that was
+##     set to an empty value, both read as "".
+##     With no BCC_COMPILER (the test run by hand) the splitting test records
+##     one passing check and does nothing, as the other tests that build a
+##     program do.
+##
+## Known limitations:
+##     Non-ASCII arguments are not tested, because Command passes them through
+##     as bytes, as the operating system provides them, and are not decoded from
+##     the console code page. The test cannot set its own arguments, so
+##     Command.arguments is tested for the empty case here and for every other
+##     case through the fixture.
+##
+## Examples:
+##     bcc.exe test tests\command.bcc build\command-tests.exe
+
+raw mode
+needs "support/fixture.bcc"
+
+test "a test program is started with no arguments":
+    call Command.arguments() as given
+    claim given == [] as no_arguments
+
+test "environment variables are read by name":
+    call Runtime.set_env("BCC_COMMAND_TEST", "kept value") as made
+    call Command.environment("BCC_COMMAND_TEST") as found
+    claim found == "kept value" as a_set_variable_is_read
+    call Command.environment("bcc_command_test") as other_case
+    claim other_case == "kept value" as names_are_case_insensitive
+    call Command.environment("BCC_COMMAND_TEST_NEVER_SET") as missing
+    claim missing == "" as a_variable_that_is_not_set_is_empty
+    call Runtime.set_env("BCC_COMMAND_TEST", "") as cleared
+    call Command.environment("BCC_COMMAND_TEST") as after
+    claim after == "" as and_so_is_one_that_was_emptied
+
+test "a command line is split the way Windows splits it":
+    call Fixture.compiler() as compiler
+
+    provided compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Fixture.build("tests/fixtures/command_args.bcc", "build/command_args.exe") as built
+        claim built == 0 as the_fixture_builds
+
+        call Runtime.run_command("\"build/command_args.exe\" one \"two words\" \"\" \"q\\\"uote\" back\\\\slash \"tail\\\\\" end",
+                "", "build/command-args.out", "build/command-args.err") as ran
+
+        claim ran == 0 as the_fixture_runs
+        loaded = Runtime.read_file("build/command-args.out")
+        printed = ""
+
+        provided loaded != -1:
+            printed = Memory.text(loaded)
+
+        claim printed == "[one]\n[two words]\n[]\n[q\"uote]\n[back\\\\slash]\n[tail\\]\n[end]\nRESULT success\n" as seven_arguments_cut_where_windows_cuts_them

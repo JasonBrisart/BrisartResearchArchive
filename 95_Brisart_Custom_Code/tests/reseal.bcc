@@ -1,0 +1,151 @@
+## Purpose:
+##     Tests, written in BCC, for `bcc reseal` (tools/reseal.bcc): that a new
+##     seed takes the place of the old one and the old one is kept aside, that a
+##     seed that is not there yet is made with nothing kept aside, that a source
+##     that cannot be read changes nothing, and where the seed and the old seed
+##     are.
+##     It also holds the seal of the runtime (Reseal.collect,
+##     Reseal.differences, Reseal.most_shown): which files a seal changed, and
+##     that every file of the runtime is the one that was sealed and the record
+##     names no file that is gone.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\reseal.bcc
+##     build\reseal-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file and runs the result. It is a raw-mode test because tools/reseal.bcc
+##     is (it reaches the runtime). It calls Reseal.replace on small files it
+##     makes under build/reseal-test and removes again, and Reseal.seed_path and
+##     Reseal.kept_path.
+##
+## Settings / parameters:
+##     None. The files are short texts written in the tests, and the folder is
+##     made and removed by each test that needs it.
+##
+## Edge cases:
+##     The source of a replacement is copied and not moved, so it is still there
+##     afterwards. A target that is not there is not an error, and nothing is
+##     kept aside for it.
+##
+## Known limitations:
+##     Reseal.stages and Reseal.run start the compiler as a process and build
+##     cli.bcc twice, so they are not run here, and neither is the put-back of
+##     the old seed after a failed write, which needs a write that fails: `bcc
+##     reseal` on the BCC folder is the test of those.
+##
+## Examples:
+##     bcc.exe test tests\reseal.bcc build\reseal-tests.exe
+
+raw mode
+needs "../tools/reseal.bcc"
+
+test "a new seed takes the place of the old one, which is kept aside":
+    base = "build/reseal-test"
+    call Runtime.remove_tree(base) as cleared
+    call Runtime.make_parents(base + "/new.exe") as made
+    call Runtime.save_text(base + "/new.exe", "new seed") as saved_new
+    call Runtime.save_text(base + "/seed.exe", "old seed") as saved_old
+    call Reseal.replace(base + "/new.exe", base + "/seed.exe", base + "/old.exe") as problem
+    call Runtime.read_file(base + "/seed.exe") as placed
+    call Runtime.read_file(base + "/old.exe") as kept
+    claim problem == "" as nothing_went_wrong
+    claim Memory.text(placed) == "new seed" as the_new_file_is_where_the_seed_was
+    claim Memory.text(kept) == "old seed" as and_the_old_seed_is_kept_aside
+    claim Runtime.attributes(base + "/new.exe") >= 0 as the_source_is_copied_and_not_moved
+    call Runtime.remove_tree(base) as removed
+
+test "a seed that is not there yet is made, and nothing is kept aside":
+    base = "build/reseal-test"
+    call Runtime.remove_tree(base) as cleared
+    call Runtime.make_parents(base + "/new.exe") as made
+    call Runtime.save_text(base + "/new.exe", "new seed") as saved
+    call Reseal.replace(base + "/new.exe", base + "/seed.exe", base + "/old.exe") as problem
+    call Runtime.read_file(base + "/seed.exe") as placed
+    claim problem == "" as nothing_went_wrong
+    claim Memory.text(placed) == "new seed" as the_seed_is_made
+    claim Runtime.attributes(base + "/old.exe") < 0 as and_there_is_nothing_to_keep
+    call Runtime.remove_tree(base) as removed
+
+test "a source that cannot be read is refused, and the seed is left as it was":
+    base = "build/reseal-test"
+    call Runtime.remove_tree(base) as cleared
+    call Runtime.make_parents(base + "/seed.exe") as made
+    call Runtime.save_text(base + "/seed.exe", "old seed") as saved
+    call Reseal.replace(base + "/missing.exe", base + "/seed.exe", base + "/old.exe") as problem
+    call Runtime.read_file(base + "/seed.exe") as unchanged
+    claim begins_with(problem, "cannot read") as a_source_that_is_not_there_is_refused
+    claim Memory.text(unchanged) == "old seed" as and_the_seed_is_left_as_it_was
+    claim Runtime.attributes(base + "/old.exe") < 0 as and_nothing_is_moved_aside
+    call Runtime.remove_tree(base) as removed
+
+test "the seed is seed/bcc.exe, and the one it replaces is kept in build/":
+    claim Reseal.seed_path() == "seed/bcc.exe" as the_seed_is_in_the_seed_folder
+    claim Reseal.kept_path() == "build/previous-seed.exe" as the_old_seed_is_kept_in_build
+
+test "a seal of the runtime says which files it changed since the record before it":
+    one = SealTests.digest("a")
+    two = SealTests.digest("b")
+    nine = SealTests.digest("9")
+    four = SealTests.digest("4")
+    three = SealTests.digest("3")
+    previous = {"a.bcc": one, "b.bcc": two, "gone.bcc": three}
+    files = {"a.bcc": one, "b.bcc": nine, "new.bcc": four}
+
+    claim (Reseal.differences(previous, files) == ["~ b.bcc", "+ new.bcc", "- gone.bcc"]
+            also Reseal.differences(files, files) == []
+            also Reseal.differences({}, {"x.bcc": one}) == ["+ x.bcc"]
+            also Reseal.differences({"x.bcc": one}, {}) == ["- x.bcc"]
+    ) as a_file_changed_a_file_added_and_a_file_gone_are_said_in_that_order_and_a_runtime_as_it_was_says_nothing
+
+    claim (Reseal.most_shown(["a", "b", "c"]) == 3
+            also Reseal.most_shown([]) == 0) as a_few_changes_are_all_shown
+
+    many = []
+
+    walk number through counting(0, 40):
+        add "~ f" + to_phrase(number) to many
+
+    claim Reseal.most_shown(many) == 25 as and_at_most_25_are_named_and_the_rest_counted
+
+test "every file of the runtime is the one that was sealed, and the record lists no file that is gone":
+    call Driver.seal_path() as path
+    call Runtime.read_file(path) as found
+    claim found != -1 as the_runtime_has_a_record
+    written = ""
+
+    provided found != -1:
+        written = Memory.text(found)
+
+    record = Driver.runtime_record(written)
+    claim record.ok as and_the_record_is_whole
+    names = []
+    call Reseal.collect("runtime", "", names) as listed
+    different = []
+
+    walk name through in_order(names):
+        call Runtime.read_file("runtime/" + name) as file
+
+        provided file == -1:
+            add name + " cannot be read" to different
+        otherwise provided lacking keeps_key(record.files, name):
+            add name + " is not in the record" to different
+        otherwise provided record.files[name] != Runtime.sha256_of(Memory.text(file)):
+            add name + " is not what was sealed" to different
+
+    claim different == [] as every_runtime_file_is_in_the_record_and_is_what_was_sealed
+    gone = []
+
+    walk name through field_names(record.files):
+        provided lacking (name among names):
+            add name to gone
+
+    claim gone == [] as and_the_record_names_no_file_that_is_not_there
+
+    claim (measure(names) > 30
+            also "process.bcc" among names
+            also "library/clock.bcc" among names
+    ) as and_the_listing_found_the_runtime_and_its_libraries
+
+library SealTests:
+    job digest(letter: Phrase):
+        # a SHA-256 made of one letter, for the records the trials write
+        give fill_front("", 64, letter)

@@ -1,0 +1,732 @@
+## Purpose:
+##     Files and folders for compiled BCC, written in raw mode: the
+##     `retrieve`/`retrieve`, `deposit`/`deposit`, `folder`, `discard`,
+##     `duplicate`, and `relocate` statements, the console `ask` statement, and
+##     the whole-file reading and writing (read_file and write_file) that the
+##     compiler's driver and the tools use. Every file effect a compiled program
+##     has goes through this file and the raw-mode Windows.* intrinsics.
+##
+## Communication / relationships:
+##     compiler/codegen.bcc calls storage_load, storage_save, storage_folder,
+##     storage_delete, storage_copy, and ask. compiler/driver.bcc calls
+##     read_file and write_file, and the tools call read_file; read_shared is
+##     the same for a file another process still has open for writing
+##     (tools/studio/tasks.bcc reads a command's output while it runs), and
+##     replace_file moves a finished copy over a file in one step and answers 1
+##     or 0 (tools/studio.bcc saves with it, because a failed `deposit` ends the
+##     program). Values are decoded and encoded by runtime/valuetext.bcc; errors
+##     go through Runtime.fail_message (runtime/errors.bcc). Runtime.read_at and
+##     Runtime.written_to, the unchecked forms of a read and a write, check the
+##     handle Windows opened (Runtime.handle_check) when they are asked to
+##     verify, which Runtime.read_with and Runtime.write_file do and a
+##     transaction's journal and rollback do not. A program reaches the disk
+##     only through these primitives, and only code at a ring a sector allows
+##     may call them: storage is for ring 8 and inward (compiler/rings.bcc,
+##     Rings.sectors), so code at ring 9 cannot touch a file.
+##
+## Settings / parameters:
+##     Storage paths are relative to the current folder, which is the storage
+##     root. The rules are: a path is Phrase, not empty, not absolute, without a
+##     drive, without a `..` component, not under a top-level `.bcc-*` name
+##     (whatever its case, and however many `./` come before it: .BCC-lease and
+##     ./.bcc-lease are refused), and not the root itself.
+##     Runtime.path_problem(path) -> "" or the reason a path is refused, the one
+##     rule every place that writes a file asks (Files, `retrieve` and
+##     `deposit`, tools/package.bcc, BCC Studio): no control character, none of
+##     < > : \" | ? *, no name that ends with a dot or a space (Windows removes
+##     them, so the name that was checked is not the name that is opened), no
+##     Windows device name (con, prn, aux, nul, conin$, conout$, com1 to com9,
+##     lpt1 to lpt9, and com or lpt with a superscript 1, 2, or 3, with or
+##     without an ending), no tilde before a digit (BCC-LE~1 can be the short
+##     8.3 name of .bcc-lease, which would otherwise be reached by another
+##     name), and at most 240 bytes. Runtime.devices() -> the device names,
+##     which BCC Studio's name_refusal uses too. `deposit` writes Phrase
+##     unchanged and every other value as BCC value text (runtime/valuetext.bcc;
+##     the path must end in .bccv, or it is a failure), through a temporary
+##     `NAME.bcc-tmp` file that replaces the target in one rename. `retrieve`
+##     gives the decoded value when the path ends in .bccv (a failure when the
+##     file is not value text), and the Phrase itself for any other file.
+##     Evidence lines go to standard error: READ, WRITE, FOLDER, DELETE.
+##     Runtime.is_link(path) -> 1 for a junction or a symbolic link (read from
+##     the reparse tag in the data FindFirstFileA returns) and 0 for everything
+##     else, including a OneDrive placeholder; remove_tree deletes a link as a
+##     link and never enters it. Runtime.write_atomic(path, bytes, size) writes
+##     beside the target and moves the finished file over it, so a failure
+##     leaves the file that was there whole; Runtime.write_file flushes the file
+##     to the disk (FlushFileBuffers) before it is closed and moved, so a power
+##     cut after the move cannot leave a new file whose data never reached the
+##     disk; save_text and `deposit` write this way. Runtime.write_new(path,
+##     bytes, size) does the same for a file that must not be there, and never
+##     replaces one. Runtime.file_stamp(path) -> "SIZE.TIME", the size and
+##     last-write time of a file from one FindFirstFileA call (no read of the
+##     file), or "" for a path that is missing, a folder, or a wildcard; `bcc
+##     studio` compares the stamps of the files its cached executable was built
+##     from with the ones recorded beside it. Runtime.reserved_named(path) -> ""
+##     or why a file a command was told to write may not be written: a name of
+##     the path begins with .bcc-, or holds a tilde before a digit and so may be
+##     the short 8.3 name of such a folder (Runtime.short_named) (Driver.save,
+##     bcc doc, bcc evidence, bcc fmt, bcc package build, lock, and install, and
+##     BCC Studio's save ask it). Runtime.evidence writes its line through
+##     Runtime.one_line.
+##
+## Edge cases:
+##     Missing parent folders are created by save, make folder, copy, and move.
+##     `discard` removes files and whole folder trees and fails when the target
+##     does not exist; `duplicate` and `relocate` need an existing file. A file
+##     that is JSON but holds an Exact number fails with an error rather than
+##     loading as Phrase. `ask` prints its prompt followed by one space, reads
+##     one line from standard input, and drops the line break; end of input
+##     before any byte is an error, as an error. A Phrase with a NUL byte in it
+##     that is given to Windows as a name or a command (every path, command
+##     line, and variable passes Runtime.c_text) stops the program: Windows
+##     reads the first NUL as the end of the string, so a Phrase would be cut
+##     short with no word, and the path that was checked as a whole would not be
+##     the path that is opened. Text that is only shown (a window title) is cut
+##     at its first NUL by Runtime.without_nul instead.
+##     Runtime.write_new makes a file that must be new (all or nothing, and
+##     never replacing one that is there, even when two programs make it at
+##     once).
+##
+## Known limitations:
+##     Storage leases do not exist, so several processes sharing a folder are
+##     not coordinated.
+##     Outside a `all or nothing:` a failure between two saves leaves the first
+##     one in place (runtime/transaction.bcc makes a group all-or-nothing).
+##     Confinement is checked on the path text; a symbolic link inside the
+##     folder can still point outside it. Files are read and written whole,
+##     under 4 GiB. A path that is allowed by these rules can still name
+##     something other than a plain file on Windows in ways no text check can
+##     see (a junction or a hard link placed by another program). Two programs
+##     that write the same file at the same moment share one temporary name
+##     (NAME.bcc-tmp): the second write is refused while the first has it open,
+##     and a write that begins after the first has finished writing and before
+##     it has moved the file can be what is moved. Take a lease on the folder
+##     (Files.lease) to prevent it.
+##
+## Examples:
+##     deposit {"a": 1} to "out/data.bccv"      (compiled as Runtime.storage_save(box, path))
+
+raw mode
+
+# ---------- paths ----------
+job devices():
+    # the names Windows keeps for devices: a path that names one (with or
+    # without an extension) opens the device and not a file
+    out = ["con", "prn", "aux", "nul", "conin$", "conout$"]
+    number = 1
+
+    during number < 10:
+        add "com" + to_phrase(number) to out
+        add "lpt" + to_phrase(number) to out
+        number = number + 1
+
+    give out
+
+job name_problem(part: Phrase):
+    # why one name inside a path is not safe on Windows, or "" when it is: a
+    # name that ends with a dot or a space (Windows removes them, so the name
+    # that is checked is not the name that is opened) or that is a device
+    provided finishes_with(part, ".") alternatively finishes_with(part, " "):
+        give "a name ends with a dot or a space, which Windows removes"
+
+    base = clear_edges(cut_at(in_lowercase(part), ".")[0])
+
+    provided base among Runtime.devices():
+        give "it names a Windows device"
+
+    # COM and LPT with a superscript 1, 2, or 3 after them are devices too, and
+    # the byte of that superscript (185, 178, 179) is what Windows reads, alone
+    # or as the last byte of its UTF-8 form
+    address = Runtime.phrase_address(base)
+    size = Memory.read(address)
+
+    provided (size >= 4
+            also size <= 5
+            also (begins_with(base, "com") alternatively begins_with(base, "lpt"))):
+        last = Memory.read_byte(address + 8 + size - 1)
+
+        provided last == 185 alternatively last == 178 alternatively last == 179:
+            give "it names a Windows device"
+
+    # a tilde before a digit is how Windows writes the short 8.3 name of a long
+    # one, so BCC-LE~1 may be .bcc-lease under another name
+    provided Runtime.short_named(part):
+        give "it may be the short 8.3 name of another file or folder"
+
+    give ""
+
+job path_problem(path: Phrase):
+    # why `path` is not a safe storage path, or "" when it is. The one rule of
+    # what a relative path inside the folder may be: tools/package.bcc and BCC
+    # Studio ask it too, so that no place that writes a file lets through what
+    # another refuses
+    address = Memory.address(path)
+    size = Memory.read(address)
+
+    provided size == 0:
+        give "it is empty"
+
+    provided size > 240:
+        give "it is longer than 240 bytes"
+
+    index = 0
+
+    during index < size:
+        byte = Memory.read_byte(address + 8 + index)
+
+        provided byte < 32 alternatively byte == 127:
+            give "it holds a control character"
+
+        provided (byte == 34
+                alternatively byte == 42
+                alternatively byte == 58
+                alternatively byte == 60
+                alternatively byte == 62
+                alternatively byte == 63
+                alternatively byte == 124):
+            give "it holds a character Windows does not allow in a name, or a drive or stream"
+
+        index = index + 1
+
+    parts = cut_at(stitch(cut_at(path, "\\"), "/"), "/")
+
+    provided parts[0] == "":
+        give "it is absolute"
+
+    meaningful = 0
+
+    walk part through parts:
+        provided part == "..":
+            give "it climbs out of the folder with .."
+
+        provided part != "" also part != ".":
+            reason = Runtime.name_problem(part)
+
+            provided reason != "":
+                give reason
+
+            provided meaningful == 0 also begins_with(in_lowercase(part), ".bcc-"):
+                give "it is under a .bcc- folder, which only the tools write"
+
+            meaningful = meaningful + 1
+
+    provided meaningful == 0:
+        give "it names no file or folder"
+
+    give ""
+
+job storage_path(path: Mixed):
+    # the checked Phrase of a storage path
+    provided kind_of(path) != "Phrase":
+        call Runtime.stop_with("storage paths must be Phrase")
+
+    value = Memory.text(Runtime.unbox(Memory.address(path), 3, 0))
+    reason = Runtime.path_problem(value)
+
+    provided reason != "":
+        call Runtime.stop_with("invalid storage path: " + value + " (" + reason + ")")
+
+    give value
+
+job nul_at(value: Phrase):
+    # the byte position of the first NUL in `value`, or -1 when it holds none
+    address = Memory.address(value)
+    size = Memory.read(address)
+    index = 0
+
+    during index < size:
+        provided Memory.read_byte(address + 8 + index) == 0:
+            give index
+
+        index += 1
+
+    give -1
+
+job without_nul(value: Phrase):
+    # `value` up to its first NUL, for text that is shown and not used to name
+    # anything (a window title): the part Windows would have read, said by the
+    # program and not by a surprise
+    at = Runtime.nul_at(value)
+
+    provided at < 0:
+        give value
+
+    give Runtime.slice_bytes(value, 0, at)
+
+job c_text(value: Phrase):
+    # the bytes of `value` followed by a NUL, for Windows. Windows reads the
+    # first NUL it meets as the end of the string, so a Phrase that held one
+    # would be cut short without a word: a path would name another file
+    # (`build/a` NUL `../../x` is `build/a`, after whatever checked it as a
+    # whole), a command line would lose its end, a variable would have another
+    # name. Every path, command, and name the runtime gives Windows comes
+    # through here, so one rule covers them all: a Phrase with a NUL in it stops
+    # the program
+    provided Runtime.nul_at(value) >= 0:
+        call Runtime.stop_with("a NUL byte in a name or command given to Windows, which would end it early")
+
+    address = Memory.address(value)
+    size = Memory.read(address)
+    out = Runtime.allocate(size + 1)
+    call Runtime.copy_bytes(out, address + 8, size)
+    call Memory.write_byte(out + size, 0)
+    give out
+
+job evidence(kind: Phrase, path: Phrase):
+    # one evidence line on standard error (READ, WRITE, or DELETE and a path):
+    # always one line (Runtime.one_line), so no path or name can add a line of
+    # its own
+    call Runtime.ledger_note("stmt", kind + " " + path)
+    call Runtime.write_error(Memory.address(Runtime.one_line(kind + " " + path) + "\n"))
+    give 0
+
+job attributes(path: Phrase):
+    # attributes with no check, for the steps inside a primitive that was
+    # checked for the whole of what it does (make_parents, remove_tree)
+    call Runtime.ledger_note("stat", path)
+    found = Windows.file_attributes(Runtime.c_text(path))
+
+    provided found == 4294967295:
+        give -1
+
+    give found
+
+job reserved_named(path: Phrase):
+    # "" for a path a command may write a file it was told to write to, or why
+    # not: one of its names begins with .bcc-, BCC's own working names (the
+    # .bcc-lease folder, and the .bcc-tmp beside a file that is being replaced),
+    # at any depth and in any case, so a command cannot make or replace one
+    walk name through cut_at(stitch(cut_at(in_lowercase(path), "\\"), "/"), "/"):
+        provided begins_with(name, ".bcc-"):
+            give "it is inside " + name + ", a reserved folder: names that begin .bcc- are BCC's own working folders"
+
+        # a tilde before a digit is how Windows writes the short 8.3 name of a
+        # long one, so BCC-LE~1 may be .bcc-lease under another name
+        # (Runtime.name_problem refuses the same in a storage path)
+        provided Runtime.short_named(name):
+            give "its name " + name + " may be the short 8.3 name of another folder, such as one of the reserved folders"
+
+    give ""
+
+job short_named(name: Phrase):
+    # whether a name holds a tilde followed by a digit, the mark of a short 8.3
+    # name
+    address = Memory.address(name)
+    count = Memory.read(address)
+    index = 0
+
+    during index + 1 < count:
+        provided Memory.read_byte(address + 8 + index) == 126:
+            next_byte = Memory.read_byte(address + 9 + index)
+
+            provided next_byte >= 48 also next_byte <= 57:
+                give yes
+
+        index = index + 1
+
+    give no
+
+job is_folder(path: Phrase):
+    # is_folder with no check, for the steps inside a primitive that was checked
+    # for what it does (a folder made, a tree deleted, a journal)
+    found = Runtime.attributes(path)
+    give found >= 0 also Math.remainder(Math.quotient(found, 16), 2) == 1
+
+job make_parents(path: Phrase):
+    # make_parents with no check (a rollback, Runtime.written_to)
+    call Runtime.ledger_note("folder", path)
+    pieces = cut_at(stitch(cut_at(path, "\\"), "/"), "/")
+    folder = ""
+    index = 0
+
+    during index < measure(pieces) - 1:
+        provided folder != "":
+            folder = folder + "/"
+
+        folder = folder + pieces[index]
+
+        provided pieces[index] != "" also pieces[index] != "." also Runtime.attributes(folder) < 0:
+            call Windows.create_directory(Runtime.c_text(folder), 0)
+
+            provided Runtime.tx_depth() > 0:
+                call Runtime.tx_note_folder(folder)
+
+        index = index + 1
+
+    give 0
+
+# ---------- whole files ----------
+job read_file(path: Phrase):
+    # the whole file as Phrase, or -1 when it cannot be read; GENERIC_READ,
+    # FILE_SHARE_READ, OPEN_EXISTING
+    give Runtime.read_at(path, 1)
+
+job file_size(path: Phrase):
+    # how many bytes a file has, or -1 when it cannot be opened: opened as
+    # read_shared does and closed without being read, so a program that only
+    # wants to know whether a file changed makes nothing the size of the file
+    # (compiled BCC never gives memory back)
+    call Runtime.ledger_note("stat", path)
+    handle = Windows.create_file(Runtime.c_text(path), 2147483648, 3, 0, 3, 128, 0)
+
+    provided handle == -1:
+        give -1
+
+    cell = Runtime.allocate(8)
+    call Memory.write(cell, -1)
+    call Windows.file_size(handle, cell)
+    size = Memory.read(cell)
+    call Windows.close(handle)
+    give size
+
+job read_shared(path: Phrase):
+    # the same, for a file another process still has open for writing (a
+    # program's output while it runs): FILE_SHARE_READ and FILE_SHARE_WRITE
+    give Runtime.read_at(path, 3)
+
+job read_at(path: Phrase, share: Whole):
+    # the file read whole, or -1; `share` is what other processes may do to it
+    # meanwhile (1 reads, 3 reads and writes)
+    call Runtime.ledger_note("read", path)
+    handle = Windows.create_file(Runtime.c_text(path), 2147483648, share, 0, 3, 128, 0)
+
+    provided handle == -1:
+        give -1
+
+    cell = Runtime.allocate(8)
+    call Memory.write(cell, -1)
+    call Windows.file_size(handle, cell)
+    size = Memory.read(cell)
+
+    provided size < 0:
+        call Windows.close(handle)
+        give -1
+
+    value = Runtime.text_new(size)
+    call Memory.write(cell, 0)
+    call Windows.read_file(handle, value + 8, size, cell, 0)
+    done = Memory.read(cell)
+    call Windows.close(handle)
+
+    provided done != size:
+        give -1
+
+    give value
+
+job replace_file(temporary: Phrase, target: Phrase):
+    # moves a finished file over `target` in one step
+    # (MOVEFILE_REPLACE_EXISTING), so a reader sees the old file or the new one
+    # and never half of either; 1 on success, 0 when it could not be done.
+    # Unlike `deposit` it answers instead of stopping the program, for a tool
+    # that must not lose what it holds when a write fails
+    call Runtime.ledger_note("replace", temporary + " " + target)
+    give Windows.move_file(Runtime.c_text(temporary), Runtime.c_text(target), 1)
+
+job write_file(path: Phrase, bytes: Whole, size: Whole):
+    # writes `size` bytes at address `bytes`; 1 on success; GENERIC_WRITE,
+    # CREATE_ALWAYS
+    call Runtime.ledger_note("write", path + " " + to_phrase(size))
+    handle = Windows.create_file(Runtime.c_text(path), 1073741824, 0, 0, 2, 128, 0)
+
+    provided handle == -1:
+        give 0
+
+    cell = Runtime.allocate(8)
+    call Memory.write(cell, 0)
+    call Windows.write_file(handle, bytes, size, cell, 0)
+    done = Memory.read(cell)
+
+    # the bytes are on the disk before the file is closed, so a replace that
+    # follows (Runtime.write_atomic) never puts a file whose data a power cut
+    # could still lose over the one that was there
+    flushed = Windows.flush_file(handle)
+    call Windows.close(handle)
+
+    provided done != size alternatively flushed == 0:
+        give 0
+
+    give 1
+
+# ---------- statements ----------
+job storage_load(path: Mixed):
+    name = Runtime.storage_path(path)
+    content = Runtime.read_file(name)
+
+    provided content == -1:
+        call Runtime.stop_with("cannot load " + name)
+
+    call Runtime.evidence("READ", name)
+
+    provided finishes_with(name, ".bccv"):
+        decoded = Runtime.value_decode(content)
+
+        provided decoded == -1:
+            call Runtime.stop_with("cannot retrieve " + name + ": the file is not BCC value text")
+
+        give Memory.any(decoded)
+
+    give Memory.any(Runtime.box(content, 3))
+
+job storage_save(value: Mixed, path: Mixed):
+    name = Runtime.storage_path(path)
+    content = 0
+
+    provided kind_of(value) == "Phrase":
+        content = Runtime.unbox(Memory.address(value), 3, 0)
+    otherwise:
+        provided lacking finishes_with(name, ".bccv"):
+            call Runtime.stop_with("deposit: a value that is not a Phrase is saved as value text, so its path must end in .bccv: " + name)
+
+        content = Runtime.value_encode(Memory.address(value), 6)
+
+    call Runtime.make_parents(name)
+    call Runtime.tx_note_write(name)
+    temporary = name + ".bcc-tmp"
+
+    provided Runtime.write_file(temporary, content + 8, Memory.read(content)) == 0:
+        call Runtime.stop_with("atomic save failed: " + name)
+
+    provided Windows.move_file(Runtime.c_text(temporary), Runtime.c_text(name), 1) == 0:
+        call Windows.delete_file(Runtime.c_text(temporary))
+        call Runtime.stop_with("atomic save failed: " + name)
+
+    call Runtime.evidence("WRITE", name)
+    give 0
+
+job storage_folder(path: Mixed):
+    name = Runtime.storage_path(path)
+    call Runtime.make_parents(name)
+
+    # make_parents asked for storage.write of `name`; whether it is there is
+    # part of making it, not a read of it
+    provided lacking Runtime.is_folder(name):
+        provided Windows.create_directory(Runtime.c_text(name), 0) == 0:
+            call Runtime.stop_with("folder creation failed: " + name)
+
+        provided Runtime.tx_depth() > 0:
+            call Runtime.tx_note_folder(name)
+
+    call Runtime.evidence("FOLDER", name)
+    give 0
+
+job file_stamp(path: Phrase):
+    # what a file is now, without reading it: its size and its last-write time
+    # from the one FindFirstFileA call, as "SIZE.TIME", or "" when there is no
+    # such file or the path is a folder or holds a wildcard. A file whose stamp
+    # is the one recorded has not been written since, which is how `bcc studio`
+    # knows its cached executable is current without hashing megabytes of code
+    # (cli.bcc). WIN32_FIND_DATA has the attributes at 0, the last-write
+    # FILETIME at 20, and the size as two 32-bit halves at 28 (high) and 32
+    # (low)
+    call Runtime.ledger_note("stat", path)
+
+    provided path == "" alternatively "*" among path alternatively "?" among path:
+        give ""
+
+    data = Runtime.allocate(320)
+    search = Windows.find_first(Runtime.c_text(path), data)
+
+    provided search == -1:
+        give ""
+
+    call Windows.find_close(search)
+
+    provided Math.bit_and(Memory.read32(data), 16) != 0:
+        give ""
+
+    size = Math.shift_left(Memory.read32(data + 28), 32) + Memory.read32(data + 32)
+    written = Math.shift_left(Memory.read32(data + 24), 32) + Memory.read32(data + 20)
+    give to_phrase(size) + "." + to_phrase(written)
+
+job is_link(path: Phrase):
+    # is_link with no check (remove_tree)
+    call Runtime.ledger_note("stat", path)
+
+    provided "*" among path alternatively "?" among path:
+        give 0
+
+    data = Runtime.allocate(320)
+    search = Windows.find_first(Runtime.c_text(path), data)
+
+    provided search == -1:
+        give 0
+
+    call Windows.find_close(search)
+
+    provided Math.bit_and(Memory.read32(data), 1024) == 0:
+        give 0
+
+    tag = Memory.read32(data + 36)
+
+    provided tag == 2684354563 alternatively tag == 2684354572:
+        give 1
+
+    give 0
+
+job remove_tree(path: Phrase):
+    # remove_tree with no check, for the files and folders inside the one it was
+    # checked for
+    call Runtime.ledger_note("delete", path)
+    folder = Runtime.attributes(path)
+    a_folder = folder >= 0 also Math.remainder(Math.quotient(folder, 16), 2) == 1
+
+    provided Runtime.is_link(path) == 1:
+        provided a_folder:
+            give Windows.remove_directory(Runtime.c_text(path))
+
+        give Windows.delete_file(Runtime.c_text(path))
+
+    provided lacking a_folder:
+        give Windows.delete_file(Runtime.c_text(path))
+
+    children = []
+
+    walk child through Runtime.folder_names(path):
+        add path + "/" + child to children
+
+    walk child through children:
+        provided Runtime.remove_tree(child) == 0:
+            give 0
+
+    give Windows.remove_directory(Runtime.c_text(path))
+
+job c_name(address: Whole):
+    # the NUL-terminated bytes at `address` as Phrase
+    size = 0
+
+    during Memory.read_byte(address + size) != 0:
+        size += 1
+
+    value = Runtime.text_new(size)
+    call Runtime.copy_bytes(value + 8, address, size)
+    give value
+
+job storage_delete(path: Mixed):
+    # asked first, before anything is looked at, so a program that may not
+    # delete a path cannot learn from the message whether it exists
+    name = Runtime.storage_path(path)
+
+    provided Runtime.attributes(name) < 0:
+        call Runtime.stop_with("delete target does not exist: " + name)
+
+    call Runtime.tx_note_delete(name)
+
+    provided Runtime.remove_tree(name) == 0:
+        call Runtime.stop_with("delete failed: " + name)
+
+    call Runtime.evidence("DELETE", name)
+    give 0
+
+job storage_copy(source: Mixed, target: Mixed, move: Truth):
+    from = Runtime.storage_path(source)
+    to = Runtime.storage_path(target)
+
+    provided Runtime.attributes(from) < 0 alternatively Runtime.is_folder(from):
+        call Runtime.stop_with("copy source is not a file: " + from)
+
+    call Runtime.make_parents(to)
+    call Runtime.tx_note_write(to)
+
+    provided Windows.copy_file(Runtime.c_text(from), Runtime.c_text(to), 0) == 0:
+        call Runtime.stop_with("copy/move failed: " + from + " -> " + to)
+
+    call Runtime.evidence("READ", from)
+    call Runtime.evidence("WRITE", to)
+
+    provided move:
+        call Runtime.tx_note_delete(from)
+
+        provided Windows.delete_file(Runtime.c_text(from)) == 0:
+            call Runtime.stop_with("copy/move failed: " + from + " -> " + to)
+
+        call Runtime.evidence("DELETE", from)
+
+    give 0
+
+# ---------- console input ----------
+job ask(prompt: Mixed):
+    # prints the prompt and one space, then reads one line from standard input
+    # without its line break
+    call Runtime.ledger_note("ask", to_phrase(prompt))
+    call Runtime.write_text(Memory.address(to_phrase(prompt) + " "))
+    handle = Windows.std_handle(-10)
+    cell = Runtime.allocate(8)
+    buffer = Runtime.allocate(8)
+    line = Runtime.text_new(256)
+    capacity = 256
+    size = 0
+
+    during yes:
+        call Memory.write(cell, 0)
+        call Windows.read_file(handle, buffer, 1, cell, 0)
+
+        provided Memory.read(cell) == 0:
+            provided size == 0:
+                call Runtime.stop_with("EOF when reading a line")
+
+            call Memory.write(line, size)
+            give Memory.text(line)
+
+        byte = Memory.read_byte(buffer)
+
+        provided byte == 10:
+            provided size > 0 also Memory.read_byte(line + 7 + size) == 13:
+                size -= 1
+
+            call Memory.write(line, size)
+            give Memory.text(line)
+
+        provided size == capacity:
+            grown = Runtime.text_new(2 * capacity)
+            call Runtime.copy_bytes(grown + 8, line + 8, size)
+            line = grown
+            capacity = 2 * capacity
+
+        call Memory.write_byte(line + 8 + size, byte)
+        size += 1
+
+    give Memory.text(line)
+
+job write_new(path: Phrase, bytes: Whole, size: Whole):
+    # writes `size` bytes at `bytes` to a file that is not there yet, all or
+    # nothing: 1 when it was made, and 0 when something is already at `path` or
+    # the write failed. The finished temporary file is moved to `path` without
+    # MOVEFILE_REPLACE_EXISTING, so the check and the creation are one step: two
+    # programs that make the same file at the same moment cannot both succeed,
+    # and nothing is ever replaced (a key file, which is never replaced, is made
+    # this way)
+    temporary = path + ".bcc-tmp"
+
+    provided Runtime.write_file(temporary, bytes, size) == 0:
+        call Windows.delete_file(Runtime.c_text(temporary))
+        give 0
+
+    provided Windows.move_file(Runtime.c_text(temporary), Runtime.c_text(path), 0) == 0:
+        call Windows.delete_file(Runtime.c_text(temporary))
+        give 0
+
+    give 1
+
+job write_atomic(path: Phrase, bytes: Whole, size: Whole):
+    # writes `size` bytes at address `bytes` to a new file beside `path` and
+    # moves it over `path` in one step, so a failure at any point (a full disk,
+    # a power cut, a process ended) leaves the file that was there whole, and
+    # never half of the new one; 1 on success. The same way `deposit` writes
+    temporary = path + ".bcc-tmp"
+
+    provided Runtime.write_file(temporary, bytes, size) == 0:
+        call Windows.delete_file(Runtime.c_text(temporary))
+        give 0
+
+    provided Runtime.replace_file(temporary, path) == 0:
+        call Windows.delete_file(Runtime.c_text(temporary))
+        give 0
+
+    give 1
+
+job save_text(path: Phrase, content: Phrase):
+    # writes Phrase to a file, all or nothing (Runtime.write_atomic; not
+    # confined to the storage root: it is for tools, not the `deposit`
+    # statement); 1 on success
+    address = Memory.address(content)
+    give Runtime.write_atomic(path, address + 8, Memory.read(address))

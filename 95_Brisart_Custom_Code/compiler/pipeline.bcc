@@ -1,0 +1,551 @@
+## Purpose:
+##     What compiling means, written in BCC: the one pipeline from source text
+##     to the bytes of a Windows ARM64 console executable, shared by every
+##     command (through compiler/driver.bcc) and by the tests.
+##     Pipeline.prepare(runtime) parses and types the runtime sources once;
+##     Pipeline.build(sources, prepared, mode) is the one build, for a program
+##     ("program"), for a file's test blocks and examples ("test"), or for a
+##     program that writes a TRACE line before every statement ("trace",
+##     Pipeline.traced); Pipeline.inspect and Pipeline.check stop after
+##     checking, the first for the typed program the inspection tools read and
+##     the second for the first compile error alone. Pipeline also owns which
+##     runtime files exist (core_files, and the files of each library in
+##     libraries), which of them a program needs (needed), which modules a
+##     source names (uses), and how a `needs` path resolves (resolve), so the
+##     commands in cli.bcc and the tools only read and write files.
+##
+## Communication / relationships:
+##     compiler/driver.bcc calls Pipeline.needed, uses, resolve, prepare,
+##     inspect, and build for the commands; tests/compiler.bcc,
+##     tests/effects.bcc, and tests/registry.bcc call it directly, and
+##     tests/registry.bcc checks core_files and libraries against the runtime
+##     folder, `bcc help`, and the reserved library names. Runs
+##     compiler/parser.bcc and Checker.runtime on runtime/*.bcc (prepare), then
+##     compiler/parser.bcc on every module and Checker.program on the merged
+##     program, collects text with Codegen.phrases, and builds the image in the
+##     four steps compiler/pe.bcc describes: Pe.phrase_section, Pe.layout with
+##     every import, Codegen.discover (which functions the code reaches) and
+##     Pe.layout again with only those, then Codegen.program and Pe.image.
+##     compiler/rings.bcc is the law and compiler/warden.bcc the warden that
+##     holds every program to it: Pipeline.front_in places each module in the
+##     ring of the place it was read from (compiler/driver.bcc passes
+##     Driver.rings), refuses a program that has no ring for a module
+##     (Warden.unrung), refuses a raw-mode module at ring 8 or 9
+##     (Rings.raw_refusal), and asks Warden.review of the program the checker
+##     accepted, which holds it to the call rule (Rings.refused: no call to a
+##     lower ring but through a gate), the reach rule (Warden.reached: no job
+##     reaches a sector closed to its ring), and the rule of what a call may
+##     carry (Warden.leaked), and says where a refusal is, the module and the
+##     line. No compile skips it: front_in refuses an empty list of rings, and
+##     the forms of Pipeline that take none are the tests of BCC at ring 0.
+##     Pipeline.prepare applies the call rule to the runtime's own jobs.
+##
+## Settings / parameters:
+##     `runtime` is the Series of runtime source texts, in the order
+##     Pipeline.needed gives the files (the core files, then the files of each
+##     library the program calls, in the order Pipeline.libraries lists the
+##     libraries, each file once); every one must begin with `raw mode`, and its
+##     jobs are named Runtime.<name>. `sources` lists the program first, then
+##     every module reached through `needs`, each once. Result records always
+##     carry "error"; compile results also carry "ok" and "bytes" (an empty
+##     Series on failure). Pipeline.front_in(sources, rings, runtime, mode),
+##     check_in(sources, rings, runtime), inspect_in(sources, rings, runtime),
+##     and build_in(sources, rings, runtime, mode) take `rings`, the ring of
+##     each module in the order of `sources` (Rings.placement, Driver.rings):
+##     one for each module, and a program given fewer or more, or none, is
+##     refused (Warden.unrung). front, check, inspect, and build are the same
+##     with every module at ring 0, the ring tests/ is placed at
+##     (Pipeline.as_tests), which is what the tests of the compiler use and
+##     nothing else may: a test of tests/structure.bcc holds that no file
+##     outside the tests asks for them. The result of front_in also has "rings",
+##     the ring of every job of the program, and "homes", the place in the order
+##     of `sources` of the module each job is in. An error of the parser or of
+##     the warden also says "module", the place of the module it is in, so that
+##     the Driver can say it at that module's file (Driver.refused_at). A build
+##     that succeeds also gives "authorities", Pipeline.authorities of the
+##     checked program: every authority its own jobs reach (storage.write,
+##     process.run, and the rest), each once and in order, which `bcc audit`
+##     prints.
+##     The result of front_in also says what the first module's asks line said:
+##     "declares", whether it had one, and "asks", the authorities it names
+##     (compiler/parser.bcc). Pipeline.front_in holds the program to it
+##     (Warden.asked) after the rings, and refuses an asks line in any module
+##     but the first, since a job of a module runs as part of the program;
+##     Driver.fronted asks the rest (Warden.undeclared).
+##     After the asks line Pipeline.front_in asks the write fence
+##     (Warden.fence): a program at ring 8 or 9 that names a path in BCC's own
+##     code, or a way out of its folder, in a statement that changes a path is
+##     refused, with the path and the line, in the same form as the other
+##     refusals.
+##
+## Edge cases:
+##     Compile errors never fail the job; they come back as {"ok": false,
+##     "error": "line N: ..."} so callers can print them. An error inside a
+##     runtime source is prefixed "runtime: ". Two modules defining the same
+##     library, or the same job, or the same record type, are refused; records
+##     declared in any module can be used as parameter types in every module.
+##     resolve folds . and .., accepts \ as a separator, and keeps leading ..
+##     that cannot be folded. A Phrase literal that holds a control character
+##     other than tab, line feed, and carriage return, or bytes that are not
+##     UTF-8, is refused before layout, with each such character shown as ?
+##     (Bytes.is_text, Bytes.shown); any other character of Unicode is written
+##     as UTF-8. Identical inputs always produce identical bytes. A traced build
+##     changes only the jobs of the program's own modules; the runtime and the
+##     libraries are not traced. A plan that does not have a ring for each
+##     module is the error "a ring is needed for each module". The jobs a mode
+##     adds (the test blocks and the main of a test build) take the ring of the
+##     first module, and the transaction, test, and trace jobs the compiler
+##     writes into a program are gates for every ring (Rings.core_gates), so
+##     `all or nothing:`, `bcc test`, and `bcc trace` work at ring 9.
+##     Pipeline.prepare returns an error, so no program is built, when a runtime
+##     job calls across rings without a gate: a wrong gate table fails the first
+##     build and not a user's program.
+##
+## Known limitations:
+##     The errors of the parser and of the warden name the module they come from
+##     ("module", the place in the order of `sources`), and the Driver says them
+##     at that module's file (Driver.refused_at); the checker's errors (a type,
+##     a name, a count of arguments) carry a line and not a module, and are said
+##     at the file of the program, so a line number in one may be a row of a
+##     module.
+##
+## Examples:
+##     prepared = Pipeline.prepare([console_source, errors_source]).runtime
+##     Pipeline.build(["do start():\n    show 6 * 7\n"], prepared, "program")
+##     Pipeline.resolve("compiler/driver.bcc", "../tools/lint.bcc")  -> "tools/lint.bcc"
+
+needs "parser.bcc"
+needs "checker.bcc"
+needs "codegen.bcc"
+needs "pe.bcc"
+needs "rings.bcc"
+needs "warden.bcc"
+
+library Pipeline:
+    job prepare(runtime: Series):
+        # parses and types runtime/*.bcc once; returns {"error", "runtime"} for
+        # Pipeline.check, inspect, and build
+        operations = []
+        names = []
+
+        walk runtime_source through runtime:
+            parsed = Parser.program(runtime_source)
+
+            provided parsed.error != absent:
+                give {"error": "runtime: " + parsed.error}
+
+            provided lacking parsed.system:
+                give {"error": "runtime: runtime sources must begin with raw mode"}
+
+            walk operation through parsed.operations:
+                full = operation.full
+
+                provided begins_with(full, "Program."):
+                    full = "Runtime." + operation.name
+
+                provided full among names:
+                    give {"error": "runtime: duplicate runtime job " + full}
+
+                add full to names
+                add overlay(operation, {"full": full, "trusted": yes}) to operations
+
+        typed = Checker.runtime({"system": yes, "operations": operations})
+
+        provided typed.error != absent:
+            give {"error": "runtime: " + typed.error}
+
+        refusal = Rings.refusal({}, typed.runtime.graph)
+
+        provided refusal != absent:
+            give {"error": "runtime: " + refusal}
+
+        give {"error": absent, "runtime": typed.runtime}
+
+    job core_files():
+        # the runtime files every program may reach, in the order they are
+        # prepared. Every other runtime file belongs to one library
+        # (Pipeline.libraries) and is prepared only for a program that calls it,
+        # so a file is named in exactly one place.
+        give ["console.bcc", "decimal.bcc", "dynamic.bcc", "errors.bcc",
+                "helpers.bcc", "ledger.bcc", "list.bcc", "memory.bcc", "process.bcc", "record.bcc",
+                "sha256.bcc",
+                "storage.bcc", "tests.bcc", "text.bcc", "transaction.bcc", "valuetext.bcc",
+                "values.bcc"]
+
+    job libraries():
+        # the libraries a program can call, and the runtime files each one needs
+        # (a file is prepared, type-checked, and compiled in only for a program
+        # that calls the library; see Pipeline.needed)
+        gui = ["library/gui/font.bcc", "library/gui/draw.bcc", "library/gui/model.bcc",
+                "library/gui/run.bcc", "library/gui/layout.bcc", "library/gui/paint.bcc",
+                "library/gui/input.bcc", "library/gui/host.bcc"]
+
+        give {
+            "Clock": ["library/clock.bcc"], "Files": ["library/files.bcc"],
+            "Command": ["library/command.bcc"],
+            "Paths": ["library/paths.bcc"], "Strings": ["library/strings.bcc"],
+            "Bccdoc": ["library/bccdoc.bcc"], "Sets": ["library/sets.bcc"],
+            "Lists": ["library/lists.bcc"], "Maths": ["library/maths.bcc"],
+            "Stats": ["library/maths.bcc", "library/stats.bcc"],
+            "Random": ["library/maths.bcc", "library/random.bcc"],
+            "BigInt": ["library/strings.bcc", "library/bigint.bcc"],
+            "Json": ["library/strings.bcc", "library/json.bcc"],
+            "Regex": ["library/strings.bcc", "library/regex.bcc"],
+            "Log": ["library/clock.bcc", "library/files.bcc", "library/log.bcc"],
+            "Encryption": ["crypto.bcc", "library/encryption.bcc"], "GUI": gui
+        }
+
+    job needed(sources: Series):
+        # the runtime files a program needs: the core, plus the files of every
+        # library any of its modules calls (parsed here, and again by
+        # Pipeline.front; parsing is cheap next to checking)
+        targets = []
+
+        walk source through sources:
+            parsed = Parser.program(source)
+
+            provided parsed.error == absent:
+                call Parser.call_targets(parsed.operations, targets) as ignored
+
+                walk test through parsed.tests:
+                    call Parser.call_targets(test.body, targets) as ignored_tests
+
+        found = []
+
+        walk target through targets:
+            system_name = cut_at(target, ".")[0]
+
+            provided lacking (system_name among found):
+                add system_name to found
+
+        libraries = Pipeline.libraries()
+        out = Pipeline.core_files()
+
+        walk system through field_names(libraries):
+            provided system among found:
+                walk name through libraries[system]:
+                    provided lacking (name among out):
+                        add name to out
+
+        give out
+
+    job named_modules(source: Phrase):
+        # the `needs` paths a source names, as written; empty when the source
+        # does not parse
+        parsed = Parser.program(source)
+
+        provided parsed.error != absent:
+            give []
+
+        give parsed.uses
+
+    job resolve(from_path: Phrase, used: Phrase):
+        # the path of `used` relative to the folder of `from_path`, with . and
+        # .. folded and / as the separator
+        folder = cut_at(stitch(cut_at(from_path, "\\"), "/"), "/")
+        parts = []
+        index = 0
+
+        during index < measure(folder) - 1:
+            add folder[index] to parts
+            index = index + 1
+
+        walk piece through cut_at(stitch(cut_at(used, "\\"), "/"), "/"):
+            provided piece == "..":
+                provided measure(parts) > 0 also parts[measure(parts) - 1] != "..":
+                    parts = excerpt(parts, 0, measure(parts) - 1)
+                otherwise:
+                    add piece to parts
+            otherwise provided piece != "." also piece != "":
+                add piece to parts
+
+        give stitch(parts, "/")
+
+    job test_jobs(tests: Series):
+        # the jobs `bcc test` adds: Test.t<N> holds the body of test N, and
+        # Test.main runs each one under an attempt, so a failed check or a named
+        # failure fails that test and the run goes on, then prints the summary
+        out = []
+        body = []
+        number = 0
+
+        walk item through tests:
+            name = "t" + to_phrase(number)
+
+            add {"name": name, "full": "Test." + name, "parameters": [], "body": item.body,
+                    "line": item.line} to out
+
+            begin = Pipeline.statement_call("Runtime.test_begin",
+                    [{"kind": "text", "value": item.name}], item.line)
+
+            run = Pipeline.statement_call("Test." + name, [], item.line)
+
+            failed = Pipeline.statement_call("Runtime.test_failed",
+                    [{"kind": "name", "name": "failure"}], item.line)
+
+            add begin to body
+
+            add {"kind": "attempt", "line": item.line, "body": [run], "recover": [failed],
+                    "name": "failure"} to body
+
+            add Pipeline.statement_call("Runtime.test_end", [], item.line) to body
+            number = number + 1
+
+        add Pipeline.statement_call("Runtime.test_finish", [], 0) to body
+
+        main = {"name": "main", "full": "Test.main", "parameters": [], "body": body, "line": 0,
+                "trusted": yes}
+
+        give [main] + out
+
+    job traced(operations: Series):
+        # the jobs `bcc trace` builds: each user job with a call to
+        # Runtime.trace_line before every statement, at every depth (bodies of
+        # if, loops, attempt and its recover, transaction, together, match).
+        # The calls are trusted (Parser.runtime_call), have no visible effect,
+        # and are compiled like any other statement.
+        out = []
+
+        walk operation through operations:
+            add card_set(operation, "body",
+                    Pipeline.traced_block(operation.body, operation.full)) to out
+
+        give out
+
+    job traced_block(statements: Series, where: Phrase):
+        out = []
+
+        walk statement through statements:
+            marker = Parser.runtime_call("Runtime.trace_line", [{"kind": "text", "value": where},
+                    {"kind": "integer", "value": statement.line}], statement.line)
+
+            add marker to out
+            inner = statement
+
+            walk key through ["body", "then", "otherwise", "recover"]:
+                provided keeps_key(inner, key) also kind_of(inner[key]) == "Series":
+                    inner = card_set(inner, key, Pipeline.traced_block(inner[key], where))
+
+            add inner to out
+
+        give out
+
+    job statement_call(target: Phrase, arguments: Series, line: Whole):
+        give {"kind": "call", "line": line,
+                "call": {"kind": "call", "target": target, "arguments": arguments},
+                "target": absent}
+
+    job as_tests(sources: Series):
+        # the ring of every module of a program that BCC's own tests build: 0,
+        # the ring tests/ is placed at (Rings.placement), where the tests run
+        # because they inspect everything. A program is never built without a
+        # ring for each module (Warden.unrung): this is the one place that makes
+        # rings for programs that have no file to read them from, and a test of
+        # tests/structure.bcc holds that no file outside the tests asks for it
+        found = []
+
+        walk position through counting(0, measure(sources)):
+            add 0 to found
+
+        give found
+
+    job front(sources: Series, runtime: Card, mode: Phrase):
+        # Pipeline.front_in with every module at the ring of BCC's own tests
+        # (Pipeline.as_tests); the compiler's own commands read each module's
+        # ring from where its file is (Driver.rings) and ask front_in
+        give Pipeline.front_in(sources, Pipeline.as_tests(sources), runtime, mode)
+
+    job front_in(sources: Series, rings: Series, runtime: Card, mode: Phrase):
+        # parses every module (the first is the program; the rest are what its
+        # `needs` lines name) and checks them as one program against a prepared
+        # runtime; returns {"error", "user", "runtime", "entry", "texts",
+        # "effects", "graph", "rings"}. `mode` is "program", "test" (the test
+        # blocks become the program, Pipeline.test_jobs), or "trace"
+        # (Pipeline.traced).
+        # `rings` is the ring of each module in the order of `sources`
+        # (Rings.placement, Driver.rings). Every program is watched: a program
+        # with no ring for a module is refused (Warden.unrung), a module at a
+        # ring above Rings.raw_limit() may not be raw mode, and the program the
+        # checker accepts is held to the three rules of the warden
+        # (Warden.review): no call to a lower ring but through a gate, no job
+        # that reaches a sector closed to its ring, and no call that carries
+        # what the receiving ring may not know. "rings" in the result is the
+        # ring of every job of the program, "homes" the module each job is in,
+        # and an error that is the warden's or the parser's says which module it
+        # is in ("module": its place in the order of `sources`)
+        unrung = Warden.unrung(rings, measure(sources))
+
+        provided unrung != absent:
+            give {"error": unrung}
+
+        operations = []
+        names = []
+        systems = []
+        records = {}
+        plan = {}
+        homes = {}
+        position = 0
+        user = absent
+
+        walk source through sources:
+            parsed = Parser.program(source)
+
+            provided parsed.error != absent:
+                give {"error": parsed.error, "module": position}
+
+            provided user == absent:
+                user = parsed
+            otherwise provided parsed.declares:
+                give {"error": "asks belongs to the program's own file, the first one compiled, and not to a module it needs",
+                        "module": position}
+
+            provided parsed.system:
+                what = "module " + to_phrase(position + 1)
+
+                provided measure(parsed.operations) > 0:
+                    what = parsed.operations[0].full
+
+                refused = Rings.raw_refusal(what, rings[position])
+
+                provided refused != absent:
+                    give {"error": refused, "module": position}
+
+            walk record_name through field_names(parsed.records):
+                provided keeps_key(records, record_name):
+                    give {"error": "duplicate record: " + record_name}
+
+                records = card_set(records, record_name, parsed.records[record_name])
+
+            local = []
+
+            walk operation through parsed.operations:
+                system_name = cut_at(operation.full, ".")[0]
+
+                provided system_name among systems also lacking (system_name among local):
+                    give {"error": "duplicate library: " + system_name}
+
+                provided lacking (system_name among local):
+                    add system_name to local
+
+                provided operation.full among names:
+                    give {"error": "duplicate job " + operation.full}
+
+                add operation.full to names
+                add operation to operations
+                plan = card_set(plan, operation.full, rings[position])
+                homes = card_set(homes, operation.full, position)
+
+            systems = systems + local
+            position = position + 1
+
+        provided mode == "trace":
+            operations = Pipeline.traced(operations)
+
+        provided mode == "test":
+            provided measure(user.tests) == 0:
+                give {"error": "there are no tests: add test \"name\": blocks, or example lines at the top of a job"}
+
+            operations = Pipeline.test_jobs(user.tests) + operations
+
+        # the jobs a mode adds (the test blocks, the main of a test build) are
+        # the program's: they take the ring and the module of its first module
+        walk operation through operations:
+            provided lacking keeps_key(plan, operation.full):
+                plan = card_set(plan, operation.full, rings[0])
+                homes = card_set(homes, operation.full, 0)
+
+        checked = Checker.program({"system": user.system, "operations": operations,
+                "records": records}, runtime)
+
+        provided checked.error != absent:
+            give {"error": checked.error}
+
+        reviewed = Warden.review(plan, homes, checked)
+
+        provided reviewed != absent:
+            give reviewed
+
+        asked = Warden.asked(user.declares, user.asks, checked.user.operations, checked.effects)
+
+        provided asked != absent:
+            give asked
+
+        fenced = Warden.fence(plan, checked.user.operations)
+
+        provided fenced != absent:
+            give fenced
+
+        texts = Codegen.phrases(checked.user, checked.runtime)
+
+        walk value through texts:
+            provided lacking Bytes.is_text(value):
+                give {"error": "a text literal holds a control character or bytes that are not UTF-8, shown here as ?: " + Bytes.shown(value)}
+
+        give {"error": absent, "user": checked.user, "runtime": checked.runtime,
+                "entry": checked.entry, "texts": texts, "effects": checked.effects,
+                "graph": checked.graph, "rings": plan, "homes": homes,
+                "declares": user.declares, "asks": user.asks}
+
+    job inspect_in(sources: Series, rings: Series, runtime: Card):
+        # inspect, with the rings of the modules (Pipeline.front_in)
+        give Pipeline.front_in(sources, rings, runtime, "program")
+
+    job check_in(sources: Series, rings: Series, runtime: Card):
+        front = Pipeline.front_in(sources, rings, runtime, "program")
+        give {"ok": front.error == absent, "error": front.error}
+
+    job inspect(sources: Series, runtime: Card):
+        # the checked program for the inspection tools: {"error", "user"
+        # (typed), "runtime" (typed), "entry", "effects", "graph"}, where
+        # effects gives the transitive effects of every job (the runtime's and
+        # the libraries' too) and graph gives the jobs each user job calls
+        give Pipeline.front(sources, runtime, "program")
+
+    job check(sources: Series, runtime: Card):
+        front = Pipeline.front(sources, runtime, "program")
+        give {"ok": front.error == absent, "error": front.error}
+
+    job build(sources: Series, runtime: Card, mode: Phrase):
+        # build with every module at the ring of BCC's own tests
+        # (Pipeline.front)
+        give Pipeline.build_in(sources, Pipeline.as_tests(sources), runtime, mode)
+
+    job build_in(sources: Series, rings: Series, runtime: Card, mode: Phrase):
+        # the executable for `sources`, as {"ok", "error", "bytes"}. `mode` is
+        # "program" (an ordinary build), "test" (an executable that runs every
+        # `test` block and every `example` of the first source and exits 1 when
+        # any fails), or "trace" (the program with a TRACE line on standard
+        # error before every statement of its own code, `bcc trace`). `rings` is
+        # the ring of each module, as in Pipeline.front_in. A program built this
+        # way has no scope: it is the executable of a checked program, made at
+        # once
+        give Pipeline.back(Pipeline.front_in(sources, rings, runtime, mode))
+
+    job back(front: Card):
+        # the executable of a checked program (Pipeline.front_in), as {"ok",
+        # "error", "bytes"}
+        provided front.error != absent:
+            give {"ok": no, "error": front.error, "bytes": []}
+
+        section = Pe.phrase_section(front.texts)
+        full = Pe.layout(section, Pe.every())
+        known = Codegen.tables(front.user, front.runtime)
+        found = Codegen.discover(known, front.entry, full)
+        layout = Pe.layout(section, found.imports)
+        generated = Codegen.program(known, front.entry, layout, found.reachable)
+
+        give {"ok": yes, "error": absent,
+                "bytes": Pe.image(layout, generated.code, generated.entry)}
+
+    job authorities(front: Card):
+        # every authority the program's own jobs reach, each once and in order:
+        # what `bcc audit` lists as AUTHORITIES, and what the sectors hold a
+        # program to (Warden.reached)
+        found = []
+
+        walk operation through front.user.operations:
+            walk effect through front.effects[operation.full]:
+                provided lacking (effect among found):
+                    add effect to found
+
+        give in_order(found)

@@ -1,0 +1,397 @@
+## Purpose:
+##     Splits one line of BCC expression text into tokens for the compiler:
+##     Whole literals, Exact literals (digits, a point, and digits: 1.50, or
+##     with an exponent: 6.02e23, 1e-9), names, Phrase literals, and the
+##     operators and punctuation of the compiled language (+ - * / % ( ) [ ] { }
+##     , . : == != < <= > >=). Every word is returned as a name (also,
+##     alternatively, lacking, among, outside, yes, no, and absent among them),
+##     and so is a word that BCC does not use: it is the parser and the checker
+##     that say what a name is. The one exception is the plain words that stand
+##     for an operator (equals, differs from, below, above, at most, at least,
+##     plus, minus, times, divided by, remainder after dividing by, which
+##     compiler/vocabulary.bcc lists): straight after something that has a
+##     value, each is returned as the operator it stands for, so everything
+##     after the lexer reads `a below b` as `a < b` and cannot tell them apart.
+##
+## Communication / relationships:
+##     compiler/expressions.bcc calls Lexer.tokens() for every expression and
+##     call statement it reads, and compiler/parser.bcc calls it for the names
+##     in statements and declarations.
+##     Statement keywords (show, give, call, provided, during, otherwise) are
+##     recognised by the parser before expression text reaches this file.
+##     compiler/vocabulary.bcc owns the words and the table of the old ones, and
+##     the table of the plain words for the operators, which this file reads
+##     (Vocabulary.operator_words, operator_heads, operand_stoppers).
+##
+## Settings / parameters:
+##     Lexer.tokens(source) -> {"ok", "error", "tokens"};
+##     Lexer.phrase_literal(characters, start) reads the Phrase literal that
+##     opens at index `start` of the Series of characters Lexer.tokens made, and
+##     gives {"ok", "error", "value", "end"}. Tokens are records {"kind",
+##     "text"} with kind "integer", "name", "text", "operator", or "end"; the
+##     list always finishes with one "end" token so the parser can look ahead
+##     without bounds checks. A "text" token keeps its decoded characters in
+##     "value" and has the text `"`, so a literal such as "-" can never be
+##     mistaken for an operator.
+##     Lexer.worded(tokens) -> the same tokens with each plain word of an
+##     operator written as its operator (Lexer.tokens calls it, and only for a
+##     row that has a word the table begins with); Lexer.ends_operand(token,
+##     stoppers) -> whether an operator may follow a token; Lexer.phrase_here(
+##     tokens, at, words) -> whether the names of `words` are the tokens that
+##     begin at `at`.
+##     Lexer.exponent(characters, at) -> {"found", "value", "end", "error"}
+##     reads the e, an optional sign, and the digits that follow a number, and
+##     Lexer.shifted(whole, fraction, power) writes the number out as the digits
+##     and the point of an Exact, so that expressions.bcc reads 2.5e3 as the
+##     literal 2500.0 and never meets an exponent.
+##
+## Edge cases:
+##     Spaces separate tokens and are otherwise ignored. Two-character operators
+##     are matched before one-character ones.
+##     A plain word is an operator only where an operator can stand: after a
+##     number, a Phrase, a closing bracket, or a name that is not one of the
+##     words that begin an operand, and never as the first token of a row or
+##     after a point, an opening bracket, a comma, or an operator, so `below`,
+##     `x.above`, `f(a, times)`, and `below plus above` keep their names. A
+##     phrase of several words is taken whole or not at all (`a differs b` has
+##     no operator in it), and the one that is longest where two begin alike.
+##     Phrase literals use double quotes and the escapes \n, \r, \t, \", and \\
+##     only; any other escape, an unterminated literal, or any other character
+##     (single quotes, non-ASCII letters) produces an error naming it and its
+##     column.
+##     An e that is not followed by digits, or by a sign and digits, ends the
+##     number and is a name, so e5 and 3e are as they were. An exponent is at
+##     most 40 either way, and its digits at most two: an Exact holds about 18
+##     digits, so a larger one could never fit, and writing out its zeros would
+##     cost the compiler for nothing. A number that is too large or too exact
+##     for an Exact is refused by compiler/expressions.bcc, as any literal is,
+##     with the number written out.
+##
+## Known limitations:
+##     Tokens costs the length of the text: it walks the text into a Series of
+##     its characters once and reads that, because reading a Phrase by position
+##     costs its length each time (runtime/text.bcc), which made the
+##     4,000-character tables of compiler/vocabulary.bcc take minutes to read
+##     when the compiler ran as ARM64 code. A number with an exponent is always
+##     an Exact, as in science: 1e3 is 1000.0 and not a Whole. A character
+##     outside ASCII is refused outside a Phrase literal and kept inside one;
+##     compiler/pipeline.bcc then refuses a literal that holds a control
+##     character or bytes that are not UTF-8 (Bytes.is_text).
+##
+## Examples:
+##     Lexer.tokens("Program.add(x, 2)")  -> ok, tokens Program . add ( x , 2 ) end
+##     Lexer.tokens("a outside b")        -> ok, tokens a outside b end
+##     Lexer.tokens("a not in b")         -> ok, tokens a not in b end (four names)
+##     Lexer.tokens("a below b")          -> ok, tokens a < b end
+##     Lexer.tokens("below plus above")   -> ok, tokens below + above end (two names)
+
+needs "vocabulary.bcc"
+
+library Lexer:
+    job is_letter(character: Phrase):
+        give (character >= "a" also character <= "z") alternatively (character >= "A" also character <= "Z") alternatively character == "_"
+
+    job failure(message: Phrase):
+        give {"ok": no, "error": message, "tokens": []}
+
+    job phrase_literal(characters: Series<Phrase>, start: Whole):
+        # `characters` are the characters of the expression text (Lexer.tokens
+        # makes them); start is the index of the opening quote;
+        # returns {"ok", "error", "value", "end"}
+        index = start + 1
+        value = ""
+        size = measure(characters)
+
+        during index < size also characters[index] != "\"":
+            character = characters[index]
+
+            provided character == "\\":
+                provided index + 1 >= size:
+                    give {"ok": no,
+                            "error": "unterminated text literal at column " + to_phrase(start + 1),
+                            "value": "", "end": index}
+
+                escaped = characters[index + 1]
+
+                provided escaped == "n":
+                    value = value + "\n"
+                otherwise provided escaped == "t":
+                    value = value + "\t"
+                otherwise provided escaped == "r":
+                    value = value + "\r"
+                otherwise provided escaped == "\"" alternatively escaped == "\\":
+                    value = value + escaped
+                otherwise:
+                    give {"ok": no,
+                            "error": "unsupported escape \\" + escaped + " at column " + to_phrase(index + 1),
+                            "value": "", "end": index}
+
+                index = index + 2
+            otherwise:
+                value = value + character
+                index = index + 1
+
+        provided index >= size:
+            give {"ok": no, "error": "unterminated text literal at column " + to_phrase(start + 1),
+                    "value": "", "end": index}
+
+        give {"ok": yes, "error": absent, "value": value, "end": index + 1}
+
+    job digit_run(characters: Series, start: Whole):
+        # the digits of a number from `start` (the index of its first digit),
+        # where a single _ may stand between two digits as a separator
+        # (1_000_000); returns {"ok", "error", "text", "end"}, where text is the
+        # digits without the separators and end is the index after them
+        size = measure(characters)
+        index = start
+        text = ""
+
+        during index < size:
+            character = characters[index]
+
+            provided character among "0123456789":
+                text = text + character
+                index = index + 1
+            otherwise provided (character == "_"
+                    also index + 1 < size
+                    also characters[index + 1] among "0123456789"):
+                index = index + 1
+            otherwise provided character == "_" also index > start:
+                give {"ok": no,
+                        "error": "a digit separator _ goes between two digits, as in 1_000_000, at column " + to_phrase(index + 1),
+                        "text": "", "end": index}
+            otherwise:
+                give {"ok": yes, "error": absent, "text": text, "end": index}
+
+        give {"ok": yes, "error": absent, "text": text, "end": index}
+
+    job exponent(characters: Series, at: Whole):
+        # the exponent of a number written the way science writes it, 6.02e23 or
+        # 1e-9, read from `at` (just after the digits): {"found", "value",
+        # "end", "error"}. An e that is not followed by digits, or a sign and
+        # digits, is no exponent. The exponent is at most 40 either way: an
+        # Exact holds about 18 digits, so a larger one could never fit, and
+        # writing out its zeros would cost the compiler for nothing
+        size = measure(characters)
+        none = {"found": no, "value": 0, "end": at, "error": absent}
+
+        provided (at >= size
+                alternatively lacking (characters[at] == "e" alternatively characters[at] == "E")):
+            give none
+
+        start = at + 1
+        sign = 1
+
+        provided (start < size
+                also (characters[start] == "+" alternatively characters[start] == "-")):
+            provided characters[start] == "-":
+                sign = -1
+
+            start = start + 1
+
+        provided start >= size alternatively lacking (characters[start] among "0123456789"):
+            give none
+
+        run = Lexer.digit_run(characters, start)
+
+        provided lacking run.ok:
+            give {"found": no, "value": 0, "end": at, "error": run.error}
+
+        provided measure(run.text) > 2 alternatively to_whole(run.text) > 40:
+            give {"found": no, "value": 0, "end": at,
+                    "error": "the exponent of a number is at most 40 either way, at column " + to_phrase(at + 1)}
+
+        give {"found": yes, "value": sign * to_whole(run.text), "end": run.end, "error": absent}
+
+    job shifted(whole_text: Phrase, fraction_text: Phrase, power: Whole):
+        # the digits of whole_text.fraction_text times ten to `power`, written
+        # as an Exact literal with a point (2.5, 3 -> 2500.0; 1, -9 ->
+        # 0.000000001), with no zeros at the end of the fraction but one: a
+        # number written with an exponent is an Exact, as it is in science
+        digits = whole_text + fraction_text
+        point = measure(whole_text) + power
+        size = measure(digits)
+        before = ""
+        after = ""
+
+        provided point <= 0:
+            before = "0"
+            after = to_phrase(copies("0", 0 - point)) + digits
+        otherwise provided point >= size:
+            before = digits + to_phrase(copies("0", point - size))
+            after = "0"
+        otherwise:
+            before = excerpt(digits, 0, point)
+            after = excerpt(digits, point, size)
+
+        during measure(after) > 1 also finishes_with(after, "0"):
+            after = excerpt(after, 0, measure(after) - 1)
+
+        give before + "." + after
+
+    job ends_operand(token: Card, stoppers: Series):
+        # whether an operator may come after this token: it ends a value when it
+        # is a number or a Phrase, a closing bracket, or a name that is not one
+        # of the words that begin an operand (Vocabulary.operand_stoppers)
+        provided token.kind among ["integer", "decimal", "text"]:
+            give yes
+
+        provided token.kind == "operator":
+            give token.text among [")", "]", "}"]
+
+        provided token.kind == "name":
+            give lacking (token.text among stoppers)
+
+        give no
+
+    job phrase_here(tokens: Series, at: Whole, words: Series):
+        # whether the tokens that begin at `at` are names, and are the words of
+        # `words` in order
+        step = 0
+
+        during step < measure(words):
+            spot = at + step
+
+            provided spot >= measure(tokens):
+                give no
+
+            provided tokens[spot].kind != "name" alternatively tokens[spot].text != words[step]:
+                give no
+
+            step = step + 1
+
+        give yes
+
+    job worded(tokens: Series):
+        # the tokens with each plain word of an operator written as its
+        # operator. A word is one only straight after a token that ends a value
+        # (Lexer.ends_operand, read in what was made so far, so a word after
+        # another operator word is a name), and the phrase that is all there and
+        # comes first in Vocabulary.operator_words is the one taken; a token
+        # that is not the start of such a phrase is kept as it is
+        table = Vocabulary.operator_words()
+        stoppers = Vocabulary.operand_stoppers()
+        out = []
+        index = 0
+
+        during index < measure(tokens):
+            token = tokens[index]
+            width = 0
+            symbol = ""
+
+            provided (index > 0
+                    also token.kind == "name"
+                    also Lexer.ends_operand(out[measure(out) - 1], stoppers)):
+                walk entry through table:
+                    provided width == 0 also Lexer.phrase_here(tokens, index, entry.words):
+                        width = measure(entry.words)
+                        symbol = entry.symbol
+
+            provided width > 0:
+                add {"kind": "operator", "text": symbol} to out
+                index = index + width
+            otherwise:
+                add token to out
+                index = index + 1
+
+        give out
+
+    job tokens(source: Phrase):
+        # The text is split into its characters once, because reading a Phrase
+        # one character at a time by position costs its length each time (a long
+        # expression would then cost the square of its length); a character of
+        # the Series costs a constant.
+        characters = []
+
+        walk piece through source:
+            add piece to characters
+
+        out = []
+        index = 0
+        size = measure(characters)
+
+        during index < size:
+            character = characters[index]
+            pair = character
+
+            provided index + 1 < size:
+                pair = character + characters[index + 1]
+
+            provided character == " ":
+                index = index + 1
+            otherwise provided character among "0123456789":
+                whole = Lexer.digit_run(characters, index)
+
+                provided lacking whole.ok:
+                    give Lexer.failure(whole.error)
+
+                index = whole.end
+                fraction_text = ""
+                pointed = no
+
+                provided (index + 1 < size
+                        also characters[index] == "."
+                        also characters[index + 1] among "0123456789"):
+                    fraction = Lexer.digit_run(characters, index + 1)
+
+                    provided lacking fraction.ok:
+                        give Lexer.failure(fraction.error)
+
+                    index = fraction.end
+                    fraction_text = fraction.text
+                    pointed = yes
+
+                power = Lexer.exponent(characters, index)
+
+                provided power.error != absent:
+                    give Lexer.failure(power.error)
+
+                provided power.found:
+                    index = power.end
+
+                    add {"kind": "decimal",
+                            "text": Lexer.shifted(whole.text, fraction_text, power.value)} to out
+                otherwise provided pointed:
+                    add {"kind": "decimal", "text": whole.text + "." + fraction_text} to out
+                otherwise:
+                    add {"kind": "integer", "text": whole.text} to out
+            otherwise provided Lexer.is_letter(character):
+                start = index
+
+                during (index < size
+                        also (Lexer.is_letter(characters[index]) alternatively characters[index] among "0123456789")):
+                    index = index + 1
+
+                word = stitch(excerpt(characters, start, index), "")
+                add {"kind": "name", "text": word} to out
+            otherwise provided character == "\"":
+                literal = Lexer.phrase_literal(characters, index)
+
+                provided lacking literal.ok:
+                    give Lexer.failure(literal.error)
+
+                add {"kind": "text", "text": "\"", "value": literal.value} to out
+                index = literal.end
+            otherwise provided pair among ["==", "!=", "<=", ">="]:
+                add {"kind": "operator", "text": pair} to out
+                index = index + 2
+            otherwise provided character among "+-*/%()<>,.[]{}:":
+                add {"kind": "operator", "text": character} to out
+                index = index + 1
+            otherwise:
+                give Lexer.failure("unexpected character " + character + " at column " + to_phrase(index + 1))
+
+        add {"kind": "end", "text": ""} to out
+
+        # a row that has no word a plain-word operator begins with is given as
+        # it is; any other has its plain words written as their operators
+        heads = Vocabulary.operator_heads()
+        position = 1
+
+        during position < measure(out) - 1:
+            provided out[position].kind == "name" also out[position].text among heads:
+                give {"ok": yes, "error": absent, "tokens": Lexer.worded(out)}
+
+            position = position + 1
+
+        give {"ok": yes, "error": absent, "tokens": out}

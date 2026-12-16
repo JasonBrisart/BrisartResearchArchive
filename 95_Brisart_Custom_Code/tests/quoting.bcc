@@ -1,0 +1,80 @@
+## Purpose:
+##     Tests, written in BCC, for Runtime.quote_argument (runtime/process.bcc):
+##     the function that writes one command-line argument so that the Windows
+##     rules read it back unchanged. `bcc run` and `bcc trace` start a program
+##     with the arguments they were given, and those arrive already split by
+##     Command.arguments (the quotes that grouped them removed), so each must be
+##     quoted again for the program to read back exactly what was typed. An
+##     argument with a space, an empty argument, one with a quote, and one that
+##     ends in a backslash are the cases that go wrong.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\quoting.bcc
+##     build\quoting-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file and runs the result. The function is in runtime/process.bcc and is
+##     called by Cli.run (cli.bcc). The expected texts were worked out by hand
+##     from the rule, and the function was checked outside BCC to round-trip
+##     55,987 argument lists (every one of up to six characters from space, tab,
+##     quote, backslash, a letter, and a dash) through a port of the splitting
+##     rules in runtime/library/command.bcc. The end-to-end check, that `bcc
+##     run` really hands a program the arguments it was given, is the recorded
+##     command test tests/commands/run-arguments.*, which runs the whole path:
+##     the compiler splits its own command line, Runtime.quote_argument writes
+##     the program's, and tests/fixtures/command_args.bcc prints what it
+##     received. It is a raw-mode test because the function is a runtime
+##     primitive.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     A backslash is special only before a double quote (or before the closing
+##     quote the function adds), so the others are written as they are. A line
+##     break is not special to the Windows rules, so it is left alone.
+##
+## Known limitations:
+##     Tests the text the function produces, and through the command test what a
+##     BCC program reads back; it does not test how a program written in another
+##     language would read the line, since BCC starts only BCC programs.
+##
+## Examples:
+##     bcc.exe test tests\quoting.bcc build\quoting-tests.exe
+
+raw mode
+
+test "an argument is quoted only when it has to be, and so that Windows reads it back unchanged":
+    claim (Runtime.quote_argument("plain") == "plain"
+    ) as an_argument_with_nothing_to_protect_is_left_alone
+
+    claim Runtime.quote_argument("-x") == "-x" as a_leading_dash_is_nothing_special
+
+    claim (Runtime.quote_argument("back\\slash") == "back\\slash"
+    ) as backslashes_that_are_not_before_a_quote_are_left_alone
+
+    claim (Runtime.quote_argument("tail\\") == "tail\\"
+    ) as and_so_is_one_at_the_end_when_nothing_else_needs_protecting
+
+    claim (Runtime.quote_argument("") == "\"\""
+    ) as an_empty_argument_is_written_as_two_quotes_so_it_is_still_an_argument
+
+    claim Runtime.quote_argument("two words") == "\"two words\"" as a_space_makes_it_need_quotes
+    claim Runtime.quote_argument("q\"uote") == "\"q\\\"uote\"" as an_inner_quote_is_escaped
+
+    claim (Runtime.quote_argument("a b\\") == "\"a b\\\\\""
+    ) as a_backslash_at_the_end_of_a_quoted_argument_is_doubled_so_it_cannot_escape_the_closing_quote
+
+    claim (Runtime.quote_argument("a\\\"b") == "\"a\\\\\\\"b\""
+    ) as a_backslash_before_an_inner_quote_is_doubled_and_the_quote_escaped
+
+    claim (Runtime.quote_argument("x\\\\\"y") == "\"x\\\\\\\\\\\"y\""
+    ) as two_backslashes_before_a_quote_become_four_and_the_quote_is_escaped
+
+    claim Runtime.quote_argument("a\tb") == "\"a\tb\"" as a_tab_needs_quotes
+    claim Runtime.quote_argument("\"") == "\"\\\"\"" as a_lone_quote
+    claim Runtime.quote_argument("\"\"") == "\"\\\"\\\"\"" as two_quotes
+
+    claim (Runtime.quote_argument("c:\\program files\\bcc") == "\"c:\\program files\\bcc\""
+    ) as a_path_with_a_space_keeps_its_backslashes
+
+    claim (Runtime.quote_argument("c:\\dir with space\\") == "\"c:\\dir with space\\\\\""
+    ) as a_path_with_a_space_that_ends_in_a_backslash

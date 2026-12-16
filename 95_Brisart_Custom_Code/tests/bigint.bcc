@@ -1,0 +1,408 @@
+## Purpose:
+##     Tests, written in BCC, for the BigInt library
+##     (runtime/library/bigint.bcc): adding, subtracting, multiplying, dividing
+##     with a rest, powers, the power modulo a number, the greatest common
+##     divisor, the square root, the factorial, signs, and the way back to a
+##     Whole, on numbers of any size written as Phrases of digits.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\bigint.bcc
+##     build\bigint-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file and runs the result. BigInt is pure, so the tests call it directly
+##     and need no setup. Every expected value in this file was computed by
+##     Python's unbounded int when the file was written, and not worked out by
+##     hand and not taken from the library; each claim was also run against the
+##     library then.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     A number is a Phrase of digits with an optional sign and leading zeros
+##     are allowed in what is read and never written; zero is 0 and never -0;
+##     the quotient rounds down and the rest takes the sign of the divisor, as
+##     divmod does; a Phrase that is not a number, a divisor of 0, a negative
+##     exponent, a power or factorial that is too big, and a number that does
+##     not fit a Whole when one is asked for are named failures.
+##
+## Known limitations:
+##     The numbers here are of up to about 30 digits, since the pure code is
+##     slow on very large numbers; products and quotients of larger numbers were
+##     compared with Python when the library was written. A wider comparison, of
+##     2,793 calls on random numbers of up to 45 digits and 1,580 on numbers of
+##     up to 80 digits, was made when the library was written and is not
+##     repeated here.
+##
+## Examples:
+##     bcc.exe test tests\bigint.bcc build\bigint-tests.exe
+
+raw mode
+
+test "adding, subtracting, and multiplying numbers of any size":
+    claim (BigInt.add("12345678901234567890", "98765432109876543210") == "111111111011111111100"
+    ) as add_0
+
+    claim BigInt.subtract("12345678901234567890",
+            "98765432109876543210") == "-86419753208641975320" as subtract_0
+
+    claim BigInt.multiply("12345678901234567890",
+            "98765432109876543210") == "1219326311370217952237463801111263526900" as multiply_0
+
+    claim BigInt.compare("12345678901234567890", "98765432109876543210") == -1 as compare_0
+
+    claim (BigInt.add("1000000000000000000000000000000", "-1") == "999999999999999999999999999999"
+    ) as add_1
+
+    claim BigInt.subtract("1000000000000000000000000000000",
+            "-1") == "1000000000000000000000000000001" as subtract_1
+
+    claim BigInt.multiply("1000000000000000000000000000000",
+            "-1") == "-1000000000000000000000000000000" as multiply_1
+
+    claim BigInt.compare("1000000000000000000000000000000", "-1") == 1 as compare_1
+
+    claim (BigInt.add("-1000000000000000000000000000000", "1000000000000000000000000000000") == "0"
+    ) as add_2
+
+    claim BigInt.subtract("-1000000000000000000000000000000",
+            "1000000000000000000000000000000") == "-2000000000000000000000000000000" as subtract_2
+
+    claim BigInt.multiply("-1000000000000000000000000000000",
+            "1000000000000000000000000000000") == "-1000000000000000000000000000000000000000000000000000000000000" as multiply_2
+
+    claim BigInt.compare("-1000000000000000000000000000000",
+            "1000000000000000000000000000000") == -1 as compare_2
+
+    claim BigInt.add("99999999999", "99999999999") == "199999999998" as add_3
+    claim BigInt.subtract("99999999999", "99999999999") == "0" as subtract_3
+    claim BigInt.multiply("99999999999", "99999999999") == "9999999999800000000001" as multiply_3
+    claim BigInt.compare("99999999999", "99999999999") == 0 as compare_3
+    claim BigInt.add("0", "-5") == "-5" as add_4
+    claim BigInt.subtract("0", "-5") == "5" as subtract_4
+    claim BigInt.multiply("0", "-5") == "0" as multiply_4
+    claim BigInt.compare("0", "-5") == 1 as compare_4
+
+    claim BigInt.add("1267650600228229401496703205376",
+            "1267650600228229401496703205376") == "2535301200456458802993406410752" as add_5
+
+    claim BigInt.subtract("1267650600228229401496703205376",
+            "1267650600228229401496703205376") == "0" as subtract_5
+
+    claim BigInt.multiply("1267650600228229401496703205376",
+            "1267650600228229401496703205376") == "1606938044258990275541962092341162602522202993782792835301376" as multiply_5
+
+    claim (BigInt.compare("1267650600228229401496703205376", "1267650600228229401496703205376") == 0
+    ) as compare_5
+
+    claim BigInt.add("-7", "-3") == "-10" as add_6
+    claim BigInt.subtract("-7", "-3") == "-4" as subtract_6
+    claim BigInt.multiply("-7", "-3") == "21" as multiply_6
+    claim BigInt.compare("-7", "-3") == -1 as compare_6
+    claim BigInt.add("9999", "1") == "10000" as add_7
+    claim BigInt.subtract("9999", "1") == "9998" as subtract_7
+    claim BigInt.multiply("9999", "1") == "9999" as multiply_7
+    claim BigInt.compare("9999", "1") == 1 as compare_7
+
+    claim (BigInt.add("100000000000000000000", "100000000000000000000") == "200000000000000000000"
+    ) as add_8
+
+    claim BigInt.subtract("100000000000000000000", "100000000000000000000") == "0" as subtract_8
+
+    claim BigInt.multiply("100000000000000000000",
+            "100000000000000000000") == "10000000000000000000000000000000000000000" as multiply_8
+
+    claim BigInt.compare("100000000000000000000", "100000000000000000000") == 0 as compare_8
+
+test "division rounds down and the rest takes the sign of the divisor, as divmod does":
+    claim BigInt.divide_with_rest("7", "2") == ["3", "1"] as divide_with_rest_0
+    claim BigInt.floor_divide("7", "2") == "3" as floor_divide_0
+    claim BigInt.remainder("7", "2") == "1" as remainder_0
+    claim BigInt.divide_with_rest("-7", "2") == ["-4", "1"] as divide_with_rest_1
+    claim BigInt.floor_divide("-7", "2") == "-4" as floor_divide_1
+    claim BigInt.remainder("-7", "2") == "1" as remainder_1
+    claim BigInt.divide_with_rest("7", "-2") == ["-4", "-1"] as divide_with_rest_2
+    claim BigInt.floor_divide("7", "-2") == "-4" as floor_divide_2
+    claim BigInt.remainder("7", "-2") == "-1" as remainder_2
+    claim BigInt.divide_with_rest("-7", "-2") == ["3", "-1"] as divide_with_rest_3
+    claim BigInt.floor_divide("-7", "-2") == "3" as floor_divide_3
+    claim BigInt.remainder("-7", "-2") == "-1" as remainder_3
+
+    claim BigInt.divide_with_rest("1000000000000000000000000000000",
+            "7") == ["142857142857142857142857142857", "1"] as divide_with_rest_4
+
+    claim BigInt.floor_divide("1000000000000000000000000000000",
+            "7") == "142857142857142857142857142857" as floor_divide_4
+
+    claim BigInt.remainder("1000000000000000000000000000000", "7") == "1" as remainder_4
+
+    claim BigInt.divide_with_rest("-1000000000000000000000000000000",
+            "1000000000000003") == ["-999999999999998", "999999999999994"] as divide_with_rest_5
+
+    claim BigInt.floor_divide("-1000000000000000000000000000000",
+            "1000000000000003") == "-999999999999998" as floor_divide_5
+
+    claim BigInt.remainder("-1000000000000000000000000000000",
+            "1000000000000003") == "999999999999994" as remainder_5
+
+    claim BigInt.divide_with_rest("5", "100000000000000000000") == ["0", "5"] as divide_with_rest_6
+    claim BigInt.floor_divide("5", "100000000000000000000") == "0" as floor_divide_6
+    claim BigInt.remainder("5", "100000000000000000000") == "5" as remainder_6
+    claim BigInt.divide_with_rest("0", "3") == ["0", "0"] as divide_with_rest_7
+    claim BigInt.floor_divide("0", "3") == "0" as floor_divide_7
+    claim BigInt.remainder("0", "3") == "0" as remainder_7
+
+    claim BigInt.divide_with_rest("1267650600228229401496703205376",
+            "1125899906842624") == ["1125899906842624", "0"] as divide_with_rest_8
+
+    claim BigInt.floor_divide("1267650600228229401496703205376",
+            "1125899906842624") == "1125899906842624" as floor_divide_8
+
+    claim (BigInt.remainder("1267650600228229401496703205376", "1125899906842624") == "0"
+    ) as remainder_8
+
+    claim (BigInt.divide_with_rest("12345678901234567890", "9999") == ["1234691359259382", "7272"]
+    ) as divide_with_rest_9
+
+    claim (BigInt.floor_divide("12345678901234567890", "9999") == "1234691359259382"
+    ) as floor_divide_9
+
+    claim BigInt.remainder("12345678901234567890", "9999") == "7272" as remainder_9
+
+test "powers, the power modulo a number, the greatest common divisor, the square root, and the factorial":
+    claim BigInt.power("2", 100) == "1267650600228229401496703205376" as power_0
+    claim BigInt.power("-3", 7) == "-2187" as power_1
+    claim BigInt.power("10", 25) == "10000000000000000000000000" as power_2
+    claim BigInt.power("0", 0) == "1" as power_3
+    claim BigInt.power("7", 1) == "7" as power_4
+    claim BigInt.power("12345", 9) == "6659166111488656281486807152009765625" as power_5
+    claim BigInt.power_mod("4", "13", "497") == "445" as power_mod_0
+    claim BigInt.power_mod("2", "100000000000000000000", "1000000007") == "855473248" as power_mod_1
+    claim BigInt.power_mod("-3", "5", "13") == "4" as power_mod_2
+    claim BigInt.power_mod("7", "0", "1") == "0" as power_mod_3
+
+    claim BigInt.power_mod("123456789123456789", "987654321987654321",
+            "1000000000000000009") == "627052663060839359" as power_mod_4
+
+    claim BigInt.gcd("12", "18") == "6" as gcd_0
+    claim BigInt.gcd("-12", "18") == "6" as gcd_1
+    claim BigInt.gcd("0", "5") == "5" as gcd_2
+
+    claim BigInt.gcd("1267650600228229401496703205376",
+            "3458764513820540928") == "1152921504606846976" as gcd_3
+
+    claim BigInt.gcd("1000000000000000000000000000000", "100000000000000000007") == "1" as gcd_4
+    claim BigInt.square_root("0") == "0" as square_root_0
+    claim BigInt.square_root("1") == "1" as square_root_1
+    claim BigInt.square_root("2") == "1" as square_root_2
+    claim BigInt.square_root("99") == "9" as square_root_3
+
+    claim (BigInt.square_root("1000000000000000000000000000000") == "1000000000000000"
+    ) as square_root_4
+
+    claim (BigInt.square_root("1267650600228229401496703205376") == "1125899906842624"
+    ) as square_root_5
+
+    claim BigInt.square_root("12345678901234567890123") == "111111110611" as square_root_6
+    claim BigInt.factorial(0) == "1" as factorial_0
+    claim BigInt.factorial(1) == "1" as factorial_1
+    claim BigInt.factorial(5) == "120" as factorial_5
+    claim BigInt.factorial(20) == "2432902008176640000" as factorial_20
+    claim BigInt.factorial(25) == "15511210043330985984000000" as factorial_25
+    claim BigInt.factorial(50) == "30414093201713378043612608166064768844377641568960512000000000000" as factorial_50
+    claim BigInt.factorial(100) == "93326215443944152681699238856266700490715968264381621468592963895217599993229915608941463976156518286253697920827223758251185210916864000000000000000000000000" as factorial_100
+
+test "signs, size, and the way back to a Whole when the number fits":
+    claim BigInt.negate("0") == "0" as negate_0
+    claim BigInt.magnitude("0") == "0" as magnitude_0
+    claim BigInt.sign("0") == 0 as sign_0
+    claim BigInt.is_even("0") as is_even_0
+    claim BigInt.digit_count("0") == 1 as digit_count_0
+    claim BigInt.negate("1") == "-1" as negate_1
+    claim BigInt.magnitude("1") == "1" as magnitude_1
+    claim BigInt.sign("1") == 1 as sign_1
+    claim lacking BigInt.is_even("1") as is_even_1
+    claim BigInt.digit_count("1") == 1 as digit_count_1
+    claim BigInt.negate("-1") == "1" as negate_2
+    claim BigInt.magnitude("-1") == "1" as magnitude_2
+    claim BigInt.sign("-1") == -1 as sign_2
+    claim lacking BigInt.is_even("-1") as is_even_2
+    claim BigInt.digit_count("-1") == 1 as digit_count_2
+    claim BigInt.negate("9999") == "-9999" as negate_3
+    claim BigInt.magnitude("9999") == "9999" as magnitude_3
+    claim BigInt.sign("9999") == 1 as sign_3
+    claim lacking BigInt.is_even("9999") as is_even_3
+    claim BigInt.digit_count("9999") == 4 as digit_count_3
+    claim BigInt.negate("10000") == "-10000" as negate_4
+    claim BigInt.magnitude("10000") == "10000" as magnitude_4
+    claim BigInt.sign("10000") == 1 as sign_4
+    claim BigInt.is_even("10000") as is_even_4
+    claim BigInt.digit_count("10000") == 5 as digit_count_4
+    claim BigInt.negate("-10000") == "10000" as negate_5
+    claim BigInt.magnitude("-10000") == "10000" as magnitude_5
+    claim BigInt.sign("-10000") == -1 as sign_5
+    claim BigInt.is_even("-10000") as is_even_5
+    claim BigInt.digit_count("-10000") == 5 as digit_count_5
+    claim BigInt.negate("99999999") == "-99999999" as negate_6
+    claim BigInt.magnitude("99999999") == "99999999" as magnitude_6
+    claim BigInt.sign("99999999") == 1 as sign_6
+    claim lacking BigInt.is_even("99999999") as is_even_6
+    claim BigInt.digit_count("99999999") == 8 as digit_count_6
+    claim BigInt.negate("12345678901234567890") == "-12345678901234567890" as negate_7
+    claim BigInt.magnitude("12345678901234567890") == "12345678901234567890" as magnitude_7
+    claim BigInt.sign("12345678901234567890") == 1 as sign_7
+    claim BigInt.is_even("12345678901234567890") as is_even_7
+    claim BigInt.digit_count("12345678901234567890") == 20 as digit_count_7
+    claim BigInt.negate("-12345678901234567890") == "12345678901234567890" as negate_8
+    claim BigInt.magnitude("-12345678901234567890") == "12345678901234567890" as magnitude_8
+    claim BigInt.sign("-12345678901234567890") == -1 as sign_8
+    claim BigInt.is_even("-12345678901234567890") as is_even_8
+    claim BigInt.digit_count("-12345678901234567890") == 20 as digit_count_8
+
+    claim (BigInt.negate("1000000000000000000000000000000") == "-1000000000000000000000000000000"
+    ) as negate_9
+
+    claim (BigInt.magnitude("1000000000000000000000000000000") == "1000000000000000000000000000000"
+    ) as magnitude_9
+
+    claim BigInt.sign("1000000000000000000000000000000") == 1 as sign_9
+    claim BigInt.is_even("1000000000000000000000000000000") as is_even_9
+    claim BigInt.digit_count("1000000000000000000000000000000") == 31 as digit_count_9
+
+    claim (BigInt.negate("-999999999999999999999999999999") == "999999999999999999999999999999"
+    ) as negate_10
+
+    claim (BigInt.magnitude("-999999999999999999999999999999") == "999999999999999999999999999999"
+    ) as magnitude_10
+
+    claim BigInt.sign("-999999999999999999999999999999") == -1 as sign_10
+    claim lacking BigInt.is_even("-999999999999999999999999999999") as is_even_10
+    claim BigInt.digit_count("-999999999999999999999999999999") == 30 as digit_count_10
+    claim BigInt.negate("18446744073709551616") == "-18446744073709551616" as negate_11
+    claim BigInt.magnitude("18446744073709551616") == "18446744073709551616" as magnitude_11
+    claim BigInt.sign("18446744073709551616") == 1 as sign_11
+    claim BigInt.is_even("18446744073709551616") as is_even_11
+    claim BigInt.digit_count("18446744073709551616") == 20 as digit_count_11
+    claim BigInt.negate("-18446744073709551616") == "18446744073709551616" as negate_12
+    claim BigInt.magnitude("-18446744073709551616") == "18446744073709551616" as magnitude_12
+    claim BigInt.sign("-18446744073709551616") == -1 as sign_12
+    claim BigInt.is_even("-18446744073709551616") as is_even_12
+    claim BigInt.digit_count("-18446744073709551616") == 20 as digit_count_12
+
+    claim (BigInt.negate("1267650600228229401496703205376") == "-1267650600228229401496703205376"
+    ) as negate_13
+
+    claim (BigInt.magnitude("1267650600228229401496703205376") == "1267650600228229401496703205376"
+    ) as magnitude_13
+
+    claim BigInt.sign("1267650600228229401496703205376") == 1 as sign_13
+    claim BigInt.is_even("1267650600228229401496703205376") as is_even_13
+    claim BigInt.digit_count("1267650600228229401496703205376") == 31 as digit_count_13
+    claim BigInt.negate("147808829414345923316083210206383297601") == "-147808829414345923316083210206383297601" as negate_14
+    claim BigInt.magnitude("147808829414345923316083210206383297601") == "147808829414345923316083210206383297601" as magnitude_14
+    claim BigInt.sign("147808829414345923316083210206383297601") == 1 as sign_14
+    claim lacking BigInt.is_even("147808829414345923316083210206383297601") as is_even_14
+    claim BigInt.digit_count("147808829414345923316083210206383297601") == 39 as digit_count_14
+    claim BigInt.to_whole("0") == 0 as to_whole_0
+    claim BigInt.from_whole(0) == "0" as from_whole_0
+    claim BigInt.to_whole("5") == 5 as to_whole_1
+    claim BigInt.from_whole(5) == "5" as from_whole_1
+    claim BigInt.to_whole("-5") == -5 as to_whole_2
+    claim BigInt.from_whole(-5) == "-5" as from_whole_2
+    claim BigInt.to_whole("9223372036854775807") == 9223372036854775807 as to_whole_3
+    claim BigInt.from_whole(9223372036854775807) == "9223372036854775807" as from_whole_3
+    claim BigInt.to_whole("-9223372036854775808") == -9223372036854775808 as to_whole_4
+    claim BigInt.from_whole(-9223372036854775808) == "-9223372036854775808" as from_whole_4
+    claim BigInt.add("0007", "+5") == "12" as leading_zeros_and_a_plus_are_read
+    claim BigInt.add("-0", "0") == "0" as minus_zero_is_zero
+    claim BigInt.is_number("-12") as is_number_x12
+    claim BigInt.is_number("+7") as is_number_x7
+    claim BigInt.is_number("0") as is_number_0
+    claim lacking BigInt.is_number("") as is_number_empty
+    claim lacking BigInt.is_number("1x") as is_number_1x
+    claim lacking BigInt.is_number("--1") as is_number_xx1
+    claim lacking BigInt.is_number("1.5") as is_number_1x5
+
+test "what cannot be computed is a named failure":
+    attempt:
+        broken = BigInt.add("12a", "1")
+        claim no as text_that_is_not_a_number_fails
+    on failure as why:
+        claim why == "BigIntBadText" as text_that_is_not_a_number_is_named
+
+    attempt:
+        broken = BigInt.add("", "1")
+        claim no as no_digits_fails
+    on failure as why:
+        claim why == "BigIntBadText" as no_digits_is_named
+
+    attempt:
+        broken = BigInt.add("1.5", "1")
+        claim no as a_fraction_fails
+    on failure as why:
+        claim why == "BigIntBadText" as a_fraction_is_named
+
+    attempt:
+        broken = BigInt.divide_with_rest("5", "0")
+        claim no as division_by_zero_fails
+    on failure as why:
+        claim why == "BigIntDivideByZero" as division_by_zero_is_named
+
+    attempt:
+        broken = BigInt.divide_with_rest("5", "-0")
+        claim no as division_by_minus_zero_fails
+    on failure as why:
+        claim why == "BigIntDivideByZero" as division_by_minus_zero_is_named
+
+    attempt:
+        broken = BigInt.power("2", -1)
+        claim no as a_negative_exponent_fails
+    on failure as why:
+        claim why == "BigIntBadValue" as a_negative_exponent_is_named
+
+    attempt:
+        broken = BigInt.power("10", 100000)
+        claim no as a_power_too_big_fails
+    on failure as why:
+        claim why == "BigIntTooBig" as a_power_too_big_is_named
+
+    attempt:
+        broken = BigInt.power_mod("2", "3", "0")
+        claim no as a_modulus_of_none_fails
+    on failure as why:
+        claim why == "BigIntBadValue" as a_modulus_of_none_is_named
+
+    attempt:
+        broken = BigInt.power_mod("2", "-3", "5")
+        claim no as a_negative_exponent_in_a_power_mod_fails
+    on failure as why:
+        claim why == "BigIntBadValue" as a_negative_exponent_in_a_power_mod_is_named
+
+    attempt:
+        broken = BigInt.square_root("-4")
+        claim no as the_root_of_a_negative_fails
+    on failure as why:
+        claim why == "BigIntBadValue" as the_root_of_a_negative_is_named
+
+    attempt:
+        broken = BigInt.factorial(-1)
+        claim no as a_negative_factorial_fails
+    on failure as why:
+        claim why == "BigIntBadValue" as a_negative_factorial_is_named
+
+    attempt:
+        broken = BigInt.factorial(20001)
+        claim no as a_factorial_too_big_fails
+    on failure as why:
+        claim why == "BigIntTooBig" as a_factorial_too_big_is_named
+
+    attempt:
+        broken = BigInt.to_whole("9223372036854775808")
+        claim no as a_number_over_the_largest_whole_fails
+    on failure as why:
+        claim why == "BigIntOverflow" as a_number_over_the_largest_whole_is_named
+
+    attempt:
+        broken = BigInt.to_whole("-9223372036854775809")
+        claim no as a_number_under_the_smallest_whole_fails
+    on failure as why:
+        claim why == "BigIntOverflow" as a_number_under_the_smallest_whole_is_named

@@ -1,0 +1,306 @@
+## Purpose:
+##     Tests, written in BCC, for the effects of the standard library: which
+##     authorities (storage.read, storage.write, clock.read, process.read) each
+##     library job gives the program that calls it, as `bcc audit`, `bcc
+##     explain`, and `bcc why` show them and as the rule "a job with effects is
+##     called with `call`, never inside an expression" enforces them. A library
+##     job written in BCC has the effects of what it calls; one built directly
+##     on a Windows.* intrinsic is declared in Effects.declared. Both kinds are
+##     checked here against the authorities each library's header documents, so
+##     an effect cannot be lost by editing a library or by trimming the table,
+##     and a pure library cannot quietly gain one.
+##     It also holds that a public GUI job is gui.use and takes nothing from
+##     what it calls, while a helper keeps what it computes.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\effects.bcc
+##     build\effects-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file, from the BCC folder, where the runtime folder is. It prepares the
+##     real runtime and libraries with Driver.prepared_for
+##     (compiler/driver.bcc), checks a probe program with Pipeline.inspect and
+##     Pipeline.check (compiler/pipeline.bcc), and asks Warden.gives
+##     (compiler/warden.bcc) what `bcc explain` would say about a call. It is a
+##     raw-mode test because the compiler it imports is.
+##
+## Settings / parameters:
+##     The probe is a library named Probe with one job per library job under
+##     test, named LIBRARY_job, each calling it once. The expected authorities
+##     are written out below, next to the job, not derived from the library.
+##     There is one test block, because preparing the real runtime is the
+##     expensive part and BCC does not free memory; each check is named for the
+##     one thing it asserts, so a failure still says which.
+##
+## Edge cases:
+##     Files.holds is declared storage.read although it only reads this
+##     program's own record of leases: a lease question is a question about the
+##     folder, and the declaration keeps it visible in an audit. Clock.now,
+##     Command.arguments, and the Encryption jobs that make random numbers are
+##     built on intrinsics and are declared, because the internal jobs in
+##     between carry authorities a program author should not see (memory.write,
+##     windows.call); the probes fail if a declaration is removed and one of
+##     those leaks out; the pure libraries (Paths, Strings, and the eight that
+##     do what Python's modules do, Sets to Regex) must give none, which is what
+##     lets them be used inside expressions.
+##
+## Known limitations:
+##     Probes every job that Effects.declared gives a library (Clock, Command,
+##     Encryption, Files) and one pure job of each pure library. The GUI toolkit
+##     is not probed: compiling its eight files into a probe would add the whole
+##     toolkit to a test that already prepares the runtime, and BCC does not
+##     free memory. The 60 jobs the effects table names as the GUI's are checked
+##     to exist by tests/registry.bcc, and the toolkit's tests
+##     (tests/gui_model.bcc, gui_layout.bcc, gui_input.bcc, and gui_paint.bcc)
+##     exercise them.
+##
+## Examples:
+##     bcc.exe test tests\effects.bcc build\effects-tests.exe
+
+raw mode
+needs "../compiler/driver.bcc"
+needs "../compiler/effects.bcc"
+needs "../compiler/warden.bcc"
+
+library Probe:
+    job source():
+        # the probe program: every job calls one library job and returns what it
+        # gave back
+        give stitch([
+            "library Probe:",
+            "    job files_exists():",
+            "        call Files.exists(\"a\") as found",
+            "        give found",
+            "    job files_is_folder():",
+            "        call Files.is_folder(\"a\") as found",
+            "        give found",
+            "    job files_list():",
+            "        call Files.list(\"a\") as found",
+            "        give found",
+            "    job files_size():",
+            "        call Files.size(\"a\") as found",
+            "        give found",
+            "    job files_lease():",
+            "        call Files.lease(\"a\", 0) as found",
+            "        give found",
+            "    job files_release():",
+            "        call Files.release(\"a\") as found",
+            "        give found",
+            "    job files_holds():",
+            "        call Files.holds(\"a\") as found",
+            "        give found",
+            "    job log_write():",
+            "        call Log.write(\"a.txt\", \"info\", \"x\") as found",
+            "        give found",
+            "    job log_lines():",
+            "        call Log.lines(\"a.txt\") as found",
+            "        give found",
+            "    job clock_now():",
+            "        call Clock.now() as found",
+            "        give found",
+            "    job command_arguments():",
+            "        call Command.arguments() as found",
+            "        give found",
+            "    job command_environment():",
+            "        call Command.environment(\"BCC_TEST\") as found",
+            "        give found",
+            "    job encryption_random_hex():",
+            "        call Encryption.random_hex(16) as found",
+            "        give found",
+            "    job encryption_encrypt_with():",
+            "        call Encryption.encrypt_with(\"p\", \"w\", 1000) as found",
+            "        give found",
+            "    job encryption_encrypt():",
+            "        call Encryption.encrypt(\"p\", \"w\") as found",
+            "        give found",
+            "    job encryption_hash():",
+            "        give Encryption.hash(\"a\")",
+            "    job encryption_hmac():",
+            "        give Encryption.hmac(\"k\", \"m\")",
+            "    job encryption_decrypt():",
+            "        give Encryption.decrypt(\"t\", \"p\")",
+            "    job paths_name():",
+            "        give Paths.name(\"a/b\")",
+            "    job strings_chars():",
+            "        give Strings.chars(\"ab\")"
+        ], "\n") + "\n"
+
+    job checked():
+        sources = [Probe.source()]
+        call Driver.prepared_for(sources, "runtime") as runtime
+        give {"result": Pipeline.inspect(sources, runtime), "runtime": runtime}
+
+test "library effects are derived or declared, enforced, and visible to the inspection tools":
+    call Probe.checked() as probed
+    found = probed.result
+    runtime = probed.runtime
+    claim found.error == absent as the_probe_program_checks
+    effects = found.effects
+    claim effects["Probe.files_exists"] == ["storage.read"] as exists_reads_storage
+    claim effects["Probe.files_is_folder"] == ["storage.read"] as is_folder_reads_storage
+    claim effects["Probe.files_list"] == ["storage.read"] as list_reads_storage
+    claim effects["Probe.files_size"] == ["storage.read"] as size_reads_storage
+    claim effects["Probe.files_lease"] == ["storage.write"] as lease_writes_storage
+    claim effects["Probe.files_release"] == ["storage.write"] as release_writes_storage
+    claim effects["Probe.files_holds"] == ["storage.read"] as holds_is_visible_to_an_audit
+
+    claim (effects["Probe.log_write"] == ["clock.read", "storage.read", "storage.write"]
+    ) as log_write_reads_the_clock_and_the_file_and_writes_it
+
+    claim effects["Probe.log_lines"] == ["storage.read"] as log_lines_reads_storage
+    claim effects["Probe.clock_now"] == ["clock.read"] as now_reads_the_clock
+    claim effects["Probe.command_arguments"] == ["process.read"] as arguments_read_the_process
+
+    claim (effects["Probe.paths_name"] == []
+            also effects["Probe.strings_chars"] == []) as paths_and_strings_are_pure
+
+    claim (effects["Probe.command_environment"] == ["environment.read"]
+    ) as environment_variables_are_declared
+
+    randomness = []
+
+    walk name through ["random_hex", "encrypt_with", "encrypt"]:
+        provided effects["Probe.encryption_" + name] != ["random.read"]:
+            add name to randomness
+
+    claim randomness == [] as the_encryption_operations_that_draw_randomness_give_random_read
+
+    claim (effects["Probe.encryption_hash"] == []
+            also effects["Probe.encryption_hmac"] == []
+            also effects["Probe.encryption_decrypt"] == []) as and_the_rest_of_encryption_is_pure
+
+    claim (effects["Files.exists"] == ["storage.read"]
+            also effects["Log.write"] == ["clock.read", "storage.read", "storage.write"]
+    ) as the_library_operations_themselves_are_in_the_effects_map
+
+    declared = Effects.declared()
+    table = Effects.of_statements()
+
+    claim (lacking keeps_key(declared, "Files.exists")
+            also lacking keeps_key(declared, "Log.write")
+    ) as derived_operations_are_not_in_the_declared_table
+
+    claim (declared["Runtime.run_command_until"] == ["process.run"]
+            also declared["Runtime.start_command_with"] == ["process.run"]
+            also declared["Runtime.run_command"] == declared["Runtime.run_command_until"]
+    ) as the_process_jobs_that_end_or_feed_a_program_have_the_process_authority
+
+    claim Warden.gives({"line": 1, "what": "Log.write", "call": yes}, effects, table,
+            declared) == ["clock.read", "storage.read",
+            "storage.write"] as explain_sees_what_a_derived_library_operation_brings
+
+    claim Warden.gives({"line": 1, "what": "Files.exists", "call": yes}, effects, table,
+            declared) == ["storage.read"] as explain_sees_a_derived_one_with_one_authority
+
+    claim Warden.gives({"line": 1, "what": "Files.lease", "call": yes}, effects, table,
+            declared) == ["storage.write"] as explain_sees_a_declared_one
+
+    claim Warden.gives({"line": 1, "what": "Paths.name", "call": yes}, effects, table,
+            declared) == [] as explain_sees_nothing_from_a_pure_one
+
+    refused = Pipeline.check(["job start():\n    give Files.exists(\"a\")\n"], runtime)
+    claim refused.error == "line 2: Files.exists has effects (storage.read); use `call Files.exists(...) as NAME` so the effect stays visible" as a_derived_effect_is_enforced
+    logged = Pipeline.check(["job start():\n    give Log.lines(\"a\")\n"], runtime)
+    claim logged.error == "line 2: Log.lines has effects (storage.read); use `call Log.lines(...) as NAME` so the effect stays visible" as another_derived_effect_is_enforced
+
+    claim Pipeline.check(["job start():\n    give Paths.name(\"a/b\") + Strings.flip_case(\"A b\")\n"],
+            runtime).ok as pure_libraries_are_allowed_in_expressions
+
+    claim Pipeline.check(["job start():\n    call Files.exists(\"a\") as found\n    give found\n"],
+            runtime).ok as and_the_call_form_is_allowed
+
+test "a call report names its target in any of its three forms":
+    claim Effects.edge_target("Shop.keep") == "Shop.keep" as a_plain_target
+    claim Effects.edge_target("statement:Shop.keep") == "Shop.keep" as a_call_statement
+
+    claim (Effects.edge_target("expression:Shop.keep:12") == "Shop.keep"
+    ) as a_call_inside_an_expression
+
+test "what calling an operation brings comes from the table, the public GUI operations, or the computed effects":
+    declared = Effects.declared()
+    claim Effects.of_call({}, "Files.lease", declared) == ["storage.write"] as a_declared_operation
+
+    claim (Effects.of_call({}, "Runtime.allocate", declared) == []
+    ) as a_runtime_primitive_brings_nothing_of_its_own
+
+    claim (Effects.of_call({}, "Runtime.read_file", declared) == ["storage.read"]
+    ) as unless_it_reaches_the_machine
+
+    claim (Effects.of_call({}, "GUI.window", declared) == ["gui.use"]
+            also Effects.of_call({}, "GUI.get", declared) == []
+    ) as only_the_public_gui_operations_have_gui_use
+
+    pasting = Effects.of_call({}, "GUI.clipboard_get", declared)
+    copying = Effects.of_call({}, "GUI.clipboard_set", declared)
+
+    claim (pasting == ["gui.use", "clipboard.read"]
+            also copying == ["gui.use", "clipboard.write"]
+    ) as the_clipboard_is_an_authority_of_its_own
+
+    claim Effects.of_call({"Shop.keep": ["storage.write"]}, "Shop.keep",
+            declared) == ["storage.write"] as a_computed_effect
+
+    claim (Effects.of_call({}, "Shop.unknown", declared) == []
+    ) as and_an_unknown_operation_brings_nothing
+
+test "effects are inherited through calls, through cycles, and not from the runtime's internals":
+    reports = {
+        "Shop.start": {"effects": [], "calls": ["Shop.keep", "statement:Shop.keep"]},
+        "Shop.keep": {"effects": ["storage.write"], "calls": []},
+        "Loop.a": {"effects": [], "calls": ["Loop.b"]},
+        "Loop.b": {"effects": ["console.write"], "calls": ["Loop.a"]},
+        "Runtime.allocate": {"effects": ["memory.write"], "calls": []},
+        "Runtime.read_file": {"effects": [], "calls": []},
+        "Shop.reads": {"effects": [], "calls": ["expression:Runtime.read_file:3"]}
+    }
+
+    closure = Effects.closure(reports, {})
+
+    claim (closure["Shop.start"] == ["storage.write"]
+            also closure["Shop.keep"] == ["storage.write"]
+    ) as a_caller_inherits_what_its_callee_does
+
+    claim (closure["Loop.a"] == ["console.write"]
+            also closure["Loop.b"] == ["console.write"]) as a_cycle_shares_its_effects
+
+    claim closure["Runtime.allocate"] == [] as a_runtime_primitive_hides_its_internal_effects
+    claim closure["Shop.reads"] == ["storage.read"] as but_one_that_reaches_the_machine_is_declared
+
+test "a public GUI job is gui.use and nothing else, whatever its helpers do inside":
+    reports = {
+        "GUI.run": {"effects": [], "calls": ["GUI.load_script", "statement:GUI.load_script"]},
+        "GUI.load_script": {"effects": ["storage.read"], "calls": []},
+        "GUI.state": {"effects": [], "calls": ["GUI.load_script"]},
+        "GUIHost.attach": {"effects": [], "calls": ["GUI.load_script"]},
+        "Shop.start": {"effects": [], "calls": ["GUI.run"]}
+    }
+
+    closure = Effects.closure(reports, {})
+
+    claim (closure["GUI.run"] == ["gui.use"]
+            also closure["Shop.start"] == ["gui.use"]
+    ) as a_public_job_hands_nothing_back_of_what_its_helpers_read
+
+    claim (closure["GUI.load_script"] == ["storage.read"]
+            also closure["GUIHost.attach"] == ["storage.read"]
+            also closure["GUI.state"] == ["storage.read"]
+    ) as while_a_helper_and_a_question_that_is_not_a_public_job_keep_what_they_compute
+
+test "an effect is refused inside an expression, and only there":
+    declared = Effects.declared()
+    effects = {"Shop.keep": ["storage.write"], "Shop.pure": []}
+    inside = {"Shop.start": {"effects": [], "calls": ["Shop.keep", "expression:Shop.keep:7"]}}
+
+    claim Effects.purity(inside, effects,
+            declared) == "line 7: Shop.keep has effects (storage.write); use `call Shop.keep(...) as NAME` so the effect stays visible" as an_effect_in_an_expression_is_refused_with_its_line
+
+    stated = {"Shop.start": {"effects": [], "calls": ["Shop.keep", "statement:Shop.keep"]}}
+
+    claim (Effects.purity(stated, effects, declared) == absent
+    ) as the_same_call_as_a_statement_is_allowed
+
+    pure = {"Shop.start": {"effects": [], "calls": ["Shop.pure", "expression:Shop.pure:7"]}}
+
+    claim (Effects.purity(pure, effects, declared) == absent
+    ) as a_pure_operation_is_allowed_in_an_expression
+
+    trusted = {"Runtime.helper": {"effects": [], "calls": ["Shop.keep", "expression:Shop.keep:2"]}}
+    claim Effects.purity(trusted, effects, declared) == absent as the_runtime_is_trusted

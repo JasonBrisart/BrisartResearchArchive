@@ -1,0 +1,45 @@
+## Purpose:
+##     A parity program for tools/verify.bcc (`bcc verify`) that opens a real
+##     window, shows a small form, closes the window by itself after a short
+##     timer, and prints what the toolkit reported. It needs no input, so it
+##     checks that a real window opens, runs its timer, and closes by itself.
+##
+## Communication / relationships:
+##     Compiled by bcc and run by `bcc verify`; its standard output must equal
+##     gui_window.expected. It uses the toolkit (GUI.window, GUI.timer,
+##     GUI.close, GUI.run) with no BCC_GUI setting, so the window is a real one.
+##     tests/gui_messages.bcc posts real input.
+##
+## Settings / parameters:
+##     The window closes 400 milliseconds after it opens (the toolkit's windowed
+##     clock is the real clock).
+##
+## Edge cases:
+##     A window briefly appears on screen when this runs on Windows. If the
+##     machine cannot create windows (no desktop), the program fails with
+##     GUIUnsupported and so does the verify step.
+##
+## Known limitations:
+##     Does not check what the window looks like; tests/gui_messages.bcc
+##     compares the final pictures.
+##
+## Examples:
+##     bcc.exe tests\programs\gui_window.bcc build\gui_window.exe
+
+job start():
+    call GUI.window({"id": "main", "title": "BCC window test", "width": 320,
+            "height": 160}) as window
+
+    call GUI.label(window, {"id": "hello", "text": "Closing by itself"}) as hello
+    call GUI.button(window, {"id": "ok", "text": "OK"}) as ok
+    call GUI.timer(400, "App.close", no) as timer
+    show "opened"
+    call GUI.run(window) as event
+    show event.type + " " + to_phrase(event.operation)
+    call GUI.close(window) as closed
+    show "closing " + closed
+    call GUI.run(window) as closing_event
+    show closing_event.type + " " + to_phrase(closing_event.widget)
+    call GUI.run(window) as again
+    show again.type
+    give success

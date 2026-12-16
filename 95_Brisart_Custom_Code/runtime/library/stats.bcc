@@ -1,0 +1,274 @@
+## Purpose:
+##     Statistics for a Series of numbers, written in BCC: the mean, the median
+##     (middle, low, and high), the mode, the spread, the variance and the
+##     standard deviation of a sample or of a whole population, any percentile
+##     and the quantiles that cut a Series into equal parts, the covariance and
+##     the correlation of two Series, and the weighted, the geometric, and the
+##     harmonic mean. It is what Python's statistics module is for, and because
+##     BCC's numbers are Exact, the results are decimals of 18 digits and not
+##     floating point: the mean of 0.1, 0.2, and 0.3 is exactly 0.2.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Stats job, together with the
+##     Maths library (for square roots, logarithms, and exponentials). Pure: no
+##     job here has an effect, so each can be used inside an expression, and
+##     none changes what it is given. It uses the helpers average, in_order,
+##     without_repeats, tally_of, measure, greatest, greatest_in, and least_in.
+##     User programs may not define a library named Stats. tests/stats.bcc
+##     checks every job against the results of Python's statistics module,
+##     worked out exactly with fractions.
+##
+## Settings / parameters:
+##     Every job takes a Series of Whole or Exact numbers (a mode takes any
+##     values that compare equal). Stats.mean(values), Stats.median(values),
+##     Stats.median_low(values), Stats.median_high(values), Stats.mode(values)
+##     (the value that occurs most, the first of them in the Series when several
+##     do), Stats.modes(values) (all of them, in the order first seen),
+##     Stats.spread(values) (the greatest minus the least),
+##     Stats.variance(values) and Stats.deviation(values) (of a sample: divided
+##     by one less than the count), Stats.population_variance(values) and
+##     Stats.population_deviation( values) (divided by the count),
+##     Stats.percentile(values, p) (p from 0 to 100, interpolating between
+##     neighbours as numpy does), Stats.quantiles( values, parts) (the parts - 1
+##     cut points, as statistics.quantiles with method="inclusive"),
+##     Stats.covariance(xs, ys), Stats.correlation(xs, ys) (Pearson's),
+##     Stats.weighted_average(values, weights), Stats.geometric_mean(values),
+##     and Stats.harmonic_mean(values).
+##
+## Edge cases:
+##     The failures are named: StatsNoValues (no values), StatsTooFew (a
+##     variance, deviation, covariance, or correlation of fewer than two),
+##     StatsBadValue (a negative number for a geometric or harmonic mean, two
+##     Series of different lengths, weights that add up to 0, a Series with no
+##     variation for a correlation), and StatsBadPart (a percentile outside 0 to
+##     100, or fewer than one part). The median of an even count is the mean of
+##     the two in the middle, so a Series of Wholes can have a median that is an
+##     Exact. Stats.harmonic_mean of a Series with a 0 in it is 0.
+##
+## Known limitations:
+##     Every result is an Exact of about 18 digits, so a value is good to about
+##     15 significant digits and the last digits of a variance of values that
+##     are many orders of magnitude apart can differ from the exact value. The
+##     geometric mean goes through a logarithm and an exponential and is good to
+##     about 15 digits. Sorting takes time in proportion to n log n.
+##
+## Examples:
+##     Stats.median([3, 1, 4, 2])                -> 2.5
+##     Stats.mode(["a", "b", "b", "a"])          -> "a"
+##     Stats.variance([2, 4, 4, 4, 5, 5, 7, 9])  -> 4.571428571428571429
+##     Stats.population_deviation([2, 4, 4, 4, 5, 5, 7, 9])   -> 2.0
+##     Stats.percentile([1, 2, 3, 4], 50)        -> 2.5
+
+raw mode
+
+library Stats:
+    job needs_values(values: Series):
+        provided measure(values) == 0:
+            fail StatsNoValues
+
+        give values
+
+    job mean(values: Series):
+        call Stats.needs_values(values) as checked
+        give average(values)
+
+    job median(values: Series):
+        call Stats.needs_values(values) as checked
+        ordered = in_order(values)
+        size = measure(ordered)
+        middle = quotient(size, 2)
+
+        provided size % 2 == 1:
+            give ordered[middle]
+
+        give (ordered[middle - 1] + ordered[middle]) / 2
+
+    job median_low(values: Series):
+        call Stats.needs_values(values) as checked
+        ordered = in_order(values)
+        give ordered[quotient(measure(ordered) - 1, 2)]
+
+    job median_high(values: Series):
+        call Stats.needs_values(values) as checked
+        ordered = in_order(values)
+        give ordered[quotient(measure(ordered), 2)]
+
+    job mode(values: Series):
+        call Stats.needs_values(values) as checked
+        best = absent
+        best_count = 0
+
+        walk value through without_repeats(values):
+            seen = tally_of(values, value)
+
+            provided seen > best_count:
+                best = value
+                best_count = seen
+
+        give best
+
+    job modes(values: Series):
+        call Stats.needs_values(values) as checked
+        best_count = 0
+
+        walk value through without_repeats(values):
+            best_count = greatest(best_count, tally_of(values, value))
+
+        found = []
+
+        walk value through without_repeats(values):
+            provided tally_of(values, value) == best_count:
+                add value to found
+
+        give found
+
+    job spread(values: Series):
+        call Stats.needs_values(values) as checked
+        give greatest_in(values) - least_in(values)
+
+    job squares_about(values: Series, centre):
+        total = 0
+
+        walk value through values:
+            gap = value - centre
+            total = total + gap * gap
+
+        give total
+
+    job variance(values: Series):
+        provided measure(values) < 2:
+            fail StatsTooFew
+
+        give Stats.squares_about(values, average(values)) / (measure(values) - 1)
+
+    job population_variance(values: Series):
+        call Stats.needs_values(values) as checked
+        give Stats.squares_about(values, average(values)) / measure(values)
+
+    job deviation(values: Series):
+        give Maths.square_root(Stats.variance(values))
+
+    job population_deviation(values: Series):
+        give Maths.square_root(Stats.population_variance(values))
+
+    job percentile(values: Series, p):
+        call Stats.needs_values(values) as checked
+
+        provided p < 0 alternatively p > 100:
+            fail StatsBadPart
+
+        ordered = in_order(values)
+        last = measure(ordered) - 1
+        rank = last * p / 100
+        low = Maths.floor(rank)
+
+        provided low >= last:
+            give ordered[last]
+
+        give ordered[low] + (ordered[low + 1] - ordered[low]) * (rank - low)
+
+    job quantiles(values: Series, parts: Whole):
+        call Stats.needs_values(values) as checked
+
+        provided parts < 1:
+            fail StatsBadPart
+
+        ordered = in_order(values)
+        span = measure(ordered) - 1
+        found = []
+
+        walk cut through counting(1, parts):
+            cursor = quotient(cut * span, parts)
+            rest = cut * span - cursor * parts
+
+            provided rest == 0:
+                add ordered[cursor] to found
+            otherwise:
+                add (ordered[cursor] * (parts - rest) + ordered[cursor + 1] * rest) / parts to found
+
+        give found
+
+    job covariance(xs: Series, ys: Series):
+        provided measure(xs) != measure(ys):
+            fail StatsBadValue
+
+        provided measure(xs) < 2:
+            fail StatsTooFew
+
+        mean_x = average(xs)
+        mean_y = average(ys)
+        total = 0
+
+        walk cursor through counting(0, measure(xs)):
+            total = total + (xs[cursor] - mean_x) * (ys[cursor] - mean_y)
+
+        give total / (measure(xs) - 1)
+
+    job correlation(xs: Series, ys: Series):
+        provided measure(xs) != measure(ys):
+            fail StatsBadValue
+
+        provided measure(xs) < 2:
+            fail StatsTooFew
+
+        mean_x = average(xs)
+        mean_y = average(ys)
+        cross = 0
+        about_x = 0
+        about_y = 0
+
+        walk cursor through counting(0, measure(xs)):
+            gap_x = xs[cursor] - mean_x
+            gap_y = ys[cursor] - mean_y
+            cross = cross + gap_x * gap_y
+            about_x = about_x + gap_x * gap_x
+            about_y = about_y + gap_y * gap_y
+
+        provided about_x == 0 alternatively about_y == 0:
+            fail StatsBadValue
+
+        give cross / Maths.square_root(about_x * about_y)
+
+    job weighted_average(values: Series, weights: Series):
+        provided measure(values) != measure(weights):
+            fail StatsBadValue
+
+        call Stats.needs_values(values) as checked
+        total = 0
+        weight_total = 0
+
+        walk cursor through counting(0, measure(values)):
+            total = total + values[cursor] * weights[cursor]
+            weight_total = weight_total + weights[cursor]
+
+        provided weight_total == 0:
+            fail StatsBadValue
+
+        give total / weight_total
+
+    job geometric_mean(values: Series):
+        call Stats.needs_values(values) as checked
+        total = 0.0
+
+        walk value through values:
+            provided value <= 0:
+                fail StatsBadValue
+
+            total = total + Maths.natural_log(value)
+
+        give Maths.exponential(total / measure(values))
+
+    job harmonic_mean(values: Series):
+        call Stats.needs_values(values) as checked
+        total = 0.0
+
+        walk value through values:
+            provided value < 0:
+                fail StatsBadValue
+
+            provided value == 0:
+                give 0
+
+            total = total + 1 / value
+
+        give measure(values) / total

@@ -1,0 +1,151 @@
+## Purpose:
+##     The one table of jobs the compiler implements inline, written in BCC: the
+##     26 jobs of Memory, Math, Console, and Process (reading and writing a word
+##     of memory, the integer and bit arithmetic the machine does in one step,
+##     writing to the standard handles, leaving the process, recovering, and
+##     reading the handler of the innermost `attempt`) and every Windows.*
+##     function. For each it gives how many arguments it takes, whether it
+##     yields a value, the effect it has (absent when pure), and the result type
+##     when that is not Whole. It is data with a lookup, not logic: what an
+##     intrinsic does is the code generator's, and when one may be used is the
+##     checker's.
+##
+## Communication / relationships:
+##     compiler/checker.bcc asks Intrinsics.find for every call to decide
+##     whether it is an intrinsic (which only raw-mode code may use, and some
+##     only as statements) and to type it;
+##     compiler/codegen.bcc asks it to emit the instruction; tools/inspect.bcc
+##     asks it for an intrinsic's effect when it explains where an authority
+##     comes from; tools/reference.bcc lists Intrinsics.table() in `bcc
+##     reference`. The Windows.* entries are built from the rows of
+##     WinApi.functions() (compiler/winapi.bcc), the list compiler/pe.bcc also
+##     imports from, so a Windows function is added in one place. This file uses
+##     compiler/winapi.bcc and nothing else.
+##
+## Settings / parameters:
+##     Intrinsics.find(target) -> Card or absent, for a full name such as
+##     "Memory.read" or "Windows.create_file". A record has "arguments" (Whole),
+##     "value" (Truth), "effect" (Phrase or absent), and, for the two that view
+##     a word as a value, "result" ("Phrase" or "Mixed"); a Windows.* record
+##     also has "kernel" (the imported function), "width" (the result's size in
+##     bits, 0 for the full 64), and, for the one that yields a function's
+##     address instead of calling it, "address". Intrinsics.table() -> Card:
+##     every intrinsic by full name. Intrinsics.core() is the 26 that are not
+##     Windows calls, Intrinsics.windows_entry(name) one Windows.* intrinsic by
+##     its name after Windows., and Intrinsics.windows_from_row(row) the record
+##     of one WinApi row. The effects here are memory.write, console.write,
+##     process.exit, and (for every Windows.* function) windows.call.
+##
+## Edge cases:
+##     A name that is not an intrinsic is absent, including an unknown Windows.*
+##     name. A lookup builds only what it needs: a Windows.* target scans the
+##     WinApi rows for one row and builds nothing else, and any other target
+##     builds the core table.
+##     Memory.state is the address of the runtime's global words, and
+##     Memory.text and Memory.any view a raw word as a Phrase or an Mixed value,
+##     so runtime code can use the high-level language on runtime values.
+##
+## Known limitations:
+##     Every lookup of a name that is not a Windows.* function rebuilds the core
+##     table, a record of 26 entries, as the checker always has; BCC never frees
+##     memory, and a library in raw mode could keep the table in a runtime
+##     global word (Runtime.global_get) instead, which was not done because
+##     nothing measured says the cost matters. The effect of a Windows.* call is
+##     the single authority windows.call, because the function itself carries no
+##     meaning (CreateFileA serves a read and a write alike); the authority a
+##     library job has is declared in compiler/effects.bcc.
+##
+## Examples:
+##     Intrinsics.find("Memory.read").arguments                    -> 1
+##     Intrinsics.find("Memory.text").result                       -> "Phrase"
+##     Intrinsics.find("Windows.create_file").kernel               -> "CreateFileA"
+##     Intrinsics.find("Shop.total")                               -> absent
+
+needs "winapi.bcc"
+
+library Intrinsics:
+    job core():
+        # the intrinsics that are not Windows calls: name -> arguments, whether
+        # it yields a value, the effect it has (absent when pure), and the
+        # result type when it is not Whole.
+        # Memory.state is the address of the runtime's global words. Memory.text
+        # and Memory.any view a raw word as a Phrase or a Mixed value, so
+        # runtime code can use the high-level language on runtime values.
+        # Windows.* calls are the rows of WinApi.functions
+        # (compiler/winapi.bcc).
+        table = {
+            "Memory.heap": {"arguments": 0, "value": yes, "effect": absent},
+            "Memory.scratch": {"arguments": 0, "value": yes, "effect": absent},
+            "Memory.address": {"arguments": 1, "value": yes, "effect": absent},
+            "Memory.read": {"arguments": 1, "value": yes, "effect": absent},
+            "Memory.read_byte": {"arguments": 1, "value": yes, "effect": absent},
+            "Memory.write": {"arguments": 2, "value": no, "effect": "memory.write"},
+            "Memory.write_byte": {"arguments": 2, "value": no, "effect": "memory.write"},
+            "Memory.read32": {"arguments": 1, "value": yes, "effect": absent},
+            "Memory.write32": {"arguments": 2, "value": no, "effect": "memory.write"},
+            "Math.quotient": {"arguments": 2, "value": yes, "effect": absent},
+            "Math.remainder": {"arguments": 2, "value": yes, "effect": absent},
+            "Math.bit_and": {"arguments": 2, "value": yes, "effect": absent},
+            "Math.bit_or": {"arguments": 2, "value": yes, "effect": absent},
+            "Math.bit_xor": {"arguments": 2, "value": yes, "effect": absent},
+            "Math.shift_left": {"arguments": 2, "value": yes, "effect": absent},
+            "Math.shift_right": {"arguments": 2, "value": yes, "effect": absent},
+            "Console.text": {"arguments": 1, "value": no, "effect": "console.write"},
+            "Console.error_text": {"arguments": 1, "value": no, "effect": "console.write"},
+            "Console.write": {"arguments": 2, "value": no, "effect": "console.write"},
+            "Console.error_write": {"arguments": 2, "value": no, "effect": "console.write"},
+            "Process.exit": {"arguments": 1, "value": no, "effect": "process.exit"},
+            "Process.handler": {"arguments": 0, "value": yes, "effect": absent},
+            "Process.recover": {"arguments": 1, "value": no, "effect": "process.exit"},
+            "Memory.text": {"arguments": 1, "value": yes, "effect": absent, "result": "Phrase"},
+            "Memory.any": {"arguments": 1, "value": yes, "effect": absent, "result": "Mixed"},
+            "Memory.state": {"arguments": 0, "value": yes, "effect": absent},
+        }
+
+        give table
+
+    job windows_from_row(row: Series):
+        # the intrinsic record of one Windows.* function, from its row in
+        # WinApi.functions() (compiler/winapi.bcc): how many arguments it takes,
+        # that it yields a value, the effect windows.call, the imported
+        # function, the width of the result in bits (0 = the full 64), and, when
+        # the intrinsic yields the function's address instead of calling it,
+        # "address"
+        entry = {"arguments": row[3], "value": yes, "effect": "windows.call", "kernel": row[1],
+                "width": row[4]}
+
+        provided measure(row) > 5:
+            entry = card_set(entry, "address", yes)
+
+        give entry
+
+    job windows_entry(name: Phrase):
+        # the intrinsic record of Windows.<name>, or absent. It scans the table
+        # for the one row, so a lookup builds nothing more.
+        walk row through WinApi.functions():
+            provided row[2] == name:
+                give Intrinsics.windows_from_row(row)
+
+        give absent
+
+    job table():
+        # the whole table, for the reference and the tests; the compiler itself
+        # uses Intrinsics.find, which builds only what one lookup needs
+        table = Intrinsics.core()
+
+        walk row through WinApi.functions():
+            provided row[2] != absent:
+                table = card_set(table, "Windows." + row[2], Intrinsics.windows_from_row(row))
+
+        give table
+
+    job find(target: Phrase):
+        provided begins_with(target, "Windows."):
+            give Intrinsics.windows_entry(excerpt(target, 8, measure(target)))
+
+        table = Intrinsics.core()
+
+        provided keeps_key(table, target):
+            give table[target]
+
+        give absent

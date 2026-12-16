@@ -1,0 +1,443 @@
+## Purpose:
+##     Tests, written in BCC, for the Strings library
+##     (runtime/library/strings.bcc): zero padding, the two case changes, the
+##     questions asked of a Phrase (digits, letters, spaces, case, identifier),
+##     partition, finding from a position and from the right, stripping a set of
+##     characters, removing a prefix or suffix, limited splits from either end,
+##     character-for-character translation, expanding tabs, turning a Phrase
+##     round, the number of a character and the character of a number, and
+##     thousands separators. The expected values are what an independent
+##     reference implementation gives for the same input, taken on 2026-11-28,
+##     except where the library is ASCII-only on purpose (the checks named
+##     ascii_only_* say so). The jobs were also compared with it on 3,000 random
+##     Phrases each.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\strings.bcc
+##     build\strings-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file. The library reads a character's bytes (Memory.address,
+##     Memory.read_byte) and builds one (Runtime.char_text), which a program may
+##     not do, so this is a raw-mode file.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     The empty Phrase, characters that are several bytes (the letter e with an
+##     acute accent, the euro sign, and a character outside the Basic
+##     Multilingual Plane), a separator that is not there, one that is at either
+##     end, a limit of 0 and one beyond the number of pieces, tabs after a line
+##     break, a sign before the zeros, and every named failure. BCC source text
+##     is ASCII only (the compiler refuses a literal that is not), so the tests
+##     build each multi-byte character from its UTF-8 bytes with
+##     Runtime.char_text (the Chars library at the top), which is also why this
+##     is a raw-mode file.
+##
+## Known limitations:
+##     Does not compare Unicode case rules with a reference (the library has
+##     none beyond ASCII).
+##
+## Examples:
+##     bcc.exe test tests\strings.bcc build\strings-tests.exe
+
+raw mode
+
+library Chars:
+    job e():
+        # the letter e with an acute accent, built from its two UTF-8 bytes: BCC
+        # source text is ASCII only, so a test cannot write it
+        give Runtime.char_text(195) + Runtime.char_text(169)
+
+    job e_upper():
+        give Runtime.char_text(195) + Runtime.char_text(137)
+
+    job a_grave():
+        give Runtime.char_text(195) + Runtime.char_text(128)
+
+    job euro():
+        give Runtime.char_text(226) + Runtime.char_text(130) + Runtime.char_text(172)
+
+test "padding with zeros, and capital letters":
+    claim (Strings.pad_zeros("42", 5) == "00042"
+            also Strings.pad_zeros("-42", 6) == "-00042"
+            also Strings.pad_zeros("+7", 4) == "+007") as zfill_with_and_without_a_sign
+
+    claim (Strings.pad_zeros("abc", 2) == "abc"
+            also Strings.pad_zeros("5", 1) == "5"
+            also Strings.pad_zeros("", 3) == "000"
+            also Strings.pad_zeros("-", 3) == "-00"
+    ) as zfill_when_already_long_enough_and_edge_cases
+
+    claim (Strings.initial_capital("hello WORLD") == "Hello world"
+            also Strings.initial_capital("") == ""
+            also Strings.initial_capital("a") == "A"
+            also Strings.initial_capital("1abc") == "1abc") as capitalize
+
+    claim (Strings.flip_case("Hello World") == "hELLO wORLD"
+            also Strings.flip_case("aBc1!") == "AbC1!"
+            also Strings.flip_case("") == "") as flip_case
+
+    claim (Strings.initial_capital(Chars.e() + "a") == Chars.e() + "a"
+            also Strings.flip_case(Chars.a_grave() + Chars.e_upper()) == Chars.a_grave() + Chars.e_upper()
+    ) as ascii_only_other_letters_are_left_alone
+
+test "what kind of characters a Phrase holds":
+    claim (Strings.is_digits("123")
+            also Strings.is_digits("0")
+            also lacking Strings.is_digits("")
+            also lacking Strings.is_digits("12a")) as is_digits
+
+    claim (Strings.is_letters("abc")
+            also Strings.is_letters("ABC")
+            also lacking Strings.is_letters("")
+            also lacking Strings.is_letters("ab1")) as is_letters
+
+    claim (Strings.is_letters_or_digits("abc123")
+            also Strings.is_letters_or_digits("12")
+            also lacking Strings.is_letters_or_digits("")
+            also lacking Strings.is_letters_or_digits("ab_c")) as is_letters_or_digits
+
+    claim (Strings.is_capitals("ABC")
+            also Strings.is_capitals("A1")
+            also lacking Strings.is_capitals("AbC")
+            also lacking Strings.is_capitals("123")
+            also lacking Strings.is_capitals("")) as is_capitals
+
+    claim (Strings.is_lowercase("abc")
+            also Strings.is_lowercase("a1")
+            also lacking Strings.is_lowercase("aBc")
+            also lacking Strings.is_lowercase("123")
+            also lacking Strings.is_lowercase("")) as is_lowercase
+
+    claim (Strings.is_blank(" ")
+            also Strings.is_blank(" \t\n")
+            also lacking Strings.is_blank("")
+            also lacking Strings.is_blank("a ")) as is_blank
+
+    claim (Strings.is_name("abc")
+            also Strings.is_name("_a1")
+            also lacking Strings.is_name("1a")
+            also lacking Strings.is_name("")
+            also lacking Strings.is_name("a-b")
+            also lacking Strings.is_name("a b")) as is_name
+
+    claim (lacking Strings.is_letters(Chars.e())
+            also lacking Strings.is_letters_or_digits(Chars.e() + "1")
+    ) as ascii_only_other_letters_are_not_letters
+
+test "partition, finding, and stripping":
+    claim (Strings.cut_first("key=value=more", "=") == ["key", "=", "value=more"]
+    ) as partition_at_the_first_separator
+
+    claim (Strings.cut_first("abc", "=") == ["abc", "", ""]
+            also Strings.cut_first("=a", "=") == ["", "=", "a"]
+            also Strings.cut_first("a=", "=") == ["a", "=", ""]
+    ) as partition_without_and_at_either_end
+
+    claim (Strings.cut_first("a::b::c", "::") == ["a", "::", "b::c"]
+    ) as partition_at_a_longer_separator
+
+    claim (Strings.cut_last("key=value=more", "=") == ["key=value", "=", "more"]
+            also Strings.cut_last("abc", "=") == ["", "", "abc"]
+    ) as rpartition_at_the_last_separator
+
+    claim (Strings.cut_last("a::b::c", "::") == ["a::b", "::", "c"]
+    ) as rpartition_at_a_longer_separator
+
+    claim (Strings.find("hello world", "o", 0) == 4
+            also Strings.find("hello world", "o", 5) == 7
+            also Strings.find("abc", "z", 0) == -1) as find_from_a_position
+
+    claim (Strings.find("hello", "", 5) == 5
+            also Strings.find("hello", "", 6) == -1
+            also Strings.find("aaa", "aa", 1) == 1) as find_an_empty_part_and_overlap
+
+    claim (Strings.find("h" + Chars.e() + "llo", "l", 0) == 2
+            also Strings.find("h" + Chars.e() + "llo", "l", 3) == 3
+    ) as positions_count_characters_not_bytes
+
+    claim (Strings.find_last("hello world", "o") == 7
+            also Strings.find_last("aaa", "aa") == 1
+            also Strings.find_last("abc", "z") == -1) as find_last
+
+    claim (Strings.find_last("abc", "") == 3
+            also Strings.find_last("", "a") == -1
+            also Strings.find_last("h" + Chars.e() + "llo", "l") == 3
+    ) as rfind_an_empty_part_an_empty_text_and_characters
+
+    claim (Strings.trim_chars("xxhixx", "x") == "hi"
+            also Strings.trim_chars_start("xxhixx", "x") == "hixx"
+            also Strings.trim_chars_end("xxhixx", "x") == "xxhi") as strip_one_character
+
+    claim (Strings.trim_chars("abcba", "ab") == "c"
+            also Strings.trim_chars("abc", "") == "abc"
+            also Strings.trim_chars("aaa", "a") == ""
+            also Strings.trim_chars("", "a") == "") as strip_a_set_nothing_everything_and_empty
+
+    claim (Strings.minus_start("test_file", "test_") == "file"
+            also Strings.minus_start("test_file", "x") == "test_file"
+            also Strings.minus_start("abc", "") == "abc"
+            also Strings.minus_start("abc", "abc") == "") as minus_start
+
+    claim (Strings.minus_end("file.txt", ".txt") == "file"
+            also Strings.minus_end("file.txt", "x") == "file.txt"
+            also Strings.minus_end("abc", "") == "abc"
+            also Strings.minus_end("abc", "abc") == "") as minus_end
+
+test "limited splits, translating, tabs, and turning a Phrase round":
+    claim (Strings.split_limit("a,b,c", ",", 1) == ["a", "b,c"]
+            also Strings.split_limit_end("a,b,c", ",", 1) == ["a,b", "c"]
+    ) as one_split_from_either_end
+
+    claim (Strings.split_limit("a,b,c,d", ",", 2) == ["a", "b", "c,d"]
+            also Strings.split_limit_end("a,b,c,d", ",", 2) == ["a,b", "c", "d"]) as two_splits
+
+    claim (Strings.split_limit("a,b,c", ",", 0) == ["a,b,c"]
+            also Strings.split_limit_end("a,b,c", ",", 0) == ["a,b,c"]
+    ) as a_limit_of_zero_does_not_split
+
+    claim (Strings.split_limit("a,b,c", ",", 5) == ["a", "b", "c"]
+            also Strings.split_limit("a,b,c", ",", -1) == ["a", "b", "c"]
+            also Strings.split_limit_end("a,b,c", ",", -1) == ["a", "b", "c"]
+    ) as a_large_or_negative_limit_splits_everywhere
+
+    claim (Strings.split_limit("abc", ",", 1) == ["abc"]
+            also Strings.split_limit("", ",", 1) == [""]) as no_separator_and_empty
+
+    claim (Strings.exchange_characters("hello", "el", "ip") == "hippo"
+            also Strings.exchange_characters("abc", "", "") == "abc"
+            also Strings.exchange_characters("h" + Chars.e() + "llo", Chars.e(), "e") == "hello"
+    ) as translate
+
+    claim (Strings.exchange_characters("aab", "aa", "xy") == "yyb"
+    ) as the_later_of_two_equal_characters_wins
+
+    claim (Strings.delete_characters("hello world", "lo") == "he wrd"
+            also Strings.delete_characters("abc", "") == "abc") as delete_characters
+
+    claim (Strings.tabs_to_spaces("a\tb", 4) == "a   b"
+            also Strings.tabs_to_spaces("ab\tc", 4) == "ab  c"
+            also Strings.tabs_to_spaces("\t", 8) == "        ") as tabs_to_spaces
+
+    claim (Strings.tabs_to_spaces("a\tb\tc", 3) == "a  b  c"
+            also Strings.tabs_to_spaces("a\nb\tc", 4) == "a\nb   c"
+    ) as expand_tabs_and_a_line_break_starts_a_new_column
+
+    claim (Strings.tabs_to_spaces("a\tb", 0) == "ab"
+            also Strings.tabs_to_spaces("a\tb", 1) == "a b") as a_size_of_zero_removes_tabs
+
+    claim (Strings.backwards("abc") == "cba"
+            also Strings.backwards("h" + Chars.e() + "llo") == "oll" + Chars.e() + "h"
+            also Strings.backwards("") == "") as reversed
+
+    claim (Strings.chars("h" + Chars.e() + "y") == ["h", Chars.e(), "y"]
+            also Strings.chars("") == []
+            also stitch(Strings.chars("abc"), "") == "abc") as chars
+
+test "the number of a character, and the character of a number":
+    claim (Strings.code("A") == 65
+            also Strings.code(Chars.e()) == 233
+            also Strings.code(Chars.euro()) == 8364
+            also Strings.code("\n") == 10) as code_for_one_two_and_three_byte_characters
+
+    claim (Strings.from_code(65) == "A"
+            also Strings.from_code(233) == Chars.e()
+            also Strings.from_code(8364) == Chars.euro()
+            also Strings.from_code(10) == "\n") as from_code
+
+    claim (Strings.from_code(Strings.code(Strings.from_code(128512))) == Strings.from_code(128512)
+            also Strings.code(Strings.from_code(128512)) == 128512
+    ) as a_character_outside_the_basic_plane_round_trips
+
+    claim (measure(Strings.from_code(128512)) == 1
+            also measure(Strings.from_code(233)) == 1) as and_each_is_one_character
+
+    attempt:
+        none = Strings.code("ab")
+        claim no as two_characters
+    on failure as why:
+        claim why == "StringsBadCharacter" as code_of_two_characters_is_named
+
+    attempt:
+        none = Strings.code("")
+        claim no as no_character
+    on failure as why:
+        claim why == "StringsBadCharacter" as code_of_nothing_is_named
+
+    attempt:
+        none = Strings.from_code(55296)
+        claim no as a_surrogate
+    on failure as why:
+        claim why == "StringsBadCode" as a_surrogate_is_named
+
+    attempt:
+        none = Strings.from_code(1114112)
+        claim no as too_large
+    on failure as why:
+        claim why == "StringsBadCode" as a_number_beyond_unicode_is_named
+
+    attempt:
+        none = Strings.from_code(-1)
+        claim no as negative_code
+    on failure as why:
+        claim why == "StringsBadCode" as a_negative_number_is_named
+
+test "thousands separators":
+    claim (Strings.with_commas(0) == "0"
+            also Strings.with_commas(999) == "999"
+            also Strings.with_commas(1000) == "1,000") as small_numbers
+
+    claim (Strings.with_commas(1234567) == "1,234,567"
+            also Strings.with_commas(123456789012) == "123,456,789,012") as large_numbers
+
+    claim (Strings.with_commas(-1234567) == "-1,234,567"
+            also Strings.with_commas(-5) == "-5") as negative_numbers
+
+    claim (Strings.with_commas(1234567.5) == "1,234,567.5"
+            also Strings.with_commas(-1234.25) == "-1,234.25") as the_fraction_is_left_alone
+
+test "how far apart two Phrases are, and the nearest of a list":
+    claim (Strings.distance("kitten", "sitting") == 3
+            also Strings.distance("flaw", "lawn") == 2
+            also Strings.distance("abc", "abc") == 0) as edits_are_counted
+
+    claim (Strings.distance("", "abc") == 3
+            also Strings.distance("abc", "") == 3
+            also Strings.distance("", "") == 0) as an_empty_Phrase_is_as_far_as_the_other_is_long
+
+    claim Strings.distance("A", "a") == 1 as case_counts
+
+    claim (Strings.closest("bulid", ["build", "test"]) == "build"
+            also Strings.closest("Pyhton", ["java", "python"]) == "python"
+            also Strings.closest("contrl", ["shift", "control", "alt"]) == "control"
+    ) as the_nearest_choice_is_offered_with_case_ignored
+
+    claim (Strings.closest("zzz", ["python"]) == ""
+            also Strings.closest("", ["a"]) == ""
+            also Strings.closest("  ", ["a"]) == ""
+            also Strings.closest("x", []) == ""
+    ) as and_nothing_when_none_is_near_or_nothing_was_written
+
+    claim (Strings.closest("ab", ["ac", "ab"]) == "ab"
+    ) as an_exact_choice_is_nearer_than_an_earlier_near_one
+
+    claim Strings.closest("bat", ["cat", "hat"]) == "cat" as of_two_equally_near_the_first_wins
+
+test "the named failures":
+    attempt:
+        none = Strings.cut_first("abc", "")
+        claim no as partition_empty_separator
+    on failure as why:
+        claim why == "StringsEmptySeparator" as partition_with_nothing_to_cut_at_is_named
+
+    attempt:
+        none = Strings.cut_last("abc", "")
+        claim no as rpartition_empty_separator
+    on failure as why:
+        claim why == "StringsEmptySeparator" as rpartition_with_nothing_to_cut_at_is_named
+
+    attempt:
+        none = Strings.split_limit("abc", "", 1)
+        claim no as split_empty_separator
+    on failure as why:
+        claim why == "StringsEmptySeparator" as split_max_with_nothing_to_cut_at_is_named
+
+    attempt:
+        none = Strings.split_limit_end("abc", "", 1)
+        claim no as rsplit_empty_separator
+    on failure as why:
+        claim why == "StringsEmptySeparator" as rsplit_max_with_nothing_to_cut_at_is_named
+
+    attempt:
+        none = Strings.find("abc", "a", -1)
+        claim no as negative_start
+    on failure as why:
+        claim why == "StringsBadIndex" as a_negative_start_is_named
+
+    attempt:
+        none = Strings.exchange_characters("abc", "ab", "x")
+        claim no as unequal_table
+    on failure as why:
+        claim why == "StringsBadTable" as a_table_of_unequal_lengths_is_named
+
+test "words, counting, centering, and the beginning or ending of a text, as str does them":
+    claim Strings.words_of("") == [] as words_of_0
+    claim Strings.words_of("abc") == ["abc"] as words_of_1
+    claim Strings.words_of("  a  b c ") == ["a", "b", "c"] as words_of_2
+    claim Strings.words_of("one\ttwo\nthree") == ["one", "two", "three"] as words_of_3
+    claim Strings.words_of("x") == ["x"] as words_of_4
+    claim Strings.count_of("hello world", "o") == 2 as count_of_0
+    claim Strings.count_of("hello world", "l") == 3 as count_of_1
+    claim Strings.count_of("hello world", "xyz") == 0 as count_of_2
+    claim Strings.count_of("hello", "") == 6 as count_of_3
+    claim Strings.count_of("aaaa", "aa") == 2 as count_of_4
+    claim Strings.count_of("", "a") == 0 as count_of_5
+    claim Strings.count_of("abcabc", "bc") == 2 as count_of_6
+    claim Strings.center("ab", 7, "*") == "***ab**" as center_0
+    claim Strings.center("ab", 6, "-") == "--ab--" as center_1
+    claim Strings.center("abc", 2, "*") == "abc" as center_2
+    claim Strings.center("a", 4, " ") == " a  " as center_3
+    claim Strings.center("", 3, ".") == "..." as center_4
+    claim Strings.center("x", 2, "#") == "x#" as center_5
+    claim Strings.begins_with_any("hello", ["he", "x"]) as begins_with_any_0
+    claim lacking Strings.finishes_with_any("hello", ["he", "x"]) as finishes_with_any_0
+    claim lacking Strings.begins_with_any("hello", []) as begins_with_any_1
+    claim lacking Strings.finishes_with_any("hello", []) as finishes_with_any_1
+    claim Strings.begins_with_any("hello", ["", "z"]) as begins_with_any_2
+    claim Strings.finishes_with_any("hello", ["", "z"]) as finishes_with_any_2
+    claim lacking Strings.begins_with_any("hello", ["lo", "llo"]) as begins_with_any_3
+    claim Strings.finishes_with_any("hello", ["lo", "llo"]) as finishes_with_any_3
+
+test "wrapping at a width, as textwrap does it":
+    claim Strings.wrap_at("the quick brown fox jumps over the lazy dog", 1) == ["the", "quick",
+            "brown", "fox", "jumps", "over", "the", "lazy", "dog"] as wrap_at_1
+
+    claim Strings.wrap_at("the quick brown fox jumps over the lazy dog", 10) == ["the quick",
+            "brown fox", "jumps over", "the lazy", "dog"] as wrap_at_10
+
+    claim Strings.wrap_at("the quick brown fox jumps over the lazy dog", 16) == ["the quick brown",
+            "fox jumps over", "the lazy dog"] as wrap_at_16
+
+    claim Strings.wrap_at("the quick brown fox jumps over the lazy dog",
+            25) == ["the quick brown fox jumps", "over the lazy dog"] as wrap_at_25
+
+    claim Strings.wrap_at("the quick brown fox jumps over the lazy dog",
+            100) == ["the quick brown fox jumps over the lazy dog"] as wrap_at_100
+
+    claim (Strings.wrap_at("  spaced   out\ntext ", 8) == ["spaced", "out text"]
+    ) as wrap_at_makes_a_run_of_white_space_one_space
+
+    claim Strings.wrap_at("", 5) == [] as wrap_at_nothing
+
+test "a number with fixed places, as format does it, rounding half to even":
+    claim Strings.fixed(2.675, 2) == "2.68" as fixed_0
+    claim Strings.fixed(2.665, 2) == "2.66" as fixed_1
+    claim Strings.fixed(3, 2) == "3.00" as fixed_2
+    claim Strings.fixed(3.14159, 3) == "3.142" as fixed_3
+    claim Strings.fixed(-1234.5, 0) == "-1234" as fixed_4
+    claim Strings.fixed(0.5, 0) == "0" as fixed_5
+    claim Strings.fixed(1.5, 0) == "2" as fixed_6
+    claim Strings.fixed(2.5, 0) == "2" as fixed_7
+    claim Strings.fixed(99.995, 2) == "100.00" as fixed_8
+    claim Strings.fixed(0.001, 4) == "0.0010" as fixed_9
+    claim Strings.fixed(12.5, 1) == "12.5" as fixed_10
+    claim Strings.fixed(-0.001, 2) == "0.00" as fixed_11
+
+test "a fill, a width, or places that cannot be used are named failures":
+    attempt:
+        broken = Strings.center("a", 5, "ab")
+        claim no as a_fill_of_two_characters_fails
+    on failure as why:
+        claim why == "StringsBadFill" as a_fill_of_two_characters_is_named
+
+    attempt:
+        broken = Strings.wrap_at("a", 0)
+        claim no as a_width_of_none_fails
+    on failure as why:
+        claim why == "StringsBadWidth" as a_width_of_none_is_named
+
+    attempt:
+        broken = Strings.fixed(1, -1)
+        claim no as places_under_none_fails
+    on failure as why:
+        claim why == "StringsBadPlaces" as places_under_none_is_named

@@ -1,0 +1,1184 @@
+## Purpose:
+##     The file-system side of the compiler's commands, written in BCC raw mode:
+##     reading the command line, reading and writing whole files, finding the
+##     modules a program uses, preparing the runtime, and building executables
+##     or test executables. cli.bcc (the commands) and tools/package.bcc (which
+##     needs a program's files) share it, so neither repeats file or build
+##     logic; tests/effects.bcc uses Driver.prepared_for for the runtime a probe
+##     program is checked against.
+##     It also holds the runtime to the record of it (Driver.check_runtime):
+##     every runtime file a program is compiled with must be the one sealed in
+##     seed/runtime.seal, and a runtime with no record, a file that changed, or
+##     one added after the seal is refused before anything is compiled with it;
+##     and it writes every executable with a line of the ledger that says what
+##     was written and from what (Driver.save_built).
+##
+## Communication / relationships:
+##     Uses compiler/pipeline.bcc for everything about compiling
+##     (Pipeline.needed, Pipeline.named_modules, Pipeline.resolve,
+##     Pipeline.prepare, Pipeline.build, Pipeline.inspect), the Command library
+##     (runtime/library/command.bcc) for the command line, and
+##     runtime/storage.bcc, runtime/process.bcc, and runtime/memory.bcc for
+##     files, processes, and memory, and the Paths library
+##     (runtime/library/paths.bcc) for the folders around the runtime. Reads the
+##     runtime sources from a folder: the one BCC_RUNTIME names, else the one
+##     Driver.runtime_folder finds. tools/package.bcc (bcc package install) asks
+##     Driver.code_place_refusal before it makes a program file at a path it was
+##     handed.
+##
+## Settings / parameters:
+##     Paths are used as written, with / or \ as separators.
+##     Driver.studio_place(files, compiler) -> {"files", "folder"}: where `bcc
+##     studio --detach FILE` (a double-click) starts Studio, the BCC folder for
+##     a file inside it. Driver.save(path, bytes) writes an executable and
+##     answers -1 instead of stopping when it cannot (Driver.write_built, which
+##     also records the build, stops), and Driver.runtime_files(modules, folder)
+##     is the paths and sources of the runtime a program is compiled with, so a
+##     tool that records a build can say which files went into it.
+##     Driver.compiled(path, folder, mode) -> {"error", "bytes", "paths"}: the
+##     executable's bytes as a Series of Wholes, or the error, and every file
+##     that was read (`bcc studio` records them), without stopping the process.
+##     The program is watched like every other (Driver.fronted, Warden.review),
+##     and nothing is built for one that is refused. Driver.fronted(path,
+##     folder, mode) -> {"error", "front", "paths", "sources"}: the program
+##     checked and watched, stopping before its code is made (Pipeline.back), so
+##     a caller can look at it first. It asks Warden.launch_refusal before it
+##     reads anything, so no program is read with tables that break their own
+##     rules, and an error is said at the file of the module it is in
+##     (Driver.refused_at). mode is "program", "test", or "trace".
+##     Driver.walk(path) reads a program and every module it reaches through
+##     `needs` once and returns both what is in it:
+##     Driver.module_paths(path) gives the paths (the files `bcc package` puts
+##     in a package) and Driver.modules(path) the sources (what the compiler
+##     compiles), so the two cannot disagree. Driver.runtime_folder() -> the
+##     folder the runtime sources are in: BCC_RUNTIME when it is set, else the
+##     first of Driver.runtime_candidates(program) that holds the runtime (a
+##     file named process.bcc), else `runtime`; the candidates are `runtime` in
+##     the current folder (the BCC folder, where bcc is usually run), `runtime`
+##     beside the executable, and `runtime` one folder above the executable's
+##     own (seed\bcc.exe in the BCC folder), so a bcc.exe run from any folder,
+##     such as a program's own, finds the runtime it was built from.
+##     Driver.tool_path(path) -> a file of the installation (tools/studio.bcc):
+##     `path` when it exists in the current folder, else the same path beside
+##     the runtime folder. Driver.home() -> the installation's root, the folder
+##     above the runtime folder ("." when the runtime is `runtime` of the
+##     current folder). Driver.scratch(purpose) -> build/PURPOSE-NNNNNNNN.exe, a
+##     path nothing exists at, for an executable that is built only to be run.
+##     Driver.rings(paths) -> the ring of each module path, from where its file
+##     is (Driver.placement_of, Rings.placement on the path read as a full path
+##     in the folder bcc runs in): BCC's own folders keep theirs and every other
+##     path is Driver.fallback_ring(), the digit in BCC_RING when it is 8 or 9,
+##     else 9. Driver.ring_home() -> the BCC folder of the running compiler
+##     (Driver.home_of: the folder above its seed or build folder, when it holds
+##     runtime/process.bcc), or ":none", when no folder is BCC's own; it never
+##     comes from the folder bcc runs in or from BCC_RUNTIME.
+##     Driver.runtime_candidates(program, in_home) -> where the runtime may be:
+##     `runtime` in the folder bcc runs in only when Driver.in_home, then beside
+##     the compiler; Driver.in_home() -> whether the folder bcc runs in is the
+##     BCC folder. Driver.compiled and Driver.inspected build the program under
+##     those rings. Driver.placements(paths) -> {"path", "ring", "rule"} for
+##     each module, the rule of Rings.placement, naming BCC_RING when the ring
+##     came from it; Driver.inspected gives them as "placements".
+##     Driver.written_key(path, here) -> {key, error}: the full path a command
+##     was handed to write a file at, as Windows resolves it so far as text can
+##     say (a name's trailing dots and spaces dropped, a .. taken back one name,
+##     the \\?\ and \\.\ prefixes taken off, a rooted path put on the drive it
+##     is run on, in the form of Runtime.path_key), or an error for c:name,
+##     which cannot be told from text. Driver.code_place_for(path, here, home)
+##     -> why a program file written at path would run where BCC trusts program
+##     files by their folder (below ring 8), or "";
+##     Driver.code_place_refusal(path) -> the same in the folder bcc runs in and
+##     for the BCC folder of the running compiler. Driver.inspected(path,
+##     folder) -> the program checked and watched for the inspection tools, or
+##     {"error"}, with the same launch check and the same placement of an error;
+##     it adds "placements" (Driver.placements) and "rows", how many rows of
+##     code the parser read in each module, in the order of the modules.
+##     Driver.refused_at(error, module, paths, path) -> `PATH: ERROR`, with the
+##     path of the module the parser or the warden says the error is in (a place
+##     in the order of `paths`), and else the path of the program;
+##     Driver.module_of(result) -> the module a failed Pipeline result says, or
+##     -1. Driver.watch() opens the ledger of this version (runtime/ledger.bcc)
+##     and Driver.ledger_folder() says where it is. BCC runs as one version
+##     only: Driver.locked(arguments) -> "" when this bcc.exe may do what the
+##     command line asks, else why it may not. It asks Driver.tree_version(),
+##     the version of the version.bcc beside the runtime folder in use
+##     (Driver.version_in reads it), and allows a bcc.exe of another version
+##     only Driver.crossing(arguments): to say its version, or to build the
+##     compiler of that folder (`build cli.bcc OUTPUT.exe` or `cli.bcc
+##     OUTPUT.exe`).
+##     Driver.over_limits(files, characters) -> why a program is too large to
+##     compile, or "": at most Driver.most_files() files (512) for one program,
+##     Driver.most_file_bytes() (4 MiB) for one source file, which Driver.read
+##     asks of Runtime.file_size before it reads, and Driver.most_characters()
+##     (16 MiB) of source in all. Driver.walk asks after each file, so a program
+##     that names more files than the limit is refused before the files past it
+##     are read. Memory given to a compile is never given back, so these are the
+##     end that a hostile folder cannot move; BCC's own largest program
+##     (cli.bcc) is 32 files and about 834,000 characters, and its largest file
+##     is 172,659 bytes.
+##     Driver.fronted also asks Warden.undeclared of the ring of the program's
+##     own module, and the ledger line of a program it accepts ends with what it
+##     said it needs and what it reaches (Warden.ledger_text).
+##     Driver.runtime_text(files) -> the record of the runtime, `runtime sealed
+##     DIGEST` and a row `DIGEST PATH` for each file (Driver.runtime_rows),
+##     which seed/runtime.seal holds; Driver.runtime_record(text) -> {"ok",
+##     "why", "files"} reads it strictly (the first line, the rows, each path
+##     once, and the digest of the rows); Driver.runtime_refusal(record, names,
+##     digests) -> why files that were read are not the ones sealed, or "";
+##     Driver.check_runtime(names, sources) reads the record (Driver.seal_path)
+##     and asks that of the files Driver.runtime_files read, and
+##     Driver.runtime_files gives the answer as "refusal" and the ledger as
+##     `warden refused runtime`; Driver.prepared_for stops the command with it,
+##     Driver.fronted gives it as the error. Driver.is_digest(text) says a
+##     SHA-256 is 64 letters or digits up to f. Driver.memory_ceiling(text)
+##     reads BCC_MEMORY_LIMIT_MB as {"ok", "bytes", "why"} and Driver.watch sets
+##     it for the process; Driver.budget_text() is the line `budget`
+##     (heap_used=, heap_committed=) that ends a command. Driver.compiled also
+##     gives "facts" (Driver.facts_text: modules, the SHA-256 of the source,
+##     ring, asks and reaches, the compiler release, the source), and
+##     Driver.save_built(path, bytes, facts) -> {"size", "digest"} writes a file
+##     and then the ledger line `built` (Driver.built_text) with the SHA-256
+##     read back from the disk; Driver.write_built stops on a file that cannot
+##     be written, Driver.digest_of_file(path) is the SHA-256 of a file or "".
+##     Driver.runtime_crossing(mine, tree) -> "" when this bcc.exe and the BCC
+##     folder are one release or the folder says nothing of its release, else
+##     the line of the ledger that says the runtime was not checked;
+##     Driver.check_runtime asks it first (Driver.tree_version), and a bcc.exe
+##     of another release than the folder, which may only build the compiler of
+##     that folder (Driver.locked, Driver.crossing), is not held to the record
+##     of a runtime that is of the release it would build.
+##
+## Edge cases:
+##     A folder named runtime that does not hold process.bcc (a program's own
+##     folder, for example) is passed over, and BCC_RUNTIME is used as given
+##     even when it names nothing, so a mistyped setting is reported as the
+##     unreadable runtime file it is and not hidden by another folder. Every
+##     failure stops the process through Driver.stop with a message on standard
+##     error and exit code 1 (compile errors, unreadable or unwritable files) or
+##     2 (usage). The command line is split by the Windows rules, as for every
+##     BCC program: spaces separate, double quotes group, and a backslash before
+##     a quote makes it a character (an argument that ends in a backslash inside
+##     quotes, "build\\", needs the backslash doubled). A module reached twice
+##     through `needs` is read once. A path is BCC's own only when, read as a
+##     full path, it is inside the BCC folder of the running compiler, and a
+##     path that climbs with .. never; every other path takes the fallback, so a
+##     program in a folder of its own is ring 9 unless the host says otherwise
+##     with BCC_RING=8. The compiled image is written all or nothing
+##     (Runtime.write_atomic), so a build that fails while writing leaves the
+##     program that was there whole and not a truncated one.
+##     Driver.save refuses a path inside a reserved folder (a name that begins
+##     .bcc-) (Runtime.reserved_named), so a build cannot be written over a
+##     record. The runtime, and a file of the installation (Driver.tool_path),
+##     are taken from the folder bcc runs in only when that folder is the BCC
+##     folder itself, so a program allowed to write its own folder cannot
+##     replace the runtime for the next build there. BCC_RUNTIME, the host's own
+##     choice, is used as given. Driver.written_key is not Runtime.path_problem
+##     (runtime/storage.bcc), and the two are not duplicates: path_problem
+##     decides whether a relative path inside the folder is one Windows reads as
+##     written, and refuses what it does not (a trailing dot, a device, a
+##     stream, a short name, .., a path that is absolute), where a destination
+##     handed to a command may be anywhere on the disk, so written_key resolves
+##     it as Windows will and then asks where that is. A runtime file is held to
+##     the record by what it says it is: its path from the runtime folder and
+##     the SHA-256 of its text. A runtime folder that is not BCC's own is held
+##     to the same record, so a copy of the runtime with the same files passes
+##     and one with a changed file does not. Every compile hashes the runtime
+##     files it loads, so a compile takes longer in proportion to the runtime it
+##     reads; how much longer was not measured. BCC_MEMORY_LIMIT_MB that is not
+##     a whole number of megabytes from 1 to 65536 ends the command before
+##     anything else is done, with what it wanted and what it got: a ceiling
+##     that is misread is one that is silently not there.
+##
+## Known limitations:
+##     Driver.scratch checks that a name is free but does not reserve it, so two
+##     processes that choose the same name in the same instant could still meet;
+##     the name comes from the clock and the heap (Runtime.unique_number), which
+##     makes that a matter of one chance in a hundred million per pair. Paths go
+##     to CreateFileA as bytes, so non-ASCII paths depend on the Windows code
+##     page. Memory is never freed, so the heap bounds the size of a program a
+##     single process can compile; verify therefore builds each stage in a
+##     separate process. The BCC folder and the folder bcc runs in are compared
+##     as text: a folder reached by a short 8.3 name, a junction, or a mapped
+##     drive is not the BCC folder, and BCC's own files read through it take the
+##     ring of code from outside (so the compiler cannot build its tools from
+##     there); this fails closed. A compiler copied out of seed or build trusts
+##     no folder.
+##     Driver.written_key resolves a path as text, so a folder reached by an
+##     alias (a junction, a subst drive, a share, or a short 8.3 name) is not
+##     found to be a folder of BCC's own: a program file can be written there by
+##     a command that is handed such a path. This is the limit of the check of
+##     bcc package install, and it fails open. The size of a file is asked and
+##     then the file is read, and a file that grows between the two is read at
+##     its new size; the limit on the characters of all the files still holds,
+##     since it is counted from what was read. The record of the runtime is in
+##     the BCC folder, so whoever can write seed/runtime.seal can write a
+##     changed runtime and a record that agrees with it: the record shows a
+##     runtime that changed behind a reseal, and the reseal says which files
+##     changed, on the screen and in the ledger (a `warden runtime sealed`
+##     line), which shows it to anyone who looks afterwards, though a person who
+##     can write the ledger folder can remove a file of it. The SHA-256 of an
+##     executable is read back from the disk right after it is written, and a
+##     file that is replaced between the write and a later start is found only
+##     by commands that look (bcc run does, and bcc built). The memory ceiling
+##     is for bcc.exe and counts what the allocator handed out, which it never
+##     takes back.
+##     A bcc.exe of another release builds with a runtime nothing has checked,
+##     and what vouches for it is the reseal that follows (Reseal.seal_runtime),
+##     which says which files changed; a person who can put a changed runtime in
+##     the folder and run the launcher has that runtime sealed, with the files
+##     it changed named in the ledger. The seed of the release before this one
+##     (1.193.0) does not have this: it holds the runtime of the folder it
+##     builds to the record of its own, so a release built by it must leave
+##     every runtime file as it was, which 1.194.0 does.
+##
+## Examples:
+##     arguments = Driver.arguments()      -> [path of bcc.exe, "build", "examples/values.bcc", ...]
+##     result = Driver.compiled("examples/values.bcc", "runtime", "program")
+##     Driver.runtime_candidates("C:/tools/bcc/seed/bcc.exe", no)  ->  ["C:/tools/bcc/seed/runtime", "C:/tools/bcc/runtime"]
+##     Driver.scratch("run")      -> "build/run-48210377.exe"
+##     files = Driver.runtime_files(modules, "runtime")      (the runtime files a program is compiled with, so a record can say which they were)
+##     paths = Driver.module_paths("examples/values.bcc")      (the files `bcc package` puts in a package)
+##     checked = Driver.inspected("examples/values.bcc", "runtime")
+
+raw mode
+needs "pipeline.bcc"
+needs "warden.bcc"
+needs "../version.bcc"
+
+library Driver:
+    job runtime_candidates(program: Phrase, in_home: Truth):
+        # the folders the runtime may be in when BCC_RUNTIME names none, best
+        # first: `runtime` in the current folder only when that folder is the
+        # BCC folder itself (`in_home`), then `runtime` beside the executable
+        # `program`, and `runtime` one folder above the folder `program` is in
+        # (seed/bcc.exe has BCC's runtime there). The runtime is the code every
+        # ring check is in, so a runtime folder in anyone's folder is never
+        # taken just because bcc was started there
+        beside = Paths.parent(program)
+        found = [Paths.join(beside, "runtime"), Paths.join(Paths.parent(beside), "runtime")]
+
+        provided in_home:
+            give ["runtime"] + found
+
+        give found
+
+    job written_key(path: Phrase, here: Phrase):
+        # the path a command was handed to write a file at, as Windows resolves
+        # it so far as the text can say: {"key": the full path in the form of
+        # Runtime.path_key, "error": why it cannot be said, or ""}. Windows
+        # takes a name's trailing dots and spaces off, follows a `..` back one
+        # name, reads \\?\ and \\.\ as the path without them, and reads a rooted
+        # path (\lab\x) on the drive it is run on, so none of those may be taken
+        # for a different place than the one they name. c:name is the current
+        # folder of drive c and cannot be resolved from text, so it is refused.
+        # An alias of a folder (a junction, a subst drive, a share, an 8.3 name)
+        # is not found by text: see Known limitations of compiler/driver.bcc
+        slashed = in_lowercase(stitch(cut_at(path, "\\"), "/"))
+        folder = in_lowercase(stitch(cut_at(here, "\\"), "/"))
+
+        provided begins_with(slashed, "//?/") alternatively begins_with(slashed, "//./"):
+            slashed = excerpt(slashed, 4, measure(slashed))
+
+        provided (measure(slashed) > 1
+                also phrase_at(slashed, 1) == ":"
+                also (measure(slashed) < 3 alternatively phrase_at(slashed, 2) != "/")):
+            give {"key": "",
+                    "error": "a path written c:name is read against the folder that drive is in, which cannot be told from here: write the whole path"}
+
+        has_drive = measure(slashed) > 2 also phrase_at(slashed, 1) == ":"
+        rooted = begins_with(slashed, "/") also lacking begins_with(slashed, "//")
+
+        provided rooted also measure(folder) > 1 also phrase_at(folder, 1) == ":":
+            slashed = excerpt(folder, 0, 2) + slashed
+        otherwise provided (lacking has_drive
+                also lacking begins_with(slashed, "//")
+                also lacking rooted):
+            slashed = folder + "/" + slashed
+
+        kept = []
+
+        walk piece through cut_at(slashed, "/"):
+            provided piece == "..":
+                provided (measure(kept) > 1
+                        alternatively (measure(kept) == 1 also lacking finishes_with(kept[0],
+                                ":"))):
+                    kept = excerpt(kept, 0, measure(kept) - 1)
+            otherwise:
+                name = piece
+
+                during (measure(name) > 0
+                        also (finishes_with(name, ".") alternatively finishes_with(name, " "))):
+                    name = excerpt(name, 0, measure(name) - 1)
+
+                provided name != "":
+                    add name to kept
+
+        give {"key": stitch(kept, "/"), "error": ""}
+
+    job code_place_for(path: Phrase, here: Phrase, home: Phrase):
+        # why a program file written at `path` (read in the folder `here`) would
+        # run where BCC trusts program files by their folder, or "": the path is
+        # resolved as Windows will resolve it (Driver.written_key), and the ring
+        # the rings give a module in that folder (Rings.placement, with the BCC
+        # folder `home`) must be 8 or 9 (Rings.lowest_outside). In compiler/,
+        # tools/, or tests/ of the BCC folder, or as cli.bcc or version.bcc, a
+        # program file runs at ring 5, 6, or 0 with no review, so none is
+        # written there by a command that was handed a path (bcc package
+        # install); programs/ (ring 8), a folder of no ring such as build/, and
+        # any folder outside the BCC folder are allowed. runtime/ is not placed
+        # by Rings.placement, and a file there is not loaded unless the registry
+        # of compiler/pipeline.bcc names it
+        written = Driver.written_key(path, here)
+
+        provided written.error != "":
+            give written.error
+
+        placed = Rings.placement(written.key, home, Rings.fallback())
+
+        provided placed.ring < Rings.lowest_outside():
+            give "a program there runs at ring " + to_phrase(placed.ring) + " (" + placed.rule + "), which BCC trusts by its place: put it in programs/ or a folder outside the BCC folder"
+
+        give ""
+
+    job code_place_refusal(path: Phrase):
+        # Driver.code_place_for in the folder bcc runs in, for the BCC folder of
+        # the running compiler
+        call Driver.ring_home() as home
+        call Runtime.working_folder() as here
+        give Driver.code_place_for(path, here, home)
+
+    job in_home():
+        # whether the folder bcc runs in is the BCC folder of the running
+        # compiler (Driver.ring_home), both read the same way
+        call Driver.ring_home() as home
+        call Runtime.working_folder() as here
+        give home != ":none" also here == home
+
+    job runtime_folder():
+        # the folder the runtime sources are in: BCC_RUNTIME, which the host
+        # sets, else the first candidate that holds the runtime
+        # (Driver.runtime_candidates), else `runtime`
+        call Runtime.env("BCC_RUNTIME") as named
+
+        provided named != "":
+            give named
+
+        call Runtime.module_path() as program
+        call Driver.in_home() as at_home
+
+        walk candidate through Driver.runtime_candidates(program, at_home):
+            provided Runtime.attributes(candidate + "/process.bcc") >= 0:
+                give candidate
+
+        give "runtime"
+
+    job home():
+        # the installation's root folder, the one that holds runtime/, tools/,
+        # and seed/: "." when that is the current folder (a bcc started from the
+        # BCC folder), else the folder above the runtime
+        call Driver.runtime_folder() as runtime
+        give Paths.parent(runtime)
+
+    job studio_place(files: Series, compiler: Phrase):
+        # where a double-clicked file opens Studio: {"files", "folder"}. A file
+        # inside the BCC folder (the folder above seed\, where `compiler` is)
+        # opens Studio in the BCC folder with the file's path inside it, so a
+        # program in programs\ is built at its ring and keeps its files in the
+        # BCC folder, whichever folder Explorer started bcc.exe in; any other
+        # file opens Studio in its own folder ("" leaves the folder as it is)
+        provided measure(files) != 1:
+            give {"files": files, "folder": ""}
+
+        file = stitch(cut_at(files[0], "\\"), "/")
+        seed = Paths.parent(stitch(cut_at(compiler, "\\"), "/"))
+
+        provided in_lowercase(Paths.name(seed)) != "seed":
+            give {"files": files, "folder": ""}
+
+        home = Paths.parent(seed)
+        prefix = in_lowercase(home) + "/"
+
+        provided home == "" alternatively lacking begins_with(in_lowercase(file), prefix):
+            give {"files": files, "folder": ""}
+
+        give {"files": [excerpt(file, measure(prefix), measure(file))], "folder": home}
+
+    job tool_path(path: Phrase):
+        # a file of the installation, such as tools/studio.bcc: where it is when
+        # the current folder is the BCC folder, else beside the runtime. A file
+        # of the same name in any other folder is not BCC's, and is not used
+        call Driver.in_home() as at_home
+
+        provided at_home also Runtime.attributes(path) >= 0:
+            give path
+
+        call Driver.home() as home
+        give Paths.join(home, path)
+
+    job scratch(purpose: Phrase):
+        # a file for an executable that exists only to be run, in build/ of the
+        # current folder: its own name, so two runs at once and a run inside a
+        # run never share one, and a leftover of an earlier run is never
+        # overwritten while something may still be using it
+        path = ""
+        taken = yes
+
+        during taken:
+            call Runtime.unique_number() as number
+            path = "build/" + purpose + "-" + fill_front(to_phrase(number), 8, "0") + ".exe"
+            taken = Runtime.attributes(path) >= 0
+
+        give path
+
+    job ledger_folder():
+        # where the ledger of this version of BCC is kept: .bcc-ledger- and the
+        # version, in the BCC folder as a full path (Driver.ring_home), or
+        # beside the running executable when the BCC folder is not known. Every
+        # version has a folder of its own, so a version never reads or writes
+        # the ledger of another. A name that begins .bcc- is BCC's own, so no
+        # program may write there
+        call Driver.ring_home() as home
+
+        provided home != ":none":
+            give home + "/.bcc-ledger-" + Version.current()
+
+        call Runtime.module_path() as program
+        give Paths.parent(stitch(cut_at(program, "\\"), "/")) + "/.bcc-ledger-" + Version.current()
+
+    job is_digest(text: Phrase):
+        # whether a text is a SHA-256 as Runtime.sha256_of writes it: 64
+        # characters, each a digit or a letter from a to f in small letters
+        provided measure(text) != 64:
+            give no
+
+        walk character through text:
+            provided lacking (character among "0123456789abcdef"):
+                give no
+
+        give yes
+
+    job runtime_rows(files: Card):
+        # the rows of the record of the runtime, `DIGEST PATH`, one for each
+        # file, in the order of the paths; the paths are written from the
+        # runtime folder (console.bcc, library/clock.bcc)
+        rows = []
+
+        walk path through in_order(field_names(files)):
+            add files[path] + " " + path to rows
+
+        give rows
+
+    job runtime_text(files: Card):
+        # the record of the runtime, seed/runtime.seal: a first line `runtime
+        # sealed DIGEST`, where DIGEST is the SHA-256 of every row below it, and
+        # then the rows (Driver.runtime_rows). The first line makes the record
+        # check itself: a row that is changed, added, or taken out no longer
+        # agrees with it
+        body = stitch(Driver.runtime_rows(files), "\n") + "\n"
+        give "runtime sealed " + Runtime.sha256_of(body) + "\n" + body
+
+    job runtime_record(text: Phrase):
+        # the record of the runtime read from its text: {"ok", "why", "files"}
+        # (path -> digest). A record is read strictly: the first line must be
+        # `runtime sealed DIGEST`, every row `DIGEST PATH` with a path named
+        # once, and DIGEST must be the SHA-256 of the rows
+        bad = {"ok": no, "why": "", "files": {}}
+        rows = by_lines(text)
+        head = []
+
+        provided measure(rows) > 0:
+            head = cut_at(rows[0], " ")
+
+        provided (measure(head) != 3
+                alternatively head[0] != "runtime"
+                alternatively head[1] != "sealed"
+                alternatively lacking Driver.is_digest(head[2])):
+            give card_set(bad, "why", "the first line is not `runtime sealed DIGEST`")
+
+        files = {}
+        body = ""
+
+        walk row through excerpt(rows, 1, measure(rows)):
+            provided row != "":
+                pieces = cut_at(row, " ")
+
+                provided measure(pieces) != 2 alternatively lacking Driver.is_digest(pieces[0]):
+                    give card_set(bad, "why", "a row is not `DIGEST PATH`: " + row)
+
+                provided keeps_key(files, pieces[1]):
+                    give card_set(bad, "why", "the path " + pieces[1] + " is in the record twice")
+
+                files = card_set(files, pieces[1], pieces[0])
+                body = body + row + "\n"
+
+        provided Runtime.sha256_of(body) != head[2]:
+            give card_set(bad, "why", "the rows do not agree with the digest of the first line")
+
+        give {"ok": yes, "why": "", "files": files}
+
+    job runtime_refusal(record: Card, names: Series, digests: Series):
+        # why the runtime files that were read are not the ones sealed, or "":
+        # each file (its path from the runtime folder, and the SHA-256 of what
+        # was read) must be in the record with that digest. A file the record
+        # does not list is refused as one that is changed is: a runtime file
+        # that was added is as much a change of what BCC compiles with
+        position = 0
+
+        walk name through names:
+            provided lacking keeps_key(record.files, name):
+                give ("the runtime file " + name + " is not in the record of the runtime, seed/runtime.seal: "
+                        + "it was added after the runtime was sealed")
+
+            provided record.files[name] != digests[position]:
+                give ("the runtime file " + name + " is not what was sealed: it is " + digests[position]
+                        + " and the record has " + record.files[name])
+
+            position = position + 1
+
+        give ""
+
+    job seal_path():
+        # where the record of the runtime is kept, beside the seal of the seed
+        call Driver.tool_path("seed/runtime.seal") as path
+        give path
+
+    job runtime_crossing(mine: Phrase, tree: Phrase):
+        # "" when this bcc.exe and the BCC folder are one release, or when the
+        # folder does not say what release it is (then the runtime is checked as
+        # always), else the line of the ledger that says the runtime was not
+        # checked. A bcc.exe of another release may do one thing, build the
+        # compiler of the folder it finds (Driver.locked, Driver.crossing), and
+        # the record of the runtime it would check against is the record of its
+        # own release: held to it, every release that changes a runtime file
+        # would be refused by the compiler that is to build it. What vouches for
+        # the new runtime is the reseal that comes next (Reseal.seal_runtime),
+        # which says which files changed
+        provided tree == "" alternatively tree == mine:
+            give ""
+
+        give ("runtime not checked: this bcc.exe is BCC " + mine + " and the BCC folder is BCC " + tree
+                + ", so it builds the compiler of that folder and nothing else; bcc reseal seals the runtime of "
+                + tree + " and says which files changed")
+
+    job check_runtime(names: Series, sources: Series):
+        # asks the record of the runtime whether the files read are the files
+        # sealed: "" when they are, else why not. A runtime that is not sealed
+        # is refused: bcc reseal seals it, and BCC Studio.bat runs that, so a
+        # runtime with no record is one that nothing has vouched for. A bcc.exe
+        # of another release than the folder is not held to the record of the
+        # folder's runtime (Driver.runtime_crossing), and says so in the ledger
+        call Driver.tree_version() as tree
+        crossing = Driver.runtime_crossing(Version.current(), tree)
+
+        provided crossing != "":
+            call Runtime.ledger_note("warden", crossing)
+            give ""
+
+        call Driver.seal_path() as path
+        call Runtime.read_file(path) as found
+
+        provided found == -1:
+            give ("the runtime is not sealed: " + path + " is not there, so nothing says these runtime files are the ones"
+                    + " BCC was sealed with. Run BCC Studio.bat, or bcc reseal, to seal it")
+
+        record = Driver.runtime_record(Memory.text(found))
+
+        provided lacking record.ok:
+            give "the record of the runtime, " + path + ", is damaged: " + record.why
+
+        digests = []
+
+        walk source through sources:
+            add Runtime.sha256_of(source) to digests
+
+        give Driver.runtime_refusal(record, names, digests)
+
+    job memory_ceiling(text: Phrase):
+        # BCC_MEMORY_LIMIT_MB as the ceiling of this process, {"ok", "bytes",
+        # "why"}: nothing set is no ceiling (0 bytes); a whole number of
+        # megabytes from 1 to 65536 (the reservation is 64 GiB) is that many;
+        # anything else is not accepted, since a ceiling that is misread is one
+        # that is silently not there
+        provided text == "":
+            give {"ok": yes, "bytes": 0, "why": ""}
+
+        provided (lacking Runtime.ledger_digits(text)
+                alternatively measure(text) > 5
+                alternatively to_whole(text) < 1
+                alternatively to_whole(text) > 65536):
+            give {"ok": no, "bytes": 0,
+                    "why": "BCC_MEMORY_LIMIT_MB must be a whole number of megabytes from 1 to 65536, and it is " + text}
+
+        give {"ok": yes, "bytes": to_whole(text) * 1048576, "why": ""}
+
+    job budget_text():
+        # what this process has asked of the machine so far, for the ledger line
+        # `budget` that ends a command: the bytes the allocator has handed out,
+        # and the bytes it has committed. The allocator gives nothing back, so
+        # the first is the most the process held
+        heap = Memory.heap()
+        give "heap_used=" + to_phrase(Memory.read(heap + 16)) + " heap_committed=" + to_phrase(Memory.read(heap + 8))
+
+    job safe_field(text: Phrase):
+        # a path as one word of a ledger line: a space is written _
+        provided text == "":
+            give "none"
+
+        give substitute(text, " ", "_")
+
+    job facts_text(source: Phrase, modules: Whole, source_digest: Phrase, ring: Whole,
+            said: Phrase):
+        # what a build says of itself, for the ledger line `built`: how many
+        # modules it was made from, the SHA-256 of all their text, the ring it
+        # was placed at, what it asked for and reaches (Warden.ledger_text), the
+        # compiler release, and the source, last
+        give ("modules=" + to_phrase(modules) + " source_sha=" + source_digest + " ring=" + to_phrase(ring)
+                + " " + said + " compiler=" + Version.current() + " source=" + Driver.safe_field(source))
+
+    job built_text(path: Phrase, digest: Phrase, size: Whole, facts: Phrase):
+        # the subject of the ledger line `built`: the SHA-256 of the executable
+        # as it is on the disk, its size, what it was built from, and where it
+        # is. `bcc built` finds an executable by the SHA-256
+        give "sha256=" + digest + " size=" + to_phrase(size) + " " + facts + " exe=" + Driver.safe_field(path)
+
+    job digest_of_file(path: Phrase):
+        # the SHA-256 of a file as it is on the disk, or "" when it cannot be
+        # read
+        call Runtime.read_file(path) as found
+
+        provided found == -1:
+            give ""
+
+        give Runtime.sha256_of(Memory.text(found))
+
+    job save_built(path: Phrase, bytes: Series, facts: Phrase):
+        # Driver.save, and then a line of the ledger, `built`, that says what
+        # was written: {"size", "digest"}, the digest read back from the disk,
+        # so that it is the SHA-256 of what a person would run and not of what
+        # was meant to be written. A file that cannot be written gives size -1
+        # and is not recorded
+        call Driver.save(path, bytes) as size
+
+        provided size < 0:
+            give {"size": size, "digest": ""}
+
+        call Driver.digest_of_file(path) as digest
+        call Runtime.ledger_note("built", Driver.built_text(path, digest, size, facts)) as noted
+        give {"size": size, "digest": digest}
+
+    job write_built(path: Phrase, bytes: Series, facts: Phrase):
+        call Driver.save_built(path, bytes, facts) as written
+
+        provided written.size < 0:
+            call Driver.stop("cannot write " + path, 1)
+
+        give written
+
+    job watch():
+        # makes this process watched (Runtime.ledger_open): in the ledger of
+        # this version, or in the one the process that started this one named,
+        # so that what a command starts is in the same ledger. The first line of
+        # its file says which program ran, where, and with what. The folder in
+        # use is given back
+        call Driver.ledger_folder() as folder
+        call Runtime.ledger_open(folder) as kept
+        call Runtime.env("BCC_MEMORY_LIMIT_MB") as named
+        ceiling = Driver.memory_ceiling(named)
+
+        provided lacking ceiling.ok:
+            call Driver.stop(ceiling.why, 1)
+
+        call Memory.write(Memory.state() + 168, ceiling.bytes)
+        give kept
+
+    job version_in(text: Phrase):
+        # the version a version.bcc names: what is between the quotes of its
+        # `give "X.Y.Z"` row, or "" when it has no such row
+        walk row through by_lines(text):
+            written = clear_edges(row)
+
+            provided begins_with(written, "give \""):
+                pieces = cut_at(written, "\"")
+
+                provided measure(pieces) == 3 also clear_edges(pieces[2]) == "":
+                    give pieces[1]
+
+                give ""
+
+        give ""
+
+    job tree_version():
+        # the version of the BCC folder this bcc.exe compiles with: the version
+        # of the version.bcc beside the runtime folder it uses (Driver.home), or
+        # "" when that file cannot be read
+        call Driver.home() as installation
+        call Runtime.read_file(Paths.join(installation, "version.bcc")) as found
+
+        provided found == -1:
+            give ""
+
+        give Driver.version_in(Memory.text(found))
+
+    job crossing(arguments: Series):
+        # whether a command line is the one thing a bcc.exe of another version
+        # may do: say its own version, or build the compiler of the tree it
+        # finds (`build cli.bcc OUTPUT.exe [RUNTIME]`, or `cli.bcc OUTPUT.exe
+        # [RUNTIME]`), which is how a compiler written in itself gets from one
+        # version to the next. It reads and does nothing else of another version
+        count = measure(arguments)
+
+        provided count < 2:
+            give no
+
+        command = arguments[1]
+
+        provided command == "version" also count == 2:
+            give yes
+
+        provided (command == "build"
+                also count >= 4
+                also count <= 5
+                also arguments[2] == "cli.bcc"
+                also finishes_with(arguments[3], ".exe")):
+            give yes
+
+        provided (command == "cli.bcc"
+                also count >= 3
+                also count <= 4
+                also finishes_with(arguments[2], ".exe")):
+            give yes
+
+        give no
+
+    job locked(arguments: Series):
+        # "" when this bcc.exe may do what it was asked, else why it may not.
+        # BCC runs as one version only: this bcc.exe, compiled from one
+        # version.bcc, and the BCC folder it compiles with, which holds another,
+        # are not a BCC that works, and the only thing allowed across the two is
+        # Driver.crossing
+        mine = Version.current()
+        call Driver.tree_version() as tree
+
+        provided tree == mine:
+            give ""
+
+        provided Driver.crossing(arguments):
+            give ""
+
+        provided tree == "":
+            give "this bcc.exe is BCC " + mine + " and the BCC folder it compiles with does not say what version it is (no version.bcc beside its runtime). BCC runs as one version only, so nothing is done"
+
+        give "this bcc.exe is BCC " + mine + " and the BCC folder it compiles with is BCC " + tree + ". BCC runs as one version only, so nothing is done. This bcc.exe can build that folder's compiler: bcc.exe cli.bcc build\\next.exe"
+
+    job stop(message: Phrase, code: Whole):
+        call Runtime.warn_line(message)
+        call Runtime.ledger_note("budget", Driver.budget_text())
+        call Runtime.ledger_note("exit", to_phrase(code) + " " + message)
+        call Process.exit(code)
+
+    job arguments():
+        # the command line as a Series of Phrase: index 0 is this executable's
+        # own path (as in any program's argv) and the arguments follow, split by
+        # Command.arguments, the same Windows rules every BCC program's
+        # arguments are split by, so there is one implementation of splitting
+        # and tests/command.bcc tests it
+        call Runtime.module_path() as program
+        call Command.arguments() as given
+        give [program] + given
+
+    job most_files():
+        # the most files a program may need: BCC's own largest program (cli.bcc)
+        # is 32, fewer than a tenth of this
+        give 512
+
+    job most_file_bytes():
+        # the largest source file BCC reads: BCC's own largest is 172,659 bytes,
+        # so a file near this is not source
+        give 4194304
+
+    job most_characters():
+        # the most source one program may come to, over all its files: BCC's own
+        # largest program is about 834,000 characters
+        give 16777216
+
+    job over_limits(files: Whole, characters: Whole):
+        # why a program is too large to compile, or "": memory given to a
+        # compile is never given back, so what a program may ask a compile to
+        # read has an end that a hostile folder cannot move
+        provided files > Driver.most_files():
+            give ("the program needs " + to_phrase(files) + " files, and BCC reads at most "
+                    + to_phrase(Driver.most_files()) + " for one program")
+
+        provided characters > Driver.most_characters():
+            give ("the program's files come to " + to_phrase(characters) + " characters, and BCC reads at most "
+                    + to_phrase(Driver.most_characters()) + " for one program")
+
+        give ""
+
+    job read(path: Phrase):
+        call Runtime.file_size(path) as size
+
+        provided size > Driver.most_file_bytes():
+            call Driver.stop(path + " is " + to_phrase(size) + " bytes, and BCC reads a source file of at most "
+                    + to_phrase(Driver.most_file_bytes()) + " bytes", 1)
+
+        found = Runtime.read_file(path)
+
+        provided found == -1:
+            call Driver.stop("cannot read " + path, 1)
+
+        give Memory.text(found)
+
+    job save(path: Phrase, bytes: Series):
+        # the bytes written to a file (folders made first), all or nothing, so a
+        # build that fails while writing leaves the program that was there
+        # whole: the size, or -1 when the file cannot be written. Nothing here
+        # stops the process, so a caller that has something to record can record
+        # the failure
+        refusal = Runtime.reserved_named(path)
+
+        provided refusal != "":
+            call Runtime.warn_line("cannot write " + path + ": " + refusal) as told
+            give -1
+
+        size = measure(bytes)
+        buffer = Runtime.allocate(size)
+        index = 0
+
+        walk byte through bytes:
+            call Memory.write_byte(buffer + index, byte)
+            index = index + 1
+
+        call Runtime.make_parents(path) as made
+
+        provided Runtime.write_atomic(path, buffer, size) == 0:
+            give -1
+
+        give size
+
+    job walk(path: Phrase):
+        # the program and every module reached through `needs`, program first,
+        # each once and each read once: {"paths", "sources"}, the path of every
+        # file and the text of every file in the same order. The one walk behind
+        # Driver.module_paths and Driver.modules.
+        paths = [path]
+        sources = []
+        index = 0
+        characters = 0
+
+        during index < measure(paths):
+            current = paths[index]
+            call Driver.read(current) as source
+            characters = characters + measure(source)
+            too_large = Driver.over_limits(measure(paths), characters)
+
+            provided too_large != "":
+                call Driver.stop(too_large, 1)
+
+            add source to sources
+
+            walk used through Pipeline.named_modules(source):
+                resolved = Pipeline.resolve(current, used)
+
+                provided lacking (resolved among paths):
+                    add resolved to paths
+
+            index = index + 1
+
+        give {"paths": paths, "sources": sources}
+
+    job module_paths(path: Phrase):
+        # the files of a program, program first: what `bcc package` puts in a
+        # package
+        call Driver.walk(path) as found
+        give found.paths
+
+    job modules(path: Phrase):
+        # the text of those files, in the same order: what the compiler compiles
+        call Driver.walk(path) as found
+        give found.sources
+
+    job runtime_files(modules: Series, folder: Phrase):
+        # the runtime a program needs, read from `folder`: the core files plus
+        # the files of every library the program's modules call
+        # (Pipeline.needed), as {"paths", "sources"}, the path of every file and
+        # the text of every file in the same order. Every file read is held to
+        # the record of the runtime (Driver.check_runtime): one that is not what
+        # was sealed, or is not in the record, or a runtime with no record, is
+        # said in "refusal" (and in the ledger), and the callers refuse: a
+        # runtime is never prepared when it is not the one that was sealed
+        paths = []
+        sources = []
+        names = []
+
+        walk name through Pipeline.needed(modules):
+            call Driver.read(folder + "/" + name) as source
+            add folder + "/" + name to paths
+            add name to names
+            add source to sources
+
+        call Driver.check_runtime(names, sources) as refusal
+
+        provided refusal != "":
+            call Runtime.ledger_note("warden", "refused runtime " + folder + ": " + refusal)
+
+        give {"paths": paths, "sources": sources, "refusal": refusal}
+
+    job prepared_for(modules: Series, folder: Phrase):
+        # that runtime, parsed and typed once
+        call Driver.runtime_files(modules, folder) as files
+
+        provided files.refusal != "":
+            call Driver.stop(files.refusal, 1)
+
+        prepared = Pipeline.prepare(files.sources)
+
+        provided prepared.error != absent:
+            call Driver.stop(prepared.error, 1)
+
+        give prepared.runtime
+
+    job fallback_ring():
+        # the ring of every module that is not in BCC's own folders: BCC_RING
+        # when it is the digit 8 or 9, else 9 (Rings.fallback). The host
+        # decides, never the program, and only between untrusted code and an
+        # approved program: below 8 is BCC's own code (the toolchain, Studio,
+        # the compiler, the libraries, the runtime core, and the machine), which
+        # code outside BCC's folders would call with no gate between, or run as
+        # raw mode, so no ring number of outside code ever goes below 8 and
+        # anything else is ignored as any other value is. A lab's own tool that
+        # needs to be BCC's own goes in BCC's folders, where its place gives it
+        # its ring
+        call Runtime.env("BCC_RING") as named
+
+        provided measure(named) == 1 also named among "89":
+            give to_whole(named)
+
+        give Rings.fallback()
+
+    job home_of(compiler: Phrase):
+        # the BCC folder a compiler at `compiler` belongs to: the folder above
+        # its own when that is seed or build (seed\bcc.exe, build\stage2.exe),
+        # lowercase with / between names, or ":none" for a compiler anywhere
+        # else, which then trusts no folder as BCC's own
+        folder = Paths.parent(stitch(cut_at(compiler, "\\"), "/"))
+        name = in_lowercase(Paths.name(folder))
+
+        provided name != "seed" also name != "build":
+            give ":none"
+
+        home = Paths.parent(folder)
+
+        provided home == "" alternatively home == ".":
+            give ":none"
+
+        give in_lowercase(home)
+
+    job absolute(path: Phrase, here: Phrase):
+        # a module's path as a full path: `path` itself when it is absolute (it
+        # begins with / or with a drive), else `here` and the path
+        slashed = stitch(cut_at(path, "\\"), "/")
+
+        provided (begins_with(slashed, "/")
+                alternatively (measure(slashed) > 1 also phrase_at(slashed, 1) == ":")):
+            give slashed
+
+        give here + "/" + slashed
+
+    job ring_home():
+        # the folder whose files are BCC's own and placed by their folder
+        # (Rings.placement): the BCC folder of the running compiler
+        # (Driver.home_of), when it holds runtime/process.bcc, else ":none".
+        # It comes from where bcc.exe is and never from the folder bcc runs in
+        # or BCC_RUNTIME: a folder of anyone's that holds a runtime/process.bcc
+        # does not make its tests/ ring 0 or its programs/ ring 8
+        call Runtime.module_path() as compiler
+        home = Driver.home_of(compiler)
+
+        provided home != ":none" also Runtime.attributes(home + "/runtime/process.bcc") < 0:
+            give ":none"
+
+        give home
+
+    job placement_of(path: Phrase, home: Phrase, fallback: Whole):
+        # Rings.placement of the module at `path`, read as a full path against
+        # the folder bcc runs in, so a relative path is BCC's own only when that
+        # folder is inside the BCC folder
+        call Runtime.working_folder() as here
+        give Rings.placement(Driver.absolute(path, here), home, fallback)
+
+    job rings(paths: Series):
+        # the ring of each module of a program, in the order of `paths`, from
+        # where its file is (Driver.placement_of). Pipeline.build_in and
+        # Pipeline.inspect_in take it
+        call Driver.ring_home() as home
+        call Driver.fallback_ring() as fallback
+        found = []
+
+        walk path through paths:
+            call Driver.placement_of(path, home, fallback) as placed
+            add placed.ring to found
+
+        give found
+
+    job placements(paths: Series):
+        # each module's ring and why, in the order of `paths`: {"path", "ring",
+        # "rule"} (Rings.placement), the rule saying when the ring came from
+        # BCC_RING. Driver.rings gives the same rings; this gives the reasons
+        # that `bcc rings` prints and the ledger keeps
+        call Driver.ring_home() as home
+        call Driver.fallback_ring() as fallback
+        found = []
+
+        walk path through paths:
+            call Driver.placement_of(path, home, fallback) as placed
+            rule = placed.rule
+
+            provided placed.fallback also fallback != Rings.fallback():
+                rule = rule + ", so it takes ring " + to_phrase(fallback) + " from BCC_RING"
+            otherwise provided placed.fallback:
+                rule = rule + ", so it takes ring " + to_phrase(fallback) + ", the ring of code from outside"
+
+            add {"path": path, "ring": placed.ring, "rule": rule} to found
+
+        give found
+
+    job refused_at(error: Phrase, module: Mixed, paths: Series, path: Phrase):
+        # an error placed at the file it is in: `PATH: MESSAGE`, with the path
+        # of the module the parser or the warden says it is in (a place in the
+        # order of `paths`), and else the path of the program. BCC Studio reads
+        # `PATH: line N: MESSAGE` and marks the row
+        at = path
+
+        provided kind_of(module) == "Whole" also module >= 0 also module < measure(paths):
+            at = paths[module]
+
+        give at + ": " + error
+
+    job inspected(path: Phrase, folder: Phrase):
+        # the program at `path` and everything it uses, checked and typed for
+        # the inspection tools (Pipeline.inspect_in): {"error", "user",
+        # "runtime", "entry", "effects", "graph", "rings", "homes",
+        # "placements": Driver.placements, "rows": the rows of code of each
+        # module, in the order of the modules}. The tables of the warden are
+        # asked before anything is read (Warden.launch_refusal), as for every
+        # compile. A program that does not compile is the record's "error",
+        # placed at its file (Driver.refused_at), not a stop, so the command can
+        # say which file.
+        launch = Warden.launch_refusal()
+
+        provided launch != absent:
+            call Runtime.ledger_note("warden", "refused " + path + " inspect: " + launch)
+            give {"error": launch}
+
+        call Driver.walk(path) as found
+        call Driver.prepared_for(found.sources, folder) as runtime
+        call Driver.rings(found.paths) as rings
+        call Driver.placements(found.paths) as placed
+        result = Pipeline.inspect_in(found.sources, rings, runtime)
+
+        provided result.error != absent:
+            refusal = Driver.refused_at(result.error, Driver.module_of(result), found.paths, path)
+            call Runtime.ledger_note("warden", "refused " + path + " inspect: " + refusal)
+            give {"error": refusal}
+
+        call Runtime.ledger_note("warden",
+                "accepted " + path + " inspect modules=" + to_phrase(measure(found.sources)) + " rings=" + Rings.fingerprint())
+
+        rows = []
+
+        walk source through found.sources:
+            scanned = Parser.rows(source)
+
+            provided scanned.error == absent:
+                add measure(scanned.rows) to rows
+            otherwise:
+                add 0 to rows
+
+        give card_set(card_set(result, "placements", placed), "rows", rows)
+
+    job module_of(result: Card):
+        # the module a failed Pipeline result says the error is in, or -1
+        provided keeps_key(result, "module"):
+            give result.module
+
+        give 0 - 1
+
+    job fronted(path: Phrase, folder: Phrase, mode: Phrase):
+        # the program at `path` checked, with the runtime in `folder`, as
+        # {"error", "front" (Pipeline.front_in), "paths": every file that was
+        # read, the program's modules first and then the runtime's, "sources":
+        # the program's own}, for a caller that looks at the program before its
+        # code is made (cli.bcc); never stops the process
+        launch = Warden.launch_refusal()
+
+        provided launch != absent:
+            call Runtime.ledger_note("warden", "refused " + path + " " + mode + ": " + launch)
+            give {"error": path + ": " + launch, "front": absent, "paths": []}
+
+        call Driver.walk(path) as found
+        call Driver.runtime_files(found.sources, folder) as library
+        paths = found.paths + library.paths
+
+        provided library.refusal != "":
+            give {"error": library.refusal, "front": absent, "paths": paths}
+
+        prepared = Pipeline.prepare(library.sources)
+
+        provided prepared.error != absent:
+            call Runtime.ledger_note("warden",
+                    "refused " + path + " " + mode + ": " + prepared.error)
+
+            give {"error": prepared.error, "front": absent, "paths": paths}
+
+        call Driver.rings(found.paths) as rings
+        front = Pipeline.front_in(found.sources, rings, prepared.runtime, mode)
+
+        provided front.error != absent:
+            refusal = Driver.refused_at(front.error, Driver.module_of(front), found.paths, path)
+            call Runtime.ledger_note("warden", "refused " + path + " " + mode + ": " + refusal)
+            give {"error": refusal, "front": absent, "paths": paths}
+
+        reaches = Pipeline.authorities(front)
+        undeclared = Warden.undeclared(rings[0], front.declares, reaches)
+
+        provided undeclared != absent:
+            refusal = path + ": " + undeclared
+            call Runtime.ledger_note("warden", "refused " + path + " " + mode + ": " + undeclared)
+            give {"error": refusal, "front": absent, "paths": paths}
+
+        call Runtime.ledger_note("warden",
+                "accepted " + path + " " + mode + " modules=" + to_phrase(measure(found.sources)) + " files=" + to_phrase(measure(paths)) + " rings=" + Rings.fingerprint() + " " + Warden.ledger_text(front.declares,
+                front.asks, reaches))
+
+        give {"error": absent, "front": front, "paths": paths, "sources": found.sources}
+
+    job compiled(path: Phrase, folder: Phrase, mode: Phrase):
+        # the program at `path` compiled with no scope, as {"error": absent or
+        # what is wrong, "bytes", "paths"} (Driver.fronted). It never stops the
+        # process, so a caller can show the error where it will be seen (a
+        # double-click on bcc.exe holds its console open); `mode` is "program",
+        # "test" (the file's test blocks), or "trace" (TRACE lines before every
+        # statement). BCC Studio is built this way: it is ring 7, BCC's own
+        call Driver.fronted(path, folder, mode) as checked
+
+        provided checked.error != absent:
+            give {"error": checked.error, "bytes": [], "paths": checked.paths, "facts": ""}
+
+        result = Pipeline.back(checked.front)
+
+        call Runtime.ledger_note("warden",
+                "built " + path + " " + mode + " bytes=" + to_phrase(measure(result.bytes)))
+
+        front = checked.front
+        ring = -1
+
+        provided keeps_key(front.rings, front.entry):
+            ring = front.rings[front.entry]
+
+        said = Warden.ledger_text(front.declares, front.asks, Pipeline.authorities(front))
+
+        facts = Driver.facts_text(path, measure(checked.sources),
+                Runtime.sha256_of(stitch(checked.sources, "\n")), ring, said)
+
+        give {"error": absent, "bytes": result.bytes, "paths": checked.paths, "facts": facts}

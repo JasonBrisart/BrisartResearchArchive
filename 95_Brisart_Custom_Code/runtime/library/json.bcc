@@ -1,0 +1,512 @@
+## Purpose:
+##     JSON for BCC programs, written in BCC: reading JSON text into BCC's own
+##     values and writing a value as JSON text. It is what Python's json is for.
+##     JSON null is absent, true and false are Truth, an integer is a Whole, a
+##     number with a fraction or an exponent is an Exact (so 0.1 is 0.1 and not
+##     a binary approximation), a string is a Phrase, an array is a Series, and
+##     an object is a Card in the order it was written. Writing is the other way
+##     round. An Exact is written with its digits, as a JSON number, and reading
+##     it back gives an equal value.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Json job, together with the
+##     Strings library (for the characters of a text and the code points of \u
+##     escapes). Pure: no job here has an effect, so each can be used inside an
+##     expression, and none changes what it is given. It uses the helpers
+##     card_set, to_exact, to_whole, kind_of, stitch, excerpt, copies,
+##     in_lowercase, place_of, and measure. User programs may not define a
+##     library named Json. tests/json.bcc checks reading against Python's
+##     json.loads and writing against json.dumps.
+##
+## Settings / parameters:
+##     Json.parse(text) -> {"ok": yes, "value": the value} when the text is
+##     JSON, else {"ok": no, "problem": what is wrong, "place": the number of
+##     the character where it is wrong, counting from 0}. Json.value(text) ->
+##     the value, or the failure JsonBadText. Json.write(value) -> the compact
+##     text, with no space after , or :. Json.pretty(value, indent) -> the text
+##     with every item of an array and every field of an object on a line of its
+##     own, indented by `indent` more spaces for each level, and ": " after a
+##     key, as json.dumps(value, indent=indent).
+##
+## Edge cases:
+##     Reading follows the JSON standard and is strict as json.loads is: no
+##     trailing comma, no single quote, no comment, no raw control character in
+##     a string, no leading zero, no text after the value but white space (a
+##     space, tab, line feed, carriage return). All the escapes are read: \" \\
+##     \/ \b \f \n \r \t and \uXXXX, with a pair of surrogates read as the one
+##     character they stand for. A key twice in an object keeps the last value,
+##     in the place of the first. Writing escapes the quote, the backslash, and
+##     every character under 32 (\n \r \t \b \f by their letter, the rest as
+##     \u00xx), and writes any other character as it is, as json.dumps(
+##     ensure_ascii=False) does. A Whole or an Exact is written with to_phrase,
+##     so an Exact whose scale is 0 is written with a ".0".
+##
+## Known limitations:
+##     A number is read into a Whole when it is an integer that fits 64 bits and
+##     into an Exact of at most 18 digits otherwise: an integer of more digits,
+##     or a number such as 1e300 that an Exact cannot hold, is a problem (number
+##     out of range), where Python holds the first exactly and the second as a
+##     float. Nesting is read up to 500 levels deep. A lone surrogate (\ud800
+##     with no pair) is a problem, since UTF-8 has no text for it. Reading and
+##     writing both take time in proportion to the text.
+##
+## Examples:
+##     Json.value("{\"a\": [1, 2.50, true, null]}")  -> {"a": [1, 2.50, yes, absent]}
+##     Json.parse("[1,]")     -> {"ok": no, "problem": "a value was expected", "place": 3}
+##     Json.write({"a": [1, "x\ny"]})   -> {"a":[1,"x\ny"]}
+##     Json.pretty([1, {"b": 2}], 2)    -> a text of 8 lines
+
+raw mode
+
+library Json:
+    job problem(text: Phrase, cursor: Whole):
+        give {"problem": text, "at": cursor, "value": absent}
+
+    job success(value, cursor: Whole):
+        give {"problem": absent, "at": cursor, "value": value}
+
+    job is_space(character: Phrase):
+        give character == " " alternatively character == "\t" alternatively character == "\n" alternatively character == "\r"
+
+    job is_digit(character: Phrase):
+        give character >= "0" also character <= "9"
+
+    job skip_space(chars: Series, at: Whole):
+        cursor = at
+
+        during cursor < measure(chars) also Json.is_space(chars[cursor]):
+            cursor += 1
+
+        give cursor
+
+    job word_at(chars: Series, cursor: Whole, word: Phrase):
+        give stitch(excerpt(chars, cursor, cursor + measure(word)), "") == word
+
+    job hex_value(chars: Series, cursor: Whole):
+        # the four hexadecimal digits at a place as a Whole, or -1
+        total = 0
+
+        provided cursor + 4 > measure(chars):
+            give 0 - 1
+
+        walk step through counting(0, 4):
+            digit = place_of("0123456789abcdef", in_lowercase(chars[cursor + step]))
+
+            provided digit < 0:
+                give 0 - 1
+
+            total = total * 16 + digit
+
+        give total
+
+    job read_string(chars: Series, at: Whole):
+        # at is the place after the opening quote
+        parts = []
+        cursor = at
+
+        during cursor < measure(chars):
+            character = chars[cursor]
+
+            provided character == "\"":
+                give Json.success(stitch(parts, ""), cursor + 1)
+
+            provided character < " ":
+                give Json.problem("a control character in a string", cursor)
+
+            provided character != "\\":
+                add character to parts
+                cursor += 1
+                skip
+
+            provided cursor + 1 >= measure(chars):
+                give Json.problem("the text ends inside a string", cursor)
+
+            escaped = chars[cursor + 1]
+            cursor += 2
+
+            provided escaped == "\"" alternatively escaped == "\\" alternatively escaped == "/":
+                add escaped to parts
+            otherwise provided escaped == "n":
+                add "\n" to parts
+            otherwise provided escaped == "t":
+                add "\t" to parts
+            otherwise provided escaped == "r":
+                add "\r" to parts
+            otherwise provided escaped == "b":
+                add Strings.from_code(8) to parts
+            otherwise provided escaped == "f":
+                add Strings.from_code(12) to parts
+            otherwise provided escaped == "u":
+                code = Json.hex_value(chars, cursor)
+
+                provided code < 0:
+                    give Json.problem("a \\u escape needs four hexadecimal digits", cursor - 2)
+
+                cursor += 4
+
+                provided code >= 55296 also code <= 56319:
+                    low = 0 - 1
+
+                    provided (cursor + 1 < measure(chars)
+                            also chars[cursor] == "\\"
+                            also chars[cursor + 1] == "u"):
+                        low = Json.hex_value(chars, cursor + 2)
+
+                    provided low < 56320 alternatively low > 57343:
+                        give Json.problem("a lone surrogate in a \\u escape", cursor - 6)
+
+                    code = 65536 + (code - 55296) * 1024 + (low - 56320)
+                    cursor += 6
+                otherwise provided code >= 56320 also code <= 57343:
+                    give Json.problem("a lone surrogate in a \\u escape", cursor - 6)
+
+                add Strings.from_code(code) to parts
+            otherwise:
+                give Json.problem("an escape that JSON does not have", cursor - 2)
+
+        give Json.problem("the text ends inside a string", cursor)
+
+    job digit_run(chars: Series, at: Whole):
+        cursor = at
+
+        during cursor < measure(chars) also Json.is_digit(chars[cursor]):
+            cursor += 1
+
+        give cursor
+
+    job without_leading_zeros(digits: Phrase):
+        # the digits with the zeros in front taken off, but one digit left
+        cursor = 0
+
+        during cursor < measure(digits) - 1 also excerpt(digits, cursor, cursor + 1) == "0":
+            cursor += 1
+
+        give excerpt(digits, cursor, measure(digits))
+
+    job number_value(negative: Truth, whole_part: Phrase, fraction: Phrase, exponent: Whole,
+            has_fraction: Truth, cursor: Whole):
+        sign = ""
+
+        provided negative:
+            sign = "-"
+
+        provided lacking has_fraction also exponent == 0:
+            provided measure(whole_part) > 19:
+                give Json.problem("number out of range", cursor)
+
+            limit = "9223372036854775807"
+
+            provided negative:
+                limit = "9223372036854775808"
+
+            provided measure(whole_part) == 19 also whole_part > limit:
+                give Json.problem("number out of range", cursor)
+
+            provided negative also whole_part == "9223372036854775808":
+                give Json.success(-9223372036854775808, cursor)
+
+            give Json.success(to_whole(sign + whole_part), cursor)
+
+        digits = whole_part + fraction
+        point = measure(whole_part) + exponent
+        before = ""
+        after = ""
+
+        provided point <= 0:
+            before = "0"
+            after = copies("0", 0 - point) + digits
+        otherwise provided point >= measure(digits):
+            before = digits + copies("0", point - measure(digits))
+            after = "0"
+        otherwise:
+            before = excerpt(digits, 0, point)
+            after = excerpt(digits, point, measure(digits))
+
+        before = Json.without_leading_zeros(before)
+
+        provided (measure(after) > 18
+                alternatively measure(Json.without_leading_zeros(before + after)) > 18):
+            give Json.problem("number out of range", cursor)
+
+        give Json.success(to_exact(sign + before + "." + after), cursor)
+
+    job read_number(chars: Series, at: Whole):
+        cursor = at
+        negative = no
+
+        provided chars[cursor] == "-":
+            negative = yes
+            cursor += 1
+
+        provided cursor >= measure(chars) alternatively lacking Json.is_digit(chars[cursor]):
+            give Json.problem("a digit was expected", cursor)
+
+        start = cursor
+
+        provided chars[cursor] == "0":
+            cursor += 1
+        otherwise:
+            cursor = Json.digit_run(chars, cursor)
+
+        whole_part = stitch(excerpt(chars, start, cursor), "")
+        fraction = ""
+        has_fraction = no
+        exponent = 0
+
+        provided cursor < measure(chars) also chars[cursor] == ".":
+            first = cursor + 1
+            cursor = Json.digit_run(chars, first)
+
+            provided cursor == first:
+                give Json.problem("a digit was expected after the point", first)
+
+            fraction = stitch(excerpt(chars, first, cursor), "")
+            has_fraction = yes
+
+        provided (cursor < measure(chars)
+                also (chars[cursor] == "e" alternatively chars[cursor] == "E")):
+            cursor += 1
+            sign = 1
+
+            provided (cursor < measure(chars)
+                    also (chars[cursor] == "+" alternatively chars[cursor] == "-")):
+                provided chars[cursor] == "-":
+                    sign = 0 - 1
+
+                cursor += 1
+
+            first = cursor
+            cursor = Json.digit_run(chars, first)
+
+            provided cursor == first:
+                give Json.problem("a digit was expected in the exponent", first)
+
+            provided cursor - first > 4:
+                give Json.problem("number out of range", first)
+
+            exponent = sign * to_whole(stitch(excerpt(chars, first, cursor), ""))
+            has_fraction = yes
+
+        give Json.number_value(negative, whole_part, fraction, exponent, has_fraction, cursor)
+
+    job read_array(chars: Series, at: Whole, depth: Whole):
+        found = []
+        cursor = Json.skip_space(chars, at)
+
+        provided cursor < measure(chars) also chars[cursor] == "]":
+            give Json.success(found, cursor + 1)
+
+        during yes:
+            item = Json.read_value(chars, cursor, depth)
+
+            provided item.problem != absent:
+                give item
+
+            add item.value to found
+            cursor = Json.skip_space(chars, item.at)
+
+            provided cursor >= measure(chars):
+                give Json.problem("the text ends inside an array", cursor)
+
+            provided chars[cursor] == ",":
+                cursor += 1
+            otherwise provided chars[cursor] == "]":
+                give Json.success(found, cursor + 1)
+            otherwise:
+                give Json.problem("a , or ] was expected", cursor)
+
+    job read_object(chars: Series, at: Whole, depth: Whole):
+        found = {}
+        cursor = Json.skip_space(chars, at)
+
+        provided cursor < measure(chars) also chars[cursor] == "}":
+            give Json.success(found, cursor + 1)
+
+        during yes:
+            cursor = Json.skip_space(chars, cursor)
+
+            provided cursor >= measure(chars) alternatively chars[cursor] != "\"":
+                give Json.problem("a field name in quotes was expected", cursor)
+
+            key = Json.read_string(chars, cursor + 1)
+
+            provided key.problem != absent:
+                give key
+
+            cursor = Json.skip_space(chars, key.at)
+
+            provided cursor >= measure(chars) alternatively chars[cursor] != ":":
+                give Json.problem("a : was expected", cursor)
+
+            item = Json.read_value(chars, cursor + 1, depth)
+
+            provided item.problem != absent:
+                give item
+
+            found = card_set(found, key.value, item.value)
+            cursor = Json.skip_space(chars, item.at)
+
+            provided cursor >= measure(chars):
+                give Json.problem("the text ends inside an object", cursor)
+
+            provided chars[cursor] == ",":
+                cursor += 1
+            otherwise provided chars[cursor] == "}":
+                give Json.success(found, cursor + 1)
+            otherwise:
+                give Json.problem("a , or } was expected", cursor)
+
+    job read_value(chars: Series, at: Whole, depth: Whole):
+        cursor = Json.skip_space(chars, at)
+
+        provided depth > 500:
+            give Json.problem("nesting is too deep", cursor)
+
+        provided cursor >= measure(chars):
+            give Json.problem("a value was expected", cursor)
+
+        character = chars[cursor]
+
+        provided character == "{":
+            give Json.read_object(chars, cursor + 1, depth + 1)
+
+        provided character == "[":
+            give Json.read_array(chars, cursor + 1, depth + 1)
+
+        provided character == "\"":
+            give Json.read_string(chars, cursor + 1)
+
+        provided character == "-" alternatively Json.is_digit(character):
+            give Json.read_number(chars, cursor)
+
+        provided Json.word_at(chars, cursor, "true"):
+            give Json.success(yes, cursor + 4)
+
+        provided Json.word_at(chars, cursor, "false"):
+            give Json.success(no, cursor + 5)
+
+        provided Json.word_at(chars, cursor, "null"):
+            give Json.success(absent, cursor + 4)
+
+        give Json.problem("a value was expected", cursor)
+
+    job parse(text: Phrase):
+        chars = Strings.chars(text)
+        read = Json.read_value(chars, 0, 0)
+
+        provided read.problem != absent:
+            give {"ok": no, "problem": read.problem, "place": read.at}
+
+        rest = Json.skip_space(chars, read.at)
+
+        provided rest < measure(chars):
+            give {"ok": no, "problem": "text after the value", "place": rest}
+
+        give {"ok": yes, "value": read.value}
+
+    job value(text: Phrase):
+        read = Json.parse(text)
+
+        provided lacking read.ok:
+            fail JsonBadText
+
+        give read.value
+
+    job escaped(character: Phrase):
+        provided character == "\"":
+            give "\\\""
+
+        provided character == "\\":
+            give "\\\\"
+
+        provided character == "\n":
+            give "\\n"
+
+        provided character == "\r":
+            give "\\r"
+
+        provided character == "\t":
+            give "\\t"
+
+        provided character < " ":
+            code = Strings.code(character)
+
+            provided code == 8:
+                give "\\b"
+
+            provided code == 12:
+                give "\\f"
+
+            digits = "0123456789abcdef"
+            give "\\u00" + phrase_at(digits, quotient(code, 16)) + phrase_at(digits, code % 16)
+
+        give character
+
+    job quote(text: Phrase):
+        parts = ["\""]
+
+        walk character through text:
+            add Json.escaped(character) to parts
+
+        add "\"" to parts
+        give stitch(parts, "")
+
+    job write(value):
+        kind = kind_of(value)
+
+        provided kind == "absent":
+            give "null"
+
+        provided kind == "Truth":
+            provided value:
+                give "true"
+
+            give "false"
+
+        provided kind == "Whole" alternatively kind == "Exact":
+            give to_phrase(value)
+
+        provided kind == "Phrase":
+            give Json.quote(value)
+
+        parts = []
+
+        provided kind == "Series":
+            walk item through value:
+                add Json.write(item) to parts
+
+            give "[" + stitch(parts, ",") + "]"
+
+        walk key through value:
+            add Json.quote(key) + ":" + Json.write(value[key]) to parts
+
+        give "{" + stitch(parts, ",") + "}"
+
+    job indented(value, indent: Whole, level: Whole):
+        kind = kind_of(value)
+
+        provided kind != "Series" also kind != "Card":
+            give Json.write(value)
+
+        provided measure(value) == 0:
+            provided kind == "Series":
+                give "[]"
+
+            give "{}"
+
+        inner = "\n" + copies(" ", indent * (level + 1))
+        parts = []
+
+        provided kind == "Series":
+            walk item through value:
+                add Json.indented(item, indent, level + 1) to parts
+
+            give "[" + inner + stitch(parts, "," + inner) + "\n" + copies(" ", indent * level) + "]"
+
+        walk key through value:
+            add Json.quote(key) + ": " + Json.indented(value[key], indent, level + 1) to parts
+
+        give "{" + inner + stitch(parts, "," + inner) + "\n" + copies(" ", indent * level) + "}"
+
+    job pretty(value, indent: Whole):
+        give Json.indented(value, indent, 0)

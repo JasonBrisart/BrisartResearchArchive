@@ -1,0 +1,236 @@
+## Purpose:
+##     All-or-nothing storage changes for compiled BCC, written in raw mode:
+##     `all or nothing:` groups saves, folder creation, deletes, copies, and
+##     moves so that either every one of them takes effect or none does. While a
+##     transaction is open every storage change first records how to undo
+##     itself; a failure rolls the files back to exactly what they were.
+##
+## Communication / relationships:
+##     compiler/parser.bcc lowers a `all or nothing:` block to Runtime.tx_begin,
+##     the block's statements inside an `attempt`, Runtime.tx_commit, and, in
+##     the attempt's recover branch, Runtime.tx_rollback and Runtime.tx_fail
+##     (which raises the same named failure again after the rollback).
+##     runtime/storage.bcc calls tx_note_write, tx_note_folder, and
+##     tx_note_delete before it changes anything; runtime/errors.bcc calls
+##     tx_rollback_all before a runtime error ends the program. The journal and
+##     the stack of marks live in the runtime's global words (Memory.state()
+##     words 4 and 5, compiler/pe.bcc). A rollback puts files back with
+##     Runtime.remove_tree, Runtime.make_parents, and Runtime.write_file: every
+##     change it undoes was made by a call the rings let through.
+##
+## Settings / parameters:
+##     Journal entries are Cards: {"op": "remove", "path"} (a file or folder
+##     that did not exist), {"op": "restore", "path", "content"} (a file that
+##     did, with its old bytes), {"op":
+##     "remove_folder", "path"} (a folder this transaction created), and {"op":
+##     "tree", "items":
+##     [...]} (a deleted folder and everything in it, parents first).
+##     Evidence lines go to standard error: TX BEGIN, TX COMMIT, and TX
+##     ROLLBACK, each followed by the nesting depth.
+##
+## Edge cases:
+##     Transactions nest: each records where the journal stood when it began, so
+##     an inner transaction that fails is undone alone, and an outer failure
+##     undoes the inner ones too, even after they committed. A runtime error (an
+##     overflow, a missing field, ...) rolls back every open transaction before
+##     the program ends with its ERROR line. `give`, `leave`, and `skip` cannot
+##     leave a transaction block (the compiler refuses them), so a commit is
+##     never skipped.
+##     `discard` inside `all or nothing` of a folder that holds a link, or of a
+##     link, stops the program with the path (a rollback copies what it deletes,
+##     and what is below a link is somewhere else, which a rollback would write
+##     back as ordinary files).
+##
+## Known limitations:
+##     The journal holds old file contents in memory, so a transaction that
+##     rewrites very large files needs memory for their old versions. Several
+##     programs sharing a folder are not coordinated (there are no storage
+##     leases), and a program that is killed mid-transaction leaves its changes
+##     in place.
+##
+## Examples:
+##     transaction:
+##         save order to "orders/7.bccv"
+##         delete "orders/7.draft"
+
+raw mode
+
+job tx_marks():
+    state = Memory.state()
+
+    provided Memory.read(state + 40) == 0:
+        call Memory.write(state + 40, Runtime.list_new(4, 1))
+
+    give Memory.read(state + 40)
+
+job tx_journal():
+    state = Memory.state()
+
+    provided Memory.read(state + 32) == 0:
+        call Memory.write(state + 32, Runtime.list_new(8, 6))
+
+    give Memory.read(state + 32)
+
+job tx_depth():
+    state = Memory.state()
+
+    provided Memory.read(state + 40) == 0:
+        give 0
+
+    give Memory.read(Memory.read(state + 40))
+
+job tx_note(entry: Mixed):
+    # appends an undo entry to the journal; nothing is recorded outside a
+    # transaction
+    provided Runtime.tx_depth() > 0:
+        call Runtime.list_push(Runtime.tx_journal(), Memory.address(entry), 6)
+
+    give 0
+
+job tx_begin():
+    call Runtime.list_push(Runtime.tx_marks(), Memory.read(Runtime.tx_journal()), 1)
+    call Runtime.write_error(Memory.address("TX BEGIN " + to_phrase(Runtime.tx_depth()) + "\n"))
+    give 0
+
+job tx_commit():
+    depth = Runtime.tx_depth()
+    marks = Runtime.tx_marks()
+    call Memory.write(marks, depth - 1)
+
+    provided depth == 1:
+        call Memory.write(Runtime.tx_journal(), 0)
+
+    call Runtime.write_error(Memory.address("TX COMMIT " + to_phrase(depth) + "\n"))
+    give 0
+
+job tx_fail(failure: Phrase):
+    call Runtime.named_failure(Memory.address(failure))
+    give 0
+
+job tx_undo(entry: Mixed):
+    # reverses one journal entry
+    operation = entry.op
+
+    provided operation == "remove":
+        call Runtime.remove_tree(entry.path) as ignored
+    otherwise provided operation == "remove_folder":
+        call Windows.remove_directory(Runtime.c_text(entry.path)) as ignored
+    otherwise provided operation == "restore":
+        call Runtime.restore_file(entry.path, entry.content)
+    otherwise:
+        walk item through entry.items:
+            provided item.folder:
+                call Windows.create_directory(Runtime.c_text(item.path), 0) as ignored
+            otherwise:
+                call Runtime.restore_file(item.path, item.content)
+
+    give 0
+
+job restore_file(path: Phrase, content: Phrase):
+    # puts back a file the transaction changed or deleted: a rollback that
+    # stopped half way would leave the files neither as they were nor as the
+    # program left them
+    call Runtime.make_parents(path) as ignored
+    address = Memory.address(content)
+    call Runtime.write_file(path, address + 8, Memory.read(address)) as written
+    give 0
+
+job tx_rollback():
+    # undoes everything the innermost open transaction did, newest first, and
+    # closes it
+    depth = Runtime.tx_depth()
+
+    provided depth == 0:
+        give 0
+
+    marks = Runtime.tx_marks()
+    mark = Memory.read(Memory.read(marks + 16) + 8 * (depth - 1))
+    journal = Runtime.tx_journal()
+    entry_count = Memory.read(journal)
+
+    during entry_count > mark:
+        entry_count = entry_count - 1
+        call Runtime.tx_undo(Memory.any(Memory.read(Memory.read(journal + 16) + 8 * entry_count)))
+
+    call Memory.write(journal, mark)
+    call Memory.write(marks, depth - 1)
+    call Runtime.write_error(Memory.address("TX ROLLBACK " + to_phrase(depth) + "\n"))
+    give 0
+
+job tx_rollback_all():
+    # rolls back every open transaction, as a runtime error must before the
+    # program ends
+    during Runtime.tx_depth() > 0:
+        call Runtime.tx_rollback()
+
+    give 0
+
+# ---------- recording ----------
+job tx_note_write(path: Phrase):
+    # called before a file is created or replaced
+    provided Runtime.tx_depth() == 0:
+        give 0
+
+    # the journal keeps what is there: the program never sees it
+    found = Runtime.read_at(path, 1)
+
+    provided found == -1:
+        call Runtime.tx_note({"op": "remove", "path": path})
+    otherwise:
+        call Runtime.tx_note({"op": "restore", "path": path, "content": Memory.text(found)})
+
+    give 0
+
+job tx_note_folder(path: Phrase):
+    # called after a folder was created
+    call Runtime.tx_note({"op": "remove_folder", "path": path})
+    give 0
+
+job tx_items(path: Phrase, items: Series):
+    # the folder `path`, then everything in it, as items to recreate (parents
+    # first)
+    add {"path": path, "folder": yes, "content": ""} to items
+
+    walk name through Runtime.folder_names(path):
+        child = path + "/" + name
+
+        provided Runtime.is_link(child) == 1:
+            call Runtime.stop_with("all or nothing cannot undo deleting " + path + ": " + child + " is a link, which a rollback would not put back")
+
+        provided Runtime.is_folder(child):
+            call Runtime.tx_items(child, items) as ignored
+        otherwise:
+            found = Runtime.read_at(child, 1)
+            content = ""
+
+            provided found != -1:
+                content = Memory.text(found)
+
+            add {"path": child, "folder": no, "content": content} to items
+
+    give items
+
+job tx_note_delete(path: Phrase):
+    # called before a file or folder tree is deleted
+    provided Runtime.tx_depth() == 0:
+        give 0
+
+    provided Runtime.is_link(path) == 1:
+        call Runtime.stop_with("all or nothing cannot undo deleting " + path + ": it is a link, which a rollback would not put back")
+
+    provided Runtime.is_folder(path):
+        call Runtime.tx_note({"op": "tree", "items": Runtime.tx_items(path, [])})
+    otherwise:
+        call Runtime.tx_note_restore(path)
+
+    give 0
+
+job tx_note_restore(path: Phrase):
+    found = Runtime.read_at(path, 1)
+    content = ""
+
+    provided found != -1:
+        content = Memory.text(found)
+
+    call Runtime.tx_note({"op": "restore", "path": path, "content": content})
+    give 0

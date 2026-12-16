@@ -1,0 +1,864 @@
+## Purpose:
+##     The public face of BCC's graphical toolkit, written in BCC: windows and
+##     the widgets in them (columns, rows, groups, tabs, labels, buttons, text
+##     fields, check boxes, lists, tables, sliders, trees, menus and more),
+##     their properties, events, dialogs, the clipboard, shortcuts, and timers.
+##     A program builds a tree of widgets, tells the toolkit which jobs to run
+##     on which events, and calls GUI.run to let the user act; everything the
+##     program sees is plain values (Phrases, Cards, Series).
+##
+## Communication / relationships:
+##     The toolkit is this folder, runtime/library/gui/: model.bcc (this file)
+##     and run.bcc both define the GUI library (what a program calls), and
+##     layout, paint, draw, font, input, and host.bcc each define one part of
+##     it. The model keeps one state Card in the runtime's global word 12,
+##     mutated in place through Runtime.record_assign. GUILayout (layout.bcc)
+##     places widgets, GUIPaint (paint.bcc) draws them with GUIDraw (draw.bcc)
+##     and the bitmap font (font.bcc), GUIInput (input.bcc) turns mouse and
+##     keyboard events into widget events, and GUIHost (host.bcc) shows the
+##     picture in a Windows window and collects the user's input, or does
+##     neither (headless). All GUI.* jobs have the authority gui.use, so they
+##     are called with `call`; the read-only questions (get, exists, snapshot,
+##     validate, rect_of) have no effect and may be used inside expressions. The
+##     statements `window`, `place`, `adjust`, and `react` are written in terms
+##     of these jobs (compiler/parser.bcc). User programs may not define a
+##     library named GUI. GUI.clipboard_get and GUI.clipboard_set, which a
+##     program calls, are in the clipboard sector (ring 8 and inward,
+##     compiler/rings.bcc, Rings.sectors) and are those authorities
+##     (compiler/effects.bcc); GUI.pasted and GUI.copied, which a person's own
+##     Ctrl+V, Ctrl+C, and Ctrl+X in a text field call
+##     (runtime/library/gui/input.bcc), ask nothing.
+##
+## Settings / parameters:
+##     Widget kinds: window, column, row, group, tabs, tab, label, button,
+##     input, password, textarea, checkbox, radio, select, listbox, table,
+##     slider, progress, separator, spacer, status, toolbar, tree, canvas, code,
+##     menu, menu_item. Every constructor takes a parent id (not for window) and
+##     a spec Card and returns the widget's id (the spec's "id", or kind-N).
+##     Common spec keys:
+##     id, text, label, value, enabled, visible, width, height, padding, expand,
+##     fill ("x", "y", "both", "none"), accessible_name, style (a button:
+##     primary or quiet; a label: heading or muted), tone and detail (a status
+##     line; runtime/library/gui/paint.bcc says how each is drawn); items
+##     (select, listbox), columns and rows (table), nodes (tree), minimum and
+##     maximum (slider, progress), rows (textarea, list, and code editor
+##     heights), option (radio). A code editor (`code`) is a surface: its spec
+##     holds what to paint (lines, numbers, spans, picks, marks, caret, current,
+##     gutter, left, top, total; see runtime/library/gui/paint.bcc) and
+##     GUI.assign sets several of them at once and draws again without laying
+##     the window out again, which is what a program does on every key. Events:
+##     click, change, submit, select, open, close, focus, blur, key, timer,
+##     shortcut, dialog, and for a code editor typed, keypress, pointer, and
+##     scroll (see runtime/library/gui/input.bcc);
+##     GUI.run and GUI.next return {"type", "widget", "value", "operation"},
+##     where "operation" is what GUI.on registered for that widget and event.
+##     The host's environment chooses how the window is shown: BCC_GUI=headless
+##     (or a "headless" key in the window spec) keeps everything in memory, and
+##     BCC_GUI_SCRIPT names a .bccv file of scripted input for headless runs.
+##     GUI.scale(2 to 8) sets the size of everything drawn, in halves of a font
+##     pixel (the default is 4, two screen pixels for each pixel of the font; 3
+##     is one and a half) and GUI.look("classic" or "modern") how it is drawn
+##     (the default is classic);
+##     both may change while a window is open, and GUI.theme still chooses
+##     between the light and the dark colours of whichever look is in use.
+##     GUI.maximize opens the window to the whole screen, a menu_item with
+##     `entries` (each {"id", "text", "shortcut", "enabled", "checked"}, or
+##     {"separator": yes}) drops a menu down when it is pressed and sends the
+##     event `menu` with the id of the entry chosen, GUI.popup_menu opens such a
+##     menu at a place of the window (a context menu: the right button over a
+##     widget sends the event `context`) and GUI.open_menu opens it where its
+##     item hangs (F10), GUI.title changes the text of its title bar, and
+##     GUI.prepare, GUI.dpi, and GUI.screen are for a program that draws for the
+##     display's scaling (BCC_GUI_DPI is the DPI of a headless run).
+##
+## Edge cases:
+##     Named failures: GUIUnknownWidget, GUIDuplicateId, GUIBadSpec,
+##     GUIBadParent, GUIBadIndex, GUIUnsupported, GUIBadArgument.
+##     Destroying a container destroys everything in it. A disabled or hidden
+##     widget ignores the mouse and keyboard. GUI.run returns an "idle" event
+##     when a headless run has no input left, and a "close" event (once) when
+##     the user closes the window. GUI.emit and GUI.timer take all their
+##     arguments (use absent and false for "none").
+##
+## Known limitations:
+##     GUI.file_dialog shows no file picker, in a window or not: it returns the
+##     next scripted dialog answer or the spec's "default" (the picker is in a
+##     Windows library, comdlg32, that BCC does not call). One window is shown
+##     at a time (further windows exist in the model and can be rendered, but
+##     only the first is presented).
+##     Phrase is ASCII (other characters draw as boxes), there are no images,
+##     menus are a flat bar of items, and the toolkit does not implement a
+##     screen reader interface: accessible_name is checked by GUI.validate but
+##     not announced.
+##     Structure: the GUI library and the four libraries under it (GUILayout,
+##     GUIPaint, GUIInput, GUIHost) call each other. The four use fourteen GUI
+##     jobs that read and change the one state Card (widget, record_of, text_of,
+##     exists, touch, repaint, push, emit, now, clipboard_get, clipboard_set
+##     here, and window_size, window_closed, step_window in run.bcc), and GUI
+##     calls the four. Those accessors belong to a library of their own that all
+##     five depend on, which would make the dependencies run one way. That
+##     change is not made because the toolkit's behaviour is only checked by
+##     running tests/gui*.bcc, and a change of shape should be made with them
+##     running. Eleven parameters in these files are never read: four are
+##     `state` in jobs whose siblings all take it (GUIInput.edit,
+##     GUIInput.slider_set, GUIPaint.tabs_paint, GUILayout.visible_children),
+##     and seven are leftovers (GUIDraw.next_code size, GUIHost.pump window,
+##     GUIHost.close ident, GUIHost.modal scripted, GUIInput.hit ident,
+##     GUIInput.keep_visible item_count, GUILayout.items_width fw). They go with
+##     the same change.
+##
+## Examples:
+##     call GUI.window({"id": "main", "title": "Hello"}) as main
+##     call GUI.button(main, {"id": "ok", "text": "OK"}) as ok
+##     call GUI.on(ok, "click", "App.ok") as bound
+##     call GUI.run(main) as event
+
+raw mode
+
+library GUI:
+    # ---------- state ----------
+    job record_of(value: Card):
+        give value
+
+    job fresh_state():
+        give {
+            "widgets": {}, "order": [], "windows": [], "events": [], "focus": absent,
+            "hover": absent, "pressed": absent,
+            "open": absent, "clipboard": "", "theme": "light", "shortcuts": {}, "timers": {},
+            "counter": {"widget": 0, "timer": 0},
+            "clock": 0, "script": [], "dialogs": [], "closed": no, "rects": {}, "hits": {},
+            "relayout": yes, "captions": {}, "mode": "", "host": {}, "frame": 0,
+            "frame_width": 0, "frame_height": 0, "dirty": yes, "modal": absent, "scale": 4,
+            "look": "classic", "loaded": no, "started": 0,
+            "drag": absent, "bar_hot": absent, "dpi": 96, "aware": no, "pick": -1,
+            "menu_at": absent, "cursor": "arrow"
+        }
+
+    job state():
+        found = Runtime.global_get(12)
+
+        provided found != absent:
+            give GUI.record_of(found)
+
+        created = GUI.fresh_state()
+        call Runtime.global_set(12, created) as stored
+        give GUI.record_of(Runtime.global_get(12))
+
+    job reset():
+        # forgets every window and widget, queued events, timers, and scripted
+        # input, as if the toolkit had never been used.
+        # Tests call it between cases; a program may use it to rebuild its
+        # interface from nothing.
+        call Runtime.global_set(12, GUI.fresh_state()) as stored
+        give "success"
+
+    job wait(milliseconds: Mixed):
+        # moves the virtual clock of a headless run forward (a windowed run
+        # follows the real clock), which makes timers due
+        state = GUI.state()
+
+        provided kind_of(milliseconds) != "Whole" alternatively milliseconds < 0:
+            fail GUIBadArgument
+
+        call Runtime.record_assign(state, "clock", state.clock + milliseconds) as moved
+        give state.clock
+
+    job set_field(key: Phrase, value: Mixed):
+        call Runtime.record_assign(GUI.state(), key, value) as ignored
+        give 0
+
+    job touch():
+        # something changed that may change the layout (a widget made,
+        # destroyed, resized, or given new text): lay out again and draw again
+        call GUI.set_field("dirty", yes) as ignored
+        call GUI.set_field("relayout", yes) as laid
+        give 0
+
+    job repaint():
+        # something changed that only changes how a widget looks (hover, focus,
+        # a caret, a selection): draw again, no layout
+        call GUI.set_field("dirty", yes) as ignored
+        give 0
+
+    job widget(ident: Mixed):
+        widgets = GUI.state().widgets
+
+        provided kind_of(ident) != "Phrase" alternatively lacking keeps_key(widgets, ident):
+            fail GUIUnknownWidget
+
+        give GUI.record_of(widgets[ident])
+
+    job exists(ident: Mixed):
+        give kind_of(ident) == "Phrase" also keeps_key(GUI.state().widgets, ident)
+
+    job prop(item: Card, key: Phrase, fallback: Mixed):
+        props = GUI.record_of(item.props)
+
+        provided keeps_key(props, key):
+            give props[key]
+
+        give fallback
+
+    job text_of(value: Mixed):
+        provided kind_of(value) == "Phrase":
+            give value
+
+        provided kind_of(value) == "absent":
+            give ""
+
+        give to_phrase(value)
+
+    # ---------- constructing widgets ----------
+    job next_name(kind: Phrase):
+        counter = GUI.record_of(GUI.state().counter)
+        number = counter.widget + 1
+        call Runtime.record_assign(counter, "widget", number) as ignored
+        give kind + "-" + to_phrase(number)
+
+    job create(kind: Phrase, parent: Mixed, spec: Mixed):
+        provided kind_of(spec) != "Card":
+            fail GUIBadSpec
+
+        state = GUI.state()
+
+        provided parent != absent also lacking GUI.exists(parent):
+            fail GUIUnknownWidget
+
+        ident = GUI.next_name(kind)
+
+        provided keeps_key(spec, "id") also spec.id != absent also spec.id != "":
+            ident = spec.id
+
+        provided kind_of(ident) != "Phrase":
+            fail GUIBadSpec
+
+        widgets = GUI.record_of(state.widgets)
+
+        provided keeps_key(widgets, ident):
+            fail GUIDuplicateId
+
+        props = overlay({"enabled": yes, "visible": yes}, spec)
+        item = {"kind": kind, "parent": parent, "props": props, "children": [], "handlers": {}}
+        call Runtime.record_assign(widgets, ident, item) as ignored
+        order = state.order
+        add ident to order
+
+        provided parent != absent:
+            owner = GUI.widget(parent)
+            siblings = owner.children
+            add ident to siblings
+        otherwise:
+            windows = state.windows
+            add ident to windows
+
+        call GUI.touch() as touched
+        give ident
+
+    job window(spec: Mixed):
+        call GUI.create("window", absent, spec) as ident
+        give ident
+
+    job make(kind: Phrase, parent: Mixed, spec: Mixed):
+        call GUI.create(kind, parent, spec) as ident
+        give ident
+
+    job column(parent: Mixed, spec: Mixed):
+        call GUI.create("column", parent, spec) as ident
+        give ident
+
+    job row(parent: Mixed, spec: Mixed):
+        call GUI.create("row", parent, spec) as ident
+        give ident
+
+    job group(parent: Mixed, spec: Mixed):
+        call GUI.create("group", parent, spec) as ident
+        give ident
+
+    job tabs(parent: Mixed, spec: Mixed):
+        call GUI.create("tabs", parent, spec) as ident
+        give ident
+
+    job tab(parent: Mixed, spec: Mixed):
+        provided GUI.widget(parent).kind != "tabs":
+            fail GUIBadParent
+
+        call GUI.create("tab", parent, spec) as ident
+        give ident
+
+    job label(parent: Mixed, spec: Mixed):
+        call GUI.create("label", parent, spec) as ident
+        give ident
+
+    job button(parent: Mixed, spec: Mixed):
+        call GUI.create("button", parent, spec) as ident
+        give ident
+
+    job input(parent: Mixed, spec: Mixed):
+        call GUI.create("input", parent, spec) as ident
+        give ident
+
+    job password(parent: Mixed, spec: Mixed):
+        call GUI.create("password", parent, spec) as ident
+        give ident
+
+    job textarea(parent: Mixed, spec: Mixed):
+        call GUI.create("textarea", parent, spec) as ident
+        give ident
+
+    job code(parent: Mixed, spec: Mixed):
+        # a code editor's surface: it paints the rows the program gives it (a
+        # program's visible lines, their colours, selection, caret, and marks)
+        # and hands the program every key, typed character, pointer position,
+        # and turn of the wheel as an event; the program owns the text, so
+        # nothing here edits it
+        call GUI.create("code", parent, spec) as ident
+        give ident
+
+    job checkbox(parent: Mixed, spec: Mixed):
+        call GUI.create("checkbox", parent, spec) as ident
+        give ident
+
+    job radio(parent: Mixed, spec: Mixed):
+        call GUI.create("radio", parent, spec) as ident
+        give ident
+
+    job select(parent: Mixed, spec: Mixed):
+        call GUI.create("select", parent, spec) as ident
+        give ident
+
+    job listbox(parent: Mixed, spec: Mixed):
+        call GUI.create("listbox", parent, spec) as ident
+        give ident
+
+    job table(parent: Mixed, spec: Mixed):
+        call GUI.create("table", parent, spec) as ident
+        give ident
+
+    job slider(parent: Mixed, spec: Mixed):
+        call GUI.create("slider", parent, spec) as ident
+        give ident
+
+    job progress(parent: Mixed, spec: Mixed):
+        call GUI.create("progress", parent, spec) as ident
+        give ident
+
+    job separator(parent: Mixed, spec: Mixed):
+        call GUI.create("separator", parent, spec) as ident
+        give ident
+
+    job splitter(parent: Mixed, spec: Mixed):
+        # a bar between two widgets of a row (a vertical bar) or of a column (a
+        # horizontal one) that the pointer can take and drag: it sends the event
+        # `split`, {"x", "y", "done"}, with where the pointer is in the window
+        # while it is dragged and again with done yes when it is let go (a
+        # double-click sends x and y of -1: put it back). It moves nothing
+        # itself: the program sets the size of the widget beside it
+        call GUI.create("splitter", parent, spec) as ident
+        give ident
+
+    job spacer(parent: Mixed, spec: Mixed):
+        call GUI.create("spacer", parent, spec) as ident
+        give ident
+
+    job status(parent: Mixed, spec: Mixed):
+        call GUI.create("status", parent, spec) as ident
+        give ident
+
+    job toolbar(parent: Mixed, spec: Mixed):
+        call GUI.create("toolbar", parent, spec) as ident
+        give ident
+
+    job tree(parent: Mixed, spec: Mixed):
+        call GUI.create("tree", parent, spec) as ident
+        give ident
+
+    job canvas(parent: Mixed, spec: Mixed):
+        call GUI.create("canvas", parent, spec) as ident
+        give ident
+
+    job menu(parent: Mixed, spec: Mixed):
+        call GUI.create("menu", parent, spec) as ident
+        give ident
+
+    job menu_item(parent: Mixed, spec: Mixed):
+        provided GUI.widget(parent).kind != "menu":
+            fail GUIBadParent
+
+        call GUI.create("menu_item", parent, spec) as ident
+        give ident
+
+    # ---------- properties ----------
+    job get(ident: Mixed, key: Mixed):
+        item = GUI.widget(ident)
+
+        provided kind_of(key) != "Phrase":
+            fail GUIBadArgument
+
+        give GUI.prop(item, key, absent)
+
+    job set(ident: Mixed, key: Mixed, value: Mixed):
+        item = GUI.widget(ident)
+
+        provided kind_of(key) != "Phrase":
+            fail GUIBadArgument
+
+        # a value the widget already has is not set again: setting lays the
+        # whole window out again, and a program sets the lists and the labels it
+        # shows after every action. (A field's text is the exception:
+        # setting it also puts the caret at its end and takes the selection
+        # away, as it always has)
+        props = GUI.record_of(item.props)
+
+        provided key != "value" also keeps_key(props, key) also props[key] == value:
+            give value
+
+        call Runtime.record_assign(GUI.record_of(item.props), key, value) as ignored
+
+        provided (key == "value"
+                also (item.kind == "input" alternatively item.kind == "password" alternatively item.kind == "textarea")):
+            call Runtime.record_assign(GUI.record_of(item.props), "cursor",
+                    measure(GUI.text_of(value))) as moved
+
+            call Runtime.record_assign(GUI.record_of(item.props), "anchor", absent) as unselected
+
+        call GUI.touch() as touched
+        give value
+
+    job assign(ident: Mixed, values: Mixed):
+        # sets several properties of a widget at once and draws it again,
+        # without laying the window out again: for what only changes how a
+        # widget is drawn (a code editor's lines, colours, caret, and scroll),
+        # which is what a program changes on every key
+        item = GUI.widget(ident)
+
+        provided kind_of(values) != "Card":
+            fail GUIBadArgument
+
+        props = GUI.record_of(item.props)
+
+        walk key through field_names(values):
+            call Runtime.record_assign(props, key, values[key]) as stored
+
+        provided keeps_key(values, "value") also lacking keeps_key(values, "anchor"):
+            call Runtime.record_assign(props, "anchor", absent) as unselected
+
+        call GUI.repaint() as painted
+        give ident
+
+    job enable(ident: Mixed, enabled: Mixed):
+        call GUI.set(ident, "enabled",
+                enabled == yes alternatively (enabled != no also enabled != absent also enabled != 0)) as result
+
+        give result
+
+    job show(ident: Mixed, visible: Mixed):
+        call GUI.set(ident, "visible",
+                visible == yes alternatively (visible != no also visible != absent also visible != 0)) as result
+
+        give result
+
+    job focus(ident: Mixed):
+        call GUI.widget(ident) as checked
+        call GUI.set_field("focus", ident) as ignored
+        call GUI.touch() as touched
+        give ident
+
+    job on(ident: Mixed, event: Mixed, operation: Mixed):
+        item = GUI.widget(ident)
+
+        provided (kind_of(event) != "Phrase"
+                alternatively event == ""
+                alternatively kind_of(operation) != "Phrase"
+                alternatively operation == ""):
+            fail GUIBadArgument
+
+        call Runtime.record_assign(GUI.record_of(item.handlers), event, operation) as ignored
+        give ident
+
+    # ---------- events ----------
+    job push(item: Card):
+        events = GUI.state().events
+        add item to events
+
+        provided measure(events) > 1000:
+            call Runtime.record_assign(GUI.state(), "events",
+                    excerpt(events, measure(events) - 1000, measure(events))) as trimmed
+
+        give item
+
+    job emit(ident: Mixed, event: Mixed, value: Mixed):
+        item = GUI.widget(ident)
+        operation = absent
+
+        provided keeps_key(item.handlers, event):
+            operation = item.handlers[event]
+
+        call GUI.push({"type": event, "widget": ident, "value": value,
+                "operation": operation}) as pushed
+
+        give pushed
+
+    job idle():
+        give {"type": "idle", "widget": absent, "value": absent, "operation": absent}
+
+    job pop():
+        events = GUI.state().events
+
+        provided measure(events) == 0:
+            give absent
+
+        first_event = events[0]
+
+        call Runtime.record_assign(GUI.state(), "events",
+                excerpt(events, 1, measure(events))) as ignored
+
+        give first_event
+
+    job next():
+        call GUI.pop() as found
+
+        provided found == absent:
+            give GUI.idle()
+
+        give found
+
+    # ---------- closing and destroying ----------
+    job close(ident: Mixed):
+        call GUI.widget(ident) as checked
+        call GUIHost.close(GUI.state(), ident) as ignored
+        call GUI.set_field("closed", yes) as closed
+        give "success"
+
+    job destroy(ident: Mixed):
+        item = GUI.widget(ident)
+        state = GUI.state()
+
+        walk child through excerpt(item.children, 0, measure(item.children)):
+            call GUI.destroy(child) as ignored
+
+        parent = item.parent
+
+        provided parent != absent also GUI.exists(parent):
+            siblings = GUI.widget(parent).children
+            remove ident from siblings
+
+        widgets = GUI.record_of(state.widgets)
+        call Runtime.record_assign(state, "widgets", leaving_out(widgets, ident)) as removed
+        order = state.order
+        remove ident from order
+        windows = state.windows
+        remove ident from windows
+
+        walk key through ["focus", "hover", "pressed", "open"]:
+            provided state[key] == ident:
+                call Runtime.record_assign(state, key, absent) as cleared
+
+        call GUI.touch() as touched
+        give "success"
+
+    # ---------- collections ----------
+    job collection_key(item: Card):
+        kind = item.kind
+
+        provided kind == "table":
+            give "rows"
+
+        provided kind == "tree":
+            give "nodes"
+
+        provided kind among ["listbox", "select"]:
+            give "items"
+
+        fail GUIUnsupported
+
+    job collection(ident: Mixed):
+        item = GUI.widget(ident)
+        key = GUI.collection_key(item)
+        props = GUI.record_of(item.props)
+
+        provided lacking keeps_key(props, key):
+            call Runtime.record_assign(props, key, []) as created
+
+        give [item, key]
+
+    job append(ident: Mixed, value: Mixed):
+        found = GUI.collection(ident)
+        list = GUI.record_of(found[0].props)[found[1]]
+        add value to list
+        call GUI.touch() as touched
+        give measure(list)
+
+    job remove(ident: Mixed, index: Mixed):
+        found = GUI.collection(ident)
+        list = GUI.record_of(found[0].props)[found[1]]
+
+        provided (kind_of(index) != "Whole"
+                alternatively index < 0
+                alternatively index >= measure(list)):
+            fail GUIBadIndex
+
+        removed = list[index]
+
+        call Runtime.record_assign(GUI.record_of(found[0].props), found[1],
+                series_remove_at(list, index)) as replaced
+
+        # what was chosen stays the same item: one before the removed one moves
+        # up a place, and the removed one itself leaves nothing chosen
+        props = GUI.record_of(found[0].props)
+        chosen = GUILayout.number(props, "selection", -1)
+
+        provided chosen > index:
+            call Runtime.record_assign(props, "selection", chosen - 1) as moved_up
+        otherwise provided chosen == index:
+            call Runtime.record_assign(props, "selection", absent) as unchosen
+
+            provided found[0].kind == "select":
+                call Runtime.record_assign(props, "value", absent) as unvalued
+
+        call GUI.touch() as touched
+        give removed
+
+    job clear(ident: Mixed):
+        found = GUI.collection(ident)
+        props = GUI.record_of(found[0].props)
+        call Runtime.record_assign(props, found[1], []) as emptied
+        call Runtime.record_assign(props, "selection", absent) as unselected
+        call GUI.touch() as touched
+        give "success"
+
+    job select_index(ident: Mixed, index: Mixed):
+        found = GUI.collection(ident)
+        props = GUI.record_of(found[0].props)
+        list = props[found[1]]
+
+        provided (kind_of(index) != "Whole"
+                alternatively index < 0
+                alternatively index >= measure(list)):
+            fail GUIBadIndex
+
+        call Runtime.record_assign(props, "selection", index) as selected
+
+        provided found[0].kind == "select":
+            call Runtime.record_assign(props, "value", list[index]) as valued
+
+        call GUI.touch() as touched
+        give list[index]
+
+    # ---------- dialogs, clipboard, shortcuts, timers, theme ----------
+    job scripted_answer(spec: Card):
+        dialogs = GUI.state().dialogs
+
+        provided measure(dialogs) > 0:
+            first_dialog = dialogs[0]
+
+            call Runtime.record_assign(GUI.state(), "dialogs",
+                    excerpt(dialogs, 1, measure(dialogs))) as ignored
+
+            give first_dialog
+
+        provided keeps_key(spec, "default"):
+            give spec.default
+
+        give absent
+
+    job dialog(spec: Mixed):
+        provided kind_of(spec) != "Card":
+            fail GUIBadSpec
+
+        state = GUI.state()
+        answer = GUI.scripted_answer(spec)
+
+        provided state.mode == "windows":
+            call GUIHost.modal(state, spec, answer) as chosen
+            answer = chosen
+
+        call GUI.push({"type": "dialog", "widget": absent, "value": answer,
+                "operation": absent}) as pushed
+
+        give answer
+
+    job file_dialog(spec: Mixed):
+        provided kind_of(spec) != "Card":
+            fail GUIBadSpec
+
+        give GUI.scripted_answer(spec)
+
+    job clipboard_get():
+        # what is on the clipboard, which any other program may have put there
+        # (a password, a document): a program asks for it only at ring 8 or
+        # inward (the clipboard sector). A person's own Ctrl+V in a text field
+        # is GUI.pasted, which asks nothing
+        call GUI.pasted() as found
+        give found
+
+    job pasted():
+        state = GUI.state()
+
+        provided state.mode == "windows":
+            call GUIHost.clipboard_get(state) as text_value
+            give text_value
+
+        give state.clipboard
+
+    job clipboard_set(value: Mixed):
+        # puts text on the clipboard, where every other program can read it, at
+        # ring 8 or inward (the clipboard sector); a person's own Ctrl+C and
+        # Ctrl+X are GUI.copied
+        call GUI.copied(value) as kept
+        give kept
+
+    job copied(value: Mixed):
+        state = GUI.state()
+        content = GUI.text_of(value)
+        call GUI.set_field("clipboard", content) as stored
+
+        provided state.mode == "windows":
+            call GUIHost.clipboard_set(state, content) as sent
+
+        give content
+
+    job shortcut(window: Mixed, key: Mixed, operation: Mixed):
+        call GUI.widget(window) as checked
+
+        provided (kind_of(key) != "Phrase"
+                alternatively key == ""
+                alternatively kind_of(operation) != "Phrase"
+                alternatively operation == ""):
+            fail GUIBadArgument
+
+        call Runtime.record_assign(GUI.state().shortcuts, window + ":" + key, operation) as ignored
+        give key
+
+    job now():
+        state = GUI.state()
+
+        provided state.mode == "windows":
+            call Windows.tick_count() as ticks
+            give ticks - state.started
+
+        give state.clock
+
+    job timer(milliseconds: Mixed, operation: Mixed, repeating: Mixed):
+        provided (kind_of(milliseconds) != "Whole"
+                alternatively milliseconds < 1
+                alternatively kind_of(operation) != "Phrase"
+                alternatively operation == ""):
+            fail GUIBadArgument
+
+        state = GUI.state()
+        counter = GUI.record_of(state.counter)
+        number = counter.timer + 1
+        call Runtime.record_assign(counter, "timer", number) as ignored
+        ident = "timer-" + to_phrase(number)
+        call GUI.now() as current
+
+        call Runtime.record_assign(state.timers, ident, {"milliseconds": milliseconds,
+                "operation": operation, "repeating": repeating == yes,
+                "due": current + milliseconds}) as stored
+
+        give ident
+
+    job cancel_timer(ident: Mixed):
+        state = GUI.state()
+
+        provided kind_of(ident) != "Phrase" alternatively lacking keeps_key(state.timers, ident):
+            fail GUIUnknownWidget
+
+        call Runtime.record_assign(state, "timers", leaving_out(state.timers, ident)) as removed
+        give "success"
+
+    job fire_timers():
+        state = GUI.state()
+        call GUI.now() as current
+
+        walk ident through field_names(state.timers):
+            provided keeps_key(state.timers, ident):
+                timer = GUI.record_of(state.timers[ident])
+
+                provided timer.due <= current:
+                    call GUI.push({"type": "timer", "widget": absent, "value": ident,
+                            "operation": timer.operation}) as pushed
+
+                    provided timer.repeating:
+                        call Runtime.record_assign(timer, "due",
+                                current + timer.milliseconds) as again
+                    otherwise:
+                        call Runtime.record_assign(state, "timers",
+                                leaving_out(state.timers, ident)) as done
+
+        give 0
+
+    job theme(name: Mixed):
+        provided kind_of(name) != "Phrase" alternatively name == "":
+            fail GUIBadArgument
+
+        call GUI.set_field("theme", name) as stored
+        call GUI.touch() as touched
+        give name
+
+    job scale(size: Mixed):
+        # the size of everything the toolkit draws, counted in halves of a font
+        # pixel: 2 is one pixel of the screen for each pixel of the font (a
+        # character cell is 6 by 10 pixels), 3 is one and a half (9 by 15), 4 is
+        # two (12 by 20, the default), and so on up to 8 (four). It may change
+        # while a window is open: the picture is made again at the new size and
+        # the widgets are laid out again, so a program that shows text by what
+        # fits (a code editor's `capacity`) shows more or less of it at its next
+        # picture
+        provided kind_of(size) != "Whole" alternatively size < 2 alternatively size > 8:
+            fail GUIBadArgument
+
+        call GUI.set_field("scale", size) as stored
+        call GUI.set_field("frame", 0) as forgotten
+        call GUI.touch() as touched
+        give size
+
+    job look(name: Mixed):
+        # how widgets are drawn: "classic" (the default: beveled buttons, the
+        # two themes' colours) or "modern" (flat buttons with a thin edge and a
+        # calmer set of colours for each theme)
+        provided (kind_of(name) != "Phrase"
+                alternatively lacking (name == "classic" alternatively name == "modern")):
+            fail GUIBadArgument
+
+        call GUI.set_field("look", name) as stored
+        call GUI.touch() as touched
+        give name
+
+    # ---------- checking and inspecting ----------
+    job validate():
+        issues = []
+
+        walk ident through field_names(GUI.state().widgets):
+            item = GUI.widget(ident)
+
+            provided item.kind among ["button", "input", "password", "textarea", "code", "checkbox",
+                    "radio", "select", "listbox", "table", "tree", "slider", "canvas"]:
+                props = GUI.record_of(item.props)
+
+                named = (keeps_key(props,
+                        "label") also props.label != absent also props.label != "") alternatively (keeps_key(props,
+                        "text") also props.text != absent also props.text != "") alternatively (keeps_key(props,
+                        "accessible_name") also props.accessible_name != absent also props.accessible_name != "")
+
+                provided lacking named:
+                    add {"widget": ident, "issue": "missing accessible name"} to issues
+
+            provided item.parent != absent also lacking GUI.exists(item.parent):
+                add {"widget": ident, "issue": "missing parent"} to issues
+
+        give {"valid": measure(issues) == 0, "issues": issues}
+
+    job snapshot():
+        state = GUI.state()
+        widgets = {}
+
+        walk ident through field_names(state.widgets):
+            item = GUI.widget(ident)
+
+            widgets = card_set(widgets, ident, {"kind": item.kind, "parent": item.parent,
+                    "props": item.props, "children": item.children, "handlers": item.handlers})
+
+        give {"closed": state.closed, "focused": state.focus, "clipboard": state.clipboard,
+                "theme": state.theme, "shortcuts": state.shortcuts, "timers": state.timers,
+                "events": state.events, "widgets": widgets}

@@ -1,0 +1,412 @@
+## Purpose:
+##     Tests, written in BCC, for the rail layout of a BCC source
+##     (compiler/layout.bcc reads it, tools/layout.bcc writes it): which sources
+##     are in it, how a line of marks is read and what is refused with its line,
+##     how a source in the plain layout is written in it, that what is written
+##     comes back exactly and that the compiler reads both layouts as the same
+##     rows, how the parser, bcc fmt, and bcc layout deal with it (bcc fmt lays
+##     out a rail file in rails and proves the result is the same program), and,
+##     for every .bcc file of the BCC folder, that writing it in the rail layout
+##     and reading it back gives the file as it was and the same rows. The last
+##     trial is the proof that the two layouts are one program: if any file of
+##     BCC could be changed by a conversion, or by bcc fmt laying out its rails,
+##     it names it.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test` (the file is
+##     tests\\layout.bcc); `bcc verify` does that for every tests\\*.bcc file
+##     and runs the result from the BCC folder. It needs compiler/layout.bcc and
+##     tools/layout.bcc, the parser for the rows, tools/format.bcc for
+##     Format.run and Format.railed, and tools/evidence.bcc for the list of
+##     files of the BCC folder, which tests/structure.bcc reads in the same way.
+##     The trial of bcc layout writes its files in build/layout-test, and that
+##     of bcc fmt in build/layout-fmt, and removes them.
+##
+## Settings / parameters:
+##     None. Every text of a claim is written out in it, and every expected text
+##     was made by an exact copy of the jobs written in another program, which
+##     was also run on every .bcc file of the folder, and then read against the
+##     jobs by hand.
+##
+## Edge cases:
+##     The text of the rail layout is written in claims as a Phrase with \\n in
+##     it, so no line of this file begins with a bar, which would make the file
+##     itself a rail file. The files of tests/commands are left out of the last
+##     trial as the other checks of the structure test leave them out.
+##
+## Known limitations:
+##     The trial of the whole folder reads every file three times (to write it,
+##     to read it back, and for the rows) and takes about as long as the
+##     structure test's reading of every file. It proves that BCC's own source
+##     can be written in the rail layout and read back, and laid out there by
+##     bcc fmt; that the editor and the document generator can lay out a rail
+##     file is for a later release.
+##
+## Examples:
+##     bcc.exe test tests\\layout.bcc build\\layout-tests.exe
+
+raw mode
+needs "../compiler/layout.bcc"
+needs "../compiler/parser.bcc"
+needs "../tools/layout.bcc"
+needs "../tools/format.bcc"
+needs "../tools/evidence.bcc"
+
+test "a source is in the rail layout when some line of it begins with a bar and in no other case":
+    claim (Layout.is_railed("| job f():\n") == yes
+            also Layout.is_railed("job f():\n| | give 1\n") == yes
+            also Layout.is_railed("job f():\n    give 1\n") == no
+            also Layout.is_railed("    give \"| x\"\n") == no
+            also Layout.is_railed("") == no
+            also Layout.is_railed("a|b\n") == no
+            also Layout.is_railed("job f():\n  # | note\n") == no
+    ) as only_a_bar_at_the_start_of_a_line_makes_a_source_a_rail_source
+
+test "the rail marks a line begins with are counted by their two characters, up to one more than the most":
+    claim (Layout.marks_of("| | | x") == 3
+            also Layout.marks_of("|x") == 0
+            also Layout.marks_of("| ") == 1
+            also Layout.marks_of("| |") == 1
+            also Layout.marks_of("x") == 0
+            also Layout.marks_of("|") == 0
+            also Layout.marks_of("") == 0
+            also Layout.marks_of("| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | ") == 65
+            also Layout.marks_of("| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | x") == 64
+    ) as a_mark_is_a_bar_and_a_space_and_the_count_stops_after_the_most
+
+    claim Layout.most_marks() == 64 as and_the_most_is_64
+
+test "a source in the rail layout is written out as the plain layout, line for line, and one in the plain layout is given back as it is":
+    claim Layout.plain_of("job f():\n| give 1\n| provided x:\n| | give 2\n") == {"error": absent,
+            "text": "job f():\n    give 1\n    provided x:\n        give 2\n"} as the_rail_source_1_is_read_as_its_plain_layout
+
+    claim Layout.plain_of("library L:\n| job f(x):\n| | claim (x == 1\n| |         also x != 2)\n| | give 1\n") == {"error": absent,
+            "text": "library L:\n    job f(x):\n        claim (x == 1\n                also x != 2)\n        give 1\n"} as the_rail_source_2_is_read_as_its_plain_layout
+
+    claim Layout.plain_of("job f():\n| # note\n\n   \n| | \n| give 1\n") == {"error": absent,
+            "text": "job f():\n    # note\n\n\n\n    give 1\n"} as the_rail_source_3_is_read_as_its_plain_layout
+
+    claim Layout.plain_of("job f():\r\n| give 1\r\n") == {"error": absent,
+            "text": "job f():\n    give 1\n"} as the_rail_source_4_is_read_as_its_plain_layout
+
+    claim Layout.plain_of("job f():\n| |   # six\n| give 1\n") == {"error": absent,
+            "text": "job f():\n          # six\n    give 1\n"} as the_rail_source_5_is_read_as_its_plain_layout
+
+    claim Layout.plain_of("raw mode\nneeds \"../x.bcc\"\n\njob f():\n| give 1\n") == {"error": absent,
+            "text": "raw mode\nneeds \"../x.bcc\"\n\njob f():\n    give 1\n"} as the_rail_source_6_is_read_as_its_plain_layout
+
+    claim Layout.plain_of("job f():\n    give 1") == {"error": absent,
+            "text": "job f():\n    give 1"} as a_source_in_the_plain_layout_is_given_back_as_it_is_with_no_line_break_added
+
+    claim (Layout.plain_of("| " * 64 + "x\n") == {"error": absent, "text": " " * 256 + "x\n"}
+    ) as and_64_marks_are_the_most_that_are_read
+
+test "what is not a line of the rail layout is refused, with the number of its line":
+    claim Layout.plain_of("job f():\n    give 1\n| give 2\n") == {"error": "line 2: in the rail layout a line begins with a rail mark for each level, and this one begins with a space: write | and a space for each level of indentation (bcc layout rails writes them)",
+            "text": ""} as a_line_that_begins_with_spaces_in_a_rail_source_is_refused_with_its_line
+
+    claim Layout.plain_of("|x\n") == {"error": "line 1: a rail mark is a | and a space, and the text of a line comes after the last one",
+            "text": ""} as a_bar_with_no_space_after_it_is_refused
+
+    claim Layout.plain_of("| | |x\n") == {"error": "line 1: a rail mark is a | and a space, and the text of a line comes after the last one",
+            "text": ""} as and_one_after_the_last_mark_too
+
+    claim Layout.plain_of("|\n") == {"error": "line 1: a rail mark is a | and a space, and the text of a line comes after the last one",
+            "text": ""} as and_a_bar_alone
+
+    claim Layout.plain_of("job f():\n| give 1\n| | |\n") == {"error": "line 3: a rail mark is a | and a space, and the text of a line comes after the last one",
+            "text": ""} as and_marks_with_no_space_after_the_last
+
+    claim Layout.plain_of("job f():\n" + "| " * 65 + "x\n") == {"error": "line 2: a line begins with at most 64 rail marks",
+            "text": ""} as more_than_64_marks_are_refused_at_the_65th_and_not_after_a_loop_as_long_as_the_line
+
+    claim (Layout.space_error(7) == "line 7: in the rail layout a line begins with a rail mark for each level, and this one begins with a space: write | and a space for each level of indentation (bcc layout rails writes them)"
+            also Layout.bar_error(7) == "line 7: a rail mark is a | and a space, and the text of a line comes after the last one"
+            also Layout.many_error(7) == "line 7: a line begins with at most 64 rail marks"
+    ) as each_message_names_its_line
+
+test "a source in the plain layout is written in the rail layout, a mark for each four spaces, line for line":
+    claim Rails.written("job f():\n    give 1\n") == {"error": absent,
+            "text": "job f():\n| give 1\n"} as a_job_is_written_with_a_mark_for_each_level
+
+    claim Rails.written("library L:\n    job f(x):\n        claim (x == 1\n                also x != 2)\n        give 1\n") == {"error": absent,
+            "text": "library L:\n| job f(x):\n| | claim (x == 1\n| |         also x != 2)\n| | give 1\n"} as a_line_of_a_bracket_keeps_the_marks_of_its_statement_and_then_spaces
+
+    claim Rails.written("x = [1,\n        2]\n") == {"error": absent,
+            "text": "x = [1,\n|     2]\n"} as one_of_a_statement_at_level_0_takes_one_mark_and_the_rest_as_spaces
+
+    claim Rails.written("        x = [1,\n    2]\n") == {"error": absent,
+            "text": "| | x = [1,\n| 2]\n"} as one_that_is_less_indented_than_its_statement_gets_the_marks_that_fit
+
+    claim Rails.written("job f():\n      # six\n    give 1\n") == {"error": absent,
+            "text": "job f():\n|   # six\n| give 1\n"} as a_comment_indented_by_six_is_one_mark_and_two_spaces
+
+    claim Rails.written("job f():\n    give 1\n\n  \n    give 2\n") == {"error": absent,
+            "text": "job f():\n| give 1\n\n\n| give 2\n"} as empty_lines_and_lines_of_spaces_are_empty
+
+    claim Rails.written("x = [1,\n    # note\n    2]\n") == {"error": absent,
+            "text": "x = [1,\n| # note\n| 2]\n"} as a_comment_inside_an_open_bracket_is_a_line_of_the_bracket
+
+    claim Rails.written("raw mode\nneeds \"../x.bcc\"\n\njob f():\n    give 1\n") == {"error": absent,
+            "text": "raw mode\nneeds \"../x.bcc\"\n\njob f():\n| give 1\n"} as the_header_and_the_needs_lines_have_no_marks
+
+test "a source that cannot be written in the rail layout is refused with the reason and its line":
+    claim Rails.written("job f():\n  # two\n") == {"error": "line 2: an indentation of 2 space(s) that is less than a level cannot be written as rail marks",
+            "text": ""} as one_to_three_spaces_that_are_not_a_continuation_cannot_be_written
+
+    claim Rails.written("job f():\n\tgive 1\n") == {"error": "line 2: a tab cannot be written as rail marks",
+            "text": ""} as a_tab_cannot_be_written
+
+    claim Rails.written("job f():\n    | x\n") == {"error": "line 2: a line whose text begins with | cannot be written as rail marks",
+            "text": ""} as a_line_whose_text_begins_with_a_bar_cannot_be_written
+
+    claim Rails.written("| job f():\n") == {"error": "this source is already in the rail layout",
+            "text": ""} as a_source_that_is_in_the_rail_layout_is_refused_as_that
+
+    claim Rails.written("                                                                                                                                                                                                                                                                    x\n") == {"error": "line 1: more than 64 levels cannot be written as rail marks",
+            "text": ""} as more_than_64_levels_cannot_be_written
+
+    claim (Rails.tab_error(4) == "line 4: a tab cannot be written as rail marks"
+            also Rails.bar_error(4) == "line 4: a line whose text begins with | cannot be written as rail marks"
+            also Rails.levels_error(4) == "line 4: more than 64 levels cannot be written as rail marks"
+            also Rails.part_error(4,
+                    3) == "line 4: an indentation of 3 space(s) that is less than a level cannot be written as rail marks"
+            also Rails.already_error() == "this source is already in the rail layout"
+    ) as each_message_names_its_line_and_what_it_cannot_write
+
+test "what is written in the rail layout comes back exactly, and the compiler reads both layouts as the same rows":
+    sample = "raw mode\n\nlibrary Sample:\n    job total(items: Series):\n        added = 0\n\n        walk item through items:\n            provided item > 10 also item < 100:\n                added = added + item\n\n            # a note\n            otherwise:\n                added = added - 1\n\n        give (added\n                + 1\n                + 2)\n"
+    written = Rails.written(sample)
+    claim written.error == absent as the_sample_is_written
+    claim written.text == "raw mode\n\nlibrary Sample:\n| job total(items: Series):\n| | added = 0\n\n| | walk item through items:\n| | | provided item > 10 also item < 100:\n| | | | added = added + item\n\n| | | # a note\n| | | otherwise:\n| | | | added = added - 1\n\n| | give (added\n| |         + 1\n| |         + 2)\n" as in_the_rail_layout_the_rails_show_the_blocks_and_nothing_else
+    back = Layout.plain_of(written.text)
+    claim back.text == sample as and_reading_it_back_gives_the_sample_exactly
+
+    claim (Rails.written(back.text).text == written.text
+    ) as and_writing_that_again_gives_the_same_rail_layout
+
+    claim Rails.written(Layout.plain_of("raw mode\n\nlibrary Sample:\n| job total(items: Series):\n| | added = 0\n\n| | walk item through items:\n| | | provided item > 10 also item < 100:\n| | | | added = added + item\n\n| | | # a note\n| | | otherwise:\n| | | | added = added - 1\n\n| | give (added\n| |         + 1\n| |         + 2)\n").text).text == "raw mode\n\nlibrary Sample:\n| job total(items: Series):\n| | added = 0\n\n| | walk item through items:\n| | | provided item > 10 also item < 100:\n| | | | added = added + item\n\n| | | # a note\n| | | otherwise:\n| | | | added = added - 1\n\n| | give (added\n| |         + 1\n| |         + 2)\n" as and_a_rail_source_comes_back_as_itself_by_way_of_the_plain_layout
+    proof = Rails.same_rows(sample, written.text)
+
+    claim (proof.why == ""
+            also proof.rows == measure(Parser.rows(sample).rows)
+            also proof.rows > 5) as the_compiler_reads_both_as_the_same_rows
+
+test "two texts are the same program when the compiler reads them as the same rows, in either layout, and the first difference is named":
+    same = Rails.same_rows("job f():\n    give 1\n", "job f():\n    give 1\n")
+
+    claim (same.why == ""
+            also same.rows == measure(Parser.rows("job f():\n    give 1\n").rows)
+    ) as two_equal_texts_have_the_same_rows
+
+    differ = Rails.same_rows("job f():\n    give 1\n", "job f():\n    give 2\n")
+
+    claim (begins_with(differ.why, "row 2 (line 2 of the first text)")
+            also holds(differ.why, "is not the same in both")
+            also differ.rows == 0) as a_row_that_is_not_the_same_is_named_by_its_number_and_its_line
+
+    shifted = Rails.same_rows("job f():\n    give 1\n", "job f():\ngive 1\n")
+    claim holds(shifted.why, "is not the same in both") as and_so_is_one_at_another_level
+    longer = Rails.same_rows("job f():\n    give 1\n", "job f():\n    give 1\n    give 2\n")
+
+    claim (begins_with(longer.why, "the first text has ")
+            also holds(longer.why, " rows and the second has ")
+    ) as texts_of_different_length_are_refused_by_their_row_counts
+
+    broken = Rails.same_rows("job f(:\n    give (1\n", "job f():\n    give 1\n")
+
+    claim (begins_with(broken.why, "the first text does not read: ")
+    ) as a_text_that_does_not_read_is_refused_with_the_compilers_error
+
+    other = Rails.same_rows("job f():\n    give 1\n", "job f():\n    give (1\n")
+    claim begins_with(other.why, "the second text does not read: ") as and_so_is_the_second
+
+test "the parser reads either layout with the same rules, and the errors keep their lines":
+    claim Parser.rows("job f():\n    give 1\n| give 2\n").error == "line 2: in the rail layout a line begins with a rail mark for each level, and this one begins with a space: write | and a space for each level of indentation (bcc layout rails writes them)" as the_parser_refuses_a_line_that_begins_with_spaces_in_a_rail_source_with_the_layout_message
+
+    claim begins_with(Parser.rows("job f():\n| |  give 1\n").error,
+            "line 2: indentation must be a multiple of four spaces") as spaces_after_the_marks_of_a_row_are_read_as_spaces_and_refused_by_the_rule_there_always_was
+
+    claim begins_with(Parser.rows("job f():\n| \tgive 1\n").error,
+            "line 2: tabs are not allowed for indentation") as and_a_tab_by_the_rule_there_always_was
+
+    claim Parser.rows("job f():\n| give 1\n").error == absent as a_rail_source_is_read
+    claim Parser.rows("job f():\n    give 1\n").error == absent as and_a_plain_source_as_before
+
+test "bcc layout writes either layout, proves it, and never writes over a file":
+    call Runtime.remove_tree("build/layout-test") as cleared
+    call Runtime.make_parents("build/layout-test/rail.bcc") as made
+    rail_text = "raw mode\n\nlibrary Sample:\n| job total(items: Series):\n| | added = 0\n\n| | walk item through items:\n| | | provided item > 10 also item < 100:\n| | | | added = added + item\n\n| | | # a note\n| | | otherwise:\n| | | | added = added - 1\n\n| | give (added\n| |         + 1\n| |         + 2)\n"
+
+    call Runtime.save_text("build/layout-test/plain.bcc",
+            "raw mode\n\nlibrary Sample:\n    job total(items: Series):\n        added = 0\n\n        walk item through items:\n            provided item > 10 also item < 100:\n                added = added + item\n\n            # a note\n            otherwise:\n                added = added - 1\n\n        give (added\n                + 1\n                + 2)\n") as saved_plain
+
+    call Rails.convert("rails", "build/layout-test/plain.bcc",
+            "build/layout-test/out-rails.bcc") as to_rails
+
+    call Runtime.read_file("build/layout-test/out-rails.bcc") as written_rails
+
+    claim (to_rails == 0
+            also Memory.text(written_rails) == rail_text
+    ) as bcc_layout_rails_writes_the_rail_layout_and_exits_0
+
+    call Rails.convert("rails", "build/layout-test/plain.bcc",
+            "build/layout-test/out-rails.bcc") as again
+
+    claim again == 1 as and_never_writes_over_a_file
+
+    call Rails.convert("plain", "build/layout-test/out-rails.bcc",
+            "build/layout-test/out-plain.bcc") as to_plain
+
+    call Runtime.read_file("build/layout-test/out-plain.bcc") as written_plain
+
+    claim (to_plain == 0
+            also Memory.text(written_plain) == "raw mode\n\nlibrary Sample:\n    job total(items: Series):\n        added = 0\n\n        walk item through items:\n            provided item > 10 also item < 100:\n                added = added + item\n\n            # a note\n            otherwise:\n                added = added - 1\n\n        give (added\n                + 1\n                + 2)\n"
+    ) as bcc_layout_plain_writes_it_back_exactly
+
+    call Rails.convert("rails", "build/layout-test/out-rails.bcc",
+            "build/layout-test/never-1.bcc") as railed_twice
+
+    call Rails.convert("plain", "build/layout-test/plain.bcc",
+            "build/layout-test/never-2.bcc") as plain_twice
+
+    claim railed_twice == 1 also plain_twice == 1 as a_file_that_is_already_in_the_layout_is_refused
+
+    claim (Runtime.attributes("build/layout-test/never-1.bcc") < 0
+            also Runtime.attributes("build/layout-test/never-2.bcc") < 0) as and_nothing_is_written
+
+    call Runtime.save_text("build/layout-test/broken.bcc", "job f(:\n    give (1\n") as saved_broken
+
+    call Rails.convert("rails", "build/layout-test/broken.bcc",
+            "build/layout-test/never-3.bcc") as broken
+
+    claim (broken == 1
+            also Runtime.attributes("build/layout-test/never-3.bcc") < 0
+    ) as a_file_the_compiler_does_not_read_is_refused_and_nothing_is_written
+
+    call Rails.convert("rails", "build/layout-test/no-such-file.bcc",
+            "build/layout-test/never-4.bcc") as unread
+
+    call Rails.convert("rails", "build/layout-test/plain.bcc", ".bcc-ledger/never.bcc") as reserved
+
+    claim (unread == 2
+            also reserved == 2) as a_file_that_cannot_be_read_and_a_reserved_folder_are_exit_2
+
+    call Rails.command(["rails", "only-one-argument.bcc"]) as too_few
+    call Rails.command(["other", "a.bcc", "b.bcc"]) as not_a_direction
+    call Rails.command([]) as nothing_at_all
+
+    claim (too_few == 2
+            also not_a_direction == 2
+            also nothing_at_all == 2) as and_a_command_that_is_not_written_right_is_exit_2
+
+    call Runtime.remove_tree("build/layout-test") as removed
+
+test "bcc fmt lays out a rail file in the rail layout, proves it is the same program, and leaves alone what it cannot prove":
+    call Runtime.remove_tree("build/layout-fmt") as cleared
+    call Runtime.make_parents("build/layout-fmt/tidy.bcc") as made
+    tidy = "job start():\n| x = 1  # a\n| give x\n"
+    untidy = "job start():\n| x = 1 # a  \n| give x\n\n\n"
+    mixed = "job f():\n| give 1\n    give 2\n"
+    broken = "job f(:\n| give (1\n"
+    call Runtime.save_text("build/layout-fmt/tidy.bcc", tidy) as saved_tidy
+    call Runtime.save_text("build/layout-fmt/untidy.bcc", untidy) as saved_untidy
+    call Runtime.save_text("build/layout-fmt/mixed.bcc", mixed) as saved_mixed
+    call Runtime.save_text("build/layout-fmt/broken.bcc", broken) as saved_broken
+    call Format.run("build/layout-fmt/tidy.bcc", no) as left_alone
+    call Format.run("build/layout-fmt/tidy.bcc", yes) as checked_tidy
+    call Runtime.read_file("build/layout-fmt/tidy.bcc") as tidy_after
+
+    claim (left_alone == 0
+            also checked_tidy == 0
+            also Memory.text(tidy_after) == tidy
+    ) as a_rail_file_that_is_laid_out_already_is_unchanged
+
+    call Format.run("build/layout-fmt/untidy.bcc", yes) as checked_untidy
+    call Runtime.read_file("build/layout-fmt/untidy.bcc") as untidy_after_check
+
+    claim (checked_untidy == 1
+            also Memory.text(untidy_after_check) == untidy
+    ) as bcc_fmt_check_says_a_rail_file_needs_formatting_and_changes_nothing
+
+    call Format.run("build/layout-fmt/untidy.bcc", no) as formatted
+    call Runtime.read_file("build/layout-fmt/untidy.bcc") as laid_out
+
+    claim (formatted == 0
+            also Memory.text(laid_out) == tidy
+    ) as and_bcc_fmt_writes_it_in_rails_with_the_one_layout_of_every_file
+
+    call Format.run("build/layout-fmt/untidy.bcc", yes) as checked_again
+    claim checked_again == 0 as and_laying_it_out_again_changes_nothing
+    call Format.run("build/layout-fmt/mixed.bcc", no) as refused_mixed
+    call Format.run("build/layout-fmt/broken.bcc", no) as refused_broken
+    call Runtime.read_file("build/layout-fmt/mixed.bcc") as mixed_after
+    call Runtime.read_file("build/layout-fmt/broken.bcc") as broken_after
+
+    claim (refused_mixed == 2
+            also refused_broken == 2
+            also Memory.text(mixed_after) == mixed
+            also Memory.text(broken_after) == broken
+    ) as a_rail_file_that_does_not_read_or_is_not_the_same_program_is_refused_and_left_as_it_was
+
+    laid = Format.railed("job f():\n| give 1  \n")
+
+    claim (laid.error == absent
+            also laid.text == "job f():\n| give 1\n"
+            also laid.plain == "job f():\n    give 1\n"
+    ) as the_rails_and_the_plain_layout_they_were_made_from_are_both_given
+
+    claim (Format.railed("job f():\n    give 1\n").error == "this source is not in the rail layout"
+            also begins_with(Format.railed("job f():\n| give 1\n    give 2\n").error,
+                    "line 3: in the rail layout")
+            also Format.railed(broken).error != absent
+    ) as and_a_plain_source_a_mixed_one_and_one_the_compiler_does_not_read_are_refused_with_the_reason
+
+    call Runtime.remove_tree("build/layout-fmt") as removed
+
+test "every source file of BCC is written in the rail layout, comes back exactly, and is read by the compiler as the same rows":
+    call Evidence.files() as files
+    refused = []
+    changed = []
+    different = []
+    unlaid = []
+    moved = []
+    checked = 0
+
+    walk path through files:
+        provided finishes_with(path, ".bcc") also lacking begins_with(path, "tests/commands/"):
+            retrieve path as content
+            made = Rails.written(content)
+            checked = checked + 1
+
+            provided made.error != absent:
+                add path + ": " + made.error to refused
+            otherwise:
+                back = Layout.plain_of(made.text)
+
+                provided back.text != content:
+                    add path to changed
+
+                proof = Rails.same_rows(content, made.text)
+
+                provided proof.why != "":
+                    add path + ": " + proof.why to different
+
+                # a file that the structure test requires to be laid out (not a
+                # fixture or a parity program) is laid out in rails as it is
+                provided (Layout.is_railed(made.text)
+                        also lacking begins_with(path, "tests/programs/")
+                        also lacking begins_with(path, "tests/fixtures/")):
+                    laid = Format.railed(made.text)
+
+                    provided laid.error != absent:
+                        add path + ": " + laid.error to unlaid
+                    otherwise provided laid.text != made.text:
+                        add path to moved
+
+    claim checked > 100 as the_check_looked_at_the_source_files_and_not_at_nothing
+    claim refused == [] as every_source_file_of_BCC_can_be_written_in_the_rail_layout
+    claim changed == [] as and_reads_back_from_it_exactly_as_it_was
+    claim different == [] as and_the_compiler_reads_both_as_the_same_rows
+    claim unlaid == [] as and_bcc_fmt_can_lay_out_each_of_them_in_rails
+    claim moved == [] as and_laying_out_the_rails_of_a_file_that_is_laid_out_changes_nothing

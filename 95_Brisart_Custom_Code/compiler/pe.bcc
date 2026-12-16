@@ -1,0 +1,321 @@
+## Purpose:
+##     Writes Windows ARM64 executables (PE32+ console images, Machine 0xAA64):
+##     the DOS header, PE signature, COFF header, PE32+ optional header with 16
+##     data directories, and three sections:
+##     .rdata (the import tables of the Windows libraries the program calls, and
+##     every Phrase literal the program uses), .bss (zero-filled data: the
+##     call-depth counter, the runtime's scratch buffer, and the state of the
+##     heap allocator), and .text (the machine code from compiler/codegen.bcc).
+##     The heap itself is reserved with VirtualAlloc at run time
+##     (runtime/memory.bcc), so images stay small.
+##
+## Communication / relationships:
+##     compiler/pipeline.bcc builds an image in four steps, because instructions
+##     need the RVAs of import slots, literals, and .bss data before the code
+##     can be written:
+##     Pe.phrase_section(texts) places the literals; Pe.layout(section,
+##     Pe.every()) lays out an image that imports every function, which
+##     Codegen.discover (compiler/codegen.bcc) uses to find which functions the
+##     program reaches; Pe.layout(section, found.imports) lays out the real
+##     image with only those; and Pe.image(layout, code, entry) writes the file
+##     once the code exists. Both layouts share one placement of the literals,
+##     so their addresses agree.
+##     Pe.catalog() is the Windows functions a program may import, by library,
+##     derived from WinApi.functions() (compiler/winapi.bcc), the one list the
+##     checker also reads for the Windows.* intrinsics.
+##
+## Settings / parameters:
+##     ImageBase 0x140000000, SectionAlignment 4096, FileAlignment 512,
+##     subsystem 3 (Windows console), OS and subsystem version 6.0,
+##     DllCharacteristics 0x8160 (high-entropy VA, dynamic base, NX compatible,
+##     terminal-server aware), 8 MiB stack reserve (the compiler recurses deeply
+##     when it compiles itself), 1 MiB process-heap reserve (unused). The
+##     4096-byte .bss holds the call-depth counter at offset 0, the current
+##     `attempt` handler at offset 8, the heap state (base, committed, used) at
+##     offset 16, and a 64-byte scratch buffer at offset 64, and the runtime's
+##     global words (test counters) at offset 128. Each literal is stored 8-byte
+##     aligned as an 8-byte length followed by its bytes, the layout
+##     runtime/text.bcc uses for every Phrase, so a literal's RVA is a Phrase
+##     value. .rdata and .bss come before .text so their RVAs never depend on
+##     code size.
+##
+## Edge cases:
+##     The image has no relocation directory and is still safe to load at any
+##     base, because codegen only uses RIP-relative and relative addressing.
+##     TimeDateStamp and CheckSum are zero, so identical source always gives a
+##     byte-identical executable. .bss has no file data; the loader zero-fills
+##     it. The DOS header carries no stub program; Windows only reads "MZ" and
+##     e_lfanew.
+##     Phrase literals are stored once each, keyed by their content.
+##
+## Known limitations:
+##     Windows functions are imported by name from KERNEL32.dll, USER32.dll,
+##     GDI32.dll, and ADVAPI32.dll (the libraries WinApi.functions() names).
+##     Only GetStdHandle, WriteFile, and ExitProcess are always imported; every
+##     other function is imported only when the program reaches an intrinsic
+##     that calls it, so a program that opens no window has no USER32 import.
+##     Text literals are written as UTF-8 (Bytes.utf8), any character of Unicode
+##     but a control character; the names of libraries, functions, and sections
+##     are ASCII (Bytes.ascii). No resources, no version information, no
+##     Authenticode signature.
+##
+## Examples:
+##     section = Pe.phrase_section(["RESULT "])
+##     layout = Pe.layout(section, ["CreateFileA"])
+##     image = Pe.image(layout, code, entry_offset)
+
+needs "bytes.bcc"
+needs "winapi.bcc"
+
+library Pe:
+    job catalog():
+        # every function a program may import, by library, in the order the
+        # import table lists them:
+        # the rows of WinApi.functions() (compiler/winapi.bcc), which also gives
+        # the checker its Windows.* intrinsics. The three the platform routines
+        # always need come first; the rest are imported only when the program
+        # reaches an intrinsic that calls them (Codegen.discover).
+        catalog = {}
+
+        walk row through WinApi.functions():
+            members = []
+
+            provided keeps_key(catalog, row[0]):
+                members = catalog[row[0]]
+
+            catalog = card_set(catalog, row[0], members + [row[1]])
+
+        give catalog
+
+    job every():
+        # every function in the catalog, for the discovery pass (which needs a
+        # slot for whatever the code might call)
+        names = []
+        catalog = Pe.catalog()
+
+        walk library through field_names(catalog):
+            names = names + catalog[library]
+
+        give names
+
+    job always():
+        give ["GetStdHandle", "WriteFile", "ExitProcess"]
+
+    job library_of(name: Phrase):
+        catalog = Pe.catalog()
+
+        walk library through field_names(catalog):
+            provided name among catalog[library]:
+                give library
+
+        give absent
+
+    job phrase_section(texts: Series):
+        # the Phrase literals as they sit at the start of .rdata: each 8-byte
+        # aligned, an 8-byte length then its bytes.
+        # They come first so their addresses do not depend on which functions
+        # are imported, and so the two layouts of a build (all imports, then
+        # only the used ones) share one placement.
+        # Appended in place: cost is linear in size.
+        base = 4096
+        out = []
+        placed = {}
+
+        walk value through texts:
+            encoded = Bytes.utf8(value)
+            call Bytes.extend(out, Bytes.zeros(Bytes.align(measure(out), 8) - measure(out)))
+            placed = card_set(placed, value, {"rva": base + measure(out), "size": measure(encoded)})
+            call Bytes.extend(out, Bytes.le(measure(encoded), 8))
+            call Bytes.extend(out, encoded)
+
+        call Bytes.extend(out, Bytes.zeros(Bytes.align(measure(out), 8) - measure(out)))
+        give {"bytes": out, "placed": placed}
+
+    job layout(section: Card, wanted: Series):
+        # the .rdata and .bss layout of an image that imports the always-needed
+        # functions plus `wanted` (a Series of function names): the Phrase
+        # literals (Pe.phrase_section), then one import descriptor per library,
+        # all lookup tables together, all address tables together (the loader
+        # fills these), then library names and hint/name entries
+        base = 4096
+        start = measure(section.bytes)
+        chosen = Pe.always() + []
+
+        walk name through wanted:
+            provided lacking (name among chosen):
+                add name to chosen
+
+        libraries = []
+        members = {}
+
+        walk name through chosen:
+            library = Pe.library_of(name)
+
+            provided lacking (library among libraries):
+                add library to libraries
+                members = card_set(members, library, [])
+
+            list = members[library]
+            add name to list
+
+        library_count = measure(libraries)
+        descriptors = (library_count + 1) * 20
+
+        # the address tables hold 64-bit slots that code loads with a scaled
+        # LDR, so every slot must start on a multiple of 8: the descriptors are
+        # 20 bytes each, so a block of an odd number of them (two libraries and
+        # the terminator: 60 bytes) is padded, and what follows it starts
+        # aligned
+        padding = Bytes.align(descriptors, 8) - descriptors
+        total = 0
+
+        walk library through libraries:
+            total = total + (measure(members[library]) + 1) * 8
+
+        lookup_start = start + descriptors + padding
+        address_start = lookup_start + total
+        names_start = address_start + total
+        blocks = []
+        position = names_start
+
+        walk library through libraries:
+            label = Bytes.ascii(library) + [0]
+
+            provided measure(label) % 2 == 1:
+                label = label + [0]
+
+            add {"library": library, "name_at": position, "label": label} to blocks
+            position = position + measure(label)
+
+        slots = {}
+        name_entries = []
+        lookups = []
+        addresses = []
+        descriptor_bytes = []
+        lookup_offset = lookup_start
+        address_offset = address_start
+
+        walk block through blocks:
+            thunks = []
+
+            walk name through members[block.library]:
+                hint = [0, 0] + Bytes.ascii(name) + [0]
+
+                provided measure(hint) % 2 == 1:
+                    hint = hint + [0]
+
+                add {"name": name, "bytes": hint} to name_entries
+                slots = card_set(slots, name, base + address_offset + measure(thunks))
+                thunks = thunks + Bytes.le(base + position, 8)
+                position = position + measure(hint)
+
+            thunks = thunks + Bytes.zeros(8)
+            call Bytes.extend(lookups, thunks)
+            call Bytes.extend(addresses, thunks)
+
+            call Bytes.extend(descriptor_bytes, Bytes.le(base + lookup_offset,
+                    4) + Bytes.zeros(8) + Bytes.le(base + block.name_at,
+                    4) + Bytes.le(base + address_offset, 4))
+
+            lookup_offset = lookup_offset + measure(thunks)
+            address_offset = address_offset + measure(thunks)
+
+        call Bytes.extend(descriptor_bytes, Bytes.zeros(20))
+        call Bytes.extend(descriptor_bytes, Bytes.zeros(padding))
+        out = []
+        call Bytes.extend(out, section.bytes)
+        call Bytes.extend(out, descriptor_bytes)
+        call Bytes.extend(out, lookups)
+        call Bytes.extend(out, addresses)
+
+        walk block through blocks:
+            call Bytes.extend(out, block.label)
+
+        walk entry through name_entries:
+            call Bytes.extend(out, entry.bytes)
+
+        bss_rva = base + Bytes.align(measure(out), 4096)
+        bss_size = 4096
+
+        give {
+            "bytes": out,
+            "rva": base,
+            "imports": slots,
+            "texts": section.placed,
+            "import_directory": [base + start, descriptors],
+            "address_directory": [base + address_start, total],
+            "bss_rva": bss_rva,
+            "bss_size": bss_size,
+            "depth": bss_rva,
+            "handler": bss_rva + 8,
+            "scratch": bss_rva + 64,
+            "state": bss_rva + 128,
+            "heap": bss_rva + 16,
+            "text_rva": bss_rva + Bytes.align(bss_size, 4096)
+        }
+
+    job section(name: Phrase, size: Whole, rva: Whole, raw_size: Whole, raw_offset: Whole,
+            flags: Whole):
+        label = Bytes.ascii(name)
+
+        give label + Bytes.zeros(8 - measure(label)) + Bytes.le(size, 4) + Bytes.le(rva,
+                4) + Bytes.le(raw_size, 4) + Bytes.le(raw_offset,
+                4) + Bytes.zeros(12) + Bytes.le(flags, 4)
+
+    job image(layout: Card, code: Series, entry: Whole):
+        headers_size = 512
+        rdata_raw = Bytes.align(measure(layout.bytes), 512)
+        text_raw = Bytes.align(measure(code), 512)
+        text_rva = layout.text_rva
+        image_size = text_rva + Bytes.align(measure(code), 4096)
+        dos = [77, 90] + Bytes.zeros(58) + Bytes.le(64, 4)
+
+        coff = [80, 69, 0, 0] + Bytes.le(43620, 2) + Bytes.le(3,
+                2) + Bytes.zeros(12) + Bytes.le(240, 2) + Bytes.le(34, 2)
+
+        optional = Bytes.le(523, 2) + [1, 0] + Bytes.le(text_raw, 4) + Bytes.le(rdata_raw,
+                4) + Bytes.le(layout.bss_size, 4)
+
+        optional = optional + Bytes.le(text_rva + entry, 4) + Bytes.le(text_rva,
+                4) + Bytes.le(5368709120, 8)
+
+        optional = optional + Bytes.le(4096, 4) + Bytes.le(512, 4) + Bytes.le(6,
+                2) + Bytes.zeros(2) + Bytes.zeros(4)
+
+        optional = optional + Bytes.le(6,
+                2) + Bytes.zeros(2) + Bytes.zeros(4) + Bytes.le(image_size,
+                4) + Bytes.le(headers_size, 4)
+
+        optional = optional + Bytes.zeros(4) + Bytes.le(3, 2) + Bytes.le(33120, 2)
+
+        optional = optional + Bytes.le(8388608, 8) + Bytes.le(4096, 8) + Bytes.le(1048576,
+                8) + Bytes.le(4096, 8)
+
+        optional = optional + Bytes.zeros(4) + Bytes.le(16, 4)
+        directories = Bytes.zeros(8)
+
+        directories = directories + Bytes.le(layout.import_directory[0],
+                4) + Bytes.le(layout.import_directory[1], 4)
+
+        directories = directories + Bytes.zeros(80)
+
+        directories = directories + Bytes.le(layout.address_directory[0],
+                4) + Bytes.le(layout.address_directory[1], 4)
+
+        directories = directories + Bytes.zeros(24)
+
+        sections = Pe.section(".rdata", measure(layout.bytes), layout.rva, rdata_raw, headers_size,
+                1073741888)
+
+        sections = sections + Pe.section(".bss", layout.bss_size, layout.bss_rva, 0, 0, 3221225600)
+
+        sections = sections + Pe.section(".text", measure(code), text_rva, text_raw,
+                headers_size + rdata_raw, 1610612768)
+
+        out = dos + coff + optional + directories + sections
+        call Bytes.extend(out, Bytes.zeros(headers_size - measure(out)))
+        call Bytes.extend(out, layout.bytes)
+        call Bytes.extend(out, Bytes.zeros(rdata_raw - measure(layout.bytes)))
+        call Bytes.extend(out, code)
+        call Bytes.extend(out, Bytes.zeros(text_raw - measure(code)))
+        give out

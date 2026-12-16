@@ -1,0 +1,37 @@
+## Purpose:
+##     A graphical program in BCC's window language, one of three examples of
+##     the toolkit: a form written with the readable window, make, change, and
+##     when statements.
+##
+## Communication / relationships:
+##     Built and run headless by tests/gui_examples.bcc, which saves its first
+##     frame and compares the picture with a recorded hash. Run it in a real
+##     window with `bcc run examples\gui\readable_gui.bcc`; it waits for the
+##     user until the window is closed. Its widgets and events are the GUI
+##     library (runtime/library/gui/model.bcc and the files beside it).
+##
+## Settings / parameters:
+##     BCC_GUI=headless runs without a window; BCC_GUI_SCRIPT names a .bccv file
+##     of scripted input (see runtime/library/gui/run.bcc).
+##
+## Edge cases:
+##     In a window the program ends when the window is closed, returning the
+##     close event.
+##
+## Known limitations:
+##     The handler jobs it names (Application.save) are not defined here; an
+##     event carries the name for the program to act on.
+##
+## Examples:
+##     bcc.exe run examples\gui\readable_gui.bcc
+
+job start():
+    window {"id": "main", "title": "Readable BCC"} as main
+    place column {"id": "content"} inside main as content
+    place label {"id": "title", "text": "Simple syntax"} inside content as heading
+    place input {"id": "name", "accessible_name": "Name", "value": ""} inside content as _name
+    place button {"id": "save", "text": "Save"} inside content as save
+    react save click run Application.save
+    adjust heading text to "Ready"
+    call GUI.run(main) as event
+    give event

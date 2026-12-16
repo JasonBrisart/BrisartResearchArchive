@@ -1,0 +1,1632 @@
+## Purpose:
+##     The painter of BCC's graphical toolkit, written in BCC: given the widget
+##     tree and the rectangles GUILayout computed, it draws every widget into a
+##     pixel buffer with GUIDraw. It owns what things look like: the light and
+##     dark themes, a button's bevel and how it looks pressed, a text field's
+##     caret, a check box's tick, a list's scroll bar, the open drop-down list,
+##     a dialog box, and a code editor (GUIPaint.code_view): the rows the
+##     program gives it, numbered, with coloured pieces, selected stretches,
+##     marked rows, a caret, and the row the caret is on.
+##
+## Communication / relationships:
+##     GUI.frame (model.bcc) calls GUIPaint.render(state, window) after
+##     GUILayout.compute; the host (host.bcc) then shows the pixels.
+##     Drawing is read-only with respect to the widget tree: it never changes a
+##     widget, only the buffer. Colours come from one palette Card per theme
+##     ("light" or "dark"; any other name draws light), so a new set of colours
+##     is one more entry in GUIPaint.palettes. GUI.look chooses between two
+##     looks: classic, which is what every program drew before it existed, and
+##     modern (the sets modern_light and modern_dark: flat buttons with a thin
+##     edge, calmer colours), chosen by GUIPaint.palette_for.
+##
+## Settings / parameters:
+##     Props the painter reads: text, label, value, items, entries (a
+##     menu_item's menu), rows, columns, nodes, selection, scroll, cursor,
+##     minimum, maximum, option, background (a 0xRRGGBB number, canvas only),
+##     enabled, and visible; for a field anchor (where its selection is held),
+##     for a code editor hits (marks behind the text, [row, first, last, kind]:
+##     kind 1 a place a search found, kind 2 a bracket), wide, left, ruler (a
+##     column to draw a faint line after), and guides (indent guides, each [row,
+##     column], a faint line one pixel wide and one row high at the left of that
+##     column), and for a strip of tabs closable (a close button on each tab).
+##     Styles: a button's "style" is "primary" (filled with the accent colour,
+##     its text in on_accent: the one action that matters most) or "quiet" (no
+##     face until the pointer is on it); a label's is "heading" (accent, drawn
+##     bold, with a rule under it) or "muted" (the disabled colour). A status
+##     line reads "tone" (good, bad, or busy: a coloured marker at its left;
+##     GUIPaint.tone_colour) and "detail" (text at its right, in the disabled
+##     colour). A separator inside a row, toolbar, or menu is a line from top to
+##     bottom, and across a column a line from side to side. Each theme also has
+##     the colours good, bad, busy, and accent_hover. A program that asks for
+##     none of these draws exactly as before. A code editor reads lines,
+##     numbers, spans (per row, pieces as [start, stop, class]), picks ([row,
+##     from, to]), marks ([row, kind]), caret, current, gutter, left, top, and
+##     total, and writes one prop, capacity ([rows, columns] that fit), which is
+##     how a program learns how much to show;
+##     class numbers are GUIPaint.syntax_colors. State it reads: focus, hover,
+##     pressed, open, theme, scale, and modal. All metrics derive from the font:
+##     fw and fh are a character cell's width and a line's height.
+##
+## Edge cases:
+##     A widget with no rectangle (hidden, or in an unselected tab) is skipped,
+##     as are its children.
+##     Phrase wider than its field is clipped; a text field scrolls horizontally
+##     so that the caret stays visible. A slider or progress bar with a minimum
+##     equal to its maximum draws empty.
+##     Non-ASCII characters draw as boxes.
+##
+## Known limitations:
+##     Flat 2-D drawing only: no anti-aliasing, no gradients, no shadows, no
+##     rounded corners except the radio buttons' discs, and no images. Disabled
+##     widgets are drawn with greyed text rather than a pattern.
+##
+## Examples:
+##     call GUIPaint.render(state, "main") as ctx
+
+raw mode
+
+library GUIPaint:
+    job palettes():
+        # both colour sets, built once and kept for the whole run (global word
+        # 13)
+        kept = Runtime.global_get(13)
+
+        provided kept == absent:
+            built = {"dark": {"bg": 2105636, "text": 15264493, "face": 3948611, "light": 6251368,
+                    "shadow": 1710618, "field": 2829616, "border": 6251368, "accent": 9090296,
+                    "on_accent": 2105636, "disabled": 8421504, "hover": 4934475, "pressed": 3158064,
+                    "good": 6730359, "bad": 15100268, "busy": 15123265, "accent_hover": 10734841},
+                    "light": {"bg": 15790320, "text": 2105376, "face": 14803425, "light": 16777215,
+                    "shadow": 8421504, "field": 16777215, "border": 8421504, "accent": 3108830,
+                    "on_accent": 16777215, "disabled": 9474192, "hover": 15329769,
+                    "pressed": 13158600, "good": 2132544, "bad": 13115430, "busy": 13921024,
+                    "accent_hover": 2318756}, "modern_dark": {"bg": 2434342, "text": 13948116,
+                    "face": 3355447, "light": 4934480, "shadow": 5592409, "field": 1973790,
+                    "border": 4868687, "accent": 7124735, "on_accent": 1776412, "disabled": 9671571,
+                    "hover": 4539723, "pressed": 5789791, "good": 7588241, "bad": 16025457,
+                    "busy": 15057019, "accent_hover": 9423871, "button": 3947585},
+                    "modern_light": {"bg": 15987699, "text": 2039583, "face": 15329769,
+                    "light": 16777215, "shadow": 12895428, "field": 16777215, "border": 13421772,
+                    "accent": 26560, "on_accent": 16777215, "disabled": 7566195, "hover": 15069691,
+                    "pressed": 13427959, "good": 1014543, "bad": 12856092, "busy": 10312960,
+                    "accent_hover": 23198, "button": 16777215}}
+
+            call Runtime.global_set(13, built) as stored
+            give GUI.record_of(Runtime.global_get(13))
+
+        give GUI.record_of(kept)
+
+    job palette(theme: Phrase):
+        sets = GUIPaint.palettes()
+
+        provided theme == "dark":
+            give GUI.record_of(sets.dark)
+
+        give GUI.record_of(sets.light)
+
+    job palette_for(state: Card):
+        # the colours a picture is drawn with: those of the state's theme in the
+        # state's look (GUI.look). The modern look has its own light and dark
+        # sets, and a "button" colour that the classic sets have no use for
+        sets = GUIPaint.palettes()
+
+        provided state.look == "modern" also state.theme == "dark":
+            give GUI.record_of(sets.modern_dark)
+
+        provided state.look == "modern":
+            give GUI.record_of(sets.modern_light)
+
+        give GUIPaint.palette(state.theme)
+
+    job rect_of(state: Card, ident: Phrase):
+        rects = GUI.record_of(state.rects)
+
+        provided keeps_key(rects, ident):
+            give rects[ident]
+
+        give absent
+
+    job props_of(ident: Phrase):
+        give GUI.record_of(GUI.widget(ident).props)
+
+    job centered(ctx: Whole, x: Whole, y: Whole, w: Whole, h: Whole, value: Phrase, color: Whole,
+            scale: Whole):
+        width = GUIDraw.text_width(value, scale)
+
+        call GUIDraw.text(ctx, x + quotient(w - width, 2), y + quotient(h - 4 * scale, 2), value,
+                color) as drawn
+
+        give 0
+
+    job disc(ctx: Whole, x: Whole, y: Whole, widths: Series, scale: Whole, color: Whole):
+        # a small filled circle drawn as horizontal bars of the given widths,
+        # counted in font pixels and placed by GUIDraw.half at `scale`, so it
+        # fills the same box at every size
+        size = 0
+
+        walk bar through widths:
+            provided bar > size:
+                size = bar
+
+        row = 0
+
+        walk bar through widths:
+            top = GUIDraw.half(row, scale)
+
+            call GUIDraw.rect(ctx, x + quotient((size - bar) * scale, 4), y + top,
+                    GUIDraw.half(bar, scale), GUIDraw.half(row + 1, scale) - top, color) as ignored
+
+            row = row + 1
+
+        give 0
+
+    job bevel(ctx: Whole, x: Whole, y: Whole, w: Whole, h: Whole, pal: Card, raised: Truth):
+        top_left = pal.light
+        bottom_right = pal.shadow
+
+        provided lacking raised:
+            top_left = pal.shadow
+            bottom_right = pal.light
+
+        call GUIDraw.rect(ctx, x, y, w, 1, top_left) as a
+        call GUIDraw.rect(ctx, x, y, 1, h, top_left) as b
+        call GUIDraw.rect(ctx, x, y + h - 1, w, 1, bottom_right) as c
+        call GUIDraw.rect(ctx, x + w - 1, y, 1, h, bottom_right) as d
+        give 0
+
+    job field(ctx: Whole, x: Whole, y: Whole, w: Whole, h: Whole, pal: Card, focused: Truth):
+        call GUIDraw.rect(ctx, x, y, w, h, pal.field) as filled
+        border = pal.border
+
+        provided focused:
+            border = pal.accent
+
+        call GUIDraw.frame(ctx, x, y, w, h, border) as outlined
+        give 0
+
+    job tone_colour(tone: Phrase, pal: Card):
+        # the colour of a status line's tone: good (green), bad (red), busy
+        # (amber), or -1 for none
+        provided tone == "good":
+            give pal.good
+
+        provided tone == "bad":
+            give pal.bad
+
+        provided tone == "busy":
+            give pal.busy
+
+        give -1
+
+    job ink(props: Card, pal: Card):
+        provided GUILayout.flag(props, "enabled", yes):
+            give pal.text
+
+        give pal.disabled
+
+    job caption(ctx: Whole, state: Card, ident: Phrase, x: Whole, y: Whole, h: Whole, props: Card,
+            pal: Card, scale: Whole):
+        # the label to the left of a field; returns the width it took (the same
+        # for every field of a column, so they line up)
+        label = GUILayout.words(props, "label")
+
+        provided label == "":
+            give 0
+
+        call GUIDraw.text(ctx, x, y + quotient(h - 4 * scale, 2), label,
+                GUIPaint.ink(props, pal)) as drawn
+
+        give GUILayout.caption_width(state, ident, 3 * scale)
+
+    job bar_width(scale: Whole):
+        # the width of a scroll bar in pixels, wide enough to take with a mouse
+        # at every size: 10 at scale 2 (one pixel for each pixel of the font),
+        # 16 at 4, 28 at 8
+        give 4 + 3 * scale
+
+    job bar_layout(x: Whole, y: Whole, w: Whole, h: Whole, scale: Whole, total: Whole, shown: Whole,
+            first: Whole):
+        # where the scroll bar of a box is, and where its thumb is, or absent
+        # when everything fits.
+        # The box is x, y, w by h (for a table, the part below its heading); the
+        # bar is at its right edge, two pixels in from the edge, top, and
+        # bottom. {"x", "y", "w", "h", "thumb" (its height), "offset" (from the
+        # top of the bar), "room" (what the thumb can move), "last" (the highest
+        # first row), "first" (the first row, kept between 0 and last), "shown",
+        # "total", "across"}. Both the painter and the mouse (GUIInput.bar_for)
+        # ask this, so what is drawn is what is clicked
+        provided total <= shown alternatively total <= 0 alternatively shown <= 0:
+            give absent
+
+        width = GUIPaint.bar_width(scale)
+        height = h - 4
+
+        provided height < 8:
+            give absent
+
+        thumb = quotient(height * shown, total)
+        smallest = 2 * width
+
+        provided thumb < smallest:
+            thumb = smallest
+
+        provided thumb > height:
+            thumb = height
+
+        last = total - shown
+        position = first
+
+        provided position > last:
+            position = last
+
+        provided position < 0:
+            position = 0
+
+        room = height - thumb
+
+        give {"x": x + w - width - 2, "y": y + 2, "w": width, "h": height, "thumb": thumb,
+                "offset": quotient(room * position, last), "room": room, "last": last,
+                "first": position, "shown": shown, "total": total, "across": no}
+
+    job code_columns(w: Whole, gutter: Whole, scale: Whole):
+        # how many columns of text a code editor w pixels wide shows: what is
+        # left of its width after the column of numbers, the scroll bar, and the
+        # margins
+        give quotient(w - (gutter * 3 * scale + 8) - GUIPaint.bar_width(scale) - 8, 3 * scale)
+
+    job code_rows(h: Whole, scale: Whole, sideways: Truth):
+        # how many rows of text a code editor h pixels tall shows: its height
+        # less the margins, and less the room of the bar along the bottom when
+        # there is one (`sideways`: the text is wider than it)
+        room = h - 8
+
+        provided sideways:
+            room = room - GUIPaint.bar_width(scale) - 4
+
+        give quotient(room, 5 * scale)
+
+    job hbar_layout(x: Whole, y: Whole, w: Whole, h: Whole, scale: Whole, gutter: Whole,
+            total: Whole, shown: Whole, first: Whole):
+        # the scroll bar along the bottom of a code editor x, y, w by h: it
+        # starts at the right of the column of numbers, ends before the corner
+        # of the bar at the right, and its thumb is as long as the part of the
+        # text's width that is shown. The same card as GUIPaint.bar_layout, with
+        # "across" yes: "x" is where the track starts, "w" its length, "h" its
+        # thickness
+        provided total <= shown alternatively total <= 0 alternatively shown <= 0:
+            give absent
+
+        width = GUIPaint.bar_width(scale)
+        left = x + gutter * 3 * scale + 9
+        length = x + w - width - 4 - left
+
+        provided length < 8:
+            give absent
+
+        thumb = quotient(length * shown, total)
+
+        provided thumb < 2 * width:
+            thumb = 2 * width
+
+        provided thumb > length:
+            thumb = length
+
+        last = total - shown
+        position = first
+
+        provided position > last:
+            position = last
+
+        provided position < 0:
+            position = 0
+
+        room = length - thumb
+
+        give {"x": left, "y": y + h - width - 2, "w": length, "h": width, "thumb": thumb,
+                "offset": quotient(room * position, last), "room": room, "last": last,
+                "first": position, "shown": shown, "total": total, "across": yes}
+
+    job bar_mode(state: Card, ident: Phrase, across: Truth):
+        # how a widget's scroll bar is drawn (the one at the side, or with
+        # `across` the one along the bottom): 2 while its thumb is being
+        # dragged, 1 while the pointer is over the bar, else 0
+        provided (state.drag != absent
+                also GUI.record_of(state.drag).widget == ident
+                also GUI.record_of(state.drag).across == across):
+            give 2
+
+        provided (state.bar_hot != absent
+                also GUI.text_of(state.bar_hot) == GUIPaint.bar_key(ident, across)):
+            give 1
+
+        give 0
+
+    job bar_key(ident: Phrase, across: Truth):
+        # what state.bar_hot holds for a widget's bar: the widget's id, and for
+        # the bar along the bottom the id and /across
+        provided across:
+            give ident + "/across"
+
+        give ident
+
+    job scrollbar(ctx: Whole, bar: Mixed, mode: Whole, pal: Card):
+        # draws a bar GUIPaint.bar_layout made: the track, and the thumb inset
+        # two pixels each side, in the colour of the shadow, darker under the
+        # pointer, and the accent while it is dragged
+        provided bar == absent:
+            give 0
+
+        call GUIDraw.rect(ctx, bar.x, bar.y, bar.w, bar.h, pal.face) as track
+        colour = pal.shadow
+
+        provided mode == 1:
+            colour = pal.disabled
+
+        provided mode == 2:
+            colour = pal.accent
+
+        provided bar.across:
+            call GUIDraw.rect(ctx, bar.x + bar.offset, bar.y + 2, bar.thumb, bar.h - 4,
+                    colour) as thumb_across
+
+            give 0
+
+        call GUIDraw.rect(ctx, bar.x + 2, bar.y + bar.offset, bar.w - 4, bar.thumb,
+                colour) as thumb
+
+        give 0
+
+    job text_field(ctx: Whole, state: Card, ident: Phrase, x: Whole, y: Whole, w: Whole, h: Whole,
+            props: Card, pal: Card, scale: Whole, secret: Truth):
+        taken = GUIPaint.caption(ctx, state, ident, x, y, h, props, pal, scale)
+        fx = x + taken
+        fw_field = w - taken
+        focused = state.focus == ident
+        call GUIPaint.field(ctx, fx, y, fw_field, h, pal, focused) as drawn
+        value = GUILayout.words(props, "value")
+        shown = value
+
+        provided secret:
+            shown = "*" * measure(value)
+
+        cursor = GUILayout.number(props, "cursor", measure(value))
+
+        provided cursor > measure(value):
+            cursor = measure(value)
+
+        cell = 3 * scale
+        room = quotient(fw_field - 12, cell)
+
+        provided room < 1:
+            room = 1
+
+        first_index = 0
+
+        provided cursor >= room:
+            first_index = cursor - room + 1
+
+        visible = excerpt(shown, first_index, first_index + room)
+        old = GUIDraw.clip_to(ctx, fx + 2, y + 2, fw_field - 4, h - 4)
+
+        # the selected text, behind the words: the part of it that is shown
+        low = GUILayout.select_low(props, measure(value))
+        high = GUILayout.select_high(props, measure(value))
+
+        provided focused also high > low:
+            from_index = greatest(low, first_index)
+            to_index = least(high, first_index + room)
+
+            provided to_index > from_index:
+                call GUIDraw.rect(ctx, fx + 6 + (from_index - first_index) * cell, y + 3,
+                        (to_index - from_index) * cell, h - 6,
+                        GUIPaint.mix(pal.field, pal.accent, 2, 5)) as selected
+
+        call GUIDraw.text(ctx, fx + 6, y + quotient(h - 4 * scale, 2), visible,
+                GUIPaint.ink(props, pal)) as text_drawn
+
+        provided focused also GUILayout.flag(props, "enabled", yes):
+            call GUIDraw.rect(ctx, fx + 6 + (cursor - first_index) * cell, y + 4,
+                    GUIDraw.thick(scale), h - 8, pal.accent) as caret
+
+        call GUIDraw.clip_set(ctx, old) as restored
+        give 0
+
+    job text_area(ctx: Whole, state: Card, ident: Phrase, x: Whole, y: Whole, w: Whole, h: Whole,
+            props: Card, pal: Card, scale: Whole):
+        taken = GUIPaint.caption(ctx, state, ident, x, y, 5 * scale, props, pal, scale)
+        fx = x + taken
+        fw_field = w - taken
+        focused = state.focus == ident
+        call GUIDraw.rect(ctx, fx, y, fw_field, h, pal.field) as filled
+        call GUIDraw.frame(ctx, fx, y, fw_field, h, pal.border) as outlined
+
+        provided focused:
+            call GUIDraw.frame(ctx, fx, y, fw_field, h, pal.accent) as ring
+
+        value = GUILayout.words(props, "value")
+        cursor = GUILayout.number(props, "cursor", measure(value))
+
+        provided cursor > measure(value):
+            cursor = measure(value)
+
+        line_height = 5 * scale
+        old = GUIDraw.clip_to(ctx, fx + 2, y + 2, fw_field - 4, h - 4)
+        row = 0
+        counted = 0
+        low = GUILayout.select_low(props, measure(value))
+        high = GUILayout.select_high(props, measure(value))
+
+        walk line through cut_at(value, "\n"):
+            provided (focused
+                    also high > low
+                    also greatest(low, counted) < least(high, counted + measure(line))):
+                call GUIDraw.rect(ctx, fx + 6 + (greatest(low, counted) - counted) * 3 * scale,
+                        y + 4 + row * line_height,
+                        (least(high, counted + measure(line)) - greatest(low, counted)) * 3 * scale,
+                        line_height, GUIPaint.mix(pal.field, pal.accent, 2, 5)) as selected
+
+            call GUIDraw.text(ctx, fx + 6, y + 4 + row * line_height, line,
+                    GUIPaint.ink(props, pal)) as drawn
+
+            provided focused also cursor >= counted also cursor <= counted + measure(line):
+                call GUIDraw.rect(ctx, fx + 6 + (cursor - counted) * 3 * scale,
+                        y + 4 + row * line_height, GUIDraw.thick(scale), 4 * scale,
+                        pal.accent) as caret
+
+            counted = counted + measure(line) + 1
+            row = row + 1
+
+        call GUIDraw.clip_set(ctx, old) as restored
+        give 0
+
+    job series_of(props: Card, key: Phrase):
+        provided keeps_key(props, key) also kind_of(props[key]) == "Series":
+            give props[key]
+
+        give []
+
+    job mix(first: Whole, second: Whole, part: Whole, whole: Whole):
+        # the colour `part` of `whole` of the way from `first` to `second`, each
+        # of red, green, and blue on its own
+        out = 0
+        shift = 0
+
+        during shift < 24:
+            low = Math.bit_and(Math.shift_right(first, shift), 255)
+            high = Math.bit_and(Math.shift_right(second, shift), 255)
+
+            out = Math.bit_or(out,
+                    Math.shift_left(low + quotient((high - low) * part, whole), shift))
+
+            shift = shift + 8
+
+        give out
+
+    job syntax_colors(state: Card, pal: Card):
+        # the colour of each class of token in a code editor, by number: 0
+        # plain, 1 a word of the language, 2 a type, 3 a phrase, 4 a number, 5 a
+        # note, 6 a helper, 7 a library, 8 a job, 9 yes, no, or absent, 10 a
+        # documentation note
+        provided state.theme == "dark":
+            give [pal.text, 5676246, 5163440, 13537656, 11914920, 6986069, 14474410, 5163440,
+                    14474410, 5676246, 5226495]
+
+        give [pal.text, 192, 2523033, 10687765, 624216, 32768, 7953958, 2855343, 7953958, 28865,
+                282021]
+
+    job code_view(ctx: Whole, state: Card, ident: Phrase, x: Whole, y: Whole, w: Whole, h: Whole,
+            props: Card, pal: Card, scale: Whole):
+        # a code editor's picture: the rows the program has cut up for it (props
+        # lines, numbers, spans, picks, marks, caret, current, gutter, left,
+        # top, total). It holds no text of its own and changes only `capacity`
+        # (how many rows and columns fit), which the program reads to decide
+        # what to show
+        focused = state.focus == ident
+        cell = 3 * scale
+        line_height = 5 * scale
+        gutter_width = GUILayout.number(props, "gutter", 0) * cell + 8
+        left = GUILayout.number(props, "left", 0)
+        gutter_columns = GUILayout.number(props, "gutter", 0)
+        capacity_columns = GUIPaint.code_columns(w, gutter_columns, scale)
+        wide = GUILayout.number(props, "wide", 0)
+        sideways = wide > capacity_columns
+        capacity_rows = GUIPaint.code_rows(h, scale, sideways)
+
+        call Runtime.record_assign(props, "capacity",
+                [capacity_rows, capacity_columns]) as measured
+
+        call GUIDraw.rect(ctx, x, y, w, h, pal.field) as filled
+        call GUIDraw.rect(ctx, x, y, gutter_width, h, pal.face) as gutter_fill
+        call GUIDraw.rect(ctx, x + gutter_width - 1, y, 1, h, pal.border) as gutter_edge
+        call GUIDraw.frame(ctx, x, y, w, h, pal.border) as outlined
+
+        provided focused:
+            call GUIDraw.frame(ctx, x, y, w, h, pal.accent) as ring
+
+        colors = GUIPaint.syntax_colors(state, pal)
+        band = GUIPaint.mix(pal.field, pal.face, 1, 2)
+        tint = GUIPaint.mix(pal.field, pal.accent, 2, 5)
+        faint = GUIPaint.mix(pal.text, pal.field, 1, 2)
+        lines = GUIPaint.series_of(props, "lines")
+        numbers = GUIPaint.series_of(props, "numbers")
+        spans = GUIPaint.series_of(props, "spans")
+        current = GUILayout.number(props, "current", -1)
+        text_x = x + gutter_width + 6
+        columns_shown = capacity_columns + 2
+        old = GUIDraw.clip_to(ctx, x + 1, y + 1, w - 2, h - 2)
+
+        provided current >= 0 also current <= capacity_rows:
+            call GUIDraw.rect(ctx, x + gutter_width, y + 4 + current * line_height,
+                    w - gutter_width - 1, line_height, band) as current_band
+
+        # a ruler: a faint line after column `ruler` (the width a program wants
+        # its lines kept to), behind the text; none with no `ruler` or when it
+        # is not in the part of the row that is shown
+        ruler = GUILayout.number(props, "ruler", 0)
+
+        provided ruler > left also ruler <= left + columns_shown:
+            call GUIDraw.rect(ctx, text_x + (ruler - left) * cell, y + 1, 1, h - 2,
+                    GUIPaint.mix(pal.field, pal.border, 1, 2)) as the_ruler
+
+        # indent guides: a faint line one pixel wide down each block's
+        # indentation, behind the text (props guides, each [row, column], the
+        # program's to decide; none without them)
+        walk guide through GUIPaint.series_of(props, "guides"):
+            provided (kind_of(guide) == "Series"
+                    also measure(guide) == 2
+                    also guide[0] >= 0
+                    also guide[0] <= capacity_rows
+                    also guide[1] > left
+                    also guide[1] < left + columns_shown):
+                call GUIDraw.rect(ctx, text_x + (guide[1] - left) * cell,
+                        y + 4 + guide[0] * line_height, 1, line_height,
+                        GUIPaint.mix(pal.field, pal.border, 1, 2)) as a_guide
+
+        walk mark through GUIPaint.series_of(props, "marks"):
+            provided (kind_of(mark) == "Series"
+                    also measure(mark) == 2
+                    also mark[0] >= 0
+                    also mark[0] <= capacity_rows):
+                top = y + 4 + mark[0] * line_height
+                flag_color = 13710392
+
+                provided mark[1] == 2:
+                    flag_color = 14721280
+                otherwise provided mark[1] == 3:
+                    flag_color = 30932
+
+                provided mark[1] == 1:
+                    call GUIDraw.rect(ctx, x + gutter_width, top, w - gutter_width - 1,
+                            line_height, GUIPaint.mix(pal.field, flag_color, 1, 6)) as flagged_row
+
+                call GUIDraw.rect(ctx, x + 2, top + GUIDraw.half(1, scale), GUIDraw.half(3, scale),
+                        4 * scale, flag_color) as flag
+
+        # marks behind the text: kind 1 is a place a search found, kind 2 a
+        # bracket and its partner (the selection is drawn over them)
+        walk hit through GUIPaint.series_of(props, "hits"):
+            provided (kind_of(hit) == "Series"
+                    also measure(hit) == 4
+                    also hit[0] >= 0
+                    also hit[0] <= capacity_rows):
+                first = greatest(hit[1], left)
+
+                provided least(hit[2], left + columns_shown) > first:
+                    mark_colour = GUIPaint.mix(pal.field, pal.busy, 1, 3)
+
+                    provided hit[3] == 2:
+                        mark_colour = GUIPaint.mix(pal.field, pal.accent, 1, 3)
+
+                    call GUIDraw.rect(ctx, text_x + (first - left) * cell,
+                            y + 4 + hit[0] * line_height,
+                            (least(hit[2], left + columns_shown) - first) * cell, line_height,
+                            mark_colour) as marked
+
+        walk pick through GUIPaint.series_of(props, "picks"):
+            provided (kind_of(pick) == "Series"
+                    also measure(pick) == 3
+                    also pick[0] >= 0
+                    also pick[0] <= capacity_rows):
+                first = greatest(pick[1], left)
+
+                provided pick[2] > first:
+                    call GUIDraw.rect(ctx, text_x + (first - left) * cell,
+                            y + 4 + pick[0] * line_height, (pick[2] - first) * cell, line_height,
+                            tint) as selected
+
+        walk row, line through lines:
+            provided row <= capacity_rows:
+                top = y + 4 + row * line_height
+
+                provided (row < measure(spans)
+                        also kind_of(spans[row]) == "Series"
+                        also GUIPaint.spans_ordered(spans[row])):
+                    # the usual case: the tokens of a row do not overlap, so
+                    # each character is drawn once, in the colour of the token
+                    # that holds it
+                    call GUIPaint.code_row(ctx, text_x, top, line, left, columns_shown, spans[row],
+                            colors, colors[0]) as colored_row
+                otherwise:
+                    call GUIDraw.text(ctx, text_x, top, excerpt(line, left, left + columns_shown),
+                            colors[0]) as plain
+
+                    provided row < measure(spans) also kind_of(spans[row]) == "Series":
+                        walk token through spans[row]:
+                            first = greatest(token[0], left)
+                            last = least(token[1], left + columns_shown)
+
+                            provided last > first:
+                                call GUIDraw.text(ctx, text_x + (first - left) * cell, top,
+                                        excerpt(line, first, last), colors[token[2]]) as colored
+
+                provided row < measure(numbers):
+                    label = GUI.text_of(numbers[row])
+                    ink = faint
+
+                    provided row == current:
+                        ink = pal.text
+
+                    call GUIDraw.text(ctx, x + gutter_width - 6 - GUIDraw.text_width(label, scale),
+                            top, label, ink) as numbered
+
+        provided (focused
+                also keeps_key(props, "caret")
+                also kind_of(props["caret"]) == "Series"
+                also measure(props["caret"]) == 2):
+            caret = props["caret"]
+
+            provided caret[0] >= 0 also caret[0] <= capacity_rows also caret[1] >= left:
+                call GUIDraw.rect(ctx, text_x + (caret[1] - left) * cell,
+                        y + 4 + caret[0] * line_height, GUIDraw.thick(scale), 4 * scale,
+                        pal.text) as bar
+
+        call GUIDraw.clip_set(ctx, old) as restored
+        bar_height = h
+
+        provided sideways:
+            bar_height = h - GUIPaint.bar_width(scale) - 4
+
+            call GUIDraw.rect(ctx, x + gutter_width, y + bar_height, w - gutter_width - 1,
+                    h - bar_height - 1, pal.field) as under_the_text
+
+            call GUIPaint.scrollbar(ctx, GUIPaint.hbar_layout(x, y, w, h, scale, gutter_columns,
+                    wide, capacity_columns, GUILayout.number(props, "left", 0)),
+                    GUIPaint.bar_mode(state, ident, yes), pal) as sideways_bar
+
+        call GUIPaint.scrollbar(ctx, GUIPaint.bar_layout(x, y, w, bar_height, scale,
+                GUILayout.number(props, "total", measure(lines)), capacity_rows,
+                GUILayout.number(props, "top", 0)), GUIPaint.bar_mode(state, ident, no),
+                pal) as scroll_bar
+
+        give 0
+
+    job spans_ordered(tokens: Series):
+        # whether the tokens of a row (each [first, last, class]) are in order
+        # and do not overlap, which is what lets a row be drawn in one pass
+        # (GUIPaint.code_row); a program that gives overlapping tokens gets the
+        # row drawn as before, the whole line and then each token over it
+        end = 0
+
+        walk token through tokens:
+            provided (kind_of(token) != "Series"
+                    alternatively measure(token) != 3
+                    alternatively token[0] < end
+                    alternatively token[1] < token[0]):
+                give no
+
+            end = token[1]
+
+        give yes
+
+    job word_at(list: Whole, position: Whole):
+        # item `position` of a Series of Wholes or of Series (at the address
+        # `list`) as the word it stands for, making nothing: an item of a Series
+        # of Mixed items is read through its box.
+        # The caller keeps `position` inside the Series
+        word = Memory.read(Memory.read(list + 16) + 8 * position)
+
+        provided Memory.read(list + 24) == 6 also word != 0:
+            give Memory.read(word + 8)
+
+        give word
+
+    job code_row(ctx: Whole, x: Whole, y: Whole, line: Phrase, left: Whole, shown: Whole,
+            tokens: Series, colors: Series, plain: Whole):
+        # one row of a code editor, from the character at index `left` for
+        # `shown` characters, each in the colour of the token that holds it and
+        # in `plain` where none does. It walks the bytes of the line once and
+        # makes no Phrase of any piece of it, since a Phrase is never given back
+        # and a picture has thousands of pieces, and it reads the tokens and the
+        # colours with GUIPaint.word_at and not with [ ], since their item type
+        # is not known when compiling and every [ ] would box the item it gives
+        # (16 bytes that are never given back, three or four for every character
+        # drawn). A token whose class has no colour is GUIBadArgument.
+        source = Memory.address(line)
+        size = Memory.read(source)
+        advance = 3 * Memory.read(ctx + 56)
+        count = measure(tokens)
+        token_list = Memory.address(tokens)
+        colour_list = Memory.address(colors)
+        colour_count = measure(colors)
+        pointer = 0
+        index = 0
+        at = 0
+
+        during at < size also index < left + shown:
+            packed = GUIDraw.next_code(source, at, size)
+            at = at + Math.bit_and(packed, 7)
+
+            provided index >= left:
+                during (pointer < count
+                        also GUIPaint.word_at(GUIPaint.word_at(token_list, pointer), 1) <= index):
+                    pointer = pointer + 1
+
+                colour = plain
+
+                provided pointer < count:
+                    token = GUIPaint.word_at(token_list, pointer)
+
+                    provided GUIPaint.word_at(token, 0) <= index:
+                        kind = GUIPaint.word_at(token, 2)
+
+                        provided kind < 0 alternatively kind >= colour_count:
+                            fail GUIBadArgument
+
+                        colour = GUIPaint.word_at(colour_list, kind)
+
+                code = quotient(packed, 8)
+
+                provided code != 32:
+                    call GUIDraw.glyph(ctx, x + (index - left) * advance, y, code, colour) as drawn
+
+            index = index + 1
+
+        give 0
+
+    job list_rows(ctx: Whole, x: Whole, y: Whole, w: Whole, h: Whole, labels: Series,
+            selection: Mixed, first_row: Whole, pal: Card, props: Card, scale: Whole, mode: Whole,
+            line_height: Whole):
+        # the visible part of a list of lines inside the box: selection
+        # highlighted, scroll bar at the right
+        row_count = quotient(h - 4, line_height)
+        old = GUIDraw.clip_to(ctx, x + 1, y + 1, w - 2, h - 2)
+        index = GUILayout.first_row(first_row, measure(labels), row_count)
+        row = 0
+
+        during row < row_count also index < measure(labels):
+            top = y + 2 + row * line_height
+            ink = GUIPaint.ink(props, pal)
+
+            provided selection == index:
+                call GUIDraw.rect(ctx, x + 1, top, w - 2, line_height, pal.accent) as highlight
+                ink = pal.on_accent
+
+            call GUIDraw.text(ctx, x + 6, top + quotient(line_height - 4 * scale, 2),
+                    labels[index], ink) as drawn
+
+            index = index + 1
+            row = row + 1
+
+        call GUIDraw.clip_set(ctx, old) as restored
+
+        call GUIPaint.scrollbar(ctx,
+                GUIPaint.bar_layout(x, y, w, h, scale, measure(labels), row_count, first_row), mode,
+                pal) as bar
+
+        give 0
+
+    job item_labels(props: Card, key: Phrase):
+        out = []
+
+        provided keeps_key(props, key) also kind_of(props[key]) == "Series":
+            walk item through props[key]:
+                provided kind_of(item) == "Card" also keeps_key(item, "text"):
+                    add GUI.text_of(item.text) to out
+                otherwise:
+                    add GUI.text_of(item) to out
+
+        give out
+
+    job tree_labels(props: Card):
+        # the nodes of a tree as indented lines: a node's depth is how many
+        # parents it has
+        out = []
+        nodes = []
+
+        provided keeps_key(props, "nodes") also kind_of(props.nodes) == "Series":
+            nodes = props.nodes
+
+        walk node through nodes:
+            depth = 0
+            parent = ""
+
+            provided (kind_of(node) == "Card"
+                    also keeps_key(node, "parent")
+                    also node.parent != absent):
+                parent = GUI.text_of(node.parent)
+
+            guard = 0
+
+            during parent != "" also guard < 20:
+                depth = depth + 1
+                next_parent = ""
+
+                walk other through nodes:
+                    provided (kind_of(other) == "Card"
+                            also keeps_key(other, "id")
+                            also GUI.text_of(other.id) == parent
+                            also keeps_key(other, "parent")
+                            also other.parent != absent):
+                        next_parent = GUI.text_of(other.parent)
+
+                parent = next_parent
+                guard = guard + 1
+
+            label = ""
+
+            provided kind_of(node) == "Card" also keeps_key(node, "text"):
+                label = GUI.text_of(node.text)
+            otherwise:
+                label = GUI.text_of(node)
+
+            add "  " * depth + "- " + label to out
+
+        give out
+
+    job table_paint(ctx: Whole, x: Whole, y: Whole, w: Whole, h: Whole, props: Card, pal: Card,
+            scale: Whole, mode: Whole):
+        fw = 3 * scale
+        row_height = 5 * scale + 6
+        call GUIDraw.rect(ctx, x, y, w, h, pal.field) as filled
+        call GUIDraw.frame(ctx, x, y, w, h, pal.border) as outlined
+        columns = GUILayout.table_columns(props)
+        rows = GUILayout.table_rows(props)
+        widths = GUILayout.column_widths(props, fw)
+        old = GUIDraw.clip_to(ctx, x + 1, y + 1, w - 2, h - 2)
+        call GUIDraw.rect(ctx, x + 1, y + 1, w - 2, row_height, pal.face) as header
+        left = x + 2
+        position = 0
+
+        walk column through columns:
+            call GUIDraw.text(ctx, left + 6, y + 1 + quotient(row_height - 4 * scale, 2),
+                    GUI.text_of(column), pal.text) as heading
+
+            call GUIDraw.rect(ctx, left + widths[position] - 1, y + 1, 1, h - 2,
+                    pal.border) as divider
+
+            left = left + widths[position]
+            position = position + 1
+
+        selection = GUILayout.number(props, "selection", -1)
+        visible = quotient(h - row_height - 4, row_height)
+
+        first_row = GUILayout.first_row(GUILayout.number(props, "scroll", 0), measure(rows),
+                visible)
+
+        index = first_row
+        line = 0
+
+        during line < visible also index < measure(rows):
+            top = y + 1 + row_height + line * row_height
+            ink = GUIPaint.ink(props, pal)
+
+            provided selection == index:
+                call GUIDraw.rect(ctx, x + 1, top, w - 2, row_height, pal.accent) as highlight
+                ink = pal.on_accent
+
+            left = x + 2
+            position = 0
+
+            walk column through columns:
+                call GUIDraw.text(ctx, left + 6, top + quotient(row_height - 4 * scale, 2),
+                        GUILayout.cell_text(rows[index], column), ink) as cell
+
+                left = left + widths[position]
+                position = position + 1
+
+            index = index + 1
+            line = line + 1
+
+        call GUIDraw.clip_set(ctx, old) as restored
+
+        call GUIPaint.scrollbar(ctx, GUIPaint.bar_layout(x, y + row_height, w, h - row_height,
+                scale, measure(rows), visible, first_row), mode, pal) as bar
+
+        give 0
+
+    job fraction(props: Card):
+        # the position of a slider or progress bar as a number from 0 to 1000
+        low = GUILayout.number(props, "minimum", 0)
+        high = GUILayout.number(props, "maximum", 100)
+        value = GUILayout.number(props, "value", low)
+
+        provided high <= low:
+            give 0
+
+        provided value < low:
+            value = low
+
+        provided value > high:
+            value = high
+
+        give quotient((value - low) * 1000, high - low)
+
+    job checkmark(ctx: Whole, x: Whole, y: Whole, scale: Whole, color: Whole):
+        points = [[1, 5], [2, 6], [3, 7], [4, 6], [5, 5], [6, 4], [7, 3], [8, 2]]
+
+        walk point through points:
+            left = GUIDraw.half(point[0], scale)
+            top = GUIDraw.half(point[1], scale)
+
+            call GUIDraw.rect(ctx, x + left, y + top, GUIDraw.half(point[0] + 1, scale) - left,
+                    GUIDraw.half(point[1] + 2, scale) - top, color) as dot
+
+        give 0
+
+    job arrow(ctx: Whole, x: Whole, y: Whole, scale: Whole, color: Whole):
+        call GUIPaint.disc(ctx, x, y, [5, 3, 1], scale, color) as triangle
+        give 0
+
+    job paint_widget(state: Card, ctx: Whole, pal: Card, ident: Phrase, scale: Whole):
+        rect = GUIPaint.rect_of(state, ident)
+
+        provided rect == absent:
+            give 0
+
+        item = GUI.widget(ident)
+        props = GUIPaint.props_of(ident)
+        kind = item.kind
+        x = rect[0]
+        y = rect[1]
+        w = rect[2]
+        h = rect[3]
+        fw = 3 * scale
+        fh = 5 * scale
+        focused = state.focus == ident
+        hovered = state.hover == ident
+        pressed = state.pressed == ident
+
+        provided kind == "window":
+            call GUIDraw.rect(ctx, x, y, w, h, pal.bg) as background
+        otherwise provided kind == "toolbar":
+            call GUIDraw.rect(ctx, x, y, w, h, pal.face) as strip
+            call GUIDraw.rect(ctx, x, y + h - 1, w, 1, pal.shadow) as line
+        otherwise provided kind == "menu":
+            call GUIDraw.rect(ctx, x, y, w, h, pal.face) as bar
+            call GUIDraw.rect(ctx, x, y + h - 1, w, 1, pal.shadow) as line
+        otherwise provided kind == "group":
+            call GUIDraw.frame(ctx, x, y + quotient(fh, 2), w, h - quotient(fh, 2),
+                    pal.border) as outline
+
+            widget_title = GUILayout.words(props, "text")
+
+            provided widget_title != "":
+                call GUIDraw.rect(ctx, x + 8, y, GUIDraw.characters(widget_title) * fw + 8, fh,
+                        pal.bg) as gap
+
+                call GUIDraw.text(ctx, x + 12, y + quotient(fh - 4 * scale, 2), widget_title,
+                        GUIPaint.ink(props, pal)) as heading
+        otherwise provided kind == "tabs":
+            call GUIPaint.tabs_paint(state, ctx, pal, ident, rect, scale) as drawn
+        otherwise provided kind == "label":
+            style = GUILayout.words(props, "style")
+            words = GUILayout.words(props, "text")
+
+            provided style == "heading":
+                # a heading: the text twice, a pixel apart, so it reads as bold,
+                # in the accent colour, over a thin accent rule
+                call GUIDraw.text(ctx, x + 2, y + 2, words, pal.accent) as drawn
+                call GUIDraw.text(ctx, x + 3, y + 2, words, pal.accent) as bold
+                call GUIDraw.rect(ctx, x + 2, y + h - 2, w - 4, 1, pal.border) as rule
+            otherwise provided style == "muted":
+                call GUIDraw.text(ctx, x + 2, y + 2, words, pal.disabled) as drawn
+            otherwise:
+                call GUIDraw.text(ctx, x + 2, y + 2, words, GUIPaint.ink(props, pal)) as drawn
+        otherwise provided kind == "status":
+            call GUIDraw.rect(ctx, x, y, w, h, pal.face) as strip
+            call GUIDraw.rect(ctx, x, y, w, 1, pal.shadow) as line
+            tone = GUIPaint.tone_colour(GUILayout.words(props, "tone"), pal)
+            inset = 4
+
+            provided tone >= 0:
+                call GUIDraw.rect(ctx, x, y + 1, 4, h - 1, tone) as marker
+                inset = 10
+
+            detail = GUILayout.words(props, "detail")
+            room = w - inset - 4
+
+            provided detail != "":
+                detail_width = GUIDraw.text_width(detail, scale)
+
+                call GUIDraw.text(ctx, x + w - detail_width - 8, y + quotient(h - 4 * scale, 2),
+                        detail, pal.disabled) as right
+
+                room = room - detail_width - 16
+
+            old = GUIDraw.clip_to(ctx, x + inset, y, greatest(0, room), h)
+
+            call GUIDraw.text(ctx, x + inset, y + quotient(h - 4 * scale, 2),
+                    GUILayout.words(props, "text"), GUIPaint.ink(props, pal)) as drawn
+
+            call GUIDraw.clip_set(ctx, old) as restored
+        otherwise provided kind == "button" alternatively kind == "menu_item":
+            face = pal.face
+
+            provided hovered:
+                face = pal.hover
+
+            provided pressed:
+                face = pal.pressed
+
+            provided kind == "menu_item" also lacking hovered also lacking pressed:
+                face = pal.face
+
+            provided kind == "menu_item" also state.open == ident:
+                face = pal.pressed
+
+            provided (state.look == "modern"
+                    also kind == "button"
+                    also lacking hovered
+                    also lacking pressed):
+                face = pal.button
+
+            style = GUILayout.words(props, "style")
+            enabled = GUILayout.flag(props, "enabled", yes)
+            colour = GUIPaint.ink(props, pal)
+
+            provided kind == "button" also style == "primary" also enabled:
+                # the one action that matters most (Studio's Run): filled with
+                # the accent colour, its text in the colour that reads on it
+                face = pal.accent
+
+                provided hovered alternatively pressed:
+                    face = pal.accent_hover
+
+                colour = pal.on_accent
+
+            flat = kind == "button" also style == "quiet" also lacking hovered also lacking pressed
+
+            provided lacking flat:
+                # a quiet button has no face of its own until the pointer is on
+                # it: it shows whatever it sits on (a toolbar, the page)
+                call GUIDraw.rect(ctx, x, y, w, h, face) as filled
+
+            provided state.look == "modern" also kind == "button":
+                # modern: no bevel, a thin edge round every button that has a
+                # face (a primary one is its own edge), and none round a quiet
+                # one until the pointer is on it
+                provided ((style != "primary" alternatively lacking enabled)
+                        also (style != "quiet" alternatively hovered alternatively pressed)):
+                    call GUIDraw.frame(ctx, x, y, w, h, pal.border) as flat_edge
+            otherwise provided kind == "button" also style == "primary" also enabled:
+                call GUIDraw.frame(ctx, x, y, w, h, pal.shadow) as outline
+            otherwise provided (kind == "button"
+                    also (style != "quiet" alternatively hovered alternatively pressed)):
+                call GUIPaint.bevel(ctx, x, y, w, h, pal, lacking pressed) as edge
+
+            offset = 0
+
+            provided pressed:
+                offset = 1
+
+            call GUIPaint.centered(ctx, x + offset, y + offset, w, h,
+                    GUILayout.words(props, "text"), colour, scale) as drawn
+
+            provided focused:
+                call GUIDraw.frame(ctx, x + 3, y + 3, w - 6, h - 6, pal.accent) as ring
+        otherwise provided kind == "input":
+            call GUIPaint.text_field(ctx, state, ident, x, y, w, h, props, pal, scale, no) as drawn
+        otherwise provided kind == "password":
+            call GUIPaint.text_field(ctx, state, ident, x, y, w, h, props, pal, scale,
+                    yes) as drawn
+        otherwise provided kind == "textarea":
+            call GUIPaint.text_area(ctx, state, ident, x, y, w, h, props, pal, scale) as drawn
+        otherwise provided kind == "code":
+            call GUIPaint.code_view(ctx, state, ident, x, y, w, h, props, pal, scale) as drawn
+        otherwise provided kind == "checkbox":
+            box = 5 * scale
+            top = y + quotient(h - box, 2)
+            call GUIPaint.field(ctx, x + 2, top, box, box, pal, focused) as drawn
+
+            provided GUILayout.flag(props, "value", no):
+                call GUIPaint.checkmark(ctx, x + 2, top, scale, pal.accent) as tick
+
+            call GUIDraw.text(ctx, x + box + 10, y + quotient(h - 4 * scale, 2),
+                    GUILayout.words(props, "text"), GUIPaint.ink(props, pal)) as words
+        otherwise provided kind == "radio":
+            box = 5 * scale
+            top = y + quotient(h - box, 2)
+            ring = pal.border
+
+            provided focused:
+                ring = pal.accent
+
+            call GUIPaint.disc(ctx, x + 2, top, [4, 6, 8, 10, 10, 10, 10, 8, 6, 4], scale,
+                    ring) as outer
+
+            call GUIPaint.disc(ctx, x + 2 + GUIDraw.half(1, scale), top + GUIDraw.half(1, scale),
+                    [4, 6, 8, 8, 8, 8, 6, 4], scale, pal.field) as inner
+
+            provided GUILayout.words(props, "value") == GUILayout.words(props, "option"):
+                call GUIPaint.disc(ctx, x + 2 + GUIDraw.half(3, scale),
+                        top + GUIDraw.half(3, scale), [2, 4, 4, 2], scale, pal.accent) as dot
+
+            call GUIDraw.text(ctx, x + box + 10, y + quotient(h - 4 * scale, 2),
+                    GUILayout.words(props, "text"), GUIPaint.ink(props, pal)) as words
+        otherwise provided kind == "select":
+            taken = GUIPaint.caption(ctx, state, ident, x, y, h, props, pal, scale)
+            fx = x + taken
+            call GUIPaint.field(ctx, fx, y, w - taken, h, pal, focused) as drawn
+            old = GUIDraw.clip_to(ctx, fx + 2, y + 2, w - taken - 4 - 2 * fw, h - 4)
+
+            call GUIDraw.text(ctx, fx + 6, y + quotient(h - 4 * scale, 2),
+                    GUILayout.words(props, "value"), GUIPaint.ink(props, pal)) as shown
+
+            call GUIDraw.clip_set(ctx, old) as restored
+            call GUIDraw.rect(ctx, x + w - 2 * fw, y + 1, 2 * fw - 1, h - 2, pal.face) as button
+
+            call GUIPaint.arrow(ctx, x + w - 2 * fw + quotient(2 * fw - GUIDraw.half(5, scale), 2),
+                    y + quotient(h - GUIDraw.half(3, scale), 2), scale, pal.text) as chevron
+        otherwise provided kind == "listbox":
+            call GUIPaint.field(ctx, x, y, w, h, pal, focused) as box
+
+            call GUIPaint.list_rows(ctx, x, y, w, h, GUIPaint.item_labels(props, "items"),
+                    GUILayout.number(props, "selection", -1), GUILayout.number(props, "scroll", 0),
+                    pal, props, scale, GUIPaint.bar_mode(state, ident, no),
+                    GUILayout.row_height(state, 5 * scale)) as line_list
+        otherwise provided kind == "tree":
+            call GUIPaint.field(ctx, x, y, w, h, pal, focused) as box
+
+            call GUIPaint.list_rows(ctx, x, y, w, h, GUIPaint.tree_labels(props),
+                    GUILayout.number(props, "selection", -1), GUILayout.number(props, "scroll", 0),
+                    pal, props, scale, GUIPaint.bar_mode(state, ident, no),
+                    GUILayout.row_height(state, 5 * scale)) as line_list
+        otherwise provided kind == "table":
+            call GUIPaint.table_paint(ctx, x, y, w, h, props, pal, scale,
+                    GUIPaint.bar_mode(state, ident, no)) as drawn
+        otherwise provided kind == "slider":
+            middle = y + quotient(h, 2)
+            call GUIDraw.rect(ctx, x + 6, middle - 2, w - 12, 4, pal.face) as track
+            call GUIPaint.bevel(ctx, x + 6, middle - 2, w - 12, 4, pal, no) as groove
+            position = x + 6 + quotient((w - 12) * GUIPaint.fraction(props), 1000)
+            call GUIDraw.rect(ctx, x + 6, middle - 1, position - x - 6, 2, pal.accent) as filled
+            knob = pal.face
+
+            provided pressed alternatively hovered:
+                knob = pal.hover
+
+            call GUIDraw.rect(ctx, position - 5, y + 2, 10, h - 4, knob) as handle
+            call GUIPaint.bevel(ctx, position - 5, y + 2, 10, h - 4, pal, yes) as handle_edge
+
+            provided focused:
+                call GUIDraw.frame(ctx, position - 6, y + 1, 12, h - 2, pal.accent) as ring
+        otherwise provided kind == "progress":
+            call GUIDraw.rect(ctx, x, y, w, h, pal.field) as trough
+            call GUIDraw.frame(ctx, x, y, w, h, pal.border) as outlined
+
+            call GUIDraw.rect(ctx, x + 1, y + 1,
+                    quotient((w - 2) * GUIPaint.fraction(props), 1000), h - 2, pal.accent) as fill
+        otherwise provided kind == "splitter":
+            hot = state.hover == ident
+
+            provided state.drag != absent also GUI.record_of(state.drag).widget == ident:
+                hot = yes
+
+            thickness = 1
+            colour = pal.border
+
+            provided hot:
+                thickness = 3
+                colour = pal.accent
+
+            provided GUI.widget(item.parent).kind == "row":
+                call GUIDraw.rect(ctx, x + quotient(w - thickness, 2), y, thickness, h,
+                        colour) as upright
+            otherwise:
+                call GUIDraw.rect(ctx, x, y + quotient(h - thickness, 2), w, thickness,
+                        colour) as across
+        otherwise provided kind == "separator":
+            # across a column, a line from side to side; inside a row or a
+            # toolbar, a line from top to bottom, which divides a toolbar into
+            # groups
+            provided GUILayout.row_like(GUI.widget(item.parent).kind):
+                call GUIDraw.rect(ctx, x + quotient(w, 2), y + 3, 1, greatest(0, h - 6),
+                        pal.shadow) as line
+            otherwise:
+                call GUIDraw.rect(ctx, x, y + quotient(h, 2), w, 1, pal.shadow) as line
+        otherwise provided kind == "canvas":
+            background = GUILayout.number(props, "background", pal.field)
+            call GUIDraw.rect(ctx, x, y, w, h, background) as area
+            call GUIDraw.frame(ctx, x, y, w, h, pal.border) as outlined
+
+        give 0
+
+    job tabs_first(item: Card, props: Card, rect: Series, fw: Whole, selected: Whole):
+        # the first tab that is shown in a strip of tabs: the first one (0)
+        # unless the tabs are wider than the strip, and then the first from
+        # which the selected tab's right edge is still inside it, so the
+        # selected tab can always be seen. The painter and the mouse
+        # (GUIInput.tab_spot) both ask this
+        count = measure(item.children)
+
+        provided count == 0 alternatively selected < 0 alternatively selected >= count:
+            give 0
+
+        first = selected
+        used = GUILayout.tab_width(props, GUIPaint.props_of(item.children[selected]), fw)
+
+        provided used >= rect[2]:
+            give selected
+
+        during (first > 0
+                also used + GUILayout.tab_width(props, GUIPaint.props_of(item.children[first - 1]),
+                        fw) <= rect[2]):
+            first = first - 1
+            used = used + GUILayout.tab_width(props, GUIPaint.props_of(item.children[first]), fw)
+
+        give first
+
+    job tabs_paint(state: Card, ctx: Whole, pal: Card, ident: Phrase, rect: Series, scale: Whole):
+        item = GUI.widget(ident)
+        props = GUIPaint.props_of(ident)
+        fw = 3 * scale
+        strip = 5 * scale + 12
+        selected = GUILayout.number(props, "selection", 0)
+        closable = GUILayout.flag(props, "closable", no)
+        first = GUIPaint.tabs_first(item, props, rect, fw, selected)
+        call GUIDraw.rect(ctx, rect[0], rect[1] + strip - 1, rect[2], 1, pal.border) as base
+        left = rect[0]
+        position = 0
+
+        walk tab through item.children:
+            provided position >= first also left < rect[0] + rect[2]:
+                tab_props = GUIPaint.props_of(tab)
+                tab_title = GUILayout.words(tab_props, "text")
+                width = GUILayout.tab_width(props, tab_props, fw)
+
+                provided position == selected:
+                    call GUIDraw.rect(ctx, left, rect[1], width, strip, pal.bg) as chosen
+                    call GUIDraw.frame(ctx, left, rect[1], width, strip, pal.border) as outlined
+
+                    call GUIDraw.rect(ctx, left + 1, rect[1] + strip - 1, width - 2, 1,
+                            pal.bg) as joined
+
+                    call GUIDraw.rect(ctx, left + 1, rect[1] + 1, width - 2, 2,
+                            pal.accent) as marker
+                otherwise:
+                    call GUIDraw.rect(ctx, left, rect[1] + 3, width, strip - 3, pal.face) as idle
+
+                    call GUIDraw.frame(ctx, left, rect[1] + 3, width, strip - 3,
+                            pal.border) as edge
+
+                call GUIDraw.text(ctx, left + 12, rect[1] + quotient(strip - 4 * scale, 2) + 1,
+                        tab_title, GUIPaint.ink(props, pal)) as heading
+
+                provided closable:
+                    ink = pal.disabled
+
+                    provided position == selected:
+                        ink = pal.text
+
+                    call GUIDraw.text(ctx, left + width - 2 * fw,
+                            rect[1] + quotient(strip - 4 * scale, 2) + 1, "x", ink) as closer
+
+                left = left + width
+
+            position = position + 1
+
+        give 0
+
+    job walk(state: Card, ctx: Whole, pal: Card, ident: Phrase, scale: Whole):
+        call GUIPaint.paint_widget(state, ctx, pal, ident, scale) as drawn
+        rect = GUIPaint.rect_of(state, ident)
+
+        provided rect == absent:
+            give 0
+
+        item = GUI.widget(ident)
+        old = GUIDraw.clip_to(ctx, rect[0], rect[1], rect[2], rect[3])
+
+        walk child through GUILayout.visible_children(state, ident):
+            call GUIPaint.walk(state, ctx, pal, child, scale) as below
+
+        call GUIDraw.clip_set(ctx, old) as restored
+        give 0
+
+    job menu_item_text(entry: Mixed):
+        # the words of an entry of a drop-down menu: the text of a Card, or the
+        # entry itself when it is a Phrase
+        provided kind_of(entry) == "Card":
+            provided keeps_key(entry, "text"):
+                give GUI.text_of(entry.text)
+
+            give ""
+
+        give GUI.text_of(entry)
+
+    job menu_hint_text(entry: Mixed):
+        # the shortcut written at the right of an entry (Ctrl+S), or ""
+        provided kind_of(entry) == "Card" also keeps_key(entry, "shortcut"):
+            give GUI.text_of(entry.shortcut)
+
+        give ""
+
+    job menu_id(entry: Mixed):
+        # what the program is told when an entry is chosen: its id, or its text
+        # when it has none
+        provided kind_of(entry) == "Card" also keeps_key(entry, "id"):
+            give GUI.text_of(entry.id)
+
+        give GUIPaint.menu_item_text(entry)
+
+    job menu_rule(entry: Mixed):
+        # whether an entry is a line between two groups of entries
+        give kind_of(entry) == "Card" also keeps_key(entry, "separator") also entry.separator == yes
+
+    job menu_enabled(entry: Mixed):
+        provided kind_of(entry) != "Card":
+            give yes
+
+        provided keeps_key(entry, "enabled") also entry.enabled == no:
+            give no
+
+        give yes
+
+    job menu_checked(entry: Mixed):
+        give kind_of(entry) == "Card" also keeps_key(entry, "checked") also entry.checked == yes
+
+    job menu_entry_height(entry: Mixed, scale: Whole):
+        # a line between groups is 9 pixels tall, an entry a line of text and 8
+        # pixels
+        provided GUIPaint.menu_rule(entry):
+            give 9
+
+        give 5 * scale + 8
+
+    job menu_geometry(state: Card, ident: Phrase):
+        # where the open menu of a menu_item is: [x, y, width, height], or
+        # absent. It hangs from the bottom left of its item, wide enough for its
+        # longest text and its longest shortcut, and is moved left when it would
+        # leave the window. The painter and the mouse (GUIInput.menu_index) both
+        # ask this, so what is drawn is what is clicked
+        rect = GUIPaint.rect_of(state, ident)
+
+        # a context menu has no place in the bar: it hangs from the place it was
+        # opened at
+        provided state.menu_at != absent also state.open == ident:
+            rect = [state.menu_at[0], state.menu_at[1], 0, 0]
+
+        provided rect == absent:
+            give absent
+
+        fw = 3 * state.scale
+        widest = 0
+        widest_hint = 0
+        height = 4
+
+        walk entry through GUIPaint.series_of(GUIPaint.props_of(ident), "entries"):
+            height = height + GUIPaint.menu_entry_height(entry, state.scale)
+            widest = greatest(widest, GUIDraw.characters(GUIPaint.menu_item_text(entry)))
+            widest_hint = greatest(widest_hint, GUIDraw.characters(GUIPaint.menu_hint_text(entry)))
+
+        width = 3 * fw + widest * fw + 2 * fw
+
+        provided widest_hint > 0:
+            width = width + 3 * fw + widest_hint * fw
+
+        provided width < rect[2]:
+            width = rect[2]
+
+        x = rect[0]
+
+        provided state.frame_width > 0 also x + width > state.frame_width:
+            x = greatest(0, state.frame_width - width)
+
+        # and it is moved up when it would leave the bottom of the window (over
+        # the bar it hangs from, if it must), and starts at the top when it is
+        # taller than the window
+        y = rect[1] + rect[3]
+
+        provided state.frame_height > 0 also y + height > state.frame_height:
+            y = greatest(0, state.frame_height - height)
+
+        give [x, y, width, height]
+
+    job menu_popup(state: Card, ctx: Whole, pal: Card, scale: Whole):
+        # the open menu of a menu_item, drawn over everything else: a soft
+        # shadow, the page, a column for the tick of a checked entry, the entry
+        # the pointer or the keys are on in the accent colour, the shortcut of
+        # each entry at the right, a line for each separator, and the words of
+        # an entry that cannot be chosen in the colour of a disabled control
+        ident = state.open
+        box = GUIPaint.menu_geometry(state, ident)
+
+        provided box == absent:
+            give 0
+
+        fw = 3 * scale
+
+        call GUIDraw.rect(ctx, box[0] + 3, box[1] + 3, box[2], box[3],
+                GUIPaint.mix(pal.bg, 0, 1, 6)) as shadow
+
+        call GUIDraw.rect(ctx, box[0], box[1], box[2], box[3], pal.field) as page
+        call GUIDraw.frame(ctx, box[0], box[1], box[2], box[3], pal.border) as edge
+        top = box[1] + 2
+        index = 0
+
+        walk entry through GUIPaint.series_of(GUIPaint.props_of(ident), "entries"):
+            tall = GUIPaint.menu_entry_height(entry, scale)
+
+            provided GUIPaint.menu_rule(entry):
+                call GUIDraw.rect(ctx, box[0] + fw, top + 4, box[2] - 2 * fw, 1,
+                        pal.border) as rule
+            otherwise:
+                enabled = GUIPaint.menu_enabled(entry)
+                ink = pal.text
+
+                provided lacking enabled:
+                    ink = pal.disabled
+
+                provided enabled also state.pick == index:
+                    call GUIDraw.rect(ctx, box[0] + 2, top, box[2] - 4, tall,
+                            pal.accent) as highlight
+
+                    ink = pal.on_accent
+
+                provided GUIPaint.menu_checked(entry):
+                    call GUIPaint.checkmark(ctx, box[0] + 4 - GUIDraw.half(1, scale),
+                            top + quotient(tall - GUIDraw.half(7, scale), 2) - GUIDraw.half(2,
+                            scale), scale, ink) as tick
+
+                inset = quotient(tall - 4 * scale, 2)
+
+                call GUIDraw.text(ctx, box[0] + 3 * fw, top + inset,
+                        GUIPaint.menu_item_text(entry), ink) as words
+
+                hint = GUIPaint.menu_hint_text(entry)
+
+                provided hint != "":
+                    hint_ink = pal.disabled
+
+                    provided enabled also state.pick == index:
+                        hint_ink = pal.on_accent
+
+                    call GUIDraw.text(ctx,
+                            box[0] + box[2] - 2 * fw - GUIDraw.text_width(hint, scale), top + inset,
+                            hint, hint_ink) as shortcut
+
+            top = top + tall
+            index = index + 1
+
+        give 0
+
+    job popup(state: Card, ctx: Whole, pal: Card, scale: Whole):
+        # the open drop-down list of a select widget, drawn over everything else
+        ident = state.open
+
+        provided ident == absent alternatively lacking GUI.exists(ident):
+            give 0
+
+        provided GUI.widget(ident).kind == "menu_item":
+            call GUIPaint.menu_popup(state, ctx, pal, scale) as dropped
+            give 0
+
+        rect = GUIPaint.rect_of(state, ident)
+
+        provided rect == absent:
+            give 0
+
+        props = GUIPaint.props_of(ident)
+        labels = GUIPaint.item_labels(props, "items")
+        line_height = GUILayout.row_height(state, 5 * scale)
+        taken = GUILayout.caption_width(state, ident, 3 * scale)
+        x = rect[0] + taken
+        y = rect[1] + rect[3]
+        w = rect[2] - taken
+        h = measure(labels) * line_height + 4
+        call GUIDraw.rect(ctx, x, y, w, h, pal.field) as filled
+        call GUIDraw.frame(ctx, x, y, w, h, pal.accent) as outlined
+        index = 0
+
+        walk entry through labels:
+            top = y + 2 + index * line_height
+            ink = pal.text
+
+            provided GUILayout.words(props, "value") == entry:
+                call GUIDraw.rect(ctx, x + 1, top, w - 2, line_height, pal.accent) as highlight
+                ink = pal.on_accent
+
+            call GUIDraw.text(ctx, x + 6, top + quotient(line_height - 4 * scale, 2), entry,
+                    ink) as drawn
+
+            index = index + 1
+
+        give 0
+
+    job modal_geometry(state: Card, width: Whole, height: Whole, scale: Whole):
+        # where the dialog box and its buttons are: {"box": [x, y, w, h],
+        # "buttons": [[label, x, y, w, h], ...]}. Painting and clicking both use
+        # this, so what is drawn is what can be clicked.
+        dialog = GUI.record_of(state.modal)
+        fw = 3 * scale
+        fh = 5 * scale
+        message = GUILayout.words(dialog, "message")
+        box_width = GUIDraw.characters(message) * fw + 4 * fw
+
+        provided box_width < 30 * fw:
+            box_width = 30 * fw
+
+        box_height = 5 * fh
+        left = quotient(width - box_width, 2)
+        top = quotient(height - box_height, 2)
+        buttons = []
+        position = left + box_width - 2 * fw
+        index = measure(dialog.buttons) - 1
+
+        during index >= 0:
+            label = dialog.buttons[index]
+            size = GUIDraw.characters(label) * fw + 24
+            position = position - size
+            add [label, position, top + box_height - fh - 14, size, fh + 8] to buttons
+            position = position - 8
+            index = index - 1
+
+        give {"box": [left, top, box_width, box_height], "buttons": buttons}
+
+    job modal_box(state: Card, ctx: Whole, pal: Card, scale: Whole):
+        # a dialog: title, message, and one to three buttons, centred in the
+        # window; state.modal describes it
+        provided state.modal == absent:
+            give 0
+
+        dialog = GUI.record_of(state.modal)
+
+        geometry = GUIPaint.modal_geometry(state, Memory.read(ctx + 8), Memory.read(ctx + 16),
+                scale)
+
+        box = geometry.box
+        fw = 3 * scale
+        fh = 5 * scale
+        call GUIDraw.rect(ctx, box[0], box[1], box[2], box[3], pal.bg) as body
+        call GUIDraw.frame(ctx, box[0], box[1], box[2], box[3], pal.accent) as edge
+        call GUIDraw.rect(ctx, box[0] + 1, box[1] + 1, box[2] - 2, fh + 2, pal.accent) as bar
+
+        call GUIDraw.text(ctx, box[0] + 2 * fw, box[1] + 2, GUILayout.words(dialog, "title"),
+                pal.on_accent) as heading
+
+        call GUIDraw.text(ctx, box[0] + 2 * fw, box[1] + 2 * fh,
+                GUILayout.words(dialog, "message"), pal.text) as words
+
+        walk button through geometry.buttons:
+            call GUIDraw.rect(ctx, button[1], button[2], button[3], button[4], pal.face) as face
+            call GUIPaint.bevel(ctx, button[1], button[2], button[3], button[4], pal, yes) as shape
+
+            call GUIPaint.centered(ctx, button[1], button[2], button[3], button[4], button[0],
+                    pal.text, scale) as caption
+
+        give 0
+
+    job render(state: Card, window: Phrase):
+        # draws the window into the state's frame buffer (made or resized to the
+        # window's rectangle) and returns the context
+        rect = GUIPaint.rect_of(state, window)
+        width = rect[2]
+        height = rect[3]
+        ctx = state.frame
+
+        provided (ctx == 0
+                alternatively state.frame_width != width
+                alternatively state.frame_height != height):
+            call GUIDraw.context(width, height, state.scale) as made
+            ctx = made
+            call Runtime.record_assign(state, "frame", ctx) as stored
+            call Runtime.record_assign(state, "frame_width", width) as w_stored
+            call Runtime.record_assign(state, "frame_height", height) as h_stored
+
+        pal = GUIPaint.palette_for(state)
+        call GUIDraw.clip_set(ctx, GUIDraw.clip_box(0, 0, width, height)) as reset
+        call GUIPaint.walk(state, ctx, pal, window, state.scale) as drawn
+        call GUIPaint.popup(state, ctx, pal, state.scale) as cover
+        call GUIPaint.modal_box(state, ctx, pal, state.scale) as dialog
+        call GUIDraw.clip_set(ctx, GUIDraw.clip_box(0, 0, width, height)) as done
+        give ctx

@@ -1,0 +1,89 @@
+## Purpose:
+##     How a test starts a program it has to compile first, written in BCC:
+##     which compiler to use, which runtime folder to build against, and the
+##     build itself. Some behaviour can only be tested by running a real
+##     executable (how Windows splits a command line, what a window receives),
+##     so those tests build a small program from tests/fixtures with the very
+##     compiler that is running them and start it.
+##     This file is the one place that says how, so the protocol is written
+##     once.
+##
+## Communication / relationships:
+##     Used through `needs "support/fixture.bcc"` by the tests that build and
+##     start a program:
+##     tests/command.bcc, tests/gui_examples.bcc, tests/gui_messages.bcc, and
+##     tests/studio.bcc. The compiler path is the environment variable
+##     BCC_COMPILER, which `bcc verify` (tools/verify.bcc) and `bcc run`
+##     (cli.bcc) set to the running compiler's own path before they start a test
+##     or a program; the runtime folder is BCC_RUNTIME, which the tests' author
+##     may set to try a modified runtime. It is a raw-mode module because it
+##     reads the environment and starts a process, which a program may not. It
+##     is not a test: bcc verify builds only the files directly in tests/, not
+##     this folder.
+##
+## Settings / parameters:
+##     Fixture.compiler() -> Phrase: the compiler's path, or "" when the test
+##     was started by hand (so nothing can be built).
+##     Fixture.runtime_folder() -> Phrase: BCC_RUNTIME, or "runtime".
+##     Fixture.build(source, output) -> Whole: builds `source` into the
+##     executable `output` with that compiler and runtime, creating the folders
+##     of `output`, and returns the compiler's exit code (0 when it built).
+##     What the compiler printed is kept beside the executable, in
+##     OUTPUT.build.out and OUTPUT.build.err. Fixture.read(path) -> Phrase: a
+##     file's text, or "" when there is no such file. Every argument of the
+##     command line is written with Runtime.quote_argument, so a path with a
+##     space, or a runtime folder that ends in a backslash, reaches the compiler
+##     as written.
+##
+## Edge cases:
+##     A test must check Fixture.compiler() first and do nothing (record one
+##     passing check, named compiler_not_found) when it is "":
+##     run by hand, with no BCC_COMPILER, a test cannot build anything, and
+##     failing would make every hand run fail. A compiler path with spaces works
+##     because each argument is quoted when it needs it
+##     (Runtime.quote_argument).
+##
+## Known limitations:
+##     Builds one source file (and what it uses) per call and does not run it:
+##     the test starts the executable itself, because how it is started
+##     (arguments, a redirected input, alongside the test) is what each test is
+##     about.
+##
+## Examples:
+##     call Fixture.compiler() as compiler
+##     provided compiler == "":
+##         check true as compiler_not_found
+##     otherwise:
+##         call Fixture.build("tests/fixtures/command_args.bcc", "build/command_args.exe") as built
+##         check built == 0 as the_fixture_builds
+
+raw mode
+
+library Fixture:
+    job compiler():
+        call Runtime.env("BCC_COMPILER") as found
+        give found
+
+    job runtime_folder():
+        call Runtime.env("BCC_RUNTIME") as given
+
+        provided given != "":
+            give given
+
+        give "runtime"
+
+    job build(source: Phrase, output: Phrase):
+        call Runtime.make_parents(output) as made
+        call Fixture.compiler() as compiler
+        call Fixture.runtime_folder() as folder
+        line = Runtime.quote_argument(compiler) + " build " + Runtime.quote_argument(source) + " " + Runtime.quote_argument(output) + " " + Runtime.quote_argument(folder)
+        give Runtime.run_command(line, "", output + ".build.out", output + ".build.err")
+
+    job read(path: Phrase):
+        # the text of a file a fixture wrote, or "" when it is not there
+        found = Runtime.read_file(path)
+
+        provided found == -1:
+            give ""
+
+        give Memory.text(found)

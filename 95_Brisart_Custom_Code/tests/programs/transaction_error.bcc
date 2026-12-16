@@ -1,0 +1,63 @@
+## Purpose:
+##     A parity program for tools/verify.bcc (`bcc verify`): a runtime error
+##     inside a `all or nothing:` rolls the storage changes back before the
+##     program ends. The program runs itself twice: the child saves a file
+##     inside a transaction and then divides by zero; the parent checks that the
+##     child's file is not there.
+##
+## Communication / relationships:
+##     Compiled by bcc and run by `bcc verify`; its standard output must equal
+##     transaction_error.expected. It is a raw-mode program so that it can start
+##     a process (Runtime.run_command) and read its own command line
+##     (Windows.command_line).
+##
+## Settings / parameters:
+##     The child is the same executable started with the argument "child".
+##
+## Edge cases:
+##     The child's own output goes to a file, so only the parent's lines are
+##     compared. The child must exit with the runtime-error code 5.
+##
+## Known limitations:
+##     None.
+##
+## Examples:
+##     seed\bcc.exe tests\programs\transaction_error.bcc build\transaction_error.exe
+
+raw mode
+
+library Demo:
+    job start():
+        line = Memory.text(Runtime.c_name(Windows.command_line()))
+
+        provided finishes_with(line, "child"):
+            call Demo.child() as ignored
+            give 0
+
+        call Runtime.module_path() as me
+
+        call Runtime.run_command("\"" + me + "\" child", "", "tx-child.out",
+                "tx-child.err") as code
+
+        show "child exit " + to_phrase(code)
+        call Files.exists("boom.txt") as left_behind
+        show "boom.txt left behind: " + to_phrase(left_behind)
+        call Files.exists("kept.txt") as kept
+        show "kept.txt kept: " + to_phrase(kept)
+        retrieve "kept.txt" as content
+        show "kept.txt holds: " + content
+        discard "kept.txt"
+        discard "tx-child.out"
+        discard "tx-child.err"
+        give success
+
+    job child():
+        deposit "before" to "kept.txt"
+
+        all or nothing:
+            deposit "doomed" to "boom.txt"
+            deposit "changed" to "kept.txt"
+            x = 1
+            show 5 / (x - 1)
+
+        give 1

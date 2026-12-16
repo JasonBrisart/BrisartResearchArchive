@@ -1,0 +1,675 @@
+## Purpose:
+##     Tests, written in BCC, for the text of a file in BCC Studio
+##     (tools/studio/document.bcc):
+##     opening a text (line endings, tabs, an empty text), typing as one live
+##     line and one step of undo, Enter keeping the indent and adding four
+##     spaces after a colon, Backspace going back to the previous indent stop
+##     and joining lines, Delete, selecting and replacing across lines, pasting,
+##     every way of moving the caret (by character, line, page, word, and to the
+##     ends, with and without Shift), Tab and Shift+Tab on a line and on a
+##     block, commenting and uncommenting, undo and redo including the cap of
+##     500, what is changed since the file was saved, and scrolling to keep the
+##     caret on screen.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\studio_document.bcc
+##     build\studio_document-tests.exe`; `bcc verify` does that for every
+##     tests\*.bcc file and runs the result from the BCC folder. It calls
+##     Document jobs only, with no window and no file.
+##     The same scenarios were run against an independent editor that works on
+##     one string and two offsets, over thousands of random edits (text, caret,
+##     selection, undo all the way back, redo all the way forward), when the
+##     module was written; these tests keep the behaviours that matter where the
+##     next change will see them.
+##
+## Settings / parameters:
+##     No settings. A document is made from a text with Document.make(text,
+##     path), and the helpers below put the caret and the selection where a test
+##     needs them.
+##
+## Edge cases:
+##     Typing is checked through its live line (the document says it is `edited`
+##     until the caret leaves the line), since that is what keeps typing cheap.
+##     A run of typing that is erased again is not a change. The 500-edit cap is
+##     checked with 520 edits.
+##
+## Known limitations:
+##     The window, the clipboard, and the mouse are not here: tests/studio.bcc
+##     sends the window the events a person's keys produce. Columns are
+##     characters of ASCII text; a character outside ASCII is not tried.
+##
+## Examples:
+##     bcc.exe test tests\studio_document.bcc build\studio_document-tests.exe
+
+raw mode
+needs "../tools/studio/document.bcc"
+
+library Edits:
+    job at(doc: Card, row: Whole, column: Whole):
+        give Document.place(doc, row, column, no)
+
+    job select(doc: Card, row: Whole, column: Whole, to_row: Whole, to_column: Whole):
+        give Document.place(Document.place(doc, row, column, no), to_row, to_column, yes)
+
+    job typed(doc: Card, text: Phrase):
+        current = doc
+
+        walk character through text:
+            current = Document.insert_text(current, character)
+
+        give current
+
+    job numbered(total: Whole):
+        rows = []
+
+        walk number through counting(0, total):
+            add to_phrase(number) to rows
+
+        give stitch(rows, "\n")
+
+test "a text is opened with its line endings and tabs taken care of":
+    doc = Document.make("a\r\nb\tc\r\n", "x.bcc")
+    claim doc.eol == "\r\n" also doc.tabs as the_line_ending_and_the_tab_are_noticed
+    claim doc.lines == ["a", "b    c", ""] as lines_hold_no_line_break_and_no_tab
+
+    claim (Document.file_text(doc) == "a\r\nb    c\r\n"
+    ) as the_file_is_saved_with_its_own_line_endings
+
+    claim Document.make("", "e").lines == [""] as an_empty_text_is_one_empty_row
+
+    claim (Document.make("a\nb", "p").eol == "\n"
+            also lacking Document.make("a\nb", "p").tabs) as a_plain_text_is_plain
+
+test "typing is one live line and one step of undo":
+    doc = Edits.at(Document.make("job x():\n    give 1\n", "x"), 1, 4)
+    typing = Edits.typed(doc, "show 2")
+    claim Document.text(typing) == "job x():\n    show 2give 1\n" as the_text_has_what_was_typed
+    claim typing.edited also typing.lines[1] == "    give 1" as the_line_being_typed_is_kept_apart
+    claim typing.row == 1 also typing.col == 10 as the_caret_follows_the_typing
+    claim Document.dirty(typing) as typing_changes_the_file
+    left = Edits.at(typing, 0, 0)
+
+    claim (lacking left.edited
+            also measure(left.undo) == 1
+            also left.lines[1] == "    show 2give 1") as leaving_the_line_puts_it_back_as_one_edit
+
+    undone = Document.undo(left)
+    claim Document.text(undone) == "job x():\n    give 1\n" as one_undo_undoes_the_whole_run
+    claim undone.row == 1 also undone.col == 4 as undo_puts_the_caret_where_the_run_began
+    claim lacking Document.dirty(undone) as undone_to_the_start_is_not_a_change
+
+    claim (Document.text(Document.redo(undone)) == "job x():\n    show 2give 1\n"
+    ) as redo_brings_it_back
+
+test "Enter keeps the indent and adds four spaces after a colon":
+    colon = Document.newline(Edits.at(Document.make("job x():", "n"), 0, 8))
+
+    claim (Document.text(colon) == "job x():\n    "
+    ) as a_line_ending_in_a_colon_is_followed_by_an_indent
+
+    claim colon.row == 1 also colon.col == 4 as the_caret_is_after_the_indent
+    typed = Document.newline(Edits.typed(colon, "give 1"))
+    claim Document.text(typed) == "job x():\n    give 1\n    " as the_next_line_keeps_the_indent
+    claim typed.row == 2 also typed.col == 4 as and_the_caret_with_it
+    split = Document.newline(Edits.at(Document.make("  abc", "m"), 0, 4))
+
+    claim (Document.text(split) == "  ab\n  c"
+            also split.row == 1
+            also split.col == 2) as a_line_split_in_the_middle_keeps_the_indent
+
+test "Enter after a row that ends its block takes one level out, in a .bcc file":
+    gave = Document.newline(Document.place(Document.make("job x():\n    give 1", "n.bcc"), 1, 10,
+            no))
+
+    claim (Document.text(gave) == "job x():\n    give 1\n"
+            also gave.row == 2
+            also gave.col == 0) as after_give_the_next_row_is_one_level_out
+
+    nested = "job x():\n    during y:\n        leave"
+    left = Document.newline(Document.place(Document.make(nested, "n.bcc"), 2, 13, no))
+    claim left.row == 3 also left.col == 4 as after_leave_in_a_loop_it_is_back_in_the_job
+
+    skipped = Document.newline(Document.place(Document.make("walk a through b:\n    skip", "n.bcc"),
+            1, 8, no))
+
+    claim skipped.col == 0 as and_after_skip_and_after_fail
+
+    failed = Document.newline(Document.place(Document.make("    provided a:\n        fail Empty",
+            "n.bcc"), 1, 18, no))
+
+    claim failed.col == 4 as the_same_for_a_fail_with_a_name
+
+    noted = Document.newline(Document.place(Document.make("    give 1  # done", "n.bcc"), 0, 18,
+            no))
+
+    claim noted.col == 0 as a_note_after_the_row_does_not_stop_it
+
+    claim (Document.newline(Document.place(Document.make("    give 1 provided x", "n.bcc"), 0, 21,
+            no)).col == 4
+            also Document.newline(Document.place(Document.make("    leave provided x", "n.bcc"), 0,
+                    20, no)).col == 4
+    ) as but_a_guard_goes_on_at_the_same_level
+
+    claim (Document.newline(Document.place(Document.make("    give provided x gives 1 otherwise 2",
+            "n.bcc"), 0, 39,
+            no)).col == 0) as and_a_value_chosen_with_provided_is_a_give_all_the_same
+
+    claim (Document.newline(Document.place(Document.make("    show 1", "n.bcc"), 0, 10,
+            no)).col == 4
+            also Document.newline(Document.place(Document.make("    show 1  # give", "n.bcc"), 0,
+                    18, no)).col == 4
+            also Document.newline(Document.place(Document.make("    show \"give\"", "n.bcc"), 0, 15,
+                    no)).col == 4
+    ) as another_row_or_a_word_in_a_phrase_or_a_note_keeps_the_level
+
+    claim (Document.newline(Document.place(Document.make("    give 1", "n.bcc"), 0, 7, no)).col == 4
+            also Document.newline(Document.place(Document.make("give 1", "n.bcc"), 0, 6,
+                    no)).col == 0
+            also Document.newline(Document.place(Document.make("    give 1", "n.txt"), 0, 10,
+                    no)).col == 4
+            also Document.newline(Document.place(Document.make("    give 1", "n"), 0, 10,
+                    no)).col == 4
+    ) as the_caret_must_be_at_the_end_the_row_indented_and_the_file_a_bcc_file
+
+    selected = Document.place(Document.make("    give 1", "n.bcc"), 0, 6, no)
+    selected = Document.place(selected, 0, 10, yes)
+    claim Document.newline(selected).col == 4 as and_nothing_may_be_selected
+
+    claim (Document.ends_block("give 1")
+            also Document.ends_block("  skip")
+            also lacking Document.ends_block("giver = 1")
+            also lacking Document.ends_block("give = 1")
+            also lacking Document.ends_block("")
+    ) as ends_block_looks_at_the_word_the_row_begins_with
+
+test "Backspace and Delete":
+    claim Document.text(Document.backspace(Edits.at(Document.make("        x", "b"), 0,
+            8))) == "    x" as backspace_in_the_indent_goes_to_the_previous_stop
+
+    claim Document.text(Document.backspace(Edits.at(Document.make("      x", "b"), 0,
+            6))) == "    x" as and_to_the_stop_from_between_two
+
+    claim (Document.text(Document.backspace(Edits.at(Document.make("ab  c", "b"), 0, 4))) == "ab c"
+    ) as backspace_inside_text_takes_one_character
+
+    joined = Document.backspace(Edits.at(Document.make("ab\ncd", "j"), 1, 0))
+
+    claim (Document.text(joined) == "abcd"
+            also joined.row == 0
+            also joined.col == 2) as backspace_at_a_line_start_joins_the_lines
+
+    claim Document.text(Document.delete_forward(Edits.at(Document.make("ab\ncd", "j"), 0,
+            2))) == "abcd" as delete_at_a_line_end_joins_the_lines
+
+    claim Document.text(Document.undo(joined)) == "ab\ncd" as a_join_can_be_undone
+
+    claim Document.text(Document.delete_forward(Edits.at(Document.make("abc", "d"), 0,
+            3))) == "abc" as delete_at_the_end_of_the_file_does_nothing
+
+    claim (Document.text(Document.backspace(Document.make("abc", "d"))) == "abc"
+    ) as backspace_at_the_start_of_the_file_does_nothing
+
+test "selecting, replacing, and pasting":
+    selected = Edits.select(Document.make("one\ntwo\nthree", "s"), 0, 1, 2, 2)
+    claim Document.selected_text(selected) == "ne\ntwo\nth" as the_selected_text_crosses_lines
+    replaced = Document.insert_text(selected, "X")
+
+    claim (Document.text(replaced) == "oXree"
+            also replaced.row == 0
+            also replaced.col == 2) as typing_replaces_the_selection
+
+    claim (Document.text(Document.undo(replaced)) == "one\ntwo\nthree"
+    ) as replacing_is_one_step_of_undo
+
+    everything = Document.select_all(Document.make("one\ntwo", "s"))
+    claim Document.selected_text(everything) == "one\ntwo" as select_all_selects_everything
+
+    claim (Document.text(Document.backspace(everything)) == ""
+    ) as deleting_the_selection_empties_the_file
+
+    pasted = Document.insert_text(Edits.at(Document.make("abc\ndef", "p"), 0, 1), "X\nY")
+
+    claim (Document.text(pasted) == "aX\nYbc\ndef"
+            also pasted.row == 1
+            also pasted.col == 1) as a_pasted_line_break_splits_the_line
+
+    claim (Document.text(Document.insert_text(Document.make("", "t"), "a\tb")) == "a    b"
+    ) as a_pasted_tab_is_four_spaces
+
+test "moving the caret":
+    start = Edits.at(Document.make("ab\ncd\nef", "m"), 0, 2)
+    right = Document.move(start, "Right", no, no, 10)
+    claim right.row == 1 also right.col == 0 as right_goes_on_to_the_next_line
+    left = Document.move(right, "Left", no, no, 10)
+    claim left.row == 0 also left.col == 2 as left_goes_back_to_the_end_of_the_line
+    tall = Edits.at(Document.make("long line\nab\nlong again", "u"), 0, 8)
+    down = Document.move(tall, "Down", no, no, 10)
+    claim down.row == 1 also down.col == 2 as down_goes_to_the_end_of_a_shorter_line
+    again = Document.move(down, "Down", no, no, 10)
+    claim again.row == 2 also again.col == 8 as and_remembers_the_column_it_wanted
+    indented = Edits.at(Document.make("    abc\nxyz", "h"), 0, 6)
+    first = Document.move(indented, "Home", no, no, 10)
+    claim first.col == 4 as home_goes_to_the_first_character
+
+    claim (Document.move(first, "Home", no, no, 10).col == 0
+    ) as home_again_goes_to_the_start_of_the_line
+
+    claim Document.move(first, "End", no, no, 10).col == 7 as end_goes_to_the_end_of_the_line
+
+    claim (Document.move(first, "End", no, yes, 10).row == 1
+            also Document.move(first, "End", no, yes, 10).col == 3
+    ) as ctrl_end_goes_to_the_end_of_the_file
+
+    claim (Document.move(Document.move(first, "End", no, yes, 10), "Home", no, yes, 10).row == 0
+    ) as ctrl_home_goes_to_the_start_of_the_file
+
+    words = Document.make("foo.bar  baz", "w")
+    over_name = Document.move(words, "Right", no, yes, 10)
+    claim over_name.col == 3 as ctrl_right_goes_over_a_name
+    over_dot = Document.move(over_name, "Right", no, yes, 10)
+    claim over_dot.col == 4 as and_over_a_dot
+    over_more = Document.move(over_dot, "Right", no, yes, 10)
+    claim over_more.col == 9 as and_over_a_name_and_the_spaces_after_it
+    claim Document.move(over_more, "Left", no, yes, 10).col == 4 as ctrl_left_goes_back_a_name
+
+    shifted = Document.move(Document.move(Edits.at(Document.make("abcdef", "e"), 0, 2), "Right",
+            yes, no, 10), "Right", yes, no, 10)
+
+    claim Document.selected_text(shifted) == "cd" as shift_arrow_extends_the_selection
+    collapsed = Document.move(shifted, "Right", no, no, 10)
+
+    claim (collapsed.col == 4
+            also Document.span(collapsed).empty) as an_arrow_without_shift_collapses_to_the_end
+
+    backwards = Document.move(Edits.select(Document.make("abcdef", "e"), 0, 2, 0, 4), "Left", no,
+            no, 10)
+
+    claim backwards.col == 2 as and_left_collapses_to_the_start
+    long = Document.make(Edits.numbered(30), "pg")
+    claim Document.move(long, "PageDown", no, no, 10).row == 9 as page_down_goes_a_page
+
+    claim (Document.move(Document.move(long, "PageDown", no, no, 10), "PageUp", no, no, 10).row == 0
+    ) as page_up_goes_back
+
+test "Tab, Shift+Tab, and commenting":
+    block = Document.tab(Edits.select(Document.make("a\nb\nc", "t"), 0, 0, 1, 1), no)
+    claim Document.text(block) == "    a\n    b\nc" as tab_indents_every_selected_line
+
+    claim (block.row == 1
+            also block.col == 5
+            also block.arow == 0
+            also block.acol == 4) as the_caret_and_the_selection_move_with_the_text
+
+    claim Document.text(Document.tab(block, yes)) == "a\nb\nc" as shift_tab_takes_the_indent_off
+
+    claim (Document.text(Document.undo(Document.undo(Document.tab(block, yes)))) == "a\nb\nc"
+    ) as each_is_one_step_of_undo
+
+    short = Document.tab(Edits.at(Document.make("x", "t"), 0, 1), no)
+    claim Document.text(short) == "x   " as tab_with_no_selection_goes_to_the_next_stop
+    claim Document.text(Document.tab(short, no)) == "x       " as and_on_from_there
+    single = Document.tab(Edits.at(Document.make("  x", "t"), 0, 3), yes)
+
+    claim (Document.text(single) == "x"
+            also single.col == 1) as shift_tab_on_one_line_keeps_the_caret_on_its_character
+
+    commented = Document.toggle_comment(Document.select_all(Document.make("a\n  b\n\nc", "c")))
+
+    claim (Document.text(commented) == "# a\n#   b\n\n# c"
+    ) as commenting_goes_at_the_shallowest_indent_and_skips_blank_lines
+
+    claim (Document.text(Document.toggle_comment(commented)) == "a\n  b\n\nc"
+    ) as commenting_again_takes_it_off
+
+    claim Document.text(Document.toggle_comment(Document.select_all(Document.make("#a\nb",
+            "c")))) == "# #a\n# b" as a_block_that_is_not_all_notes_is_commented
+
+    ends_at_start = Document.toggle_comment(Edits.select(Document.make("a\nb", "c"), 0, 0, 1, 0))
+
+    claim (Document.text(ends_at_start) == "# a\nb"
+    ) as a_selection_that_ends_at_a_line_start_leaves_that_line
+
+test "what is changed since the file was saved":
+    typed = Edits.typed(Document.make("x", "v"), "y")
+    claim Document.dirty(typed) as typing_is_a_change
+    saved = Document.mark_saved(typed)
+    claim lacking Document.dirty(saved) as saving_makes_it_clean
+    more = Edits.typed(saved, "z")
+    claim Document.dirty(more) as typing_after_a_save_is_a_change
+    claim lacking Document.dirty(Document.undo(more)) as undoing_back_to_the_save_is_clean
+    claim Document.dirty(Document.undo(Document.undo(more))) as undoing_past_the_save_is_a_change
+
+    claim (lacking Document.dirty(Document.redo(Document.undo(Document.undo(more))))
+    ) as redoing_to_the_save_is_clean
+
+    claim (lacking Document.dirty(Document.backspace(Edits.typed(Document.make("x", "v"), "y")))
+    ) as typing_and_erasing_a_run_is_not_a_change
+
+    nothing = Document.make("a", "u")
+
+    claim (Document.text(Document.undo(nothing)) == "a"
+            also Document.text(Document.redo(nothing)) == "a"
+    ) as undo_and_redo_with_nothing_to_do_change_nothing
+
+test "the undo history is capped":
+    doc = Document.make("a", "u")
+
+    walk step through counting(0, 520):
+        doc = Document.newline(Edits.typed(Edits.at(doc, 0, 0), "x"))
+
+    claim measure(doc.undo) == 500 as only_the_newest_500_edits_are_kept
+
+test "scrolling keeps the caret on screen":
+    tall = Document.make(Edits.numbered(100), "sc")
+    down = Document.scroll_to_caret(Edits.at(tall, 50, 0), 10, 40)
+    claim down.top == 41 as the_window_scrolls_down_to_show_the_caret
+    up = Document.scroll_to_caret(Edits.at(down, 3, 0), 10, 40)
+    claim up.top == 3 as and_up
+    claim Document.scroll_by(up, 500).top == 99 as scrolling_stops_at_the_last_row
+    claim Document.scroll_by(Document.scroll_by(up, 500), -500).top == 0 as and_at_the_first
+
+    wide = Document.scroll_to_caret(Edits.at(Document.make(fill_front("", 200, "x"), "wide"), 0,
+            150), 10, 40)
+
+    claim wide.left == 116 as the_window_scrolls_sideways_too
+
+test "a word is selected by its characters, a line with its break, and the document can be scrolled to a row or sideways":
+    doc = Document.make("job start():\n    give 12\nx\n", "w.bcc")
+    word = Document.select_word(doc, 0, 5)
+
+    claim (Document.span(word).r1 == 0
+            also Document.span(word).c1 == 4
+            also Document.span(word).c2 == 9
+            also Document.selected_text(word) == "start"
+    ) as a_double_click_in_a_name_selects_the_name
+
+    claim (Document.selected_text(Document.select_word(doc, 0, 4)) == "start"
+            also Document.selected_text(Document.select_word(doc, 0, 8)) == "start"
+    ) as from_its_first_character_or_its_last
+
+    claim (Document.selected_text(Document.select_word(doc, 0, 9)) == "():"
+    ) as in_punctuation_it_selects_the_punctuation_that_is_together
+
+    claim Document.selected_text(Document.select_word(doc, 1, 2)) == "    " as in_spaces_the_spaces
+
+    claim (Document.selected_text(Document.select_word(doc, 1, 9)) == "12"
+    ) as and_a_number_is_a_name_like_any_other
+
+    claim (Document.selected_text(Document.select_word(doc, 0, 500)) == "():"
+            also Document.selected_text(Document.select_word(doc, 99, 0)) == ""
+    ) as past_the_end_of_a_line_it_is_the_last_thing_on_it_and_past_the_end_of_the_text_the_last_row
+
+    claim (Document.selected_text(Document.select_word(Document.make("", "e.bcc"), 0, 3)) == ""
+    ) as and_in_an_empty_line_nothing
+
+    whole = Document.select_line(doc, 0)
+
+    claim (Document.selected_text(whole) == "job start():\n"
+            also whole.row == 1
+            also whole.col == 0
+            also whole.arow == 0
+            also whole.acol == 0
+    ) as a_line_is_selected_with_its_line_break_and_the_caret_is_at_the_start_of_the_next
+
+    claim (Document.selected_text(Document.select_line(doc, 1)) == "    give 12\n"
+    ) as and_so_is_another
+
+    claim (Document.selected_text(Document.select_line(Document.make("a\nb", "l.bcc"), 1)) == "b"
+    ) as the_last_line_has_no_break_to_take
+
+    wide = Document.make("0123456789012345678901234567890123456789\nshort\n", "x.bcc")
+
+    claim (Document.scroll_left(wide, 6).left == 6
+            also Document.scroll_left(Document.scroll_left(wide, 6), 6).left == 12
+    ) as scrolling_sideways_moves_by_the_columns_given
+
+    claim (Document.scroll_left(wide, -6).left == 0
+            also Document.scroll_left(wide, 5000).left == 39
+    ) as and_is_kept_between_the_first_column_and_the_last_that_has_text
+
+    claim (Document.scroll_to(wide, 1).top == 1
+            also Document.scroll_to(wide, -4).top == 0
+            also Document.scroll_to(wide, 100).top == 2
+    ) as scrolling_to_a_row_is_kept_between_the_first_and_the_last
+
+library Rows:
+    job program():
+        give Document.make("job start():\n    give (1 + (2 * 3))\n    show \"a ) b\"  # note )\nend\n",
+                "r.bcc")
+
+    job at(doc: Card, row: Whole, column: Whole):
+        give Document.place(doc, row, column, no)
+
+test "duplicate, delete line, insert line, and move line each work on whole rows as one step of undo and redo":
+    base = Rows.program()
+    original = Document.text(base)
+    copied = Document.duplicate(Rows.at(base, 1, 6))
+
+    claim (Document.text(copied) == "job start():\n    give (1 + (2 * 3))\n    give (1 + (2 * 3))\n    show \"a ) b\"  # note )\nend\n"
+            also copied.row == 2
+            also copied.col == 6
+    ) as duplicate_copies_the_row_below_itself_and_the_caret_goes_to_the_copy
+
+    claim (Document.text(Document.undo(copied)) == original
+            also Document.text(Document.redo(Document.undo(copied))) == Document.text(copied)
+    ) as and_undo_takes_the_copy_away_in_one_step_and_redo_puts_it_back
+
+    two_rows = Document.duplicate(Document.place(Rows.at(base, 1, 2), 2, 5, yes))
+
+    claim (Document.row_count(two_rows) == 7
+            also two_rows.arow == 3
+            also two_rows.row == 4
+    ) as with_two_rows_selected_both_are_copied_and_the_selection_goes_to_the_copies
+
+    removed = Document.delete_line(Rows.at(base, 1, 6))
+
+    claim (Document.text(removed) == "job start():\n    show \"a ) b\"  # note )\nend\n"
+            also removed.row == 1
+            also removed.col == 0
+    ) as delete_line_takes_the_row_away_and_the_caret_goes_to_the_start_of_the_row_that_took_its_place
+
+    claim Document.text(Document.undo(removed)) == original as and_one_undo_puts_it_back
+    last = Document.delete_line(Rows.at(base, 4, 0))
+
+    claim (Document.row_count(last) == 4
+            also last.row == 3) as deleting_the_last_row_leaves_the_caret_on_the_new_last_row
+
+    emptied = Document.delete_line(Document.select_all(base))
+
+    claim (Document.row_count(emptied) == 1
+            also Document.text(emptied) == ""
+            also emptied.row == 0) as deleting_every_row_leaves_one_empty_row_and_never_none
+
+    claim Document.text(Document.undo(emptied)) == original as which_undo_still_restores
+    below = Document.insert_line(Rows.at(base, 0, 5), yes)
+
+    claim (below.row == 1
+            also below.col == 4
+            also Document.text(below) == "job start():\n    \n    give (1 + (2 * 3))\n    show \"a ) b\"  # note )\nend\n"
+    ) as insert_line_below_a_row_that_ends_with_a_colon_indents_four_more
+
+    plain_below = Document.insert_line(Rows.at(base, 1, 3), yes)
+
+    claim (plain_below.row == 2
+            also plain_below.col == 4) as and_below_another_row_it_keeps_its_indent
+
+    above = Document.insert_line(Rows.at(base, 1, 3), no)
+
+    claim (above.row == 1
+            also above.col == 4
+            also Document.text(above) == "job start():\n    \n    give (1 + (2 * 3))\n    show \"a ) b\"  # note )\nend\n"
+    ) as above_a_row_the_new_one_has_that_rows_indent
+
+    moved_up = Document.move_lines(Rows.at(base, 1, 2), yes)
+
+    claim (Document.text(moved_up) == "    give (1 + (2 * 3))\njob start():\n    show \"a ) b\"  # note )\nend\n"
+            also moved_up.row == 0
+            also moved_up.col == 2
+    ) as move_up_swaps_the_row_with_the_one_above_and_the_caret_goes_with_it
+
+    claim (Document.text(Document.move_lines(Rows.at(base, 0, 2), yes)) == original
+    ) as the_first_row_cannot_go_up
+
+    claim (Document.text(Document.move_lines(Rows.at(base, 4, 0), no)) == original
+    ) as nor_the_last_row_down
+
+    moved_down = Document.move_lines(Rows.at(base, 1, 2), no)
+
+    claim (Document.text(moved_down) == "job start():\n    show \"a ) b\"  # note )\n    give (1 + (2 * 3))\nend\n"
+            also moved_down.row == 2) as move_down
+
+    claim Document.text(Document.undo(moved_down)) == original as is_one_step_of_undo
+    block = Document.place(Rows.at(base, 1, 0), 2, 3, yes)
+    shifted = Document.move_lines(block, no)
+
+    claim (shifted.arow == 2
+            also shifted.row == 3
+            also Document.text(shifted) == "job start():\nend\n    give (1 + (2 * 3))\n    show \"a ) b\"  # note )\n"
+    ) as a_selection_of_two_rows_moves_together_and_stays_selected
+
+    kept = Document.lines_edit(Document.settle(base), 0, 5, [], 0, 0, 0, 0)
+
+    claim (Document.row_count(kept) == 1
+            also Document.text(kept) == "") as lines_edit_never_leaves_a_document_with_no_rows
+
+test "Ctrl+Backspace and Ctrl+Delete delete a word, the selection when there is one, and join rows at their ends":
+    base = Rows.program()
+    back = Document.delete_word(Rows.at(base, 1, 14), no)
+
+    claim (Document.line_of(back, 1) == "    give (1 (2 * 3))"
+            also back.col == 12
+    ) as Ctrl_Backspace_deletes_back_over_the_spaces_and_the_run_of_the_same_kind_before_them
+
+    forward = Document.delete_word(Rows.at(base, 0, 4), yes)
+
+    claim (Document.line_of(forward, 0) == "job ():"
+    ) as Ctrl_Delete_deletes_the_run_after_the_caret_and_the_spaces_that_follow_it
+
+    joined = Document.delete_word(Rows.at(base, 2, 0), no)
+
+    claim (Document.row_count(joined) == 4
+            also joined.row == 1
+            also joined.col == 22) as at_the_start_of_a_row_Ctrl_Backspace_joins_it_to_the_row_above
+
+    joined_forward = Document.delete_word(Rows.at(base, 0, 12), yes)
+
+    claim (Document.row_count(joined_forward) == 4
+            also Document.line_of(joined_forward, 0) == "job start():    give (1 + (2 * 3))"
+    ) as and_at_the_end_of_a_row_Ctrl_Delete_joins_the_next
+
+    claim (Document.text(Document.delete_word(Rows.at(base, 0, 0), no)) == Document.text(base)
+            also Document.text(Document.delete_word(Rows.at(base, 4, 0),
+                    yes)) == Document.text(base)
+    ) as at_the_very_start_and_the_very_end_nothing_happens
+
+    chosen = Document.delete_word(Document.place(Rows.at(base, 0, 0), 0, 3, yes), no)
+
+    claim (Document.line_of(chosen, 0) == " start():"
+    ) as with_a_selection_it_deletes_the_selection_and_no_more
+
+    claim Document.text(Document.undo(back)) == Document.text(base) as and_is_one_step_of_undo
+
+test "a bracket at the caret is matched with its partner, across rows, ignoring brackets in phrases and notes":
+    base = Rows.program()
+
+    claim (Document.bracket_match(Rows.at(base, 1, 10)) == [1, 9, 1, 21]
+    ) as caret_after_an_opening_bracket_finds_the_closing_one_that_pairs_with_it_not_the_inner_one
+
+    claim Document.bracket_match(Rows.at(base, 1, 9)) == [1, 9, 1, 21] as and_caret_before_it_too
+
+    claim (Document.bracket_match(Rows.at(base, 1, 22)) == [1, 9, 1, 21]
+    ) as caret_after_a_closing_bracket_finds_the_opening
+
+    claim (Document.bracket_match(Rows.at(base, 1, 15)) == [1, 14, 1, 20]
+    ) as nested_brackets_pair_by_depth
+
+    claim (Document.bracket_match(Rows.at(base, 2, 13)) == absent
+            also Document.bracket_match(Rows.at(base, 2, 12)) == absent
+    ) as a_bracket_inside_a_phrase_in_quotes_is_not_one
+
+    claim Document.bracket_match(Rows.at(base, 2, 26)) == absent as nor_is_one_in_a_note
+
+    claim (Document.bracket_match(Rows.at(base, 3, 1)) == absent
+            also Document.bracket_match(Rows.at(base, 0, 4)) == absent
+    ) as no_bracket_by_the_caret_none
+
+    across = Document.make("x = [\n    1,\n    2\n]\n", "across.bcc")
+
+    claim (Document.bracket_match(Rows.at(across, 0, 4)) == [0, 4, 3, 0]
+            also Document.bracket_match(Rows.at(across, 3, 1)) == [0, 4, 3, 0]
+    ) as brackets_pair_across_rows_in_both_directions
+
+    claim Document.bracket_match(Rows.at(Document.make("x = (1 + 2\n", "open.bcc"), 0,
+            5)) == absent as an_unmatched_bracket_has_no_partner
+
+    claim Document.bracket_match(Rows.at(Document.make("f(a]b)\n", "kinds.bcc"), 0, 2)) == [0, 1, 0,
+            5] as only_brackets_of_the_same_kind_count_so_a_stray_one_of_another_kind_is_passed_over
+
+    claim (Document.code_mask("a \"b\" # c") == [1, 1, 0, 0, 0, 1, 0, 0, 0]
+    ) as the_mask_of_a_row_is_1_for_code_and_0_inside_quotes_and_in_a_note
+
+    claim (Document.code_mask("\"a\\\"b\" c") == [0, 0, 0, 0, 0, 0, 1, 1]
+    ) as an_escaped_quote_does_not_end_a_phrase
+
+    claim Document.code_mask("") == [] as and_an_empty_row_has_none
+
+test "moving rows down with a selection that ends at the start of the row after them never leaves the caret outside the text":
+    base = Document.make("a\nb\nc", "m.bcc")
+    selected = Document.place(Document.place(base, 0, 0, no), 2, 0, yes)
+
+    claim (Document.block_rows(selected) == [0, 1]
+    ) as the_selection_ends_at_the_start_of_the_third_row_so_it_takes_the_first_two
+
+    moved = Document.move_lines(selected, no)
+    claim Document.text(moved) == "c\na\nb" as the_rows_move_below_the_third
+
+    claim (moved.row <= Document.row_count(moved) - 1
+            also moved.arow <= Document.row_count(moved) - 1
+            also moved.row >= 0
+    ) as and_the_caret_and_the_other_end_of_the_selection_are_on_rows_that_exist
+
+    claim (Document.text(Document.insert_text(moved, "x")) != ""
+    ) as so_the_next_edit_does_not_read_a_row_that_is_not_there
+
+    claim Document.text(Document.undo(moved)) == "a\nb\nc" as and_undo_still_restores_it
+
+    claim (Document.lines_edit(Document.settle(base), 0, 1, [], 9, 9, 9, 9).row == 1
+    ) as lines_edit_puts_the_caret_on_the_last_row_that_is_left_whatever_it_is_given
+
+    scrolled = overlay(Document.make("1\n2\n3\n4\n5\n", "s.bcc"), {"top": 5})
+    shorter = Document.lines_edit(Document.settle(scrolled), 1, 5, [], 0, 0, 0, 0)
+
+    claim (shorter.top == 0
+            also Document.row_count(shorter) == 1
+    ) as taking_rows_away_brings_the_first_row_shown_back_inside_the_text
+
+test "Enter indents after an opening bracket as it does after a colon":
+    claim (Document.opens_block("job start():")
+            also Document.opens_block("x = (")
+            also Document.opens_block("items = [")
+            also Document.opens_block("card = {  ")
+            also Document.opens_block("a:   ")
+    ) as a_colon_or_an_opening_bracket_at_the_end_opens_a_block
+
+    claim (lacking Document.opens_block("x = 1")
+            also lacking Document.opens_block("f(x)")
+            also lacking Document.opens_block("")) as and_a_closed_bracket_or_nothing_does_not
+
+    after_bracket = Document.newline(Document.place(Document.make("call(\n", "n.bcc"), 0, 5, no))
+
+    claim (after_bracket.row == 1
+            also after_bracket.col == 4
+            also Document.text(after_bracket) == "call(\n    \n"
+    ) as Enter_after_an_opening_bracket_puts_the_caret_four_columns_in
+
+    indented = Document.newline(Document.place(Document.make("    f(\n", "n.bcc"), 0, 6, no))
+    claim indented.col == 8 as on_an_indented_row_it_is_four_more_than_the_row
+    middle = Document.newline(Document.place(Document.make("f(a)\n", "n.bcc"), 0, 3, no))
+    claim middle.col == 0 as but_in_the_middle_of_a_row_it_only_keeps_the_indent
+
+    below = Document.insert_line(Document.place(Document.make("rows = [\n", "n.bcc"), 0, 3, no),
+            yes)
+
+    claim (below.row == 1
+            also below.col == 4
+    ) as and_a_row_opened_below_one_that_ends_with_an_opening_bracket_is_indented_too

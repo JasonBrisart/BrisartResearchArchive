@@ -1,0 +1,32 @@
+## Purpose:
+##     A one-purpose program for tests/ledger.bcc: it makes a folder, writes a
+##     file with `deposit`, reads it back with `retrieve`, and prints what it
+##     read, so that the ledger the runtime keeps of it has a write and a read
+##     of a file in it.
+##
+## Communication / relationships:
+##     Built by tests/ledger.bcc with `bcc build` and started with the
+##     environment variable BCC_LEDGER naming a folder of the test's own, so
+##     that what it does is written to a ledger the test can read back and check
+##     (runtime/ledger.bcc keeps the ledger; tools/ledger.bcc checks it).
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     The file is under build/, which is generated output, and the program
+##     writes the same file every time it runs.
+##
+## Known limitations:
+##     It touches one file only: the test looks for the lines of that file and
+##     for the line that says which program wrote the ledger, and does not count
+##     the lines the runtime adds of its own.
+##
+## Examples:
+##     bcc.exe build tests\fixtures\ledger_touch.bcc build\ledger_touch.exe
+
+job start():
+    deposit "kept" to "build/ledger-touch/a.txt"
+    retrieve "build/ledger-touch/a.txt" as found
+    show found
+    give success

@@ -1,0 +1,30 @@
+RINGS
+ring 0  the machine (Windows.*, Memory.*, Math.*, Console.*, and Process.*, reached only by raw mode; and tests/)
+ring 1  the runtime core (Runtime.*, in runtime/*.bcc)
+ring 2  system services (runtime/library/): Clock, Command, Encryption, Files, Log
+ring 3  the standard library (runtime/library/ and runtime/library/gui/): Bccdoc, BigInt, GUI, GUIDraw, GUIFont, GUIHost, GUIInput, GUILayout, GUIPaint, Json, Lists, Maths, Paths, Random, Regex, Sets, Stats, Strings
+ring 4  the data libraries (runtime/library/)
+ring 5  the compiler (compiler/ and version.bcc)
+ring 6  the toolchain (cli.bcc and tools/)
+ring 7  BCC Studio (tools/studio.bcc and tools/studio/)
+ring 8  approved programs (programs/, and programs the host builds with BCC_RING=8)
+ring 9  untrusted code (any program or module outside BCC's own folders; BCC_RING sets it)
+GATES 77 jobs of the runtime core may be called from outside it, and every library lists the jobs that are its own gates (Rings.core_gates, Rings.gates)
+RULE a call to a lower ring needs a gate, and a gate is open only up to its limit; a call to the same ring or a higher one needs no gate but carries only what the receiving ring may know; no ring number ever goes down
+SECTOR storage  ring 8 and inward: read, write, and remove files
+SECTOR environment  ring 8 and inward: read the environment variables
+SECTOR clipboard  ring 8 and inward: read and write the clipboard every program shares
+SECTOR processes  ring 7 and inward: start other programs
+KNOWS ring 0  storage, environment, clipboard, processes
+KNOWS ring 1  storage, environment, clipboard, processes
+KNOWS ring 2  storage, environment, clipboard, processes
+KNOWS ring 3  storage, environment, clipboard, processes
+KNOWS ring 4  storage, environment, clipboard, processes
+KNOWS ring 5  storage, environment, clipboard, processes
+KNOWS ring 6  storage, environment, clipboard, processes
+KNOWS ring 7  storage, environment, clipboard, processes
+KNOWS ring 8  storage, environment, clipboard
+KNOWS ring 9  nothing
+OPEN to every ring: clock.read, console.read, console.write, gui.use, process.read, random.read
+RAW MODE rings 0 to 7 only
+OUTSIDE BCC'S FOLDERS ring 9, or the digit in BCC_RING

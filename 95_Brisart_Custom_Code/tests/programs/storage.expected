@@ -1,0 +1,7 @@
+Ada 3
+{"name":"Ada","tags":["x","y"],"n":3,"ok":yes,"none":absent}
+plain text
+
+[1,[2,3],{}]
+yes
+RESULT 43

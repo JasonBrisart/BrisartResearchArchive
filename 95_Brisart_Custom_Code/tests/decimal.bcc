@@ -1,0 +1,125 @@
+## Purpose:
+##     Tests, written in BCC, for BCC's own Exact: exact base-10 numbers. The
+##     expected values are BCC's definition of the language, not a copy of
+##     another language's behaviour: 0.1 + 0.2 is exactly 0.3, a scale is kept
+##     (2.50 prints 2.50), 1 / 3 stops at 18 digits and rounds half to even, and
+##     a result that does not fit is an error.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\decimal.bcc
+##     build\decimal-tests.exe` (tools/verify.bcc does this for every
+##     tests\*.bcc file). The arithmetic is runtime/decimal.bcc; mixing with
+##     Wholes is runtime/dynamic.bcc;
+##     printing, equality, and value text are runtime/values.bcc and
+##     runtime/valuetext.bcc.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     Results with more digits than fit are rounded half to even (tests below);
+##     only a whole-number part that cannot fit is the error Exact overflow,
+##     covered by the parity program tests/programs/decimal_overflow.bcc.
+##
+## Known limitations:
+##     About 18 significant digits, and a value never prints with an exponent.
+##
+## Examples:
+##     bcc.exe test tests\decimal.bcc build\decimal-tests.exe
+
+test "exact arithmetic":
+    claim to_phrase(0.1 + 0.2) == "0.3" as tenth_plus_fifth
+    claim 0.1 + 0.2 == 0.3 as exactly_three_tenths
+    claim to_phrase(1.10 + 2.20) == "3.30" as scale_is_kept
+    claim to_phrase(5 - 7.25) == "-2.25" as integer_minus_decimal
+    claim to_phrase(2.5 * 4) == "10.0" as scales_add_in_multiplication
+    claim to_phrase(1.5 * 1.5) == "2.25" as product
+    claim to_phrase(9.99 * 3) == "29.97" as price_times_quantity
+    claim to_phrase(0.000000001 + 123456789.123456789) == "123456789.123456790" as wide_scales
+    claim to_phrase(0.5 - 0.5) == "0.0" as zero_keeps_a_point
+
+    claim (to_phrase(1000000000 * 1000000000.5) == "1000000000500000000.0"
+    ) as exact_product_needing_a_wide_intermediate
+
+    claim (to_phrase(0.000000000000000001 * 0.5) == "0.000000000000000000"
+    ) as half_rounds_to_even_down
+
+    claim to_phrase(0.000000000000000003 * 0.5) == "0.000000000000000002" as half_rounds_to_even_up
+    claim to_phrase(2 / 3 * 100) == "66.66666666666666670" as rounded_result_keeps_what_fits
+    claim to_phrase(1 / 3 + 1 / 3 + 1 / 3) == "0.999999999999999999" as repeated_thirds
+    claim to_phrase(922337203685477580.7 + 0.1) == "922337203685477581.0" as sum_rounds_to_fit
+
+test "division":
+    claim to_phrase(1 / 4) == "0.25" as exact_quarter
+    claim to_phrase(6 / 3) == "2" as exact_integer_division_stays_an_integer
+    claim kind_of(6 / 3) == "Whole" also kind_of(1 / 4) == "Exact" as division_types
+    claim to_phrase(1 / 3) == "0.333333333333333333" as eighteen_digits
+    claim to_phrase(2 / 3) == "0.666666666666666667" as rounds_half_to_even_up
+    claim to_phrase(-7 / 2) == "-3.5" as negative
+    claim to_phrase(10.0 / 4) == "2.5" as decimal_by_integer
+    claim to_phrase(100 / 0.5) == "200.0" as integer_by_decimal
+    claim to_phrase(1 / 7) == "0.142857142857142857" as seventh
+
+    claim (to_phrase(quotient(17, 5)) == "3"
+            also to_phrase(quotient(-17, 5)) == "-3") as quotient_truncates
+
+test "modulo":
+    claim to_phrase(7.5 % 2) == "1.5" as decimal_modulo
+    claim to_phrase(-7.5 % 2) == "0.5" as sign_of_the_divisor
+    claim to_phrase(7 % 2.5) == "2.0" as integer_modulo_decimal
+
+test "comparison and equality":
+    claim 2.50 == 2.5 as scale_does_not_matter
+    claim 1.0 == 1 also 1 == 1.0 as decimal_equals_integer
+    claim 0.30 < 0.4 also 0.4 > 0.30 also 0.4 >= 0.4 as ordering
+    claim -0.5 < 0.25 also -2.5 < -2.25 as negative_ordering
+    claim 3 + 0.5 > 3 as mixed_ordering
+    claim 0.1 != 0.10000000000000001 as many_digits_are_exact
+    claim [0.5] == [0.50] also {"a": 1.0} == {"a": 1} as inside_collections
+    claim 1.5 among [1, 1.50, 2] also lacking (3.5 among [1, 2]) as membership
+    claim lacking 0.0 also 0.1 as truthiness
+
+test "conversion and rounding":
+    claim to_whole(7.9) == 7 also to_whole(-7.9) == -7 as integer_truncates
+    claim to_phrase(nearest(2.675, 2)) == "2.68" as round_half_to_even_up
+    claim to_phrase(nearest(2.665, 2)) == "2.66" as round_half_to_even_down
+    claim nearest(2.5) == 2 also nearest(3.5) == 4 also nearest(-2.5) == -2 as round_to_integer
+    claim to_phrase(nearest(1234.5678, 2)) == "1234.57" as two_places
+    claim to_phrase(nearest(1250.0, -2)) == "1200.0" as hundreds
+
+    claim (to_phrase(to_exact(3)) == "3.0"
+            also to_phrase(to_exact("12.50")) == "12.50") as decimal_function
+
+    claim to_phrase(magnitude(-2.5) + magnitude(3)) == "5.5" as abs_of_decimals
+    claim to_phrase(raised(2, -2)) == "0.25" also to_phrase(raised(1.5, 3)) == "3.375" as powers
+    claim to_phrase(add_up([0.1, 0.2, 0.3])) == "0.6" as sum_is_exact
+    claim to_phrase(multiplied([1.5, 2])) == "3.0" as product_helper
+    claim to_phrase(average([1, 2, 4])) == "2.333333333333333333" as average
+    claim to_phrase(average([2, 4])) == "3.0" as average_is_a_decimal
+    claim to_phrase(greatest(1, 2.5, 2) + least([3.5, 0.5])) == "3.0" as extremes
+    claim to_phrase(limit_to(7.5, 0, 5)) == "5" also within(2.5, 2, 3) as clamp_and_between
+
+test "printing":
+    claim (to_phrase(2.0) == "2.0"
+            also to_phrase(-0.05) == "-0.05"
+            also to_phrase(0.001) == "0.001") as plain
+
+    claim to_phrase([1.5, 2, "x"]) == "[1.5,2,\"x\"]" as in_a_list
+    claim to_phrase({"price": 9.99, "qty": 3}) == "{\"price\":9.99,\"qty\":3}" as in_a_record
+    claim kind_of(1.5) == "Exact" as type_name_of_a_decimal
+
+test "value text":
+    claim (to_value_text({"a": 1.50, "b": [0.5, -2.25]}) == "c2:p1:ax150,2;p1:bs2:x5,1;x-225,2;"
+    ) as encode
+
+    claim to_phrase(from_value_text("s4:x125,2;x-5,1;w3;x100,1;")) == "[1.25,-0.5,3,10.0]" as decode
+    claim to_phrase(from_value_text("c1:p1:xx1,1;").x + 0.2) == "0.3" as decoded_values_are_exact
+
+    claim (lacking is_value_text("x1,19;")
+            also lacking is_value_text("x01,1;")
+            also is_value_text("x1,18;")
+    ) as the_scale_is_checked_and_the_mantissa_is_written_one_way
+
+test "value text numbers":
+    claim is_value_text("s2:x5,1;x-375,2;") also is_value_text("x0,0;") as fractions_are_exacts
+    claim lacking is_value_text("x6,eea;") as a_malformed_scale_is_not_value_text

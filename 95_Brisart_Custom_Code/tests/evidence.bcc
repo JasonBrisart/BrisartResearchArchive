@@ -1,0 +1,292 @@
+## Purpose:
+##     Tests, written in BCC, for the evidence file `bcc evidence` writes and
+##     `bcc evidence verify` checks (tools/evidence.bcc): that a row is read
+##     from the right, so a path with spaces stays whole; that an evidence file
+##     is a sound document of the document format in its one layout and is read
+##     back exactly as it was written, in path order, with its closing seal
+##     intact and the machine it was written on; that a changed row, a changed
+##     header, a missing or extended seal, a row that is not a file row, a path
+##     listed twice, a file that is not evidence at all, and evidence of another
+##     version of BCC are each found; that a file saved with Windows line
+##     endings still verifies; that what changed between two sets of
+##     fingerprints is listed as modified, added, and removed; that a path is
+##     written the way the evidence lists paths; that build output, dot folders,
+##     and the PROJECT_CONTEXT_EXPORTS folder are left out of the BCC folder;
+##     and that the machine is named from the environment. A document laid out
+##     again (its lines joined, or Windows line endings) still verifies. And
+##     that bcc seal writes nothing into the reserved folders (a .bcc- folder,
+##     or a short 8.3 name that may be one) and says so before it reads
+##     anything.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\evidence.bcc
+##     build\evidence-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file and runs the result.
+##     It is a raw-mode test because tools/evidence.bcc is (it reaches the
+##     runtime). It calls the pure jobs, Evidence.file_cells, render, parse,
+##     differences, fact, and unify, and Evidence.machine, which reads two
+##     environment variables and is tested with them set.
+##     Evidence.fingerprints, write, and verify read every file of the BCC
+##     folder and print, and are tested by the recorded command test
+##     tests/commands/evidence-damaged (the check of a file that is not
+##     evidence) and by `bcc verify`, whose evidence step writes the evidence of
+##     the BCC folder and verifies it.
+##
+## Settings / parameters:
+##     None. Every digest here is made up (64 hexadecimal digits that are no
+##     file's), so the tests read no file. The machine test sets
+##     PROCESSOR_ARCHITECTURE and PROCESSOR_IDENTIFIER for its own length and
+##     puts them back.
+##
+## Edge cases:
+##     The seal is of the rows joined by line feeds, so a file with carriage
+##     returns and one without have the same seal: that is tested, because an
+##     editor that saves with Windows line endings must not make a good file
+##     look altered. A path called `sealed` or one that contains spaces is read
+##     from the right of its row.
+##
+## Known limitations:
+##     The end-to-end check (write, then verify, then change a file) is not in a
+##     test: it would have to change a file of the BCC folder. `bcc verify`
+##     makes the first two steps on the whole BCC folder, and the third is made
+##     by running the two commands by hand.
+##
+## Examples:
+##     bcc.exe test tests\evidence.bcc build\evidence-tests.exe
+
+raw mode
+needs "../tools/evidence.bcc"
+needs "../version.bcc"
+
+library Fixture:
+    job digest():
+        give "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+
+    job facts():
+        give {"version": Version.current(), "created": "2026-11-30T12:00:00Z",
+                "compiler": "compilerdigest",
+                "seed": "seeddigest", "seed-actual": "actualdigest",
+                "machine": "ARM64 Test Processor"}
+
+    job prints():
+        give {"b.bcc": Fixture.digest() + " size 2", "a b.txt": Fixture.digest() + " size 1",
+                "gone.bin": "unreadable"}
+
+test "a file row is read from the right, so a path with spaces stays whole":
+    digest = Fixture.digest()
+    plain = Evidence.file_cells("tools/a.bcc | " + digest + " | 12")
+    claim plain.path == "tools/a.bcc" also plain.state == digest + " size 12" as a_file_row_is_read
+    spaced = Evidence.file_cells("my notes/a b.txt | " + digest + " | 3")
+
+    claim (spaced.path == "my notes/a b.txt"
+            also spaced.state == digest + " size 3") as spaces_in_a_path_are_kept
+
+    odd = Evidence.file_cells("a sealed | " + digest + " | 1")
+
+    claim (odd.path == "a sealed"
+            also odd.state == digest + " size 1") as a_path_that_contains_the_word_sealed_is_kept
+
+    gone = Evidence.file_cells("x y | unreadable")
+    claim gone.path == "x y" also gone.state == "unreadable" as an_unreadable_row_is_read
+
+    claim (Evidence.file_cells("nothing here") == absent
+            also Evidence.file_cells("") == absent) as a_row_that_is_neither_is_refused
+
+    claim (Evidence.file_cells("a | short | 1") == absent
+            also Evidence.file_cells("a | " + digest + " | bytes") == absent
+    ) as a_digest_or_size_that_is_not_one_is_refused
+
+    claim (Evidence.file_cells("a | " + in_capitals(digest) + " | 1") == absent
+            also Evidence.file_cells("a | " + copies("g", 64) + " | 1") == absent
+    ) as a_digest_that_is_not_lowercase_hexadecimal_is_refused
+
+    claim (Evidence.file_cells("a | " + digest + " | x") == absent
+            also Evidence.file_cells("a | " + digest + " | -1") == absent
+    ) as a_size_that_is_not_digits_is_refused
+
+test "an evidence file is a document of the document format, read back as it was written":
+    content = Evidence.render(Fixture.facts(), Fixture.prints())
+    rows = Bccdoc.rows(content)
+    texts = []
+
+    walk row through rows:
+        add row.text to texts
+
+    claim (Bccdoc.problems(content) == []
+            also Bccdoc.canonical(content) == content) as it_is_a_sound_document_in_its_one_layout
+
+    claim (texts[0] == "title BCC evidence"
+            also begins_with(texts[1], "note What the BCC folder held")
+            also texts[2] == "part Facts") as it_says_what_it_is_before_anything_else
+
+    claim (texts[3] == "item version :: " + Version.current()
+            also texts[4] == "item created :: 2026-11-30T12:00:00Z"
+            also texts[5] == "item compiler :: compilerdigest"
+            also texts[8] == "item machine :: ARM64 Test Processor"
+            also texts[9] == "item files :: 3") as its_facts_are_items
+
+    claim (texts[10] == "part Files"
+            also texts[11] == "row a b.txt | " + Fixture.digest() + " | 1"
+            also texts[12] == "row b.bcc | " + Fixture.digest() + " | 2"
+            also texts[13] == "row gone.bin | unreadable") as its_files_are_a_table_in_path_order
+
+    claim (texts[14] == "part Seal"
+            also begins_with(texts[15], "item evidence-seal :: ")
+            also measure(texts[15]) == 22 + 64) as a_closing_seal_ends_it
+
+    parsed = Evidence.parse(content)
+    claim parsed.problem == absent also parsed.seal == "kept" as a_written_file_is_whole
+
+    claim (parsed.facts["created"] == "2026-11-30T12:00:00Z"
+            also parsed.facts["files"] == "3"
+            also parsed.facts["seed-actual"] == "actualdigest"
+            also parsed.facts["machine"] == "ARM64 Test Processor") as every_fact_comes_back
+
+    claim (parsed.prints["a b.txt"] == Fixture.digest() + " size 1"
+            also parsed.prints["b.bcc"] == Fixture.digest() + " size 2"
+            also parsed.prints["gone.bin"] == "unreadable"
+            also measure(field_names(parsed.prints)) == 3) as every_file_comes_back_and_no_other
+
+    claim (Evidence.render(Fixture.facts(), Fixture.prints()) == content
+    ) as the_same_facts_give_the_same_file
+
+    claim (Evidence.file_cells("a | b | " + Fixture.digest() + " | 4").path == "a | b"
+            also Evidence.file_cells("x | y") == absent) as a_file_row_is_read_from_the_right
+
+test "an edited, cut, or extended evidence file is found, and a new layout is not an edit":
+    content = Evidence.render(Fixture.facts(), Fixture.prints())
+    edited = substitute(content, " | 2\n", " | 3\n")
+    claim edited != content as the_size_was_edited
+
+    claim (Evidence.parse(edited).seal == "broken"
+            also Evidence.parse(edited).problem == absent) as an_edited_row_breaks_the_seal
+
+    claim Evidence.parse(substitute(content, "created :: 2026-11-30T12:00:00Z",
+            "created :: 2026-12-01T12:00:00Z")).seal == "broken" as an_edited_fact_breaks_the_seal
+
+    claim (Evidence.parse(substitute(content, "files :: 3", "files :: 2")).seal == "broken"
+    ) as an_edited_count_breaks_the_seal
+
+    windows = Evidence.parse(substitute(content, "\n", "\r\n"))
+
+    claim (windows.seal == "kept"
+            also windows.problem == absent) as windows_line_endings_do_not_matter
+
+    unwrapped = Evidence.parse(substitute(content, "\n    ", " "))
+
+    claim (unwrapped.seal == "kept"
+            also unwrapped.problem == absent) as rows_joined_onto_one_line_are_the_same_rows
+
+    cut = excerpt(content, 0, place_of(content, "part Seal"))
+    claim holds(Evidence.parse(cut).problem, "cut short") as a_missing_closing_seal_is_found
+
+    claim holds(Evidence.parse(content + "\nrow extra | unreadable\n").problem,
+            "after the closing seal") as a_row_after_the_seal_is_found
+
+    claim holds(Evidence.parse(substitute(content, "row gone.bin | unreadable",
+            "row gone.bin")).problem, "not a file row") as a_row_that_is_not_a_file_row_is_found
+
+    claim holds(Evidence.parse(substitute(content, "row gone.bin | unreadable",
+            "row b.bcc | unreadable")).problem, "listed twice") as a_path_listed_twice_is_found
+
+    claim holds(Evidence.parse(substitute(content, "part Files", "part Other")).problem,
+            "a part evidence does not have") as a_part_it_does_not_have_is_found
+
+    claim holds(Evidence.parse(substitute(content, "title BCC evidence",
+            "title Something")).problem, "title") as another_title_is_found
+
+    claim (holds(Evidence.parse(substitute(content, "version :: " + Version.current(),
+            "version :: 1.0.0")).problem, "reads nothing of another version")
+            also holds(Evidence.parse(substitute(content, "version :: " + Version.current(),
+                    "version :: 1.0.0")).problem, "evidence of BCC 1.0.0")
+    ) as evidence_of_another_version_is_refused
+
+    claim (holds(Evidence.parse(content + "\tx\n").problem, "line ")
+    ) as a_document_with_a_mistake_says_which_line
+
+test "evidence of an earlier layout is not evidence: BCC reads one layout of one version":
+    digest = Fixture.digest()
+    body = "BCC-EVIDENCE-2\nversion: 1.140.0\nfiles: 1\ntools/a.bcc sealed " + digest + " size 5\n"
+    old = body + "evidence-seal " + Runtime.sha256_of(body) + "\n"
+
+    claim (holds(Evidence.parse(old).problem, "the first line is not title BCC evidence")
+    ) as a_file_of_an_earlier_layout_is_refused
+
+    claim (Evidence.parse(old).prints == {}
+            also Evidence.parse(old).seal == "none") as and_nothing_is_read_from_it
+
+test "what changed is listed as modified, added, and removed":
+    before = {"a": "1", "b": "2", "c": "3", "d": "unreadable"}
+    after = {"a": "1", "b": "9", "e": "5", "d": "4"}
+    changes = Evidence.differences(before, after)
+
+    claim (changes.modified == ["b", "d"]
+            also changes.added == ["e"]
+            also changes.removed == ["c"]) as each_change_is_listed_once_in_path_order
+
+    same = Evidence.differences(before, before)
+
+    claim (same.modified == []
+            also same.added == []
+            also same.removed == []) as nothing_changed_lists_nothing
+
+    empty = Evidence.differences({}, after)
+
+    claim (empty.modified == []
+            also empty.added == ["a", "b", "d", "e"]
+            also empty.removed == []) as everything_is_added_to_an_empty_record
+
+    gone = Evidence.differences(before, {})
+
+    claim (gone.removed == ["a", "b", "c", "d"]
+            also gone.added == []) as everything_is_removed_from_an_empty_tree
+
+test "a path is written the way the evidence lists paths":
+    claim (Evidence.unify("build\\EVIDENCE.bccdoc") == "build/EVIDENCE.bccdoc"
+            also Evidence.unify("a/b.bccdoc") == "a/b.bccdoc") as a_backslash_becomes_a_slash
+
+    claim (Evidence.unify("./a.bccdoc") == "a.bccdoc"
+            also Evidence.unify(".\\a.bccdoc") == "a.bccdoc") as a_leading_dot_slash_goes
+
+    claim (Evidence.unify("a.bccdoc") == "a.bccdoc"
+            also Evidence.unify("") == "") as a_plain_name_is_unchanged
+
+test "generated output and BCC folder exports are not part of the BCC folder":
+    claim (Evidence.generated("build")
+            also Evidence.generated(".bcc-ledger")
+            also Evidence.generated("PROJECT_CONTEXT_EXPORTS")
+    ) as build_output_records_and_exports_are_left_out
+
+    claim (lacking Evidence.generated("tools")
+            also lacking Evidence.generated("builder")
+            also lacking Evidence.generated("PROJECT_CONTEXT_EXPORTS_OLD")
+    ) as a_folder_with_a_similar_name_is_kept
+
+test "the machine is named from the environment":
+    call Runtime.env("PROCESSOR_ARCHITECTURE") as architecture
+    call Runtime.env("PROCESSOR_IDENTIFIER") as identifier
+    call Runtime.set_env("PROCESSOR_ARCHITECTURE", "ARM64") as set_architecture
+
+    call Runtime.set_env("PROCESSOR_IDENTIFIER",
+            "ARMv8 (64-bit) Family 8 Model 1") as set_identifier
+
+    claim (Evidence.machine() == "ARM64 ARMv8 (64-bit) Family 8 Model 1"
+    ) as the_architecture_and_the_identifier_are_joined
+
+    call Runtime.set_env("PROCESSOR_IDENTIFIER", "") as cleared_identifier
+    claim Evidence.machine() == "ARM64" as the_architecture_alone_is_enough
+    call Runtime.set_env("PROCESSOR_ARCHITECTURE", "") as cleared_architecture
+    claim Evidence.machine() == "unknown" as neither_is_unknown
+    call Runtime.set_env("PROCESSOR_ARCHITECTURE", architecture) as restored_architecture
+    call Runtime.set_env("PROCESSOR_IDENTIFIER", identifier) as restored_identifier
+
+test "bcc seal writes nothing into the reserved folders, and says so before it reads anything":
+    call Evidence.seal(".bcc-ledger/events.led") as reserved
+    call Evidence.seal(".bcc-more/more.led") as second_reserved
+    call Evidence.seal("bcc-le~1/events.led") as short_named
+    claim reserved == 2 as a_file_of_a_reserved_folder_is_not_sealed
+    claim second_reserved == 2 as nor_a_second_reserved_folder
+    claim short_named == 2 as nor_one_reached_by_a_short_name
+    claim Runtime.attributes(".bcc-ledger/events.led.seal") < 0 as and_no_seal_is_there_after
+    call Evidence.seal("build/seal-test-never-there.txt") as missing
+    claim missing == 1 as while_a_file_that_is_not_there_is_still_one_that_cannot_be_read

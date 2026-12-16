@@ -1,0 +1,160 @@
+## Purpose:
+##     Repeatable random numbers for BCC programs, written in BCC: a number from
+##     0 up to 1, a whole number in a range, a chance, an item picked from a
+##     Series, a shuffled Series, a sample of a Series, a number from the normal
+##     distribution, and an item picked by weight. It is what Python's random
+##     module is for, with one difference that is BCC's own: there is no hidden
+##     generator. A program starts a state with Random.start(seed), and every
+##     job takes a state and gives back {"value": the result, "state":
+##     the next state}, so what a program draws depends only on the seed it gave
+##     and a run can be repeated exactly. For numbers that must not be guessed
+##     (a key, a token) use Encryption.random_hex, which draws from the
+##     operating system and is an effect that BCC records; nothing here is for
+##     that.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Random job, together with
+##     the Maths library (for the normal distribution). Pure: no job here has an
+##     effect, so each can be used inside an expression, and none changes what
+##     it is given. It uses the helpers in_order_by, column_of, keep_first,
+##     measure, magnitude, and quotient. User programs may not define a library
+##     named Random. tests/random.bcc checks the jobs against a second program
+##     that makes the same numbers, and checks the spread of what they give.
+##
+## Settings / parameters:
+##     Random.start(seed) -> a state made from any Whole. Random.draw(state) ->
+##     {"value": an Exact from 0 up to but not including 1, "state"}.
+##     Random.between(state, low, high) -> {"value": a Whole from low to high,
+##     both included}. Random.chance(state, probability) -> {"value": yes with
+##     the probability, a number from 0 to 1}. Random.pick(state, items) ->
+##     {"value": one item}. Random.shuffle(state, items) -> {"value": the items
+##     in a random order}. Random.sample(state, items, count) -> {"value":
+##     `count` different items, in a random order}. Random.weighted_pick(state,
+##     items, weights) -> {"value": one item, chosen with the chance of its
+##     weight over the sum of the weights}. Random.normal(state, mean,
+##     deviation) -> {"value": a number from the normal distribution}.
+##
+## Edge cases:
+##     The failures are named: RandomBadRange (a high under the low, a range of
+##     more than 4.6e18, a sample larger than the items, a probability outside 0
+##     to 1), RandomNoItems (picking from no items), and RandomBadWeights
+##     (weights of another count than the items, a negative weight, or weights
+##     that add up to 0). A state is a Whole from 1 to 2147483646 and is never
+##     0, so any Whole starts one. The same seed always gives the same numbers,
+##     on every machine.
+##
+## Known limitations:
+##     The generator is the Lehmer generator with the multiplier 48271 and the
+##     modulus 2 to the 31st minus 1, two steps for each number, so it has a
+##     period of about 2 to the 31st numbers and a state of 31 bits: good enough
+##     for a game, a simulation, or a test, and not for statistics that need a
+##     long period or for anything secret. It does not give the numbers of
+##     Python's generator for the same seed. A range is cut from a number of 62
+##     bits by the remainder, which favours the lower numbers of a range by a
+##     part in 4.6e18 over its size. Random.shuffle orders by random keys, so
+##     two items can in theory keep their order by a tie of 62 bits. Its numbers
+##     pass uniformity tests over many seeds, but one short run can deviate:
+##     5000 draws from the seed 7 gave a Kolmogorov-Smirnov p of 0.001 where
+##     most seeds gave 0.1 to 0.9.
+##
+## Examples:
+##     Random.start(2026)                           -> 1423 (a state)
+##     Random.between(Random.start(7), 1, 6).value  -> a Whole from 1 to 6
+##     Random.shuffle(Random.start(7), [1, 2, 3]).state   -> the state to go on with
+
+raw mode
+
+library Random:
+    job start(seed: Whole):
+        give 1 + magnitude(seed) % 2147483646
+
+    job step(state: Whole):
+        give state * 48271 % 2147483647
+
+    job whole_of(state: Whole):
+        # a number from 0 up to 4611686009837453315 and the state after it, from
+        # two steps of the generator
+        first = Random.step(state)
+        second = Random.step(first)
+        give {"value": (first - 1) * 2147483646 + (second - 1), "state": second}
+
+    job draw(state: Whole):
+        made = Random.whole_of(state)
+        give {"value": made.value / 4611686009837453316, "state": made.state}
+
+    job between(state: Whole, low: Whole, high: Whole):
+        provided high < low alternatively high - low >= 4611686009837453315:
+            fail RandomBadRange
+
+        made = Random.whole_of(state)
+        give {"value": low + made.value % (high - low + 1), "state": made.state}
+
+    job chance(state: Whole, probability):
+        provided probability < 0 alternatively probability > 1:
+            fail RandomBadRange
+
+        made = Random.draw(state)
+        give {"value": made.value < probability, "state": made.state}
+
+    job pick(state: Whole, items: Series):
+        provided measure(items) == 0:
+            fail RandomNoItems
+
+        made = Random.whole_of(state)
+        give {"value": items[made.value % measure(items)], "state": made.state}
+
+    job shuffle(state: Whole, items: Series):
+        keyed = []
+        current = state
+
+        walk item through items:
+            made = Random.whole_of(current)
+            current = made.state
+            add {"key": made.value, "item": item} to keyed
+
+        give {"value": column_of(in_order_by(keyed, "key"), "item"), "state": current}
+
+    job sample(state: Whole, items: Series, count: Whole):
+        provided count < 0 alternatively count > measure(items):
+            fail RandomBadRange
+
+        mixed = Random.shuffle(state, items)
+        give {"value": keep_first(mixed.value, count), "state": mixed.state}
+
+    job weighted_pick(state: Whole, items: Series, weights: Series):
+        provided measure(items) == 0:
+            fail RandomNoItems
+
+        provided measure(weights) != measure(items):
+            fail RandomBadWeights
+
+        total = 0
+
+        walk weight through weights:
+            provided weight < 0:
+                fail RandomBadWeights
+
+            total = total + weight
+
+        provided total == 0:
+            fail RandomBadWeights
+
+        made = Random.draw(state)
+        target = made.value * total
+        running = 0
+
+        walk cursor through counting(0, measure(items)):
+            running = running + weights[cursor]
+
+            provided target < running:
+                give {"value": items[cursor], "state": made.state}
+
+        give {"value": items[measure(items) - 1], "state": made.state}
+
+    job normal(state: Whole, mean, deviation):
+        first = Random.draw(state)
+        second = Random.draw(first.state)
+        radius = Maths.square_root(0 - 2 * Maths.natural_log(1 - first.value))
+
+        give {"value": mean + deviation * radius * Maths.cosine(Maths.tau() * second.value),
+                "state": second.state}

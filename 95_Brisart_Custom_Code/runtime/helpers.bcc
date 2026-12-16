@@ -1,0 +1,1000 @@
+## Purpose:
+##     The helper library of compiled BCC: every helper whose arguments compiled
+##     code only knows at run time, written as ordinary BCC jobs over Mixed
+##     values. compiler/checker.bcc resolves a helper call (after renaming a
+##     domain form such as text_uppercase to its base helper upper) either to a
+##     statically typed runtime job or, here, to Runtime.helper_<name>, whose
+##     parameter and result types become the call's types.
+##
+## Communication / relationships:
+##     Called only by compiled code through compiler/codegen.bcc. A helper
+##     written here must never call its own helper with a Mixed argument (that
+##     would resolve back to itself); the small typed wrappers (keys_of, merged,
+##     updated) turn a Mixed into a static Card first so the typed plan is
+##     chosen. Uses the Phrase, Series, and Card jobs of runtime/text.bcc,
+##     list.bcc, record.bcc, and values.bcc (directly, in raw mode, where speed
+##     matters), the value text reader and writer in runtime/valuetext.bcc, and
+##     Runtime.fail_message for errors. Behaviour and error messages follow the
+##     BCC's language reference: each helper's behaviour is defined by this file
+##     and tests/programs/helpers.bcc.
+##
+## Settings / parameters:
+##     The last section holds three statements that are easiest to state in BCC:
+##     index (index_records), the pairs a `walk KEY, NAME` loop walks (pairs),
+##     and the count check of `rounds` (repeat_count). Variadic helpers
+##     (coalesce, min, max, minimum, maximum, round) receive their arguments as
+##     one Series<Mixed>. Phrase helpers that render their arguments (lower,
+##     upper, title, replace, starts, ends, lines, split, trim, repeat_text,
+##     pad_left, pad_right, matches) accept any value, as text() would print it.
+##
+## Edge cases:
+##     lower, upper, and title change ASCII letters only. pad fills must be one
+##     character. replace with an empty old text inserts the new text around
+##     every character. round on a Whole rounds half to even for negative digit
+##     counts and returns the Whole unchanged otherwise; on an Exact it rounds
+##     half to even at that many places. power multiplies by squaring and
+##     reports overflow; a negative exponent gives an Exact, and average always
+##     gives one. sort_by, sorted_desc, min, and max fail with "cannot order X
+##     and Y" when values cannot be ordered. Series returned here hold Mixed
+##     items. in_order_down and in_order_by order through Runtime.merge_order, a
+##     stable merge sort that builds each level afresh, so ordering n items
+##     takes time and memory in proportion to n log n; equal items, and records
+##     with equal fields, keep their order, and a record without the field stops
+##     the program only when it is compared, as before.
+##
+## Known limitations:
+##     Phrase is built piece by piece in some helpers, which is quadratic in the
+##     length of very long results.
+##
+## Examples:
+##     upper("bcc")          (compiled as Runtime.helper_upper(box "bcc"), giving "BCC")
+##     maximum(3, 9, 4)      (compiled as Runtime.helper_maximum([3, 9, 4]), giving 9)
+
+raw mode
+
+# ---------- argument checks ----------
+job stop_with(message: Phrase):
+    call Runtime.fail_message(Memory.address(message))
+    give 0
+
+job expected(helper: Phrase, kind: Phrase, value: Mixed):
+    call Runtime.stop_with(helper + "() expected " + kind + ", received " + kind_of(value))
+    give 0
+
+job need(value: Mixed, kind: Phrase, helper: Phrase):
+    provided kind_of(value) != kind:
+        call Runtime.expected(helper, kind, value)
+
+    give value
+
+job need_number(value: Mixed, helper: Phrase):
+    kind = kind_of(value)
+
+    provided kind != "Whole" also kind != "Exact":
+        call Runtime.expected(helper, "number", value)
+
+    give value
+
+job byte_case(value: Phrase, to_upper: Truth):
+    # ASCII letters of `value` in one case
+    source = Memory.address(value)
+    size = Memory.read(source)
+    result = Runtime.text_new(size)
+    index = 0
+
+    during index < size:
+        byte = Memory.read_byte(source + 8 + index)
+
+        provided to_upper also byte >= 97 also byte <= 122:
+            byte = byte - 32
+        otherwise provided lacking to_upper also byte >= 65 also byte <= 90:
+            byte = byte + 32
+
+        call Memory.write_byte(result + 8 + index, byte)
+        index = index + 1
+
+    give Memory.text(result)
+
+# ---------- Phrase ----------
+job helper_lower(value: Mixed):
+    give Runtime.byte_case(to_phrase(value), no)
+
+job helper_upper(value: Mixed):
+    give Runtime.byte_case(to_phrase(value), yes)
+
+job helper_title(value: Mixed):
+    source = Memory.address(to_phrase(value))
+    size = Memory.read(source)
+    result = Runtime.text_new(size)
+    previous = no
+    index = 0
+
+    during index < size:
+        byte = Memory.read_byte(source + 8 + index)
+        is_lower = byte >= 97 also byte <= 122
+        is_upper = byte >= 65 also byte <= 90
+
+        provided previous also is_upper:
+            byte = byte + 32
+        otherwise provided lacking previous also is_lower:
+            byte = byte - 32
+
+        previous = is_lower alternatively is_upper alternatively byte >= 128
+        call Memory.write_byte(result + 8 + index, byte)
+        index = index + 1
+
+    give Memory.text(result)
+
+job helper_trim(value: Mixed):
+    give clear_edges(to_phrase(value))
+
+job helper_lines(value: Mixed):
+    give by_lines(to_phrase(value))
+
+job helper_split(value: Mixed, separator: Mixed):
+    give cut_at(to_phrase(value), to_phrase(separator))
+
+job helper_starts(value: Mixed, prefix: Mixed):
+    give begins_with(to_phrase(value), to_phrase(prefix))
+
+job helper_ends(value: Mixed, suffix: Mixed):
+    give finishes_with(to_phrase(value), to_phrase(suffix))
+
+job helper_text_at(value: Mixed, index: Mixed):
+    call Runtime.need(value, "Phrase", "text_at")
+    call Runtime.need(index, "Whole", "text_at")
+    source = Runtime.unbox(Memory.address(value), 3, 0)
+    give Memory.text(Runtime.text_char(source, Runtime.unbox(Memory.address(index), 1, 0)))
+
+job helper_repeat_text(value: Mixed, repeats: Mixed):
+    call Runtime.need(repeats, "Whole", "repeat_text")
+    give to_phrase(value) * to_whole(repeats)
+
+job helper_replace(value: Mixed, old: Mixed, new: Mixed):
+    source = to_phrase(value)
+    find = to_phrase(old)
+    put = to_phrase(new)
+
+    provided find == "":
+        out = put
+
+        walk character through source:
+            out = out + character + put
+
+        give out
+
+    give stitch(cut_at(source, find), put)
+
+job pad(value: Mixed, width: Mixed, fill: Mixed, left: Truth, helper: Phrase):
+    content = to_phrase(value)
+    filler = to_phrase(fill)
+    call Runtime.need(width, "Whole", helper)
+
+    provided measure(filler) != 1:
+        call Runtime.stop_with("pad fill must be exactly one character")
+
+    missing = width - measure(content)
+
+    provided missing < 0:
+        missing = 0
+
+    provided missing * Memory.read(Memory.address(filler)) > 10000000:
+        call Runtime.stop_with("padding is limited to 10000000 bytes")
+
+    padding = filler * missing
+
+    provided left:
+        give padding + content
+
+    give content + padding
+
+job helper_pad_left(value: Mixed, width: Mixed, fill: Mixed):
+    give Runtime.pad(value, width, fill, yes, "pad_left")
+
+job helper_pad_right(value: Mixed, width: Mixed, fill: Mixed):
+    give Runtime.pad(value, width, fill, no, "pad_right")
+
+job clamp_index(index: Whole, size: Whole):
+    provided index < 0:
+        index = index + size
+
+        provided index < 0:
+            index = 0
+
+    provided index > size:
+        index = size
+
+    give index
+
+job helper_text_insert(value: Mixed, index: Mixed, inserted: Mixed):
+    call Runtime.need(value, "Phrase", "text_insert")
+    call Runtime.need(inserted, "Phrase", "text_insert")
+    call Runtime.need(index, "Whole", "text_insert")
+    at = Runtime.clamp_index(index, measure(value))
+    give excerpt(value, 0, at) + inserted + excerpt(value, at, measure(value))
+
+job helper_text_remove(value: Mixed, start: Mixed, character_count: Mixed):
+    call Runtime.need(value, "Phrase", "text_remove")
+    call Runtime.need(start, "Whole", "text_remove")
+    call Runtime.need(character_count, "Whole", "text_remove")
+
+    provided character_count < 0:
+        call Runtime.stop_with("text_remove count must not be negative")
+
+    at = Runtime.clamp_index(start, measure(value))
+    give excerpt(value, 0, at) + excerpt(value, at + character_count, measure(value))
+
+job helper_matches(value: Mixed, pattern: Mixed):
+    # glob matching: * matches any run, ? one character, everything else itself
+    subject = []
+
+    walk character through to_phrase(value):
+        add character to subject
+
+    glob = []
+
+    walk character through to_phrase(pattern):
+        add character to glob
+
+    t = 0
+    p = 0
+    star = -1
+    mark = 0
+
+    during t < measure(subject):
+        provided p < measure(glob) also (glob[p] == "?" alternatively glob[p] == subject[t]):
+            t = t + 1
+            p = p + 1
+        otherwise provided p < measure(glob) also glob[p] == "*":
+            star = p
+            mark = t
+            p = p + 1
+        otherwise provided star != -1:
+            p = star + 1
+            mark = mark + 1
+            t = mark
+        otherwise:
+            give no
+
+    during p < measure(glob) also glob[p] == "*":
+        p = p + 1
+
+    give p == measure(glob)
+
+job placeholder_start(character: Phrase):
+    give (character >= "a" also character <= "z") alternatively (character >= "A" also character <= "Z") alternatively character == "_"
+
+job helper_format(template: Mixed, given: Mixed):
+    # {name} placeholders, where name is an identifier, are replaced by
+    # text(given[name])
+    record = Runtime.need(given, "Card", "format")
+    characters = []
+
+    walk character through to_phrase(template):
+        add character to characters
+
+    out = ""
+    index = 0
+
+    during index < measure(characters):
+        character = characters[index]
+        end = index + 1
+
+        provided (character == "{"
+                also end < measure(characters)
+                also Runtime.placeholder_start(characters[end])):
+            during (end < measure(characters)
+                    also (Runtime.placeholder_start(characters[end]) alternatively (characters[end] >= "0" also characters[end] <= "9"))):
+                end = end + 1
+
+            provided end < measure(characters) also characters[end] == "}":
+                name = stitch(excerpt(characters, index + 1, end), "")
+
+                provided lacking keeps_key(record, name):
+                    call Runtime.stop_with("format field not found: " + name)
+
+                out = out + to_phrase(record[name])
+                index = end + 1
+            otherwise:
+                out = out + character
+                index = index + 1
+        otherwise:
+            out = out + character
+            index = index + 1
+
+    give out
+
+# ---------- membership and search ----------
+job membership(collection: Mixed, needle: Mixed, helper: Phrase):
+    kind = kind_of(collection)
+
+    provided kind == "Series":
+        give needle among collection
+
+    provided kind == "Card" alternatively kind == "Phrase":
+        provided kind_of(needle) != "Phrase":
+            call Runtime.expected(helper, "Phrase", needle)
+
+        give needle among collection
+
+    call Runtime.stop_with("membership needs a Series, Card, or Phrase, received " + kind)
+    give no
+
+job helper_contains(collection: Mixed, needle: Mixed):
+    give Runtime.membership(collection, needle, "contains")
+
+job helper_has(collection: Mixed, needle: Mixed):
+    give Runtime.membership(collection, needle, "has")
+
+job helper_index_of(collection: Mixed, needle: Mixed):
+    kind = kind_of(collection)
+
+    provided kind == "Phrase":
+        give place_of(collection, to_phrase(needle))
+
+    provided kind == "Series":
+        give place_of(collection, needle)
+
+    call Runtime.stop_with("place_of() needs a Series or Phrase")
+    give -1
+
+job helper_count(given: Mixed, value: Mixed):
+    total = 0
+
+    walk item through Runtime.need(given, "Series", "count"):
+        provided item == value:
+            total = total + 1
+
+    give total
+
+# ---------- Series ----------
+job helper_first(given: Mixed):
+    items = Runtime.need(given, "Series", "first")
+
+    provided measure(items) == 0:
+        give absent
+
+    give items[0]
+
+job helper_last(given: Mixed):
+    items = Runtime.need(given, "Series", "last")
+
+    provided measure(items) == 0:
+        give absent
+
+    give items[measure(items) - 1]
+
+job helper_reverse(given: Mixed):
+    items = Runtime.need(given, "Series", "reverse")
+    out = []
+    index = measure(items) - 1
+
+    during index >= 0:
+        add items[index] to out
+        index = index - 1
+
+    give out
+
+job helper_compact(given: Mixed):
+    out = []
+
+    walk item through Runtime.need(given, "Series", "compact"):
+        provided item != absent:
+            add item to out
+
+    give out
+
+job helper_flatten(given: Mixed):
+    out = []
+
+    walk group through Runtime.need(given, "Series", "flatten"):
+        walk item through Runtime.need(group, "Series", "flatten"):
+            add item to out
+
+    give out
+
+job helper_take(given: Mixed, how_many: Mixed):
+    items = Runtime.need(given, "Series", "take")
+    call Runtime.need(how_many, "Whole", "take")
+
+    provided how_many < 0:
+        how_many = 0
+
+    give Runtime.any_items(excerpt(items, 0, how_many))
+
+job helper_drop(given: Mixed, how_many: Mixed):
+    items = Runtime.need(given, "Series", "drop")
+    call Runtime.need(how_many, "Whole", "drop")
+
+    provided how_many < 0:
+        how_many = 0
+
+    give Runtime.any_items(excerpt(items, how_many, measure(items)))
+
+job any_items(given: Mixed):
+    out = []
+
+    walk item through given:
+        add item to out
+
+    give out
+
+job helper_enumerate(given: Mixed):
+    out = []
+    index = 0
+
+    walk item through Runtime.need(given, "Series", "enumerate"):
+        add {"index": index, "value": item} to out
+        index = index + 1
+
+    give out
+
+job helper_zip(left: Mixed, right: Mixed):
+    first_list = Runtime.need(left, "Series", "zip")
+    second = Runtime.need(right, "Series", "zip")
+    out = []
+    index = 0
+
+    during index < measure(first_list) also index < measure(second):
+        add {"left": first_list[index], "right": second[index]} to out
+        index = index + 1
+
+    give out
+
+job helper_any(given: Mixed):
+    walk item through Runtime.need(given, "Series", "any"):
+        provided item:
+            give yes
+
+    give no
+
+job helper_all(given: Mixed):
+    walk item through Runtime.need(given, "Series", "all"):
+        provided lacking item:
+            give no
+
+    give yes
+
+job helper_sorted_desc(given: Mixed):
+    # the items from the greatest to the least; stable: equal items keep their
+    # order (Runtime.merge_order)
+    items = Runtime.any_items(Runtime.need(given, "Series", "sorted_desc"))
+    give Runtime.merge_order(items, "", yes)
+
+job sort_field(record: Mixed, key: Phrase):
+    provided kind_of(record) != "Card" alternatively lacking keeps_key(record, key):
+        call Runtime.stop_with("in_order_by() field not found: " + key)
+
+    give record[key]
+
+job helper_sort_by(records: Mixed, key: Mixed):
+    # the records from the least to the greatest value of the field `key`;
+    # stable: records with equal values keep their order
+    call Runtime.need(key, "Phrase", "sort_by")
+    items = Runtime.any_items(Runtime.need(records, "Series", "sort_by"))
+    give Runtime.merge_order(items, key, no)
+
+job sort_value(item: Mixed, key: Phrase):
+    # what an item is ordered by: itself, or its field `key`
+    provided key == "":
+        give item
+
+    give Runtime.sort_field(item, key)
+
+job merge_order(items: Series, key: Phrase, down: Truth):
+    # a stable merge sort: the two halves ordered, then merged, an item of the
+    # right half taken first only when it must come strictly before the left
+    # one, so equal items keep their order. Each level builds new Series that
+    # hold every item once, so ordering n items takes time and memory in
+    # proportion to n log n. It replaces an insertion sort that wrote each step
+    # with series_set, which copies the whole Series, and so took memory in
+    # proportion to the cube of n (BCC never frees memory): ordering 2,000 items
+    # made billions of copies
+    size = measure(items)
+
+    provided size < 2:
+        give items
+
+    middle = quotient(size, 2)
+    left = Runtime.merge_order(excerpt(items, 0, middle), key, down)
+    right = Runtime.merge_order(excerpt(items, middle, size), key, down)
+    out = []
+    i = 0
+    j = 0
+
+    during i < measure(left) also j < measure(right):
+        left_value = Runtime.sort_value(left[i], key)
+        right_value = Runtime.sort_value(right[j], key)
+        first = right_value < left_value
+
+        provided down:
+            first = left_value < right_value
+
+        provided first:
+            add right[j] to out
+            j = j + 1
+        otherwise:
+            add left[i] to out
+            i = i + 1
+
+    during i < measure(left):
+        add left[i] to out
+        i = i + 1
+
+    during j < measure(right):
+        add right[j] to out
+        j = j + 1
+
+    give out
+
+job helper_list_set(given: Mixed, index: Mixed, item: Mixed):
+    items = Runtime.need(given, "Series", "list_set")
+    call Runtime.need(index, "Whole", "list_set")
+    at = index
+
+    provided at < 0:
+        at = at + measure(items)
+
+    provided at < 0 alternatively at >= measure(items):
+        call Runtime.stop_with("series_set index is out of range")
+
+    out = []
+    position = 0
+
+    walk current through items:
+        provided position == at:
+            add item to out
+        otherwise:
+            add current to out
+
+        position = position + 1
+
+    give out
+
+job helper_list_insert(given: Mixed, index: Mixed, item: Mixed):
+    items = Runtime.need(given, "Series", "list_insert")
+    call Runtime.need(index, "Whole", "list_insert")
+    at = Runtime.clamp_index(index, measure(items))
+    out = Runtime.any_items(excerpt(items, 0, at))
+    add item to out
+
+    walk current through excerpt(items, at, measure(items)):
+        add current to out
+
+    give out
+
+job helper_list_remove_at(given: Mixed, index: Mixed):
+    items = Runtime.need(given, "Series", "list_remove_at")
+    call Runtime.need(index, "Whole", "list_remove_at")
+    at = index
+
+    provided at < 0:
+        at = at + measure(items)
+
+    provided at < 0 alternatively at >= measure(items):
+        call Runtime.stop_with("series_remove_at index is out of range")
+
+    out = Runtime.any_items(excerpt(items, 0, at))
+
+    walk current through excerpt(items, at + 1, measure(items)):
+        add current to out
+
+    give out
+
+job helper_unique(given: Mixed):
+    give Runtime.any_items(without_repeats(Runtime.need(given, "Series", "unique")))
+
+job helper_join(given: Mixed, separator: Mixed):
+    give stitch(Runtime.need(given, "Series", "join"), to_phrase(separator))
+
+job helper_slice(given: Mixed, start: Mixed, stop: Mixed):
+    call Runtime.need(start, "Whole", "slice")
+    call Runtime.need(stop, "Whole", "slice")
+    kind = kind_of(given)
+
+    provided kind != "Series" also kind != "Phrase":
+        call Runtime.stop_with("excerpt() needs a Series or Phrase, received " + kind)
+
+    give excerpt(given, start, stop)
+
+job helper_length(value: Mixed):
+    give measure(value)
+
+job helper_integer(value: Mixed):
+    give to_whole(value)
+
+# ---------- numbers ----------
+job numbers(given: Mixed, helper: Phrase):
+    items = Runtime.need(given, "Series", helper)
+
+    walk item through items:
+        kind = kind_of(item)
+
+        provided kind != "Whole" also kind != "Truth" also kind != "Exact":
+            call Runtime.stop_with(helper + "() needs numbers, received " + kind)
+
+    give items
+
+job number_of(value: Mixed):
+    # a Truth counts as 1 or 0 in sums and products; numbers stay as they are
+    provided kind_of(value) == "Truth":
+        give to_whole(value)
+
+    give value
+
+job helper_sum(given: Mixed):
+    total = 0
+
+    walk item through Runtime.numbers(given, "sum"):
+        total = total + Runtime.number_of(item)
+
+    give total
+
+job helper_product(given: Mixed):
+    total = 1
+
+    walk item through Runtime.numbers(given, "product"):
+        total = total * Runtime.number_of(item)
+
+    give total
+
+job helper_average(given: Mixed):
+    # the mean as an Exact: the sum divided by the count
+    items = Runtime.numbers(given, "average")
+
+    provided measure(items) == 0:
+        call Runtime.stop_with("average() needs at least one value")
+
+    give Runtime.helper_decimal(Runtime.helper_sum(given)) / measure(items)
+
+job helper_decimal(value: Mixed):
+    give Memory.any(Runtime.any_decimal(Memory.address(value)))
+
+job helper_abs(value: Mixed):
+    number = Runtime.need_number(value, "abs")
+
+    provided number < 0:
+        give 0 - number
+
+    give number
+
+job helper_positive(value: Mixed):
+    give Runtime.need_number(value, "positive") > 0
+
+job helper_negative(value: Mixed):
+    give Runtime.need_number(value, "negative") < 0
+
+job helper_even(value: Mixed):
+    give to_whole(Runtime.need(value, "Whole", "even")) % 2 == 0
+
+job helper_odd(value: Mixed):
+    give to_whole(Runtime.need(value, "Whole", "odd")) % 2 != 0
+
+job helper_power(base: Mixed, exponent: Mixed):
+    # base to a Whole power by repeated squaring; a negative power is 1 / (base
+    # to the positive power), an Exact
+    call Runtime.need_number(base, "power")
+    call Runtime.need(exponent, "Whole", "power")
+    remaining = to_whole(exponent)
+    is_negative = remaining < 0
+
+    provided is_negative:
+        remaining = 0 - remaining
+
+        provided base == 0:
+            call Runtime.stop_with("raised() of zero to a negative exponent")
+
+    result = 1
+    factor = base
+
+    during remaining > 0:
+        provided remaining % 2 == 1:
+            result = result * factor
+
+        remaining = Math.quotient(remaining, 2)
+
+        provided remaining > 0:
+            factor = factor * factor
+
+    provided is_negative:
+        give 1 / result
+
+    give result
+
+job round_integer(value: Whole, digits: Whole):
+    # a Whole rounded half to even at a negative digit count; unchanged
+    # otherwise
+    provided digits >= 0:
+        give value
+
+    provided digits < -18:
+        give 0
+
+    step = 1
+
+    during digits < 0:
+        step = step * 10
+        digits = digits + 1
+
+    remainder = value % step
+    rounded_down = value - remainder
+
+    provided (remainder * 2 > step
+            alternatively (remainder * 2 == step also Math.remainder(Math.quotient(rounded_down,
+                    step), 2) != 0)):
+        give rounded_down + step
+
+    give rounded_down
+
+job helper_round(given: Series<Mixed>):
+    # round(value): a Whole, half to even; round(value, digits): a Whole stays a
+    # Whole, an Exact stays a Exact rounded half to even at that many places
+    # after the point (a negative count rounds to tens, hundreds, ...)
+    value = Runtime.need_number(given[0], "round")
+    digits = 0
+
+    provided measure(given) == 2:
+        digits = to_whole(Runtime.need(given[1], "Whole", "round"))
+
+    provided kind_of(value) == "Whole":
+        give Runtime.round_integer(to_whole(value), digits)
+
+    rounded = Runtime.dec_round(Runtime.any_number(Memory.address(value)), digits)
+
+    provided measure(given) == 1:
+        give Runtime.dec_trunc(rounded)
+
+    give Memory.any(Runtime.box(rounded, 7))
+
+job extreme(given: Series<Mixed>, want_max: Truth, helper: Phrase):
+    items = given
+
+    provided measure(given) == 1 also kind_of(given[0]) == "Series":
+        items = given[0]
+
+    provided measure(items) == 0:
+        call Runtime.stop_with(helper + "() needs at least one value")
+
+    best = items[0]
+
+    walk value through items:
+        provided (want_max also value > best) alternatively (lacking want_max also value < best):
+            best = value
+
+    give best
+
+job helper_min(given: Series<Mixed>):
+    give Runtime.extreme(given, no, "min")
+
+job helper_max(given: Series<Mixed>):
+    give Runtime.extreme(given, yes, "max")
+
+job helper_minimum(given: Series<Mixed>):
+    give Runtime.extreme(given, no, "minimum")
+
+job helper_maximum(given: Series<Mixed>):
+    give Runtime.extreme(given, yes, "maximum")
+
+job helper_between(value: Mixed, low: Mixed, high: Mixed):
+    give low <= value also value <= high
+
+job helper_clamp(value: Mixed, low: Mixed, high: Mixed):
+    smaller = high
+
+    provided value < high:
+        smaller = value
+
+    provided smaller > low:
+        give smaller
+
+    give low
+
+# ---------- values ----------
+job helper_default(value: Mixed, fallback: Mixed):
+    provided value == absent:
+        give fallback
+
+    give value
+
+job helper_coalesce(given: Series<Mixed>):
+    walk value through given:
+        provided value != absent:
+            give value
+
+    give absent
+
+job empty(value: Mixed):
+    kind = kind_of(value)
+
+    provided kind == "absent":
+        give yes
+
+    provided kind == "Phrase" alternatively kind == "Series" alternatively kind == "Card":
+        give measure(value) == 0
+
+    call Runtime.stop_with("has_nothing() needs a Series, Card, Phrase, or absent")
+    give no
+
+job helper_is_empty(value: Mixed):
+    give Runtime.empty(value)
+
+job helper_not_empty(value: Mixed):
+    give lacking Runtime.empty(value)
+
+# ---------- Cards ----------
+job keys_of(record: Card):
+    give field_names(record)
+
+job values_of(record: Card):
+    give field_values(record)
+
+job merged(left: Card, right: Card):
+    give overlay(left, right)
+
+job updated(record: Card, key: Phrase, item: Mixed):
+    give card_set(record, key, item)
+
+job helper_keys(value: Mixed):
+    give Runtime.any_items(Runtime.keys_of(Runtime.need(value, "Card", "keys")))
+
+job helper_values(value: Mixed):
+    give Runtime.values_of(Runtime.need(value, "Card", "values"))
+
+job helper_entries(value: Mixed):
+    record = Runtime.need(value, "Card", "entries")
+    out = []
+
+    walk key through record:
+        add {"key": key, "value": record[key]} to out
+
+    give out
+
+job helper_merge(left: Mixed, right: Mixed):
+    give Runtime.merged(Runtime.need(left, "Card", "merge"), Runtime.need(right, "Card", "merge"))
+
+job without_key(record: Card, key: Phrase):
+    out = {}
+
+    walk current through record:
+        provided current != key:
+            out = card_set(out, current, record[current])
+
+    give out
+
+job helper_without(value: Mixed, key: Mixed):
+    record = Runtime.need(value, "Card", "without")
+    give Runtime.without_key(record, Runtime.need(key, "Phrase", "without"))
+
+job helper_record_set(value: Mixed, key: Mixed, item: Mixed):
+    record = Runtime.need(value, "Card", "record_set")
+
+    provided kind_of(key) != "Phrase":
+        call Runtime.stop_with("card_set key must be Phrase")
+
+    give Runtime.updated(record, key, item)
+
+job helper_record_remove(value: Mixed, key: Mixed):
+    record = Runtime.need(value, "Card", "record_remove")
+
+    provided kind_of(key) != "Phrase":
+        call Runtime.stop_with("card_remove key must be Phrase")
+
+    give Runtime.without_key(record, key)
+
+job helper_record_rename(value: Mixed, old: Mixed, new: Mixed):
+    record = Runtime.need(value, "Card", "record_rename")
+
+    provided kind_of(old) != "Phrase" alternatively kind_of(new) != "Phrase":
+        call Runtime.stop_with("card_rename keys must be Phrase")
+
+    provided lacking keeps_key(record, old):
+        call Runtime.stop_with("record_rename source key is missing")
+
+    give card_set(Runtime.without_key(record, old), new, record[old])
+
+job field(record: Mixed, key: Mixed, helper: Phrase):
+    call Runtime.need(record, "Card", helper)
+    call Runtime.need(key, "Phrase", helper)
+
+    provided lacking keeps_key(record, key):
+        call Runtime.stop_with(helper + "() field not found: " + key)
+
+    give record[key]
+
+job helper_pluck(records: Mixed, key: Mixed):
+    out = []
+
+    walk record through Runtime.need(records, "Series", "pluck"):
+        add Runtime.field(record, key, "pluck") to out
+
+    give out
+
+job helper_group_by(records: Mixed, key: Mixed):
+    groups = {}
+
+    walk record through Runtime.need(records, "Series", "group_by"):
+        label = to_phrase(Runtime.field(record, key, "group_by"))
+
+        provided keeps_key(groups, label):
+            members = groups[label]
+            add record to members
+        otherwise:
+            groups = card_set(groups, label, [record])
+
+    give groups
+
+job helper_type_name(value: Mixed):
+    give kind_of(value)
+
+# ---------- value text ----------
+job helper_to_value_text(value: Mixed):
+    give Memory.text(Runtime.value_encode(Memory.address(value), 6))
+
+job helper_from_value_text(value: Mixed):
+    provided kind_of(value) != "Phrase":
+        call Runtime.stop_with("from_value_text needs Phrase")
+
+    decoded = Runtime.value_decode(Runtime.unbox(Memory.address(value), 3, 0))
+
+    provided decoded == -1:
+        call Runtime.stop_with("the Phrase is not value text")
+
+    give Memory.any(decoded)
+
+job helper_is_value_text(value: Mixed):
+    provided kind_of(value) != "Phrase":
+        give no
+
+    give Runtime.value_decode(Runtime.unbox(Memory.address(value), 3, 0)) != -1
+
+# ---------- statements implemented in BCC ----------
+job index_records(items: Mixed, key: Phrase):
+    # `lookup LIST by KEY as NAME`: a Card from text(record[KEY]) to each record
+    provided kind_of(items) != "Series":
+        call Runtime.stop_with("catalog source must be a Series")
+
+    built = {}
+
+    walk record through items:
+        provided kind_of(record) != "Card" alternatively lacking keeps_key(record, key):
+            call Runtime.stop_with("catalog key missing: " + key)
+
+        label = to_phrase(record[key])
+
+        provided keeps_key(built, label):
+            call Runtime.stop_with("duplicate catalog key: " + label)
+
+        built = card_set(built, label, record)
+
+    give built
+
+job pairs(value: Mixed):
+    # `walk KEY, NAME through VALUE`: [key, value] for each entry of a Card,
+    # [index, item] for a Series or Phrase
+    out = []
+    kind = kind_of(value)
+
+    provided kind == "Card":
+        walk key through value:
+            add [key, value[key]] to out
+    otherwise provided kind == "Series" alternatively kind == "Phrase":
+        index = 0
+
+        walk item through value:
+            add [index, item] to out
+            index = index + 1
+    otherwise:
+        call Runtime.stop_with("walk needs a Series, Card, or Phrase, received " + kind)
+
+    give out
+
+job repeat_count(value: Mixed):
+    provided kind_of(value) != "Whole" alternatively value < 0:
+        call Runtime.stop_with("rounds needs a non-negative Whole")
+
+    give to_whole(value)
+
+job helper_sha256(value: Mixed):
+    # the SHA-256 of a Phrase, as 64 lowercase hexadecimal characters
+    call Runtime.need(value, "Phrase", "sha256")
+    give Memory.text(Runtime.sha256_text(Runtime.unbox(Memory.address(value), 3, 0)))

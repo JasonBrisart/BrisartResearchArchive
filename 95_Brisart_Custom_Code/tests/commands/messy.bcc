@@ -1,0 +1,12 @@
+# A program with one example of each lint rule, used by the command tests (tests/commands/lint.args).
+job start():
+    unused = 5
+    sum = [1, 2]
+    _quiet = 1
+    total = 0
+    walk item through sum:
+        total += item
+    give total
+    show "after return"
+job helper():
+    give 1

@@ -1,0 +1,227 @@
+## Purpose:
+##     Tests, written in BCC, for `bcc buildall` (tools/buildall.bcc): that a
+##     source file is told apart as a program, a file of tests, both, or a
+##     module from its rows (a first job called start in either form of writing
+##     a job, a program of statements, a test block, the `needs` rows as
+##     written); that every executable is named from its source; that the builds
+##     are planned in the order of the files;
+##     that the files no program or test uses are found by following `needs`;
+##     that the walk of a folder leaves out what is not source (generated
+##     folders, the runtime, folders of recorded command tests); and the small
+##     texts the command prints. And that an output folder in the reserved
+##     folders (a .bcc- folder, or a short 8.3 name that may be one) is refused
+##     before anything is made, removed, or written there, so that `bcc buildall
+##     FOLDER .bcc-ledger` leaves no folder and no last-error.txt in the ledger
+##     folder.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\buildall.bcc
+##     build\buildall-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file and runs the result. It is a raw-mode test because
+##     tools/buildall.bcc is (it reaches the runtime). It calls the jobs that
+##     start no process: Buildall.describe, output_for, work, paths_of,
+##     count_mode, reached, unused, joined, skipped_folder, is_runtime,
+##     holds_command_tests, job_name, first_line, and summary, and
+##     Buildall.collect on a small tree of files it makes under
+##     build/buildall-test and removes again.
+##
+## Settings / parameters:
+##     None. The sources are short texts written in the tests, and the folder is
+##     made and removed by the one test that needs it.
+##
+## Edge cases:
+##     A file that is a program and has test blocks is both. A `needs` path that
+##     goes back up out of a folder (../tools/x.bcc) is resolved against the
+##     folder of the file that names it. A cycle of `needs` rows ends. A trial
+##     word inside a job (an indented row) is no test block.
+##
+## Known limitations:
+##     Buildall.build_one and Buildall.run start the compiler as a process and
+##     build real files, so they are not run here: `bcc verify` does not run
+##     them either, and `bcc buildall` on the BCC folder is the test of them.
+##
+## Examples:
+##     bcc.exe test tests\buildall.bcc build\buildall-tests.exe
+
+raw mode
+needs "../tools/buildall.bcc"
+
+test "a file is a program when its first job is called start, in either form of writing a job":
+    plain = Buildall.describe("# a note\njob start():\n    give 1\njob helper():\n    give 2\n")
+
+    claim (plain.program
+            also lacking plain.tests
+            also plain.used == []) as a_job_at_the_left_edge_called_start_makes_a_program
+
+    library = Buildall.describe("raw mode\nneeds \"a.bcc\"\nneeds \"../b/c.bcc\"\nlibrary Shop:\n    job start():\n        give 1\n    job other():\n        give 2\n")
+
+    claim (library.program
+            also library.used == ["a.bcc", "../b/c.bcc"]
+    ) as so_does_a_library_that_begins_with_start_and_its_needs_are_listed_as_written
+
+    claim lacking Buildall.describe("library Shop:\n    job total(items: Series):\n        give 1\n    job start():\n        give 2\n").program as a_library_whose_first_job_is_another_is_a_module
+    claim lacking Buildall.describe("job helper():\n    give 1\njob start():\n    give 2\n").program as and_so_is_a_file_whose_first_job_at_the_left_edge_is_another
+
+    claim (lacking Buildall.describe("").program
+            also lacking Buildall.describe("# only a note\n").program
+            also lacking Buildall.describe("raw mode\n").program
+    ) as an_empty_file_a_note_and_a_mode_are_no_program
+
+    claim (Buildall.describe("job start():\r\n    give 1\r\n").program
+    ) as a_file_with_windows_line_endings_reads_the_same
+
+test "a file is a program of statements when its first row runs and does not declare":
+    statements = Buildall.describe("define total = 0\nshow total\n")
+
+    claim (statements.program
+            also lacking statements.tests) as a_first_row_that_is_a_statement_makes_a_program
+
+    claim Buildall.describe("raw mode\nneeds \"a.bcc\"\nrecord Point:\n    x: Whole\ndefine total = 1\n").program as after_a_mode_a_needs_and_a_record
+    claim lacking Buildall.describe("record Point:\n    x: Whole\nlibrary Shop:\n    job total():\n        give 1\n").program as a_record_before_a_library_does_not_make_a_program
+
+    claim (Buildall.describe("job start():\n    define total = 0\n    give total\n").program
+    ) as an_indented_statement_belongs_to_the_job
+
+test "a file has tests when a row at the left edge starts a test block":
+    needing = Buildall.describe("raw mode\nneeds \"../tools/x.bcc\"\ntest \"one\":\n    claim yes as fine\n")
+
+    claim (needing.tests
+            also lacking needing.program
+            also needing.used == ["../tools/x.bcc"]) as a_test_block_makes_a_test_file
+
+    claim (Buildall.describe("test \"one\":\n    claim yes as fine\n").tests
+    ) as and_a_test_block_alone_does_too
+
+    claim lacking Buildall.describe("job start():\n    show \"test of a program\"\n    give 1\n").tests as a_word_inside_a_job_is_no_test_block
+    both = Buildall.describe("job start():\n    give 1\ntest \"one\":\n    claim yes as fine\n")
+    claim both.program also both.tests as a_file_can_be_a_program_and_have_tests
+
+test "the executables are named from the sources":
+    claim (Buildall.output_for("tools/studio.bcc", "program") == "tools/studio.exe"
+    ) as a_program_becomes_an_exe_at_the_same_path
+
+    claim (Buildall.output_for("tests/run.bcc", "test") == "tests/run-tests.exe"
+    ) as a_test_file_becomes_a_tests_exe
+
+    claim (Buildall.output_for("cli.bcc", "program") == "cli.exe"
+    ) as a_file_at_the_root_stays_at_the_root
+
+test "the builds are planned in the order of the files, and a file that is both is built twice":
+    infos = [Buildall.describe("job start():\n    give 1\n"),
+            Buildall.describe("test \"t\":\n    claim yes as ok\n"),
+            Buildall.describe("library Shop:\n    job total():\n        give 1\n"),
+            Buildall.describe("job start():\n    give 1\ntest \"t\":\n    claim yes as ok\n")]
+
+    rels = ["a.bcc", "tests/t.bcc", "lib/shop.bcc", "b.bcc"]
+    items = Buildall.work(rels, infos)
+
+    claim items == [{"path": "a.bcc", "mode": "program", "output": "a.exe"}, {"path": "tests/t.bcc",
+            "mode": "test", "output": "tests/t-tests.exe"}, {"path": "b.bcc", "mode": "program",
+            "output": "b.exe"}, {"path": "b.bcc", "mode": "test",
+            "output": "b-tests.exe"}] as the_programs_and_test_files_are_planned_and_the_module_is_not
+
+    claim (Buildall.paths_of(items) == ["a.bcc", "tests/t.bcc", "b.bcc"]
+    ) as a_file_built_twice_is_named_once
+
+    claim (Buildall.count_mode(items, "program") == 2
+            also Buildall.count_mode(items, "test") == 2) as the_builds_are_counted_by_mode
+
+    claim Buildall.work([], []) == [] as no_files_plan_no_builds
+
+test "the files nothing uses are found by following needs from the programs and tests":
+    used_by = {"cli.bcc": ["tools/a.bcc", "tools/b.bcc"], "tools/a.bcc": ["../compiler/c.bcc"],
+            "tools/b.bcc": [], "compiler/c.bcc": ["d.bcc"], "tests/t.bcc": ["../tools/b.bcc"],
+            "tools/orphan.bcc": ["a.bcc"]}
+
+    seen = Buildall.reached(["cli.bcc", "tests/t.bcc"], used_by)
+
+    claim in_order(seen) == ["cli.bcc", "compiler/c.bcc", "compiler/d.bcc", "tests/t.bcc",
+            "tools/a.bcc",
+            "tools/b.bcc"] as every_file_reached_through_needs_is_found_once_and_paths_are_resolved_against_the_file_that_names_them
+
+    claim Buildall.unused(["cli.bcc", "compiler/c.bcc", "tests/t.bcc", "tools/a.bcc", "tools/b.bcc",
+            "tools/orphan.bcc"],
+            seen) == ["tools/orphan.bcc"] as a_file_only_another_unused_file_uses_is_unused
+
+    claim Buildall.reached(["x.bcc"], {}) == ["x.bcc"] as a_root_that_needs_nothing_is_only_itself
+
+    claim Buildall.reached(["a.bcc"], {"a.bcc": ["b.bcc"], "b.bcc": ["a.bcc"]}) == ["a.bcc",
+            "b.bcc"] as a_cycle_of_needs_ends
+
+test "the walk leaves out generated folders, the runtime, and folders of recorded command tests":
+    claim (Buildall.skipped_folder("build")
+            also Buildall.skipped_folder(".bcc-ledger")
+            also Buildall.skipped_folder(".git")) as generated_folders_and_dot_folders_are_skipped
+
+    claim (lacking Buildall.skipped_folder("tools")
+            also lacking Buildall.skipped_folder("builder")) as other_folders_are_not
+
+    claim (Buildall.is_runtime(["process.bcc", "text.bcc", "library"])
+            also lacking Buildall.is_runtime(["text.bcc"])
+    ) as the_runtime_folder_is_the_one_that_holds_process_bcc
+
+    claim (Buildall.holds_command_tests(["hello.bcc", "hello.args", "hello.exit"])
+            also lacking Buildall.holds_command_tests(["hello.bcc", "hello.expected"])
+    ) as a_folder_of_command_tests_has_args_files
+
+    claim (Buildall.joined(".", "a/b.bcc") == "a/b.bcc"
+            also Buildall.joined("C:/p", "a.bcc") == "C:/p/a.bcc"
+            also Buildall.joined("C:/p", "") == "C:/p"
+            also Buildall.joined(".", "") == ".") as a_path_is_joined_to_its_root
+
+test "the small texts of the command":
+    claim (Buildall.first_line("") == ""
+            also Buildall.first_line("\n  \nfirst\nsecond\n") == "first"
+            also Buildall.first_line("  x: y  \r\n") == "x: y") as the_first_row_that_says_something
+
+    claim (Buildall.job_name("job start():") == "start"
+            also Buildall.job_name("job keep(path: Phrase, words: Phrase):") == "keep"
+    ) as the_name_of_a_job
+
+    claim Buildall.summary(3, 0, 2, 1,
+            5) == "BUILDALL OK: 3 executables built (programs: 2, test files: 1); module files compiled into them: 5" as the_summary_when_every_build_succeeded
+
+    claim (Buildall.summary(2, 1, 2, 1, 4) == "BUILDALL FAILED: 1 of 3 builds did not compile"
+    ) as the_summary_when_one_did_not
+
+test "the walk of a folder finds the .bcc files and leaves out what is not source":
+    base = "build/buildall-test"
+    call Runtime.remove_tree(base) as cleared
+
+    walk name through ["a.bcc", "notes.txt", "sub/b.bcc", "sub/deep/c.bcc", "build/skipped.bcc",
+            ".hidden/skipped.bcc", "cmds/e.bcc", "cmds/e.args", "rt/process.bcc", "rt/f.bcc"]:
+        call Runtime.make_parents(base + "/" + name) as made
+        call Runtime.save_text(base + "/" + name, "job start():\n    give 1\n") as saved
+
+    found = []
+    call Buildall.collect(base, "", found) as listed
+
+    claim (in_order(found) == ["a.bcc", "sub/b.bcc", "sub/deep/c.bcc"]
+    ) as only_source_files_outside_the_skipped_folders_are_listed_with_their_paths_from_the_root
+
+    inside = []
+    call Buildall.collect(base, "sub", inside) as listed_inside
+
+    claim (in_order(inside) == ["sub/b.bcc", "sub/deep/c.bcc"]
+    ) as a_folder_inside_the_root_is_listed_with_its_path_from_the_root
+
+    call Runtime.remove_tree(base) as removed
+
+test "an output folder in the reserved folders is refused before anything is made, removed, or written there":
+    claim (holds(Buildall.output_refusal(".bcc-ledger/all"), "reserved folder")
+            also holds(Buildall.output_refusal("C:\\Lab\\BCC\\.bcc-more\\all"), "reserved folder")
+            also holds(Buildall.output_refusal("build/.BCC-Extra/x"), "reserved folder")
+    ) as a_folder_of_the_audit_trail_in_any_case_and_at_any_depth_is_refused
+
+    claim holds(Buildall.output_refusal("bcc-le~1/all"), "8.3") as and_a_short_name_that_may_be_one
+
+    claim (Buildall.output_refusal("build/all") == ""
+            also Buildall.output_refusal("C:\\Share\\out") == ""
+            also Buildall.output_refusal("") == "") as while_an_ordinary_folder_is_not
+
+    call Buildall.run(".", ".bcc-buildall-probe/all", "") as refusal
+    claim refusal == 1 as buildall_says_it_refused
+
+    claim (Runtime.attributes(".bcc-buildall-probe") < 0
+            also Runtime.attributes(".bcc-buildall-probe/all/last-error.txt") < 0
+    ) as and_made_no_folder_and_no_last_error_there

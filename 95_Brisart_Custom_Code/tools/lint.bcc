@@ -1,0 +1,171 @@
+## Purpose:
+##     `bcc lint`, written in BCC: four rules about code that is probably a
+##     mistake. L001 a variable that is assigned and never read, L002 a
+##     statement that can never run (after return, fail, stop, or skip), L003 a
+##     job nothing calls (the entry job is exempt), L004 a variable named like a
+##     helper (it hides the helper from the rest of the job's mind, not the
+##     compiler's). It reads the typed tree the compiler already produced and
+##     never runs the program; facts about a program (types, audit, explain,
+##     why) are tools/inspect.bcc's.
+##
+## Communication / relationships:
+##     cli.bcc calls Lint.run with the file name and the result of
+##     Pipeline.inspect (compiler/pipeline.bcc): the typed user jobs, the entry
+##     job, and the call graph. Reads the helper names from Vocabulary.helpers
+##     (compiler/vocabulary.bcc), and what the parser makes for what it lowers
+##     from Parser.visible (compiler/parser.bcc). Output goes to standard
+##     output; the exit code is the return value.
+##
+## Settings / parameters:
+##     One line per issue, "FILE:LINE: CODE message", sorted by line, then "LINT
+##     N issue(s)" and exit 1; or "LINT OK FILE" and exit 0.
+##
+## Edge cases:
+##     A name starting with _ is never reported by L001. Each unreachable block
+##     is reported once, at its first dead statement. Jobs of a `library` block
+##     that other files call are reported by L003 when the file alone does not
+##     call them; lint a program together with its callers by linting the entry
+##     file.
+##
+## Known limitations:
+##     L001 is per job and does not know a variable is read through a nested
+##     block's hidden copy (find ... where binds its own `item`). There is no
+##     autofix.
+##
+## Examples:
+##     bcc.exe lint examples\records.bcc
+##     bcc.exe lint tests\commands\messy.bcc
+
+raw mode
+needs "../compiler/parser.bcc"
+needs "../compiler/vocabulary.bcc"
+
+library Lint:
+    job names_in(value: Mixed, reads: Series):
+        # every variable read inside an expression tree
+        kind = kind_of(value)
+
+        provided kind == "Series":
+            walk item through value:
+                call Lint.names_in(item, reads) as ignored
+        otherwise provided kind == "Card":
+            provided keeps_key(value, "kind") also value.kind == "name":
+                add value.name to reads
+            otherwise:
+                walk key through value:
+                    call Lint.names_in(value[key], reads) as ignored
+
+        give 0
+
+    job define(state: Card, name: Phrase, line: Whole):
+        provided Parser.visible(name):
+            defs = state.defs
+            add {"name": name, "line": line} to defs
+
+        give 0
+
+    job issue(state: Card, line: Whole, code: Phrase, message: Phrase):
+        found = state.issues
+        add {"line": line, "code": code, "message": message} to found
+        give 0
+
+    job walk(statements: Series, state: Card):
+        dead = no
+
+        walk statement through statements:
+            kind = statement.kind
+            line = statement.line
+
+            provided dead:
+                call Lint.issue(state, line, "L002", "this statement can never run") as ignored
+                dead = no
+
+            provided (kind == "assign"
+                    alternatively kind == "ask"
+                    alternatively kind == "load"
+                    alternatively kind == "index_by"):
+                call Lint.define(state, statement.name, line) as ignored
+
+            provided kind == "for":
+                call Lint.define(state, statement.name, line) as ignored
+
+                provided statement.key != absent:
+                    call Lint.define(state, statement.key, line) as ignored
+
+            provided kind == "call" also statement.target != absent:
+                call Lint.define(state, statement.target, line) as ignored
+
+            provided kind == "attempt" also statement.name != absent:
+                call Lint.define(state, statement.name, line) as ignored
+
+            reads = state.reads
+
+            provided kind == "add" alternatively kind == "remove":
+                add statement.name to reads
+
+            walk key through field_names(statement):
+                provided lacking (key among ["body", "then", "otherwise", "recover"]):
+                    call Lint.names_in(statement[key], reads) as ignored
+
+            walk key through ["body", "then", "otherwise", "recover"]:
+                provided keeps_key(statement, key):
+                    call Lint.walk(statement[key], state) as ignored
+
+            provided kind among ["return", "success", "fail", "stop", "skip"]:
+                dead = yes
+
+        give 0
+
+    job lint_job(operation: Card, state: Card):
+        state = overlay(state, {"defs": [], "reads": []})
+        call Lint.walk(operation.body, state) as ignored
+        helpers = Vocabulary.helpers()
+        reported = []
+
+        walk definition through state.defs:
+            name = definition.name
+
+            provided name among helpers also lacking (name among reported):
+                add name to reported
+
+                call Lint.issue(state, definition.line, "L004",
+                        name + " is also the name of a helper; a different name keeps both usable") as ignored
+
+            provided (lacking (name among state.reads)
+                    also lacking begins_with(name, "_")
+                    also lacking (name among reported)):
+                add name to reported
+
+                call Lint.issue(state, definition.line, "L001",
+                        name + " is assigned and never read") as ignored
+
+        give 0
+
+    job run(path: Phrase, checked: Card):
+        issues = []
+        state = {"issues": issues, "defs": [], "reads": []}
+        called = []
+
+        walk operation through checked.user.operations:
+            walk target through checked.graph[operation.full]:
+                provided target != operation.full:
+                    add target to called
+
+        walk operation through checked.user.operations:
+            call Lint.lint_job(operation, state) as ignored
+
+            provided operation.full != checked.entry also lacking (operation.full among called):
+                call Lint.issue(state, operation.line, "L003",
+                        operation.full + " is never called") as ignored
+
+        ordered = in_order_by(issues, "line")
+
+        walk found through ordered:
+            call Runtime.put_line(path + ":" + to_phrase(found.line) + ": " + found.code + " " + found.message) as ignored
+
+        provided measure(ordered) == 0:
+            call Runtime.put_line("LINT OK " + path) as ignored
+            give 0
+
+        call Runtime.put_line("LINT " + to_phrase(measure(ordered)) + " issue(s)") as ignored
+        give 1

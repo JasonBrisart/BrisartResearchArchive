@@ -1,0 +1,257 @@
+## Purpose:
+##     Tests, written in BCC, for the Lists library (runtime/library/lists.bcc):
+##     chunks, windows, rotating, transposing, flattening, runs, the most common
+##     values, the product, the permutations and combinations, running totals,
+##     ordered insertion, and slicing with a step.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\lists.bcc
+##     build\lists-tests.exe`; `bcc verify` does that for every tests\*.bcc file
+##     and runs the result. Lists is pure, so the tests call it directly and
+##     need no setup. Every expected value in this file was computed by Python's
+##     itertools, bisect, collections.Counter, and a[start:stop:step] when the
+##     file was written, and not worked out by hand and not taken from the
+##     library; each claim was also run against the library then.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     The empty Series has no chunk, no window, and no run; a size of 0 or
+##     less, rows of different lengths, a step of 0, and the greatest of nothing
+##     are named failures; a count over the number of items gives the empty
+##     Series; equal items are different picks in the permutations and
+##     combinations, as in itertools; equal counts keep the order of first
+##     appearance in the most common values; the bounds of a slice are held
+##     between the ends, as in Python. A call changes nothing it is given.
+##
+## Known limitations:
+##     Everything is built in memory, so the permutations of many items are not
+##     for these tests. A wider comparison, of 33,217 calls of every job on
+##     random Series, 22,400 of them every combination of start, stop, and step
+##     on lists of 0 to 6 items, was made when the library was written and is
+##     not repeated here.
+##
+## Examples:
+##     bcc.exe test tests\lists.bcc build\lists-tests.exe
+
+raw mode
+
+test "chunks cut a Series into pieces, and windows slide over it":
+    claim Lists.chunks([1, 2, 3, 4, 5], 2) == [[1, 2], [3, 4], [5]] as chunks_0
+    claim Lists.chunks([1, 2, 3, 4, 5], 5) == [[1, 2, 3, 4, 5]] as chunks_1
+    claim Lists.chunks([1, 2, 3, 4, 5], 7) == [[1, 2, 3, 4, 5]] as chunks_2
+    claim Lists.chunks([], 3) == [] as chunks_3
+    claim Lists.chunks([1, 2, 3, 4, 5], 1) == [[1], [2], [3], [4], [5]] as chunks_4
+
+    claim (Lists.chunks(["a", "b", "c", "a", "a", "b"], 4) == [["a", "b", "c", "a"], ["a", "b"]]
+    ) as chunks_5
+
+    claim Lists.windows([1, 2, 3, 4, 5], 3) == [[1, 2, 3], [2, 3, 4], [3, 4, 5]] as windows_0
+    claim Lists.windows([1, 2, 3, 4, 5], 5) == [[1, 2, 3, 4, 5]] as windows_1
+    claim Lists.windows([1, 2, 3, 4, 5], 6) == [] as windows_2
+    claim Lists.windows([], 2) == [] as windows_3
+    claim Lists.windows([1, 2, 3, 4, 5], 1) == [[1], [2], [3], [4], [5]] as windows_4
+
+    claim Lists.windows(["a", "b", "c", "a", "a", "b"], 2) == [["a", "b"], ["b", "c"], ["c", "a"],
+            ["a", "a"], ["a", "b"]] as windows_5
+
+test "rotated, transposed, flattened, interleaved, repeated, and filled":
+    claim Lists.rotated([1, 2, 3, 4, 5], 1) == [2, 3, 4, 5, 1] as rotated_0
+    claim Lists.rotated([1, 2, 3, 4, 5], 0) == [1, 2, 3, 4, 5] as rotated_1
+    claim Lists.rotated([1, 2, 3, 4, 5], -1) == [5, 1, 2, 3, 4] as rotated_2
+    claim Lists.rotated([1, 2, 3, 4, 5], 7) == [3, 4, 5, 1, 2] as rotated_3
+    claim Lists.rotated([1, 2, 3, 4, 5], -6) == [5, 1, 2, 3, 4] as rotated_4
+    claim Lists.rotated([], 3) == [] as rotated_5
+    claim Lists.transposed([[1, 2, 3], [4, 5, 6]]) == [[1, 4], [2, 5], [3, 6]] as transposed_0
+    claim Lists.transposed([]) == [] as transposed_1
+    claim Lists.transposed([[1], [2]]) == [[1, 2]] as transposed_2
+    claim Lists.transposed([[], []]) == [] as transposed_3
+
+    claim (Lists.flattened([1, [2, [3, [4, []]]], "ab", [[5]]]) == [1, 2, 3, 4, "ab", 5]
+    ) as flattened_deep
+
+    claim Lists.flattened([]) == [] as flattened_nothing
+    claim Lists.interleave([1, 2, 3], ["a", "b"]) == [1, "a", 2, "b", 3] as interleave_0
+    claim Lists.interleave([], [1]) == [1] as interleave_1
+    claim Lists.interleave([1], []) == [1] as interleave_2
+    claim Lists.interleave([1, 2], [3, 4]) == [1, 3, 2, 4] as interleave_3
+    claim Lists.repeated([1, 2], 3) == [1, 2, 1, 2, 1, 2] as repeated_0
+    claim Lists.repeated([1, 2], 0) == [] as repeated_1
+    claim Lists.repeated([1, 2], -2) == [] as repeated_2
+    claim Lists.repeated([], 5) == [] as repeated_3
+    claim Lists.filled(3, "x") == ["x", "x", "x"] as filled
+    claim Lists.filled(0, "x") == [] as filled_none
+
+test "runs and the most common values":
+    claim Lists.runs(["a", "a", "b", "a"]) == [{"value": "a", "count": 2},
+            {"value": "b", "count": 1}, {"value": "a", "count": 1}] as runs_0
+
+    claim Lists.runs([]) == [] as runs_1
+    claim Lists.runs([1, 1, 1]) == [{"value": 1, "count": 3}] as runs_2
+
+    claim Lists.runs([1, 2, 3]) == [{"value": 1, "count": 1}, {"value": 2, "count": 1},
+            {"value": 3, "count": 1}] as runs_3
+
+    claim (Lists.most_common(["a", "b", "c", "a", "a", "b"], 1) == [{"value": "a", "count": 3}]
+    ) as most_common_0
+
+    claim Lists.most_common(["a", "b", "c", "a", "a", "b"], 2) == [{"value": "a", "count": 3},
+            {"value": "b", "count": 2}] as most_common_1
+
+    claim Lists.most_common(["a", "b", "c", "a", "a", "b"], 9) == [{"value": "a", "count": 3},
+            {"value": "b", "count": 2}, {"value": "c", "count": 1}] as most_common_2
+
+    claim Lists.most_common([], 2) == [] as most_common_3
+
+    claim Lists.most_common(["x", "y"], 2) == [{"value": "x", "count": 1},
+            {"value": "y", "count": 1}] as most_common_4
+
+    claim Lists.most_common([3, 1, 3, 1, 2], 2) == [{"value": 3, "count": 2},
+            {"value": 1, "count": 2}] as most_common_5
+
+test "every way to pick from Series: the product, the permutations, and the combinations":
+    claim (Lists.cartesian([[1, 2], ["a", "b"]]) == [[1, "a"], [1, "b"], [2, "a"], [2, "b"]]
+    ) as cartesian_0
+
+    claim Lists.cartesian([[1, 2, 3]]) == [[1], [2], [3]] as cartesian_1
+    claim Lists.cartesian([]) == [[]] as cartesian_2
+    claim Lists.cartesian([[1], [], [2]]) == [] as cartesian_3
+
+    claim Lists.cartesian([[0, 1], [0, 1], [0, 1]]) == [[0, 0, 0], [0, 0, 1], [0, 1, 0], [0, 1, 1],
+            [1, 0, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1]] as cartesian_4
+
+    claim (Lists.permutations([1, 2, 3], 2) == [[1, 2], [1, 3], [2, 1], [2, 3], [3, 1], [3, 2]]
+    ) as permutations_0
+
+    claim Lists.combinations([1, 2, 3], 2) == [[1, 2], [1, 3], [2, 3]] as combinations_0
+
+    claim Lists.permutations([1, 2, 3], 3) == [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1],
+            [3, 1, 2], [3, 2, 1]] as permutations_1
+
+    claim Lists.combinations([1, 2, 3], 3) == [[1, 2, 3]] as combinations_1
+    claim Lists.permutations([1, 2, 3], 0) == [[]] as permutations_2
+    claim Lists.combinations([1, 2, 3], 0) == [[]] as combinations_2
+    claim Lists.permutations([1, 2, 3], 4) == [] as permutations_3
+    claim Lists.combinations([1, 2, 3], 4) == [] as combinations_3
+
+    claim Lists.permutations(["a", "b", "a"], 2) == [["a", "b"], ["a", "a"], ["b", "a"], ["b", "a"],
+            ["a", "a"], ["a", "b"]] as permutations_4
+
+    claim (Lists.combinations(["a", "b", "a"], 2) == [["a", "b"], ["a", "a"], ["b", "a"]]
+    ) as combinations_4
+
+    claim Lists.permutations([1, 2, 3, 4], 3) == [[1, 2, 3], [1, 2, 4], [1, 3, 2], [1, 3, 4],
+            [1, 4, 2], [1, 4, 3], [2, 1, 3], [2, 1, 4], [2, 3, 1], [2, 3, 4], [2, 4, 1], [2, 4, 3],
+            [3, 1, 2], [3, 1, 4], [3, 2, 1], [3, 2, 4], [3, 4, 1], [3, 4, 2], [4, 1, 2], [4, 1, 3],
+            [4, 2, 1], [4, 2, 3], [4, 3, 1], [4, 3, 2]] as permutations_5
+
+    claim (Lists.combinations([1, 2, 3, 4], 3) == [[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]]
+    ) as combinations_5
+
+test "running totals, differences, the greatest, and an ordered Series":
+    claim Lists.running_total([1, 2, 3, 4]) == [1, 3, 6, 10] as running_total_0
+    claim Lists.differences([1, 2, 3, 4]) == [1, 1, 1] as differences_0
+    claim Lists.running_total([5, -2, 7]) == [5, 3, 10] as running_total_1
+    claim Lists.differences([5, -2, 7]) == [-7, 9] as differences_1
+    claim Lists.running_total([]) == [] as running_total_2
+    claim Lists.differences([]) == [] as differences_2
+    claim Lists.running_total([3]) == [3] as running_total_3
+    claim Lists.differences([3]) == [] as differences_3
+    claim Lists.index_of_greatest([3, 9, 2, 9]) == 1 as index_of_greatest_0
+    claim Lists.index_of_least([3, 9, 2, 9]) == 2 as index_of_least_0
+    claim Lists.index_of_greatest([1]) == 0 as index_of_greatest_1
+    claim Lists.index_of_least([1]) == 0 as index_of_least_1
+    claim Lists.index_of_greatest([-5, -9, -5]) == 0 as index_of_greatest_2
+    claim Lists.index_of_least([-5, -9, -5]) == 1 as index_of_least_2
+    claim Lists.sorted_place([1, 3, 3, 5, 8], 0) == 0 as sorted_place_0
+    claim Lists.with_sorted([1, 3, 3, 5, 8], 0) == [0, 1, 3, 3, 5, 8] as with_sorted_0
+    claim Lists.sorted_place([1, 3, 3, 5, 8], 3) == 1 as sorted_place_3
+    claim Lists.with_sorted([1, 3, 3, 5, 8], 3) == [1, 3, 3, 3, 5, 8] as with_sorted_3
+    claim Lists.sorted_place([1, 3, 3, 5, 8], 4) == 3 as sorted_place_4
+    claim Lists.with_sorted([1, 3, 3, 5, 8], 4) == [1, 3, 3, 4, 5, 8] as with_sorted_4
+    claim Lists.sorted_place([1, 3, 3, 5, 8], 9) == 5 as sorted_place_9
+    claim Lists.with_sorted([1, 3, 3, 5, 8], 9) == [1, 3, 3, 5, 8, 9] as with_sorted_9
+    claim Lists.is_sorted([1, 2, 2, 3]) as is_sorted_0
+    claim lacking Lists.is_sorted([2, 1]) as is_sorted_1
+    claim Lists.is_sorted([]) as is_sorted_2
+    claim Lists.is_sorted([7]) as is_sorted_3
+
+test "stepped is a slice with a step, with the rules of a[start:stop:step]":
+    claim Lists.stepped([10, 11, 12, 13, 14, 15], absent, absent, 2) == [10, 12, 14] as stepped_0
+
+    claim (Lists.stepped([10, 11, 12, 13, 14, 15], absent, absent, -1) == [15, 14, 13, 12, 11, 10]
+    ) as stepped_1
+
+    claim Lists.stepped([10, 11, 12, 13, 14, 15], 1, 5, 2) == [11, 13] as stepped_2
+    claim Lists.stepped([10, 11, 12, 13, 14, 15], -2, absent, 1) == [14, 15] as stepped_3
+    claim Lists.stepped([10, 11, 12, 13, 14, 15], absent, -2, 1) == [10, 11, 12, 13] as stepped_4
+    claim Lists.stepped([10, 11, 12, 13, 14, 15], 5, 1, -2) == [15, 13] as stepped_5
+    claim Lists.stepped([10, 11, 12, 13, 14, 15], absent, absent, -2) == [15, 13, 11] as stepped_6
+    claim Lists.stepped([10, 11, 12, 13, 14, 15], 10, absent, 1) == [] as stepped_7
+    claim Lists.stepped([10, 11, 12, 13, 14, 15], -10, 3, 1) == [10, 11, 12] as stepped_8
+    claim Lists.stepped([10, 11, 12, 13, 14, 15], 0, 100, 3) == [10, 13] as stepped_9
+    claim Lists.stepped([10, 11, 12, 13, 14, 15], 3, absent, -1) == [13, 12, 11, 10] as stepped_10
+    claim Lists.stepped([10, 11, 12, 13, 14, 15], absent, 2, -1) == [15, 14, 13] as stepped_11
+    claim Lists.stepped([10, 11, 12, 13, 14, 15], 2, 2, 1) == [] as stepped_12
+
+    claim (Lists.stepped([10, 11, 12, 13, 14, 15], -1, -7, -1) == [15, 14, 13, 12, 11, 10]
+    ) as stepped_13
+
+    claim Lists.stepped([], absent, absent, 1) == [] as stepped_of_nothing
+
+test "a size, a step, rows, or items that cannot be used are named failures":
+    attempt:
+        broken = Lists.chunks([1], 0)
+        claim no as a_chunk_of_none_fails
+    on failure as why:
+        claim why == "ListsBadSize" as a_chunk_of_none_is_named
+
+    attempt:
+        broken = Lists.windows([1], -1)
+        claim no as a_window_of_none_fails
+    on failure as why:
+        claim why == "ListsBadSize" as a_window_of_none_is_named
+
+    attempt:
+        broken = Lists.permutations([1], -1)
+        claim no as a_negative_permutation_fails
+    on failure as why:
+        claim why == "ListsBadSize" as a_negative_permutation_is_named
+
+    attempt:
+        broken = Lists.combinations([1], -1)
+        claim no as a_negative_combination_fails
+    on failure as why:
+        claim why == "ListsBadSize" as a_negative_combination_is_named
+
+    attempt:
+        broken = Lists.transposed([[1], [1, 2]])
+        claim no as rows_of_two_lengths_fails
+    on failure as why:
+        claim why == "ListsRaggedRows" as rows_of_two_lengths_is_named
+
+    attempt:
+        broken = Lists.stepped([1], 0, 0, 0)
+        claim no as a_step_of_none_fails
+    on failure as why:
+        claim why == "ListsBadStep" as a_step_of_none_is_named
+
+    attempt:
+        broken = Lists.index_of_greatest([])
+        claim no as the_greatest_of_nothing_fails
+    on failure as why:
+        claim why == "ListsNoItems" as the_greatest_of_nothing_is_named
+
+    attempt:
+        broken = Lists.index_of_least([])
+        claim no as the_least_of_nothing_fails
+    on failure as why:
+        claim why == "ListsNoItems" as the_least_of_nothing_is_named
+
+test "a call changes nothing it is given":
+    kept = [3, 1, 2]
+    call Lists.rotated(kept, 1) as turned
+    call Lists.with_sorted(kept, 9) as grown
+    call Lists.flattened([kept]) as flat
+    claim kept == [3, 1, 2] as the_series_given_is_as_it_was

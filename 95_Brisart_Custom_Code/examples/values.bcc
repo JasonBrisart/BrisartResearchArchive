@@ -1,0 +1,25 @@
+# Phrase, Truth, and Series values: what the Windows ARM64 compiler accepts
+# beyond Wholes.
+# Compile with: seed\bcc.exe examples\values.bcc build\values.exe
+
+job start():
+    names = ["Ada", "Grace", "Alan"]
+    add "Edsger" to names
+    lengths = []
+
+    walk name through names:
+        add measure(name) to lengths
+        show Program.greet(name)
+
+    show lengths
+    show "Grace" among names also lacking ("Linus" among names)
+    longest = names[0]
+
+    walk name through names:
+        provided measure(name) > measure(longest):
+            longest = name
+
+    give longest
+
+job greet(name: Phrase):
+    give "Hello, " + name + "!"

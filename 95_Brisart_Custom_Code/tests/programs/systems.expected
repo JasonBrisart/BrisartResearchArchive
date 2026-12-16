@@ -1,0 +1,9 @@
+125
+2
+[{"x":5,"y":2,"name":"b"},{"x":7,"y":7,"name":"c"}]
+kept
+1
+none
+text x
+["a"]
+RESULT 13

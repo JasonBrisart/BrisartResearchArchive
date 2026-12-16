@@ -1,0 +1,1509 @@
+## Purpose:
+##     Tests, written in BCC, for the toolkit's input
+##     (runtime/library/gui/input.bcc), run headless:
+##     a real mouse click is a move, a press, and a release, and typing goes
+##     through the keyboard path; check boxes, radio buttons, buttons, text
+##     fields and areas, lists, trees, tables, drop-down lists, sliders, tabs,
+##     and menus (the menu bar and the menus that drop down from it:
+##     opening, the entry under the pointer, a line and a disabled entry,
+##     choosing, switching, and the keys) each respond to the mouse and the
+##     keyboard; Tab moves the focus; a parent clips what its child overflows,
+##     so the mouse cannot reach it; and input does not lay the window out again
+##     or allocate much. The other parts of the toolkit are tested in the files
+##     beside this one (tests/gui_model.bcc for the model and its statements,
+##     tests/gui_layout.bcc for layout, and tests/gui_paint.bcc for painting),
+##     the real window path in tests/gui_messages.bcc and
+##     tests/programs/gui_window.bcc, and the example programs in
+##     tests/gui_examples.bcc.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\gui_input.bcc
+##     build\gui-input-tests.exe`;
+##     `bcc verify` does that for every tests\*.bcc file. It is a raw-mode file
+##     because the helpers it imports (tests/support/gui.bcc) read pixels with
+##     Memory.read32, and the mode of the first source decides the mode of
+##     everything merged with it (Pipeline.front). It sends events through
+##     GUI.feed, GUI.press, GUI.type, and GUI.key, which are the events a real
+##     mouse and keyboard produce, and reads the toolkit's state record
+##     (GUI.state).
+##
+## Settings / parameters:
+##     Every test begins with GUI.reset() (directly or through Scene.form()), so
+##     the tests do not depend on each other. The two allocation checks read the
+##     allocator's used-bytes counter (Memory.read(Memory.heap() + 16)) around
+##     300 mouse moves and 100 key presses.
+##
+## Edge cases:
+##     The allocation limits (under a kilobyte for a mouse move over the same
+##     widget, under four kilobytes for a key press) are ceilings, not
+##     measurements; the README quotes figures well under them (about 250 bytes
+##     and 1.3 KB).
+##
+## Known limitations:
+##     Does not open a real window, so it cannot show that Windows delivers
+##     these events as the toolkit expects (tests/gui_messages.bcc posts real
+##     messages for the cases it covers). Ctrl shortcuts from a real keyboard,
+##     the real clipboard, and resizing a real window are not tested.
+##
+## Examples:
+##     bcc.exe test tests\gui_input.bcc build\gui-input-tests.exe
+
+raw mode
+needs "support/gui.bcc"
+
+test "buttons, check boxes, and radio buttons (real mouse input)":
+    call Scene.form() as window
+    call GUI.press("ok") as clicked
+    call Scene.drain(window) as seen_25
+    claim seen_25 == ["focus:ok", "click:ok"] as pressing_a_button_focuses_then_clicks_it
+    call GUI.press("ok") as again
+    call Scene.drain(window) as seen_26
+    claim seen_26 == ["click:ok"] as a_focused_button_just_clicks
+    call GUI.press("agree") as checked
+    call Scene.drain(window) as seen_27
+    claim seen_27 == ["blur:ok", "focus:agree", "change:agree"] as a_new_focus_blurs_the_old_one
+    claim GUI.get("agree", "value") == yes as the_check_box_is_ticked
+    call GUI.press("agree") as unchecked
+    call Scene.drain(window) as seen_28
+
+    claim (GUI.get("agree", "value") == no
+            also seen_28 == ["change:agree"]) as and_unticked_by_a_second_press
+
+    call GUI.press("blue") as chosen
+
+    claim (GUI.get("blue", "value") == "blue"
+            also GUI.get("red", "value") == "blue") as choosing_a_radio_button_sets_the_whole_group
+
+    call Scene.drain(window) as seen
+    claim seen[measure(seen) - 1] == "change:blue" as and_reports_the_change
+    call GUI.rect_of("ok") as rect
+    x = rect[0] + 5
+    y = rect[1] + 5
+    call GUI.feed(window, {"type": "mouse_down", "x": x, "y": y, "button": 1}) as down
+    call GUI.feed(window, {"type": "mouse_up", "x": 1, "y": 1}) as up_elsewhere
+    call Scene.drain(window) as seen2
+    claim "click:ok" outside seen2 as releasing_elsewhere_is_not_a_click
+    call GUI.enable("ok", no) as off
+    call GUI.press("ok") as ignored
+    call Scene.drain(window) as seen_29
+    claim seen_29 == [] as a_disabled_button_ignores_the_mouse
+    call GUI.enable("ok", yes) as on
+    call GUI.show("ok", no) as hidden
+    claim GUI.rect_of("ok") == absent as a_hidden_button_has_nowhere_to_click
+
+test "typing and editing text":
+    call Scene.form() as window
+    call GUI.press("name") as focused
+    call Scene.drain(window) as ignored
+    claim GUI.get("name", "cursor") != absent as clicking_a_field_places_the_caret
+    call GUI.feed(window, {"type": "key", "name": "End", "ctrl": no, "shift": no}) as to_end
+    call GUI.type(window, "!!") as typed
+
+    claim (GUI.get("name", "value") == "Ada!!"
+            also GUI.get("name", "cursor") == 5) as typing_goes_in_at_the_caret
+
+    call Scene.drain(window) as seen_30
+    claim seen_30 == ["change:name", "change:name"] as each_character_is_a_change
+    call GUI.key(window, "Left", no, no) as left
+    call GUI.key(window, "Left", no, no) as left_again
+    call GUI.type(window, "-") as inserted
+
+    claim (GUI.get("name", "value") == "Ada-!!"
+            also GUI.get("name", "cursor") == 4) as typing_in_the_middle_inserts
+
+    call GUI.key(window, "Backspace", no, no) as erased
+
+    claim (GUI.get("name", "value") == "Ada!!"
+            also GUI.get("name", "cursor") == 3) as backspace_removes_before_the_caret
+
+    call GUI.key(window, "Delete", no, no) as deleted
+    claim GUI.get("name", "value") == "Ada!" as delete_removes_after_the_caret
+    call GUI.key(window, "Home", no, no) as home
+    call GUI.key(window, "Backspace", no, no) as at_the_start
+
+    claim (GUI.get("name", "value") == "Ada!"
+            also GUI.get("name", "cursor") == 0) as backspace_at_the_start_does_nothing
+
+    call GUI.key(window, "End", no, no) as end_key
+    call GUI.key(window, "Delete", no, no) as at_the_end
+
+    claim (GUI.get("name", "value") == "Ada!"
+            also GUI.get("name", "cursor") == 4) as delete_at_the_end_does_nothing
+
+    call Scene.drain(window) as flush
+    call GUI.key(window, "Enter", no, no) as submit
+    call Scene.drain(window) as seen
+    claim seen == ["submit:name"] as enter_submits_a_field
+    call GUI.run(window) as nothing_left
+    call GUI.key(window, "A", yes, no) as control_letter
+    claim GUI.get("name", "value") == "Ada!" as a_control_letter_types_nothing
+    call GUI.key(window, "C", yes, no) as copy
+    call GUI.clipboard_get() as clip
+    claim clip == "Ada!" as ctrl_c_copies_the_field
+    call GUI.key(window, "X", yes, no) as cut
+    claim GUI.get("name", "value") == "" also GUI.get("name", "cursor") == 0 as ctrl_x_cuts_it
+    call GUI.key(window, "V", yes, no) as paste
+    claim GUI.get("name", "value") == "Ada!" as ctrl_v_pastes_at_the_caret
+    call GUI.set("name", "enabled", no) as off
+    call GUI.type(window, "zzz") as ignored_typing
+    claim GUI.get("name", "value") == "Ada!" as a_disabled_field_ignores_typing
+    call GUI.set("name", "enabled", yes) as on
+    call GUI.press("ok") as elsewhere
+    call GUI.type(window, "q") as to_a_button
+    claim GUI.get("name", "value") == "Ada!" as typing_goes_only_to_the_focused_field
+
+test "text areas":
+    call Scene.form() as window
+    call GUI.focus("notes") as focused
+    call GUI.set("notes", "value", "one\ntwo\nthree") as three_lines
+    call GUI.key(window, "Home", no, no) as home
+    claim GUI.get("notes", "cursor") == 8 as home_goes_to_the_start_of_the_line
+    call GUI.key(window, "Up", no, no) as up
+    claim GUI.get("notes", "cursor") == 4 as up_moves_to_the_same_column_on_the_line_above
+    call GUI.key(window, "End", no, no) as end_key
+    claim GUI.get("notes", "cursor") == 7 as end_goes_to_the_end_of_the_line
+    call GUI.key(window, "Down", no, no) as down
+    claim GUI.get("notes", "cursor") == 11 as down_keeps_the_column
+    call GUI.key(window, "End", no, no) as end_of_the_last_line
+    call GUI.key(window, "Up", no, no) as up_from_a_longer_line
+    claim GUI.get("notes", "cursor") == 7 as up_clamps_to_a_shorter_line
+    call GUI.key(window, "Down", no, no) as down_again
+    call GUI.key(window, "End", no, no) as end_again
+    call GUI.key(window, "Enter", no, no) as newline
+    claim GUI.get("notes", "value") == "one\ntwo\nthree\n" as enter_adds_a_line_break
+    call Scene.drain(window) as seen_31
+    claim seen_31 == ["change:notes"] as it_is_a_change_not_a_submit
+    call GUI.type(window, "x") as more
+    claim GUI.get("notes", "value") == "one\ntwo\nthree\nx" as typing_continues_on_the_new_line
+    call GUI.rect_of("notes") as rect
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": rect[0] + 200, "y": rect[1] + 5, "button": 1}) as clicked
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": rect[0] + 200, "y": rect[1] + 5, "button": 1}) as released
+
+    claim (GUI.get("notes", "cursor") == 3
+    ) as clicking_past_the_end_of_the_first_line_puts_the_caret_at_its_end
+
+test "moving the focus with Tab":
+    call Scene.form() as window
+    call GUI.key(window, "Tab", no, no) as first_focus
+    focus_one = GUI.snapshot().focused
+    call GUI.key(window, "Tab", no, no) as second
+    focus_two = GUI.snapshot().focused
+    claim focus_one == "name" also focus_two == "agree" as tab_goes_down_the_form_in_order
+    call GUI.key(window, "Tab", no, yes) as back
+    claim GUI.snapshot().focused == "name" as shift_tab_goes_back
+    call GUI.key(window, "Tab", no, yes) as wrap_back
+    claim GUI.snapshot().focused == "ok" as shift_tab_wraps_to_the_last_control
+    call GUI.key(window, "Tab", no, no) as wrap
+    claim GUI.snapshot().focused == "name" as tab_wraps_to_the_first
+    call GUI.enable("agree", no) as off
+    call GUI.key(window, "Tab", no, no) as skipped
+    claim GUI.snapshot().focused == "red" as tab_skips_a_disabled_control
+    call GUI.show("red", no) as hidden
+    call GUI.focus("name") as reset
+    call GUI.key(window, "Tab", no, no) as skipped_again
+    claim GUI.snapshot().focused == "blue" as and_a_hidden_one
+    call Scene.drain(window) as flushed
+    call GUI.key(window, "Tab", no, no) as next
+    call Scene.drain(window) as seen
+    claim seen[0] == "blur:blue" as leaving_a_control_blurs_it
+
+test "keyboard control of buttons, check boxes, and radio buttons":
+    call Scene.form() as window
+    call GUI.focus("ok") as on_ok
+    call Scene.drain(window) as flushed
+    call GUI.key(window, "Enter", no, no) as enter
+    call Scene.drain(window) as seen_32
+    claim seen_32 == ["click:ok"] as enter_presses_a_button
+    call GUI.key(window, "Space", no, no) as space
+    call Scene.drain(window) as seen_33
+    claim seen_33 == ["click:ok"] as and_so_does_space
+    call GUI.focus("agree") as on_agree
+    call Scene.drain(window) as flushed_again
+    call GUI.key(window, "Space", no, no) as toggle
+    call Scene.drain(window) as seen_34
+
+    claim (GUI.get("agree", "value") == yes
+            also seen_34 == ["change:agree"]) as space_ticks_a_check_box
+
+test "lists, trees, and tables (real mouse input)":
+    call Scene.form() as window
+    call GUI.set("main", "height", 900) as taller
+    call GUI.rect_of("pets") as rect
+    line = 20
+
+    call GUI.feed(window, {"type": "mouse_down", "x": rect[0] + 20, "y": rect[1] + 2 + line + 5,
+            "button": 1}) as down
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": rect[0] + 20, "y": rect[1] + 2 + line + 5, "button": 1}) as up
+
+    claim GUI.get("pets", "selection") == 1 as clicking_the_second_row_selects_it
+    call Scene.drain(window) as seen
+    claim seen == ["focus:pets", "select:pets"] as and_announces_the_choice
+    call GUI.run(window) as nothing
+    call GUI.key(window, "Down", no, no) as down_key
+    claim GUI.get("pets", "selection") == 2 as down_moves_the_selection
+    call GUI.key(window, "End", no, no) as end_key
+    claim GUI.get("pets", "selection") == 3 as end_selects_the_last_item
+    call GUI.key(window, "Down", no, no) as past_the_end
+    claim GUI.get("pets", "selection") == 3 as the_selection_stops_at_the_end
+    call GUI.key(window, "Home", no, no) as home
+
+    claim (GUI.get("pets", "selection") == 0
+            also GUI.get("pets", "scroll") == 0) as home_selects_the_first_and_scrolls_to_it
+
+    call GUI.key(window, "End", no, no) as end_again
+    claim GUI.get("pets", "scroll") == 1 as the_list_scrolls_to_keep_the_selection_visible
+    call GUI.rect_of("pets") as pets_rect
+
+    call GUI.feed(window, {"type": "wheel", "x": pets_rect[0] + 10, "y": pets_rect[1] + 10,
+            "delta": 120}) as wheel_up
+
+    claim GUI.get("pets", "scroll") == 0 as the_wheel_scrolls_up
+
+    call GUI.feed(window, {"type": "wheel", "x": pets_rect[0] + 10, "y": pets_rect[1] + 10,
+            "delta": -120}) as wheel_down
+
+    claim GUI.get("pets", "scroll") == 3 as and_down_but_not_past_the_last_item
+
+    call GUI.table(window, {"id": "grid", "accessible_name": "Grid", "columns": ["name", "n"],
+            "rows": [{"name": "a", "n": 1}, {"name": "b", "n": 2}, {"name": "c", "n": 3}]}) as grid
+
+    call GUI.rect_of("grid") as grid_rect
+    row_height = 26
+    header = row_height
+    click_y = grid_rect[1] + 2 + header + row_height + 5
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": grid_rect[0] + 10, "y": click_y, "button": 1}) as table_down
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": grid_rect[0] + 10, "y": click_y, "button": 1}) as table_up
+
+    claim GUI.get("grid", "selection") == 1 as clicking_a_table_row_below_the_header_selects_it
+    call Scene.drain(window) as seen_table
+    call GUI.run(window) as none
+    call GUI.key(window, "Up", no, no) as table_up_key
+    claim GUI.get("grid", "selection") == 0 as arrow_keys_move_in_a_table
+
+    call GUI.tree(window, {"id": "outline", "accessible_name": "Outline",
+            "nodes": [{"id": "r", "text": "Root"},
+            {"id": "k", "text": "Kid", "parent": "r"}]}) as outline
+
+    call GUI.focus("outline") as tree_focus
+    call GUI.key(window, "Down", no, no) as tree_down
+    claim GUI.get("outline", "selection") == 0 as the_first_down_in_a_tree_selects_the_first_node
+    call GUI.key(window, "Down", no, no) as tree_down_again
+    claim GUI.get("outline", "selection") == 1 as and_the_second_the_next
+
+test "drop-down lists":
+    call Scene.form() as window
+    call GUI.rect_of("role") as rect
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": rect[0] + 80, "y": rect[1] + 5, "button": 1}) as open_down
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": rect[0] + 80, "y": rect[1] + 5, "button": 1}) as open_up
+
+    claim GUI.state().open == "role" as clicking_a_select_opens_its_list
+    call Scene.drain(window) as seen_35
+    claim seen_35 == ["focus:role", "open:role"] as and_announces_that_it_opened
+    taken = rect[0] + GUILayout.caption_width(GUI.state(), "role", 12)
+    below = rect[1] + rect[3]
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": taken + 20, "y": below + 2 + 20 + 5, "button": 1}) as pick
+
+    claim (GUI.get("role", "value") == "Administrator"
+            also GUI.state().open == absent) as clicking_an_entry_chooses_it_and_closes_the_list
+
+    call Scene.drain(window) as seen_36
+    claim seen_36 == ["select:role"] as and_announces_the_choice
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": rect[0] + 80, "y": rect[1] + 5, "button": 1}) as open_again
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": rect[0] + 80, "y": rect[1] + 5, "button": 1}) as release_again
+
+    call GUI.key(window, "Escape", no, no) as escape
+    claim GUI.state().open == absent as escape_closes_the_list
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": rect[0] + 80, "y": rect[1] + 5, "button": 1}) as open_third
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": rect[0] + 80, "y": rect[1] + 5, "button": 1}) as release_third
+
+    call GUI.feed(window, {"type": "mouse_down", "x": 5, "y": 395, "button": 1}) as click_away
+
+    claim (GUI.state().open == absent
+            also GUI.get("role", "value") == "Administrator"
+    ) as clicking_elsewhere_closes_it_without_choosing
+
+    call GUI.focus("role") as focus_role
+    call GUI.key(window, "Down", no, no) as arrow
+    claim GUI.get("role", "value") == "Guest" as arrow_keys_change_a_closed_select
+
+test "sliders and tabs":
+    call Scene.form() as window
+    call GUI.set("main", "height", 900) as taller
+    call GUI.rect_of("level") as rect
+    span = rect[2] - 12
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": rect[0] + 6, "y": rect[1] + 5, "button": 1}) as at_left
+
+    claim GUI.get("level", "value") == 0 as the_left_end_is_the_minimum
+
+    call GUI.feed(window, {"type": "mouse_move", "x": rect[0] + 6 + quotient(span, 2),
+            "y": rect[1] + 5}) as dragged
+
+    claim GUI.get("level", "value") == 50 as dragging_follows_the_pointer
+
+    call GUI.feed(window,
+            {"type": "mouse_move", "x": rect[0] + 6 + span + 500, "y": rect[1] + 5}) as far_right
+
+    claim GUI.get("level", "value") == 100 as dragging_past_the_end_stops_at_the_maximum
+
+    call GUI.feed(window, {"type": "mouse_up", "x": rect[0] + 6 + span, "y": rect[1] + 5,
+            "button": 1}) as released
+
+    call GUI.feed(window,
+            {"type": "mouse_move", "x": rect[0] + 6, "y": rect[1] + 5}) as after_release
+
+    claim GUI.get("level", "value") == 100 as moving_after_release_changes_nothing
+    call Scene.drain(window) as seen
+    claim "change:level" among seen as a_change_is_announced
+    call GUI.key(window, "Left", no, no) as left
+    claim GUI.get("level", "value") == 95 as arrow_keys_move_a_slider_by_a_twentieth_of_its_range
+    call GUI.key(window, "Home", no, no) as home
+    claim GUI.get("level", "value") == 0 as home_goes_to_the_minimum
+    call GUI.key(window, "Home", no, no) as stay
+    call GUI.key(window, "Left", no, no) as below
+    claim GUI.get("level", "value") == 0 as and_stops_there
+    call GUI.tabs(window, {"id": "pages"}) as pages
+    call GUI.tab(pages, {"id": "p0", "text": "Zero"}) as p0
+    call GUI.tab(pages, {"id": "p1", "text": "One"}) as p1
+    call GUI.label(p0, {"id": "in_zero", "text": "zero"}) as in_zero
+    call GUI.label(p1, {"id": "in_one", "text": "one"}) as in_one
+    call Scene.drain(window) as flushed
+
+    claim (GUI.rect_of("in_zero") != absent
+            also GUI.rect_of("in_one") == absent) as before_the_click_only_the_first_tab_is_laid_out
+
+    call GUI.rect_of("pages") as pages_rect
+    first_width = 4 * 12 + 24
+
+    call GUI.feed(window, {"type": "mouse_down", "x": pages_rect[0] + first_width + 10,
+            "y": pages_rect[1] + 5, "button": 1}) as second_tab
+
+    call Scene.drain(window) as seen_37
+
+    claim (GUI.get("pages", "selection") == 1
+            also seen_37 == ["select:pages"]) as clicking_a_tab_name_selects_that_tab
+
+    claim (GUI.rect_of("in_one") != absent
+            also GUI.rect_of("in_zero") == absent) as and_the_layout_follows_the_click
+
+    call GUI.feed(window, {"type": "mouse_down", "x": pages_rect[0] + first_width + 10,
+            "y": pages_rect[1] + 5, "button": 1}) as again
+
+    call Scene.drain(window) as seen_38
+    claim seen_38 == [] as clicking_the_selected_tab_again_is_silent
+
+test "menus":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 400, "height": 300, "headless": yes}) as window
+    call GUI.menu(window, {"id": "bar"}) as bar
+    call GUI.menu_item(bar, {"id": "open", "text": "Open"}) as open
+    call GUI.menu_item(bar, {"id": "quit", "text": "Quit"}) as quit
+    call GUI.on("quit", "click", "App.quit") as bound
+    call GUI.press("quit") as clicked
+    call Scene.drain(window) as seen
+    claim seen == ["focus:quit", "click:quit"] as a_menu_item_is_clicked_like_a_button
+    call GUI.rect_of("open") as ropen
+    call GUI.rect_of("quit") as rquit
+    claim ropen[0] < rquit[0] also ropen[1] == rquit[1] as menu_items_sit_side_by_side
+
+test "the mouse cannot reach what a parent clips":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 400, "height": 300, "headless": yes}) as window
+    call GUI.column(window, {"id": "box", "width": 80, "height": 60, "fill": "none"}) as box
+    call GUI.button(box, {"id": "wide", "text": "Wide", "width": 300, "fill": "none"}) as wide
+    call GUI.button(window, {"id": "below", "text": "Below"}) as below
+    call GUI.rect_of("box") as rbox
+    call GUI.rect_of("wide") as rwide
+    claim rwide[0] + rwide[2] > rbox[0] + rbox[2] + 50 as the_wide_button_overflows_its_box
+    inside_x = rbox[0] + 20
+    outside_x = rbox[0] + rbox[2] + 30
+    y = rwide[1] + 10
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": inside_x, "y": y, "button": 1}) as down_inside
+
+    call GUI.feed(window, {"type": "mouse_up", "x": inside_x, "y": y, "button": 1}) as up_inside
+    call Scene.drain(window) as seen_inside
+    claim "click:wide" among seen_inside as a_click_inside_the_box_reaches_the_button
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": outside_x, "y": y, "button": 1}) as down_outside
+
+    call GUI.feed(window, {"type": "mouse_up", "x": outside_x, "y": y, "button": 1}) as up_outside
+    call Scene.drain(window) as seen_outside
+    claim "click:wide" outside seen_outside as a_click_on_the_overflow_does_not
+    call GUI.feed(window, {"type": "mouse_move", "x": outside_x, "y": y}) as hover_outside
+    claim GUI.state().hover != "wide" as nor_does_hovering_there
+    call GUI.rect_of("below") as rbelow
+
+    call GUI.feed(window, {"type": "mouse_down", "x": rbelow[0] + 10, "y": rbelow[1] + 10,
+            "button": 1}) as down_below
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": rbelow[0] + 10, "y": rbelow[1] + 10, "button": 1}) as up_below
+
+    call Scene.drain(window) as seen_below
+    claim "click:below" among seen_below as other_widgets_still_work
+
+test "input does not lay the window out again or allocate much":
+    call Scene.form() as window
+    call GUI.frame(window) as drawn
+
+    claim (lacking GUI.state().relayout
+            also lacking GUI.state().dirty) as after_a_frame_nothing_is_pending
+
+    call GUI.rect_of("ok") as rect
+    call GUI.feed(window, {"type": "mouse_move", "x": rect[0] + 10, "y": rect[1] + 10}) as hover
+
+    claim (GUI.state().dirty
+            also lacking GUI.state().relayout) as hovering_needs_a_new_picture_but_no_new_layout
+
+    call GUI.frame(window) as redrawn
+    call GUI.press("name") as focus_the_field
+    claim lacking GUI.state().relayout as focusing_a_field_needs_no_new_layout
+    call GUI.type(window, "x") as typed
+    claim lacking GUI.state().relayout as typing_needs_no_new_layout
+    call GUI.key(window, "Down", no, no) as arrow
+    call GUI.set("ok", "text", "Longer text") as new_text
+    claim GUI.state().relayout as but_new_text_does
+    call GUI.frame(window) as laid_out_again
+    claim lacking GUI.state().relayout as and_the_frame_clears_it
+    call GUI.feed(window, {"type": "mouse_move", "x": 5, "y": 5}) as warm
+    call GUI.frame(window) as warm_frame
+    before = Memory.read(Memory.heap() + 16)
+
+    rounds 300:
+        call GUI.feed(window, {"type": "mouse_move", "x": 5, "y": 5}) as still
+
+    spent = quotient(Memory.read(Memory.heap() + 16) - before, 300)
+    claim spent < 1024 as a_mouse_move_over_the_same_widget_allocates_under_a_kilobyte
+    before_typing = Memory.read(Memory.heap() + 16)
+
+    rounds 100:
+        call GUI.feed(window, {"type": "char", "text": "a"}) as more
+
+    typing = quotient(Memory.read(Memory.heap() + 16) - before_typing, 100)
+    claim typing < 4096 as and_a_key_press_under_four_kilobytes
+
+test "a scroll bar is taken with the mouse: the thumb drags, the track pages, and a press on it does not choose a row":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 600, "height": 400, "headless": yes}) as window
+    call GUI.column(window, {"id": "col", "expand": yes}) as col
+    items = []
+
+    walk number through counting(0, 60):
+        add "row " + to_phrase(number) to items
+
+    call GUI.listbox(col,
+            {"id": "long", "accessible_name": "Long list", "items": items, "rows": 8}) as long
+
+    call GUI.frame(window) as drawn
+    call GUI.rect_of("long") as box
+    bar = GUIInput.bar_for(GUI.state(), "long", box)
+
+    claim (bar != absent
+            also bar.total == 60
+            also bar.shown == 8
+            also bar.last == 52
+            also bar.first == 0
+            also bar.offset == 0) as the_list_has_a_bar_that_knows_how_much_there_is
+
+    claim (bar.w == GUIPaint.bar_width(4)
+            also GUIPaint.bar_width(4) == 16
+            also GUIPaint.bar_width(2) == 10
+            also GUIPaint.bar_width(8) == 28) as which_is_wider_at_larger_sizes
+
+    claim (quotient(bar.h * 8, 60) < 2 * bar.w
+            also bar.thumb == 2 * bar.w
+    ) as and_the_thumb_is_as_long_as_the_part_shown_but_never_shorter_than_two_bar_widths
+
+    claim (Scene.pixel(drawn, bar.x + 5, bar.y + 3) == GUIPaint.palette("light").shadow
+            also Scene.pixel(drawn, bar.x + 5, bar.y + bar.h - 3) == GUIPaint.palette("light").face
+    ) as what_is_drawn_is_the_thumb_and_the_track_where_the_bar_says
+
+    thumb_x = bar.x + quotient(bar.w, 2)
+    thumb_y = bar.y + quotient(bar.thumb, 2)
+    seen = []
+    call GUI.feed(window, {"type": "mouse_move", "x": thumb_x, "y": thumb_y, "held": no}) as over
+    claim GUI.state().bar_hot == "long" as the_pointer_over_the_bar_lights_it
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": thumb_x, "y": thumb_y, "button": 1}) as pressed
+
+    claim (GUI.state().drag != absent
+            also GUI.get("long", "selection") == absent
+            also GUI.state().pressed == absent
+    ) as a_press_on_the_thumb_takes_hold_and_chooses_nothing
+
+    call GUI.frame(window) as held_frame
+
+    claim (Scene.pixel(held_frame, bar.x + 5, bar.y + 3) == GUIPaint.palette("light").accent
+    ) as and_the_thumb_shows_that_it_is_held
+
+    middle = bar.y + quotient(bar.h, 2)
+
+    call GUI.feed(window,
+            {"type": "mouse_move", "x": thumb_x, "y": middle, "held": yes}) as dragged
+
+    expected = quotient((middle - (thumb_y - bar.y) - bar.y) * bar.last + quotient(bar.room, 2),
+            bar.room)
+
+    claim (GUI.get("long", "scroll") == expected
+            also expected > 20
+            also expected < 32) as dragging_to_the_middle_scrolls_to_the_middle
+
+    call GUI.feed(window,
+            {"type": "mouse_move", "x": thumb_x - 200, "y": 5000, "held": yes}) as far_away
+
+    claim (GUI.get("long", "scroll") == 52
+    ) as and_far_below_the_window_stops_at_the_last_row_that_fills_the_box
+
+    call GUI.feed(window,
+            {"type": "mouse_move", "x": thumb_x, "y": -300, "held": yes}) as far_above
+
+    claim GUI.get("long", "scroll") == 0 as and_far_above_at_the_first
+    call GUI.feed(window, {"type": "mouse_up", "x": thumb_x, "y": -300, "button": 1}) as released
+
+    claim (GUI.state().drag == absent
+            also GUI.get("long", "selection") == absent
+    ) as letting_go_ends_the_drag_and_chose_nothing
+
+    call GUI.feed(window,
+            {"type": "mouse_move", "x": thumb_x, "y": middle, "held": yes}) as no_drag
+
+    claim GUI.get("long", "scroll") == 0 as a_move_with_the_button_down_but_no_drag_scrolls_nothing
+    call GUI.feed(window, {"type": "mouse_down", "x": thumb_x, "y": thumb_y, "button": 1}) as again
+
+    call GUI.feed(window, {"type": "mouse_move", "x": thumb_x, "y": thumb_y + 30,
+            "held": no}) as button_let_go_outside
+
+    claim GUI.state().drag == absent as a_drag_ends_when_the_window_says_the_button_is_up
+
+test "a click on the track moves a page toward it, and a click on a row still chooses the row":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 600, "height": 400, "headless": yes}) as window
+    call GUI.column(window, {"id": "col", "expand": yes}) as col
+    items = []
+
+    walk number through counting(0, 60):
+        add "row " + to_phrase(number) to items
+
+    call GUI.listbox(col,
+            {"id": "long", "accessible_name": "Long list", "items": items, "rows": 8}) as long
+
+    call GUI.frame(window) as drawn
+    call GUI.rect_of("long") as box
+    bar = GUIInput.bar_for(GUI.state(), "long", box)
+    track_x = bar.x + quotient(bar.w, 2)
+    below = bar.y + bar.h - 4
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": track_x, "y": below, "button": 1}) as page_down
+
+    call GUI.feed(window, {"type": "mouse_up", "x": track_x, "y": below, "button": 1}) as up_again
+
+    claim (GUI.get("long", "scroll") == 7
+            also GUI.get("long", "selection") == absent
+    ) as a_press_below_the_thumb_moves_a_page_less_one_row
+
+    call GUI.feed(window, {"type": "mouse_down", "x": track_x, "y": below, "button": 1}) as second
+    call GUI.feed(window, {"type": "mouse_up", "x": track_x, "y": below, "button": 1}) as second_up
+    claim GUI.get("long", "scroll") == 14 as and_again
+    after = GUIInput.bar_for(GUI.state(), "long", box)
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": track_x, "y": bar.y + 1, "button": 1}) as above
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": track_x, "y": bar.y + 1, "button": 1}) as above_up
+
+    claim GUI.get("long", "scroll") == 7 as a_press_above_the_thumb_moves_a_page_back
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": box[0] + 20, "y": box[1] + 8, "button": 1}) as on_a_row
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": box[0] + 20, "y": box[1] + 8, "button": 1}) as on_a_row_up
+
+    claim GUI.get("long", "selection") == 7 as a_press_on_a_row_chooses_it_as_before
+    call GUI.set("long", "scroll", 0) as top_again
+    call GUI.set("long", "items", ["a", "b", "c"]) as short
+    call GUI.frame(window) as short_drawn
+
+    claim (GUIInput.bar_for(GUI.state(), "long", GUI.rect_of("long")) == absent
+    ) as a_list_that_fits_has_no_bar
+
+    right = box[0] + box[2] - 4
+    call GUI.feed(window, {"type": "mouse_down", "x": right, "y": box[1] + 8, "button": 1}) as edge
+    claim GUI.get("long", "selection") == 0 as and_its_right_edge_chooses_a_row_like_the_rest
+
+test "a code editor's scroll bar tells the program which row to show first, and the wheel and a press on a row are as before":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 600, "height": 400, "headless": yes}) as window
+    call GUI.column(window, {"id": "col", "expand": yes}) as col
+    lines = []
+    numbers = []
+
+    walk number through counting(0, 10):
+        add "line " + to_phrase(number) to lines
+        add to_phrase(number + 1) to numbers
+
+    call GUI.code(col, {"id": "editor", "accessible_name": "Editor", "rows": 10, "gutter": 3,
+            "lines": lines, "numbers": numbers, "spans": [], "marks": [], "picks": [],
+            "caret": [0, 0], "current": 0, "total": 100, "top": 0}) as editor
+
+    call GUI.frame(window) as drawn
+    call GUI.rect_of("editor") as box
+    bar = GUIInput.bar_for(GUI.state(), "editor", box)
+
+    claim (bar != absent
+            also bar.total == 100
+            also bar.shown == 10
+            also bar.last == 90) as the_editor_has_a_bar_from_what_its_program_says_there_is
+
+    x = bar.x + quotient(bar.w, 2)
+    call GUI.run(window) as first_event
+
+    call GUI.feed(window, {"type": "mouse_down", "x": x, "y": bar.y + quotient(bar.thumb, 2),
+            "button": 1}) as grab
+
+    call GUI.feed(window,
+            {"type": "mouse_move", "x": x, "y": bar.y + bar.h, "held": yes}) as to_the_end
+
+    seen = []
+    call GUI.pop() as event
+
+    during event != absent:
+        add event.type + ":" + to_phrase(event.value) to seen
+        call GUI.pop() as event
+
+    claim "scrollbar:90" among seen as dragging_to_the_end_says_the_last_row_that_fills_the_box
+
+    claim (lacking ("pointer" among cut_at(stitch(seen, ","), ":"))
+            also measure(cut_at(stitch(seen, ","), "pointer")) == 1
+    ) as and_the_press_on_the_bar_put_no_caret_anywhere
+
+    call GUI.feed(window, {"type": "mouse_up", "x": x, "y": bar.y + bar.h, "button": 1}) as let_go
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": x, "y": bar.y + bar.h - 3, "button": 1}) as page
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": x, "y": bar.y + bar.h - 3, "button": 1}) as page_up
+
+    paged = []
+    call GUI.pop() as paging
+
+    during paging != absent:
+        add paging.type + ":" + to_phrase(paging.value) to paged
+        call GUI.pop() as paging
+
+    claim ("scrollbar:9" among paged
+    ) as a_press_below_the_thumb_asks_for_a_page_less_one_row_from_the_first
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": box[0] + 80, "y": box[1] + 30, "button": 1}) as on_text
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": box[0] + 80, "y": box[1] + 30, "button": 1}) as on_text_up
+
+    clicks = []
+    call GUI.pop() as pointing
+
+    during pointing != absent:
+        add pointing.type to clicks
+        call GUI.pop() as pointing
+
+    claim "pointer" among clicks as a_press_on_the_text_is_a_pointer_event_as_before
+    call GUI.feed(window, {"type": "wheel", "x": 0, "y": 0, "delta": -120}) as turned
+    claim GUI.state().drag == absent as the_wheel_does_not_start_a_drag
+
+test "a code editor whose text is wider than it has a scroll bar along the bottom, taken the same way, and the bar at the side stops above it":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 600, "height": 400, "headless": yes}) as window
+    call GUI.column(window, {"id": "col", "expand": yes}) as col
+
+    call GUI.code(col, {"id": "editor", "accessible_name": "Editor", "rows": 10, "gutter": 3,
+            "lines": ["a", "b"], "numbers": ["1", "2"], "spans": [], "marks": [], "picks": [],
+            "caret": [0, 0], "current": 0, "total": 100, "top": 0, "wide": 300,
+            "left": 0}) as editor
+
+    call GUI.frame(window) as drawn
+    call GUI.rect_of("editor") as box
+    side = GUIInput.bar_for(GUI.state(), "editor", box)
+    along = GUIInput.hbar_for(GUI.state(), "editor", box)
+
+    claim (along != absent
+            also along.across
+            also along.total == 300
+            also along.shown == GUIPaint.code_columns(box[2], 3, 4)
+            also along.last == 300 - along.shown
+    ) as the_text_wider_than_the_editor_has_a_bar_along_the_bottom
+
+    claim (along.y + along.h <= box[1] + box[3]
+            also along.x >= box[0] + 3 * 12 + 8
+            also along.x + along.w < side.x
+    ) as which_is_inside_the_editor_right_of_the_numbers_and_ends_before_the_bar_at_the_side
+
+    claim (side.y + side.h <= along.y
+            also side.shown == GUIPaint.code_rows(box[3], 4, yes)
+            also GUIPaint.code_rows(box[3], 4, yes) < GUIPaint.code_rows(box[3], 4, no)
+    ) as and_the_bar_at_the_side_ends_above_it_and_the_rows_that_fit_are_fewer_by_its_room
+
+    claim (Scene.pixel(drawn, along.x + 5, along.y + 3) == GUIPaint.palette("light").shadow
+            also Scene.pixel(drawn, along.x + along.w - 5,
+                    along.y + 3) == GUIPaint.palette("light").face
+    ) as what_is_drawn_is_the_thumb_and_the_track_where_the_bar_says
+
+    thumb_x = along.x + quotient(along.thumb, 2)
+    on_y = along.y + quotient(along.h, 2)
+    call GUI.run(window) as first_event
+    call GUI.feed(window, {"type": "mouse_down", "x": thumb_x, "y": on_y, "button": 1}) as grab
+
+    claim (GUI.state().drag != absent
+            also GUI.state().pressed == absent) as pressing_the_thumb_takes_hold
+
+    call GUI.feed(window, {"type": "mouse_move", "x": along.x + along.w - 1, "y": on_y + 600,
+            "held": yes}) as to_the_end
+
+    seen = []
+    call GUI.pop() as event
+
+    during event != absent:
+        add event.type + ":" + to_phrase(event.value) to seen
+        call GUI.pop() as event
+
+    claim (("hscrollbar:" + to_phrase(along.last)) among seen
+    ) as dragging_along_the_bar_says_the_column_to_show_from_and_it_does_not_matter_how_far_down_the_pointer_is
+
+    call GUI.feed(window, {"type": "mouse_up", "x": thumb_x, "y": on_y, "button": 1}) as let_go
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": along.x + along.w - 4, "y": on_y, "button": 1}) as page
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": along.x + along.w - 4, "y": on_y, "button": 1}) as page_up
+
+    paged = []
+    call GUI.pop() as paging
+
+    during paging != absent:
+        add paging.type + ":" + to_phrase(paging.value) to paged
+        call GUI.pop() as paging
+
+    claim (("hscrollbar:" + to_phrase(along.shown - 1)) among paged
+    ) as a_press_beyond_the_thumb_moves_a_page_less_one_column
+
+    call GUI.set("editor", "wide", 20) as narrow
+    call GUI.frame(window) as narrow_drawn
+
+    claim (GUIInput.hbar_for(GUI.state(), "editor", GUI.rect_of("editor")) == absent
+            also GUIInput.bar_for(GUI.state(), "editor",
+                    GUI.rect_of("editor")).shown == GUIPaint.code_rows(GUI.rect_of("editor")[3], 4,
+                    no)
+    ) as with_nothing_wider_than_the_editor_there_is_no_bar_along_the_bottom_and_all_the_rows_come_back
+
+test "a menu_item with entries drops a menu down, lights the entry under the pointer, cannot choose a line or a disabled entry, and tells the program which entry was chosen":
+    call Bars.window() as window
+    call GUI.rect_of("m_file") as file_rect
+    call Bars.click(window, file_rect[0] + 5, file_rect[1] + 5) as opened
+
+    claim (GUI.state().open == "m_file"
+            also GUI.state().pick == -1) as pressing_a_menu_of_the_bar_opens_it_with_nothing_lit
+
+    call Bars.seen() as heard_1
+    claim heard_1 == ["open:m_file:absent"] as and_tells_the_program_it_opened
+    call GUI.frame(window) as shown
+    box = GUIPaint.menu_geometry(GUI.state(), "m_file")
+
+    claim (box[0] == file_rect[0]
+            also box[1] == file_rect[1] + file_rect[3]
+            also box[2] >= file_rect[2]) as it_hangs_from_the_bottom_left_of_its_item
+
+    claim (box[3] == 4 + 4 * (5 * 4 + 8) + 9
+    ) as and_is_as_tall_as_its_four_entries_and_its_line_with_two_pixels_above_and_below
+
+    call GUI.feed(window, {"type": "mouse_move", "x": box[0] + 20,
+            "y": Bars.entry_top("m_file", 1) + 3, "held": no}) as over_open
+
+    claim GUI.state().pick == 1 as the_entry_under_the_pointer_is_lit
+
+    call GUI.feed(window, {"type": "mouse_move", "x": box[0] + 20,
+            "y": Bars.entry_top("m_file", 2) + 3, "held": no}) as over_rule
+
+    claim GUI.state().pick == -1 as a_line_between_groups_is_not_lit
+
+    call GUI.feed(window, {"type": "mouse_move", "x": box[0] + 20,
+            "y": Bars.entry_top("m_file", 3) + 3, "held": no}) as over_disabled
+
+    claim GUI.state().pick == -1 as and_neither_is_an_entry_that_is_disabled
+    call Bars.click(window, box[0] + 20, Bars.entry_top("m_file", 3) + 3) as pressed_disabled
+    call Bars.seen() as heard_2
+
+    claim (GUI.state().open == "m_file"
+            also heard_2 == []) as pressing_a_disabled_entry_keeps_the_menu_open_and_says_nothing
+
+    call Bars.click(window, box[0] + 20, Bars.entry_top("m_file", 2) + 3) as pressed_rule
+    call Bars.seen() as heard_3
+    claim GUI.state().open == "m_file" also heard_3 == [] as and_so_does_pressing_a_line
+    call Bars.click(window, box[0] + 20, Bars.entry_top("m_file", 0) + 3) as chose_new
+    call Bars.seen() as heard_4
+
+    claim (GUI.state().open == absent
+            also GUI.state().pick == -1
+            also heard_4 == ["menu:m_file:new"]
+    ) as choosing_an_entry_closes_the_menu_and_sends_menu_with_its_id
+
+    call Bars.click(window, file_rect[0] + 5, file_rect[1] + 5) as again
+    call GUI.frame(window) as again_shown
+    call Bars.click(window, file_rect[0] + 5, file_rect[1] + 5) as pressed_the_item_again
+    claim GUI.state().open == absent as pressing_the_open_menus_own_item_closes_it
+    call Bars.seen() as cleared
+    call Bars.click(window, file_rect[0] + 5, file_rect[1] + 5) as third
+    call Bars.click(window, 550, 250) as outside
+    call Bars.seen() as heard_5
+
+    claim (GUI.state().open == absent
+            also heard_5 == ["open:m_file:absent"]
+    ) as pressing_outside_closes_it_and_does_nothing_else
+
+    call Bars.click(window, file_rect[0] + 5, file_rect[1] + 5) as fourth
+    call GUI.key(window, "Escape", no, no) as escape
+    claim GUI.state().open == absent as Escape_closes_it
+    call Bars.seen() as cleared_again
+    call GUI.rect_of("m_plain") as plain_rect
+    call Bars.click(window, plain_rect[0] + 5, plain_rect[1] + 5) as plain_press
+    call Bars.seen() as heard_6
+
+    claim (heard_6 == ["click:m_plain:absent"]
+            also GUI.state().open == absent) as a_menu_item_without_entries_is_clicked_as_before
+
+test "while a menu is open the pointer over another menu opens that one, and the keys move through the entries, switch menus, and choose":
+    call Bars.window() as window
+    call GUI.rect_of("m_file") as file_rect
+    call GUI.rect_of("m_edit") as edit_rect
+    call Bars.click(window, file_rect[0] + 5, file_rect[1] + 5) as opened
+    call Bars.seen() as cleared
+
+    call GUI.feed(window, {"type": "mouse_move", "x": edit_rect[0] + 5, "y": edit_rect[1] + 5,
+            "held": no}) as over_edit
+
+    call Bars.seen() as heard_7
+
+    claim (GUI.state().open == "m_edit"
+            also heard_7 == ["open:m_edit:absent"]
+    ) as the_pointer_over_another_menu_opens_it_in_place_of_the_first
+
+    call GUI.key(window, "Down", no, no) as down
+    claim GUI.state().pick == 0 as Down_lights_the_first_entry
+    call GUI.key(window, "Down", no, no) as down_again
+    call GUI.key(window, "Down", no, no) as wraps
+    claim GUI.state().pick == 0 as and_goes_round_at_the_end
+    call GUI.key(window, "Up", no, no) as up
+    claim GUI.state().pick == 1 as Up_goes_back
+    call GUI.key(window, "Left", no, no) as left
+    claim GUI.state().open == "m_file" also GUI.state().pick == -1 as Left_opens_the_menu_before_it
+    call GUI.key(window, "Right", no, no) as right
+    call GUI.key(window, "Right", no, no) as right_again
+    claim GUI.state().open == "m_file" as and_Right_wraps_past_the_menu_that_has_no_entries
+    call Bars.seen() as before_keys
+    call GUI.key(window, "Down", no, no) as first
+    call GUI.key(window, "Down", no, no) as second
+    call GUI.key(window, "Down", no, no) as skips_the_line_and_the_disabled_entry
+    claim GUI.state().pick == 4 as Down_skips_a_line_and_a_disabled_entry
+    call GUI.key(window, "Up", no, no) as back
+    claim GUI.state().pick == 1 as and_Up_skips_them_too
+    call GUI.key(window, "Enter", no, no) as chosen
+    call Bars.seen() as heard_8
+
+    claim (GUI.state().open == absent
+            also heard_8 == ["menu:m_file:open"]) as Enter_chooses_the_lit_entry
+
+    call GUI.key(window, "Down", no, no) as nothing_open
+    claim GUI.state().open == absent as the_keys_do_nothing_to_a_closed_menu
+    call GUI.focus("m_file") as focused
+    call GUI.key(window, "Enter", no, no) as opened_by_key
+    claim GUI.state().open == "m_file" as Enter_on_a_focused_menu_of_the_bar_opens_it
+    call GUI.key(window, "A", no, no) as typing
+    claim GUI.state().open == "m_file" as another_key_does_nothing_while_it_is_open
+
+test "a text field has a selection: Ctrl+A, Shift with the arrows, jumps by words, Backspace and Delete, and typing, pasting, copying, and cutting use it":
+    call Fields.window() as window
+    call GUI.focus("f") as focused
+    claim Fields.range("f") == [15, 15] as with_nothing_selected_the_range_is_the_caret_twice
+    call Fields.press(window, "A", yes, no) as all
+    claim Fields.range("f") == [0, 15] as Ctrl_A_selects_everything
+    call GUI.clipboard_set("kept") as kept
+    call Fields.press(window, "C", yes, no) as copied
+    call Fields.clipboard() as copied_text
+    claim copied_text == "hello world foo" as Ctrl_C_copies_the_selection
+    call GUI.type(window, "X") as typed
+
+    claim (Fields.value("f") == "X"
+            also Fields.range("f") == [1, 1]) as typing_takes_the_place_of_the_selection
+
+    call GUI.set("f", "value", "hello world foo") as again
+    call Fields.press(window, "Home", no, no) as home
+    call Fields.press(window, "Right", no, yes) as one
+    call Fields.press(window, "Right", no, yes) as two
+
+    claim (Fields.range("f") == [0, 2]
+    ) as Shift_with_Right_grows_the_selection_from_where_the_caret_was
+
+    call Fields.press(window, "X", yes, no) as cut
+    call Fields.clipboard() as cut_text
+
+    claim (Fields.value("f") == "llo world foo"
+            also cut_text == "he") as Ctrl_X_takes_only_the_selected_text
+
+    call Fields.press(window, "End", no, no) as end
+    call Fields.press(window, "Left", yes, no) as word_back
+    claim Fields.range("f")[0] == 10 as Ctrl_Left_goes_back_a_word
+    call Fields.press(window, "Backspace", yes, no) as erase_word
+    claim Fields.value("f") == "llo foo" as Ctrl_Backspace_deletes_the_word_before_the_caret
+    call Fields.press(window, "Home", no, no) as home_again
+    call Fields.press(window, "Delete", yes, no) as erase_word_after
+    claim Fields.value("f") == "foo" as Ctrl_Delete_deletes_the_word_after
+    call GUI.set("f", "value", "abc def") as third
+    call Fields.press(window, "Home", no, no) as home_third
+    call Fields.press(window, "Right", yes, yes) as select_word
+    claim Fields.range("f") == [0, 4] as Ctrl_Shift_Right_selects_a_word_and_the_spaces_after_it
+    call Fields.press(window, "Left", no, no) as collapse_left
+    claim Fields.range("f") == [0, 0] as Left_with_a_selection_goes_to_its_start
+    call Fields.press(window, "End", no, yes) as extend_to_end
+    call Fields.press(window, "Right", no, no) as collapse_right
+    claim Fields.range("f") == [7, 7] as and_Right_to_its_end
+    call Fields.press(window, "Home", no, yes) as shift_home
+    call Fields.press(window, "Backspace", no, no) as erase_selection
+    claim Fields.value("f") == "" as Backspace_with_a_selection_takes_it_away_and_nothing_else
+    call GUI.set("f", "value", "hello world foo") as fourth
+    call Fields.press(window, "A", yes, no) as all_again
+    call GUI.clipboard_set("pasted") as paste_text
+    call Fields.press(window, "V", yes, no) as pasted
+
+    claim (Fields.value("f") == "pasted"
+            also Fields.range("f") == [6, 6]) as Ctrl_V_takes_the_place_of_the_selection
+
+    call GUI.clipboard_set("untouched") as untouched
+    call Fields.press(window, "C", yes, no) as copy_nothing
+    call Fields.press(window, "X", yes, no) as cut_nothing
+    call Fields.clipboard() as after_nothing
+
+    claim (Fields.value("f") == "pasted"
+            also after_nothing == "untouched"
+    ) as with_nothing_selected_Ctrl_C_and_Ctrl_X_do_nothing_so_a_field_is_never_emptied_by_mistake
+
+test "a password field never gives its text to the clipboard, and a text area selects across its lines":
+    call Fields.window() as window
+    call GUI.focus("p") as in_the_password
+    call Fields.press(window, "A", yes, no) as all
+    call GUI.clipboard_set("kept") as kept
+    call Fields.press(window, "C", yes, no) as copy
+    call Fields.clipboard() as after_copy
+    claim after_copy == "kept" as Ctrl_C_in_a_password_field_copies_nothing
+    call Fields.press(window, "X", yes, no) as cut
+    call Fields.clipboard() as after_cut
+
+    claim (after_cut == "kept"
+            also Fields.value("p") == "") as and_Ctrl_X_removes_the_selection_without_copying_it
+
+    call GUI.focus("t") as in_the_notes
+    call GUI.assign("t", {"cursor": 6}) as caret
+    call Fields.press(window, "Down", no, yes) as down
+
+    claim (Fields.range("t") == [6, 14]
+    ) as Shift_with_Down_in_a_text_area_selects_to_the_same_column_of_the_next_row
+
+    call Fields.press(window, "Down", no, yes) as down_again
+    claim Fields.range("t") == [6, 23] as and_the_next_row_down_stops_at_the_end_of_a_shorter_one
+    call Fields.press(window, "Up", no, no) as up
+    claim Fields.range("t")[0] == Fields.range("t")[1] as Up_without_Shift_takes_the_selection_away
+    call Fields.press(window, "A", yes, no) as notes_all
+    call GUI.type(window, "z") as typed
+    claim Fields.value("t") == "z" as typing_replaces_what_is_selected_across_rows
+    call GUI.set("t", "value", "a\nb") as set_again
+    call Fields.press(window, "Home", yes, no) as top
+    call Fields.press(window, "End", yes, yes) as bottom
+    claim Fields.range("t") == [0, 3] as Ctrl_Home_and_Ctrl_Shift_End_go_to_the_ends_of_the_text
+
+test "the mouse selects text in a field: a press places the caret, a drag grows the selection, a double-click selects a word, and Shift with a press grows it":
+    call Fields.window() as window
+    y = GUI.rect_of("f")[1] + quotient(GUI.rect_of("f")[3], 2)
+    call Fields.mouse(window, Fields.x_of("f", 2), y, "mouse_move", 1, no) as moved
+    call Fields.mouse(window, Fields.x_of("f", 2), y, "mouse_down", 1, no) as pressed
+
+    claim (Fields.range("f") == [2, 2]
+            also GUI.state().focus == "f"
+    ) as a_press_puts_the_caret_under_the_pointer_and_the_field_has_the_focus
+
+    call Fields.mouse(window, Fields.x_of("f", 8), y, "mouse_move", 1, no) as dragged
+    claim Fields.range("f") == [2, 8] as dragging_grows_the_selection_to_where_the_pointer_is
+
+    call Fields.mouse(window, Fields.x_of("f", 8) + 700, y + 300, "mouse_move", 1,
+            no) as dragged_away
+
+    claim Fields.range("f") == [2, 15] as and_far_outside_the_field_it_goes_to_the_end_of_the_text
+    call Fields.mouse(window, Fields.x_of("f", 8), y, "mouse_up", 1, no) as released
+    call Fields.mouse(window, Fields.x_of("f", 7), y, "mouse_down", 2, no) as double
+    claim Fields.range("f") == [6, 11] as a_double_click_selects_the_word_under_the_pointer
+    call Fields.mouse(window, Fields.x_of("f", 7), y, "mouse_up", 1, no) as double_up
+    call Fields.mouse(window, Fields.x_of("f", 5), y, "mouse_down", 2, no) as on_the_space
+    claim Fields.range("f") == [5, 6] as on_a_space_it_selects_the_spaces
+    call Fields.mouse(window, Fields.x_of("f", 5), y, "mouse_up", 1, no) as space_up
+    call Fields.mouse(window, Fields.x_of("f", 1), y, "mouse_down", 1, no) as place
+    call Fields.mouse(window, Fields.x_of("f", 1), y, "mouse_up", 1, no) as place_up
+    call Fields.mouse(window, Fields.x_of("f", 12), y, "mouse_down", 1, yes) as shifted
+
+    claim (Fields.range("f") == [1, 12]
+    ) as Shift_with_a_press_grows_the_selection_from_where_the_caret_was
+
+    call Fields.mouse(window, Fields.x_of("f", 12), y, "mouse_up", 1, no) as shifted_up
+    call Fields.mouse(window, Fields.x_of("f", 0), y, "mouse_down", 1, no) as plain
+    claim Fields.range("f") == [0, 0] as and_a_plain_press_takes_the_selection_away
+    call Fields.mouse(window, Fields.x_of("f", 0), y, "mouse_up", 1, no) as plain_up
+    call GUI.rect_of("t") as notes
+
+    call Fields.mouse(window, Fields.x_of("t", 3), notes[1] + 4 + 20 + 5, "mouse_down", 1,
+            no) as in_the_second_row
+
+    call Fields.mouse(window, Fields.x_of("t", 5), notes[1] + 4 + 2 * 20 + 5, "mouse_move", 1,
+            no) as dragged_down
+
+    claim (Fields.range("t") == [11, 23]
+    ) as a_drag_in_a_text_area_selects_across_rows_to_the_end_of_a_shorter_one
+
+test "Escape in a field says cancel, and a program that gives a field a new value gives it no selection":
+    call Fields.window() as window
+    call GUI.focus("f") as focused
+    call Fields.press(window, "A", yes, no) as all
+    call Fields.heard() as cleared
+    call Fields.press(window, "Escape", no, no) as escape
+    call Fields.heard() as events
+
+    claim (Fields.names(events) == ["cancel:f"]
+            also events[0].value == "hello world foo"
+    ) as Escape_sends_cancel_with_the_text_and_leaves_the_selection
+
+    call GUI.set("f", "value", "new text") as set_by_the_program
+
+    claim (Fields.range("f") == [8, 8]
+    ) as setting_a_value_puts_the_caret_at_its_end_and_takes_the_selection_away
+
+    call Fields.press(window, "A", yes, no) as all_again
+    call GUI.assign("f", {"value": "assigned"}) as assigned
+    claim Fields.range("f") == [8, 8] as and_so_does_assign_with_a_value
+    call Fields.press(window, "A", yes, no) as all_third
+    call GUI.assign("f", {"cursor": 2}) as moved_only
+
+    claim (Fields.range("f") == [0, 2]
+    ) as assign_without_a_value_leaves_the_anchor_where_it_was_and_moves_the_caret
+
+    call GUI.type(window, "!") as typed
+    claim Fields.value("f") == "!signed" as and_typing_replaces_what_is_between_them
+
+test "a window that is resized tells the program, and only when its size changed":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 600, "height": 300, "headless": yes}) as window
+    call GUI.label(window, {"id": "hello", "text": "hello"}) as hello
+    call GUI.frame(window) as drawn
+    call Fields.heard() as cleared
+    call GUI.feed(window, {"type": "resize", "width": 800, "height": 500}) as grown
+    call Fields.heard() as events
+
+    claim (Fields.names(events) == ["resize:main"]
+            also events[0].value == [800, 500]
+    ) as a_new_size_is_the_event_resize_with_the_width_and_height
+
+    call GUI.frame(window) as drawn_again
+    call GUI.rect_of("main") as outer
+    claim outer == [0, 0, 800, 500] as and_the_widgets_are_laid_out_at_it
+    call GUI.feed(window, {"type": "resize", "width": 800, "height": 500}) as same
+    call Fields.heard() as nothing
+    claim nothing == [] as the_same_size_again_says_nothing
+    call GUI.feed(window, {"type": "resize", "width": 640}) as without_a_height
+    call Fields.heard() as ignored
+
+    claim (ignored == []
+            also GUI.get("main", "width") == 800) as a_resize_without_both_sizes_is_ignored
+
+test "a menu that would leave the bottom of the window is moved up, and one taller than the window starts at the top":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 600, "height": 200, "headless": yes}) as window
+    call GUI.menu(window, {"id": "bar"}) as bar
+    entries = []
+
+    walk number through counting(0, 12):
+        add {"id": "e" + to_phrase(number), "text": "Entry " + to_phrase(number)} to entries
+
+    call GUI.menu_item(bar, {"id": "tall", "text": "Tall", "entries": entries}) as tall
+
+    call GUI.menu_item(bar, {"id": "mid", "text": "Mid", "entries": [{"id": "a", "text": "A"},
+            {"id": "b", "text": "B"}, {"id": "c", "text": "C"}, {"id": "d", "text": "D"},
+            {"id": "e", "text": "E"}, {"id": "f", "text": "F"}]}) as mid
+
+    call GUI.menu_item(bar, {"id": "short", "text": "Short",
+            "entries": [{"id": "a", "text": "A"}, {"id": "b", "text": "B"}]}) as short
+
+    call GUI.label(window, {"id": "body", "text": "body"}) as body
+    call GUI.frame(window) as drawn
+    call Bars.click(window, GUI.rect_of("tall")[0] + 4, GUI.rect_of("tall")[1] + 4) as opened
+    box = GUIPaint.menu_geometry(GUI.state(), "tall")
+    claim box[1] == 0 also box[3] > 200 as a_menu_taller_than_the_window_starts_at_the_top
+    call Bars.click(window, GUI.rect_of("mid")[0] + 4, GUI.rect_of("mid")[1] + 4) as mid_open
+    box_mid = GUIPaint.menu_geometry(GUI.state(), "mid")
+
+    claim (box_mid[1] + box_mid[3] == 200
+            also box_mid[1] < GUI.rect_of("mid")[1] + GUI.rect_of("mid")[3]
+    ) as one_that_would_leave_the_bottom_is_moved_up_so_that_it_ends_at_the_bottom_of_the_window
+
+    call Bars.click(window, GUI.rect_of("short")[0] + 4, GUI.rect_of("short")[1] + 4) as short_open
+    box_short = GUIPaint.menu_geometry(GUI.state(), "short")
+
+    claim (box_short[1] == GUI.rect_of("short")[1] + GUI.rect_of("short")[3]
+            also box_short[1] + box_short[3] <= 200
+    ) as and_one_that_fits_hangs_from_its_item_as_before
+
+test "a strip of tabs can close its tabs: a press on a tab chooses it, a press on its close button says close_tab and chooses nothing":
+    call Strips.window(3, yes, ["a.bcc", "b.bcc *", "c.bcc"]) as window
+    call GUI.rect_of("strip") as box
+    props = GUI.record_of(GUI.widget("strip").props)
+    first_width = GUILayout.tab_width(props, GUI.record_of(GUI.widget("t0").props), 12)
+
+    claim (first_width == 5 * 12 + 24 + 3 * 12
+    ) as a_tab_is_its_words_24_pixels_of_padding_and_three_characters_for_the_close_button
+
+    plain = GUILayout.tab_width({}, GUI.record_of(GUI.widget("t0").props), 12)
+    claim plain == 5 * 12 + 24 as and_without_a_close_button_it_is_the_words_and_the_padding
+    call Fields.heard() as cleared
+    call Bars.click(window, box[0] + 10, box[1] + 10) as on_the_first
+    call Fields.heard() as chose
+
+    claim (GUI.get("strip", "selection") == 0
+            also Fields.names(chose) == ["select:strip"]
+            also chose[0].value == "t0") as a_press_on_a_tab_chooses_it_and_says_select_with_the_tab
+
+    claim (GUIInput.tab_spot(GUI.state(), "strip", box, box[0] + 10) == 0
+            also GUIInput.tab_spot(GUI.state(), "strip", box, box[0] + first_width - 5) == 1
+            also GUIInput.tab_spot(GUI.state(), "strip", box, box[0] + first_width + 5) == 2
+    ) as the_spot_is_twice_the_index_and_one_more_on_the_close_button
+
+    claim (GUIInput.tab_at(GUI.state(), "strip", box, box[0] + 10) == 0
+            also GUIInput.tab_at(GUI.state(), "strip", box, box[0] + first_width - 5) == 0
+            also GUIInput.tab_at(GUI.state(), "strip", box, box[0] + 590) == -1
+    ) as tab_at_is_the_index_whether_or_not_the_close_button_is_pressed_and_minus_one_past_the_tabs
+
+    call Bars.click(window, box[0] + first_width + 5, box[1] + 10) as chose_second
+    call Bars.click(window, box[0] + first_width - 5, box[1] + 10) as on_the_close_button
+    call Fields.heard() as closing
+
+    claim (Fields.names(closing) == ["select:strip", "close_tab:strip"]
+            also closing[1].value == 0
+            also GUI.get("strip", "selection") == 1
+    ) as the_close_button_says_close_tab_with_the_index_and_does_not_choose_the_tab
+
+    call Strips.window(3, no, []) as plain_window
+    call GUI.rect_of("strip") as plain_box
+    call Bars.click(plain_window, plain_box[0] + 5 * 12 + 24 - 5, plain_box[1] + 10) as on_the_edge
+    call Fields.heard() as unchanged
+
+    claim (GUI.get("strip", "selection") == 0
+            also Fields.names(unchanged) == ["select:strip"]
+    ) as a_strip_that_is_not_closable_has_no_close_button_so_that_press_chooses_the_first_tab
+
+test "when the tabs are wider than the strip it shows from the first one that keeps the chosen tab in view, and the mouse finds the tabs that are drawn":
+    names = []
+
+    walk number through counting(0, 20):
+        add "f" + to_phrase(number) + ".bcc" to names
+
+    call Strips.window(20, yes, names) as window
+    call GUI.rect_of("strip") as box
+    props = GUI.record_of(GUI.widget("strip").props)
+    item = GUI.widget("strip")
+    first = GUIPaint.tabs_first(item, props, box, 12, 19)
+    claim first > 0 also first < 19 as with_the_last_tab_chosen_the_strip_starts_after_the_first
+
+    claim (GUIPaint.tabs_first(item, props, box, 12, 0) == 0
+            also GUIPaint.tabs_first(item, props, box, 12, 1) == 0
+    ) as with_a_tab_near_the_start_chosen_it_shows_from_the_first
+
+    used = 0
+
+    walk number through counting(first, 20):
+        used = used + GUILayout.tab_width(props,
+                GUI.record_of(GUI.widget("t" + to_phrase(number)).props), 12)
+
+    claim used <= box[2] as the_tabs_from_the_first_to_the_chosen_fit_in_the_strip
+
+    claim (GUIPaint.tabs_first(item, props, box, 12, 19) == first
+            also GUIInput.tab_at(GUI.state(), "strip", box, box[0] + 5) == first
+    ) as and_the_mouse_agrees_with_what_is_drawn_the_leftmost_tab_is_the_first_shown
+
+    call Bars.click(window, box[0] + 5, box[1] + 10) as chose_the_first_shown
+    claim GUI.get("strip", "selection") == first as and_pressing_it_chooses_that_tab_and_not_tab_0
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 600, "height": 300, "headless": yes}) as empty_window
+    call GUI.tabs(empty_window, {"id": "none", "height": 33}) as no_tabs
+    call GUI.frame(empty_window) as empty_drawn
+
+    claim GUIPaint.tabs_first(GUI.widget("none"), GUI.record_of(GUI.widget("none").props),
+            GUI.rect_of("none"), 12, 0) == 0 as a_strip_with_no_tabs_starts_at_zero
+
+test "the right button tells the widget under it, and GUI.popup_menu opens a menu at that place, which is a menu like the others":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 600, "height": 300, "headless": yes}) as window
+    call GUI.menu(window, {"id": "bar"}) as bar
+
+    call GUI.menu_item(bar,
+            {"id": "m_file", "text": "File", "entries": [{"id": "new", "text": "New"}]}) as file
+
+    call GUI.menu_item(bar, {"id": "m_context", "text": "Context", "visible": no,
+            "entries": [{"id": "cut", "text": "Cut"}, {"id": "copy", "text": "Copy", "enabled": no},
+            {"separator": yes}, {"id": "paste", "text": "Paste"}]}) as context
+
+    call GUI.column(window, {"id": "col", "expand": yes}) as col
+
+    call GUI.code(col, {"id": "editor", "accessible_name": "Editor", "rows": 10, "gutter": 3,
+            "lines": ["a", "b"], "numbers": ["1", "2"], "spans": [], "marks": [], "picks": [],
+            "caret": [0, 0], "current": 0, "total": 2, "top": 0}) as editor
+
+    call GUI.input(col,
+            {"id": "field", "label": "Name", "value": "x", "accessible_name": "Name"}) as field
+
+    call GUI.frame(window) as drawn
+    call GUI.rect_of("editor") as box
+    call Fields.heard() as cleared
+
+    call GUI.feed(window, {"type": "mouse_down", "x": box[0] + 44 + 6 + 12 * 3 + 3,
+            "y": box[1] + 4 + 20 + 5, "button": 2}) as right_press
+
+    call Fields.heard() as in_the_editor
+
+    claim (Fields.names(in_the_editor) == ["context:editor"]
+            also in_the_editor[0].value.row == 1
+            also in_the_editor[0].value.column == 3
+            also in_the_editor[0].value.x == box[0] + 44 + 6 + 12 * 3 + 3
+    ) as in_a_code_editor_it_says_context_with_the_place_and_the_row_and_column_under_it
+
+    claim (GUI.state().focus != "editor"
+            also GUI.state().pressed == absent
+    ) as and_it_moves_nothing_not_even_the_focus_or_the_pressed_widget
+
+    call GUI.rect_of("field") as field_box
+
+    call GUI.feed(window, {"type": "mouse_down", "x": field_box[0] + 80, "y": field_box[1] + 8,
+            "button": 2}) as in_the_field
+
+    call Fields.heard() as in_the_field_events
+
+    claim (Fields.names(in_the_field_events) == ["context:field"]
+            also in_the_field_events[0].value.y == field_box[1] + 8
+    ) as in_another_widget_it_says_context_with_the_place
+
+    call GUI.popup_menu("m_context", 200, 150) as popped
+
+    claim (GUI.state().open == "m_context"
+            also GUI.state().menu_at == [200, 150]) as GUI_popup_menu_opens_the_menu_at_the_place
+
+    call GUI.frame(window) as menu_drawn
+    menu_box = GUIPaint.menu_geometry(GUI.state(), "m_context")
+    claim menu_box[0] == 200 also menu_box[1] == 150 as the_menu_hangs_from_that_place
+
+    call GUI.feed(window,
+            {"type": "mouse_move", "x": 210, "y": 150 + 2 + 5, "held": no}) as over_cut
+
+    claim GUI.state().pick == 0 as the_pointer_lights_the_entries_as_in_any_menu
+
+    call GUI.feed(window,
+            {"type": "mouse_move", "x": 210, "y": 150 + 2 + 28 + 5, "held": no}) as over_copy
+
+    claim GUI.state().pick == -1 as a_disabled_entry_is_not_lit
+    call GUI.key(window, "Right", no, no) as right
+
+    claim (GUI.state().open == "m_context"
+    ) as Left_and_Right_do_not_leave_a_context_menu_for_the_menus_of_the_bar
+
+    call GUI.feed(window, {"type": "mouse_down", "x": 210, "y": 150 + 2 + 5, "button": 1}) as chose
+    call Fields.heard() as chosen
+
+    claim (Fields.names(chosen) == ["menu:m_context"]
+            also chosen[0].value == "cut"
+            also GUI.state().open == absent
+            also GUI.state().menu_at == absent
+    ) as choosing_an_entry_sends_menu_and_closes_it_and_forgets_where_it_was
+
+    call GUI.popup_menu("m_context", 590, 290) as in_the_corner
+    call GUI.frame(window) as corner_drawn
+    corner = GUIPaint.menu_geometry(GUI.state(), "m_context")
+
+    claim (corner[0] + corner[2] <= 600
+            also corner[1] + corner[3] <= 300
+    ) as a_menu_opened_near_the_corner_is_moved_to_stay_in_the_window
+
+    call GUI.feed(window, {"type": "mouse_down", "x": 20, "y": 120, "button": 1}) as outside
+    claim GUI.state().open == absent also GUI.state().menu_at == absent as a_press_outside_closes_it
+    call GUI.open_menu("m_file") as in_the_bar
+
+    claim (GUI.state().open == "m_file"
+            also GUI.state().menu_at == absent) as GUI_open_menu_opens_it_where_its_item_hangs
+
+    call GUI.key(window, "Escape", no, no) as escape
+
+    attempt:
+        call GUI.popup_menu("editor", 1, 1) as not_a_menu
+        claim no as a_widget_with_no_entries_is_refused
+    on failure as why:
+        claim why == "GUIBadArgument" as a_widget_with_no_entries_is_refused
+
+    attempt:
+        call GUI.open_menu("field") as also_not_a_menu
+        claim no as and_so_for_open_menu
+    on failure as why_again:
+        claim why_again == "GUIBadArgument" as and_so_for_open_menu
+
+test "a splitter is dragged: it sends split with where the middle of the bar is, again when it is let go, and is put back by a double-click; the pointer is a size arrow over it":
+    call GUI.reset() as clean
+
+    call GUI.window({"id": "main", "width": 600, "height": 400, "headless": yes,
+            "padding": 0}) as window
+
+    call GUI.column(window, {"id": "col", "expand": yes, "padding": 0, "gap": 0}) as col
+    call GUI.row(col, {"id": "across", "expand": yes, "padding": 0, "gap": 0}) as across
+    call GUI.label(across, {"id": "left", "text": "L", "width": 100}) as left
+    call GUI.splitter(across, {"id": "bar_v", "width": 12}) as bar_v
+    call GUI.label(across, {"id": "right", "text": "R", "expand": yes}) as right
+    call GUI.splitter(col, {"id": "bar_h", "height": 9}) as bar_h
+    call GUI.label(col, {"id": "bottom", "text": "B", "height": 60}) as bottom
+    call GUI.frame(window) as drawn
+    call GUI.rect_of("bar_v") as vertical
+    call GUI.rect_of("bar_h") as horizontal
+
+    claim (vertical[0] == 100
+            also vertical[2] == 12
+            also vertical[3] == GUI.rect_of("across")[3]
+    ) as a_splitter_in_a_row_is_a_vertical_bar_as_tall_as_the_row
+
+    claim (horizontal[2] == 600
+            also horizontal[3] == 9) as and_in_a_column_a_horizontal_bar_as_wide_as_the_column
+
+    claim (GUILayout.measure(GUI.state(), "bar_v", 12, 20) == [12, 6]
+            also GUILayout.measure(GUI.state(), "bar_h", 12, 20) == [6, 9]
+    ) as its_natural_size_is_6_by_6_and_a_width_or_height_overrides_it
+
+    call GUI.feed(window, {"type": "mouse_move", "x": 105, "y": 100, "held": no}) as over
+    claim GUI.state().cursor == "ew" as over_a_vertical_bar_the_pointer_is_the_sideways_arrow
+    call GUI.feed(window, {"type": "mouse_move", "x": 300, "y": 100, "held": no}) as off
+    claim GUI.state().cursor == "arrow" as and_off_it_the_arrow
+
+    call GUI.feed(window,
+            {"type": "mouse_move", "x": 300, "y": horizontal[1] + 4, "held": no}) as over_horizontal
+
+    claim GUI.state().cursor == "ns" as over_a_horizontal_bar_the_up_and_down_arrow
+    call GUI.feed(window, {"type": "mouse_move", "x": 105, "y": 100, "held": no}) as back
+    call Fields.heard() as cleared
+    call GUI.feed(window, {"type": "mouse_down", "x": 105, "y": 100, "button": 1}) as taken
+
+    claim (GUI.state().drag != absent
+            also GUI.state().pressed == absent
+            also GUI.state().drag.split) as pressing_takes_it
+
+    call GUI.feed(window, {"type": "mouse_move", "x": 180, "y": 130, "held": yes}) as dragged
+    call GUI.feed(window, {"type": "mouse_move", "x": 5000, "y": -50, "held": yes}) as far
+    call GUI.feed(window, {"type": "mouse_up", "x": 5000, "y": -50, "button": 1}) as let_go
+    call Fields.heard() as moved
+
+    claim (Fields.names(moved) == ["split:bar_v", "split:bar_v", "split:bar_v"]
+    ) as it_says_split_as_it_moves_and_once_more_when_let_go
+
+    claim (moved[0].value.x == 181
+            also moved[0].value.done == no
+            also moved[1].value.x == 5001
+            also moved[1].value.done == no
+    ) as with_where_the_middle_of_the_bar_is_the_pointer_less_the_one_pixel_by_which_it_was_taken_off_the_middle_even_far_outside_the_window
+
+    claim (moved[2].value.done
+            also GUI.state().drag == absent) as the_last_says_done_and_the_drag_has_ended
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": 105, "y": 100, "button": 1, "clicks": 2}) as double
+
+    call Fields.heard() as reset
+
+    claim (Fields.names(reset) == ["split:bar_v"]
+            also reset[0].value == {"x": -1, "y": -1, "done": yes}
+            also GUI.state().drag == absent
+    ) as a_double_click_says_x_and_y_minus_one_and_done_and_takes_nothing
+
+    call GUI.frame(window) as drawn_again
+
+    call GUI.feed(window, {"type": "mouse_down", "x": 300, "y": horizontal[1] + 4,
+            "button": 1}) as take_horizontal
+
+    call GUI.feed(window, {"type": "mouse_move", "x": 300, "y": 250, "held": no}) as button_lost
+    claim GUI.state().drag == absent as a_drag_ends_when_the_window_says_the_button_is_up
+    call Fields.heard() as before_lost
+    call GUI.feed(window, {"type": "mouse_move", "x": 300, "y": 250, "held": no}) as nothing_more
+    call Fields.heard() as quiet
+    claim quiet == [] as and_then_nothing_is_said
+
+test "the wheel with Ctrl held is the program's, not the widget's: it says zoom from the window and scrolls nothing":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 600, "height": 300, "headless": yes}) as window
+    call GUI.column(window, {"id": "col", "expand": yes}) as col
+    items = []
+
+    walk number through counting(0, 60):
+        add "row " + to_phrase(number) to items
+
+    call GUI.listbox(col,
+            {"id": "long", "accessible_name": "Long list", "items": items, "rows": 8}) as long
+
+    call GUI.frame(window) as drawn
+    call GUI.rect_of("long") as box
+    call Fields.heard() as cleared
+
+    call GUI.feed(window, {"type": "wheel", "x": box[0] + 20, "y": box[1] + 20, "delta": -120,
+            "ctrl": yes}) as ctrl_wheel
+
+    call Fields.heard() as events
+
+    claim (Fields.names(events) == ["zoom:main"]
+            also events[0].value == -120
+    ) as Ctrl_with_the_wheel_says_zoom_with_the_delta_from_the_window
+
+    claim (GUILayout.number(GUI.record_of(GUI.widget("long").props), "scroll", 0) == 0
+    ) as and_the_list_under_the_pointer_did_not_scroll
+
+    call GUI.feed(window,
+            {"type": "wheel", "x": box[0] + 20, "y": box[1] + 20, "delta": -120}) as plain_wheel
+
+    call Fields.heard() as plain_events
+
+    claim (Fields.names(plain_events) == []
+            also GUILayout.number(GUI.record_of(GUI.widget("long").props), "scroll", 0) != 0
+    ) as a_wheel_without_Ctrl_scrolls_it_as_before

@@ -1,0 +1,990 @@
+## Purpose:
+##     Tests, written in BCC, for the toolkit's painting
+##     (runtime/library/gui/paint.bcc, draw.bcc, and font.bcc), run headless:
+##     individual pixels of a drawn window and the light and dark themes, how
+##     hover and pressed widgets look and that a picture is stable, the styles a
+##     program can ask for (a primary and a quiet button, a heading and a muted
+##     label, a status line with a tone and a detail, a separator that divides a
+##     toolbar), a modal dialog drawn and answered, the bitmap font, and
+##     pictures saved to files. The other parts of the toolkit are tested in the
+##     files beside this one (tests/gui_model.bcc for the model and its
+##     statements, tests/gui_layout.bcc for layout, and tests/gui_input.bcc for
+##     input), the real window path in tests/gui_messages.bcc and
+##     tests/programs/gui_window.bcc, and the example programs in
+##     tests/gui_examples.bcc.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\gui_paint.bcc
+##     build\gui-paint-tests.exe`;
+##     `bcc verify` does that for every tests\*.bcc file. It is a raw-mode file
+##     because the helpers it imports (tests/support/gui.bcc) read pixels with
+##     Memory.read32, and the mode of the first source decides the mode of
+##     everything merged with it (Pipeline.front). It draws with GUI.frame and
+##     reads pixels with Scene.pixel, and writes and deletes gui-test.bccpic in
+##     the current folder.
+##
+## Settings / parameters:
+##     Every test begins with GUI.reset() (directly or through Scene.form()), so
+##     the tests do not depend on each other. Colours checked are the light
+##     theme's: background 0xF0F0F0, button face 0xE1E1E1, field 0xFFFFFF,
+##     accent 0x2F6FDE; the dark theme's background is 0x202124.
+##
+## Edge cases:
+##     The expected pixel values are the theme's own colours, so a change to a
+##     theme on purpose changes them here. A picture is written all or nothing
+##     inside the storage root, with its folders made, and leaves no temporary
+##     file.
+##
+## Known limitations:
+##     A picture's pixels are checked at chosen points, not compared with a
+##     stored image; the whole-picture hash is checked only for stability. The
+##     recorded hashes of the example programs' first frames are
+##     tests/gui_examples.bcc's. Does not open a real window.
+##
+## Examples:
+##     bcc.exe test tests\gui_paint.bcc build\gui-paint-tests.exe
+
+raw mode
+needs "support/gui.bcc"
+
+test "dialogs on screen":
+    call Scene.form() as window
+    call GUI.frame(window) as before
+
+    call Runtime.record_assign(GUI.state(), "modal", {"title": "Confirm",
+            "message": "Delete the file?", "buttons": ["Yes", "No"], "answer": absent,
+            "key": absent}) as shown
+
+    call GUI.touch() as touched
+    call GUI.frame(window) as with_dialog
+    box = GUIPaint.modal_geometry(GUI.state(), 480, 400, 4).box
+
+    claim (Scene.pixel(with_dialog, box[0] + 3, box[1] + 3) == 3108830
+    ) as the_dialog_has_an_accent_title_bar
+
+    claim Scene.pixel(with_dialog, box[0] + 3, box[1] + 40) == 15790320 as and_a_page_coloured_body
+    buttons = GUIPaint.modal_geometry(GUI.state(), 480, 400, 4).buttons
+
+    claim (measure(buttons) == 2
+            also buttons[0][0] == "No"
+            also buttons[1][0] == "Yes") as the_buttons_are_laid_out_right_to_left
+
+    declining = buttons[0]
+
+    call GUI.feed(window, {"type": "mouse_down", "x": declining[1] + 5, "y": declining[2] + 5,
+            "button": 1}) as click_no
+
+    claim GUI.state().modal.answer == "No" as clicking_a_dialog_button_answers
+    call GUI.feed(window, {"type": "mouse_down", "x": 2, "y": 2, "button": 1}) as click_behind
+
+    claim (GUI.state().pressed == absent
+            also GUI.state().focus == absent
+    ) as while_a_dialog_shows_the_window_behind_takes_no_clicks
+
+    call GUI.feed(window, {"type": "key", "name": "Escape", "ctrl": no, "shift": no}) as escape
+    claim GUI.state().modal.key == "Escape" as keys_go_to_the_dialog
+    call Runtime.record_assign(GUI.state(), "modal", absent) as hidden
+
+test "rendering: pixels":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 320, "height": 200, "headless": yes}) as window
+    call GUI.column(window, {"id": "col"}) as col
+    call GUI.button(col, {"id": "ok", "text": "OK", "fill": "none"}) as ok
+    call GUI.checkbox(col, {"id": "agree", "text": "Agree", "value": yes}) as agree
+    call GUI.checkbox(col, {"id": "no", "text": "No", "value": no}) as no
+    call GUI.input(col, {"id": "name", "value": "Hi"}) as name
+
+    call GUI.progress(col,
+            {"id": "bar", "minimum": 0, "maximum": 100, "value": 50, "width": 200}) as bar
+
+    call GUI.frame(window) as ctx
+    claim Scene.pixel(ctx, 300, 190) == 15790320 as the_window_is_filled_with_the_page_colour
+    call GUI.rect_of("ok") as rok
+    claim Scene.pixel(ctx, rok[0] + 3, rok[1] + 14) == 14803425 as a_button_has_the_face_colour
+    claim Scene.pixel(ctx, rok[0], rok[1]) == 16777215 as a_raised_button_has_a_light_top_left_edge
+
+    claim (Scene.pixel(ctx, rok[0] + rok[2] - 1, rok[1] + rok[3] - 1) == 8421504
+    ) as and_a_dark_bottom_right_edge
+
+    call GUI.rect_of("agree") as ragree
+    box_top = ragree[1] + quotient(ragree[3] - 20, 2)
+
+    claim (Scene.pixel(ctx, ragree[0] + 2 + 10, box_top + 10) != 16777215
+    ) as a_ticked_check_box_has_a_mark_inside
+
+    call GUI.rect_of("no") as rno
+    box_top_no = rno[1] + quotient(rno[3] - 20, 2)
+
+    claim (Scene.pixel(ctx, rno[0] + 2 + 3, box_top_no + 3) == 16777215
+    ) as an_unticked_check_box_is_empty
+
+    claim Scene.pixel(ctx, rno[0] + 2, box_top_no) == 8421504 as with_a_grey_border
+    call GUI.rect_of("name") as rname
+
+    claim (Scene.pixel(ctx, rname[0] + rname[2] - 10, rname[1] + 10) == 16777215
+    ) as a_text_field_is_white
+
+    call GUI.rect_of("bar") as rbar
+
+    claim (Scene.pixel(ctx, rbar[0] + 10, rbar[1] + 5) == 3108830
+    ) as the_filled_part_of_a_progress_bar_is_the_accent
+
+    claim Scene.pixel(ctx, rbar[0] + rbar[2] - 10, rbar[1] + 5) == 16777215 as and_the_rest_is_white
+    call GUI.focus("name") as focused
+    call GUI.frame(window) as with_focus
+
+    claim (Scene.pixel(with_focus, rname[0], rname[1] + 10) == 3108830
+    ) as a_focused_field_has_an_accent_border
+
+    call GUI.set("bar", "value", 100) as full
+    call GUI.frame(window) as full_frame
+
+    claim (Scene.pixel(full_frame, rbar[0] + rbar[2] - 10, rbar[1] + 5) == 3108830
+    ) as a_full_bar_is_all_accent
+
+    call GUI.theme("dark") as dark
+    call GUI.frame(window) as dark_frame
+    claim Scene.pixel(dark_frame, 300, 190) == 2105636 as the_dark_theme_changes_the_page_colour
+
+    claim (Scene.pixel(dark_frame, rname[0] + rname[2] - 10, rname[1] + 10) == 2829616
+    ) as and_the_field_colour
+
+test "the modern look draws flat buttons in its own colours, and the text size changes the size of everything":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 480, "height": 240, "headless": yes}) as window
+    call GUI.column(window, {"id": "col"}) as col
+    call GUI.toolbar(col, {"id": "bar"}) as bar
+    call GUI.button(bar, {"id": "plain", "text": "Plain"}) as plain
+    call GUI.button(bar, {"id": "go", "text": "Go", "style": "primary"}) as go
+    call GUI.frame(window) as classic
+    call GUI.rect_of("plain") as classic_rect
+
+    claim (Scene.pixel(classic, 470, 230) == 15790320
+            also Scene.pixel(classic, classic_rect[0], classic_rect[1]) == 16777215
+    ) as the_classic_look_is_what_it_always_was
+
+    call GUI.look("modern") as styled
+    call GUI.frame(window) as modern
+    call GUI.rect_of("plain") as rplain
+    call GUI.rect_of("go") as rgo
+    claim Scene.pixel(modern, 470, 230) == 15987699 as the_modern_page_colour
+
+    claim (Scene.pixel(modern, rplain[0] + 3, rplain[1] + 3) == 16777215
+            also Scene.pixel(modern, rplain[0], rplain[1]) == 13421772
+    ) as a_modern_button_is_white_with_a_thin_grey_edge_and_no_bevel
+
+    claim (Scene.pixel(modern, rgo[0] + 3, rgo[1] + 3) == 26560
+            also Scene.pixel(modern, rgo[0], rgo[1]) == 26560
+    ) as a_modern_primary_button_is_all_accent
+
+    call GUI.theme("dark") as night
+    call GUI.frame(window) as modern_dark
+    claim Scene.pixel(modern_dark, 470, 230) == 2434342 as the_modern_dark_page_colour
+    call GUI.theme("light") as day
+    call GUI.look("classic") as back
+    call GUI.frame(window) as again
+    claim Scene.pixel(again, 470, 230) == 15790320 as the_classic_look_comes_back
+    call GUI.rect_of("plain") as at_two
+    call GUI.scale(2) as smaller
+    call GUI.frame(window) as small_frame
+    call GUI.rect_of("plain") as at_one
+
+    claim (GUI.state().scale == 2
+            also at_one[3] < at_two[3]
+            also at_one[2] < at_two[2]) as at_scale_two_a_button_is_smaller_than_at_the_default_four
+
+    call GUI.scale(6) as larger
+    call GUI.frame(window) as large_frame
+    call GUI.rect_of("plain") as at_three
+
+    claim (at_three[3] > at_two[3]
+            also Memory.read(large_frame + 56) == 6
+    ) as at_scale_six_it_is_larger_and_the_picture_is_made_at_that_size
+
+    call GUI.scale(8) as largest
+    call GUI.frame(window) as largest_frame
+    call GUI.rect_of("plain") as at_four
+
+    claim (GUI.state().scale == 8
+            also at_four[3] > at_three[3]
+            also Memory.read(largest_frame + 56) == 8
+    ) as scale_eight_is_the_largest_and_larger_still
+
+    call GUI.scale(3) as one_and_a_half
+    call GUI.frame(window) as half_frame
+    call GUI.rect_of("plain") as at_half
+
+    claim (at_half[3] > at_one[3]
+            also at_half[3] < at_two[3]
+            also Memory.read(half_frame + 56) == 3
+    ) as and_scale_three_one_and_a_half_font_pixels_is_between_two_and_four
+
+    attempt:
+        call GUI.scale(1) as too_small
+        claim no as scale_one_is_refused
+    on failure as why:
+        claim why == "GUIBadArgument" as a_scale_below_two_is_refused
+
+    attempt:
+        call GUI.scale(9) as too_large
+        claim no as scale_nine_is_refused
+    on failure as refused:
+        claim refused == "GUIBadArgument" as and_so_is_one_above_eight
+
+test "rendering: a primary button, headings, a status line with a tone and a detail, and a separator in a toolbar":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 480, "height": 240, "headless": yes}) as window
+    call GUI.column(window, {"id": "col"}) as col
+    call GUI.toolbar(col, {"id": "bar"}) as bar
+    call GUI.button(bar, {"id": "plain", "text": "Plain"}) as plain
+    call GUI.separator(bar, {"id": "gap"}) as gap
+    call GUI.button(bar, {"id": "go", "text": "Go", "style": "primary"}) as go
+    call GUI.button(bar, {"id": "calm", "text": "Calm", "style": "quiet"}) as calm
+    call GUI.button(bar, {"id": "off", "text": "Off", "style": "primary", "enabled": no}) as off
+    call GUI.label(col, {"id": "head", "text": "HEADING", "style": "heading"}) as head
+    call GUI.status(col, {"id": "line", "text": "Ready", "detail": "Ln 1", "tone": "good"}) as line
+    call GUI.frame(window) as ctx
+    call GUI.rect_of("go") as rgo
+
+    claim (Scene.pixel(ctx, rgo[0] + 3, rgo[1] + 3) == 3108830
+    ) as a_primary_button_is_filled_with_the_accent
+
+    claim Scene.pixel(ctx, rgo[0], rgo[1]) == 8421504 as with_a_dark_outline_and_no_bevel
+    call GUI.rect_of("calm") as rcalm
+
+    claim (Scene.pixel(ctx, rcalm[0] + 3, rcalm[1] + 3) == 14803425
+            also Scene.pixel(ctx, rcalm[0], rcalm[1]) == 14803425
+    ) as a_quiet_button_is_flat_and_shows_the_toolbar_under_it
+
+    call GUI.rect_of("off") as roff
+
+    claim (Scene.pixel(ctx, roff[0] + 3, roff[1] + 3) == 14803425
+    ) as a_disabled_primary_button_is_an_ordinary_one
+
+    call GUI.rect_of("plain") as rplain
+    claim Scene.pixel(ctx, rplain[0] + 3, rplain[1] + 3) == 14803425 as a_plain_button_is_unchanged
+    call GUI.rect_of("gap") as rgap
+
+    claim Scene.pixel(ctx, rgap[0] + quotient(rgap[2], 2), rgap[1] + quotient(rgap[3],
+            2)) == 8421504 as a_separator_in_a_toolbar_is_a_line_from_top_to_bottom
+
+    claim Scene.pixel(ctx, rgap[0] + quotient(rgap[2], 2) + 2,
+            rgap[1] + quotient(rgap[3], 2)) == 14803425 as only_one_pixel_wide
+
+    call GUI.rect_of("head") as rhead
+
+    claim (Scene.pixel(ctx, rhead[0] + 4, rhead[1] + rhead[3] - 2) == 8421504
+    ) as a_heading_has_a_rule_under_it
+
+    call GUI.rect_of("line") as rline
+
+    claim (Scene.pixel(ctx, rline[0] + 1, rline[1] + 5) == 2132544
+    ) as a_good_status_line_has_a_green_marker
+
+    call GUI.assign("line", {"tone": "bad"}) as bad
+    call GUI.frame(window) as bad_frame
+    claim Scene.pixel(bad_frame, rline[0] + 1, rline[1] + 5) == 13115430 as a_bad_one_red
+    call GUI.assign("line", {"tone": ""}) as plain_line
+    call GUI.frame(window) as plain_frame
+
+    claim (Scene.pixel(plain_frame, rline[0] + 1, rline[1] + 5) == 14803425
+    ) as and_one_with_no_tone_none
+
+    claim (GUIPaint.tone_colour("busy", GUIPaint.palette("light")) == 13921024
+            also GUIPaint.tone_colour("nonesuch", GUIPaint.palette("light")) == -1
+    ) as the_tones_and_an_unknown_one
+
+test "rendering: hover, pressed, and stability":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 320, "height": 200, "headless": yes}) as window
+    call GUI.button(window, {"id": "ok", "text": "OK", "fill": "none"}) as ok
+    call GUI.rect_of("ok") as rect
+    centre_x = rect[0] + 6
+    centre_y = rect[1] + 14
+    call GUI.frame(window) as rest
+    resting = Scene.pixel(rest, centre_x, centre_y)
+    call GUI.feed(window, {"type": "mouse_move", "x": rect[0] + 10, "y": rect[1] + 10}) as over
+    call GUI.frame(window) as hovered
+
+    claim (resting == 14803425
+            also Scene.pixel(hovered, centre_x, centre_y) == 15329769) as hovering_lightens_a_button
+
+    call GUI.feed(window,
+            {"type": "mouse_down", "x": rect[0] + 10, "y": rect[1] + 10, "button": 1}) as down
+
+    call GUI.frame(window) as pressed
+    claim Scene.pixel(pressed, centre_x, centre_y) == 13158600 as pressing_darkens_it
+    claim Scene.pixel(pressed, rect[0], rect[1]) == 8421504 as and_the_bevel_is_inverted
+
+    call GUI.feed(window,
+            {"type": "mouse_up", "x": rect[0] + 10, "y": rect[1] + 10, "button": 1}) as up
+
+    call GUI.frame_hash(window) as first_hash
+    call GUI.frame_hash(window) as second_hash
+
+    claim (first_hash == second_hash
+            also measure(first_hash) == 64) as drawing_twice_gives_the_same_picture
+
+    call GUI.set("ok", "text", "Changed") as changed
+    call GUI.frame_hash(window) as third_hash
+    claim third_hash != first_hash as changing_a_widget_changes_the_picture
+    call GUI.set("ok", "text", "OK") as restored
+    call GUI.feed(window, {"type": "mouse_move", "x": 1, "y": 1}) as away
+    call GUIInput.set_focus(GUI.state(), absent) as unfocused
+    call GUI.frame_hash(window) as fourth_hash
+    call GUI.reset() as again
+    call GUI.window({"id": "main", "width": 320, "height": 200, "headless": yes}) as other
+    call GUI.button(other, {"id": "ok", "text": "OK", "fill": "none"}) as other_ok
+    call GUI.frame_hash(other) as rebuilt_hash
+    claim fourth_hash == rebuilt_hash as the_same_interface_built_again_has_the_same_picture_hash
+
+test "at one and a half the font's pixels are alternately two and one wide, and a shape of font pixels fills the same box as at the whole sizes":
+    call GUIDraw.context(40, 30, 3) as ctx
+    call GUIDraw.rect(ctx, 0, 0, 40, 30, 16777215) as white
+    call GUIDraw.text(ctx, 2, 2, "I", 0) as width
+    claim width == 9 as a_character_is_nine_pixels_wide_at_scale_three
+
+    claim (Scene.pixel(ctx, 3, 2) == 16777215
+            also Scene.pixel(ctx, 4, 2) == 0
+            also Scene.pixel(ctx, 7, 2) == 0
+            also Scene.pixel(ctx, 8, 2) == 16777215
+    ) as the_top_bar_of_the_I_is_font_pixels_one_to_three_which_are_pixels_four_to_seven_of_the_picture
+
+    claim (Scene.pixel(ctx, 5, 4) == 0
+            also Scene.pixel(ctx, 6, 4) == 0
+            also Scene.pixel(ctx, 5, 10) == 0
+            also Scene.pixel(ctx, 4, 4) == 16777215
+            also Scene.pixel(ctx, 7, 4) == 16777215
+    ) as the_stem_is_the_third_font_pixel_across_two_picture_pixels_wide_and_runs_from_under_the_bar_to_above_the_foot
+
+    claim (Scene.pixel(ctx, 4, 11) == 0
+            also Scene.pixel(ctx, 7, 11) == 0
+            also Scene.pixel(ctx, 4, 12) == 0
+            also Scene.pixel(ctx, 3, 11) == 16777215
+            also Scene.pixel(ctx, 8, 11) == 16777215
+            also Scene.pixel(ctx, 5, 13) == 16777215
+    ) as and_the_foot_is_a_bar_of_two_rows_like_the_top
+
+    call GUIDraw.context(40, 30, 3) as letter_c
+    call GUIDraw.rect(letter_c, 0, 0, 40, 30, 16777215) as c_white
+    call GUIDraw.text(letter_c, 2, 2, "c", 0) as c_width
+    call GUIDraw.context(40, 30, 3) as letter_o
+    call GUIDraw.rect(letter_o, 0, 0, 40, 30, 16777215) as o_white
+    call GUIDraw.text(letter_o, 2, 2, "o", 0) as o_width
+
+    claim (Scene.pixel(letter_c, 8, 7) == 0
+            also Scene.pixel(letter_c, 8, 10) == 0
+    ) as the_corners_of_a_c_are_one_row_each_at_one_and_a_half
+
+    claim (Scene.pixel(letter_c, 8, 8) == 16777215
+            also Scene.pixel(letter_c, 8, 9) == 16777215
+    ) as and_between_them_the_opening_is_two_rows_so_it_can_be_seen
+
+    claim (Scene.pixel(letter_o, 8, 8) == 0
+            also Scene.pixel(letter_o, 8, 9) == 0
+    ) as where_an_o_has_its_side_so_a_c_is_not_an_o_at_one_and_a_half
+
+    call GUIDraw.context(40, 30, 2) as plain
+    call GUIDraw.rect(plain, 0, 0, 40, 30, 16777215) as plain_white
+    call GUIDraw.text(plain, 2, 2, "I", 0) as plain_width
+
+    claim (plain_width == 6
+            also Scene.pixel(plain, 2 + 1, 2) == 0
+            also Scene.pixel(plain, 2 + 3, 2) == 0
+            also Scene.pixel(plain, 2 + 4, 2) == 16777215
+    ) as at_scale_two_it_is_six_pixels_and_one_for_one
+
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 320, "height": 200, "headless": yes}) as window
+    call GUI.column(window, {"id": "col"}) as col
+
+    call GUI.radio(col, {"id": "round", "text": "Round", "option": "a", "value": "a",
+            "accessible_name": "Round"}) as round_one
+
+    call GUI.checkbox(col,
+            {"id": "ticked", "text": "Ticked", "value": yes, "accessible_name": "Ticked"}) as ticked
+
+    walk size through [2, 3, 4, 5, 6, 8]:
+        call GUI.scale(size) as sized
+        call GUI.frame(window) as picture
+        call GUI.rect_of("round") as round_rect
+        call GUI.rect_of("ticked") as ticked_rect
+
+        claim (GUIDraw.half(10, size) == 5 * size
+        ) as a_shape_of_ten_font_pixels_is_five_times_the_scale_pixels_wide
+
+        claim (round_rect[3] >= 5 * size
+                also ticked_rect[3] >= 5 * size) as and_the_box_it_is_drawn_in_is_that_wide_and_tall
+
+test "a program that prepares for the display's scaling is told its DPI: a headless run says 96, or what BCC_GUI_DPI says, and never anything unreasonable":
+    call Runtime.env("BCC_GUI") as old_mode
+    call Runtime.env("BCC_GUI_DPI") as old_dpi
+    call Runtime.set_env("BCC_GUI", "headless") as headless
+    call Runtime.set_env("BCC_GUI_DPI", "") as none
+    call GUI.reset() as clean
+    claim GUI.dpi() == 96 as before_it_is_asked_the_dpi_is_96
+    call GUI.prepare() as plain
+    claim plain == 96 also GUI.dpi() == 96 as with_nothing_set_it_is_96
+    call GUI.screen() as screen
+    claim screen == [0, 0] as and_a_headless_run_does_not_know_the_screen
+    call Runtime.set_env("BCC_GUI_DPI", "192") as two_hundred_percent
+    call GUI.prepare() as twice
+    claim twice == 192 also GUI.dpi() == 192 as BCC_GUI_DPI_is_the_DPI_of_a_headless_run
+    call Runtime.set_env("BCC_GUI_DPI", "144") as one_fifty
+    call GUI.prepare() as told_1
+    claim told_1 == 144 as and_it_is_read_each_time
+    call Runtime.set_env("BCC_GUI_DPI", "abc") as nonsense
+    call GUI.prepare() as told_2
+    claim told_2 == 96 as text_that_is_not_a_number_is_96
+    call Runtime.set_env("BCC_GUI_DPI", "12") as small
+    call GUI.prepare() as told_3
+    claim told_3 == 48 as a_DPI_below_48_is_48
+    call Runtime.set_env("BCC_GUI_DPI", "5000") as large
+    call GUI.prepare() as told_4
+    claim told_4 == 960 as and_one_above_960_is_960
+    call Runtime.set_env("BCC_GUI_DPI", "9999999999") as absurd
+    call GUI.prepare() as told_5
+    claim told_5 == 96 as and_a_number_too_long_to_mean_it_is_96
+    call Runtime.set_env("BCC_GUI_DPI", old_dpi) as dpi_back
+    call Runtime.set_env("BCC_GUI", old_mode) as mode_back
+    call GUI.reset() as clean_again
+
+test "the rows of a list are a line of text, and 4 pixels more in the modern look, for the painter, the mouse, and the natural size":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 400, "height": 300, "headless": yes}) as window
+
+    call GUI.listbox(window, {"id": "pets", "accessible_name": "Pets",
+            "items": ["cat", "dog", "fish", "owl"], "rows": 4}) as pets
+
+    call GUI.frame(window) as classic_frame
+    call GUI.rect_of("pets") as classic_box
+
+    claim (GUILayout.row_height(GUI.state(), 20) == 20
+            also classic_box[3] == 4 * 20 + 8) as in_the_classic_look_a_row_is_a_line
+
+    call GUI.feed(window, {"type": "mouse_down", "x": classic_box[0] + 20,
+            "y": classic_box[1] + 2 + 20 + 5, "button": 1}) as classic_press
+
+    call GUI.feed(window, {"type": "mouse_up", "x": classic_box[0] + 20,
+            "y": classic_box[1] + 2 + 20 + 5, "button": 1}) as classic_up
+
+    claim GUI.get("pets", "selection") == 1 as and_the_second_row_is_20_pixels_down
+    call GUI.look("modern") as styled
+    call GUI.frame(window) as modern_frame
+    call GUI.rect_of("pets") as modern_box
+
+    claim (GUILayout.row_height(GUI.state(), 20) == 24
+            also modern_box[3] == 4 * 24 + 8
+    ) as in_the_modern_look_a_row_is_4_pixels_taller_and_so_is_the_natural_height_of_the_list
+
+    call GUI.feed(window, {"type": "mouse_down", "x": modern_box[0] + 20,
+            "y": modern_box[1] + 2 + 24 + 5, "button": 1}) as modern_press
+
+    call GUI.feed(window, {"type": "mouse_up", "x": modern_box[0] + 20,
+            "y": modern_box[1] + 2 + 24 + 5, "button": 1}) as modern_up
+
+    claim GUI.get("pets", "selection") == 1 as and_the_mouse_finds_the_second_row_24_pixels_down
+
+    call GUI.feed(window, {"type": "mouse_down", "x": modern_box[0] + 20,
+            "y": modern_box[1] + 2 + 2 * 24 + 5, "button": 1}) as third_press
+
+    call GUI.feed(window, {"type": "mouse_up", "x": modern_box[0] + 20,
+            "y": modern_box[1] + 2 + 2 * 24 + 5, "button": 1}) as third_up
+
+    claim GUI.get("pets", "selection") == 2 as and_the_third_48_down
+    call GUI.frame(window) as drawn
+    modern = GUIPaint.palette_for(GUI.state())
+
+    claim (Scene.pixel(drawn, modern_box[0] + 10, modern_box[1] + 2 + 2 * 24 + 2) == modern.accent
+            also Scene.pixel(drawn, modern_box[0] + 10,
+                    modern_box[1] + 2 + 3 * 24 - 2) == modern.accent
+            also Scene.pixel(drawn, modern_box[0] + 10,
+                    modern_box[1] + 2 + 3 * 24 + 2) != modern.accent
+    ) as the_chosen_row_is_painted_24_pixels_tall
+
+test "a menu is drawn over the window: the page, a shadow, the lit entry in the accent colour, the shortcuts at the right, a tick on a checked entry, a line for a rule, and disabled words in their own colour":
+    call Bars.window() as window
+    call GUI.rect_of("m_file") as file_rect
+    call Bars.click(window, file_rect[0] + 5, file_rect[1] + 5) as opened
+
+    call GUI.feed(window, {"type": "mouse_move", "x": file_rect[0] + 20,
+            "y": Bars.entry_top("m_file", 0) + 3, "held": no}) as lit_new
+
+    call GUI.frame(window) as picture
+    box = GUIPaint.menu_geometry(GUI.state(), "m_file")
+    pal = GUIPaint.palette("light")
+
+    claim (Scene.pixel(picture, box[0] + 4, Bars.entry_top("m_file", 0) + 2) == pal.accent
+    ) as the_lit_entry_is_in_the_accent_colour
+
+    claim (Scene.pixel(picture, box[0] + 4, Bars.entry_top("m_file", 1) + 2) == pal.field
+    ) as and_the_others_on_the_page
+
+    claim (Scene.pixel(picture, box[0], box[1] + 20) == pal.border
+            also Scene.pixel(picture, box[0] + box[2] + 1, box[1] + 20) != pal.field
+    ) as the_page_has_an_edge_and_a_shadow_beyond_it
+
+    claim (Scene.pixel(picture, box[0] + 20, Bars.entry_top("m_file", 2) + 4) == pal.border
+    ) as a_rule_is_a_line_across_the_menu
+
+    claim (box[2] >= 3 * 12 + GUIDraw.text_width("Dark theme", 4) + 2 * 12
+    ) as the_menu_is_wide_enough_for_its_longest_words
+
+    claim box[2] >= 3 * 12 + GUIDraw.text_width("Dark theme",
+            4) + 2 * 12 + 3 * 12 + GUIDraw.text_width("Ctrl+N",
+            4) as and_for_the_longest_shortcut_beside_them
+
+    claim (GUIPaint.menu_checked({"id": "x", "checked": yes})
+            also lacking GUIPaint.menu_checked({"id": "x"})
+            also lacking GUIPaint.menu_checked("x")) as only_an_entry_that_says_checked_is_ticked
+
+    claim (GUIPaint.menu_rule({"separator": yes})
+            also lacking GUIPaint.menu_rule({"id": "x"})
+            also lacking GUIPaint.menu_rule("x")) as only_an_entry_that_says_separator_is_a_line
+
+    claim (GUIPaint.menu_enabled({"id": "x"})
+            also GUIPaint.menu_enabled("x")
+            also lacking GUIPaint.menu_enabled({"id": "x", "enabled": no})
+    ) as an_entry_is_enabled_unless_it_says_it_is_not
+
+    claim (GUIPaint.menu_id({"id": "new", "text": "New"}) == "new"
+            also GUIPaint.menu_id("Plain words") == "Plain words"
+            also GUIPaint.menu_item_text({"text": "T"}) == "T"
+            also GUIPaint.menu_hint_text({"text": "T"}) == ""
+    ) as an_entry_is_known_by_its_id_or_by_its_words
+
+    claim (GUIPaint.menu_entry_height({"separator": yes}, 4) == 9
+            also GUIPaint.menu_entry_height({"id": "x"}, 4) == 28
+            also GUIPaint.menu_entry_height("x", 2) == 18
+    ) as a_line_is_9_pixels_and_an_entry_a_line_of_text_and_8
+
+test "text is drawn without allocating, skips what the clip rectangle would cut away, and a row of code is drawn once in the colours of its tokens":
+    call GUIDraw.context(220, 24, 4) as ctx
+
+    claim (GUIDraw.next_code(Memory.address("A"), 0, 1) == 65 * 8 + 1
+            also GUIDraw.next_code(Memory.address("b"), 0, 1) == 98 * 8 + 1
+    ) as a_character_is_its_code_times_8_plus_the_bytes_it_takes_in_one_number
+
+    claim Math.bit_and(GUIDraw.next_code(Memory.address("\n"), 0, 1), 7) == 1 as one_byte_for_ASCII
+    colors = [0, 255, 65280, 16711680]
+    line = "give 12 # note"
+    call GUIDraw.rect(ctx, 0, 0, 220, 24, 16777215) as white
+
+    call GUIPaint.code_row(ctx, 4, 4, line, 0, 20, [[0, 4, 1], [5, 7, 2], [8, 14, 3]], colors,
+            0) as one_pass
+
+    call GUIDraw.context(220, 24, 4) as reference
+    call GUIDraw.rect(reference, 0, 0, 220, 24, 16777215) as white_two
+    call GUIDraw.text(reference, 4, 4, line, 0) as plain
+    call GUIDraw.text(reference, 4, 4, "give", 255) as first_token
+    call GUIDraw.text(reference, 4 + 5 * 12, 4, "12", 65280) as second_token
+    call GUIDraw.text(reference, 4 + 8 * 12, 4, "# note", 16711680) as third_token
+
+    claim (GUIDraw.checksum(ctx) == GUIDraw.checksum(reference)
+    ) as one_pass_is_the_picture_of_the_line_with_each_token_drawn_over_it
+
+    call GUIDraw.rect(ctx, 0, 0, 220, 24, 16777215) as white_again
+
+    call GUIPaint.code_row(ctx, 4, 4, line, 5, 6, [[0, 4, 1], [5, 7, 2], [8, 14, 3]], colors,
+            0) as scrolled
+
+    call GUIDraw.rect(reference, 0, 0, 220, 24, 16777215) as white_three
+    call GUIDraw.text(reference, 4, 4, "12 # n", 0) as scrolled_plain
+    call GUIDraw.text(reference, 4, 4, "12", 65280) as scrolled_first
+    call GUIDraw.text(reference, 4 + 3 * 12, 4, "# n", 16711680) as scrolled_second
+
+    claim (GUIDraw.checksum(ctx) == GUIDraw.checksum(reference)
+    ) as scrolled_by_5_columns_and_cut_at_6_it_is_the_same_as_that_part_of_the_line
+
+    claim (GUIPaint.spans_ordered([])
+            also GUIPaint.spans_ordered([[0, 4, 1], [4, 7, 2], [9, 9, 3]])
+    ) as tokens_in_order_that_touch_or_leave_gaps_can_be_drawn_in_one_pass
+
+    claim (lacking GUIPaint.spans_ordered([[0, 6, 1], [4, 7, 2]])
+            also lacking GUIPaint.spans_ordered([[5, 7, 1], [0, 2, 2]])
+            also lacking GUIPaint.spans_ordered([[3, 2, 1]])
+    ) as overlapping_unordered_or_backwards_tokens_are_not
+
+    call GUIDraw.rect(ctx, 0, 0, 220, 24, 16777215) as white_four
+
+    # the tokens and the long line are made once, before the measured loop: a
+    # literal is built again every time it is reached, and building one is not
+    # drawing
+    tokens = [[0, 4, 1], [5, 7, 2], [8, 14, 3]]
+    long_line = "give 12 # a note of some length"
+    before = Memory.read(Memory.heap() + 16)
+
+    rounds 100:
+        call GUIDraw.text(ctx, 4, 4, long_line, 0) as drawn
+        call GUIPaint.code_row(ctx, 4, 4, line, 0, 20, tokens, colors, 0) as coloured
+
+    spent = quotient(Memory.read(Memory.heap() + 16) - before, 100)
+
+    claim (spent < 256
+    ) as drawing_a_line_of_text_and_a_row_of_code_allocates_next_to_nothing_where_it_took_a_Series_for_every_character
+
+    call GUIDraw.rect(ctx, 0, 0, 220, 24, 16777215) as white_five
+    call GUIDraw.text(ctx, 4, 40, "below the picture", 0) as below
+    call GUIDraw.text(ctx, 400, 4, "right of the picture", 0) as beyond
+    call GUIDraw.text(ctx, -400, 4, "left of the picture", 0) as before_it
+    call GUIDraw.text(ctx, 400, 4, "abc", 0) as far_width
+    call GUIDraw.text(ctx, 4, 4, "  ", 0) as spaces_width
+
+    claim (far_width == 36
+            also spaces_width == 24) as a_line_that_is_cut_away_still_says_how_wide_it_would_be
+
+    call GUIDraw.context(220, 24, 4) as blank
+    call GUIDraw.rect(blank, 0, 0, 220, 24, 16777215) as blank_white
+    claim GUIDraw.checksum(ctx) == GUIDraw.checksum(blank) as and_draws_nothing_where_nothing_shows
+    call GUIDraw.rect(ctx, 0, 0, 220, 24, 16777215) as white_six
+    call GUIDraw.text(ctx, 4, 4, "I   I", 0) as stems_and_spaces
+    call GUIDraw.context(220, 24, 4) as per_row
+    call GUIDraw.rect(per_row, 0, 0, 220, 24, 16777215) as per_row_white
+    call GUIDraw.glyph(per_row, 4, 4, 73, 0) as first_I
+    call GUIDraw.glyph(per_row, 4 + 4 * 12, 4, 73, 0) as second_I
+
+    claim (GUIDraw.checksum(ctx) == GUIDraw.checksum(per_row)
+    ) as spaces_draw_nothing_and_a_stem_of_equal_rows_is_one_rectangle_with_the_same_pixels
+
+test "the selection of a field is drawn behind its text, only while it has the focus, and a code editor draws the marks it is given behind the selection":
+    call Fields.window() as window
+    call GUI.focus("f") as focused
+    call Fields.press(window, "Home", no, no) as home
+    call Fields.press(window, "Right", no, yes) as one
+    call Fields.press(window, "Right", no, yes) as two
+    call Fields.press(window, "Right", no, yes) as three
+    call Fields.press(window, "Right", no, yes) as four
+    call Fields.press(window, "Right", no, yes) as five
+    call GUI.frame(window) as picture
+    box = GUI.rect_of("f")
+    pal = GUIPaint.palette_for(GUI.state())
+    tint = GUIPaint.mix(pal.field, pal.accent, 2, 5)
+    left = Fields.x_of("f", 0) - 3
+
+    claim (Scene.pixel(picture, left + 6, box[1] + 4) == tint
+            also Scene.pixel(picture, left + 5 * 12 - 2, box[1] + 4) == tint
+    ) as the_selected_characters_are_on_a_tint_of_the_accent_colour
+
+    claim (Scene.pixel(picture, left + 5 * 12 + 6, box[1] + 4) == pal.field
+    ) as and_the_rest_of_the_field_is_not
+
+    call GUI.focus("p") as elsewhere
+    call GUI.frame(window) as unfocused
+
+    claim (Scene.pixel(unfocused, left + 6, box[1] + 4) == pal.field
+    ) as a_field_without_the_focus_shows_no_selection
+
+    call GUI.reset() as clean_editor
+    call GUI.window({"id": "main", "width": 600, "height": 300, "headless": yes}) as editor_window
+    call GUI.column(editor_window, {"id": "col", "expand": yes}) as col
+
+    call GUI.code(col, {"id": "editor", "accessible_name": "Editor", "rows": 10, "gutter": 3,
+            "lines": ["job start():", "    give 1"], "numbers": ["1", "2"], "spans": [],
+            "marks": [], "picks": [], "caret": [0, 0], "current": 0, "total": 2, "top": 0,
+            "hits": [[0, 4, 9, 1], [1, 4, 8, 2], [5, 0, 1, 1], [0, 2, 1, 1],
+            [-1, 0, 3, 1]]}) as code
+
+    call GUI.frame(editor_window) as code_picture
+    area = GUI.rect_of("editor")
+    marks = GUIPaint.palette_for(GUI.state())
+    text_x = area[0] + 44 + 6
+    found_colour = GUIPaint.mix(marks.field, marks.busy, 1, 3)
+    bracket_colour = GUIPaint.mix(marks.field, marks.accent, 1, 3)
+
+    claim (Scene.pixel(code_picture, text_x + 4 * 12 + 2, area[1] + 4 + 19) == found_colour
+            also Scene.pixel(code_picture, text_x + 8 * 12 + 2, area[1] + 4 + 19) == found_colour
+    ) as a_hit_of_kind_1_a_place_a_search_found_is_drawn_behind_the_text_where_the_glyphs_do_not_reach
+
+    claim (Scene.pixel(code_picture, text_x + 9 * 12 + 2, area[1] + 4 + 19) != found_colour
+    ) as and_ends_where_it_ends
+
+    claim (Scene.pixel(code_picture, text_x + 4 * 12 + 2, area[1] + 4 + 20 + 19) == bracket_colour
+    ) as a_hit_of_kind_2_a_bracket_is_in_the_accent_colour
+
+    claim (Scene.pixel(code_picture, text_x + 2 * 12 + 2, area[1] + 4 + 19) != found_colour
+    ) as a_hit_that_ends_before_it_starts_a_row_that_is_not_shown_and_a_row_before_the_first_are_not_drawn
+
+test "the strip of tabs draws the tabs from the first shown with a close button, and a splitter takes the accent colour and thickens under the pointer":
+    names = []
+
+    walk number through counting(0, 20):
+        add "f" + to_phrase(number) + ".bcc" to names
+
+    call Strips.window(20, yes, names) as window
+    box = GUI.rect_of("strip")
+    props = GUI.record_of(GUI.widget("strip").props)
+    first = GUIPaint.tabs_first(GUI.widget("strip"), props, box, 12, 19)
+    pal = GUIPaint.palette_for(GUI.state())
+    call GUI.frame(window) as picture
+    chosen_left = box[0]
+
+    walk number through counting(first, 19):
+        chosen_left = chosen_left + GUILayout.tab_width(props,
+                GUI.record_of(GUI.widget("t" + to_phrase(number)).props), 12)
+
+    claim (Scene.pixel(picture, chosen_left + 6, box[1] + 1) == pal.accent
+    ) as the_chosen_tab_is_where_the_widths_from_the_first_shown_put_it_with_the_accent_colour_on_top
+
+    claim (Scene.pixel(picture, box[0] + 6, box[1] + 1) != pal.accent
+    ) as and_the_first_shown_is_not_the_chosen_one
+
+    call GUI.reset() as clean
+
+    call GUI.window({"id": "main", "width": 400, "height": 300, "headless": yes,
+            "padding": 0}) as splitter_window
+
+    call GUI.row(splitter_window, {"id": "r", "expand": yes, "padding": 0, "gap": 0}) as r
+    call GUI.label(r, {"id": "a", "text": "A", "width": 100}) as a
+    call GUI.splitter(r, {"id": "s", "width": 13}) as s
+    call GUI.label(r, {"id": "b", "text": "B", "expand": yes}) as b
+    call GUI.frame(splitter_window) as at_rest
+    bar = GUI.rect_of("s")
+    colours = GUIPaint.palette_for(GUI.state())
+
+    claim (Scene.pixel(at_rest, bar[0] + 6, bar[1] + 50) == colours.border
+            also Scene.pixel(at_rest, bar[0] + 4, bar[1] + 50) != colours.border
+    ) as at_rest_a_splitter_is_a_line_of_one_pixel_in_the_middle
+
+    call GUI.feed(splitter_window,
+            {"type": "mouse_move", "x": bar[0] + 3, "y": 50, "held": no}) as hovered
+
+    call GUI.frame(splitter_window) as hot
+
+    claim (Scene.pixel(hot, bar[0] + 6, bar[1] + 50) == colours.accent
+            also Scene.pixel(hot, bar[0] + 5, bar[1] + 50) == colours.accent
+            also Scene.pixel(hot, bar[0] + 7, bar[1] + 50) == colours.accent
+            also Scene.pixel(hot, bar[0] + 3, bar[1] + 50) != colours.accent
+    ) as under_the_pointer_it_is_three_pixels_in_the_accent_colour
+
+test "a clip rectangle is one number that clip_set puts back, and nested clips restore each other":
+    call GUIDraw.context(60, 20, 2) as ctx
+    packed = GUIDraw.clip_box(3, 4, 50, 18)
+    call GUIDraw.clip_set(ctx, packed) as set
+
+    claim (GUIDraw.clip_get(ctx) == packed
+            also Memory.read(ctx + 24) == 3
+            also Memory.read(ctx + 32) == 4
+            also Memory.read(ctx + 40) == 50
+            also Memory.read(ctx + 48) == 18
+    ) as clip_set_puts_the_four_edges_where_the_drawing_reads_them_and_clip_get_gives_the_same_number_back
+
+    call GUIDraw.clip_to(ctx, 10, 5, 20, 8) as outer
+
+    claim (outer == packed
+            also Memory.read(ctx + 24) == 10
+            also Memory.read(ctx + 32) == 5
+            also Memory.read(ctx + 40) == 30
+            also Memory.read(ctx + 48) == 13
+    ) as clip_to_narrows_to_the_overlap_and_gives_the_clip_it_replaced
+
+    call GUIDraw.clip_to(ctx, 0, 0, 12, 100) as inner
+
+    claim (Memory.read(ctx + 24) == 10
+            also Memory.read(ctx + 40) == 12
+            also Memory.read(ctx + 48) == 13) as a_second_one_narrows_it_again
+
+    call GUIDraw.clip_set(ctx, inner) as back_one
+    claim Memory.read(ctx + 40) == 30 as and_restoring_it_goes_back_one
+    call GUIDraw.clip_set(ctx, outer) as back_two
+    claim GUIDraw.clip_get(ctx) == packed as and_the_other_goes_back_to_the_start
+
+    claim (GUIDraw.clip_box(-5, -5, 99999, 99999) == GUIDraw.clip_box(0, 0, 32767, 32767)
+            also GUIDraw.clip_box(0, 0, 0, 0) == 0) as edges_are_kept_inside_0_to_32767
+
+    call GUIDraw.clip_to(ctx, 100, 100, 5, 5) as away
+    call GUIDraw.rect(ctx, 0, 0, 60, 20, 255) as nowhere
+    claim Scene.pixel(ctx, 20, 10) != 255 as a_clip_that_has_no_overlap_draws_nothing
+    call GUIDraw.clip_set(ctx, packed) as restored
+    call GUIDraw.clip_to(ctx, -50, -50, 20, 20) as left_of_the_picture
+    call GUIDraw.rect(ctx, 0, 0, 60, 20, 255) as also_nowhere
+
+    claim (Scene.pixel(ctx, 5, 5) != 255
+            also Scene.pixel(ctx, 0, 0) != 255
+    ) as and_neither_does_one_that_ends_before_the_picture_starts
+
+test "a code editor with a ruler draws a faint line after that column, behind the text, and none when it has no ruler or the column is not shown":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 700, "height": 300, "headless": yes}) as window
+    call GUI.column(window, {"id": "col", "expand": yes}) as col
+
+    call GUI.code(col, {"id": "editor", "accessible_name": "Editor", "rows": 6, "gutter": 3,
+            "lines": ["abc", "def"], "numbers": ["1", "2"], "spans": [], "marks": [], "picks": [],
+            "caret": [-1, 0], "current": -1, "total": 2, "top": 0, "ruler": 20}) as editor
+
+    call GUI.frame(window) as with_ruler
+    area = GUI.rect_of("editor")
+    pal = GUIPaint.palette_for(GUI.state())
+    text_x = area[0] + 3 * 12 + 8 + 6
+    line = GUIPaint.mix(pal.field, pal.border, 1, 2)
+
+    claim (Scene.pixel(with_ruler, text_x + 20 * 12, area[1] + 60) == line
+            also Scene.pixel(with_ruler, text_x + 20 * 12, area[1] + 2) == line
+    ) as the_ruler_is_a_one_pixel_line_after_the_column_from_the_top_of_the_editor_to_its_bottom
+
+    claim (Scene.pixel(with_ruler, text_x + 20 * 12 - 1, area[1] + 60) == pal.field
+            also Scene.pixel(with_ruler, text_x + 20 * 12 + 1, area[1] + 60) == pal.field
+    ) as and_the_pixels_beside_it_are_the_editors_own
+
+    call GUI.set("editor", "ruler", 0) as none
+    call GUI.frame(window) as without
+
+    claim (Scene.pixel(without, text_x + 20 * 12, area[1] + 60) == pal.field
+    ) as with_no_ruler_there_is_no_line
+
+    call GUI.set("editor", "ruler", 9999) as far_away
+    call GUI.frame(window) as unseen
+
+    claim (Scene.pixel(unseen, text_x + 20 * 12, area[1] + 60) == pal.field
+    ) as and_a_ruler_beyond_the_columns_shown_draws_nothing
+
+    call GUI.assign("editor", {"ruler": 20, "left": 5}) as scrolled
+    call GUI.frame(window) as scrolled_picture
+
+    claim (Scene.pixel(scrolled_picture, text_x + 15 * 12, area[1] + 60) == line
+            also Scene.pixel(scrolled_picture, text_x + 20 * 12, area[1] + 60) == pal.field
+    ) as when_the_text_is_scrolled_along_the_ruler_moves_with_the_columns
+
+    call GUI.set("editor", "left", 25) as past_it
+    call GUI.frame(window) as past_picture
+
+    claim (Scene.pixel(past_picture, text_x, area[1] + 60) == pal.field
+    ) as and_when_the_ruler_has_been_scrolled_past_it_is_not_drawn
+
+test "the bitmap font":
+    claim (GUIFont.row(65, 0) == 14
+            also GUIFont.row(65, 3) == 31
+            also GUIFont.row(65, 7) == 0) as the_letter_A
+
+    claim GUIFont.row(73, 0) == 14 also GUIFont.row(73, 3) == 4 as the_letter_I
+    claim GUIFont.row(32, 0) == 0 also GUIFont.row(32, 4) == 0 as the_space_is_empty
+    claim GUIFont.row(46, 6) == 6 also GUIFont.row(46, 0) == 0 as the_full_stop
+
+    claim (GUIFont.row(0, 0) == 31
+            also GUIFont.row(0, 7) == 0
+            also GUIFont.row(200, 3) == 17) as unknown_characters_are_a_box
+
+    claim GUIFont.row(126, 2) == 13 also GUIFont.row(48, 3) == 21 as tilde_and_zero
+
+    walk code through counting(32, 127):
+        glyph = GUIFont.row(code, 0) + GUIFont.row(code, 1) + GUIFont.row(code,
+                2) + GUIFont.row(code, 3) + GUIFont.row(code, 4) + GUIFont.row(code,
+                5) + GUIFont.row(code, 6)
+
+        provided code != 32:
+            claim glyph > 0 as every_printable_character_has_pixels
+
+    call GUIDraw.context(60, 20, 2) as ctx
+    call GUIDraw.rect(ctx, 0, 0, 60, 20, 16777215) as white
+    call GUIDraw.text(ctx, 2, 2, "IA", 0) as width
+
+    claim (width == 12
+            also GUIDraw.text_width("IA", 2) == 12
+            also GUIDraw.text_width("IA", 4) == 24
+    ) as text_widths_are_six_pixels_a_character_at_one_pixel_for_each_font_pixel
+
+    claim (GUIDraw.text_width("IA", 3) == 18
+            also GUIDraw.text_width("IA", 5) == 30
+            also GUIDraw.text_width("IA", 8) == 48
+    ) as and_nine_and_fifteen_at_one_and_a_half_and_two_and_a_half
+
+    claim (GUIDraw.thick(2) == 1
+            also GUIDraw.thick(3) == 2
+            also GUIDraw.thick(4) == 2
+            also GUIDraw.thick(5) == 3
+            also GUIDraw.thick(8) == 4) as a_caret_is_as_thick_as_a_font_pixel_rounded_up
+
+    claim (GUIDraw.half(5, 3) == 8
+            also GUIDraw.half(5, 4) == 10
+            also GUIDraw.half(0, 7) == 0
+            also GUIDraw.half(8, 3) == 12
+            also GUIDraw.half(1, 3) == 2
+    ) as the_edge_of_a_shape_is_rounded_to_the_nearest_and_up_at_a_half
+
+    claim (GUIDraw.half(1, 3) == GUIDraw.thick(3)
+            also GUIDraw.half(1, 5) == GUIDraw.thick(5)
+            also GUIDraw.half(1, 7) == GUIDraw.thick(7)
+    ) as so_a_font_pixel_and_a_caret_are_the_same_width
+
+    claim (GUIDraw.half(3, 2) == 3
+            also GUIDraw.half(7, 4) == 14
+            also GUIDraw.half(5, 6) == 15
+            also GUIDraw.half(9, 8) == 36
+    ) as and_at_the_whole_sizes_it_is_exactly_the_count_times_half_the_scale_as_before
+
+    claim (Scene.pixel(ctx, 2 + 2, 2) == 0
+            also Scene.pixel(ctx, 2 + 0, 2) == 16777215
+    ) as the_top_of_the_I_is_drawn_where_the_font_says
+
+    claim (Scene.pixel(ctx, 2 + 6 + 0, 2 + 3) == 0
+            also Scene.pixel(ctx, 2 + 6 + 4, 2 + 3) == 0
+            also Scene.pixel(ctx, 2 + 6 + 2, 2 + 3) == 0) as the_bar_of_the_A_spans_the_cell
+
+    claim (GUIDraw.characters("caf" + Runtime.char_text(195) + Runtime.char_text(169)) == 4
+    ) as a_multi_byte_character_counts_once
+
+    call GUIDraw.rect(ctx, -5, -5, 10, 10, 255) as partly_outside
+
+    claim (Scene.pixel(ctx, 0, 0) == 255
+            also Scene.pixel(ctx, 4, 4) == 255
+            also Scene.pixel(ctx, 5, 5) != 255) as a_rectangle_is_clipped_to_the_buffer
+
+    call GUIDraw.rect(ctx, 100, 100, 5, 5, 255) as far_away
+    call GUIDraw.rect(ctx, 10, 10, 0, 5, 255) as empty
+    call GUIDraw.rect(ctx, 10, 10, -3, 5, 255) as negative_result
+    claim Scene.pixel(ctx, 10, 10) != 255 as empty_and_negative_rectangles_draw_nothing
+    call GUIDraw.clip_to(ctx, 20, 5, 10, 10) as old
+    call GUIDraw.rect(ctx, 0, 0, 60, 20, 65280) as clipped
+
+    claim (Scene.pixel(ctx, 19, 10) != 65280
+            also Scene.pixel(ctx, 20, 10) == 65280
+            also Scene.pixel(ctx, 29, 10) == 65280
+            also Scene.pixel(ctx, 30, 10) != 65280) as drawing_is_clipped_to_the_clip_rectangle
+
+    call GUIDraw.clip_set(ctx, old) as restored
+    call GUIDraw.rect(ctx, 40, 15, 5, 3, 16711680) as after
+    claim Scene.pixel(ctx, 40, 15) == 16711680 as restoring_the_clip_allows_drawing_again
+
+test "pictures saved to files":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 320, "height": 200, "headless": yes}) as window
+    call GUI.label(window, {"id": "hello", "text": "Hello"}) as hello
+    call GUI.save_frame(window, "gui-test.bccpic") as saved
+    claim saved == 1 as saving_succeeds
+    found = Runtime.read_file("gui-test.bccpic")
+    claim found != -1 as the_file_exists
+    content = Memory.text(found)
+    claim begins_with(content, "picture 320 200\n") as it_is_a_bcc_picture_with_the_right_size
+    claim Runtime.byte_length(content) == 16 + 320 * 200 * 3 as of_exactly_the_right_length
+    first_pixel = Memory.read_byte(Memory.address(content) + 8 + 16)
+    claim first_pixel == 240 as and_its_first_pixel_is_the_page_colour
+    call Runtime.remove_tree("gui-test.bccpic") as removed
+
+test "a picture is written inside the storage root, with its folders, all or nothing, and no temporary file is left":
+    call GUI.reset() as clean
+
+    # 320 by 200 is the smallest a window is drawn (GUI.window_size), so the
+    # picture is that size
+    call GUI.window({"id": "main", "width": 320, "height": 200, "headless": yes}) as window
+    call Runtime.remove_tree("build/gui-frame") as cleared
+    call GUI.save_frame(window, "build/gui-frame/deep/x.bccpic") as saved
+    claim saved == 1 as a_picture_in_a_folder_that_was_not_there_is_written
+    found = Runtime.read_file("build/gui-frame/deep/x.bccpic")
+
+    claim (found != -1
+            also Runtime.byte_length(Memory.text(found)) == 16 + 320 * 200 * 3
+    ) as with_its_whole_size
+
+    claim (Runtime.attributes("build/gui-frame/deep/x.bccpic.bcc-tmp") < 0
+    ) as and_no_temporary_file_beside_it
+
+    call GUI.save_frame(window, "build/gui-frame/deep/x.bccpic") as again
+    claim again == 1 as and_the_same_path_can_be_written_again
+
+    claim (Runtime.path_problem("C:/x.bccpic") != ""
+            also Runtime.path_problem("/x.bccpic") != ""
+            also Runtime.path_problem("../x.bccpic") != ""
+            also Runtime.path_problem("a/nul.bccpic") != ""
+            also Runtime.path_problem("a.bccpic:stream") != ""
+    ) as the_paths_the_picture_may_not_go_to_are_the_ones_deposit_refuses
+
+    call Runtime.remove_tree("build/gui-frame") as tidy

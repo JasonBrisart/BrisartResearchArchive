@@ -1,0 +1,78 @@
+# The forms that make a BCC program read as it is said: counting, filtering,
+# waiting for a condition, running a block unless a condition holds, chained
+# comparisons, digit separators, exchanging two variables, adding to a variable,
+# a statement that is done only when a condition holds, and the comparisons and
+# the arithmetic said in words.
+#
+# Compile with: seed\bcc.exe examples\syntax.bcc build\syntax.exe
+#
+# It prints what each form does, so the output can be read beside the source.
+
+job start():
+    # walk from a number to a number: both ends are walked
+    total = 0
+
+    walk number from 1 to 5:
+        total += number
+
+    show "1 to 5 adds up to " + to_phrase(total)
+
+    # and down, from the larger to the smaller
+    countdown = ""
+
+    walk number from 3 down to 1:
+        countdown = countdown + to_phrase(number) + " "
+
+    show "countdown " + countdown + "go"
+
+    # walk only the values a condition holds for
+    evens = []
+
+    walk number from 1 to 10 where is_even(number):
+        add number to evens
+
+    show evens
+
+    # run a block until a condition holds
+    size = 1
+
+    awaiting size >= 100:
+        size = size * 3
+
+    show "grew to " + to_phrase(size)
+
+    # a chain of comparisons, and a number written for the eye
+    budget = 2_500
+
+    provided 1_000 <= budget < 10_000:
+        show "the budget " + to_phrase(budget) + " is in range"
+
+    # put two variables in each other's place
+    low = 9
+    high = 4
+
+    provided low > high:
+        exchange low against high
+
+    show to_phrase(low) + " then " + to_phrase(high)
+
+    # run a block unless a condition holds
+    barring size < 50:
+        show "the size " + to_phrase(size) + " is not below 50"
+
+    # add to a variable or take from it, by one or by an amount, and here only
+    # when a condition holds
+    increase total
+    decrease total 2
+    increase total 10 provided size > 50
+    show "total " + to_phrase(total)
+
+    # the comparisons and the arithmetic can be said in words: below is <, above
+    # is >, at most is <=, at least is >=, equals is ==, differs from is !=,
+    # plus is +, minus is -, times is *, divided by is /, and remainder after
+    # dividing by is %. A word is read only straight after a value
+    provided total at least 10 also total below 100:
+        show to_phrase(total) + " is at least 10 and below 100"
+
+    show "twice the total is " + to_phrase(total times 2)
+    give 0

@@ -1,0 +1,213 @@
+## Purpose:
+##     Taking file paths apart and putting them together, written in BCC:
+##     joining, tidying, the name, the parent, the extension, and changing the
+##     extension. It works on Phrase only and never touches a file, so it can be
+##     used anywhere, including inside an expression. Files
+##     (runtime/library/files.bcc) is the library that asks the machine about a
+##     path.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Paths job. Pure: no job here
+##     has an effect, and none uses another library. The result of
+##     Paths.normalize is what `retrieve`, `deposit`, and the Files questions
+##     accept, so a path built here can be handed to any of them. User programs
+##     may not define a library named Paths. tests/paths.bcc checks each job on
+##     paths worked out by hand.
+##
+## Settings / parameters:
+##     Paths.normalize(path) -> Phrase: backslashes become /, "." pieces and
+##     doubled separators disappear, "x/.." cancels, and an empty result is ".".
+##     Paths.join(base, more) -> Phrase: more when it is absolute, otherwise
+##     base and more tidied together.
+##     Paths.join_all(parts) -> Phrase: the parts joined one after another.
+##     Paths.name(path) -> Phrase: the last piece ("" for a root or ".").
+##     Paths.parent(path) -> Phrase.
+##     Paths.extension(path) -> Phrase: the last "." of the name and what
+##     follows it (".txt"), or "" when there is none. Paths.stem(path) ->
+##     Phrase: the name without its extension.
+##     Paths.with_extension(path, extension) -> Phrase: the path with its
+##     extension replaced (the dot is optional; "" removes it).
+##     Paths.is_absolute(path) -> Truth: starts with / or with a drive and a
+##     slash (C:/). Paths.parts(path) -> Series of Phrase: the pieces of the
+##     tidied path.
+##
+## Edge cases:
+##     A name that starts with a dot and has no other (".gitignore") has no
+##     extension. ".." that would climb above a root is dropped; in a relative
+##     path it is kept ("../x"). The drive of C:/x is kept as part of the root,
+##     so Paths.parent("C:/x") is "C:/". Paths.with_extension on a path with no
+##     name (a root or ".") is the named failure PathsNoName. The dots a name
+##     begins with, however many (..x, ...a), are part of the name and start no
+##     extension.
+##
+## Known limitations:
+##     Paths are Phrase, not checked against the machine: nothing here knows
+##     whether a path exists, is valid on Windows, or stays inside the storage
+##     root (`retrieve` and `deposit` check that themselves). Drive-relative
+##     paths such as C:file are treated as a drive followed by a relative path.
+##     UNC paths (//server/share) are not given special meaning.
+##
+## Examples:
+##     Paths.normalize("a\\b/../c/./d.txt")     -> "a/c/d.txt"
+##     Paths.join("reports", "2026/nov.bccv")     -> "reports/2026/nov.bccv"
+##     Paths.extension("data/archive.tar.gz")    -> ".gz"
+##     Paths.with_extension("notes/todo", "bccdoc")  -> "notes/todo.bccdoc"
+
+raw mode
+
+library Paths:
+    job unify(path: Phrase):
+        # the path with every backslash written as a forward slash
+        give substitute(path, "\\", "/")
+
+    job root_of(unified: Phrase):
+        # {"prefix": "", "/", "C:" or "C:/", "body": what follows the prefix}
+        provided measure(unified) > 1 also phrase_at(unified, 1) == ":":
+            body = excerpt(unified, 2, measure(unified))
+
+            provided begins_with(body, "/"):
+                give {"prefix": excerpt(unified, 0, 2) + "/", "body": body}
+
+            give {"prefix": excerpt(unified, 0, 2), "body": body}
+
+        provided begins_with(unified, "/"):
+            give {"prefix": "/", "body": unified}
+
+        give {"prefix": "", "body": unified}
+
+    job split_path(path: Phrase):
+        # {"prefix", "pieces"}: the root and the tidied pieces ("." and empty
+        # pieces gone, "x/.." cancelled)
+        root = Paths.root_of(Paths.unify(path))
+        rooted = finishes_with(root.prefix, "/")
+        kept = []
+
+        walk piece through cut_at(root.body, "/"):
+            provided piece == "" alternatively piece == ".":
+                skip
+            otherwise provided piece == "..":
+                provided measure(kept) > 0 also kept[measure(kept) - 1] != "..":
+                    kept = excerpt(kept, 0, measure(kept) - 1)
+                otherwise provided lacking rooted:
+                    add piece to kept
+            otherwise:
+                add piece to kept
+
+        give {"prefix": root.prefix, "pieces": kept}
+
+    job build(prefix: Phrase, pieces: Series):
+        result = prefix + stitch(pieces, "/")
+
+        provided result == "":
+            give "."
+
+        give result
+
+    job normalize(path: Phrase):
+        parts = Paths.split_path(path)
+        give Paths.build(parts.prefix, parts.pieces)
+
+    job parts(path: Phrase):
+        give Paths.split_path(path).pieces
+
+    job is_absolute(path: Phrase):
+        unified = Paths.unify(path)
+
+        provided begins_with(unified, "/"):
+            give yes
+
+        give measure(unified) > 2 also phrase_at(unified, 1) == ":" also phrase_at(unified,
+                2) == "/"
+
+    job join(base: Phrase, more: Phrase):
+        provided Paths.is_absolute(more) alternatively base == "":
+            give Paths.normalize(more)
+
+        give Paths.normalize(base + "/" + more)
+
+    job join_all(pieces: Series):
+        joined = ""
+
+        walk piece through pieces:
+            joined = Paths.join(joined, piece)
+
+        provided joined == "":
+            give "."
+
+        give joined
+
+    job name(path: Phrase):
+        parts = Paths.split_path(path)
+
+        provided measure(parts.pieces) == 0:
+            give ""
+
+        final = parts.pieces[measure(parts.pieces) - 1]
+
+        provided final == "..":
+            give ""
+
+        give final
+
+    job parent(path: Phrase):
+        parts = Paths.split_path(path)
+        size = measure(parts.pieces)
+
+        provided size == 0:
+            give Paths.build(parts.prefix, [])
+
+        provided parts.pieces[size - 1] == "..":
+            give Paths.build(parts.prefix, parts.pieces + [".."])
+
+        give Paths.build(parts.prefix, excerpt(parts.pieces, 0, size - 1))
+
+    job dot_at(file_name: Phrase):
+        # where the extension starts in a file name, or -1 when it has none (the
+        # dots a name begins with, however many, are part of the name and start
+        # no extension: ..x has none)
+        size = measure(file_name)
+        leading = 0
+
+        during leading < size also phrase_at(file_name, leading) == ".":
+            leading = leading + 1
+
+        position = size - 1
+
+        during position >= leading also phrase_at(file_name, position) != ".":
+            position = position - 1
+
+        provided position < leading:
+            give -1
+
+        give position
+
+    job extension(path: Phrase):
+        file_name = Paths.name(path)
+        position = Paths.dot_at(file_name)
+
+        provided position < 0:
+            give ""
+
+        give excerpt(file_name, position, measure(file_name))
+
+    job stem(path: Phrase):
+        file_name = Paths.name(path)
+        position = Paths.dot_at(file_name)
+
+        provided position < 0:
+            give file_name
+
+        give excerpt(file_name, 0, position)
+
+    job with_extension(path: Phrase, extension: Phrase):
+        file_name = Paths.name(path)
+
+        provided file_name == "":
+            fail PathsNoName
+
+        dotted = extension
+
+        provided dotted != "" also lacking begins_with(dotted, "."):
+            dotted = "." + dotted
+
+        give Paths.join(Paths.parent(path), Paths.stem(path) + dotted)

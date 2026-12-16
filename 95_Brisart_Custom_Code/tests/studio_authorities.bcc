@@ -1,0 +1,67 @@
+## Purpose:
+##     Tests, written in BCC, for one promise about BCC Studio: it carries only
+##     the authorities written out here (the window, the clipboard for copy,
+##     cut, and paste, the files of the folder it works in, the compiler and the
+##     programs it starts, the clock, and the environment), so that a new
+##     authority of any kind fails here until a person decides it belongs. The
+##     clipboard was decided: an editor copies, cuts, and pastes, and the two
+##     clipboard authorities are listed. BCC has no networking and no way to
+##     watch or drive another program's windows, so Studio cannot make an
+##     outbound connection or touch another program's window: there is no
+##     library for either in the runtime.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\studio_authorities.bcc
+##     build\studio_authorities-tests.exe`; `bcc verify` does that for every
+##     tests\*.bcc file and runs the result from the BCC folder. It reads
+##     tools/studio.bcc and everything it needs (Driver.modules), and checks the
+##     program the way `bcc audit tools\studio.bcc` does (Driver.inspected,
+##     whose effects are the transitive authorities of every job).
+##
+## Settings / parameters:
+##     Authorities.allowed() below is the whole list of authorities Studio may
+##     carry, in the order the compiler gives them.
+##
+## Edge cases:
+##     Studio starts the compiler and the programs a person runs, and a program
+##     started that way may do whatever its author wrote: that is that program,
+##     not Studio, and the authority Studio carries for it is process.run. The
+##     claims look at the program the compiler makes of Studio's own source.
+##
+## Known limitations:
+##     An authority is a name the compiler gives a job, and the claims are as
+##     good as that table (compiler/effects.bcc): a Windows function reached
+##     directly from a library job needs its entry in Effects.declared, which
+##     tests/effects.bcc checks. The claims do not run Studio, so they say what
+##     it can do and not what it did.
+##
+## Examples:
+##     bcc.exe test tests\studio_authorities.bcc build\studio_authorities-tests.exe
+
+raw mode
+needs "../compiler/driver.bcc"
+
+library Authorities:
+    job allowed():
+        give ["clipboard.read", "clipboard.write", "clock.read", "console.read", "environment.read",
+                "gui.use", "memory.write", "process.read", "process.run", "storage.delete",
+                "storage.read", "storage.write", "windows.call"]
+
+    job studio():
+        # the program checked as `bcc audit tools\studio.bcc` checks it
+        call Driver.modules("tools/studio.bcc") as sources
+        call Driver.prepared_for(sources, "runtime") as runtime
+        give {"sources": sources, "checked": Pipeline.inspect(sources, runtime)}
+
+test "Studio carries these authorities and no other":
+    call Authorities.studio() as studio
+    claim studio.checked.error == absent as Studio_checks
+    seen = []
+
+    walk job through field_names(studio.checked.effects):
+        walk authority through studio.checked.effects[job]:
+            provided lacking (authority among seen):
+                add authority to seen
+
+    claim (in_order(seen) == Authorities.allowed()
+    ) as Studio_carries_the_authorities_listed_and_no_other

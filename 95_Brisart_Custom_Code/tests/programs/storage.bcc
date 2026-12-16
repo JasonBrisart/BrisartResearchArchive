@@ -1,0 +1,50 @@
+## Purpose:
+##     A parity program for tools/verify.bcc (`bcc verify`): make folder, save
+##     (value text and Phrase), load and read, copy, move, delete of a folder
+##     tree, and write: the files it leaves behind are checked from inside the
+##     program with the Files library.
+##
+## Communication / relationships:
+##     Compiled by bcc and run by `bcc verify`; its standard output must equal
+##     the sibling .expected file.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     Runs in the current folder, which plays the storage root, and deletes
+##     everything it created.
+##
+## Known limitations:
+##     Covers each form once; the helpers and statements are covered in depth by
+##     tests/*.bcc and the other programs here.
+##
+## Examples:
+##     seed\bcc.exe tests\programs\storage.bcc build\storage.exe
+
+job start():
+    folder "data/inner"
+
+    deposit {"name": "Ada", "tags": from_value_text("s2:p1:xp1:y"), "n": 3, "ok": yes,
+            "none": absent} to "data/record.bccv"
+
+    deposit "plain text\n" to "data/note.bccdoc"
+    deposit [1, [2, 3], {}] to "data/list.bccv"
+    retrieve "data/record.bccv" as record
+    show record.name + " " + to_phrase(record.n)
+    show record
+    retrieve "data/note.bccdoc" as note
+    show note
+    retrieve "data/list.bccv" as items
+    show items
+    duplicate "data/note.bccdoc" to "copies/note.bccdoc"
+    relocate "copies/note.bccdoc" to "moved/note.bccdoc"
+    retrieve "moved/note.bccdoc" as moved
+    show moved == note
+    discard "data"
+    deposit 42 to "number.bccv"
+    retrieve "number.bccv" as number
+    discard "copies"
+    discard "moved"
+    discard "number.bccv"
+    give number + 1

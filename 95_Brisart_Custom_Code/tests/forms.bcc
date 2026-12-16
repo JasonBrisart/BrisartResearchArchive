@@ -1,0 +1,97 @@
+## Purpose:
+##     Tests, written in BCC, for the two statements that BCC builds out of its
+##     other statements, run as the programs they are:
+##     `collect` (a Series built from another, with an optional condition) and
+##     `unpack` (naming the items of a Series). Each check compares what a
+##     compiled program computes, so these tests answer whether the forms work,
+##     where tests/compiler.bcc answers whether the parser and the checker read
+##     them as designed.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\forms.bcc
+##     build\forms-tests.exe`; `bcc verify` does that for every tests\*.bcc file
+##     and runs the result. The forms are written in compiler/parser.bcc
+##     (Parser.gather, Parser.deal) and are compiled with the runtime in
+##     runtime/. The jobs at the top of this file are called as Program.NAME
+##     from the tests.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     `collect ... as NAME` may name the Series it reads; an empty source gives
+##     an empty Series (made with excerpt, so its item type is known); a harvest
+##     inside a loop starts a new Series on every pass; `unpack` of the wrong
+##     number of items is the named failure DealWrongLength, and the names are
+##     left as they were.
+##
+## Known limitations:
+##     Both forms are lowered to statements the checker already knows
+##     (compiler/parser.bcc), so these tests do not exercise anything the
+##     language could not already do; they check that the lowering keeps its
+##     promises.
+##
+## Examples:
+##     bcc.exe test tests\forms.bcc build\forms-tests.exe
+
+job twice(n: Whole):
+    give n * 2
+
+job bounds(items):
+    give [least_in(items), greatest_in(items)]
+
+test "collect builds a Series from another":
+    numbers = [1, 2, 3, 4, 5]
+    collect item * 2 from numbers as doubled
+    claim doubled == [2, 4, 6, 8, 10] as every_item_is_worked_out
+    collect item * item from numbers where item % 2 == 1 as odd_squares
+    claim odd_squares == [1, 9, 25] as only_the_items_that_satisfy_the_condition
+    claim numbers == [1, 2, 3, 4, 5] as the_list_it_reads_is_not_changed
+    collect in_capitals(item) from ["a", "b"] as loud
+    claim loud == ["A", "B"] as the_item_may_be_any_expression
+    people = [{"name": "Ada", "age": 36}, {"name": "Bo", "age": 20}, {"name": "Cy", "age": 41}]
+    collect item.name from people where item.age > 30 as older
+    claim older == ["Ada", "Cy"] as a_field_of_each_record
+    collect Program.twice(item) from numbers where item > 3 as calls
+    claim calls == [8, 10] as an_operation_may_be_called_for_each
+
+test "collect may name the Series it reads, and starts afresh every time":
+    numbers = [1, 2, 3]
+    collect item + 1 from numbers as numbers
+    claim numbers == [2, 3, 4] as the_result_replaces_the_list_it_read
+    empty = excerpt([1], 0, 0)
+    collect item * 2 from empty as nothing
+    claim nothing == [] as an_empty_source_gives_an_empty_list
+    total = 0
+
+    walk row through [[1, 2], [3]]:
+        collect item * 10 from row as scaled
+        total = total + add_up(scaled)
+
+    claim total == 60 as a_gather_in_a_loop_starts_a_new_list_each_pass
+    collect item from "abc" as letters
+    claim letters == ["a", "b", "c"] as the_characters_of_a_text
+    filter numbers where item > 2 as big
+    claim big == [3, 4] as find_is_gather_with_the_item_itself
+
+test "unpack names the items of a Series":
+    unpack [1, 2, 3] into a, b, c
+    claim a == 1 also b == 2 also c == 3 as each_name_gets_its_item
+    unpack "xy" into first, second
+    claim first == "x" also second == "y" as the_characters_of_a_text
+    unpack Program.bounds([4, 9, 2]) into low, high
+    claim low == 2 also high == 9 as the_result_of_an_operation
+    unpack [low, high] into high, low
+    claim low == 9 also high == 2 as the_items_are_read_before_any_name_changes
+
+    attempt:
+        unpack [1, 2] into x, y, z
+        claim no as too_few_items_fail
+    on failure as why:
+        claim why == "DealWrongLength" as and_the_failure_is_named
+
+    attempt:
+        unpack [1, 2, 3] into p, q
+        claim no as too_many_items_fail
+    on failure as why:
+        claim why == "DealWrongLength" as in_the_same_way

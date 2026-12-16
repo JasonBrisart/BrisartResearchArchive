@@ -1,0 +1,1247 @@
+## Purpose:
+##     `bcc ledger`: reads the ledger this version of BCC keeps of everything it
+##     does (runtime/ledger.bcc writes it) and says whether it can still be
+##     trusted.
+##     `bcc ledger` checks every file of the ledger folder, line by line: that
+##     each line is a line of the ledger, that its hash is the hash of the line
+##     before it and its own text (so a line that was changed, removed, or put
+##     in the middle of a file is found at the line where the chain breaks),
+##     that the lines are numbered one after the other, that a file ends with a
+##     whole line, and that no file older than another was removed (each file
+##     says how many older ones it found when it began). `bcc ledger show
+##     [COUNT]` prints the last COUNT lines of the ledger (40 when no number is
+##     given), oldest first, each with its time, the process that wrote it, its
+##     kind, and what it concerns. Nothing here changes, removes, or compacts a
+##     line: a ledger that can be edited by the tool that reads it would prove
+##     nothing.
+##     `bcc ledger summary` reads the same files and says what BCC ran, made,
+##     and removed, each thing once under a heading: the programs started
+##     (RUNS), the files made or changed (FILES), the folders made (FOLDERS),
+##     what was deleted (REMOVED), whether any line of a network was ever
+##     written (INTERNET, which is none, since BCC has no network), what the
+##     warden accepted and refused (WARDEN), and the programs it accepted that
+##     reached something and did not say so (UNDECLARED), and then how many
+##     processes began (PROCESSES), who ran them and on which machine (PEOPLE),
+##     over what time (SPAN), how many ended well and which ended with a code
+##     that is not 0 (EXITS, FAILED EXITS), and what stopped with a failure
+##     (FAILURES). `bcc ledger find WORD` prints every line that is about the
+##     word, in time order, as show does, and exits 1 when there is none: it
+##     answers who touched a file and what ran a program. `bcc ledger tree`
+##     prints every process under the one that started it.
+##     `bcc ledger alerts` says what is to be looked at, in three levels: high
+##     (a chain that does not follow itself, a runtime that was not the one
+##     sealed), medium (a program the warden refused, one accepted that reached
+##     something without saying so, a failure that ended a process), and info
+##     (processes with no end, a seal of the runtime, the number of files, the
+##     executables built); only a high alert makes it exit 1. `bcc ledger anchor
+##     FILE` writes a sealed record of how long each file of the ledger is and
+##     the hash of its last line, once and never over a file, and `bcc ledger
+##     check-anchor FILE` finds a file that was cut short or removed since,
+##     which the chain of a file cannot show of its own end. `bcc built FILE`
+##     finds an executable in the ledger by its SHA-256, and says when the same
+##     path is recorded with another.
+##
+## Communication / relationships:
+##     cli.bcc calls Ledger.command with what follows `bcc ledger`. The format
+##     of a line is runtime/ledger.bcc's: this file reads it with
+##     Runtime.ledger_genesis (the hash a file starts from) and
+##     Runtime.ledger_link (the hash of a line), the two jobs that make it, and
+##     Runtime.ledger_digits, and never writes it. It asks Runtime.ledger_folder
+##     for the folder in use, lists it with Runtime.folder_names, reads each
+##     file with Runtime.read_shared (a file of a process that is still running
+##     can be read), and turns a stamp into a time with Clock.from_seconds. As
+##     every read of BCC is, these reads are themselves lines of the ledger (of
+##     the process that is verifying), which is how the audit of the auditor is
+##     kept. tests/ledger.bcc checks every job, and checks them against hashes
+##     made by another program.
+##
+## Settings / parameters:
+##     Ledger.files(folder) -> the names of the ledger files of a folder, oldest
+##     first (L, 18 digits, a dash, 8 digits, .led). Ledger.split(line) ->
+##     {"ok": yes, "body", "hash", "number", "stamp", "kind", "subject"}, or
+##     {"ok": no} for a text that is not a line of the ledger.
+##     Ledger.check(name, content) -> {"entries": how many lines, "seen": what
+##     its first line says it found, -1 when it does not say, "first" and
+##     "last": the stamps, "problems": what is wrong, in words, each naming the
+##     file and the line}.
+##     Ledger.time_text(stamp) -> the time as Clock.now writes it
+##     (2026-11-27T18:05:09Z), or ? for a stamp that is not a number.
+##     Ledger.verify(folder) -> 0 when every file is whole, else 1, and prints
+##     LEDGER with the counts and the time of the first and last line, then
+##     LEDGER OK, or LEDGER BROKEN and one PROBLEM line for each thing wrong.
+##     Ledger.show(folder, count) prints the last `count` lines. Ledger.command
+##     (rest) -> the exit code: 0 whole, 1 broken, 2 for a command it does not
+##     know.
+##     Ledger.summary(folder) prints the summary of a folder.
+##     Ledger.relevant(kind) says whether a kind of line is one a summary reads
+##     (open, exit, failure, start, run, write, replace, folder, delete, warden,
+##     and any kind that begins network). Ledger.tally(rows, total) -> what
+##     those lines say, as Series of what was started, added, made, and removed,
+##     how many of each were left out of a list that was full
+##     (Ledger.most_listed(), 200), the warden's counts, the programs accepted
+##     without a line they needed, how many lines of a network there were, and
+##     how many processes began, who ran them, the first and last time, how many
+##     ended well, which did not, and what failed;
+##     Ledger.summary_rows(found) -> the text of the summary, row by row;
+##     Ledger.section(rows, heading, what, items, more) adds one heading to it.
+##     Ledger.field_of(subject, name) -> the value of ` name=VALUE` in the
+##     subject of an open line, or "" (an open line of an earlier release has no
+##     parent, user, or machine); Ledger.person_of(subject) -> `USER on
+##     MACHINE`, or unknown; Ledger.process_of(name, parts) -> {"name", "stamp",
+##     "program", "parent", "who", "command"} from the first line of a file;
+##     Ledger.opens(folder) -> every process, oldest first;
+##     Ledger.tree_rows(processes) -> one row for each, indented two spaces for
+##     each process above it; Ledger.tree(folder) prints them.
+##     Ledger.mentions(parts, word) says whether a line is about a word (its
+##     kind, or a part of what it concerns, in any case);
+##     Ledger.line_text(name, parts) is a line as show prints it;
+##     Ledger.find(folder, word) prints the lines and how many there were.
+##     Ledger.most_found() (500) is the most lines find and tree print;
+##     Ledger.shortened(text, most) cuts a text and says so with three dots.
+##     Ledger.alerts(folder) prints the alerts and exits 1 for a high one;
+##     Ledger.alert_rows(found, problems, noexit, files) -> {"rows", "high",
+##     "medium", "info"} from what Ledger.tally found, the problems of the
+##     chain, and the files whose last line is not an exit.
+##     Ledger.anchor(folder, output), Ledger.check_anchor(folder, path),
+##     Ledger.anchor_text(entries), Ledger.anchor_record(text),
+##     Ledger.line_hash(content, number), and Ledger.anchor_problems(entry,
+##     content) are the anchor. Ledger.built(path) -> 0 recorded, 1 not
+##     recorded, 3 the same path with another SHA-256, 2 it cannot be read;
+##     Ledger.built_matches(rows, digest, exe) sorts the `built` lines of a
+##     ledger into those with the digest and those with the path and another.
+##     Ledger.tally also keeps the refusals, the seals of the runtime, the
+##     executables built, and the most one process asked of the allocator (the
+##     `budget` lines), which the summary says as BUILT and MEMORY.
+##
+## Edge cases:
+##     Checking a file stops at the first line that breaks the chain, because
+##     every line after it was made from that one and cannot be told from a
+##     forgery. A file that holds nothing is not a problem (a process may have
+##     been stopped before its first line), a file whose first line is not
+##     `open` is. The count of older files is a floor and not an equality: a
+##     process that began while another was beginning may find one more or one
+##     less, and only a count higher than the files now there says that one was
+##     removed. A line cut short by a write that did not finish (the file does
+##     not end with a line break) is a problem of that file, and so is the last
+##     line of a file whose process is still writing, if the read caught it
+##     between two writes, which a second run of the command clears.
+##     A summary lists a path or a program once however often it was written or
+##     started, and a file written by its path without its size; a file replaced
+##     is listed by where it went. A list stops at 200 and says how many more
+##     there were, so the summary of a long ledger is a page and not a book. A
+##     program is UNDECLARED only when its asks line is missing and it reached
+##     something: one that only computes is not.
+##     A process whose parent= names a file that is not in the folder (it was
+##     removed, or the process is of an earlier release that wrote no parent) is
+##     shown at the left, as one that nobody started. A tree is in the order the
+##     processes began, with indentation, and not in the order of a depth-first
+##     walk, so a process is always under the one that started it but a later
+##     sibling of its parent may come between. The first and last time of a
+##     summary are those of the open lines and the lines it reads that carry a
+##     stamp, which is every line of a ledger.
+##     An anchor is made only of a ledger that checks whole, and is not written
+##     over a file that exists. Files newer than an anchor are counted and are
+##     no problem; a file that grew since is none; a file that has fewer lines
+##     than the anchor says, or whose anchored line is another, is. A process
+##     with no exit line is info and not a failure: it may be one that is still
+##     running, and the newest file, which is this process's own, is not
+##     counted. `bcc ledger alerts` reads every file whole, as `bcc ledger`
+##     does.
+##     `bcc built` cuts a line into its parts only when the line holds ` built
+##     sha256=`, and so reads a ledger of hundreds of files without splitting
+##     each of its tens of thousands of lines; a line that holds those words and
+##     is not a `built` line (it is another kind, or what a person put in a
+##     name) is cut and then not kept, so the answer is the same as when every
+##     line was cut.
+##
+## Known limitations:
+##     A person who can write the ledger folder can remove the end of a file, or
+##     the newest files, and what is left still verifies: a chain proves that
+##     nothing was changed in the middle and not that nothing was taken off the
+##     end. The ledger folder is BCC's own (a name that begins .bcc-), which no
+##     program may write, and the rings are not a defence against a person who
+##     can write BCC's own folders. Every file is read whole and held in memory,
+##     which BCC never gives back, so a ledger of a gigabyte is more than `bcc
+##     ledger` can check at once.
+##     A summary is of what the ledger says BCC was asked to do, before it did
+##     it, and not of what happened: a file written and then deleted is in both
+##     lists, and a path with a space in it is read as a path and a size, so one
+##     whose last word is not a size is listed without it. Every file of the
+##     ledger is read whole, as `bcc ledger` reads it, so the same limit holds.
+##     find reads every file of the folder whole, as a check does, and tree
+##     reads the first line of each; on a ledger of thousands of files either
+##     takes as long as `bcc ledger` does. The user and machine of a process are
+##     what its environment said (USERNAME and COMPUTERNAME) and are not proved.
+##     An anchor kept in the ledger's own folder protects against nothing that
+##     can write the folder: it is meant to be written to a place BCC does not
+##     write (a folder under version control, another drive, a printout) and
+##     checked from there. Nothing here rotates or removes a ledger file, since
+##     the ledger promises that no command of BCC removes a line; the info alert
+##     about the number of files is how a long ledger is noticed, and moving the
+##     folder aside is a person's act.
+##
+## Examples:
+##     bcc.exe ledger
+##     bcc.exe ledger show 100
+##     bcc.exe ledger summary
+##     bcc.exe ledger tree
+##     bcc.exe ledger find notes\a.txt
+##     Ledger.time_text("134415504000000000")  -> "2026-12-12T12:00:00Z"
+
+raw mode
+
+library Ledger:
+    job files(folder: Phrase):
+        # the ledger files of a folder, oldest first: their names are fixed
+        # width (L, 18 digits of time, a dash, 8 digits), so the order of the
+        # names is the order in time
+        found = []
+
+        walk name through Runtime.folder_names(folder):
+            provided (measure(name) == 32
+                    also begins_with(name, "L")
+                    also finishes_with(name, ".led")
+                    also Runtime.ledger_digits(excerpt(name, 1, 19))):
+                add name to found
+
+        give in_order(found)
+
+    job split(line: Phrase):
+        # a line of a file cut into its parts, or {"ok": no}: the text before
+        # the last 64 characters is the body (NUMBER STAMP KIND SUBJECT), a
+        # space comes before the hash, and the body begins with three words
+        size = measure(line)
+
+        provided size < 93:
+            give {"ok": no}
+
+        provided excerpt(line, size - 65, size - 64) != " ":
+            give {"ok": no}
+
+        body = excerpt(line, 0, size - 65)
+        pieces = cut_at(body, " ")
+
+        provided measure(pieces) < 3:
+            give {"ok": no}
+
+        provided lacking (Runtime.ledger_digits(pieces[0]) also Runtime.ledger_digits(pieces[1])):
+            give {"ok": no}
+
+        give {"ok": yes, "body": body, "hash": excerpt(line, size - 64, size),
+                "number": to_whole(pieces[0]), "stamp": pieces[1], "kind": pieces[2],
+                "subject": stitch(excerpt(pieces, 3, measure(pieces)), " ")}
+
+    job seen_of(subject: Phrase):
+        # how many older files the first line of a file says it found: the
+        # number after seen= in its subject, or -1 when it says none
+        at = place_of(subject, " seen=")
+
+        provided at < 0:
+            give -1
+
+        number = cut_at(excerpt(subject, at + 6, measure(subject)), " ")[0]
+
+        provided lacking Runtime.ledger_digits(number):
+            give -1
+
+        give to_whole(number)
+
+    job check(name: Phrase, content: Phrase):
+        # one file read through from its first line: the chain from the hash its
+        # own name makes, the numbers one after the other, a first line that is
+        # `open`, and a last line that is whole
+        problems = []
+        head = Runtime.ledger_genesis(name)
+        expected = 1
+        seen = -1
+        first = ""
+        last = ""
+        earlier_kind = "none"
+
+        provided measure(content) > 0 also lacking finishes_with(content, "\n"):
+            add name + ": the file does not end with a line break, so its last line was cut short" to problems
+
+        walk position, line through by_lines(content):
+            provided line == "":
+                skip
+
+            row = position + 1
+            parts = Ledger.split(line)
+
+            provided lacking parts.ok:
+                add name + ": line " + to_phrase(row) + " is not a line of the ledger" to problems
+                leave
+
+            provided Runtime.ledger_link(head, parts.body) != parts.hash:
+                # what the line and the one before it say they are, so a break
+                # can be found without opening the file: a line written twice,
+                # one missing, or one changed each look different here
+                add (name + ": line " + to_phrase(row) + " does not follow the line before it: the file was changed at or before this line (it says it is number "
+                        + to_phrase(parts.number) + ", of kind " + parts.kind + "; the line before it was number "
+                        + to_phrase(expected - 1) + ", of kind " + earlier_kind + ")") to problems
+
+                leave
+
+            provided parts.number != expected:
+                add name + ": line " + to_phrase(row) + " is numbered " + to_phrase(parts.number) + " and the line before it was " + to_phrase(expected - 1) to problems
+                leave
+
+            provided expected == 1:
+                first = parts.stamp
+                seen = Ledger.seen_of(parts.subject)
+
+                provided parts.kind != "open":
+                    add name + ": the file does not begin with an open line" to problems
+
+            last = parts.stamp
+            head = parts.hash
+            earlier_kind = parts.kind
+            expected += 1
+
+        give {"entries": expected - 1, "seen": seen, "first": first, "last": last,
+                "problems": problems, "hash": head}
+
+    job removed_problem(name: Phrase, seen: Whole, position: Whole):
+        # what a file says when it found more older files than there are before
+        # it now: one was removed
+        give (name + ": it found " + to_phrase(seen) + " older files when it began and " + to_phrase(position)
+                + " are there now, so a file was removed")
+
+    job time_text(stamp: Phrase):
+        # the time a stamp (100 nanosecond ticks since 1601) says, written as
+        # Clock.now writes it
+        provided lacking Runtime.ledger_digits(stamp):
+            give "?"
+
+        give Clock.from_seconds(quotient(to_whole(stamp), 10000000) - 11644473600)
+
+    job verify(folder: Phrase):
+        # checks every file of the folder and says what it found
+        call Ledger.files(folder) as names
+        problems = []
+        entries = 0
+        first = ""
+        last = ""
+
+        walk position, name through names:
+            content = Runtime.read_shared(folder + "/" + name)
+
+            provided content == -1:
+                add name + ": the file cannot be read" to problems
+                skip
+
+            checked = Ledger.check(name, Memory.text(content))
+            problems = problems + checked.problems
+            entries = entries + checked.entries
+
+            provided checked.seen > position:
+                add Ledger.removed_problem(name, checked.seen, position) to problems
+
+            provided checked.first != "" also (first == "" alternatively checked.first < first):
+                first = checked.first
+
+            provided checked.last != "" also checked.last > last:
+                last = checked.last
+
+        call Runtime.put_line("LEDGER " + folder + ": " + to_phrase(measure(names)) + " files, "
+                + to_phrase(entries) + " lines, from " + Ledger.time_text(first) + " to "
+                + Ledger.time_text(last)) as counted
+
+        provided measure(problems) == 0:
+            call Runtime.put_line("LEDGER OK every line follows the one before it") as verdict
+            give 0
+
+        call Runtime.put_line("LEDGER BROKEN " + to_phrase(measure(problems)) + " problems") as verdict
+
+        walk problem through problems:
+            call Runtime.put_line("PROBLEM " + problem) as told
+
+        give 1
+
+    job show(folder: Phrase, count: Whole):
+        # the last `count` lines of the ledger, oldest first: the newest files
+        # are read first, and only as many as are needed
+        call Ledger.files(folder) as names
+        kept = []
+        position = measure(names) - 1
+
+        during position >= 0 also measure(kept) < count:
+            content = Runtime.read_shared(folder + "/" + names[position])
+            here = []
+
+            provided content != -1:
+                walk line through by_lines(Memory.text(content)):
+                    parts = Ledger.split(line)
+
+                    provided parts.ok:
+                        add Ledger.line_text(names[position], parts) to here
+
+            kept = here + kept
+            position -= 1
+
+        provided measure(kept) > count:
+            kept = excerpt(kept, measure(kept) - count, measure(kept))
+
+        walk row through kept:
+            call Runtime.put_line(row) as told
+
+        give 0
+
+    job most_listed():
+        # the most distinct things a summary lists under one heading; it counts
+        # the rest and says how many there were, so a ledger of a long run does
+        # not become a page nobody reads, and the lists stay short enough to
+        # search for a name in
+        give 200
+
+    job remember(items: Series, text: Phrase):
+        # puts `text` in `items` when it is not there yet and the list is not
+        # full: 1 when it is in the list afterwards, 0 when it is new and the
+        # list is full
+        provided text among items:
+            give 1
+
+        provided measure(items) >= Ledger.most_listed():
+            give 0
+
+        add text to items
+        give 1
+
+    job last_word(subject: Phrase):
+        pieces = cut_at(subject, " ")
+        give pieces[measure(pieces) - 1]
+
+    job without_last_word(subject: Phrase):
+        # a file written is `PATH SIZE` in the ledger: the path is what comes
+        # before the size
+        pieces = cut_at(subject, " ")
+
+        provided measure(pieces) < 2:
+            give subject
+
+        give stitch(excerpt(pieces, 0, measure(pieces) - 1), " ")
+
+    job relevant(kind: Phrase):
+        # the kinds of line a summary reads: a process that began (open) and how
+        # it ended (exit, failure), a program started, a file written or
+        # replaced, a folder made, something deleted, what the warden decided,
+        # and any line of a network
+        provided begins_with(kind, "network"):
+            give yes
+
+        give kind among ["open", "exit", "failure", "budget", "built", "start", "run", "write",
+                "replace",
+                "folder", "delete", "warden"]
+
+    job tally(rows: Series, total: Whole):
+        # what the lines of the ledger say a process did, as the programs it
+        # started, the files it made or changed, the folders it made, what it
+        # removed, what the warden accepted and refused, and the programs
+        # accepted that reached something without saying so, and how many
+        # processes began, who ran them, over what time, how they ended, and
+        # what failed. `rows` are the lines Ledger.relevant keeps, cut by
+        # Ledger.split (a row that has no stamp adds nothing to the time);
+        # `total` is how many lines there were in all
+        runs = []
+        added = []
+        folders = []
+        removed = []
+        undeclared = []
+        more_runs = 0
+        more_added = 0
+        more_folders = 0
+        more_removed = 0
+        more_undeclared = 0
+        accepted = 0
+        refused = 0
+        network = 0
+        processes = 0
+        people = []
+        bad_exits = []
+        failures = []
+        more_bad_exits = 0
+        more_failures = 0
+        ended_well = 0
+        first = ""
+        last = ""
+        refusals = []
+        more_refusals = 0
+        runtime_refusals = []
+        seals = []
+        built = 0
+        peak = 0
+
+        walk row through rows:
+            kind = row.kind
+            subject = row.subject
+
+            provided keeps_key(row, "stamp"):
+                provided first == "" alternatively row.stamp < first:
+                    first = row.stamp
+
+                provided row.stamp > last:
+                    last = row.stamp
+
+            provided begins_with(kind, "network"):
+                network = network + 1
+            otherwise provided kind == "open":
+                processes = processes + 1
+                call Ledger.remember(people, Ledger.person_of(subject)) as kept_person
+            otherwise provided kind == "exit":
+                provided cut_at(subject, " ")[0] == "0":
+                    ended_well = ended_well + 1
+                otherwise:
+                    call Ledger.remember(bad_exits, subject) as kept_exit
+
+                    provided kept_exit == 0:
+                        more_bad_exits = more_bad_exits + 1
+            otherwise provided kind == "failure":
+                call Ledger.remember(failures, subject) as kept_failure
+
+                provided kept_failure == 0:
+                    more_failures = more_failures + 1
+            otherwise provided kind == "built":
+                built = built + 1
+            otherwise provided kind == "budget":
+                used = Ledger.field_of(" " + subject, "heap_used")
+
+                provided (Runtime.ledger_digits(used)
+                        also measure(used) < 17
+                        also to_whole(used) > peak):
+                    peak = to_whole(used)
+            otherwise provided kind == "start" alternatively kind == "run":
+                call Ledger.remember(runs, subject) as kept_run
+
+                provided kept_run == 0:
+                    more_runs = more_runs + 1
+            otherwise provided kind == "write":
+                call Ledger.remember(added, Ledger.without_last_word(subject)) as kept_file
+
+                provided kept_file == 0:
+                    more_added = more_added + 1
+            otherwise provided kind == "replace":
+                call Ledger.remember(added, Ledger.last_word(subject)) as kept_target
+
+                provided kept_target == 0:
+                    more_added = more_added + 1
+            otherwise provided kind == "folder":
+                call Ledger.remember(folders, subject) as kept_folder
+
+                provided kept_folder == 0:
+                    more_folders = more_folders + 1
+            otherwise provided kind == "delete":
+                call Ledger.remember(removed, subject) as kept_removal
+
+                provided kept_removal == 0:
+                    more_removed = more_removed + 1
+            otherwise provided kind == "warden":
+                provided begins_with(subject, "accepted "):
+                    accepted = accepted + 1
+
+                    provided (holds(subject, " asks=undeclared")
+                            also lacking finishes_with(subject, " reaches=none")):
+                        call Ledger.remember(undeclared, cut_at(subject, " ")[1]) as kept_program
+
+                        provided kept_program == 0:
+                            more_undeclared = more_undeclared + 1
+                otherwise provided begins_with(subject, "refused runtime "):
+                    refused = refused + 1
+                    call Ledger.remember(runtime_refusals, subject) as kept_runtime
+                otherwise provided begins_with(subject, "refused "):
+                    refused = refused + 1
+                    call Ledger.remember(refusals, subject) as kept_refusal
+
+                    provided kept_refusal == 0:
+                        more_refusals = more_refusals + 1
+                otherwise provided begins_with(subject, "runtime sealed "):
+                    call Ledger.remember(seals, subject) as kept_seal
+
+        give {"lines": total, "runs": runs, "more_runs": more_runs, "added": added,
+                "more_added": more_added, "folders": folders, "more_folders": more_folders,
+                "removed": removed, "more_removed": more_removed, "accepted": accepted,
+                "refused": refused, "undeclared": undeclared, "more_undeclared": more_undeclared,
+                "network": network, "processes": processes, "people": people,
+                "ended_well": ended_well, "bad_exits": bad_exits,
+                "more_bad_exits": more_bad_exits, "failures": failures,
+                "more_failures": more_failures, "first": first, "last": last,
+                "refusals": refusals, "more_refusals": more_refusals,
+                "runtime_refusals": runtime_refusals, "seals": seals, "built": built, "peak": peak}
+
+    job section(rows: Series, heading: Phrase, what: Phrase, items: Series, more: Whole):
+        # one heading of a summary: how many, then each, then how many more
+        add heading + " " + to_phrase(measure(items) + more) + " " + what to rows
+
+        walk item through items:
+            add "  " + item to rows
+
+        provided more > 0:
+            add "  and " + to_phrase(more) + " more" to rows
+
+        give 0
+
+    job summary_rows(found: Card):
+        # the text of a summary, one row at a time, from what Ledger.tally found
+        rows = ["LEDGER SUMMARY " + to_phrase(found.lines) + " line(s)"]
+        call Ledger.section(rows, "RUNS", "program(s) started", found.runs, found.more_runs) as ran
+
+        call Ledger.section(rows, "FILES", "file(s) made or changed", found.added,
+                found.more_added) as made
+
+        call Ledger.section(rows, "FOLDERS", "folder(s) made", found.folders,
+                found.more_folders) as folders_made
+
+        call Ledger.section(rows, "REMOVED", "file(s) or folder(s) deleted", found.removed,
+                found.more_removed) as gone
+
+        provided found.network == 0:
+            add "INTERNET none: BCC has no network, and the ledger holds no line of one" to rows
+        otherwise:
+            add "INTERNET " + to_phrase(found.network) + " line(s) of a network" to rows
+
+        add "WARDEN " + to_phrase(found.accepted) + " program(s) accepted, " + to_phrase(found.refused) + " refused" to rows
+
+        call Ledger.section(rows, "UNDECLARED",
+                "program(s) accepted that reach something and did not say so (asks)",
+                found.undeclared, found.more_undeclared) as silent
+
+        add "PROCESSES " + to_phrase(found.processes) + " began" to rows
+
+        call Ledger.section(rows, "PEOPLE", "who ran them, and on which machine", found.people,
+                0) as who
+
+        provided found.first != "":
+            add "SPAN from " + Ledger.time_text(found.first) + " to " + Ledger.time_text(found.last) to rows
+
+        add "EXITS " + to_phrase(found.ended_well) + " ended well" to rows
+
+        call Ledger.section(rows, "FAILED EXITS", "ended with a code that is not 0",
+                found.bad_exits, found.more_bad_exits) as codes
+
+        call Ledger.section(rows, "FAILURES", "ended or stopped with a failure", found.failures,
+                found.more_failures) as stopped
+
+        add "BUILT " + to_phrase(found.built) + " executable(s), each a line `built` with its SHA-256" to rows
+
+        provided found.peak > 0:
+            add "MEMORY the most one process asked of the allocator: " + to_phrase(found.peak) + " bytes" to rows
+
+        give rows
+
+    job summary(folder: Phrase):
+        # `bcc ledger summary`: what BCC ran, made, and removed, found in the
+        # ledger: every file of the folder is read, and only the lines of the
+        # kinds a summary reads are kept
+        call Ledger.files(folder) as names
+        kept = []
+        counted = 0
+
+        walk name through names:
+            content = Runtime.read_shared(folder + "/" + name)
+
+            provided content != -1:
+                walk line through by_lines(Memory.text(content)):
+                    parts = Ledger.split(line)
+
+                    provided parts.ok:
+                        counted = counted + 1
+
+                        provided Ledger.relevant(parts.kind):
+                            add parts to kept
+
+        walk row through Ledger.summary_rows(Ledger.tally(kept, counted)):
+            call Runtime.put_line(row) as told
+
+        give 0
+
+    job first_of(items: Series, count: Whole):
+        # the first `count` of a Series, or all of it when it has fewer
+        provided measure(items) <= count:
+            give items
+
+        give excerpt(items, 0, count)
+
+    job alert_rows(found: Card, problems: Series, noexit: Series, files: Whole):
+        # what `bcc ledger alerts` says, as {"rows", "high", "medium", "info"},
+        # from what Ledger.tally found, the problems of the chain, and the files
+        # whose last line is not an exit. High is what must not be: a chain that
+        # does not follow itself, a runtime that was not the one sealed.
+        # Medium is what is to be looked at: a program refused, one that reached
+        # something without saying so, a failure that ended a process.
+        # Info is what is said once: files with no end, a seal of the runtime,
+        # the number of files, the executables built. A rule for each, and the
+        # numbers, not a score
+        rows = []
+        high = 0
+        medium = 0
+        info = 0
+
+        walk problem through Ledger.first_of(problems, 20):
+            add "ALERT high chain: " + problem to rows
+            high = high + 1
+
+        provided measure(problems) > 20:
+            add "ALERT high chain: and " + to_phrase(measure(problems) - 20) + " more problems; bcc ledger lists every one" to rows
+            high = high + 1
+
+        walk subject through Ledger.first_of(found.runtime_refusals, 10):
+            add "ALERT high runtime: " + subject to rows
+            high = high + 1
+
+        refused = measure(found.refusals) + found.more_refusals
+
+        provided refused > 0:
+            add "ALERT medium refused: " + to_phrase(refused) + " program(s) the warden refused, the first: " + found.refusals[0] to rows
+            medium = medium + 1
+
+        silent = measure(found.undeclared) + found.more_undeclared
+
+        provided silent > 0:
+            add "ALERT medium undeclared: " + to_phrase(silent) + " program(s) reached something and did not say so (asks), the first: " + found.undeclared[0] to rows
+            medium = medium + 1
+
+        stopped = measure(found.failures) + found.more_failures
+
+        provided stopped > 0:
+            add "ALERT medium failures: " + to_phrase(stopped) + " kind(s) of failure ended a process, the first: " + found.failures[0] to rows
+            medium = medium + 1
+
+        provided measure(found.bad_exits) + found.more_bad_exits > 0:
+            add "ALERT info exits: " + to_phrase(measure(found.bad_exits) + found.more_bad_exits) + " kind(s) of exit that is not 0, the first: " + found.bad_exits[0] to rows
+            info = info + 1
+
+        provided measure(noexit) > 0:
+            add "ALERT info no end: " + to_phrase(measure(noexit)) + " process(es) before the newest have no exit line (stopped, or still running), the first is " + noexit[0] to rows
+            info = info + 1
+
+        provided measure(found.seals) > 0:
+            add "ALERT info runtime: sealed " + to_phrase(measure(found.seals)) + " time(s), the last: " + found.seals[measure(found.seals) - 1] to rows
+            info = info + 1
+
+        provided files > 1000:
+            add "ALERT info size: " + to_phrase(files) + " ledger files; nothing here removes a file, so move the folder aside when it is no longer needed" to rows
+            info = info + 1
+
+        provided found.built > 0:
+            add "ALERT info built: " + to_phrase(found.built) + " executable(s) were built; bcc built FILE says whether one is recorded" to rows
+            info = info + 1
+
+        give {"rows": rows, "high": high, "medium": medium, "info": info}
+
+    job alerts(folder: Phrase):
+        # `bcc ledger alerts`: the chain checked as `bcc ledger` checks it, and
+        # then what the lines say that is to be looked at (Ledger.alert_rows).
+        # Exit 1 when there is a high alert
+        call Ledger.files(folder) as names
+        kept = []
+        counted = 0
+        problems = []
+        noexit = []
+        position = 0
+
+        walk name through names:
+            content = Runtime.read_shared(folder + "/" + name)
+
+            provided content == -1:
+                add name + ": the file cannot be read" to problems
+            otherwise:
+                written = Memory.text(content)
+                checked = Ledger.check(name, written)
+                problems = problems + checked.problems
+
+                provided checked.seen > position:
+                    add Ledger.removed_problem(name, checked.seen, position) to problems
+
+                ended = no
+
+                walk line through by_lines(written):
+                    parts = Ledger.split(line)
+
+                    provided parts.ok:
+                        counted = counted + 1
+                        ended = parts.kind == "exit"
+
+                        provided Ledger.relevant(parts.kind):
+                            add parts to kept
+
+                provided lacking ended also position < measure(names) - 1:
+                    add name to noexit
+
+            position = position + 1
+
+        found = Ledger.alert_rows(Ledger.tally(kept, counted), problems, noexit, measure(names))
+        call Runtime.put_line("LEDGER ALERTS " + folder + ": " + to_phrase(measure(names)) + " files, " + to_phrase(counted) + " lines") as counted_line
+
+        walk row through found.rows:
+            call Runtime.put_line(row) as told
+
+        call Runtime.put_line("LEDGER ALERTS " + to_phrase(found.high) + " high, " + to_phrase(found.medium) + " medium, " + to_phrase(found.info) + " info") as verdict
+
+        provided found.high > 0:
+            give 1
+
+        give 0
+
+    job anchor_text(entries: Series):
+        # the text of an anchor: a first line `bcc-ledger-anchor sealed DIGEST`,
+        # where DIGEST is the SHA-256 of the rows under it, and a row `FILE
+        # LINES HASH` for each file of the ledger: how many lines it had and the
+        # hash of the last. Kept somewhere BCC does not write, it is what shows
+        # a file that was cut short or removed since, which the chain of a file
+        # cannot show of its own end
+        rows = []
+
+        walk entry through entries:
+            add entry.name + " " + to_phrase(entry.lines) + " " + entry.hash to rows
+
+        body = stitch(rows, "\n") + "\n"
+        give "bcc-ledger-anchor sealed " + Runtime.sha256_of(body) + "\n" + body
+
+    job anchor_record(text: Phrase):
+        # an anchor read strictly: {"ok", "why", "entries"}; the first line is
+        # `bcc-ledger-anchor sealed DIGEST`, every row `FILE LINES HASH`, and
+        # DIGEST is the SHA-256 of the rows
+        bad = {"ok": no, "why": "", "entries": []}
+        rows = by_lines(text)
+        first = []
+
+        provided measure(rows) > 0:
+            first = cut_at(rows[0], " ")
+
+        provided (measure(first) != 3
+                alternatively first[0] != "bcc-ledger-anchor"
+                alternatively first[1] != "sealed"
+                alternatively measure(first[2]) != 64):
+            give card_set(bad, "why", "the first line is not `bcc-ledger-anchor sealed DIGEST`")
+
+        entries = []
+        body = ""
+
+        walk row through excerpt(rows, 1, measure(rows)):
+            provided row != "":
+                pieces = cut_at(row, " ")
+
+                provided (measure(pieces) != 3
+                        alternatively lacking Runtime.ledger_digits(pieces[1])
+                        alternatively measure(pieces[2]) != 64):
+                    give card_set(bad, "why", "a row is not `FILE LINES HASH`: " + row)
+
+                add {"name": pieces[0], "lines": to_whole(pieces[1]), "hash": pieces[2]} to entries
+                body = body + row + "\n"
+
+        provided Runtime.sha256_of(body) != first[2]:
+            give card_set(bad, "why", "the rows do not agree with the digest of the first line")
+
+        give {"ok": yes, "why": "", "entries": entries}
+
+    job line_hash(content: Phrase, number: Whole):
+        # the hash of the line numbered `number` in a file, or "" when the file
+        # has no such line
+        walk line through by_lines(content):
+            parts = Ledger.split(line)
+
+            provided parts.ok also parts.number == number:
+                give parts.hash
+
+        give ""
+
+    job anchor_problems(entry: Card, content: Phrase):
+        # what a file has become since it was anchored, in words, or "": it must
+        # still hold the line that was last when it was anchored, with the hash
+        # that line had
+        found = Ledger.line_hash(content, entry.lines)
+
+        provided found == "":
+            give entry.name + ": it had " + to_phrase(entry.lines) + " lines when it was anchored and has fewer now, so its end was cut off"
+
+        provided found != entry.hash:
+            give entry.name + ": line " + to_phrase(entry.lines) + " is not the line that was anchored"
+
+        give ""
+
+    job anchor(folder: Phrase, output: Phrase):
+        # `bcc ledger anchor FILE`: writes the anchor of a ledger that checks
+        # whole. A file that exists is not written over: an anchor is written
+        # once, and the next is another file
+        provided Runtime.reserved_named(output) != "":
+            call Runtime.warn_line("cannot write " + output + ": " + Runtime.reserved_named(output)) as refused
+            give 2
+
+        provided Runtime.attributes(output) >= 0:
+            call Runtime.put_line("ANCHOR REFUSED " + output + " is already there: an anchor is written once") as refused
+            give 1
+
+        call Ledger.files(folder) as names
+        entries = []
+
+        walk name through names:
+            content = Runtime.read_shared(folder + "/" + name)
+
+            provided content == -1:
+                call Runtime.put_line("ANCHOR REFUSED " + name + " cannot be read") as unread
+                give 1
+
+            checked = Ledger.check(name, Memory.text(content))
+
+            provided measure(checked.problems) > 0:
+                call Runtime.put_line("ANCHOR REFUSED the ledger is not whole: " + checked.problems[0] + "; bcc ledger says more") as broken
+                give 1
+
+            add {"name": name, "lines": checked.entries, "hash": checked.hash} to entries
+
+        provided measure(entries) == 0:
+            call Runtime.put_line("ANCHOR REFUSED there is no ledger file to anchor") as empty
+            give 1
+
+        provided Runtime.save_text(output, Ledger.anchor_text(entries)) == 0:
+            call Runtime.warn_line("cannot write " + output) as unwritten
+            give 2
+
+        call Runtime.put_line("ANCHOR " + output + " " + to_phrase(measure(entries)) + " file(s), sealed") as told
+        give 0
+
+    job check_anchor(folder: Phrase, path: Phrase):
+        # `bcc ledger check-anchor FILE`: every file the anchor lists must be
+        # there, with its last anchored line as it was; files newer than the
+        # anchor are counted and are no problem. Exit 0 whole, 1 for a file cut
+        # short or removed or an anchor that does not agree with itself, 2 for
+        # an anchor that cannot be read
+        call Runtime.read_file(path) as found
+
+        provided found == -1:
+            call Runtime.warn_line("cannot read " + path) as unread
+            give 2
+
+        record = Ledger.anchor_record(Memory.text(found))
+
+        provided lacking record.ok:
+            call Runtime.put_line("ANCHOR DAMAGED " + path + ": " + record.why) as damaged
+            give 1
+
+        call Ledger.files(folder) as names
+        problems = []
+        listed = []
+
+        walk entry through record.entries:
+            add entry.name to listed
+            content = Runtime.read_shared(folder + "/" + entry.name)
+
+            provided content == -1:
+                add entry.name + ": the file is gone, or cannot be read" to problems
+            otherwise:
+                said = Ledger.anchor_problems(entry, Memory.text(content))
+
+                provided said != "":
+                    add said to problems
+
+        newer = 0
+
+        walk name through names:
+            provided lacking (name among listed):
+                newer = newer + 1
+
+        provided measure(problems) == 0:
+            call Runtime.put_line("ANCHOR OK " + to_phrase(measure(record.entries)) + " file(s) are as anchored, and " + to_phrase(newer) + " newer") as verdict
+            give 0
+
+        call Runtime.put_line("ANCHOR BROKEN " + to_phrase(measure(problems)) + " problem(s)") as verdict
+
+        walk problem through problems:
+            call Runtime.put_line("PROBLEM " + problem) as told
+
+        give 1
+
+    job built_matches(rows: Series, digest: Phrase, exe: Phrase):
+        # the `built` lines of the ledger about an executable, as {"matched",
+        # "other"}: the lines that give its SHA-256, and the lines that give the
+        # same path with another SHA-256. A row is a line cut by Ledger.split
+        # with the name of its file
+        matched = []
+        other = []
+
+        walk row through rows:
+            subject = " " + row.parts.subject
+
+            provided Ledger.field_of(subject, "sha256") == digest:
+                add row to matched
+            otherwise provided Ledger.field_of(subject, "exe") == exe:
+                add row to other
+
+        give {"matched": matched, "other": other}
+
+    job built(path: Phrase):
+        # `bcc built FILE`: whether the ledger holds the line `built` of an
+        # executable, found by its SHA-256 as it is on the disk now. Exit 0 it
+        # is recorded, 1 it is not, 3 the ledger holds this path with another
+        # SHA-256 (it is not what was built), 2 it cannot be read or there is no
+        # ledger
+        call Runtime.read_file(path) as found
+
+        provided found == -1:
+            call Runtime.warn_line("cannot read " + path) as unread
+            give 2
+
+        folder = Runtime.ledger_folder()
+
+        provided folder == "":
+            call Runtime.warn_line("the ledger is not open in this process") as told
+            give 2
+
+        digest = Runtime.sha256_of(Memory.text(found))
+        call Ledger.files(folder) as names
+        rows = []
+
+        walk name through names:
+            content = Runtime.read_shared(folder + "/" + name)
+
+            provided content != -1:
+                walk line through by_lines(Memory.text(content)):
+                    # a line that cannot be a `built` line is not cut into its
+                    # parts: a ledger of hundreds of files holds tens of
+                    # thousands of lines, and this is asked of all of them
+                    provided holds(line, " built sha256="):
+                        parts = Ledger.split(line)
+
+                        provided parts.ok also parts.kind == "built":
+                            add {"name": name, "parts": parts} to rows
+
+        about = Ledger.built_matches(rows, digest, substitute(path, " ", "_"))
+
+        provided measure(about.matched) > 0:
+            call Runtime.put_line("BUILT " + path + " sha256 " + digest) as told
+
+            walk row through Ledger.first_of(about.matched, 5):
+                call Runtime.put_line("  " + Ledger.line_text(row.name, row.parts)) as shown
+
+            give 0
+
+        provided measure(about.other) > 0:
+            call Runtime.put_line("CHANGED " + path + " has sha256 " + digest + " and the ledger records this path with another:") as told
+
+            walk row through Ledger.first_of(about.other, 5):
+                call Runtime.put_line("  " + Ledger.line_text(row.name, row.parts)) as shown
+
+            give 3
+
+        call Runtime.put_line("UNKNOWN " + path + " sha256 " + digest + ": no line of the ledger says BCC built it") as told
+        give 1
+
+    job most_found():
+        # the most lines `find` and `tree` print; the rest are counted
+        give 500
+
+    job shortened(text: Phrase, most: Whole):
+        provided measure(text) <= most:
+            give text
+
+        give excerpt(text, 0, most) + "..."
+
+    job line_text(name: Phrase, parts: Card):
+        # a line of the ledger as `show` and `find` print it: its time, the
+        # number of the process that wrote it (the end of its file's name), its
+        # kind, and what it concerns
+        give (Ledger.time_text(parts.stamp) + " [" + excerpt(name, 20, 28) + "] " + parts.kind + " "
+                + parts.subject)
+
+    job field_of(subject: Phrase, name: Phrase):
+        # the value of ` name=VALUE` in the subject of an open line, up to the
+        # next space, or "" when it has none (the open line of an earlier
+        # release has no parent, user, or machine)
+        marker = " " + name + "="
+        at = place_of(subject, marker)
+
+        provided at < 0:
+            give ""
+
+        give cut_at(excerpt(subject, at + measure(marker), measure(subject)), " ")[0]
+
+    job person_of(subject: Phrase):
+        # who ran a process and where, as `USER on MACHINE`, from its open line
+        who = Ledger.field_of(subject, "user")
+
+        provided who == "":
+            give "unknown"
+
+        give who + " on " + Ledger.field_of(subject, "machine")
+
+    job process_of(name: Phrase, parts: Card):
+        # a process, from the first line of its file: {"name" (its file),
+        # "stamp", "program", "parent" (the file of the process that started it,
+        # or "none", or "" in an earlier release), "who", "command"}
+        subject = parts.subject
+        program = subject
+        at = place_of(subject, " in=")
+
+        provided at > 4:
+            program = excerpt(subject, 4, at)
+
+        command = ""
+        command_at = place_of(subject, " cmd=")
+
+        provided command_at >= 0:
+            command = excerpt(subject, command_at + 5, measure(subject))
+
+        give {"name": name, "stamp": parts.stamp, "program": program,
+                "parent": Ledger.field_of(subject, "parent"), "who": Ledger.person_of(subject),
+                "command": command}
+
+    job process_text(item: Card):
+        give (Ledger.time_text(item.stamp) + " [" + excerpt(item.name, 20, 28) + "] "
+                + Ledger.shortened(item.command, 100) + "  (" + item.who + ")")
+
+    job opens(folder: Phrase):
+        # every process of the ledger, oldest first (Ledger.process_of), from
+        # the first line of each file
+        call Ledger.files(folder) as names
+        found = []
+
+        walk name through names:
+            content = Runtime.read_shared(folder + "/" + name)
+
+            provided content != -1:
+                written = by_lines(Memory.text(content))
+
+                provided measure(written) > 0:
+                    parts = Ledger.split(written[0])
+
+                    provided parts.ok also parts.kind == "open":
+                        add Ledger.process_of(name, parts) to found
+
+        give found
+
+    job tree_rows(processes: Series):
+        # the processes as rows, oldest first, each indented two spaces for each
+        # process above it: one that names a parent that is in the list is one
+        # deeper than it, and one that does not (it names none, or its ledger is
+        # of an earlier release, or the file of its parent is gone) is at the
+        # left
+        depth = {}
+        out = []
+
+        walk item through processes:
+            level = 0
+
+            provided keeps_key(depth, item.parent):
+                level = depth[item.parent] + 1
+
+            depth = card_set(depth, item.name, level)
+            add fill_front("", level * 2, " ") + Ledger.process_text(item) to out
+
+        give out
+
+    job mentions(parts: Card, word: Phrase):
+        # whether a line is about `word`: its kind is the word, or the word is
+        # in what it concerns (case does not matter)
+        lowered = in_lowercase(word)
+
+        provided in_lowercase(parts.kind) == lowered:
+            give yes
+
+        give holds(in_lowercase(parts.subject), lowered)
+
+    job find(folder: Phrase, word: Phrase):
+        # `bcc ledger find WORD`: every line of the ledger that is about the
+        # word, in time order, as `show` prints it, and how many there were. It
+        # answers who touched a file, or what ran a program
+        call Ledger.files(folder) as names
+        total = 0
+        shown = 0
+
+        walk name through names:
+            content = Runtime.read_shared(folder + "/" + name)
+
+            provided content != -1:
+                walk line through by_lines(Memory.text(content)):
+                    parts = Ledger.split(line)
+
+                    provided parts.ok also Ledger.mentions(parts, word):
+                        total = total + 1
+
+                        provided shown < Ledger.most_found():
+                            call Runtime.put_line(Ledger.line_text(name, parts)) as told
+                            shown = shown + 1
+
+        provided total > shown:
+            call Runtime.put_line("and " + to_phrase(total - shown) + " more lines not shown") as rest
+
+        call Runtime.put_line("LEDGER FIND " + word + ": " + to_phrase(total) + " line(s)") as counted
+
+        provided total == 0:
+            give 1
+
+        give 0
+
+    job tree(folder: Phrase):
+        # `bcc ledger tree`: every process of the ledger, under the one that
+        # started it
+        call Ledger.opens(folder) as processes
+        rows = Ledger.tree_rows(processes)
+
+        call Runtime.put_line("LEDGER TREE " + to_phrase(measure(rows))
+                + " process(es), each under the process that started it") as counted
+
+        shown = 0
+
+        walk row through rows:
+            provided shown < Ledger.most_found():
+                call Runtime.put_line(row) as told
+
+            shown = shown + 1
+
+        provided shown > Ledger.most_found():
+            call Runtime.put_line("and " + to_phrase(shown - Ledger.most_found()) + " more not shown") as rest
+
+        give 0
+
+    job command(rest: Series):
+        # what follows `bcc ledger`: nothing to check the ledger, `show` and an
+        # optional number of lines to print, `summary`, `tree`, or `find` and a
+        # word
+        folder = Runtime.ledger_folder()
+
+        provided folder == "":
+            call Runtime.warn_line("the ledger is not open in this process") as told
+            give 2
+
+        provided measure(rest) == 0:
+            call Ledger.verify(folder) as code
+            give code
+
+        provided rest[0] == "summary" also measure(rest) == 1:
+            call Ledger.summary(folder) as code
+            give code
+
+        provided rest[0] == "tree" also measure(rest) == 1:
+            call Ledger.tree(folder) as code
+            give code
+
+        provided rest[0] == "alerts" also measure(rest) == 1:
+            call Ledger.alerts(folder) as code
+            give code
+
+        provided rest[0] == "anchor" also measure(rest) == 2:
+            call Ledger.anchor(folder, rest[1]) as code
+            give code
+
+        provided rest[0] == "check-anchor" also measure(rest) == 2:
+            call Ledger.check_anchor(folder, rest[1]) as code
+            give code
+
+        provided rest[0] == "find" also measure(rest) == 2:
+            call Ledger.find(folder, rest[1]) as code
+            give code
+
+        provided rest[0] == "show" also measure(rest) <= 2:
+            count = 40
+
+            provided measure(rest) == 2:
+                provided lacking Runtime.ledger_digits(rest[1]):
+                    call Runtime.warn_line("usage: bcc ledger show [COUNT]") as told
+                    give 2
+
+                count = to_whole(rest[1])
+
+            call Ledger.show(folder, count) as code
+            give code
+
+        call Runtime.warn_line("usage: bcc ledger | bcc ledger show [COUNT] | bcc ledger summary | bcc ledger tree | bcc ledger find WORD | bcc ledger alerts | bcc ledger anchor FILE | bcc ledger check-anchor FILE") as told
+        give 2

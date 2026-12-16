@@ -1,0 +1,60 @@
+## Purpose:
+##     A small graphical program used by tests/gui_messages.bcc to compare the
+##     real window path with the headless path: a form with a text field, a
+##     check box, and a button. It prints one line for every event it receives,
+##     then the final values of the field and the check box, and saves its final
+##     picture to the file named by its first argument.
+##
+## Communication / relationships:
+##     Built by the test with `bcc build`, then run twice with the same input:
+##     once in a real window, where the test posts Windows messages to it
+##     (PostMessageA), and once headless, where the same input arrives as a
+##     script (BCC_GUI=headless, BCC_GUI_SCRIPT).
+##     The two runs must print the same lines and save byte-identical pictures.
+##     The test finds the window by its class (BCCWindow) and its title, "BCC
+##     window fixture", so the title must stay unique to this program.
+##
+## Settings / parameters:
+##     One argument: the path of the BCC picture to save when the loop ends. The
+##     window is 400 by 300; the field is at y 12 to 42, the check box at 46 to
+##     74, and the button at 78 to 110 (printed on the first line, so a layout
+##     change shows up in the output).
+##
+## Edge cases:
+##     The loop ends on a close event (the window was closed) or an idle event
+##     (a headless script has run out); neither is printed.
+##     The picture is drawn from the toolkit's state after the window is gone,
+##     so it does not depend on what Windows last displayed.
+##
+## Known limitations:
+##     Without an argument no picture is saved.
+##
+## Examples:
+##     bcc.exe build tests\fixtures\gui_app.bcc build\gui_app.exe
+##     build\gui_app.exe build\gui-window.bccpic
+
+job start():
+    call Command.arguments() as arguments
+
+    call GUI.window({"id": "main", "title": "BCC window fixture", "width": 400,
+            "height": 300}) as window
+
+    call GUI.column(window, {"id": "root"}) as root
+    call GUI.input(root, {"id": "name", "label": "Name", "value": ""}) as name
+    call GUI.checkbox(root, {"id": "agree", "text": "I agree", "value": no}) as agree
+    call GUI.button(root, {"id": "ok", "text": "OK"}) as ok
+    call GUI.on(ok, "click", "App.ok") as bound
+    show "name at " + to_phrase(GUI.rect_of("name")) + ", agree at " + to_phrase(GUI.rect_of("agree")) + ", ok at " + to_phrase(GUI.rect_of("ok"))
+    call GUI.run(window) as event
+
+    during event.type != "close" also event.type != "idle":
+        show event.type + " " + to_phrase(event.widget) + " " + to_phrase(event.value) + " " + to_phrase(event.operation)
+        call GUI.run(window) as event
+
+    show "name=" + to_phrase(GUI.get("name", "value")) + " agree=" + to_phrase(GUI.get("agree",
+            "value"))
+
+    provided measure(arguments) > 0:
+        call GUI.save_frame(window, arguments[0]) as saved
+
+    give success

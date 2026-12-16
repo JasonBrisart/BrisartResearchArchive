@@ -1,0 +1,101 @@
+## Purpose:
+##     How a BCC program learns about the command that started it, written in
+##     BCC: the arguments it was given and the environment variables it can see.
+##     Without it only raw-mode code could read either, which would make it
+##     impossible to write an ordinary command-line tool.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Command job. Reads the
+##     process command line (Windows.command_line) and environment (Runtime.env
+##     in runtime/process.bcc). Both jobs have an effect and are called with
+##     `call`: arguments has process.read and environment has environment.read,
+##     so `bcc audit` shows which programs look at either. User programs may not
+##     define a library named Command. Command.environment is in the environment
+##     sector, so it is for code at ring 8 and inward (compiler/rings.bcc,
+##     Rings.sectors); Command.arguments is open to every ring.
+##
+## Settings / parameters:
+##     Command.arguments() returns the arguments after the program's own name as
+##     a Series of Phrase, split the way Windows splits a command line (spaces
+##     separate, double quotes group, a backslash before a quote escapes it).
+##     Command.environment(name) returns the value of an environment variable,
+##     or "" when it is not set.
+##
+## Edge cases:
+##     An argument that is empty is kept (written ""). Environment names are
+##     case-insensitive on Windows. A program started by `bcc run` receives
+##     exactly the arguments given after the source file.
+##
+## Known limitations:
+##     Arguments are bytes, not decoded from the console code page; non-ASCII
+##     arguments arrive as the operating system provides them. There is no way
+##     to set an environment variable from an ordinary program (that is a
+##     raw-mode power).
+##
+## Examples:
+##     call Command.arguments() as arguments
+##     call Command.environment("HOME") as home
+
+raw mode
+
+library Command:
+    job arguments():
+        line = Memory.text(Runtime.c_name(Windows.command_line()))
+        characters = []
+
+        walk character through line:
+            add character to characters
+
+        out = []
+        current = ""
+        started = no
+        quoted = no
+        index = 0
+        size = measure(characters)
+
+        during index < size:
+            slashes = 0
+
+            during index < size also characters[index] == "\\":
+                slashes = slashes + 1
+                index = index + 1
+
+            provided index < size also characters[index] == "\"":
+                current = current + "\\" * quotient(slashes, 2)
+
+                provided slashes % 2 == 1:
+                    current = current + "\""
+                otherwise:
+                    quoted = lacking quoted
+
+                started = yes
+                index = index + 1
+            otherwise:
+                current = current + "\\" * slashes
+
+                provided slashes > 0:
+                    started = yes
+
+                provided index < size:
+                    character = characters[index]
+
+                    provided (character == " " alternatively character == "\t") also lacking quoted:
+                        provided started:
+                            add current to out
+
+                        current = ""
+                        started = no
+                    otherwise:
+                        current = current + character
+                        started = yes
+
+                    index = index + 1
+
+        provided started:
+            add current to out
+
+        give excerpt(out, 1, measure(out))
+
+    job environment(name: Phrase):
+        call Runtime.ledger_note("env", name)
+        give Runtime.env(name)

@@ -1,0 +1,264 @@
+## Purpose:
+##     `bcc layout`: writes a BCC source file in the rail layout, or back in the
+##     plain layout, and proves that the two mean the same program. A file in
+##     the plain layout is indented by four spaces for each level of block;
+##     in the rail layout each level is a rail mark, a bar and a space, at the
+##     start of the line (compiler/layout.bcc reads it). `bcc layout rails
+##     SOURCE OUTPUT` reads a file in the plain layout and writes OUTPUT in the
+##     rail layout, and `bcc layout plain SOURCE OUTPUT` does the reverse.
+##     Neither writes anything until it has read both texts back with the
+##     compiler's own parser (Parser.rows) and found that they have exactly the
+##     same rows, the same line, the same level, and the same text for every
+##     one, so a file that does not read, or a conversion that changed a row, is
+##     refused and no file is written. A continuation line of a bracket is
+##     written under its statement with the rail marks of the statement and then
+##     spaces, so that the rails show the blocks of a file and nothing else.
+##
+## Communication / relationships:
+##     cli.bcc calls Rails.command with what follows `bcc layout`. This module
+##     reads text with by_lines and cut_at, measures it with Parser.scan_line
+##     (compiler/parser.bcc), the compiler's own rule for where a Phrase and a
+##     comment are and how deep a bracket is, so the converter and the compiler
+##     can never disagree about where a statement goes on to another line, and
+##     asks Parser.rows for the rows of both texts. The reading of the rail
+##     layout is compiler/layout.bcc's (Layout.plain_of, Layout.is_railed). It
+##     writes with Runtime.save_text and refuses the reserved folders with
+##     Runtime.reserved_named, as the other tools that write a file do.
+##     tests/layout.bcc checks every job and the conversion of every .bcc file
+##     of the BCC folder.
+##
+## Settings / parameters:
+##     bcc layout rails SOURCE OUTPUT and bcc layout plain SOURCE OUTPUT: exit 0
+##     when OUTPUT was written and says LAYOUT with the direction, the two
+##     names, the number of lines, and the number of rows that are the same;
+##     exit 1 when the conversion was refused (the file is already in that
+##     layout, a line cannot be written, or the rows are not the same), with the
+##     reason; exit 2 when SOURCE cannot be read, OUTPUT cannot be written or is
+##     in a reserved folder, or the command is not written right. OUTPUT is
+##     never written over a file that is there. Rails.written(source) ->
+##     {"error", "text"}: the rail layout of a source in the plain layout.
+##     Rails.same_rows(left, right) -> {"why", "rows"}: "" for why and the
+##     number of rows when both texts read and have the same rows, else why not.
+##     Rails.convert(direction, source, output) does one conversion, and
+##     Rails.command(rest) -> the exit code is the command. Rails.tab_error,
+##     Rails.bar_error, Rails.levels_error, Rails.part_error(number, spaces),
+##     and Rails.already_error() are the messages.
+##
+## Edge cases:
+##     A line that is empty or of spaces only is written as an empty line. The
+##     spaces before a line are counted: each four are a mark and what is left
+##     is written after the marks, so that a comment indented by six spaces is
+##     written with one mark and two spaces, and reads back as six. A line of
+##     the plain layout that is less than one level in (one to three spaces) and
+##     is not a continuation cannot be written, since it would begin with a
+##     space in the rail layout, and is refused with its line; a line that
+##     begins with a tab or whose text begins with a bar is refused for its own
+##     reason. A continuation line (one inside an open bracket, as Parser.rows
+##     reads it) gets the marks of its statement, and at least one, and the rest
+##     of its indentation as spaces; one that is indented less than its
+##     statement gets the marks that fit. A comment that stands on a line inside
+##     an open bracket is a continuation line. More than 64 levels cannot be
+##     written.
+##
+## Known limitations:
+##     Only a file that the compiler reads can be converted, since the proof is
+##     the compiler's rows, so a file that does not parse is refused with its
+##     error, and the layout of a file that is half written cannot be changed.
+##     The conversion is line for line and keeps every comment and every blank
+##     line, but it does not choose the layout of a comment: a comment is
+##     written with the marks of the spaces before it. The output of `bcc layout
+##     plain` is the plain layout the compiler reads and not necessarily the
+##     canonical layout of `bcc fmt`; run `bcc fmt` on it. Line endings are made
+##     line feeds.
+##
+## Examples:
+##     bcc.exe layout rails tools\\ledger.bcc build\\ledger-rails.bcc
+##
+##     bcc.exe layout plain build\\ledger-rails.bcc build\\ledger-plain.bcc
+
+raw mode
+needs "../compiler/layout.bcc"
+needs "../compiler/parser.bcc"
+
+library Rails:
+    job tab_error(number: Whole):
+        give "line " + to_phrase(number) + ": a tab cannot be written as rail marks"
+
+    job bar_error(number: Whole):
+        give "line " + to_phrase(number) + ": a line whose text begins with | cannot be written as rail marks"
+
+    job levels_error(number: Whole):
+        give "line " + to_phrase(number) + ": more than " + to_phrase(Layout.most_marks()) + " levels cannot be written as rail marks"
+
+    job part_error(number: Whole, spaces: Whole):
+        give ("line " + to_phrase(number) + ": an indentation of " + to_phrase(spaces) + " space(s) that is less than a level cannot be written as rail marks")
+
+    job already_error():
+        give "this source is already in the rail layout"
+
+    job written(source: Phrase):
+        # a source in the plain layout written in the rail layout, as {"error",
+        # "text"}. Each line is one line, so the lines keep their numbers: its
+        # leading spaces are four to a mark, a line of a bracket that is still
+        # open takes the marks of its statement and then spaces, and an empty
+        # line is empty. Where a statement goes on is asked of the compiler's
+        # own rule (Parser.scan_line), as Parser.rows asks it
+        provided Layout.is_railed(source):
+            give {"error": Rails.already_error(), "text": ""}
+
+        out = []
+        number = 0
+        holding = no
+        held_depth = 0
+        statement = 0
+
+        walk raw through by_lines(source):
+            number = number + 1
+
+            provided clear_edges(raw) == "":
+                add "" to out
+                skip
+
+            size = measure(raw)
+            spaces = 0
+
+            during (spaces < size
+                    also spaces <= 4 * Layout.most_marks() + 3
+                    also phrase_at(raw, spaces) == " "):
+                spaces = spaces + 1
+
+            rest = excerpt(raw, spaces, size)
+            lead = phrase_at(rest, 0)
+
+            provided lead == "\t":
+                give {"error": Rails.tab_error(number), "text": ""}
+
+            provided lead == "|":
+                give {"error": Rails.bar_error(number), "text": ""}
+
+            continuing = holding
+
+            provided holding:
+                scanned = Parser.scan_line(clear_edges(raw), held_depth)
+
+                provided clear_edges(scanned.code) != "":
+                    held_depth = scanned.depth
+
+                    provided held_depth <= 0:
+                        holding = no
+            otherwise:
+                scanned = Parser.scan_line(raw, 0)
+
+                provided clear_edges(scanned.code) != "" also scanned.depth > 0:
+                    holding = yes
+                    held_depth = scanned.depth
+                    statement = quotient(spaces, 4)
+
+            marks = quotient(spaces, 4)
+
+            provided continuing:
+                marks = greatest(statement, 1)
+
+                provided spaces < 4 * marks:
+                    marks = quotient(spaces, 4)
+
+            provided marks > Layout.most_marks():
+                give {"error": Rails.levels_error(number), "text": ""}
+
+            extra = spaces - 4 * marks
+
+            provided marks == 0 also extra > 0:
+                give {"error": Rails.part_error(number, extra), "text": ""}
+
+            add "| " * marks + " " * extra + rest to out
+
+        give {"error": absent, "text": stitch(out, "\n") + "\n"}
+
+    job same_rows(left: Phrase, right: Phrase):
+        # whether two texts, each in either layout, are the same program as the
+        # compiler reads them: {"why", "rows"}, "" and how many rows when every
+        # row has the same line, level, and text, else why not
+        left_read = Parser.rows(left)
+
+        provided left_read.error != absent:
+            give {"why": "the first text does not read: " + left_read.error, "rows": 0}
+
+        right_read = Parser.rows(right)
+
+        provided right_read.error != absent:
+            give {"why": "the second text does not read: " + right_read.error, "rows": 0}
+
+        provided measure(left_read.rows) != measure(right_read.rows):
+            give {"why": "the first text has " + to_phrase(measure(left_read.rows)) + " rows and the second has " + to_phrase(measure(right_read.rows)),
+                    "rows": 0}
+
+        walk position, row through left_read.rows:
+            other = right_read.rows[position]
+
+            provided (row.line != other.line
+                    alternatively row.level != other.level
+                    alternatively row.text != other.text):
+                give {"why": "row " + to_phrase(position + 1) + " (line " + to_phrase(row.line) + " of the first text) is not the same in both",
+                        "rows": 0}
+
+        give {"why": "", "rows": measure(left_read.rows)}
+
+    job refused(why: Phrase):
+        call Runtime.put_line("LAYOUT REFUSED " + why) as told
+        give 1
+
+    job convert(direction: Phrase, source_path: Phrase, output_path: Phrase):
+        # one conversion, with its proof: nothing is written until the compiler
+        # reads both texts and finds the same rows. Never over a file that is
+        # there
+        provided Runtime.reserved_named(output_path) != "":
+            call Runtime.warn_line("cannot write " + output_path + ": " + Runtime.reserved_named(output_path)) as unwritable
+            give 2
+
+        found = Runtime.read_file(source_path)
+
+        provided found == -1:
+            call Runtime.warn_line("cannot read " + source_path) as unread
+            give 2
+
+        provided Runtime.attributes(output_path) >= 0:
+            call Rails.refused(output_path + " is already there: bcc layout does not write over a file") as already
+            give already
+
+        source = Memory.text(found)
+        made = {"error": absent, "text": ""}
+
+        provided direction == "rails":
+            made = Rails.written(source)
+        otherwise provided lacking Layout.is_railed(source):
+            made = {"error": source_path + " is not in the rail layout", "text": ""}
+        otherwise:
+            made = Layout.plain_of(source)
+
+        provided made.error != absent:
+            call Rails.refused(source_path + ": " + made.error) as unwritten
+            give unwritten
+
+        proof = Rails.same_rows(source, made.text)
+
+        provided proof.why != "":
+            call Rails.refused(source_path + ": the two layouts are not the same program (" + proof.why + ")") as unproved
+            give unproved
+
+        call Runtime.make_parents(output_path) as made_folders
+
+        provided Runtime.save_text(output_path, made.text) == 0:
+            call Runtime.warn_line("cannot write " + output_path) as failed
+            give 2
+
+        call Runtime.put_line("LAYOUT " + direction + " " + source_path + " -> " + output_path + ": " + to_phrase(measure(by_lines(made.text))) + " lines, the same " + to_phrase(proof.rows) + " rows") as told
+        give 0
+
+    job command(rest: Series):
+        # what follows `bcc layout`: rails or plain, a source, and an output
+        provided measure(rest) == 3 also (rest[0] == "rails" alternatively rest[0] == "plain"):
+            call Rails.convert(rest[0], rest[1], rest[2]) as code
+            give code
+
+        call Runtime.warn_line("usage: bcc layout rails SOURCE.bcc OUTPUT.bcc | bcc layout plain SOURCE.bcc OUTPUT.bcc") as told
+        give 2

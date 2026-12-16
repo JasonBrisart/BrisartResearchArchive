@@ -1,0 +1,39 @@
+## Purpose:
+##     A graphical program in BCC's window language, one of three examples of
+##     the toolkit: a contact form built by calling the toolkit jobs directly
+##     (GUI.window, GUI.column, GUI.table, ...).
+##
+## Communication / relationships:
+##     Built and run headless by tests/gui_examples.bcc, which saves its first
+##     frame and compares the picture with a recorded hash. Run it in a real
+##     window with `bcc run examples\gui\gui_app.bcc`; it waits for the user
+##     until the window is closed. Its widgets and events are the GUI library
+##     (runtime/library/gui/model.bcc and the files beside it).
+##
+## Settings / parameters:
+##     BCC_GUI=headless runs without a window; BCC_GUI_SCRIPT names a .bccv file
+##     of scripted input (see runtime/library/gui/run.bcc).
+##
+## Edge cases:
+##     In a window the program ends when the window is closed, returning the
+##     close event.
+##
+## Known limitations:
+##     The handler jobs it names (Application.save) are not defined here; an
+##     event carries the name for the program to act on.
+##
+## Examples:
+##     bcc.exe run examples\gui\gui_app.bcc
+
+job start():
+    call GUI.window({"id": "main", "title": "BCC Contact", "width": 520, "height": 320}) as window
+    call GUI.column(window, {"id": "content", "padding": 12, "expand": yes}) as content
+    call GUI.label(content, {"id": "heading", "text": "Contact details"})
+    call GUI.input(content, {"id": "name", "value": ""})
+    call GUI.checkbox(content, {"id": "active", "text": "Active", "value": yes})
+    call GUI.table(content, {"id": "people", "columns": ["name", "status"], "rows": []})
+    call GUI.row(content, {"id": "actions"}) as actions
+    call GUI.button(actions, {"id": "save", "text": "Save"})
+    call GUI.button(actions, {"id": "quit", "text": "Quit"})
+    call GUI.run(window) as event
+    give event

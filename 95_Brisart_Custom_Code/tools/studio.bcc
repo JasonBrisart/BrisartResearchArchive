@@ -1,0 +1,3762 @@
+## Purpose:
+##     BCC Studio, written in BCC: a window in which a program is written,
+##     checked, built, run, tested, and tidied without leaving BCC. It lists the
+##     files of the folder it was started in, opens several at once, and edits
+##     them in a code editor with colours for the language's own words, line
+##     numbers, a caret and a selection, undo and redo, indenting with Tab,
+##     commenting with Ctrl+/, and find and replace (in a file and in the whole
+##     project). Check, Run, Build, Build all, Test, Format, and Lint are
+##     commands of the compiler that started Studio, run alongside it so the
+##     window stays alive while they work; their output appears as it is written
+##     (a Run gives the program its Arguments and an Input file and Stop ends
+##     the whole program; a Build says what it made, and Build all builds every
+##     program and test file under the folder Studio works in, each in a process
+##     of its own, and says which did not compile), the places where the
+##     compiler refused the program are marked in the editor and listed, and a
+##     click on one goes there. Nothing is ever lost: unsaved edits are kept in
+##     recovery files and come back the next time Studio starts, and a file is
+##     saved by writing a new copy beside it and replacing the old one; a write
+##     that fails is only a message, never the end of Studio.
+##     A Check, Build, or Export ends its output with a short summary of what
+##     happened (Tasks.summary), an Audit with what the program may touch
+##     (Tasks.audit_summary), and a command that failed with why the first
+##     problem was refused and what to try (Problems.advice_rows).
+##     A Run of a file that is not a program itself runs the run.bcc beside it
+##     (Tasks.run_target), and the status line names the program it started.
+##
+## Communication / relationships:
+##     Started by `bcc studio [FILE.bcc]` (cli.bcc), which builds this file like
+##     `bcc run` and starts it with the file as its argument; unlike every other
+##     file in tools/ it is a program with its own entry job (Studio.start), not
+##     a module compiled into bcc.exe, so the toolkit is loaded only when Studio
+##     is. The text of a file is tools/studio/document.bcc, what the editor
+##     shows is tools/studio/view.bcc, its colours tools/studio/syntax.bcc, the
+##     list of problems tools/studio/problems.bcc, finding
+##     tools/studio/search.bcc, the list of files tools/studio/project.bcc, and
+##     the compiler's work tools/studio/tasks.bcc. The window is the toolkit's
+##     (runtime/library/gui), drawn by BCC itself, and the editor is its `code`
+##     control, which paints what Studio gives it and reports every key, typed
+##     character, pointer position, and turn of the wheel back as an event. The
+##     compiler is found through the environment variable BCC_COMPILER, which
+##     `bcc studio`, `bcc run`, and `bcc verify` set to the path of the running
+##     compiler. Studio is never an executable of its own: it is this .bcc file,
+##     which bcc.exe builds, starts, and watches (cli.bcc, Cli.studio) each
+##     time, and a shortcut to bcc.exe with `studio --detach` opens it without a
+##     console window (the README says how to make one); the scratch executable
+##     `bcc studio` makes in build/ is deleted when Studio ends, as for every
+##     program `bcc run` runs. tests/studio.bcc tests the window by sending it
+##     the events a person would; the modules under tools/studio have tests of
+##     their own. tools/studio/readable.bcc makes a message that is too long for
+##     a panel several rows: Studio.show_output gives the Output panel the rows
+##     of every line (Readable.output_rows) and Studio.show_lists gives the
+##     Problems panel the rows of every problem with the problem each row
+##     belongs to (Readable.problem_rows, kept in the state as owners), both
+##     only when some line is too long, so the usual output is shown as it is
+##     and nothing is copied. Studio.wrap_width says how wide, from the editor's
+##     capacity.
+##
+## Settings / parameters:
+##     Studio.start takes the file to open from its first argument; with none it
+##     opens the files that were open when Studio was last closed
+##     (build/studio-session.txt). The look: two toolbars of quiet buttons
+##     (flat, with an edge only under the pointer) and one that is not: Run,
+##     filled in the accent colour. The first is New, Open, Save, and Save all,
+##     then Run, Stop, Check, Build, Build all, and Test; the second is Close
+##     and Revert, Format, Lint, and Audit (F4: `bcc audit`, what the program
+##     may touch, ended by Tasks.audit_summary), the File field, and at the
+##     right the Size control and the theme button. Stop is enabled only while
+##     something runs. The side column is PROJECT, which takes the whole of its
+##     height; the work column is a strip of tabs, one for each open file (named
+##     by file, or by path when two have the same name, with * after a changed
+##     one and a close button on each; Ctrl+Tab goes round them), the heading
+##     that names the file, the editor, which takes the rest, and under it the
+##     tabs: Problems, Output (the one shown at the start), Input (the program's
+##     arguments, its input file, and typed input), and Find (Find and Replace;
+##     Ctrl+F, or F3 with nothing typed to find, brings it up). PROJECT is a
+##     heading that counts the files, a heading over the editor names the file
+##     and marks it with * when it has unsaved changes (or says what to do when
+##     nothing is open), and the side keeps the run keys in view. The status
+##     line has the message at its left, the caret, unsaved changes, the number
+##     of problems, and the release at its right, and a coloured marker:
+##     amber while a command runs, green when it ended with 0, red when it
+##     failed or Studio caught an error (Studio.tone, Studio.tone_for). The
+##     theme button says which theme it switches to. Studio.start asks for the
+##     display's scaling before it makes the window (GUI.prepare: Windows then
+##     stops stretching the window, so the text is sharp, and the program makes
+##     the window and the text as large as the display needs) and draws the
+##     window in the toolkit's modern look (GUI.look) at the interface size:
+##     Auto, which is the display's scaling (Studio.auto_units: 100% on a
+##     display at 100 percent, 200% at 200 percent), or 100% to 400% in steps of
+##     50% (the toolkit's scale 2 to 8, in halves of a font pixel: at 100% a
+##     character is 6 by 10 pixels, at 150% 9 by 15, at 200% 12 by 20). The Size
+##     control, Ctrl+= and Ctrl+- (a step of 50%), and Ctrl+0 (Auto) change it
+##     (Studio.set_zoom), and with it the width of the side column and the
+##     height of the panels, which are in pixels (Studio.side_width,
+##     Studio.panels_height). The window is 1040 by 660 pixels at 96 DPI and as
+##     large to look at on any other display, kept inside the screen
+##     (Studio.window_size). When the window is moved to a display of another
+##     scaling Auto follows it (the event `dpi`, Studio.dpi_changed). Find is
+##     one row and Replace the next, so each fits at every size. The size and
+##     the theme are kept in studio-settings.txt (Studio.settings_path) and read
+##     at the next start, which opens a window maximised from 200% up; a safe
+##     start ignores the file and does not write it. The editor's scroll bars
+##     (the toolkit's, wider the larger the size) are taken with the mouse:
+##     dragging the thumb of the one at the side sends the event `scrollbar` and
+##     the document shows from that row (Studio.scroll_to), and the one along
+##     the bottom, which is there when a line is wider than the editor, sends
+##     `hscrollbar` (Studio.scroll_across); Shift with the wheel, or a wheel
+##     turned sideways, scrolls along (`hscroll`, Studio.hscroll). A
+##     double-click selects the word, a third press on the same row the line, a
+##     press in the numbers a line, and Shift with a press extends the selection
+##     (Studio.pointer). Ctrl+G, or the Line field, goes to a line
+##     (Studio.goto_line), and the window's title names the open file, with *
+##     when it has unsaved changes (Studio.window_title). The menu bar (File,
+##     Edit, View, Run, Tools, Help) drops menus down (the toolkit's menu_item
+##     with `entries`): the entries are made again when a menu opens
+##     (Studio.menu_opening), so what is enabled or ticked is what is true now
+##     (a file open, a command running, the theme, the panel shown), and
+##     choosing one is the event `menu`, which does what the button or the key
+##     of that name does (Studio.invoke). Files have names that end in .bcc: New
+##     makes untitled.bcc (untitled-2.bcc, ...) or the name typed in the File
+##     field when it is new, Save as writes a copy under the name typed there
+##     and opens it, and a name with no ending Studio edits gets .bcc after it
+##     (Studio.bcc_name), in New, Save as, and Open (which tries the name as it
+##     is first, then with .bcc). Neither New nor Save as writes over a file
+##     that exists. Find marks every match in the rows shown while its panel is
+##     the one shown (Studio.paint gives the editor View.hits), looks as it is
+##     typed in (Studio.find_live, on the event `change` of the field or of
+##     Match case: the first match at or after the selection is selected and the
+##     field keeps the focus) and says Match 3 of 12 (Studio.match_text,
+##     Search.tally); a bracket at the caret is marked with its partner
+##     (Document.bracket_match). The editor has Ctrl+D, Ctrl+Shift+K,
+##     Ctrl+Enter, Ctrl+Shift+Up and Down, and Ctrl+Backspace and Ctrl+Delete
+##     (Document.duplicate, delete_line, insert_line, move_lines, and
+##     delete_word), all in the Edit menu. The right button over the editor
+##     opens a menu (Studio.context_menu: the toolkit's event `context`,
+##     answered with GUI.popup_menu) and F10 opens the menu bar. A window that
+##     is resized refills the editor (the event `resize`, Studio.resized). The
+##     bars between the panes can be dragged (the event `split`, Studio.split:
+##     the side column no narrower than 120 pixels and leaving 360 for the
+##     editor, the panels no shorter than 60 and leaving 120 for the editor), a
+##     double-click puts a pane back, and what was dragged is kept in
+##     studio-settings.txt as two more lines (side and panels). The editor draws
+##     a faint indent guide down each block's indentation (View.guides, given to
+##     the editor as `guides` by Studio.paint), so the rows of one block are
+##     seen to belong together. View, Ruler at column 100 draws a faint line
+##     after column 100, where bcc fmt wraps (off until it is turned on; the
+##     choice is a line `ruler on` of the same file).
+##     The status line says how much is selected and how the lines end. The
+##     Filter field over the project list narrows it to the files whose path has
+##     every word typed (Project.matching, at most 200, Studio.build_rows),
+##     Ctrl+P goes to it, Enter opens the first match, and Escape puts the tree
+##     back. Ctrl with the wheel changes the interface size (the toolkit's event
+##     `zoom`). A name a person types is checked by Studio.name_refusal before
+##     it is used (characters Windows does not allow, a part that ends with a
+##     dot or a space, a device such as con or nul, a length), a name that
+##     differs from an open file only in case is that file (Studio.known_as),
+##     and a file with a zero in its first 8000 characters, or of more than
+##     4000000, is not opened (Studio.is_text). A file that another program
+##     changes is noticed every twenty seconds by its size (Runtime.file_size,
+##     which does not read it) and, for the active file when it is under 65536
+##     bytes, by its text: with no edits here it is read again, with edits here
+##     a person is told once, and Save asks before it replaces a file that
+##     changed (Studio.check_disk, Studio.save_file). A command does not start
+##     while a changed file could not be saved. The files of the last session
+##     that are gone are not opened again (Studio.restore). The Problems tab
+##     shows how many problems there are. Close others, Close all, Reopen closed
+##     file (Ctrl+Shift+T), Go to matching bracket (Ctrl+M), Copy output, and
+##     Clear output are in the menus. Run: the Arguments row is the text of the
+##     program's own arguments as a command line has them (`one "two words" 3`),
+##     added to `bcc run FILE`; the program's standard input is, in this order,
+##     the file the Input file row names, else what is typed in the Input panel
+##     (one line for each answer, written to build/studio-input.txt), else the
+##     file beside the program with the extension .input if there is one (the
+##     file `bcc verify` gives a parity program), so `ask` statements are
+##     answered from it; a named file that does not exist stops the Run before
+##     it starts and says so. Stop on a Run ends the program (it writes the file
+##     `bcc run` is watching, a name of its own for each Studio,
+##     tools/studio/tasks.bcc) and Stop on anything else ends the compiler;
+##     closing the window does the same. Build: after a successful build the
+##     output says `built FILE.exe (N bytes, SHA-256 DIGEST)`, the digest `bcc
+##     hash FILE.exe` prints. Export program (Run menu) builds the open file to
+##     build/export/NAME/NAME.exe, a folder of its own with NAME.exe.seal beside
+##     the program (Studio.exported_note), ready to copy to another Windows on
+##     ARM computer; NAME is the file's name, or its folder's for a run.bcc
+##     (Tasks.export_name). Approved programs (ring 8), the last entry of the
+##     Run menu, asks first and then builds every program outside BCC's own
+##     folders at ring 8 for every command Studio starts, until Studio closes or
+##     it is turned off (Studio.set_approved); the status line says `ring 8`
+##     while it is on. Started with BCC_RING=8 set by the host, Studio shows it
+##     on already. Build all (the button, or F9) runs `bcc buildall .`
+##     (tools/buildall.bcc) in the folder Studio works in, so it needs no file
+##     open: it saves every changed file first, builds every program and every
+##     file with test blocks into build/all, each in a process of its own, and
+##     its output (a BUILT or FAILED row for each, UNUSED rows for the files
+##     nothing uses, then BUILDALL OK or BUILDALL FAILED) appears as it is
+##     written, with the Output tab selected. A FAILED row whose message names a
+##     line is a problem (Problems.failed_line): it is listed, a click on it
+##     opens that file at that line, and the status line says `Build all: exit
+##     N`. Stop ends the `bcc buildall` at once, and the one build it had
+##     started finishes by itself. Start and crashes: Studio opens its window
+##     first, then says how it started in its Output panel
+##     (Studio.startup_rows): the release, the compiler it found or that it
+##     found none, a file it could not open and why, and, when `bcc studio`
+##     started it again after one ended badly (the environment variable
+##     BCC_STUDIO_RESUME names the report), that report, with the headline in
+##     the status line and the Output tab selected. BCC_STUDIO_SAFE=yes, which
+##     bcc studio sets on the last start it will make, opens no file and
+##     restores no session (the recovery files stay where they are). A file
+##     given as a full path, which is what a double-click gives, is opened by
+##     its name when it is the same file as that name in the folder Studio
+##     started in, and refused with the reason when it is not (Studio.resolve).
+##     Studio keeps a trail of what it is doing, one line for each click,
+##     shortcut, key, and so on, with the name of the widget or key and never
+##     what was typed, in build/studio-trail.txt (Studio.note); a failure a
+##     program can catch (`flag`, `insist`) raised while handling an event is
+##     caught, written up under build/studio-crash, shown, and Studio goes on
+##     (Studio.failed). Files are named relative to the folder Studio started
+##     in, with / as the separator. The window: a row of buttons (New, Open,
+##     Save, Save all, Close, Revert, Check, Run, Build, Build all, Test,
+##     Format, Lint, Audit, Stop, Theme), the project list on the left, the
+##     file's name, the Arguments and Input file row, a find and replace row,
+##     and the editor on the right, then the Problems, Output, and Input panels,
+##     and a status line. Keys in the editor: arrows, Home, End, Page Up and
+##     Page Down (with Shift to select, with Ctrl to go by words or to the ends
+##     of the file), Backspace, Delete, Enter (keeps the indent), Tab and
+##     Shift+Tab, Ctrl+A, Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+Z, Ctrl+Y (or
+##     Ctrl+Shift+Z), Ctrl+/ (comment), Ctrl+F (find). Shortcuts anywhere:
+##     Ctrl+S save, Ctrl+Shift+S save all, Ctrl+N new, Ctrl+W close, F3 and
+##     Shift+F3 find next and previous, F5 run, F6 check, F7 build, F8 test, F9
+##     build all, Ctrl+= and Ctrl+- the interface size, Ctrl+0 Auto, Ctrl+G go
+##     to line. The old jobs Studio.command, Studio.template, Studio.compiler,
+##     Studio.open, Studio.save, Studio.report, and Studio.act are kept for
+##     programs and tests that use one action without the window. Export writes
+##     three files to build/export/NAME: the program, NAME.exe.seal, and
+##     NAME.bccdoc, the program's own document (Studio.exported_note,
+##     Documents.of_source).
+##     Studio.wrap_width() -> how many characters a row of the Output and
+##     Problems panels takes (Readable.width of the editor's columns).
+##     Studio.problem_at(app, picked) -> the number of the problem that row
+##     `picked` of the Problems list is, or -1: with no owners (nothing was too
+##     long) a row is the problem of its own number, else the owners say which.
+##
+## Edge cases:
+##     The first job of a program is the one that runs (compiler/parser.bcc), so
+##     Studio.start is the first job of the library below and every other job
+##     follows it; tests/structure.bcc checks it. A runtime error (division by
+##     zero, an index out of range, an overflow, a loop that never ends, a call
+##     that goes too deep) cannot be caught by a program: it ends Studio with
+##     the exit code 5, and `bcc studio` writes the report and starts Studio
+##     again, twice at most. A Studio started with `bcc studio` from a console
+##     keeps the first line of any such error on that console too. Only files
+##     inside the folder Studio was started in can be opened or saved (a path
+##     that is absolute, has `..`, or is under a top-level .bcc- folder, where
+##     the audit records are kept, is refused, so a mistyped name cannot write
+##     elsewhere or touch the records). A file with tabs is opened with four
+##     spaces for each and says so, since the toolkit draws a tab as a box; a
+##     file with \r\n is saved with \r\n. Every command that compiles (Check,
+##     Run, Build, Build all, Test, Lint, Format) first saves every changed
+##     file, so what runs is what is on screen; Format then loads the file back.
+##     If the compiler is not known (Studio was not started by `bcc studio`,
+##     which is the only way it is meant to be started) the commands say so and
+##     do nothing. Studio works in the folder it was started in: the folder of
+##     the file that was double-clicked, or the folder `bcc studio` was typed
+##     in. Closing the window, and every twenty seconds, writes recovery files
+##     for changed files; opening a file that has one offers its edits, marked
+##     as changed, and saving or Revert removes it. A problem of the parser or
+##     of the warden is marked on the row of the file it names, and one of the
+##     checker is marked on the row of the file being checked when the program
+##     uses `needs`, where the status line says it may be in a module. Two
+##     documents never share a recovery file: `a__b/c.bcc` and `a/b__c.bcc`, or
+##     `a_/b.bcc` and `a/_b.bcc`, were both `a__b__c.bcc.recovery`, so the
+##     unsaved edits of one overwrote, or came back as, those of the other. A
+##     path with no part that contains __, begins with _, or ends with _ keeps
+##     its name, so the recovery files of every ordinary path are found as
+##     before; any other is written with ___ in front and each _ as _u. Studio
+##     never saves into a reserved folder (a name that begins .bcc-)
+##     (Runtime.reserved_named): Studio.write_file answers why, and Studio.save
+##     answers no.
+##
+## Known limitations:
+##     The display's scaling is asked for once at the start and, after that,
+##     once on each pass of the window's loop (the window's own DPI, which
+##     changes when it is moved to another monitor);
+##     a monitor whose scaling is not a multiple of 25 percent still gets the
+##     nearest size, since the sizes are 50% apart. The font is a bitmap of 5 by
+##     7 pixels, so at 150% and 250% its pixels are alternately one and two (or
+##     two and three) pixels wide: legible, not smooth. The file of settings is
+##     beside Studio's own executable: build/cache/ of the installation when
+##     `bcc studio` kept the executable there, else the build/ of the folder
+##     Studio was started in. The first toolbar is about 600 pixels wide at 100%
+##     and 1200 at 200%.
+##     The menus have no mnemonics (Alt+F) and no sub-menus; Open and Save as
+##     take their file name from the File field because the toolkit has no file
+##     picker. The tabs cannot be dragged into another order, a tab has no menu
+##     of its own, the strip scrolls only to keep the active tab in view (there
+##     are no arrows and the wheel does not turn it), and the pointer is a size
+##     arrow over a bar through the window class's cursor, which has not been
+##     seen on Windows. A change to a file on disk that keeps its size is found
+##     only for the active file and only when it is under 65536 bytes, and for
+##     any other file when it is Saved; a file changed by another program is not
+##     watched when Studio is not running. Find does not mark matches outside
+##     the rows shown, and the count stops at 9998. Brackets are not closed for
+##     you, and there is no completion.
+##     If the window itself cannot be opened there is nothing to show a report
+##     in, and a Studio started by a double-click has no console to print to:
+##     the report is still written under build/studio-crash. The trail is a few
+##     lines of what was clicked or pressed, not a record of what the program
+##     was doing inside, so a report says what the person did last and cannot
+##     say which line of Studio failed. One command runs at a time. A program
+##     reads its input from a file or from what was typed in the Input panel
+##     before the Run, not from typing while it runs:
+##     typing live would need a pipe to the program's standard input, and BCC
+##     has no pipe yet (CreatePipe is not in compiler/winapi.bcc, and a compiler
+##     that does not know an intrinsic refuses source that uses it, so the table
+##     entry and its first use have to come in two releases). An `ask` with no
+##     more input left ends the program with "EOF when reading a line" instead
+##     of waiting. A program with its own window runs alongside Studio. Stop
+##     ends the program `bcc run` started and not one that program started in
+##     turn. The editor has no wrapping, no code folding, no completion, and
+##     draws ASCII (other characters as boxes).
+##     Studio's memory is never freed, so a session of many hours of typing
+##     costs memory in proportion to the edits (the recovery files make
+##     restarting free). The toolkit shows one window, so Find and Replace are a
+##     row and not a dialog.
+##     The rows of the Output and Problems panels are made when the panel is
+##     filled, with the editor's width at that moment, so a window made narrower
+##     or wider afterwards keeps the rows it had until the panel is filled again
+##     (the next command, or a change of the problems). What a command printed
+##     is kept as it was (app.output), and only what the panel shows is broken
+##     into rows.
+##
+## Examples:
+##     bcc.exe studio
+##     bcc.exe studio examples\values.bcc
+
+raw mode
+needs "studio/document.bcc"
+needs "studio/view.bcc"
+needs "studio/syntax.bcc"
+needs "studio/problems.bcc"
+needs "studio/readable.bcc"
+needs "studio/search.bcc"
+needs "studio/project.bcc"
+needs "studio/tasks.bcc"
+needs "crash.bcc"
+needs "documents.bcc"
+needs "../version.bcc"
+
+library Studio:
+    # the entry job comes first: the first job of a program is the one that runs
+    job start():
+        call Command.arguments() as given
+        call Studio.compiler() as compiler
+
+        # what `bcc studio` tells a Studio it starts again after one ended
+        # badly: the report to show, and whether this start is the safe one.
+        # Cleared at once, so the programs Studio runs do not inherit them
+        call Runtime.env("BCC_STUDIO_RESUME") as resumed
+        call Runtime.env("BCC_STUDIO_SAFE") as safe_text
+        call Runtime.set_env("BCC_STUDIO_RESUME", "") as cleared_resume
+        call Runtime.set_env("BCC_STUDIO_SAFE", "") as cleared_safe
+        safe = safe_text != ""
+        earlier = ""
+
+        provided resumed != "":
+            call Crash.read_text(resumed) as earlier
+
+        files = given
+        problem = ""
+
+        provided measure(given) > 0:
+            call Studio.resolve(given[0]) as found
+            files = []
+
+            provided found.problem == "":
+                files = [found.path]
+            otherwise:
+                problem = found.problem
+
+        provided safe:
+            files = []
+
+        # the display's scaling, asked for before any window is made: Windows
+        # then leaves the window and its text alone (they are drawn at the
+        # display's own pixels, sharp) and Studio makes them as large as the
+        # display needs. The DPI is 96 with no scaling and 192 at 200 percent
+        call GUI.prepare() as dpi
+        call GUI.screen() as screen
+        app = Studio.fresh(compiler)
+        call Studio.read_ring(app) as ring_known
+        call Studio.keep(app, "dpi", dpi) as known_dpi
+        call Studio.keep(app, "screen", screen) as known_screen
+
+        # the interface size and theme chosen last time (Studio.settings_path);
+        # a safe start uses the defaults and leaves the file alone
+        call Studio.settings_path() as settings_file
+
+        provided lacking safe:
+            call Studio.keep(app, "settings", settings_file) as keeping
+            call Crash.read_text(settings_file) as saved_text
+            saved = Studio.settings_from(saved_text)
+            call Studio.apply_zoom(app, saved.zoom) as chosen_size
+            call Studio.keep(app, "dark", saved.dark) as saved_theme
+            layout = Studio.layout_from(saved_text)
+            call Studio.keep(app, "side_px", layout.side) as saved_side
+            call Studio.keep(app, "panels_px", layout.panels) as saved_panels
+            call Studio.keep(app, "ruler", Studio.ruler_from(saved_text)) as saved_ruler
+        otherwise:
+            call Studio.apply_zoom(app, -1) as automatic_size
+
+        call Studio.open_window(app) as main
+
+        provided lacking safe:
+            call Studio.restore(app, files) as restored
+
+        call Studio.timers(app) as armed
+        call Studio.refresh(app) as shown
+
+        # the window is up: say how it started. Anything that went wrong, and a
+        # report of the Studio before this one, is shown at once, in the Output
+        # panel
+        rows = Studio.startup_rows(compiler, safe, problem, resumed, earlier)
+        call Studio.keep(app, "output", rows) as kept_rows
+        call Studio.show_output(app) as shown_rows
+        call GUI.set("panels", "selection", 1) as output_tab
+
+        provided (safe
+                alternatively problem != ""
+                alternatively resumed != ""
+                alternatively compiler == ""):
+            provided resumed != "" also Crash.headline_of(earlier) != "":
+                call Studio.say(app, Crash.headline_of(earlier)) as said_crash
+                call Studio.tone(app, "bad") as crash_tone
+            otherwise provided problem != "":
+                call Studio.say(app, "Not opened: " + problem) as said_problem
+            otherwise provided safe:
+                call Studio.say(app, "Safe start: nothing was opened or restored") as said_safe
+            otherwise:
+                call Studio.say(app,
+                        "No compiler was found: Check, Run, Build, and Test cannot start") as said_compiler
+
+        call GUI.run(main) as event
+
+        during event.type != "close" also event.type != "idle":
+            call Studio.note(app, event) as noted
+
+            attempt:
+                call Studio.handle(app, event) as handled
+            on failure as why:
+                call Studio.failed(app, why) as reported
+
+            call GUI.run(main) as event
+
+        call Studio.stop(app) as stopped
+        call Studio.keep_recovery(app) as kept
+        give 0
+
+    # ---------- one action without the window (kept for tests and scripts)
+    # ----------
+    job template():
+        # the program New puts in the editor: a complete program that compiles
+        # and runs as it is, with two lines of notes above it that say which
+        # keys run it, build it, and say what it may touch, so a first program
+        # needs nothing set up and nothing looked up
+        give "# A first BCC program. F5 runs it, and what it shows appears in Output.\n# F7 builds it into an .exe beside this file, and F4 says what it may touch.\n\njob start():\n    show \"Hello from BCC\"\n    give success\n"
+
+    job compiler():
+        # the compiler that started Studio, or "" when it is not known
+        found = Runtime.env("BCC_COMPILER")
+        give found
+
+    job command(compiler: Phrase, action: Phrase, path: Phrase):
+        # the command line that runs the compiler's `action` (check, run, build,
+        # or fmt) on the file at `path`; build also names the executable to
+        # write, FILE.exe beside the source
+        lines = Tasks.steps(compiler, action, path)
+
+        provided measure(lines) == 0:
+            give ""
+
+        give lines[0]
+
+    job open(path: Phrase):
+        # {"ok", "text"}: the file's text, or ok false when there is no such
+        # file
+        found = Runtime.read_file(path)
+
+        provided found == -1:
+            give {"ok": no, "text": ""}
+
+        give {"ok": yes, "text": Memory.text(found)}
+
+    job save(path: Phrase, program: Phrase):
+        # writes the program to the file, making its folders; true when it was
+        # written, and false for a path inside a reserved folder (a name that
+        # begins .bcc-) (Runtime.reserved_named), which Studio never writes into
+        provided Runtime.reserved_named(path) != "":
+            give no
+
+        call Runtime.make_parents(path) as parents
+
+        provided Runtime.save_text(path, program) == 0:
+            give no
+
+        give yes
+
+    job report(code: Whole):
+        # what the compiler (or the program it ran) wrote, then its exit code
+        call Studio.open("build/studio.out") as standard
+        call Studio.open("build/studio.err") as problems
+        give standard.text + problems.text + "[exit " + to_phrase(code) + "]\n"
+
+    job act(action: Phrase, path: Phrase, program: Phrase):
+        # saves the program to `path`, then runs the compiler's `action` on it
+        # and waits: {"code", "text"}, where text is what the compiler and the
+        # program wrote. code is the exit code, or -1 when nothing could be run.
+        call Studio.compiler() as compiler
+
+        provided compiler == "":
+            give {"code": -1, "text": "The compiler is not known: start Studio with bcc studio.\n"}
+
+        call Studio.save(path, program) as saved
+
+        provided lacking saved:
+            give {"code": -1, "text": "Cannot write " + to_phrase(path) + "\n"}
+
+        call Runtime.make_parents("build/studio.out") as made
+
+        call Runtime.run_command(Studio.command(compiler, action, path), "", "build/studio.out",
+                "build/studio.err") as code
+
+        call Studio.report(code) as shown
+        give {"code": code, "text": shown}
+
+    # ---------- the application ----------
+    job fresh(compiler: Phrase):
+        give {"compiler": compiler, "tables": Syntax.tables(), "cache": Syntax.cache(), "docs": {},
+                "order": [], "active": "", "files": [], "expanded": {}, "rows": [], "problems": [],
+                "listed": [], "owners": [], "output": [], "log": "", "task": absent, "timer": "",
+                "snapshots": "",
+                "status": "Ready", "dark": no, "modules": no, "stop": Tasks.stop_name(),
+                "trail": [], "events": 0, "trail_at": "", "crashes": 0, "status_tone": "",
+                "scale": 4, "zoom": -1, "dpi": 96, "screen": [0, 0], "pressed_at": 0,
+                "pressed_row": -1, "pressed_count": 0, "title": "", "tab_titles": [],
+                "tab_chosen": -1, "tabs_visible": yes, "side_px": -1, "panels_px": -1, "disk": {},
+                "disk_size": {}, "warned": {}, "closed": [], "ruler": no,
+                "settings": "", "approved": no, "ring_before": ""}
+
+    job keep(app: Card, key: Phrase, value: Mixed):
+        call Runtime.record_assign(app, key, value) as stored
+
+        # a command starting or ending changes what the toolbar offers: Stop is
+        # enabled only while something runs, and the status line turns amber
+        # while it does
+        provided key == "task" also GUI.exists("stop"):
+            call GUI.assign("stop", {"enabled": value != absent}) as stop_shown
+
+            provided value != absent:
+                call Studio.tone(app, "busy") as busy
+
+        give 0
+
+    job tone(app: Card, tone: Phrase):
+        # the colour of the status line's marker: "good" (green: a command ended
+        # with 0), "bad" (red: it failed, or Studio caught an error), "busy"
+        # (amber: a command is running), or "" (none)
+        call Runtime.record_assign(app, "status_tone", tone) as kept
+
+        provided GUI.exists("status"):
+            call GUI.assign("status", {"tone": tone}) as shown
+
+        give 0
+
+    job tone_for(code: Whole):
+        # the tone of a command that has ended with `code`: 0 is good, Stop (-2)
+        # is none, anything else is bad
+        provided code == 0:
+            give "good"
+
+        provided code == -2:
+            give ""
+
+        give "bad"
+
+    job status_detail(app: Card):
+        # the right-hand part of the status line: where the caret is, whether
+        # the file has unsaved changes, how many problems were found, and the
+        # release
+        parts = []
+        doc = Studio.doc_of(app)
+
+        provided doc != absent:
+            add Studio.position_text(doc) to parts
+            sel = Document.span(doc)
+
+            provided lacking sel.empty:
+                provided sel.r1 == sel.r2:
+                    add to_phrase(sel.c2 - sel.c1) + " selected" to parts
+                otherwise:
+                    add to_phrase(sel.r2 - sel.r1 + 1) + " lines selected" to parts
+
+            provided Document.dirty(doc):
+                add "(changed)" to parts
+
+            provided doc.eol == "\r\n":
+                add "CRLF" to parts
+            otherwise:
+                add "LF" to parts
+
+        provided measure(app.listed) > 0:
+            add to_phrase(measure(app.listed)) + " problem(s)" to parts
+
+        provided app.approved:
+            add "ring 8" to parts
+
+        add "BCC " + Version.current() to parts
+        give stitch(parts, "   ")
+
+    job heading(ident: Phrase, wanted: Phrase):
+        # sets a heading's text when it has changed, so the window is laid out
+        # again only when there is something new to show
+        provided GUI.exists(ident) also GUI.get(ident, "text") != wanted:
+            call GUI.set(ident, "text", wanted) as shown
+
+        give 0
+
+    job title_text(app: Card):
+        # the heading over the editor: the file, with a dot when it has unsaved
+        # changes, or what to do when nothing is open
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give "No file open"
+
+        provided Document.dirty(doc):
+            give app.active + "  *"
+
+        give app.active
+
+    job show_title(app: Card):
+        # the heading over the editor, set only when it has changed (a label is
+        # laid out again when its text changes, so it is not set on every key)
+        call Studio.heading("editor_title", Studio.title_text(app)) as shown
+        text = Studio.window_title(app)
+
+        provided text != app.title:
+            call Studio.keep(app, "title", text) as remembered
+            call GUI.title(text) as retitled
+
+        give 0
+
+    job say(app: Card, message: Phrase):
+        call Studio.keep(app, "status", message) as kept
+
+        provided GUI.exists("status"):
+            call GUI.assign("status", {"text": message}) as shown
+
+        give 0
+
+    job unify(path: Phrase):
+        # a path as Studio names it (Studio.tidied), and "" when it breaks the
+        # rule of Runtime.path_problem (runtime/storage.bcc: under a top-level
+        # .bcc- folder, the audit records that only the tools write, in any
+        # case; a Windows device or stream name; a control character; a name
+        # Windows would change)
+        joined = Studio.tidied(path)
+
+        provided joined == "" alternatively Runtime.path_problem(joined) != "":
+            give ""
+
+        give joined
+
+    job tidied(path: Phrase):
+        # a path written the way Studio names it, with no judgement of the name:
+        # / as the separator, no leading ./ and no empty or . parts, and "" only
+        # when it is not inside the folder Studio started in (absolute, a drive,
+        # or ..). Open, New, and Save as tidy what was typed first and then say
+        # why a name Windows refuses is refused (Studio.name_refusal). Unify
+        # alone turned con and hello. into "", which read as nothing typed, so
+        # New made untitled.bcc and the reason was never said.
+        slashed = stitch(cut_at(path, "\\"), "/")
+
+        provided (slashed == ""
+                alternatively begins_with(slashed, "/")
+                alternatively (measure(slashed) > 1 also phrase_at(slashed, 1) == ":")):
+            give ""
+
+        parts = []
+
+        walk piece through cut_at(slashed, "/"):
+            provided piece == "..":
+                give ""
+
+            provided piece != "." also piece != "":
+                add piece to parts
+
+        give stitch(parts, "/")
+
+    job field(ident: Phrase):
+        # what is typed in an input of the window, or "" when the window has
+        # none of that name
+        provided lacking GUI.exists(ident):
+            give ""
+
+        give GUI.text_of(GUI.get(ident, "value"))
+
+    job built_note(path: Phrase):
+        # what a build made: the executable beside the source, its size, and its
+        # SHA-256 (the digest `bcc hash` prints for it), or "" when there is no
+        # such file
+        exe = Paths.with_extension(path, "exe")
+        found = Runtime.read_file(exe)
+
+        provided found == -1:
+            give ""
+
+        give "built " + exe + " (" + to_phrase(Memory.read(found)) + " bytes, SHA-256 " + Runtime.sha256_of(Memory.text(found)) + ")\n"
+
+    job exported_note(path: Phrase):
+        # what Export made: the program in build/export/NAME, beside it
+        # NAME.exe.seal, the line `bcc hash` prints for it (NAME.exe sealed
+        # DIGEST), so whoever receives the folder can check the program is the
+        # one that was exported, and NAME.bccdoc, the program's own document
+        # (Documents.of_source of the file exported: its header, its jobs and
+        # what each does, and its tests), so they can read what it is without
+        # its source; "" when there is no program
+        exe = Tasks.export_target(path)
+        found = Runtime.read_file(exe)
+
+        provided found == -1:
+            give ""
+
+        digest = Runtime.sha256_of(Memory.text(found))
+        seal = exe + ".seal"
+        call Runtime.save_text(seal, Paths.name(exe) + " sealed " + digest + "\n") as sealed
+        said = "exported " + exe + " (" + to_phrase(Memory.read(found)) + " bytes, SHA-256 " + digest + ") and its seal " + seal
+        source = Runtime.read_file(path)
+
+        provided source == -1:
+            give said + "\n"
+
+        document = Paths.with_extension(exe, "bccdoc")
+        text = Documents.of_source(Paths.name(path), Memory.text(source))
+        call Runtime.save_text(document, text) as documented
+        give said + ", and its document " + document + "\n"
+
+    job read_ring(app: Card):
+        # the ring the host gives programs outside BCC's folders when Studio
+        # starts (BCC_RING): 8 shows Approved programs ticked, and the value is
+        # kept so that turning approval off hands the commands Studio starts
+        # what the host set
+        call Runtime.env("BCC_RING") as ring_set
+        call Studio.keep(app, "ring_before", ring_set) as kept_ring
+        call Studio.keep(app, "approved", ring_set == "8") as kept_approval
+        give 0
+
+    job approval_text():
+        give "Build programs outside BCC's own folders as approved programs, at ring 8? They may then read, write, and remove files in their own folder, read environment variables, and use the clipboard. They still may not start other programs. Approve only programs you trust. This lasts until Studio closes or you turn it off."
+
+    job set_approved(app: Card, on: Truth):
+        # Run, Approved programs (ring 8): while it is on, every program Studio
+        # checks, runs, builds, exports, or tests that lives outside BCC's own
+        # folders is built at ring 8, as `BCC_RING=8` makes it from a console.
+        # Turning it on asks first (Studio.approval_text). Studio passes it on
+        # through its environment, which each command it starts inherits; a
+        # command already running keeps the ring it was started with, and BCC's
+        # own folders keep their rings. Turning it off gives the commands what
+        # the host set when Studio started, or nothing (ring 9) when that was 8.
+        # Gives whether approval is on afterwards
+        provided on == app.approved:
+            give app.approved
+
+        provided on:
+            call GUI.dialog({"kind": "confirm", "title": "BCC Studio",
+                    "message": Studio.approval_text(), "default": no}) as agreed
+
+            provided lacking agreed:
+                call Studio.say(app, "Not approved: programs are built as before") as declined
+                give no
+
+            call Runtime.set_env("BCC_RING", "8") as lifted
+            call Studio.keep(app, "approved", yes) as kept_on
+
+            call Studio.say(app,
+                    "Approved: programs outside BCC's folders are built at ring 8 until Studio closes") as told_on
+
+            give yes
+
+        given_back = app.ring_before
+
+        provided given_back == "8":
+            given_back = ""
+
+        call Runtime.set_env("BCC_RING", given_back) as lowered
+        call Studio.keep(app, "approved", no) as kept_off
+
+        call Studio.say(app,
+                "Approval off: programs outside BCC's folders are built at the ring the host set, or ring 9") as told_off
+
+        give no
+
+    job doc_of(app: Card):
+        # the open document being edited, or absent
+        provided app.active != "" also keeps_key(app.docs, app.active):
+            give app.docs[app.active]
+
+        give absent
+
+    job capacity():
+        # how many rows and columns of the editor fit, from the control itself
+        # (the first picture is drawn before it can say)
+        found = GUI.get("editor", "capacity")
+
+        provided (kind_of(found) == "Series"
+                also measure(found) == 2
+                also found[0] > 0
+                also found[1] > 0):
+            give found
+
+        give [30, 100]
+
+    job wrap_width():
+        # how many characters a row of the Output and Problems panels takes:
+        # the panels are as wide as the editor, so its capacity says
+        # (Readable.width)
+        give Readable.width(Studio.capacity()[1])
+
+    job labels(rows: Series):
+        out = []
+
+        walk row through rows:
+            add row.label to out
+
+        give out
+
+    job position_text(doc: Card):
+        give "Ln " + to_phrase(doc.row + 1) + ", Col " + to_phrase(doc.col + 1)
+
+    job welcome():
+        # what the editor shows when no file is open: where to begin, and the
+        # keys. {"lines", "spans"}, the keys in the colour of a word of the
+        # language
+        keys = [["F5", "run", "Ctrl+S", "save"], ["F6", "check", "Ctrl+F", "find and replace"],
+                ["F7", "build", "Ctrl+N", "a new file"], ["F8", "test", "Ctrl+W", "close the file"],
+                ["F9", "build all", "Ctrl+= and Ctrl+-", "the interface size"],
+                ["F4", "audit", "Ctrl+G", "go to a line"]]
+
+        lines = ["", "  BCC Studio " + Version.current(), "",
+                "  Open a file from PROJECT at the left, or press Ctrl+N to begin a new one.",
+                "  A new file is a whole program already: press F5 to run it and F7 to build it.",
+                ""]
+
+        spans = [[], [[2, 14 + measure(Version.current()), 8]], [], [], [], []]
+
+        walk row through keys:
+            lines = lines + ["  " + fill_back(row[0], 8, " ") + fill_back(row[1], 14,
+                    " ") + fill_back(row[2], 20, " ") + row[3]]
+
+            spans = spans + [[[2, 2 + measure(row[0]), 1], [24, 24 + measure(row[2]), 1]]]
+
+        give {"lines": lines, "spans": spans}
+
+    job paint(app: Card):
+        # shows the active document in the editor and says where the caret is
+        doc = Studio.doc_of(app)
+
+        # a document whose rows were taken away while it was scrolled down is
+        # brought back inside its text before it is shown
+        provided doc != absent also doc.top > Document.row_count(doc) - 1:
+            call Runtime.record_assign(app.docs, app.active, Document.fit(doc)) as brought_back
+            doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            greeting = Studio.welcome()
+
+            call GUI.assign("editor", {"lines": greeting.lines, "numbers": [],
+                    "spans": greeting.spans, "picks": [], "marks": [], "caret": [-1, 0],
+                    "current": -1, "gutter": 0, "left": 0, "top": 0, "total": 0}) as emptied
+
+            call Studio.show_title(app) as titled_empty
+
+            call GUI.assign("status",
+                    {"text": app.status, "detail": Studio.status_detail(app)}) as shown_empty
+
+            give 0
+
+        needle = ""
+
+        provided Studio.panel_now() == 3:
+            needle = Studio.needle()
+
+        shown = card_set(View.props(doc, Studio.capacity(), app.tables, app.cache,
+                Problems.rows_for(app.problems, app.active)), "hits", View.hits(doc,
+                Studio.capacity(), needle, Studio.match_case()))
+
+        # the indent guides of the rows shown (View.guides), so the rows of one
+        # block are seen to belong together however deep the block is
+        guided = card_set(shown, "guides", View.guides(shown.lines, shown.left,
+                Studio.capacity()[1]))
+
+        call GUI.assign("editor", card_set(guided, "ruler", Studio.ruler_column(app))) as drawn
+        call Studio.show_title(app) as titled
+
+        call GUI.assign("status",
+                {"text": app.status, "detail": Studio.status_detail(app)}) as shown
+
+        give 0
+
+    job reveal(app: Card):
+        # scrolls the editor the least that shows the caret; done when the caret
+        # moves or a file is opened, and not when the wheel turns
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give 0
+
+        capacity = Studio.capacity()
+
+        call Runtime.record_assign(app.docs, app.active,
+                Document.scroll_to_caret(doc, capacity[0] - 1, capacity[1])) as scrolled
+
+        give 0
+
+    job show_lists(app: Card):
+        # the project list, the strip of tabs of open files, and the list of
+        # problems
+        call GUI.set("files", "items", Studio.labels(app.rows)) as project
+        call Studio.sync_tabs(app) as tabs
+        count = "PROJECT  (" + to_phrase(measure(app.files)) + " files)"
+
+        provided clear_edges(Studio.field("project_filter")) != "":
+            count = "PROJECT  (" + to_phrase(measure(app.rows)) + " of " + to_phrase(measure(app.files)) + " files)"
+
+        call Studio.heading("project_title", count) as project_heading
+        shown = []
+
+        walk problem through app.listed:
+            add Problems.label(problem) to shown
+
+        # a problem whose message is too long for the panel is several rows, and
+        # `owners` says which problem each row is, so a click on any of its rows
+        # goes to it (Studio.problem_at); with nothing too long there are no
+        # owners and a row is the problem of its own number
+        limit = Studio.wrap_width()
+        owners = []
+
+        provided Readable.too_long(shown, limit):
+            made = Readable.problem_rows(shown, limit)
+            owners = made.owners
+            call GUI.set("problems", "items", made.items) as wrapped
+        otherwise:
+            call GUI.set("problems", "items", shown) as problems
+
+        call Studio.keep(app, "owners", owners) as owned
+
+        # the Problems tab says how many there are, so an error is seen without
+        # opening it
+        words = "Problems"
+
+        provided measure(shown) > 0:
+            words = "Problems (" + to_phrase(measure(shown)) + ")"
+
+        call GUI.set("problems_tab", "text", words) as counted
+        give 0
+
+    job tab_names(app: Card):
+        # the words on the tabs, one for each open file: its name without the
+        # folder (the whole path when two open files have the same name) and *
+        # after it when it has unsaved changes
+        names = []
+
+        walk path through app.order:
+            name = Studio.last_part(path)
+            same = 0
+
+            walk other through app.order:
+                provided Studio.last_part(other) == name:
+                    same = same + 1
+
+            provided same > 1:
+                name = path
+
+            provided Document.dirty(app.docs[path]):
+                name = name + " *"
+
+            add name to names
+
+        give names
+
+    job sync_tabs(app: Card):
+        # the strip of tabs shows the open files: a tab is made or taken away
+        # when a file is opened or closed (all of them are made again, which is
+        # rare and cheap), a tab's words are changed only when they are not what
+        # they were (changing a widget lays the window out again, and this runs
+        # after every action), the tab of the active file is the chosen one, and
+        # with no file open there is no strip. The strip's height changes the
+        # editor's, so the window is drawn once when the strip appears or goes,
+        # and the editor then says how many rows fit
+        names = Studio.tab_names(app)
+        strip = "filetabs"
+        chosen = place_of(app.order, app.active)
+        remade = measure(names) != measure(app.tab_titles)
+
+        provided remade:
+            walk position through counting(0, measure(app.tab_titles)):
+                call GUI.destroy("ftab" + to_phrase(position)) as dropped
+
+            walk position, name through names:
+                place tab {"id": "ftab" + to_phrase(position), "text": name} inside strip as _tab
+        otherwise:
+            walk position, name through names:
+                provided name != app.tab_titles[position]:
+                    call GUI.set("ftab" + to_phrase(position), "text", name) as renamed
+
+        call Studio.keep(app, "tab_titles", names) as titled
+
+        provided chosen >= 0 also (remade alternatively chosen != app.tab_chosen):
+            call GUI.set(strip, "selection", chosen) as selected
+
+        call Studio.keep(app, "tab_chosen", chosen) as noted
+        showing = measure(names) > 0
+
+        provided showing != app.tabs_visible:
+            call Studio.keep(app, "tabs_visible", showing) as visibility
+            call GUI.show(strip, showing) as shown
+            call GUI.frame("studio") as drawn
+
+        give 0
+
+    job others(app: Card):
+        # every open file but the active one
+        found = []
+
+        walk path through app.order:
+            provided path != app.active:
+                add path to found
+
+        give found
+
+    job close_many(app: Card, paths: Series):
+        # closes each of these files in turn (a file with changes asks first,
+        # and one that is kept open stays); the list is copied first since
+        # closing changes the open files
+        walk path through excerpt(paths, 0, measure(paths)):
+            call Studio.close_file(app, path) as closed
+
+        call Studio.refresh(app) as shown
+        give 0
+
+    job reopen_closed(app: Card):
+        # Ctrl+Shift+T: the file that was closed last and is not open now is
+        # opened again
+        left = excerpt(app.closed, 0, measure(app.closed))
+
+        during measure(left) > 0:
+            path = left[measure(left) - 1]
+            left = excerpt(left, 0, measure(left) - 1)
+
+            provided lacking keeps_key(app.docs, path) also Runtime.attributes(path) >= 0:
+                call Studio.keep(app, "closed", left) as popped
+                call Studio.open_file(app, path) as opened
+                give 0
+
+        call Studio.keep(app, "closed", []) as emptied
+        call Studio.say(app, "No closed file to open again") as none
+        give 0
+
+    job match_bracket(app: Card):
+        # Ctrl+M: the caret goes to the bracket that pairs with the one at the
+        # caret, after a closing bracket and before an opening one
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give 0
+
+        pair = Document.bracket_match(doc)
+
+        provided pair == absent:
+            call Studio.say(app, "No bracket at the caret to match") as none
+            give 0
+
+        provided doc.row == pair[0] also doc.col <= pair[1] + 1:
+            call Studio.change_document(app,
+                    Document.place(doc, pair[2], pair[3] + 1, no)) as to_the_closing
+        otherwise:
+            call Studio.change_document(app,
+                    Document.place(doc, pair[0], pair[1], no)) as to_the_opening
+
+        call Studio.say(app, "Matching bracket") as said
+        give 0
+
+    job step_file(app: Card, step: Whole):
+        # Ctrl+Tab and Ctrl+Shift+Tab: the file after the active one, or the one
+        # before it, round the open files
+        count = measure(app.order)
+
+        provided count < 2:
+            give 0
+
+        position = place_of(app.order, app.active)
+
+        provided position < 0:
+            position = 0
+
+        next = (position + step + count) % count
+        call Studio.keep(app, "active", app.order[next]) as activated
+        call Studio.reveal(app) as revealed
+        give 0
+
+    job show_output(app: Card):
+        # the Output panel: every line of what a command printed, and a line
+        # that is too long for the panel as several rows (Readable.rows_of).
+        # When no line is too long the panel gets the lines as they are, so
+        # nothing is copied for the usual output
+        limit = Studio.wrap_width()
+        items = app.output
+
+        provided Readable.too_long(app.output, limit):
+            items = Readable.output_rows(app.output, limit)
+
+        call GUI.set("output", "items", items) as shown
+        call GUI.set("output", "scroll", greatest(0, measure(items) - 8)) as scrolled
+        give 0
+
+    job refresh(app: Card):
+        call Studio.show_lists(app) as lists
+        call Studio.paint(app) as editor
+
+        provided app.active != "":
+            call GUI.assign("path", {"value": app.active, "cursor": measure(app.active)}) as named
+
+        give 0
+
+    # ---------- files ----------
+    job build_rows(app: Card):
+        # the rows of the project list: the tree of folders and files, or, with
+        # something typed in the Filter field, the files that match it
+        text = Studio.field("project_filter")
+
+        provided clear_edges(text) == "":
+            call Studio.keep(app, "rows", Project.rows(app.files, app.expanded)) as tree
+            give 0
+
+        call Studio.keep(app, "rows", Project.matching(app.files, text)) as matches
+        give 0
+
+    job filter_changed(app: Card):
+        # the Filter field changed: the list shows what matches, and the first
+        # match is the one Enter opens
+        call Studio.build_rows(app) as rows
+        call Studio.show_lists(app) as shown
+        give 0
+
+    job filter_enter(app: Card):
+        # Enter in the Filter field: the first file that matches is opened and
+        # the editor has the focus
+        provided measure(app.rows) == 0:
+            call Studio.say(app, "No file matches " + Studio.field("project_filter")) as none
+            give 0
+
+        walk row through app.rows:
+            provided row.kind == "file":
+                call Studio.open_file(app, row.path) as opened
+                call GUI.focus("editor") as back
+                give 0
+
+        give 0
+
+    job quick_open(app: Card):
+        # Ctrl+P: the Filter field is ready to be typed in (what was in it is
+        # selected, so typing starts a new search)
+        call GUI.focus("project_filter") as focused
+        call Studio.say(app, "Type part of a file name, then Enter opens the first match") as said
+        give 0
+
+    job scan(app: Card):
+        call Project.scan("", [], 0) as found
+        call Studio.keep(app, "files", found) as kept
+        call Studio.build_rows(app) as rows
+        give 0
+
+    job recovery_path(path: Phrase):
+        # the recovery file of a document: its path with / written __. Two paths
+        # must never share a file (the unsaved edits of one would overwrite, or
+        # be offered back as, those of the other), and `a__b/c.bcc` and
+        # `a/b__c.bcc` would, as would `a_/b` and `a/_b`. A path with no part
+        # that contains __, begins with _, or ends with _ keeps the name it
+        # always had, which can never contain three underscores in a row; any
+        # other path is written ___ and then each _ of it as _u and each / as
+        # __, which cannot be read two ways and cannot be a name of the first
+        # kind
+        parts = cut_at(path, "/")
+        hazard = no
+
+        walk part through parts:
+            provided ("__" among part
+                    alternatively begins_with(part, "_")
+                    alternatively finishes_with(part, "_")):
+                hazard = yes
+
+        provided lacking hazard:
+            give "build/studio-recovery/" + stitch(parts, "__") + ".recovery"
+
+        escaped = []
+
+        walk part through parts:
+            add substitute(part, "_", "_u") to escaped
+
+        give "build/studio-recovery/___" + stitch(escaped, "__") + ".recovery"
+
+    job adopt(app: Card, doc: Card):
+        # makes a document one of the open ones and the active one
+        path = doc.path
+        call Runtime.record_assign(app.docs, path, doc) as stored
+
+        provided lacking (path among app.order):
+            call Studio.keep(app, "order", app.order + [path]) as listed
+
+        call Studio.keep(app, "active", path) as chosen
+        call Studio.reveal(app) as shown
+        give 0
+
+    job open_file(app: Card, given: Phrase):
+        path = Studio.tidied(given)
+
+        provided path == "":
+            call Studio.say(app,
+                    "Studio opens files inside the folder it was started in") as refused
+
+            give no
+
+        reason = Studio.name_refusal(path)
+
+        provided reason != "":
+            call Studio.say(app, reason) as not_a_name
+            give no
+
+        provided Runtime.path_problem(path) != "":
+            call Studio.say(app,
+                    "Studio opens files inside the folder it was started in") as outside
+
+            give no
+
+        path = Studio.known_as(app, path)
+
+        # a name with no ending Studio edits (`hello`) is the file of that name
+        # if there is one, and otherwise hello.bcc
+        provided (lacking keeps_key(app.docs, path)
+                also lacking Project.editable(Studio.last_part(path))):
+            call Studio.open(path) as plain
+
+            provided lacking plain.ok:
+                named = Studio.bcc_name(given)
+
+                provided named != "":
+                    path = named
+
+        provided keeps_key(app.docs, path):
+            call Studio.keep(app, "active", path) as chosen
+            give yes
+
+        call Studio.open(path) as found
+        call Studio.open(Studio.recovery_path(path)) as recovered
+
+        provided lacking found.ok also lacking recovered.ok:
+            call Studio.new_file(app, path) as made
+            give yes
+
+        provided found.ok also lacking Studio.is_text(found.text):
+            call Studio.say(app,
+                    path + " is not a text file Studio can edit (it has binary data or is over 4000000 characters)") as binary
+
+            give no
+
+        text = found.text
+        notice = "Opened " + path
+        doc = Document.make(text, path)
+
+        provided recovered.ok also recovered.text != text:
+            doc = overlay(Document.make(recovered.text, path), {"changes": 1})
+            notice = "Recovered the unsaved edits of " + path + " (Revert goes back to the saved file)"
+
+        provided doc.tabs:
+            notice = notice + "; tabs were turned into spaces"
+
+        call Studio.adopt(app, doc) as adopted
+        call Studio.note_disk(app, path, found.text) as baseline
+        call Studio.say(app, notice) as said
+        give yes
+
+    job last_part(path: Phrase):
+        # the name at the end of a path
+        parts = cut_at(path, "/")
+        give parts[measure(parts) - 1]
+
+    job name_refusal(path: Phrase):
+        # why a path cannot be the name of a file Windows can make, or "" when
+        # it can: a part with a character Windows does not allow (< > : " | ? *
+        # and tab, line breaks, or a zero), a part that ends with a dot or a
+        # space (Windows drops them, so the file would get another name), a part
+        # that is a device (the names of Runtime.devices, runtime/storage.bcc,
+        # the one list of them: with or without an ending, opening one waits on
+        # the hardware), a part of more than 200 characters, or a path of more
+        # than 240
+        provided measure(path) > 240:
+            give "That name is too long: a path may have 240 characters"
+
+        controls = Runtime.char_text(0) + Runtime.char_text(9) + Runtime.char_text(10) + Runtime.char_text(13)
+        devices = Runtime.devices()
+
+        walk part through cut_at(path, "/"):
+            provided part == "":
+                give "A name cannot have an empty part"
+
+            provided measure(part) > 200:
+                give "A part of a name has more than 200 characters"
+
+            walk character through part:
+                provided character among "<>:\"|?*" alternatively character among controls:
+                    give "A name cannot have any of < > : \" | ? * or a tab or line break in it"
+
+            provided finishes_with(part, ".") alternatively finishes_with(part, " "):
+                give "A part of a name cannot end with a dot or a space"
+
+            provided in_lowercase(cut_at(part, ".")[0]) among devices:
+                give cut_at(part,
+                        ".")[0] + " is a name Windows keeps for a device, so no file can have it"
+
+        give ""
+
+    job known_as(app: Card, path: Phrase):
+        # the name an open file has that is this file's: Windows names are not
+        # case sensitive, so CLI.bcc is the cli.bcc that is open, and is not
+        # opened again
+        lowered = in_lowercase(path)
+
+        walk open_path through app.order:
+            provided in_lowercase(open_path) == lowered:
+                give open_path
+
+        give path
+
+    job is_text(text: Phrase):
+        # whether a file's text can be edited here: it has no zero in its first
+        # 8000 characters (what a program, a picture, or an archive has at once)
+        # and is under 4000000 characters
+        provided measure(text) > 4000000:
+            give no
+
+        give place_of(excerpt(text, 0, 8000), Runtime.char_text(0)) < 0
+
+    job bcc_candidate(given: Phrase):
+        # the name Studio gives a file that is typed in the File field: the path
+        # as Studio names it (Studio.unify), and .bcc after it when its last
+        # part has no ending that Studio edits (.bcc, .bccdoc, .bccv, .args,
+        # .expected, .exit, .input, .seal). A new file is a BCC program, so
+        # `hello` is hello.bcc, `tools/helper` is tools/helper.bcc, `notes.txt`
+        # is notes.txt.bcc, and `hello.` is hello.bcc. It gives "" when the name
+        # is not inside the folder Studio works in, or is only an ending
+        # (`.bcc`) with nothing before it
+        path = Studio.tidied(clear_edges(given))
+
+        provided path == "":
+            give ""
+
+        parts = cut_at(path, "/")
+        last = parts[measure(parts) - 1]
+
+        during finishes_with(last, "."):
+            last = excerpt(last, 0, measure(last) - 1)
+
+        provided (last == ""
+                alternatively (begins_with(last, ".") also place_of(excerpt(last, 1, measure(last)),
+                        ".") < 0)):
+            give ""
+
+        provided lacking Project.editable(last):
+            last = last + ".bcc"
+
+        give stitch(excerpt(parts, 0, measure(parts) - 1) + [last], "/")
+
+    job bcc_name(given: Phrase):
+        # the candidate (Studio.bcc_candidate) unless Windows cannot make a file
+        # of that name (Studio.name_refusal), and then ""
+        candidate = Studio.bcc_candidate(given)
+
+        provided (candidate == ""
+                alternatively Studio.name_refusal(candidate) != ""
+                alternatively Runtime.path_problem(candidate) != ""):
+            give ""
+
+        give candidate
+
+    job bcc_reason(given: Phrase):
+        # what to tell a person whose typed name was refused: the name's own
+        # fault when it has one, and otherwise that a name is a path inside the
+        # folder Studio works in
+        candidate = Studio.bcc_candidate(given)
+        reason = ""
+
+        provided candidate != "":
+            reason = Studio.name_refusal(candidate)
+
+        provided reason == "":
+            give "A name is a path inside the folder Studio works in, such as notes or tools/helper.bcc"
+
+        give reason
+
+    job refusal_tail(given: Phrase):
+        # " (" and the reason after the usual sentence, when the name was
+        # refused for a reason of its own (a character, a device, a length), and
+        # nothing when it was only not a path inside the folder
+        reason = Studio.bcc_reason(given)
+
+        provided begins_with(reason, "A name is a path inside"):
+            give ""
+
+        give ". " + reason
+
+    job next_untitled(app: Card):
+        # untitled.bcc, or untitled-2.bcc and so on, the first name that no open
+        # file and no file of the folder has
+        path = "untitled.bcc"
+        number = 1
+
+        during keeps_key(app.docs, path) alternatively Runtime.attributes(path) >= 0:
+            number = number + 1
+            path = "untitled-" + to_phrase(number) + ".bcc"
+
+        give path
+
+    job new_file(app: Card, given: Phrase):
+        # a new program: with the name typed in the File field (and .bcc after
+        # it when it has no ending Studio edits), or called untitled.bcc
+        # (untitled-2.bcc, ...) when no new name is typed. After every action
+        # the File field shows the name of the open file, so a name that is the
+        # open file's own is not a new name. A name that a file already has is
+        # refused, so Save can never write over a file that was not opened. The
+        # file is not written until Save
+        typed = clear_edges(given)
+        path = ""
+
+        provided (typed != ""
+                also (Studio.tidied(typed) == "" alternatively Studio.tidied(typed) != app.active)):
+            path = Studio.bcc_name(typed)
+
+            provided path == "":
+                call Studio.say(app,
+                        "A new file's name is a path inside the folder Studio works in, such as notes or tools/helper.bcc" + Studio.refusal_tail(typed)) as unclear
+
+                give no
+
+            path = Studio.known_as(app, path)
+
+        provided path == "":
+            call Studio.next_untitled(app) as untitled
+            path = untitled
+
+        provided keeps_key(app.docs, path):
+            call Studio.keep(app, "active", path) as chosen
+            give no
+
+        provided Runtime.attributes(path) >= 0:
+            call Studio.say(app,
+                    path + " already exists: Open reads it, and a new file needs another name") as exists
+
+            give no
+
+        doc = overlay(Document.make(Studio.template(), path), {"changes": 1})
+        call Studio.adopt(app, doc) as adopted
+
+        call Studio.say(app,
+                "New file " + path + ": Save writes it, and Save as writes a copy under another name") as said
+
+        give yes
+
+    job save_as(app: Card, given: Phrase):
+        # Save as: the text of the open file written as a new file under the
+        # name typed in the File field (with .bcc after it when it has no ending
+        # Studio edits), which becomes the open file. The file it came from
+        # keeps its name and its text, and its unsaved changes stay in its
+        # recovery file. A name that is not new is refused, so nothing is
+        # written over
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            call Studio.say(app, "Open a file first") as nothing
+            give no
+
+        typed = clear_edges(given)
+
+        provided typed == "" alternatively Studio.tidied(typed) == app.active:
+            call Studio.say(app, "Type the new name in the File field, then choose Save as") as ask
+            call GUI.focus("path") as focused
+            give no
+
+        path = Studio.bcc_name(typed)
+
+        provided path == "":
+            call Studio.say(app,
+                    "A file's name is a path inside the folder Studio works in, such as notes or tools/helper.bcc" + Studio.refusal_tail(typed)) as unclear
+
+            give no
+
+        path = Studio.known_as(app, path)
+
+        provided keeps_key(app.docs, path) alternatively Runtime.attributes(path) >= 0:
+            call Studio.say(app,
+                    path + " already exists: Save as writes a new file, so choose another name") as exists
+
+            give no
+
+        text = Document.file_text(doc)
+        call Studio.save(path, text) as written
+
+        provided lacking written:
+            call Studio.say(app, "Could not write " + path) as failed
+            give no
+
+        call Studio.adopt(app, Document.make(text, path)) as adopted
+        call Studio.note_disk(app, path, text) as known
+        call Studio.say(app, "Saved as " + path) as said
+        give yes
+
+    job write_file(path: Phrase, text: Phrase):
+        # the file written as a new copy that replaces the old one in one step;
+        # "" when it was written, else why not. A failed write is an answer here
+        # and never ends Studio, so what is on screen is not lost to a read-only
+        # file or a full disk (`deposit` would end the program)
+        refusal = Runtime.reserved_named(path)
+
+        provided refusal != "":
+            give refusal
+
+        temporary = path + ".bcc-tmp"
+        call Runtime.make_parents(path) as made
+
+        provided Runtime.save_text(temporary, text) == 0:
+            call Runtime.remove_tree(temporary) as cleared
+            give "the new copy could not be written"
+
+        provided Runtime.replace_file(temporary, path) == 0:
+            call Runtime.remove_tree(temporary) as cleared_again
+            give "the file could not be replaced: is it open elsewhere or read-only?"
+
+        give ""
+
+    job disk_mark(text: Phrase):
+        # what a file's text comes to once Studio has opened it (line endings
+        # made \n, tabs turned into spaces), as a hash: two texts that open the
+        # same have the same mark. Only a file under 65536 bytes has one: a mark
+        # is only ever compared for such a file (Studio.changed_on_disk), and
+        # making one means making the document again, joining it, and hashing
+        # it, which for the 600 KB changelog was most of the ten seconds Studio
+        # took to open it. A larger file's mark is its size, which is what tells
+        # a change of it
+        size = Runtime.byte_length(text)
+
+        provided size > 65535:
+            give "size " + to_phrase(size)
+
+        give sha256(Document.text(Document.make(text, "mark")))
+
+    job note_disk(app: Card, path: Phrase, text: Phrase):
+        # what the file on disk is known to hold: when it was opened, reverted,
+        # or saved (its mark, and how many bytes it has). Studio.check_disk and
+        # Studio.save_file compare the disk with this
+        call Studio.keep(app, "disk", card_set(app.disk, path, Studio.disk_mark(text))) as noted
+
+        call Studio.keep(app, "disk_size",
+                card_set(app.disk_size, path, Runtime.byte_length(text))) as sized
+
+        give 0
+
+    job changed_on_disk(app: Card, path: Phrase, deep: Truth):
+        # whether the file on disk is no longer what Studio last read or wrote:
+        # false for a file that is new, one that is not on disk, and one that
+        # cannot be read. A different size is a change; with the same size the
+        # file is read and compared only when `deep` and it is under 65536 bytes
+        # (a read makes a copy that is never given back, so it is not done for
+        # every file at every look)
+        provided lacking keeps_key(app.disk_size, path):
+            give no
+
+        call Runtime.file_size(path) as size
+
+        provided size < 0:
+            give no
+
+        provided size != app.disk_size[path]:
+            give yes
+
+        provided lacking deep alternatively size > 65535:
+            give no
+
+        call Studio.open(path) as present
+        give present.ok also Studio.disk_mark(present.text) != app.disk[path]
+
+    job check_disk(app: Card):
+        # a file another program has changed (a format run in a console, a sync,
+        # git): one with no edits here is read again, with the caret kept where
+        # it was; one with edits here is left alone and a person is told once
+        # (not again until the file changes again) that Save will replace what
+        # is on disk. At most the first 12 open files are looked at, by size,
+        # and the active one also by its text when it is small
+        reloaded = 0
+        position = 0
+
+        walk path through app.order:
+            position = position + 1
+            call Studio.changed_on_disk(app, path, path == app.active) as differs
+
+            provided position <= 12 also differs:
+                call Studio.open(path) as now
+                doc = app.docs[path]
+                mark = Studio.disk_mark(now.text)
+
+                provided Document.dirty(doc):
+                    provided (lacking keeps_key(app.warned, path)
+                            alternatively app.warned[path] != mark):
+                        call Studio.keep(app, "warned", card_set(app.warned, path, mark)) as warned
+
+                        call Studio.say(app,
+                                path + " was changed on disk, and has unsaved changes here: Save will replace what is on disk, Revert reads it again") as told
+                otherwise:
+                    fresh = Document.make(now.text, path)
+
+                    call Runtime.record_assign(app.docs, path, Document.fit(overlay(fresh,
+                            {"row": doc.row, "col": doc.col, "arow": doc.arow, "acol": doc.acol,
+                            "top": doc.top, "left": doc.left}))) as stored
+
+                    call Studio.note_disk(app, path, now.text) as marked
+
+                    call Studio.say(app,
+                            path + " was changed on disk and has been read again") as said
+
+                    reloaded = reloaded + 1
+
+        provided reloaded > 0:
+            call Studio.refresh(app) as shown
+
+        give reloaded
+
+    job save_file(app: Card, path: Phrase):
+        provided lacking keeps_key(app.docs, path):
+            give no
+
+        doc = app.docs[path]
+
+        # a file that changed on disk since it was read: ask before writing over
+        # what another program put there
+        call Studio.changed_on_disk(app, path, yes) as differs
+
+        provided differs:
+            call GUI.dialog({"kind": "confirm", "title": "BCC Studio",
+                    "message": path + " was changed on disk after it was opened here. Save and replace what is on disk?",
+                    "default": no}) as agreed
+
+            provided lacking agreed:
+                call Studio.say(app,
+                        "Not saved: " + path + " was changed on disk (Revert reads it again)") as kept_disk
+
+                give no
+
+        call Studio.write_file(path, Document.file_text(doc)) as why
+
+        provided why != "":
+            call Studio.say(app, "Cannot write " + path + " (" + why + ")") as failed
+            give no
+
+        call Studio.note_disk(app, path, Document.file_text(doc)) as known
+        call Runtime.record_assign(app.docs, path, Document.mark_saved(doc)) as marked
+        call Runtime.remove_tree(Studio.recovery_path(path)) as cleared
+        give yes
+
+    job save_changed(app: Card):
+        # every changed file saved; the number saved
+        saved = 0
+
+        walk path through app.order:
+            provided Document.dirty(app.docs[path]):
+                call Studio.save_file(app, path) as done
+
+                provided done:
+                    saved = saved + 1
+
+        give saved
+
+    job close_file(app: Card, path: Phrase):
+        provided lacking keeps_key(app.docs, path):
+            give 0
+
+        provided Document.dirty(app.docs[path]):
+            call GUI.dialog({"kind": "confirm", "title": "BCC Studio",
+                    "message": path + " has unsaved changes. Close it and keep them only in the recovery file?",
+                    "default": no}) as agreed
+
+            provided lacking agreed:
+                give 0
+
+            call Studio.keep_recovery(app) as kept
+
+        call Studio.keep(app, "docs", leaving_out(app.docs, path)) as docs
+
+        provided Runtime.attributes(path) >= 0:
+            call Studio.keep(app, "closed", excerpt(app.closed + [path],
+                    greatest(0, measure(app.closed) + 1 - 20),
+                    measure(app.closed) + 1)) as remembered
+
+        closed_at = place_of(app.order, path)
+        kept_order = []
+
+        walk other through app.order:
+            provided other != path:
+                add other to kept_order
+
+        call Studio.keep(app, "order", kept_order) as order
+
+        provided app.active == path:
+            next = ""
+
+            provided measure(kept_order) > 0:
+                # the file that was beside the closed one: the one after it, or
+                # the one before it when it was the last
+                next = kept_order[least(closed_at, measure(kept_order) - 1)]
+
+            call Studio.keep(app, "active", next) as chosen
+
+        give 0
+
+    job revert(app: Card):
+        provided app.active == "":
+            give 0
+
+        path = app.active
+        call Studio.open(path) as found
+        call Runtime.remove_tree(Studio.recovery_path(path)) as cleared
+
+        provided lacking found.ok:
+            call Studio.say(app, "There is no saved file " + path + " to go back to") as missing
+            give 0
+
+        call Studio.adopt(app, Document.make(found.text, path)) as adopted
+        call Studio.note_disk(app, path, found.text) as known
+        call Studio.keep(app, "warned", leaving_out(app.warned, path)) as unwarned
+        call Studio.say(app, "Reverted " + path) as said
+        give 0
+
+    job problem_at(app: Card, picked: Whole):
+        # the number of the problem that row `picked` of the Problems list is,
+        # or -1 when it is none. A list in which no message was too long has no
+        # owners, and then a row is the problem of its own number; in a list
+        # whose long messages are several rows, the owners say which
+        owners = app.owners
+
+        provided measure(owners) > 0:
+            provided picked < measure(owners) also owners[picked] < measure(app.listed):
+                give owners[picked]
+
+            give -1
+
+        provided picked < measure(app.listed):
+            give picked
+
+        give -1
+
+    job goto_place(app: Card, path: Phrase, row: Whole):
+        # opens a file (if it is not open) and puts the caret at the start of a
+        # row; a path that is no file (the runtime's own sources are named
+        # `runtime` in the compiler's messages) is said so and never begins a
+        # new file
+        provided lacking keeps_key(app.docs, path):
+            call Studio.open(path) as there
+
+            provided lacking there.ok:
+                call Studio.say(app, path + " is not a file Studio can open") as missing
+                give 0
+
+        call Studio.open_file(app, path) as opened
+
+        provided opened also keeps_key(app.docs, path):
+            call Runtime.record_assign(app.docs, path,
+                    Document.goto(app.docs[path], row)) as placed
+
+            call Studio.keep(app, "active", path) as chosen
+            call Studio.reveal(app) as shown
+            call GUI.focus("editor") as focused
+
+        give 0
+
+    # ---------- recovery and session ----------
+    job keep_recovery(app: Card):
+        # writes a recovery file for every changed file, and removes the one of
+        # a file that is not changed
+        walk path through app.order:
+            file = Studio.recovery_path(path)
+
+            provided Document.dirty(app.docs[path]):
+                call Runtime.make_parents(file) as made
+                call Runtime.save_text(file, Document.file_text(app.docs[path])) as written
+            otherwise:
+                call Runtime.remove_tree(file) as cleared
+
+        call Runtime.make_parents("build/studio-session.txt") as folder
+        rows = ["active " + app.active]
+
+        walk path through app.order:
+            add "file " + path to rows
+
+        call Runtime.save_text("build/studio-session.txt", stitch(rows, "\n") + "\n") as session
+        give 0
+
+    job restore(app: Card, given: Series):
+        provided measure(given) > 0:
+            call Studio.open_file(app, given[0]) as opened
+            give 0
+
+        call Studio.open("build/studio-session.txt") as found
+
+        provided lacking found.ok:
+            give 0
+
+        active = ""
+
+        walk row through cut_at(found.text, "\n"):
+            provided begins_with(row, "file "):
+                # a file of the last session that is gone (deleted, renamed,
+                # moved) is not opened:
+                # opening one that is not there would make a new file of it with
+                # the template program in it, and Save all would write that.
+                # Unsaved edits of it that were kept in a recovery file are what
+                # bring it back
+                remembered = excerpt(row, 5, measure(row))
+
+                provided (Runtime.attributes(remembered) >= 0
+                        alternatively Runtime.attributes(Studio.recovery_path(remembered)) >= 0):
+                    call Studio.open_file(app, remembered) as opened
+            otherwise provided begins_with(row, "active "):
+                active = excerpt(row, 7, measure(row))
+
+        provided active != "" also keeps_key(app.docs, active):
+            call Studio.keep(app, "active", active) as chosen
+
+        give 0
+
+    # ---------- the window ----------
+    job build_window(app: Card):
+        # the window of an editor: the files and the editor take the room, and
+        # what is only sometimes needed (the problems, a command's output, a
+        # program's arguments and input, Find and Replace) is in the tabs under
+        # the editor, one click or one key away. The window is as big as the
+        # interface size needs: 1040 by 660 pixels at 100%, and the whole screen
+        # from 200%
+        window {"id": "studio", "title": "BCC Studio " + Version.current(),
+                "width": Studio.window_size(app.dpi, app.screen)[0],
+                "height": Studio.window_size(app.dpi, app.screen)[1],
+                "maximized": app.scale >= 4} as main
+
+        # two toolbars. The first is what is done with files and what runs the
+        # program (Run first and filled with the accent colour, Stop only while
+        # something runs); the second is the rarer actions, the file name, and
+        # at the right the things about the window itself: the interface size
+        # and the theme. Every button but Run is quiet, so the bar is not a row
+        # of boxes
+        place menu {"id": "menubar"} inside main as menubar
+
+        place menu_item {"id": "menu_file", "text": "File",
+                "entries": Studio.file_entries(app)} inside menubar as _menu_file
+
+        place menu_item {"id": "menu_edit", "text": "Edit",
+                "entries": Studio.edit_entries(app)} inside menubar as _menu_edit
+
+        place menu_item {"id": "menu_view", "text": "View",
+                "entries": Studio.view_entries(app)} inside menubar as _menu_view
+
+        place menu_item {"id": "menu_run", "text": "Run",
+                "entries": Studio.run_entries(app)} inside menubar as _menu_run
+
+        place menu_item {"id": "menu_tools", "text": "Tools",
+                "entries": Studio.tools_entries(app)} inside menubar as _menu_tools
+
+        place menu_item {"id": "menu_help", "text": "Help",
+                "entries": Studio.help_entries(app)} inside menubar as _menu_help
+
+        place menu_item {"id": "menu_context", "text": "Context", "visible": no,
+                "entries": Studio.context_entries(app)} inside menubar as _menu_context
+
+        place toolbar {"id": "tools", "padding": 4, "gap": 2} inside main as tools
+        place button {"id": "new", "text": "New", "style": "quiet"} inside tools as _new
+        place button {"id": "open", "text": "Open", "style": "quiet"} inside tools as _open
+        place button {"id": "save", "text": "Save", "style": "quiet"} inside tools as _save
+
+        place button {"id": "save_all", "text": "Save all",
+                "style": "quiet"} inside tools as _save_all
+
+        place separator {"id": "tools_gap_files"} inside tools as _gap_files
+        place button {"id": "run", "text": "Run  F5", "style": "primary"} inside tools as _run
+
+        place button {"id": "stop", "text": "Stop", "style": "quiet",
+                "enabled": no} inside tools as _stop
+
+        place button {"id": "check", "text": "Check", "style": "quiet"} inside tools as _check
+        place button {"id": "build", "text": "Build", "style": "quiet"} inside tools as _build
+
+        place button {"id": "build_all", "text": "Build all",
+                "style": "quiet"} inside tools as _build_all
+
+        place button {"id": "test", "text": "Test", "style": "quiet"} inside tools as _test
+        place toolbar {"id": "tools_more", "padding": 4, "gap": 2} inside main as tools_more
+
+        place button {"id": "close_file", "text": "Close",
+                "style": "quiet"} inside tools_more as _close
+
+        place button {"id": "revert", "text": "Revert",
+                "style": "quiet"} inside tools_more as _revert
+
+        place separator {"id": "tools_gap_build"} inside tools_more as _gap_build
+
+        place button {"id": "format", "text": "Format",
+                "style": "quiet"} inside tools_more as _format
+
+        place button {"id": "lint", "text": "Lint", "style": "quiet"} inside tools_more as _lint
+
+        place button {"id": "audit", "text": "Audit",
+                "style": "quiet"} inside tools_more as _audit
+
+        place separator {"id": "tools_gap_file"} inside tools_more as _gap_file
+
+        place input {"id": "goto_line", "label": "Line", "accessible_name": "Go to line",
+                "value": "",
+                "width": Studio.line_field_width(app.scale)} inside tools_more as _goto_line
+
+        place input {"id": "path", "label": "File", "accessible_name": "File", "value": "",
+                "width": 120, "expand": yes} inside tools_more as _path
+
+        place select {"id": "interface_size", "label": "Size", "accessible_name": "Interface size",
+                "items": Studio.size_items(), "selection": Studio.zoom_index(app.zoom),
+                "value": Studio.size_label(app.zoom)} inside tools_more as _interface_size
+
+        place button {"id": "theme", "text": "Dark", "style": "quiet"} inside tools_more as _theme
+        place row {"id": "body", "expand": yes, "padding": 8, "gap": 0} inside main as body
+
+        place column {"id": "side", "width": Studio.side_shown(app), "gap": 6,
+                "fill": "y"} inside body as side
+
+        place splitter {"id": "split_side", "width": 12} inside body as _split_side
+
+        place label {"id": "project_title", "text": "PROJECT",
+                "style": "heading"} inside side as _project_title
+
+        place input {"id": "project_filter", "label": "Filter",
+                "accessible_name": "Filter project files",
+                "value": ""} inside side as _project_filter
+
+        place listbox {"id": "files", "accessible_name": "Project files", "items": [], "rows": 4,
+                "expand": yes} inside side as _files
+
+        place column {"id": "work", "expand": yes, "gap": 3} inside body as work
+
+        place tabs {"id": "filetabs", "height": Studio.tabs_height(app.scale),
+                "closable": yes} inside work as filetabs
+
+        place label {"id": "editor_title", "text": "No file open",
+                "style": "heading"} inside work as _editor_title
+
+        place code {"id": "editor", "accessible_name": "Program editor", "rows": 4,
+                "expand": yes} inside work as _editor
+
+        place splitter {"id": "split_panels", "height": 9} inside work as _split_panels
+        place tabs {"id": "panels", "height": Studio.panels_shown(app)} inside work as panels
+        place tab {"id": "problems_tab", "text": "Problems"} inside panels as problems_tab
+
+        place listbox {"id": "problems", "accessible_name": "Problems", "items": [], "rows": 3,
+                "expand": yes} inside problems_tab as _problems
+
+        place tab {"id": "output_tab", "text": "Output"} inside panels as output_tab
+
+        place listbox {"id": "output", "accessible_name": "Output", "items": [], "rows": 3,
+                "expand": yes} inside output_tab as _output
+
+        place tab {"id": "input_tab", "text": "Input"} inside panels as input_tab
+        place row {"id": "running"} inside input_tab as running
+
+        place input {"id": "arguments", "label": "Arguments",
+                "accessible_name": "Program arguments", "value": ""} inside running as _arguments
+
+        place input {"id": "stdin", "label": "Input file",
+                "accessible_name": "File the program reads as its standard input",
+                "value": ""} inside running as _stdin
+
+        place textarea {"id": "typed_input", "label": "Input",
+                "accessible_name": "Text the program reads as its standard input", "value": "",
+                "rows": 3, "expand": yes} inside input_tab as _typed_input
+
+        place tab {"id": "find_tab", "text": "Find"} inside panels as find_tab
+        place row {"id": "searching"} inside find_tab as searching
+
+        place input {"id": "find", "label": "Find", "accessible_name": "Find",
+                "value": ""} inside searching as _find
+
+        place button {"id": "find_prev", "text": "Prev"} inside searching as _find_prev
+        place button {"id": "find_next", "text": "Next"} inside searching as _find_next
+
+        place checkbox {"id": "case", "text": "Match case", "accessible_name": "Match case",
+                "value": no} inside searching as _case
+
+        place row {"id": "replacing"} inside find_tab as replacing
+
+        place input {"id": "replace", "label": "With", "accessible_name": "Replace with",
+                "value": ""} inside replacing as _replace
+
+        place button {"id": "replace_one", "text": "Replace"} inside replacing as _replace_one
+        place button {"id": "replace_all", "text": "All"} inside replacing as _replace_all
+        place button {"id": "find_files", "text": "In project"} inside replacing as _find_files
+
+        place status {"id": "status", "text": app.status, "detail": Studio.status_detail(app),
+                "tone": ""} inside main as _status_line
+
+        call GUI.shortcut(main, "Ctrl+S", "save") as s1
+        call GUI.shortcut(main, "Ctrl+Shift+S", "save_all") as s2
+        call GUI.shortcut(main, "Ctrl+N", "new") as s3
+        call GUI.shortcut(main, "Ctrl+W", "close_file") as s4
+        call GUI.shortcut(main, "F3", "find_next") as s5
+        call GUI.shortcut(main, "Shift+F3", "find_prev") as s6
+        call GUI.shortcut(main, "F5", "run") as s7
+        call GUI.shortcut(main, "F6", "check") as s8
+        call GUI.shortcut(main, "F7", "build") as s9
+        call GUI.shortcut(main, "F8", "test") as s10
+        call GUI.shortcut(main, "F9", "build_all") as s14
+        call GUI.shortcut(main, "F4", "audit") as s_audit
+        call GUI.shortcut(main, "Ctrl+Equals", "size_up") as s11
+        call GUI.shortcut(main, "Ctrl+Shift+Equals", "size_up") as s12
+        call GUI.shortcut(main, "Ctrl+Minus", "size_down") as s13
+        call GUI.shortcut(main, "Ctrl+0", "size_auto") as s15
+        call GUI.shortcut(main, "Ctrl+G", "go_to") as s16
+        call GUI.shortcut(main, "F10", "open_menus") as s19
+        call GUI.shortcut(main, "Ctrl+P", "quick_open") as s20
+        call GUI.shortcut(main, "Ctrl+M", "match_bracket") as s21
+        call GUI.shortcut(main, "Ctrl+Shift+T", "reopen_closed") as s22
+        call GUI.shortcut(main, "Ctrl+Tab", "next_file") as s17
+        call GUI.shortcut(main, "Ctrl+Shift+Tab", "prev_file") as s18
+        call GUI.focus("editor") as focused
+        give main
+
+    job timers(app: Card):
+        call GUI.timer(20000, "snapshot", yes) as ident
+        call Studio.keep(app, "snapshots", ident) as kept
+        give 0
+
+    # ---------- commands ----------
+    job start_step(app: Card, task: Card):
+        # starts the step of a task that is next; false when it could not be
+        # started
+        lines = task.steps
+
+        provided task.step >= measure(lines):
+            give no
+
+        source = ""
+
+        provided task.action == "run" also keeps_key(task, "input"):
+            source = task.input
+
+        provided task.action == "run":
+            call Tasks.arm(app.stop) as prepared
+
+        call Tasks.begin_with(lines[task.step], source) as handle
+        call Studio.keep(app, "task", overlay(task, {"handle": handle})) as kept
+
+        provided handle < 0:
+            call Studio.say(app, Tasks.verdict(task.action, -1)) as failed
+            call Studio.keep(app, "task", absent) as cleared
+            give no
+
+        provided app.timer == "":
+            call GUI.timer(100, "tick", yes) as ident
+            call Studio.keep(app, "timer", ident) as armed
+
+        give yes
+
+    job begin(app: Card, action: Phrase):
+        provided app.task != absent:
+            call Studio.say(app, "A command is still running: Stop ends it") as busy
+            give no
+
+        path = app.active
+
+        provided path == "" also action != "buildall":
+            call Studio.say(app, "Open a file first") as nothing
+            give no
+
+        provided app.compiler == "":
+            call Studio.say(app,
+                    "The compiler is not known: start Studio with bcc studio") as unknown
+
+            give no
+
+        provided action among ["check", "run", "build", "export", "buildall", "test", "fmt",
+                "lint", "audit"]:
+            call Studio.save_changed(app) as saved
+
+            walk open_path through app.order:
+                provided Document.dirty(app.docs[open_path]):
+                    call Studio.say(app,
+                            action + " did not start: " + open_path + " has changes that could not be saved") as unsaved
+
+                    give no
+
+        source = ""
+
+        provided action == "run":
+            chosen = clear_edges(Studio.field("stdin"))
+
+            provided chosen != "" also Runtime.attributes(chosen) < 0:
+                call Studio.say(app, "The input file " + chosen + " was not found") as missing
+                give no
+
+            answers = Studio.field("typed_input")
+
+            provided chosen == "" also clear_edges(answers) != "":
+                call Tasks.keep_typed(answers) as kept_input
+                source = Tasks.typed_file()
+            otherwise:
+                call Tasks.input_for(path, chosen) as source
+
+        target = path
+
+        provided action == "buildall":
+            target = "."
+
+        # a Run of a file that is not a program itself (a library, a file of
+        # jobs) runs the run.bcc beside it, the file its program starts from, so
+        # Run works from whichever file of the program is open
+        provided action == "run":
+            call Runtime.attributes(Tasks.sibling_run(path)) as found_run
+            target = Tasks.run_target(path, Document.text(app.docs[path]), found_run >= 0)
+
+            provided target != path:
+                call Studio.say(app,
+                        "Running " + target + ", the program " + path + " belongs to") as told
+
+        steps = Tasks.plan(app.compiler, action, target, Studio.field("arguments"))
+
+        provided measure(steps) == 0:
+            give no
+
+        note = ""
+
+        provided source != "":
+            note = "  (standard input from " + source + ")"
+
+        call Studio.keep(app, "log", "> " + stitch(steps, "\n> ") + note + "\n") as logged
+        call Studio.keep(app, "output", cut_at("> " + steps[0] + note, "\n")) as shown
+        call Studio.show_output(app) as output
+        call GUI.set("panels", "selection", 1) as tab
+
+        task = {"action": action, "path": path, "steps": steps, "step": 0, "handle": -1,
+                "stopped": no, "input": source}
+
+        call Studio.start_step(app, task) as started
+
+        provided started:
+            call Studio.say(app, action + ": running (Stop ends it)") as said
+
+        give started
+
+    job complete_lines(text: Phrase, whole: Truth):
+        # the lines of what a command has printed; while it still runs (not
+        # `whole`), a line that is not finished is left out
+        lines = cut_at(substitute(text, "\r", ""), "\n")
+
+        provided measure(lines) > 0 also lines[measure(lines) - 1] == "":
+            give excerpt(lines, 0, measure(lines) - 1)
+
+        provided whole:
+            give lines
+
+        give excerpt(lines, 0, measure(lines) - 1)
+
+    job tick(app: Card):
+        task = app.task
+
+        provided task == absent:
+            provided app.timer != "":
+                call GUI.cancel_timer(app.timer) as cancelled
+                call Studio.keep(app, "timer", "") as cleared
+
+            give 0
+
+        call Tasks.output() as written
+        text = app.log + written
+
+        provided task.stopped:
+            call Studio.conclude(app, task, text, -2) as ended
+            give 0
+
+        call Tasks.running(task.handle) as going
+        lines = Studio.complete_lines(text, lacking going)
+
+        provided measure(lines) != measure(app.output):
+            call Studio.keep(app, "output", lines) as kept
+            call Studio.show_output(app) as shown
+
+        provided going:
+            give 0
+
+        call Tasks.finish(task.handle) as code
+
+        provided code == 0 also task.step + 1 < measure(task.steps):
+            call Studio.keep(app, "log", text + "\n") as carried
+            call Studio.start_step(app, overlay(task, {"step": task.step + 1})) as next
+            give 0
+
+        call Studio.conclude(app, task, text, code) as ended
+        give 0
+
+    job conclude(app: Card, task: Card, text: Phrase, code: Whole):
+        # the end of a task: what it printed, with its exit code, and what that
+        # means
+        call Studio.keep(app, "task", absent) as ended
+        call Studio.keep(app, "log", "") as emptied
+        made = ""
+
+        provided task.action == "build" also code == 0:
+            call Studio.built_note(task.path) as made
+
+        provided task.action == "export" also code == 0:
+            call Studio.exported_note(task.path) as made
+
+        # a Check, Build, or Export ends with a short summary of what happened
+        # (Tasks.summary) above the exit code, so the result is read at a glance
+        # and not dug out of what the compiler printed
+        rows = Tasks.summary(task.action, task.path, code, measure(Problems.parse(text,
+                task.path)))
+
+        # an Audit ends with what the program may touch, in the warden's own
+        # plain words (Tasks.audit_summary)
+        provided task.action == "audit":
+            rows = Tasks.audit_summary(task.path, code, text, measure(Problems.parse(text,
+                    task.path)))
+
+        # and a command that failed says, for the first problem the compiler's
+        # message does not explain itself, why and what to try
+        # (Problems.advice_rows)
+        provided code > 0:
+            rows = rows + Problems.advice_rows(Problems.parse(text, task.path))
+
+        closing = ""
+
+        provided measure(rows) > 0:
+            closing = stitch(rows, "\n") + "\n"
+
+        call Studio.keep(app, "output",
+                Studio.complete_lines(text + made + closing + "[exit " + to_phrase(code) + "]\n",
+                yes)) as final
+
+        call Studio.show_output(app) as output
+        call Studio.finished(app, task, text, code) as done
+        give 0
+
+    job finished(app: Card, task: Card, text: Phrase, code: Whole):
+        # what a command that has ended means: the problems it found, a file
+        # formatted in place, and the status
+        found = app.problems
+
+        provided task.action among ["check", "build", "export", "buildall", "run", "test", "lint",
+                "fmt", "audit"]:
+            found = Problems.parse(text, task.path)
+            call Studio.keep(app, "problems", found) as kept
+            call Studio.keep(app, "listed", found) as listed
+
+        provided task.action == "fmt" also code == 0:
+            call Studio.revert(app) as reloaded
+
+        note = ""
+
+        provided (measure(found) > 0
+                also keeps_key(app.docs, task.path)
+                also Problems.names_modules(Document.text(app.docs[task.path]))):
+            note = "  (the line may be in a module the program needs)"
+
+        provided measure(found) > 0 also task.action == "buildall":
+            note = "  (a line may be in a module the program needs; a click goes to the file that was built)"
+
+        call Studio.say(app, Tasks.verdict(task.action,
+                code) + "  " + to_phrase(measure(found)) + " problem(s)" + note) as said
+
+        call Studio.tone(app, Studio.tone_for(code)) as toned
+        call Studio.refresh(app) as shown
+
+        provided measure(found) > 0:
+            call GUI.set("panels", "selection", 0) as problems_tab
+        otherwise:
+            call GUI.set("panels", "selection", 1) as output_tab
+
+        give 0
+
+    job stop(app: Card):
+        provided app.task == absent:
+            give 0
+
+        provided app.task.action == "run":
+            call Tasks.stop_program(app.task.handle, app.stop) as ended_run
+        otherwise:
+            call Tasks.stop(app.task.handle) as ended
+
+        call Studio.keep(app, "task", overlay(app.task, {"stopped": yes})) as marked
+        give 0
+
+    # ---------- finding ----------
+    job needle():
+        call GUI.get("find", "value") as typed
+        give GUI.text_of(typed)
+
+    job match_case():
+        found = GUI.get("case", "value")
+        give found == yes
+
+    job show_find(app: Card):
+        # the Find tab, with the find field ready to be typed in
+        call GUI.set("panels", "selection", 3) as tab
+        call GUI.focus("find") as focused
+        give 0
+
+    job find_again(app: Card, forward: Truth):
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give 0
+
+        provided Studio.needle() == "":
+            call Studio.show_find(app) as asked
+            call Studio.say(app, "Type what to find, then press Enter") as said_ask
+            give 0
+
+        looked = Search.next(doc, Studio.needle(), forward, Studio.match_case())
+
+        provided lacking looked.found:
+            call Studio.say(app, "Not found: " + Studio.needle()) as missing
+            give 0
+
+        call Runtime.record_assign(app.docs, app.active, looked.doc) as stored
+        call Studio.say(app, Studio.match_text(looked.doc)) as said
+        call Studio.reveal(app) as revealed
+        call Studio.paint(app) as shown
+        give 0
+
+    job match_text(doc: Card):
+        # "Match 3 of 12" for the selection of a document that is on a match of
+        # what is in the Find field
+        sel = Document.span(doc)
+        counted = Search.tally(doc, Studio.needle(), Studio.match_case(), sel.r1, sel.c1)
+
+        provided counted.total == 0:
+            give "Found"
+
+        text = "Match " + to_phrase(counted.before + 1) + " of " + to_phrase(counted.total)
+
+        provided counted.total >= 9999:
+            text = "Match " + to_phrase(counted.before + 1) + " of more than 9998"
+
+        give text
+
+    job find_live(app: Card):
+        # what is typed in the Find field (or the case box) is looked for at
+        # once, from where the selection starts, without leaving the field: the
+        # first match at or after it is selected and shown, and the status says
+        # how many there are. Nothing is searched for with nothing typed
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give 0
+
+        provided Studio.needle() == "":
+            call Studio.paint(app) as cleared
+            call Studio.say(app, "Ready") as ready
+            give 0
+
+        sel = Document.span(doc)
+        looked = Search.find(doc, Studio.needle(), sel.r1, sel.c1, yes, Studio.match_case())
+
+        provided lacking looked.found:
+            call Studio.paint(app) as unmarked
+            call Studio.say(app, "Not found: " + Studio.needle()) as missing
+            give 0
+
+        start = Document.place(doc, looked.row, looked.column, no)
+
+        call Runtime.record_assign(app.docs, app.active, Document.place(start, looked.row,
+                looked.column + measure(Studio.needle()), yes)) as selected
+
+        call Studio.say(app, Studio.match_text(Studio.doc_of(app))) as counted
+        call Studio.reveal(app) as revealed
+        call Studio.paint(app) as shown
+        give 0
+
+    job replace_here(app: Card, everywhere: Truth):
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give 0
+
+        with_text = GUI.text_of(GUI.get("replace", "value"))
+
+        provided everywhere:
+            made = Search.replace_all(doc, Studio.needle(), with_text, Studio.match_case())
+            call Runtime.record_assign(app.docs, app.active, made.doc) as stored
+            call Studio.say(app, "Replaced " + to_phrase(made.count) + " place(s)") as said
+        otherwise:
+            made = Search.replace_one(doc, Studio.needle(), with_text, Studio.match_case())
+            call Runtime.record_assign(app.docs, app.active, made.doc) as stored
+            message = "Selected the next match"
+
+            provided made.replaced:
+                message = "Replaced one"
+
+            call Studio.say(app, message) as said
+
+        call Studio.reveal(app) as revealed
+        call Studio.refresh(app) as shown
+        give 0
+
+    job find_in_project(app: Card):
+        call Search.in_files(app.files, Studio.needle(), Studio.match_case(), 500) as hits
+        listed = []
+
+        walk hit through hits:
+            add {"path": hit.path, "row": hit.row, "text": hit.text, "kind": "match"} to listed
+
+        call Studio.keep(app, "listed", listed) as kept
+        call Studio.show_lists(app) as shown
+        call GUI.set("panels", "selection", 0) as tab
+
+        call Studio.say(app,
+                to_phrase(measure(listed)) + " line(s) contain " + Studio.needle()) as said
+
+        give 0
+
+    # ---------- events ----------
+    job invoke(app: Card, name: Phrase):
+        # what a button or a shortcut of that name does
+        provided name == "new":
+            call Studio.new_file(app, GUI.text_of(GUI.get("path", "value"))) as made
+        otherwise provided name == "open":
+            call Studio.open_file(app, GUI.text_of(GUI.get("path", "value"))) as opened
+        otherwise provided name == "save_as":
+            call Studio.save_as(app, GUI.text_of(GUI.get("path", "value"))) as copied
+        otherwise provided name == "exit":
+            call GUI.close("studio") as closed
+        otherwise provided name among ["edit_undo", "edit_redo", "edit_cut", "edit_copy",
+                "edit_paste", "edit_select_all", "edit_comment", "edit_duplicate",
+                "edit_delete_line", "edit_line_below", "edit_move_up", "edit_move_down"]:
+            call Studio.edit_command(app, name) as edited
+        otherwise provided name == "find_open":
+            call Studio.show_find(app) as found_open
+        otherwise provided name == "replace_open":
+            call Studio.show_find(app) as shown_find
+            call GUI.focus("replace") as to_replace
+        otherwise provided name == "theme_light":
+            call Studio.set_theme(app, no) as light
+        otherwise provided name == "theme_dark":
+            call Studio.set_theme(app, yes) as dark
+        otherwise provided name == "ruler":
+            call Studio.set_ruler(app, lacking app.ruler) as ruled
+        otherwise provided name == "approved":
+            call Studio.set_approved(app, lacking app.approved) as approval
+            call Studio.refresh(app) as shown_approval
+        otherwise provided name among ["tab_problems", "tab_output", "tab_input", "tab_find"]:
+            call GUI.set("panels", "selection", place_of(["tab_problems", "tab_output", "tab_input",
+                    "tab_find"], name)) as chosen_tab
+
+            call Studio.resized(app) as sized_for_it
+        otherwise provided name among ["help_keys", "help_files", "help_about"]:
+            call Studio.show_help(app, name) as helped
+        otherwise provided name == "save":
+            provided app.active != "":
+                call Studio.save_file(app, app.active) as saved
+
+                provided saved:
+                    call Studio.say(app, "Saved " + app.active) as said
+        otherwise provided name == "save_all":
+            call Studio.save_changed(app) as total
+            call Studio.say(app, "Saved " + to_phrase(total) + " file(s)") as said
+        otherwise provided name == "close_file":
+            call Studio.close_file(app, app.active) as closed
+        otherwise provided name == "revert":
+            call Studio.revert(app) as reverted
+        otherwise provided name == "format":
+            call Studio.begin(app, "fmt") as started
+        otherwise provided name == "build_all":
+            call Studio.begin(app, "buildall") as started
+        otherwise provided name among ["check", "run", "build", "export", "test", "lint", "audit"]:
+            call Studio.begin(app, name) as started
+        otherwise provided name == "stop":
+            call Studio.stop(app) as stopped
+        otherwise provided name == "find_next":
+            call Studio.find_again(app, yes) as found
+        otherwise provided name == "find_prev":
+            call Studio.find_again(app, no) as found
+        otherwise provided name == "replace_one":
+            call Studio.replace_here(app, no) as replaced
+        otherwise provided name == "replace_all":
+            call Studio.replace_here(app, yes) as replaced
+        otherwise provided name == "find_files":
+            call Studio.find_in_project(app) as searched
+        otherwise provided name == "size_up":
+            call Studio.set_zoom(app, app.scale + 1) as larger
+        otherwise provided name == "size_down":
+            call Studio.set_zoom(app, greatest(2, app.scale - 1)) as smaller
+        otherwise provided name == "size_auto":
+            call Studio.set_zoom(app, -1) as automatic
+        otherwise provided name == "go_to":
+            call Studio.ask_line(app) as asked
+        otherwise provided name == "quick_open":
+            call Studio.quick_open(app) as quick
+        otherwise provided name == "match_bracket":
+            call Studio.match_bracket(app) as bracket
+        otherwise provided name == "reopen_closed":
+            call Studio.reopen_closed(app) as reopened
+        otherwise provided name == "close_all":
+            call Studio.close_many(app, app.order) as closed_all
+        otherwise provided name == "close_others":
+            call Studio.close_many(app, Studio.others(app)) as closed_others
+        otherwise provided name == "copy_output":
+            call GUI.clipboard_set(stitch(app.output, "\n")) as copied
+
+            call Studio.say(app,
+                    "Copied " + to_phrase(measure(app.output)) + " lines of output") as said_copied
+        otherwise provided name == "clear_output":
+            call Studio.keep(app, "output", []) as emptied
+            call Studio.keep(app, "problems", []) as no_problems
+            call Studio.keep(app, "listed", []) as no_listed
+            call Studio.show_output(app) as shown_empty
+            call Studio.say(app, "Output cleared") as said_cleared
+        otherwise provided name == "open_menus":
+            call Studio.menu_opening(app, "menu_file") as file_menu_made
+            call GUI.open_menu("menu_file") as menus_open
+        otherwise provided name == "next_file":
+            call Studio.step_file(app, 1) as next_file
+        otherwise provided name == "prev_file":
+            call Studio.step_file(app, -1) as previous_file
+        otherwise provided name == "theme":
+            call Studio.set_theme(app, lacking app.dark) as switched
+
+        call Studio.refresh(app) as shown
+        give 0
+
+    job resized(app: Card):
+        # the window has a new size: the panes are kept inside it (Studio.fit),
+        # a picture is made at it, which tells the editor how many rows and
+        # columns fit now, and the editor shows them (it showed what fitted
+        # before, and a window made taller or maximised would have had an empty
+        # space under the text until a key was pressed)
+        call Studio.fit(app) as kept_inside
+        call GUI.frame("studio") as drawn
+        call Studio.reveal(app) as revealed
+        call Studio.paint(app) as shown
+        give 0
+
+    job set_theme(app: Card, dark: Truth):
+        # the light or the dark colours, kept for the next start; the theme
+        # button says which it would switch to
+        call Studio.keep(app, "dark", dark) as switched
+        theme = "light"
+        other = "Dark"
+
+        provided dark:
+            theme = "dark"
+            other = "Light"
+
+        call GUI.theme(theme) as themed
+        call GUI.set("theme", "text", other) as relabelled
+        call Studio.save_settings(app) as remembered
+        give 0
+
+    job edit_command(app: Card, name: Phrase):
+        # an entry of the Edit menu: the same as the key it shows
+        keys = {"edit_undo": "Z", "edit_redo": "Y", "edit_cut": "X", "edit_copy": "C",
+                "edit_paste": "V", "edit_select_all": "A", "edit_comment": "Slash",
+                "edit_duplicate": "D", "edit_delete_line": "K", "edit_line_below": "Enter",
+                "edit_move_up": "Up", "edit_move_down": "Down"}
+
+        call Studio.key(app, keys[name], yes,
+                name among ["edit_delete_line", "edit_move_up", "edit_move_down"]) as pressed
+
+        give 0
+
+    job menu_entry(id: Phrase, text: Phrase, shortcut: Phrase, enabled: Truth):
+        # an entry of a menu: what it does (the id, which Studio.invoke takes),
+        # its words, the shortcut written beside it, and whether it can be
+        # chosen now
+        give {"id": id, "text": text, "shortcut": shortcut, "enabled": enabled}
+
+    job menu_tick(id: Phrase, text: Phrase, shortcut: Phrase, checked: Truth):
+        # an entry that shows whether it is the one in force, with a tick
+        give {"id": id, "text": text, "shortcut": shortcut, "checked": checked}
+
+    job menu_rule():
+        give {"separator": yes}
+
+    job panel_now():
+        # the number of the panel under the editor that is shown (0 Problems, 1
+        # Output, 2 Input, 3 Find), or -1 when the window has none yet
+        provided lacking GUI.exists("panels"):
+            give -1
+
+        chosen = GUI.get("panels", "selection")
+
+        provided kind_of(chosen) != "Whole":
+            give -1
+
+        give chosen
+
+    job file_entries(app: Card):
+        filed = app.active != ""
+
+        give [Studio.menu_entry("new", "New", "Ctrl+N", yes), Studio.menu_entry("open", "Open",
+                "File field", yes), Studio.menu_entry("save", "Save", "Ctrl+S", filed),
+                Studio.menu_entry("save_as", "Save as", "File field", filed),
+                Studio.menu_entry("save_all", "Save all", "Ctrl+Shift+S", measure(app.order) > 0),
+                Studio.menu_rule(), Studio.menu_entry("close_file", "Close", "Ctrl+W", filed),
+                Studio.menu_entry("close_others", "Close others", "", measure(app.order) > 1),
+                Studio.menu_entry("close_all", "Close all", "", filed),
+                Studio.menu_entry("reopen_closed", "Reopen closed file", "Ctrl+Shift+T",
+                measure(app.closed) > 0), Studio.menu_entry("revert", "Revert", "", filed),
+                Studio.menu_rule(), Studio.menu_entry("exit", "Exit", "", yes)]
+
+    job edit_entries(app: Card):
+        filed = app.active != ""
+
+        give [Studio.menu_entry("edit_undo", "Undo", "Ctrl+Z", filed),
+                Studio.menu_entry("edit_redo", "Redo", "Ctrl+Y", filed), Studio.menu_rule(),
+                Studio.menu_entry("edit_cut", "Cut", "Ctrl+X", filed),
+                Studio.menu_entry("edit_copy", "Copy", "Ctrl+C", filed),
+                Studio.menu_entry("edit_paste", "Paste", "Ctrl+V", filed),
+                Studio.menu_entry("edit_select_all", "Select all", "Ctrl+A", filed),
+                Studio.menu_rule(), Studio.menu_entry("find_open", "Find", "Ctrl+F", filed),
+                Studio.menu_entry("find_next", "Find next", "F3", filed),
+                Studio.menu_entry("find_prev", "Find previous", "Shift+F3", filed),
+                Studio.menu_entry("replace_open", "Replace", "", filed),
+                Studio.menu_entry("find_files", "Find in project", "", yes), Studio.menu_rule(),
+                Studio.menu_entry("quick_open", "Open a file by name", "Ctrl+P", yes),
+                Studio.menu_entry("go_to", "Go to line", "Ctrl+G", filed),
+                Studio.menu_entry("match_bracket", "Go to matching bracket", "Ctrl+M", filed),
+                Studio.menu_rule(),
+                Studio.menu_entry("edit_comment", "Comment or uncomment", "Ctrl+/", filed),
+                Studio.menu_entry("edit_duplicate", "Duplicate line", "Ctrl+D", filed),
+                Studio.menu_entry("edit_delete_line", "Delete line", "Ctrl+Shift+K", filed),
+                Studio.menu_entry("edit_line_below", "Insert line below", "Ctrl+Enter", filed),
+                Studio.menu_entry("edit_move_up", "Move line up", "Ctrl+Shift+Up", filed),
+                Studio.menu_entry("edit_move_down", "Move line down", "Ctrl+Shift+Down", filed)]
+
+    job view_entries(app: Card):
+        shown = Studio.panel_now()
+
+        give [Studio.menu_tick("theme_light", "Light theme", "", lacking app.dark),
+                Studio.menu_tick("theme_dark", "Dark theme", "", app.dark), Studio.menu_rule(),
+                Studio.menu_entry("size_up", "Larger", "Ctrl+=", yes),
+                Studio.menu_entry("size_down", "Smaller", "Ctrl+-", yes),
+                Studio.menu_tick("size_auto", "Automatic size", "Ctrl+0", app.zoom < 0),
+                Studio.menu_tick("ruler", "Ruler at column 100", "", app.ruler),
+                Studio.menu_rule(), Studio.menu_entry("next_file", "Next file", "Ctrl+Tab",
+                measure(app.order) > 1), Studio.menu_entry("prev_file", "Previous file",
+                "Ctrl+Shift+Tab", measure(app.order) > 1), Studio.menu_rule(),
+                Studio.menu_tick("tab_problems", "Problems", "", shown == 0),
+                Studio.menu_tick("tab_output", "Output", "", shown == 1),
+                Studio.menu_tick("tab_input", "Input", "", shown == 2), Studio.menu_tick("tab_find",
+                "Find", "", shown == 3)]
+
+    job run_entries(app: Card):
+        ready = app.active != "" also app.task == absent
+
+        give [Studio.menu_entry("run", "Run", "F5", ready),
+                Studio.menu_entry("stop", "Stop", "", app.task != absent), Studio.menu_rule(),
+                Studio.menu_entry("check", "Check", "F6", ready),
+                Studio.menu_entry("build", "Build", "F7", ready),
+                Studio.menu_entry("export", "Export program", "", ready),
+                Studio.menu_entry("build_all", "Build all", "F9", app.task == absent),
+                Studio.menu_entry("test", "Test", "F8", ready), Studio.menu_rule(),
+                Studio.menu_tick("approved", "Approved programs (ring 8)", "", app.approved)]
+
+    job tools_entries(app: Card):
+        ready = app.active != "" also app.task == absent
+
+        give [Studio.menu_entry("format", "Format", "", ready),
+                Studio.menu_entry("lint", "Lint", "", ready),
+                Studio.menu_entry("audit", "Audit: what the program may touch", "F4", ready),
+                Studio.menu_rule(),
+                Studio.menu_entry("copy_output", "Copy output", "", measure(app.output) > 0),
+                Studio.menu_entry("clear_output", "Clear output", "", measure(app.output) > 0)]
+
+    job help_entries(app: Card):
+        give [Studio.menu_entry("help_keys", "Keyboard shortcuts", "", yes),
+                Studio.menu_entry("help_files", "Working with files", "", yes), Studio.menu_rule(),
+                Studio.menu_entry("help_about", "About BCC Studio", "", yes)]
+
+    job context_entries(app: Card):
+        # the menu of the right button over the editor: what can be done with
+        # the selection, and the commands that work on the row under the caret
+        chosen = no
+        doc = Studio.doc_of(app)
+
+        provided doc != absent:
+            chosen = lacking Document.span(doc).empty
+
+        filed = doc != absent
+
+        give [Studio.menu_entry("edit_cut", "Cut", "Ctrl+X", chosen),
+                Studio.menu_entry("edit_copy", "Copy", "Ctrl+C", chosen),
+                Studio.menu_entry("edit_paste", "Paste", "Ctrl+V", filed),
+                Studio.menu_entry("edit_select_all", "Select all", "Ctrl+A", filed),
+                Studio.menu_rule(),
+                Studio.menu_entry("edit_comment", "Comment or uncomment", "Ctrl+/", filed),
+                Studio.menu_entry("edit_duplicate", "Duplicate line", "Ctrl+D", filed),
+                Studio.menu_entry("edit_delete_line", "Delete line", "Ctrl+Shift+K", filed),
+                Studio.menu_rule(), Studio.menu_entry("find_open", "Find", "Ctrl+F", filed),
+                Studio.menu_entry("go_to", "Go to line", "Ctrl+G", filed)]
+
+    job context_menu(app: Card, where: Card):
+        # the right button was pressed over the editor: the caret goes under the
+        # pointer unless the pointer is inside the selection (so Cut and Copy
+        # work on what is selected), and the menu opens there
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give 0
+
+        row = doc.top + where.row
+        sel = Document.span(doc)
+        inside = lacking sel.empty also (row > sel.r1 alternatively (row == sel.r1 also where.column >= sel.c1)) also (row < sel.r2 alternatively (row == sel.r2 also where.column <= sel.c2))
+
+        provided lacking inside:
+            call Studio.change_document(app, Document.place(doc, row, where.column, no)) as placed
+
+        call GUI.focus("editor") as focused
+        call Studio.menu_opening(app, "menu_context") as made
+        call GUI.popup_menu("menu_context", where.x, where.y) as opened
+        give 0
+
+    job entries_for(app: Card, menu: Phrase):
+        # the entries of a menu of the menu bar as they are now (what is enabled
+        # and ticked depends on whether a file is open, whether a command is
+        # running, the theme, and the panel shown), or [] for a widget that is
+        # no menu
+        provided menu == "menu_file":
+            give Studio.file_entries(app)
+
+        provided menu == "menu_edit":
+            give Studio.edit_entries(app)
+
+        provided menu == "menu_view":
+            give Studio.view_entries(app)
+
+        provided menu == "menu_run":
+            give Studio.run_entries(app)
+
+        provided menu == "menu_tools":
+            give Studio.tools_entries(app)
+
+        provided menu == "menu_help":
+            give Studio.help_entries(app)
+
+        provided menu == "menu_context":
+            give Studio.context_entries(app)
+
+        give []
+
+    job menu_opening(app: Card, menu: Phrase):
+        # a menu is about to be shown: its entries are made again, so that what
+        # it offers is what can be done now
+        entries = Studio.entries_for(app, menu)
+
+        provided measure(entries) > 0:
+            call GUI.assign(menu, {"entries": entries}) as made_again
+
+        give 0
+
+    job help_rows(app: Card, topic: Phrase):
+        provided topic == "help_keys":
+            give ["BCC Studio keys", "",
+                    "Files    Ctrl+N new   Ctrl+S save   Ctrl+Shift+S save all   Ctrl+W close",
+                    "Run      F5 run   F6 check   F7 build   F8 test   F9 build all   F4 audit (what the program may touch)",
+                    "Edit     Ctrl+Z undo   Ctrl+Y redo   Ctrl+X cut   Ctrl+C copy   Ctrl+V paste   Ctrl+A select all   Ctrl+/ comment",
+                    "Find     Ctrl+F find   F3 next   Shift+F3 previous   Ctrl+G go to line",
+                    "View     Ctrl+= larger   Ctrl+- smaller   Ctrl+0 automatic size",
+                    "Mouse    double-click selects a word, a third click the line, Shift+click extends the selection, Shift+wheel scrolls sideways"]
+
+        provided topic == "help_files":
+            give ["Working with files", "",
+                    "New makes untitled.bcc (untitled-2.bcc, ...), or the name typed in the File field when it is a new one; a name with no ending Studio edits gets .bcc, so `hello` is hello.bcc.",
+                    "Open reads the file named in the File field: `hello` opens hello.bcc when there is no file called hello.",
+                    "Save writes the open file. Save as writes a copy under the name typed in the File field and opens it; it never writes over a file that exists.",
+                    "Studio opens files inside the folder it was started in."]
+
+        theme = ", light theme"
+
+        provided app.dark:
+            theme = ", dark theme"
+
+        give ["BCC Studio " + Version.current(), "Compiler: " + app.compiler,
+                "Display: " + to_phrase(app.dpi) + " DPI, interface size " + Studio.size_label(app.zoom) + theme]
+
+    job show_help(app: Card, topic: Phrase):
+        call Studio.keep(app, "output", Studio.help_rows(app, topic)) as written
+        call Studio.show_output(app) as shown
+        call GUI.set("panels", "selection", 1) as tab
+        call Studio.say(app, "Help is in the Output panel") as said
+        give 0
+
+    job open_window(app: Card):
+        # the window, for the DPI, the screen, the interface size, and the theme
+        # that the state holds: the list of files, the controls, the modern look
+        # at the size, the dark theme if it was chosen, and one picture drawn
+        # before any file is shown in it, so that the editor can say how many
+        # rows and columns fit and the first file is shown in all of them. It
+        # gives the window's id
+        call Studio.scan(app) as scanned
+        call Studio.build_window(app) as main
+        call GUI.look("modern") as styled
+        call GUI.scale(app.scale) as sized
+
+        provided app.dark:
+            call GUI.theme("dark") as night
+            call GUI.set("theme", "text", "Light") as offered
+
+        call GUI.frame(main) as first_picture
+        give main
+
+    job size_items():
+        # what the interface size control offers: Auto (the display's own
+        # scaling), then 100% to 400% in steps of 50%. The percentage is the
+        # toolkit's scale in halves of a font pixel times 50: at 100% each pixel
+        # of the font is one pixel of the screen (a character is 6 by 10), at
+        # 150% it is one and a half (9 by 15), at 200% two (12 by 20)
+        give ["Auto", "100%", "150%", "200%", "250%", "300%", "350%", "400%"]
+
+    job percent_text(units: Whole):
+        give to_phrase(50 * units) + "%"
+
+    job size_label(zoom: Whole):
+        # the entry of the control for a zoom: -1 is Auto, and 2 to 8 are the
+        # toolkit's scale
+        provided zoom < 0:
+            give "Auto"
+
+        give Studio.size_items()[greatest(1, least(7, zoom - 1))]
+
+    job zoom_index(zoom: Whole):
+        provided zoom < 0:
+            give 0
+
+        give greatest(1, least(7, zoom - 1))
+
+    job size_from(label: Phrase):
+        # the zoom a label of Studio.size_items names: -1 for Auto, 2 to 8 for
+        # the percentages, and 0 when it names none
+        position = 0
+
+        walk item through Studio.size_items():
+            provided item == label:
+                provided position == 0:
+                    give -1
+
+                give position + 1
+
+            position = position + 1
+
+        give 0
+
+    job auto_units(dpi: Whole):
+        # the toolkit's scale for a display of this DPI: what the display's
+        # scaling is of 96 DPI, in halves of a font pixel (the font at its own
+        # size is 2), rounded to the nearest and up at a half, kept between 2
+        # and 8. A display at 100 percent (96) gets 2, at 125 percent (120) 3,
+        # at 150 percent (144) 3, at 175 percent (168) 4, at 200 percent (192)
+        # 4, at 250 percent (240) 5, at 300 percent (288) 6
+        give greatest(2, least(8, quotient(2 * dpi + 48, 96)))
+
+    job window_size(dpi: Whole, screen: Series):
+        # the size of the window's client area in pixels: 1040 by 660 at 96 DPI
+        # and as large to look at on any other (so 2080 by 1320 at 192), kept
+        # inside the screen when the screen is known, leaving room for the
+        # frame, the title bar, and the taskbar
+        across = quotient(1040 * dpi, 96)
+        down = quotient(660 * dpi, 96)
+
+        provided screen[0] > 0 also screen[1] > 0:
+            across = least(across, screen[0] - quotient(40 * dpi, 96))
+            down = least(down, screen[1] - quotient(170 * dpi, 96))
+
+        give [greatest(640, across), greatest(400, down)]
+
+    job side_width(units: Whole):
+        # the width in pixels of the side column (the project and the open
+        # files): 200 at 100% and 50 more for each step, so the names keep room
+        # as the characters grow
+        give 100 + 50 * units
+
+    job panels_height(units: Whole):
+        # the height in pixels of the Problems, Output, Input, and Find panels:
+        # 130 at 100%, 190 at 200% (what the window was designed at), and 30
+        # more for each step
+        give 70 + 30 * units
+
+    job tabs_height(units: Whole):
+        # the height in pixels of the strip of tabs over the editor: a line of
+        # text and 12 pixels, and the line under the tabs
+        give 5 * units + 13
+
+    job side_now(app: Card):
+        # the width of the side column: what was dragged (and kept), or what the
+        # interface size gives
+        provided app.side_px > 0:
+            give app.side_px
+
+        give Studio.side_width(app.scale)
+
+    job panels_now(app: Card):
+        provided app.panels_px > 0:
+            give app.panels_px
+
+        give Studio.panels_height(app.scale)
+
+    job side_shown(app: Card):
+        # the width the side column has in the window as it is now: what was
+        # chosen or dragged, kept so narrow a window still leaves 360 pixels for
+        # the editor and the column never goes below 120
+        wanted = Studio.side_now(app)
+
+        provided GUI.exists("studio"):
+            wanted = least(wanted, greatest(120, GUI.get("studio", "width") - 360))
+
+        give wanted
+
+    job panels_shown(app: Card):
+        # the height the panels have in the window as it is now: what was chosen
+        # or dragged, kept to 40 percent of the window's height (and 60 pixels
+        # at least) so a short window at a large interface size still has an
+        # editor
+        wanted = Studio.panels_now(app)
+
+        provided GUI.exists("studio"):
+            limit = quotient(GUI.get("studio", "height") * 2, 5)
+            wanted = least(wanted, greatest(60, limit))
+
+        give wanted
+
+    job fit(app: Card):
+        # the parts of the window whose size is in pixels and not in characters,
+        # made for the interface size and the window
+        call GUI.set("filetabs", "height", Studio.tabs_height(app.scale)) as strip
+        call GUI.set("side", "width", Studio.side_shown(app)) as side
+        call GUI.set("panels", "height", Studio.panels_shown(app)) as panels
+        give 0
+
+    job split(app: Card, widget: Phrase, where: Card):
+        # a splitter was dragged (done no) or let go (done yes): the side column
+        # is as wide as the pointer is far from the left of the window's body,
+        # and the panels as tall as the pointer is far above their bottom, each
+        # kept between what leaves the editor room and what leaves the panel
+        # room. A double-click (x and y -1) puts the pane back to the size the
+        # interface size gives. When it is let go the sizes are kept for the
+        # next start and the editor says how much now fits
+        whole = GUI.rect_of("studio")
+
+        provided widget == "split_side":
+            side = GUI.rect_of("side")
+            wanted = Studio.side_width(app.scale)
+            kept = -1
+
+            provided where.x >= 0:
+                wanted = greatest(120, least(whole[2] - 360, where.x - side[0] - 6))
+                kept = wanted
+
+            call Studio.keep(app, "side_px", kept) as side_kept
+            call GUI.set("side", "width", wanted) as side_set
+        otherwise provided widget == "split_panels":
+            panels = GUI.rect_of("panels")
+            editor = GUI.rect_of("editor")
+            wanted = Studio.panels_height(app.scale)
+
+            # the panels may take everything but 120 pixels of the editor (and
+            # the splitter and the gaps between them)
+            most = panels[1] + panels[3] - editor[1] - 15 - 120
+            kept = -1
+
+            provided where.y >= 0:
+                wanted = greatest(60, least(most, panels[1] + panels[3] - where.y - 4))
+                kept = wanted
+
+            call Studio.keep(app, "panels_px", kept) as panels_kept
+            call GUI.set("panels", "height", wanted) as panels_set
+
+        provided where.done:
+            call Studio.resized(app) as refilled
+            call Studio.save_settings(app) as remembered
+
+        give 0
+
+    job settings_path():
+        # where Studio keeps the interface size and theme: beside its own
+        # executable, which is build/cache/ of the installation when `bcc
+        # studio` kept it there, so every folder Studio is started in shares one
+        # choice
+        call Runtime.module_path() as me
+        give Paths.join(Paths.parent(me), "studio-settings.txt")
+
+    job settings_text(zoom: Whole, dark: Truth):
+        theme = "light"
+
+        provided dark:
+            theme = "dark"
+
+        size = "auto"
+
+        provided zoom >= 2:
+            size = to_phrase(zoom)
+
+        give "zoom " + size + "\ntheme " + theme + "\n"
+
+    job settings_from(text: Phrase):
+        # {"zoom", "dark"} from the text settings_text writes: zoom is -1 for
+        # auto or 2 to 8 (the toolkit's scale). A line that is not understood, a
+        # zoom outside that, and a file that is not there leave the default:
+        # auto and the light theme
+        zoom = -1
+        dark = no
+
+        walk line through cut_at(substitute(text, "\r", ""), "\n"):
+            words = cut_at(clear_edges(line), " ")
+
+            provided (measure(words) == 2
+                    also words[0] == "zoom"
+                    also (words[1] among ["2", "3", "4", "5", "6", "7", "8"])):
+                zoom = to_whole(words[1])
+            otherwise provided measure(words) == 2 also words[0] == "theme":
+                dark = words[1] == "dark"
+
+        give {"zoom": zoom, "dark": dark}
+
+    job ruler_column(app: Card):
+        # the column the editor draws a faint line after: 100, the width `bcc
+        # fmt` keeps code to (Format.width(), which tests/studio.bcc checks this
+        # equals; Studio does not import it), when the ruler is on (View, Ruler
+        # at column 100), and 0 (no line) otherwise. It is off until a person
+        # turns it on: a line down the middle of a program that nobody asked for
+        # looks like a fault
+        provided app.ruler:
+            give 100
+
+        give 0
+
+    job set_ruler(app: Card, on: Truth):
+        # turns the ruler on or off, draws the editor again, and keeps the
+        # choice for the next start
+        call Studio.keep(app, "ruler", on) as kept
+        call Studio.paint(app) as drawn
+        call Studio.save_settings(app) as remembered
+
+        provided on:
+            call Studio.say(app, "Ruler at column 100 is on: it is where bcc fmt wraps") as said_on
+        otherwise:
+            call Studio.say(app, "Ruler off") as said_off
+
+        give 0
+
+    job extras_text(ruler: Truth):
+        # the lines for the choices that are only there when they were made,
+        # after those of settings_text and layout_text: `ruler on` when the
+        # ruler is on
+        provided ruler:
+            give "ruler on\n"
+
+        give ""
+
+    job ruler_from(text: Phrase):
+        # whether the settings text says `ruler on` (anything else, or no line,
+        # is off)
+        walk line through cut_at(substitute(text, "\r", ""), "\n"):
+            provided clear_edges(line) == "ruler on":
+                give yes
+
+        give no
+
+    job layout_text(side: Whole, panels: Whole):
+        # the lines for the panes that were dragged (none when none was), after
+        # those of settings_text
+        text = ""
+
+        provided side > 0:
+            text = text + "side " + to_phrase(side) + "\n"
+
+        provided panels > 0:
+            text = text + "panels " + to_phrase(panels) + "\n"
+
+        give text
+
+    job layout_from(text: Phrase):
+        # {"side", "panels"} from the text settings_text and layout_text write:
+        # the width of the side column and the height of the panels in pixels,
+        # -1 for either that is not there or not a number from 60 to 4000
+        side = -1
+        panels = -1
+
+        walk line through cut_at(substitute(text, "\r", ""), "\n"):
+            words = cut_at(clear_edges(line), " ")
+
+            provided (measure(words) == 2
+                    also (words[0] == "side" alternatively words[0] == "panels")):
+                number = Studio.number_in(words[1])
+
+                provided number >= 60 also number <= 4000:
+                    provided words[0] == "side":
+                        side = number
+                    otherwise:
+                        panels = number
+
+        give {"side": side, "panels": panels}
+
+    job save_settings(app: Card):
+        # writes the choices to the settings file when Studio was given one
+        # (Studio.start gives it;
+        # a window built for a test has none, so a test never changes what a
+        # person chose). A file that cannot be written loses the choice, not the
+        # session
+        provided app.settings == "":
+            give 0
+
+        call Runtime.make_parents(app.settings) as folder
+
+        call Runtime.save_text(app.settings, Studio.settings_text(app.zoom,
+                app.dark) + Studio.layout_text(app.side_px, app.panels_px)
+                + Studio.extras_text(app.ruler)) as written
+
+        give 0
+
+    job apply_zoom(app: Card, zoom: Whole):
+        # the choice of interface size and what it comes to on this display, in
+        # Studio's own state (nothing is drawn): zoom -1 is Auto, which is
+        # auto_units of the display's DPI, and 2 to 8 is that scale
+        chosen = -1
+
+        provided zoom >= 2:
+            chosen = least(8, zoom)
+
+        units = chosen
+
+        provided chosen < 0:
+            units = Studio.auto_units(app.dpi)
+
+        call Studio.keep(app, "zoom", chosen) as kept_zoom
+        call Studio.keep(app, "scale", units) as kept_scale
+        give units
+
+    job set_zoom(app: Card, zoom: Whole):
+        # the interface size, Auto or 100% to 400% (the control, Ctrl+=, Ctrl+-,
+        # and Ctrl+0 for Auto): the whole window is drawn at the new size, once,
+        # so that the editor says how much text now fits, the caret is kept in
+        # view, the control shows the size, and the choice is kept for the next
+        # start. From 200% the window takes the screen, since the toolbars need
+        # it
+        wanted = zoom
+
+        provided wanted >= 0:
+            wanted = greatest(2, least(8, zoom))
+
+        call Studio.apply_zoom(app, wanted) as units
+        call Studio.keep(app, "side_px", -1) as side_default
+        call Studio.keep(app, "panels_px", -1) as panels_default
+        call GUI.scale(units) as sized
+
+        provided units >= 4:
+            call GUI.maximize() as roomy
+
+        call Studio.fit(app) as fitted
+        call GUI.set("interface_size", "selection", Studio.zoom_index(app.zoom)) as marked
+        call GUI.set("interface_size", "value", Studio.size_label(app.zoom)) as shown_size
+        call GUI.frame("studio") as redrawn
+        call Studio.reveal(app) as revealed
+        message = "Interface size " + Studio.percent_text(units)
+
+        provided app.zoom < 0:
+            message = "Interface size Auto (" + Studio.percent_text(units) + " for a display at " + to_phrase(quotient(app.dpi * 100,
+                    96)) + "%)"
+
+        call Studio.say(app, message) as said
+        call Studio.save_settings(app) as remembered
+        give 0
+
+    job dpi_changed(app: Card, dpi: Whole):
+        # the window is on a display of another scaling (it was moved to another
+        # monitor): with Auto the size follows it, and with a size that was
+        # chosen it stays
+        call Studio.keep(app, "dpi", dpi) as noted
+
+        provided app.zoom < 0:
+            call Studio.set_zoom(app, -1) as followed
+            give 0
+
+        call Studio.say(app, "The display's scaling is now " + to_phrase(quotient(dpi * 100,
+                96)) + "%; the interface size stays " + Studio.percent_text(app.scale)) as said
+
+        give 0
+
+    job change_document(app: Card, next: Card):
+        # puts `next` in place of the active document and draws it; the strip of
+        # tabs is changed only when a file has just become changed or unchanged,
+        # since a list changes the layout and typing must not
+        was = Document.dirty(app.docs[app.active])
+        call Runtime.record_assign(app.docs, app.active, next) as stored
+        call Studio.reveal(app) as revealed
+
+        provided was != Document.dirty(next):
+            call Studio.show_lists(app) as lists
+
+        call Studio.paint(app) as shown
+        give 0
+
+    job key(app: Card, name: Phrase, ctrl: Truth, shift: Truth):
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give 0
+
+        rows = Studio.capacity()[0]
+        next = doc
+        handled = yes
+
+        provided ctrl:
+            provided name == "A":
+                next = Document.select_all(doc)
+            otherwise provided name == "Z" also lacking shift:
+                next = Document.undo(doc)
+            otherwise provided name == "Y" alternatively name == "Z":
+                next = Document.redo(doc)
+            otherwise provided name == "C":
+                provided lacking Document.span(doc).empty:
+                    call GUI.clipboard_set(Document.selected_text(doc)) as copied
+            otherwise provided name == "X":
+                provided lacking Document.span(doc).empty:
+                    call GUI.clipboard_set(Document.selected_text(doc)) as cut
+                    next = Document.replace_selection(doc, "")
+            otherwise provided name == "V":
+                call GUI.clipboard_get() as pasted
+                next = Document.insert_text(doc, GUI.text_of(pasted))
+            otherwise provided name == "Slash":
+                next = Document.toggle_comment(doc)
+            otherwise provided name == "D" also lacking shift:
+                next = Document.duplicate(doc)
+            otherwise provided name == "K" also shift:
+                next = Document.delete_line(doc)
+            otherwise provided name == "Enter":
+                next = Document.insert_line(doc, lacking shift)
+            otherwise provided (name == "Up" alternatively name == "Down") also shift:
+                next = Document.move_lines(doc, name == "Up")
+            otherwise provided name == "Backspace" alternatively name == "Delete":
+                next = Document.delete_word(doc, name == "Delete")
+            otherwise provided name == "F":
+                call Studio.show_find(app) as focused
+            otherwise provided name among ["Left", "Right", "Home", "End"]:
+                next = Document.move(doc, name, shift, yes, rows)
+            otherwise:
+                handled = no
+        otherwise provided name among ["Left", "Right", "Up", "Down", "Home", "End", "PageUp",
+                "PageDown"]:
+            next = Document.move(doc, name, shift, no, rows)
+        otherwise provided name == "Backspace":
+            next = Document.backspace(doc)
+        otherwise provided name == "Delete":
+            next = Document.delete_forward(doc)
+        otherwise provided name == "Enter":
+            next = Document.newline(doc)
+        otherwise provided name == "Tab":
+            next = Document.tab(doc, shift)
+        otherwise provided name == "Escape":
+            next = Document.place(doc, doc.row, doc.col, no)
+        otherwise:
+            handled = no
+
+        provided handled:
+            call Studio.change_document(app, next) as changed
+
+        give 0
+
+    job typed(app: Card, text: Phrase):
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give 0
+
+        call Studio.change_document(app, Document.insert_text(doc, text)) as changed
+        give 0
+
+    job pointer(app: Card, where: Card):
+        # the pointer over the editor: a press puts the caret there, a drag
+        # extends the selection, a press with Shift held extends it from where
+        # it was, the second press of a double-click selects the word, a third
+        # press on the same row within 700 milliseconds of the double-click
+        # (counted here:
+        # Windows reports a double-click and then a plain press) selects the
+        # line, and so does a press in the column of numbers
+        doc = Studio.doc_of(app)
+
+        provided doc == absent alternatively where.phase == "up":
+            give 0
+
+        clicks = 1
+
+        provided keeps_key(where, "clicks"):
+            clicks = where.clicks
+
+        shift = keeps_key(where, "shift") also where.shift == yes
+        row = doc.top + where.row
+
+        provided where.phase == "down":
+            call GUI.now() as moment
+            counted = 1
+
+            provided clicks >= 2:
+                counted = 2
+            otherwise provided (app.pressed_count == 2
+                    also app.pressed_row == row
+                    also moment - app.pressed_at < 700):
+                counted = 3
+
+            call Studio.keep(app, "pressed_at", moment) as stamped
+            call Studio.keep(app, "pressed_row", row) as placed_row
+            call Studio.keep(app, "pressed_count", counted) as counted_presses
+
+            provided counted >= 3 alternatively where.gutter:
+                call Studio.change_document(app, Document.select_line(doc, row)) as line
+                give 0
+
+            provided counted == 2:
+                call Studio.change_document(app,
+                        Document.select_word(doc, row, where.column)) as word
+
+                give 0
+
+        call Studio.change_document(app, Document.place(doc, row, where.column,
+                where.phase == "drag" alternatively shift)) as placed
+
+        give 0
+
+    job hscroll(app: Card, delta: Whole):
+        # the wheel turned sideways (or with Shift): the document shows from six
+        # columns further along or back
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give 0
+
+        step = 6
+
+        provided delta > 0:
+            step = -6
+
+        call Runtime.record_assign(app.docs, app.active, Document.scroll_left(doc, step)) as stored
+        call Studio.paint(app) as shown
+        give 0
+
+    job scroll_across(app: Card, column: Whole):
+        # the scroll bar along the bottom of the editor was moved: the document
+        # shows from that column
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give 0
+
+        call Runtime.record_assign(app.docs, app.active,
+                Document.scroll_left(doc, column - doc.left)) as stored
+
+        call Studio.paint(app) as shown
+        give 0
+
+    job scroll_to(app: Card, row: Whole):
+        # the scroll bar of the editor was moved: the document shows from that
+        # row
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give 0
+
+        call Runtime.record_assign(app.docs, app.active, Document.scroll_to(doc, row)) as stored
+        call Studio.paint(app) as shown
+        give 0
+
+    job line_field_width(scale: Whole):
+        # the width of the Line field in the second toolbar: its caption (four
+        # characters) and room for seven digits
+        give 33 * scale + 20
+
+    job number_in(text: Phrase):
+        # the whole number a Phrase holds, written in digits (spaces at the ends
+        # are ignored), or -1 when it holds anything else, is empty, or is
+        # longer than seven digits
+        typed = clear_edges(text)
+
+        provided typed == "" alternatively measure(typed) > 7:
+            give -1
+
+        walk character through typed:
+            provided lacking (character among "0123456789"):
+                give -1
+
+        give to_whole(typed)
+
+    job ask_line(app: Card):
+        # Ctrl+G: the Line field is ready to be typed in
+        call GUI.focus("goto_line") as focused
+        call Studio.say(app, "Type a line number, then press Enter") as said
+        give 0
+
+    job goto_line(app: Card, text: Phrase):
+        # the line number typed in the Line field: the caret goes to the start
+        # of that line, which is put in the middle of the editor when it was not
+        # in view; a number past the end is the last line.
+        # The editor has the focus again
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            call Studio.say(app, "Open a file first") as nothing
+            give 0
+
+        wanted = Studio.number_in(text)
+
+        provided wanted < 1:
+            call Studio.say(app,
+                    "A line number is digits, from 1 to " + to_phrase(Document.row_count(doc))) as refused
+
+            give 0
+
+        row = least(wanted, Document.row_count(doc)) - 1
+        call Studio.change_document(app, Document.goto(doc, row)) as moved
+        capacity = Studio.capacity()
+
+        provided (row < Studio.doc_of(app).top
+                alternatively row >= Studio.doc_of(app).top + capacity[0]):
+            call Runtime.record_assign(app.docs, app.active, Document.scroll_to(Studio.doc_of(app),
+                    row - quotient(capacity[0], 2))) as centred
+
+        call Studio.paint(app) as shown
+        call GUI.focus("editor") as back
+        call Studio.say(app, "Line " + to_phrase(row + 1)) as said
+        give 0
+
+    job window_title(app: Card):
+        # the title of the window: the open file (with * when it has unsaved
+        # changes) and then Studio and its release
+        name = ""
+
+        provided app.active != "":
+            parts = cut_at(app.active, "/")
+            name = parts[measure(parts) - 1]
+
+            provided Document.dirty(app.docs[app.active]):
+                name = name + " *"
+
+            name = name + " - "
+
+        give name + "BCC Studio " + Version.current()
+
+    job scroll(app: Card, delta: Whole):
+        doc = Studio.doc_of(app)
+
+        provided doc == absent:
+            give 0
+
+        step = 3
+
+        provided delta > 0:
+            step = -3
+
+        call Runtime.record_assign(app.docs, app.active, Document.scroll_by(doc, step)) as stored
+        call Studio.paint(app) as shown
+        give 0
+
+    job chosen(app: Card, ident: Phrase):
+        # a click on a row of one of the lists
+        picked = GUI.get(ident, "selection")
+
+        provided kind_of(picked) != "Whole" alternatively picked < 0:
+            give 0
+
+        provided ident == "panels":
+            call Studio.resized(app) as sized_for_it
+            give 0
+
+        provided ident == "files" also picked < measure(app.rows):
+            row = app.rows[picked]
+
+            provided row.kind == "folder":
+                open = keeps_key(app.expanded, row.path) also app.expanded[row.path] == yes
+
+                call Studio.keep(app, "expanded",
+                        card_set(app.expanded, row.path, lacking open)) as toggled
+
+                call Studio.build_rows(app) as rows
+            otherwise:
+                call Studio.open_file(app, row.path) as opened
+        otherwise provided ident == "filetabs" also picked < measure(app.order):
+            call Studio.keep(app, "active", app.order[picked]) as activated
+            call Studio.reveal(app) as revealed
+        otherwise provided ident == "problems":
+            call Studio.problem_at(app, picked) as which
+
+            provided which >= 0:
+                call Studio.goto_place(app, app.listed[which].path, app.listed[which].row) as moved
+
+                # the status line says what to try, in plain words, when the
+                # message does not say it itself (Problems.explain)
+                told = Problems.explain(app.listed[which].text)
+
+                provided told != absent:
+                    call Studio.say(app, "Try: " + told.try) as advised
+
+        call Studio.refresh(app) as shown
+        give 0
+
+    # ---------- the trail, startup, and what goes wrong ----------
+    job detail_of(event: Card):
+        # what is worth remembering about an event: the name of the widget,
+        # operation, or key, and never what was typed
+        kind = event.type
+
+        provided kind == "menu":
+            give event.value
+
+        provided kind == "click" alternatively kind == "select" alternatively kind == "submit":
+            give event.widget
+
+        provided kind == "shortcut":
+            give event.operation
+
+        provided kind == "keypress":
+            provided event.value.ctrl:
+                give "Ctrl+" + event.value.name
+
+            give event.value.name
+
+        give ""
+
+    job write_trail(app: Card):
+        call Runtime.make_parents(Crash.trail_file()) as made
+        call Runtime.save_text(Crash.trail_file(), stitch(app.trail, "\n") + "\n") as written
+        give 0
+
+    job note(app: Card, event: Card):
+        # adds the event to the trail, before it is handled, so that a crash
+        # while handling it is in the report. A click, a shortcut, a submit, and
+        # a choice are written to build/studio-trail.txt at once (they are rare,
+        # and they start things); typing, the pointer, and scrolling at most
+        # once a second
+        kind = event.type
+
+        provided kind == "timer":
+            give 0
+
+        number = app.events + 1
+        call Studio.keep(app, "events", number) as counted
+
+        call Studio.keep(app, "trail", Crash.add_trail(app.trail,
+                Crash.trail_line(number, kind, Studio.detail_of(event)),
+                Crash.trail_limit())) as kept
+
+        provided (kind == "click"
+                alternatively kind == "shortcut"
+                alternatively kind == "submit"
+                alternatively kind == "select"):
+            call Studio.write_trail(app) as at_once
+            give 0
+
+        call Clock.now() as stamp
+
+        provided stamp != app.trail_at:
+            call Studio.keep(app, "trail_at", stamp) as stamped
+            call Studio.write_trail(app) as written
+
+        give 0
+
+    job resolve(argument: Phrase):
+        # the file Studio was asked to open, as a path inside the folder it
+        # works in: {"path", "problem"}. A double-click gives a full path
+        # (C:\work\a.bcc), and Studio opens only files inside the folder it was
+        # started in, which Explorer makes the file's own folder, so the name
+        # alone is the path.
+        # Studio cannot ask Windows which folder that is, so it reads the file
+        # both ways and refuses when they are not the same file: the same name
+        # in another folder must not be opened by mistake
+        text = stitch(cut_at(argument, "\\"), "/")
+
+        absolute = begins_with(text,
+                "/") alternatively (measure(text) > 1 also phrase_at(text, 1) == ":")
+
+        provided lacking absolute:
+            give {"path": argument, "problem": ""}
+
+        pieces = cut_at(text, "/")
+        name = pieces[measure(pieces) - 1]
+        call Runtime.read_file(text) as there
+
+        provided there == -1:
+            give {"path": "", "problem": "there is no file " + argument}
+
+        call Runtime.read_file(name) as here
+
+        provided here == -1:
+            give {"path": "",
+                    "problem": argument + " is not in the folder Studio was started in: open a console in that folder and run bcc studio " + name}
+
+        provided Runtime.text_equal(there, here) != 1:
+            give {"path": "",
+                    "problem": argument + " is not the " + name + " of the folder Studio was started in: open a console in its own folder and run bcc studio " + name}
+
+        give {"path": name, "problem": ""}
+
+    job startup_rows(compiler: Phrase, safe: Truth, problem: Phrase, resumed: Phrase,
+            report: Phrase):
+        # the lines Studio writes into its Output panel when it starts: the
+        # release, the compiler it found (or that it found none), a start that
+        # was safe, a file it could not open, and the report of the crash that
+        # ended the Studio before this one
+        rows = ["BCC Studio " + Version.current()]
+
+        provided compiler == "":
+            add "No compiler was found, so Check, Run, Build, Test, Format, and Lint cannot start. Start Studio with bcc studio." to rows
+        otherwise:
+            add "Compiler: " + compiler to rows
+
+        provided safe:
+            add "Safe start: the last two starts ended badly, so no file was opened and no session was restored. Your unsaved edits are still in build/studio-recovery and come back when you open the file." to rows
+
+        provided problem != "":
+            add "Not opened: " + problem to rows
+
+        provided resumed != "":
+            headline = Crash.headline_of(report)
+
+            provided headline == "":
+                add "The Studio before this one ended badly; its report was " + resumed + " but could not be read." to rows
+            otherwise:
+                add "" to rows
+                rows = rows + Crash.rows_of(report, 40)
+                add "" to rows
+                add "Report: " + resumed to rows
+
+        give rows
+
+    job failed(app: Card, why: Phrase):
+        # a named failure (flag, insist) raised while Studio handled an event:
+        # it is written up (tools/crash.bcc), shown in the Output panel, and
+        # Studio goes on. A runtime error cannot be caught here:
+        # it ends Studio, and bcc studio writes the report and starts it again
+        call Clock.now() as stamp
+        call Studio.keep(app, "crashes", app.crashes + 1) as counted
+        call Studio.keep_recovery(app) as kept
+        call Runtime.folder_names("build/studio-recovery") as recovery
+
+        facts = {"kind": "caught", "code": 0, "failure": why, "attempt": app.crashes,
+                "stamp": stamp, "compiler": app.compiler, "errors": "",
+                "trail": stitch(app.trail, "\n"), "recovery": in_order(recovery)}
+
+        call Crash.write(facts) as path
+        rows = Crash.rows_of(Crash.report(facts), 40)
+
+        provided path != "":
+            rows = rows + ["", "Report: " + path]
+
+        call Studio.keep(app, "output", rows) as shown_rows
+        call Studio.show_output(app) as shown
+        call GUI.set("panels", "selection", 1) as tab
+
+        call Studio.say(app,
+                Crash.headline(facts) + ": nothing was lost, the unsaved edits were written to the recovery files") as said
+
+        call Studio.tone(app, "bad") as toned
+        give 0
+
+    job handle(app: Card, event: Card):
+        kind = event.type
+
+        provided kind == "menu":
+            call GUI.focus("editor") as back_to_the_editor
+            call Studio.invoke(app, event.value) as done
+        otherwise provided kind == "open":
+            call Studio.menu_opening(app, event.widget) as opening
+        otherwise provided kind == "zoom":
+            provided event.value > 0:
+                call Studio.set_zoom(app, least(8, app.scale + 1)) as larger_by_wheel
+            otherwise:
+                call Studio.set_zoom(app, greatest(2, app.scale - 1)) as smaller_by_wheel
+        otherwise provided kind == "split":
+            call Studio.split(app, event.widget, event.value) as dragged
+        otherwise provided kind == "context":
+            provided event.widget == "editor":
+                call Studio.context_menu(app, event.value) as context_opened
+        otherwise provided kind == "close_tab":
+            provided event.value < measure(app.order):
+                call Studio.close_file(app, app.order[event.value]) as closed_tab
+
+            call Studio.refresh(app) as after_closing
+        otherwise provided kind == "resize":
+            call Studio.resized(app) as refilled
+        otherwise provided (kind == "change"
+                also (event.widget == "find" alternatively event.widget == "case")):
+            call Studio.find_live(app) as searched
+        otherwise provided kind == "change" also event.widget == "project_filter":
+            call Studio.filter_changed(app) as filtered
+        otherwise provided kind == "cancel":
+            provided event.widget == "project_filter":
+                call GUI.set("project_filter", "value", "") as cleared_filter
+                call Studio.filter_changed(app) as list_back
+
+            call GUI.focus("editor") as back_from_the_field
+        otherwise provided kind == "click":
+            call Studio.invoke(app, event.widget) as done
+        otherwise provided kind == "shortcut":
+            call Studio.invoke(app, event.operation) as done
+        otherwise provided kind == "keypress":
+            call Studio.key(app, event.value.name, event.value.ctrl, event.value.shift) as done
+        otherwise provided kind == "typed":
+            call Studio.typed(app, event.value) as done
+        otherwise provided kind == "pointer":
+            call Studio.pointer(app, event.value) as done
+        otherwise provided kind == "scroll":
+            call Studio.scroll(app, event.value) as done
+        otherwise provided kind == "scrollbar":
+            call Studio.scroll_to(app, event.value) as done
+        otherwise provided kind == "hscroll":
+            call Studio.hscroll(app, event.value) as done
+        otherwise provided kind == "hscrollbar":
+            call Studio.scroll_across(app, event.value) as done
+        otherwise provided kind == "dpi":
+            call Studio.dpi_changed(app, event.value) as done
+        otherwise provided kind == "select":
+            provided event.widget == "interface_size":
+                chosen_size = Studio.size_from(event.value)
+
+                provided chosen_size != 0:
+                    call Studio.set_zoom(app, chosen_size) as sized
+
+                call Studio.refresh(app) as shown_size
+            otherwise:
+                call Studio.chosen(app, event.widget) as done
+        otherwise provided kind == "submit":
+            provided event.widget == "project_filter":
+                call Studio.filter_enter(app) as quick_opened
+            otherwise provided event.widget == "goto_line":
+                call Studio.goto_line(app, GUI.text_of(event.value)) as jumped
+            otherwise provided event.widget == "find":
+                call Studio.find_again(app, yes) as done
+            otherwise provided event.widget == "path":
+                call Studio.open_file(app, GUI.text_of(event.value)) as opened
+                call Studio.refresh(app) as done
+        otherwise provided kind == "timer":
+            provided event.operation == "tick":
+                call Studio.tick(app) as done
+            otherwise provided event.operation == "snapshot":
+                call Studio.keep_recovery(app) as done
+                call Studio.check_disk(app) as disk_checked
+
+        give 0

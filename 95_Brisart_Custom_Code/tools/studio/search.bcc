@@ -1,0 +1,262 @@
+## Purpose:
+##     Finding and replacing text in BCC Studio, written in BCC raw mode: the
+##     next or previous place in a document where some text is, going round from
+##     the end to the start (and from the start to the end), selecting it so the
+##     editor shows it; replacing the selected match and moving on;
+##     replacing every match as one step of undo; and searching every file of
+##     the project for a line. Case can matter or not. The jobs that change a
+##     document do it through tools/studio/document.bcc, so undo and the caret
+##     behave as they do for typing.
+##
+## Communication / relationships:
+##     tools/studio.bcc calls Search.next for the Find buttons and the Enter key
+##     in the find field, Search.replace_one and Search.replace_all for Replace
+##     and All, and Search.in_files for `Find in project` (its answer fills the
+##     problems list). Uses Document.line_of, Document.row_count, Document.span,
+##     Document.selected_text, Document.place, Document.replace_selection,
+##     Document.settle and Document.block_edit. tests/studio_search.bcc checks
+##     every job against a plain search written separately.
+##
+## Settings / parameters:
+##     Search.find(doc, needle, row, column, forward, match_case) -> {"found",
+##     "row", "column"}: the first match at or after the place going forward, or
+##     the last one before it going back, wrapping round the document once.
+##     Search.next(doc, needle, forward, match_case) -> {"doc", "found"} starts
+##     after the selection going forward and before it going back, and selects
+##     what it finds. Search.replace_one(doc, needle, replacement, match_case)
+##     -> {"doc", "found", "replaced"}; Search.replace_all(doc, needle,
+##     replacement, match_case) -> {"doc", "count"};
+##     Search.replace_in_line(line, needle, replacement, match_case) -> {"line",
+##     "count"};
+##     Search.in_files(paths, needle, match_case, limit) -> a Series of {"path",
+##     "row", "text"} (row from 0, text trimmed). Search.hits_in_line(line,
+##     needle, match_case) -> every [first, last] of the needle in a row, none
+##     overlapping; Search.tally(doc, needle, match_case, row, column) ->
+##     {"total", "before"}: how many matches the document has (counting stops at
+##     9999) and how many start before the place.
+##
+## Edge cases:
+##     An empty needle finds nothing and replaces nothing. Matches do not
+##     overlap (replacing `aa` in `aaa` changes the first two). A match that
+##     spans a line break is never found: every search is within one line.
+##     Ignoring case compares lower-case letters, so it is exact for ASCII only.
+##     Replacing when the selection is not a match only finds the next one.
+##     Search.in_files skips a file it cannot read and stops at `limit` lines.
+##
+## Known limitations:
+##     No patterns: the text is searched for exactly as it is typed (finding in
+##     a large file stays one pass).
+##     Replace all keeps every old line for undo, which costs memory in
+##     proportion to the file.
+##
+## Examples:
+##     found = Search.next(doc, "give", yes, no)      (selects the next `give`, or leaves doc as it was and says found is no)
+
+raw mode
+needs "document.bcc"
+
+library Search:
+    job fold(text: Phrase, match_case: Truth):
+        provided match_case:
+            give text
+
+        give in_lowercase(text)
+
+    job first_from(line: Phrase, needle: Phrase, start: Whole):
+        # where the needle first starts at or after `start`, or -1
+        provided needle == "" alternatively start > measure(line):
+            give -1
+
+        at = place_of(excerpt(line, start, measure(line)), needle)
+
+        provided at < 0:
+            give -1
+
+        give at + start
+
+    job last_before(line: Phrase, needle: Phrase, limit: Whole):
+        # where the needle last starts before `limit`, or -1
+        found = -1
+        at = Search.first_from(line, needle, 0)
+
+        during at >= 0 also at < limit:
+            found = at
+            at = Search.first_from(line, needle, at + 1)
+
+        give found
+
+    job hits_in_line(line: Phrase, needle: Phrase, match_case: Truth):
+        # every place the needle is in a row, as [first, last] (last one past
+        # the end), none overlapping; [] for no needle
+        found = []
+
+        provided needle == "":
+            give found
+
+        folded = Search.fold(line, match_case)
+        wanted = Search.fold(needle, match_case)
+        at = Search.first_from(folded, wanted, 0)
+
+        during at >= 0:
+            add [at, at + measure(needle)] to found
+            at = Search.first_from(folded, wanted, at + measure(needle))
+
+        give found
+
+    job tally(doc: Card, needle: Phrase, match_case: Truth, row: Whole, column: Whole):
+        # {"total", "before"}: how many matches the document has (counting stops
+        # at 9999), and how many of them start before the place row, column, so
+        # that the match at the place is number before + 1
+        total = 0
+        before = 0
+
+        provided needle == "":
+            give {"total": 0, "before": 0}
+
+        position = 0
+        last = Document.row_count(doc)
+
+        during position < last also total < 9999:
+            walk hit through Search.hits_in_line(Document.line_of(doc, position), needle,
+                    match_case):
+                total = total + 1
+
+                provided position < row alternatively (position == row also hit[0] < column):
+                    before = before + 1
+
+            position = position + 1
+
+        give {"total": total, "before": before}
+
+    job find(doc: Card, needle: Phrase, row: Whole, column: Whole, forward: Truth,
+            match_case: Truth):
+        total = Document.row_count(doc)
+        wanted = Search.fold(needle, match_case)
+
+        provided needle == "":
+            give {"found": no, "row": 0, "column": 0}
+
+        offset = 0
+
+        during offset <= total:
+            at_row = (row + offset) % total
+
+            provided lacking forward:
+                at_row = (row + total - offset % total) % total
+
+            line = Search.fold(Document.line_of(doc, at_row), match_case)
+            at = -1
+
+            provided forward:
+                start = 0
+
+                provided offset == 0:
+                    start = column
+
+                at = Search.first_from(line, wanted, start)
+            otherwise:
+                limit = measure(line) + 1
+
+                provided offset == 0:
+                    limit = column
+
+                at = Search.last_before(line, wanted, limit)
+
+            provided at >= 0:
+                give {"found": yes, "row": at_row, "column": at}
+
+            offset = offset + 1
+
+        give {"found": no, "row": 0, "column": 0}
+
+    job next(doc: Card, needle: Phrase, forward: Truth, match_case: Truth):
+        sel = Document.span(doc)
+        row = sel.r2
+        column = sel.c2
+
+        provided lacking forward:
+            row = sel.r1
+            column = sel.c1
+
+        found = Search.find(doc, needle, row, column, forward, match_case)
+
+        provided lacking found.found:
+            give {"doc": doc, "found": no}
+
+        start = Document.place(doc, found.row, found.column, no)
+
+        give {"doc": Document.place(start, found.row, found.column + measure(needle), yes),
+                "found": yes}
+
+    job replace_one(doc: Card, needle: Phrase, replacement: Phrase, match_case: Truth):
+        current = doc
+        replaced = no
+
+        provided (needle != ""
+                also Search.fold(Document.selected_text(doc), match_case) == Search.fold(needle,
+                        match_case)):
+            current = Document.replace_selection(doc, replacement)
+            replaced = yes
+
+        found = Search.next(current, needle, yes, match_case)
+        give {"doc": found.doc, "found": found.found, "replaced": replaced}
+
+    job replace_in_line(line: Phrase, needle: Phrase, replacement: Phrase, match_case: Truth):
+        folded = Search.fold(line, match_case)
+        wanted = Search.fold(needle, match_case)
+        out = ""
+        position = 0
+        total = 0
+        at = Search.first_from(folded, wanted, 0)
+
+        during at >= 0:
+            out = out + excerpt(line, position, at) + replacement
+            position = at + measure(needle)
+            total = total + 1
+            at = Search.first_from(folded, wanted, position)
+
+        give {"line": out + excerpt(line, position, measure(line)), "count": total}
+
+    job replace_all(doc: Card, needle: Phrase, replacement: Phrase, match_case: Truth):
+        settled = Document.settle(doc)
+        added = []
+        moves = []
+        total = 0
+
+        provided needle == "":
+            give {"doc": settled, "count": 0}
+
+        walk line through settled.lines:
+            made = Search.replace_in_line(line, needle, replacement, match_case)
+            add made.line to added
+            add 0 to moves
+            total = total + made.count
+
+        provided total == 0:
+            give {"doc": settled, "count": 0}
+
+        give {"doc": Document.block_edit(settled, [0, measure(settled.lines) - 1], added, moves),
+                "count": total}
+
+    job in_files(paths: Series, needle: Phrase, match_case: Truth, limit: Whole):
+        out = []
+        wanted = Search.fold(needle, match_case)
+
+        provided needle == "":
+            give out
+
+        walk path through paths:
+            provided measure(out) < limit:
+                found = Runtime.read_file(path)
+
+                provided found != -1:
+                    row = 0
+
+                    walk line through cut_at(substitute(Memory.text(found), "\r", ""), "\n"):
+                        provided (measure(out) < limit
+                                also place_of(Search.fold(line, match_case), wanted) >= 0):
+                            add {"path": path, "row": row, "text": clear_edges(line)} to out
+
+                        row = row + 1
+
+        give out

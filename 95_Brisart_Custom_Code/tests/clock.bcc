@@ -1,0 +1,180 @@
+## Purpose:
+##     Tests, written in BCC, for BCC's clock and calendar
+##     (runtime/library/clock.bcc): parsing every accepted form, offsets,
+##     calendar arithmetic across month, year, century, and leap-day boundaries,
+##     weekdays, formatting, and the named failures for invalid input.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\clock.bcc
+##     build\clock-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file. All values are literals fixed by the calendar itself (for example
+##     that 2000-02-29 was 951782400 seconds after 1970-01-01, and that
+##     1970-01-01 was a Thursday), not computed by this program.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     Clock.now is only checked for its shape (it is the one job that reads the
+##     machine).
+##     Timestamps at the first and last second of the years 0001 to 9999,
+##     amounts past the whole span, and UTC offsets up to 23:59 and beyond.
+##
+## Known limitations:
+##     Whole seconds and UTC only, as the library defines.
+##
+## Examples:
+##     bcc.exe test tests\clock.bcc build\clock-tests.exe
+
+test "parsing":
+    claim Clock.parse("2026-11-27") == "2026-11-27T00:00:00Z" as date_only
+    claim Clock.parse("2026-11-27 18:05:09") == "2026-11-27T18:05:09Z" as space_separator
+    claim Clock.parse("2026-11-27T18:05:09Z") == "2026-11-27T18:05:09Z" as already_canonical
+    claim Clock.parse("2026-11-27T18:05:09+05:30") == "2026-11-27T12:35:09Z" as positive_offset
+    claim Clock.parse("2026-11-27T01:00:00-08:00") == "2026-11-27T09:00:00Z" as negative_offset
+    claim Clock.parse("2026-01-01T00:30:00+01:00") == "2025-12-31T23:30:00Z" as offset_across_a_year
+
+    claim (Clock.seconds("1970-01-01") == 0
+            also Clock.seconds("2000-02-29") == 951782400) as epoch_seconds
+
+    claim Clock.seconds("1969-12-31T23:59:59Z") == -1 as before_the_epoch
+
+test "arithmetic":
+    claim Clock.add_seconds("2026-11-27T23:59:59Z", 1) == "2026-11-28T00:00:00Z" as midnight
+
+    claim (Clock.add_seconds("2024-02-28T12:00:00Z", 86400) == "2024-02-29T12:00:00Z"
+    ) as leap_day_exists
+
+    claim Clock.add_seconds("2023-02-28T12:00:00Z", 86400) == "2023-03-01T12:00:00Z" as no_leap_day
+
+    claim (Clock.add_seconds("1900-02-28T00:00:00Z", 86400) == "1900-03-01T00:00:00Z"
+    ) as century_is_not_a_leap_year
+
+    claim (Clock.add_seconds("2000-02-28T00:00:00Z", 86400) == "2000-02-29T00:00:00Z"
+    ) as fourth_century_is
+
+    claim (Clock.add_seconds("1970-01-01T00:00:00Z", -1) == "1969-12-31T23:59:59Z"
+    ) as negative_seconds
+
+    claim (Clock.add_seconds("1600-03-01T00:00:00Z", -86400) == "1600-02-29T00:00:00Z"
+    ) as far_in_the_past
+
+    claim Clock.add_seconds("2026-12-31T23:59:59Z", 1) == "2027-01-01T00:00:00Z" as new_year
+    claim Clock.difference_seconds("2026-11-28", "2026-11-27") == 86400 as one_day
+    claim Clock.difference_seconds("2026-11-27", "2026-11-28") == -86400 as negative_difference
+
+    claim (Clock.before("2026-01-01", "2026-01-02")
+            also Clock.after("2026-01-02", "2026-01-01")
+            also lacking Clock.before("2026-01-01", "2026-01-01")) as ordering
+
+test "parts and formatting":
+    claim Clock.date("2026-11-27T18:05:09Z") == "2026-11-27" as date
+
+    claim (Clock.year("2026-11-27") == 2026
+            also Clock.month("2026-11-27") == 11
+            also Clock.day("2026-11-27") == 27) as parts
+
+    claim (Clock.weekday("1970-01-01") == 4
+            also Clock.weekday("2000-01-01") == 6
+            also Clock.weekday("2024-02-29") == 4
+            also Clock.weekday("2026-11-27") == 5) as weekdays
+
+    claim Clock.weekday("1969-12-31") == 3 as weekday_before_the_epoch
+
+    claim Clock.format("2026-11-27T18:05:09Z",
+            "%d/%m/%Y %H:%M:%S 100%%") == "27/11/2026 18:05:09 100%" as every_directive
+
+    claim Clock.format("2026-11-27", "plain") == "plain" as no_directives
+
+test "invalid input is a named failure":
+    attempt:
+        show Clock.parse("2026-02-30")
+        claim no as february_30
+    on failure as why:
+        claim why == "InvalidTimestamp" as february_30_fails
+
+    attempt:
+        show Clock.parse("2026-13-01")
+        claim no as month_13
+    on failure as why:
+        claim why == "InvalidTimestamp" as month_13_fails
+
+    attempt:
+        show Clock.parse("2026-11-27T24:00:00")
+        claim no as hour_24
+    on failure as why:
+        claim why == "InvalidTimestamp" as hour_24_fails
+
+    attempt:
+        show Clock.parse("2026-11-27T10:00:00.5Z")
+        claim no as fraction
+    on failure as why:
+        claim why == "InvalidTimestamp" as fraction_fails
+
+    attempt:
+        show Clock.parse("tomorrow")
+        claim no as words
+    on failure as why:
+        claim why == "InvalidTimestamp" as words_fail
+
+    attempt:
+        show Clock.format("2026-01-01", "%q")
+        claim no as bad_pattern
+    on failure as why:
+        claim why == "InvalidTimePattern" as bad_pattern_fails
+
+test "now":
+    call Clock.now() as stamp
+
+    claim (measure(stamp) == 20
+            also finishes_with(stamp, "Z")
+            also Clock.year(stamp) >= 2026) as shape
+
+test "a timestamp is written only for the years that can be read back, and a UTC offset is a real one":
+    claim (Clock.from_seconds(0 - 62135596800) == "0001-01-01T00:00:00Z"
+            also Clock.from_seconds(253402300799) == "9999-12-31T23:59:59Z"
+            also Clock.parse("0001-01-01T00:00:00Z") == "0001-01-01T00:00:00Z"
+            also Clock.parse("9999-12-31T23:59:59Z") == "9999-12-31T23:59:59Z"
+    ) as the_first_and_last_seconds_are_written_and_read
+
+    walk total through [0 - 62135596801, 253402300800, 0 - 9223372036854775807 - 1,
+            9223372036854775807]:
+        attempt:
+            none = Clock.from_seconds(total)
+            claim no as a_second_outside_the_years_was_written
+        on failure as why:
+            claim why == "InvalidTimestamp" as a_second_outside_the_years_is_named
+
+    walk amount through [400000000001, 0 - 400000000001, 9223372036854775807,
+            0 - 9223372036854775807]:
+        attempt:
+            none = Clock.add_seconds("2026-12-02T12:00:00Z", amount)
+            claim no as an_amount_past_the_whole_span_was_added
+        on failure as why:
+            claim why == "InvalidTimestamp" as an_amount_past_the_whole_span_is_named
+
+    attempt:
+        none = Clock.add_seconds("9999-12-31T23:59:59Z", 1)
+        claim no as a_second_after_9999_was_written
+    on failure as why:
+        claim why == "InvalidTimestamp" as a_second_after_9999_is_named
+
+    attempt:
+        none = Clock.add_seconds("0001-01-01T00:00:00Z", 0 - 1)
+        claim no as a_second_before_0001_was_written
+    on failure as why:
+        claim why == "InvalidTimestamp" as a_second_before_0001_is_named
+
+    claim (Clock.parse("2026-11-27T12:00:00+23:59") == "2026-11-26T12:01:00Z"
+            also Clock.parse("2026-11-27T12:00:00-23:59") == "2026-11-28T11:59:00Z"
+            also Clock.parse("2026-11-27T12:00:00+05:30") == "2026-11-27T06:30:00Z"
+    ) as the_largest_offsets_are_read
+
+    walk text through ["2026-11-27T12:00:00+25:00", "2026-11-27T12:00:00+05:60",
+            "2026-11-27T12:00:00-24:00",
+            "2026-11-27T12:00:00+99:99", "0001-01-01T00:00:00+05:00", "9999-12-31T23:59:59-05:00"]:
+        attempt:
+            none = Clock.parse(text)
+            claim no as an_impossible_offset_was_read
+        on failure as why:
+            claim why == "InvalidTimestamp" as an_impossible_offset_is_named

@@ -1,0 +1,1332 @@
+## Purpose:
+##     Lowers a typed program to the .text section: the platform routines from
+##     compiler/arm64.bcc, a start stub, then every user and runtime job
+##     reachable from the entry, in program order. It assigns stack slots, emits
+##     statements and expressions by type (Whole and Truth arithmetic inline;
+##     Phrase, Series, Card, Mixed, storage, console input, and evidence lines
+##     through runtime/*.bcc), boxes and unboxes wherever a static type meets
+##     Mixed, implements the intrinsics inline, and lists the Phrase the image
+##     must hold (literals, field names, failure names, check labels, index
+##     keys) for compiler/pe.bcc.
+##
+## Communication / relationships:
+##     compiler/pipeline.bcc calls Codegen.phrases(user, runtime) before
+##     Pe.layout, then Codegen.program(user, runtime, entry, layout) with the
+##     typed trees from compiler/checker.bcc, which has already enforced every
+##     rule; nothing is re-checked here. Types become runtime tags through
+##     Types.tag (compiler/types.bcc), and an intrinsic is found with
+##     Intrinsics.find (compiler/intrinsics.bcc). Runtime jobs are called by
+##     name through Codegen.runtime (arguments already pushed) or
+##     Codegen.runtime_call (arguments coerced to the job's declared parameter
+##     types); every call target goes through Codegen.target, which records what
+##     each job reaches.
+##
+## Settings / parameters:
+##     Every value is one word: Wholes and Truths (0 or 1) directly, Phrase,
+##     Series, and Card by address, Mixed as the address of a box (0 for
+##     absent). Arguments are pushed left to right, so parameter i of n lives at
+##     X29 + 16 + 16*(n-1-i) (every push is 16 bytes: the stack pointer is
+##     always 16-aligned); locals, loop state, and hidden names live below X29.
+##     A result is returned in X0. User jobs count call depth in .bss and stop
+##     at 128, and their `during` loops stop after 100000 iterations, both BCC's
+##     limits (128 and 100000); library jobs also count depth (to 8000) and run
+##     loops freely; the core runtime counts nothing. Reachability is found by a
+##     discovery pass that generates each reachable job once; two layout passes
+##     then place them at their final offsets.
+##
+## Edge cases:
+##     Conditions use truthiness: nonzero Wholes, true, non-empty Phrase,
+##     Series, and Cards, and for Mixed the run-time type's rule. A `walk` loop
+##     reads the count once, so items added inside the loop are not visited;
+##     Phrase loops over characters, Cards over keys, `walk KEY, NAME` over
+##     Runtime.pairs. `leave` jumps past the loop and `skip` to its next pass,
+##     first unlinking any `attempt` handlers opened inside the loop; a loop
+##     body holding leave or onward is generated twice, first to learn its
+##     length, since every jump has a fixed size. The entry job never returns:
+##     `give VALUE` calls Runtime.report, `give success` Runtime.report_success,
+##     and falling off the end Runtime.report_absent. `attempt` links a 32-byte
+##     handler record on the machine stack into .bss; `give` from inside a
+##     `attempt` block unlinks it first, and recovery restores the stack, frame
+##     pointer, and call depth saved in the record. Every size that a jump
+##     depends on comes from Arm64.branch_size, jump_size, or push_size, or from
+##     measuring the code itself, never from a number written here, so this file
+##     holds no instruction.
+##
+## Known limitations:
+##     Expressions use a push/pop stack and every value lives in memory between
+##     statements; there is no optimisation.
+##     Statements and jobs are appended in place (Bytes.extend), so building the
+##     image is linear in its size;
+##     inside one statement, code is still built by list concatenation.
+##     Reachable jobs are generated three times (discovery and two layout
+##     passes).
+##
+## Examples:
+##     Codegen.program(checked.user, checked.runtime, checked.entry,
+##     Pe.layout(Codegen.phrases(checked.user, checked.runtime)))
+
+needs "arm64.bcc"
+needs "types.bcc"
+needs "intrinsics.bcc"
+
+library Codegen:
+    # ---------- Phrase literals ----------
+    job phrases_in(value: Mixed):
+        # every Phrase the image must hold: Phrase literals, field names, and
+        # failure names, anywhere in a typed tree
+        found = []
+
+        provided value == absent:
+            give found
+
+        provided kind_of(value) == "Series":
+            walk item through value:
+                found = found + Codegen.phrases_in(item)
+
+            give found
+
+        provided kind_of(value) != "Card":
+            give found
+
+        provided keeps_key(value, "kind"):
+            provided value.kind == "text":
+                add value.value to found
+
+            provided value.kind among ["field", "fail", "require", "expect"]:
+                add value.name to found
+
+            provided value.kind == "check":
+                add value.label to found
+
+            provided value.kind == "index_by":
+                add value.key to found
+
+        walk key through field_names(value):
+            child = value[key]
+
+            provided kind_of(child) == "Series" alternatively kind_of(child) == "Card":
+                found = found + Codegen.phrases_in(child)
+
+        give found
+
+    job phrases(user: Card, runtime: Card):
+        found = []
+
+        walk operation through user.operations + runtime.operations:
+            found = found + Codegen.phrases_in(operation.body)
+
+        give without_repeats(found)
+
+    # ---------- frames ----------
+    job hidden(kind: Phrase, line: Whole):
+        give "#" + kind + to_phrase(line)
+
+    job locals(statements: Series, slots: Card):
+        # assigns a negative slot to every assigned name, call target, loop
+        # guard, and `walk` state, in source order
+        walk statement through statements:
+            kind = statement.kind
+            names = []
+
+            provided kind == "assign":
+                names = [statement.name]
+
+            provided kind == "call" also statement.target != absent:
+                names = [statement.target]
+
+            provided kind == "attempt" also statement.name != absent:
+                names = [statement.name]
+
+            provided kind == "while":
+                names = [Codegen.hidden("loop", statement.line)]
+
+            provided kind == "for":
+                names = [statement.name, Codegen.hidden("list", statement.line),
+                        Codegen.hidden("index", statement.line),
+                        Codegen.hidden("count", statement.line)]
+
+                provided statement.key != absent:
+                    names = [statement.key] + names
+
+            provided kind == "repeat":
+                names = [Codegen.hidden("index", statement.line),
+                        Codegen.hidden("count", statement.line)]
+
+            provided kind == "ask" alternatively kind == "load" alternatively kind == "index_by":
+                names = [statement.name]
+
+            walk name through names:
+                provided lacking keeps_key(slots, name):
+                    below = 0
+
+                    walk existing through field_values(slots):
+                        provided existing < 0:
+                            below = below + 1
+
+                    slots = card_set(slots, name, 0 - 8 * (below + 1))
+
+            provided kind among ["while", "for", "repeat", "block", "together"]:
+                slots = Codegen.locals(statement.body, slots)
+
+            provided kind == "if":
+                slots = Codegen.locals(statement.otherwise, Codegen.locals(statement.then, slots))
+
+            provided kind == "attempt":
+                slots = Codegen.locals(statement.recover, Codegen.locals(statement.body, slots))
+
+        give slots
+
+    job frame(operation: Card):
+        parameter_count = measure(operation.parameters)
+        slots = {}
+        index = 0
+
+        walk parameter through operation.parameters:
+            slots = card_set(slots, parameter.name, Arm64.argument_slot(parameter_count, index))
+            index = index + 1
+
+        all_locals = Codegen.locals(operation.body, slots)
+
+        give {"slots": all_locals,
+                "size": Bytes.align(8 * (measure(field_names(all_locals)) - parameter_count), 16)}
+
+    # ---------- calls and coercion ----------
+    job target(name: Phrase, context: Card):
+        # the .text offset of job `name`, noting that the code being generated
+        # reaches it
+        used = context.used
+        add name to used
+        give context.offsets[name]
+
+    job runtime(name: Phrase, arguments: Whole, at: Whole, context: Card):
+        # call a runtime job whose arguments are already pushed, then drop them
+        give Arm64.call(Codegen.target("Runtime." + name, context),
+                at) + Arm64.discard_arguments(arguments)
+
+    job runtime_call(name: Phrase, nodes: Series, at: Whole, context: Card):
+        # evaluates `nodes` coerced to the parameter types of Runtime.<name>,
+        # calls it, and leaves its result in X0
+        targets = []
+
+        walk parameter through context.operations["Runtime." + name].parameters:
+            add parameter.type to targets
+
+        out = Codegen.pushed(nodes, targets, at, context)
+        give out + Codegen.runtime(name, measure(nodes), at + measure(out), context)
+
+    job literal_phrase(value: Phrase):
+        give {"kind": "text", "value": value, "type": "Phrase"}
+
+    job item_tag(kind: Phrase):
+        provided Types.is_series(kind):
+            give Types.tag(Types.element(kind))
+
+        give 0
+
+    job coerce(source: Phrase, target: Phrase, at: Whole, context: Card):
+        # turns a value of type `source` in X0 into type `target`: boxes into
+        # Mixed, unboxes (with a run-time check) out of Mixed, and leaves every
+        # other pair alone because their layouts already agree
+        provided target == "Mixed" also source != "Mixed" also source != "?":
+            out = Arm64.push_value() + Arm64.push_integer(Types.tag(source))
+            give out + Codegen.runtime("box", 2, at + measure(out), context)
+
+        provided source == "Mixed" also target != "Mixed" also target != "?":
+            out = Arm64.push_value() + Arm64.push_integer(Types.tag(target)) + Arm64.push_integer(Codegen.item_tag(target))
+            give out + Codegen.runtime("unbox", 3, at + measure(out), context)
+
+        give []
+
+    job value(node: Card, target: Phrase, at: Whole, context: Card):
+        # evaluates an expression and coerces it to `target`
+        out = Codegen.expression(node, at, context)
+        give out + Codegen.coerce(node.type, target, at + measure(out), context)
+
+    job pushed(nodes: Series, targets: Series, at: Whole, context: Card):
+        # evaluates and pushes expressions left to right, each coerced to the
+        # matching target type
+        out = []
+        index = 0
+
+        walk node through nodes:
+            out = out + Codegen.value(node, targets[index], at + measure(out),
+                    context) + Arm64.push_value()
+
+            index = index + 1
+
+        give out
+
+    job integers(item_count: Whole):
+        out = []
+
+        walk position through counting(0, item_count):
+            add "Whole" to out
+
+        give out
+
+    job call_job(node: Card, at: Whole, context: Card):
+        targets = []
+
+        walk parameter through context.operations[node.target].parameters:
+            add parameter.type to targets
+
+        out = Codegen.pushed(node.arguments, targets, at, context)
+
+        give out + Arm64.call(Codegen.target(node.target, context),
+                at + measure(out)) + Arm64.discard_arguments(measure(node.arguments))
+
+    job phrase_address(value: Phrase, at: Whole, context: Card):
+        give Arm64.address_of(context.layout.texts[value].rva, context.layout.text_rva + at)
+
+    job truthy(kind: Phrase, at: Whole, context: Card):
+        # turns the value in X0 into 0 or 1
+        provided kind == "Mixed":
+            give Arm64.push_value() + Codegen.runtime("any_truth", 1, at + Arm64.push_size(),
+                    context)
+
+        provided kind == "Phrase" alternatively kind == "Card" alternatively Types.is_series(kind):
+            give Arm64.read_word() + Arm64.truth()
+
+        give Arm64.truth()
+
+    job intrinsic(node: Card, at: Whole, context: Card):
+        offsets = context.offsets
+        layout = context.layout
+        target = node.target
+        arguments = node.arguments
+        code_rva = layout.text_rva
+
+        provided target == "Memory.heap":
+            give Arm64.address_of(layout.heap, code_rva + at)
+
+        provided target == "Memory.scratch":
+            give Arm64.address_of(layout.scratch, code_rva + at)
+
+        provided target == "Memory.state":
+            give Arm64.address_of(layout.state, code_rva + at)
+
+        intrinsic = Intrinsics.find(target)
+
+        provided keeps_key(intrinsic, "kernel"):
+            imports = context.imports
+            add intrinsic.kernel to imports
+
+            provided keeps_key(intrinsic, "address"):
+                give Arm64.load_from(0, 16, layout.imports[intrinsic.kernel], code_rva + at)
+
+            out = Codegen.pushed(arguments, Codegen.integers(measure(arguments)), at, context)
+
+            out = out + Arm64.call_windows(layout.imports[intrinsic.kernel], measure(arguments),
+                    code_rva + at + measure(out))
+
+            provided (intrinsic.width == 32
+                    alternatively intrinsic.width == 16
+                    alternatively intrinsic.width == 8):
+                out = out + Arm64.narrow(intrinsic.width)
+
+            give out
+
+        provided target == "Process.handler":
+            give Arm64.load_from(0, 16, layout.handler, code_rva + at)
+
+        provided target == "Console.text" alternatively target == "Console.error_text":
+            literal = layout.texts[arguments[0].value]
+            handle = 12
+
+            provided target == "Console.error_text":
+                handle = 13
+
+            give Arm64.console_text(handle, literal.rva + 8, literal.size, offsets.write, at,
+                    code_rva)
+
+        # every intrinsic argument is a Whole (a Mixed argument is unboxed),
+        # except Memory.address, which takes the address of a value of any type
+        first_type = "Whole"
+
+        provided target == "Memory.address":
+            first_type = arguments[0].type
+
+        out = Codegen.value(arguments[0], first_type, at, context)
+
+        provided (target == "Memory.address"
+                alternatively target == "Memory.text"
+                alternatively target == "Memory.any"):
+            give out
+
+        provided target == "Memory.read":
+            give out + Arm64.read_word()
+
+        provided target == "Memory.read_byte":
+            give out + Arm64.read_byte()
+
+        provided target == "Memory.read32":
+            give out + Arm64.read_32()
+
+        provided target == "Process.exit":
+            give out + Arm64.process_exit(offsets.exit, at + measure(out))
+
+        provided target == "Process.recover":
+            give out + Arm64.recover(layout.handler, code_rva + at + measure(out))
+
+        out = out + Arm64.push_value() + Codegen.value(arguments[1], "Whole",
+                at + measure(out) + Arm64.push_size(), context)
+
+        provided target == "Console.write":
+            give out + Arm64.console_write(12, offsets.write, at + measure(out))
+
+        provided target == "Console.error_write":
+            give out + Arm64.console_write(13, offsets.write, at + measure(out))
+
+        out = out + Arm64.pop_operands()
+
+        provided (target == "Memory.write"
+                alternatively target == "Memory.write_byte"
+                alternatively target == "Memory.write32"):
+            # address left in X0, value in X1: swap them so the address is X1
+            # and the value X0
+            out = out + Arm64.swap_operands()
+
+            provided target == "Memory.write":
+                give out + Arm64.write_word()
+
+            provided target == "Memory.write32":
+                give out + Arm64.write_32()
+
+            give out + Arm64.write_byte()
+
+        bits = {"Math.bit_and": "and", "Math.bit_or": "or", "Math.bit_xor": "xor",
+                "Math.shift_left": "shl", "Math.shift_right": "shr"}
+
+        provided keeps_key(bits, target):
+            give out + Arm64.bitwise(bits[target])
+
+        # Math.quotient / Math.remainder: truncating division; zero divisors and
+        # the minimum Whole divided by -1 are errors
+        out = out + Arm64.divide_setup()
+
+        out = out + Arm64.jump_if_zero(Codegen.target("Runtime.division_by_zero", context),
+                at + measure(out))
+
+        check = Arm64.is_minus_one()
+        minus_one_at = at + measure(out) + measure(check) + Arm64.branch_size()
+        minus_one = []
+
+        provided target == "Math.quotient":
+            minus_one = Arm64.negate_value()
+
+            minus_one = minus_one + Arm64.jump_if_overflow(Codegen.target("Runtime.overflow",
+                    context), minus_one_at + measure(minus_one))
+        otherwise:
+            minus_one = Arm64.clear_value()
+
+        divide = Arm64.signed_divide()
+
+        provided target == "Math.remainder":
+            divide = divide + Arm64.remainder_to_value()
+
+        divide_at = minus_one_at + measure(minus_one) + Arm64.jump_size()
+
+        out = out + check + Arm64.jump_if_not_zero(divide_at,
+                at + measure(out) + measure(check)) + minus_one
+
+        out = out + Arm64.jump(divide_at + measure(divide), at + measure(out))
+        give out + divide
+
+    # ---------- expressions ----------
+    job series_literal(node: Card, at: Whole, context: Card):
+        item = Types.element(node.type)
+        tag = Types.tag(item)
+        out = Arm64.load_integer(measure(node.items)) + Arm64.push_value() + Arm64.push_integer(tag)
+        out = out + Codegen.runtime("list_new", 2, at + measure(out), context) + Arm64.push_value()
+
+        walk entry through node.items:
+            out = out + Arm64.duplicate_top()
+
+            out = out + Codegen.value(entry, item, at + measure(out),
+                    context) + Arm64.push_value() + Arm64.push_integer(tag)
+
+            out = out + Codegen.runtime("list_push", 3, at + measure(out), context)
+
+        give out + Arm64.pop_value()
+
+    job card_literal(node: Card, at: Whole, context: Card):
+        out = Arm64.load_integer(measure(node.keys)) + Arm64.push_value()
+
+        out = out + Codegen.runtime("record_new", 1, at + measure(out),
+                context) + Arm64.push_value()
+
+        index = 0
+
+        walk key through node.keys:
+            out = out + Arm64.duplicate_top()
+
+            out = out + Codegen.pushed([key, node.values[index]], ["Phrase", "Mixed"],
+                    at + measure(out), context)
+
+            out = out + Codegen.runtime("record_put", 3, at + measure(out), context)
+            index = index + 1
+
+        give out + Arm64.pop_value()
+
+    job helper(node: Card, at: Whole, context: Card):
+        name = node.runtime
+        arguments = node.arguments
+
+        provided name == "count" alternatively name == "identity":
+            out = Codegen.value(arguments[0], node.expects[0], at, context)
+
+            provided name == "count":
+                give out + Arm64.read_word()
+
+            give out
+
+        provided name == "render":
+            out = Codegen.expression(arguments[0], at, context) + Arm64.push_value()
+            out = out + Arm64.push_integer(Types.tag(arguments[0].type))
+            give out + Codegen.runtime("render", 2, at + measure(out), context)
+
+        out = Codegen.pushed(arguments, node.expects, at, context)
+        give out + Codegen.runtime(name, measure(arguments), at + measure(out), context)
+
+    job logic(node: Card, at: Whole, context: Card):
+        out = Codegen.expression(node.left, at, context)
+        out = out + Codegen.truthy(node.left.type, at + measure(out), context) + Arm64.test_value()
+        right = Codegen.expression(node.right, at + measure(out) + Arm64.branch_size(), context)
+
+        right = right + Codegen.truthy(node.right.type,
+                at + measure(out) + Arm64.branch_size() + measure(right), context)
+
+        end = at + measure(out) + Arm64.branch_size() + measure(right)
+
+        provided node.op == "and":
+            give out + Arm64.jump_if_zero(end, at + measure(out)) + right
+
+        give out + Arm64.jump_if_not_zero(end, at + measure(out)) + right
+
+    job dynamic(code: Whole, name: Phrase, left: Card, right: Card, at: Whole, context: Card):
+        # push code, both operands as Mixed, and call the runtime job `name`
+        out = Arm64.push_integer(code)
+        out = out + Codegen.pushed([left, right], ["Mixed", "Mixed"], at + measure(out), context)
+        give out + Codegen.runtime(name, 3, at + measure(out), context)
+
+    job compare(node: Card, at: Whole, context: Card):
+        operator = node.op
+        left = node.left.type
+        right = node.right.type
+        codes = {"==": 1, "!=": 2, "<": 3, "<=": 4, ">": 5, ">=": 6}
+
+        provided operator == "in" alternatively operator == "not in":
+            out = []
+
+            provided right == "Phrase" alternatively right == "Card":
+                name = "text_contains"
+
+                provided right == "Card":
+                    name = "record_has"
+
+                arguments = [node.left, node.right]
+                targets = ["Phrase", "Phrase"]
+
+                provided right == "Card":
+                    arguments = [node.right, node.left]
+                    targets = ["Card", "Phrase"]
+
+                out = Codegen.pushed(arguments, targets, at, context)
+                out = out + Codegen.runtime(name, 2, at + measure(out), context)
+            otherwise provided (Types.is_series(right)
+                    also (Types.element(right) == "Mixed" alternatively Types.element(right) == left)):
+                out = Codegen.pushed([node.left, node.right], [Types.element(right), right], at,
+                        context)
+
+                out = out + Codegen.runtime("list_contains", 2, at + measure(out), context)
+            otherwise:
+                out = Codegen.pushed([node.left, node.right], ["Mixed", "Mixed"], at, context)
+                out = out + Codegen.runtime("any_contains", 2, at + measure(out), context)
+
+            provided operator == "not in":
+                out = out + Arm64.flip()
+
+            give out
+
+        both = ""
+
+        provided left == right:
+            both = left
+
+        provided both == "Whole" alternatively (both == "Truth" also operator among ["==", "!="]):
+            out = Codegen.pushed([node.left, node.right], [left, right], at, context)
+            give out + Arm64.pop_right() + Arm64.pop_value() + Arm64.compare(operator)
+
+        provided both == "Phrase" also operator among ["==", "!="]:
+            out = Codegen.pushed([node.left, node.right], ["Phrase", "Phrase"], at, context)
+            out = out + Codegen.runtime("text_equal", 2, at + measure(out), context)
+
+            provided operator == "!=":
+                out = out + Arm64.flip()
+
+            give out
+
+        give Codegen.dynamic(codes[operator], "any_compare", node.left, node.right, at, context)
+
+    job binary(node: Card, at: Whole, context: Card):
+        offsets = context.offsets
+        kind = node.type
+        codes = {"+": 1, "-": 2, "*": 3, "/": 4, "%": 5}
+
+        provided kind == "Mixed":
+            give Codegen.dynamic(codes[node.op], "any_binary", node.left, node.right, at, context)
+
+        provided kind == "Phrase" also node.op == "*":
+            operands = [node.left, node.right]
+
+            provided node.left.type == "Whole":
+                operands = [node.right, node.left]
+
+            out = Codegen.pushed(operands, ["Phrase", "Whole"], at, context)
+            give out + Codegen.runtime("text_repeat", 2, at + measure(out), context)
+
+        provided kind == "Phrase":
+            out = Codegen.pushed([node.left, node.right], ["Phrase", "Phrase"], at, context)
+            give out + Codegen.runtime("text_concat", 2, at + measure(out), context)
+
+        provided Types.is_series(kind):
+            out = Codegen.pushed([node.left, node.right], [node.left.type, node.right.type], at,
+                    context)
+
+            out = out + Arm64.push_integer(Codegen.item_tag(kind))
+            give out + Codegen.runtime("list_concat", 3, at + measure(out), context)
+
+        provided node.op == "%":
+            out = Codegen.pushed([node.left, node.right], ["Whole", "Whole"], at, context)
+            give out + Codegen.runtime("int_modulo", 2, at + measure(out), context)
+
+        out = Codegen.expression(node.left, at, context) + Arm64.push_value()
+
+        out = out + Codegen.expression(node.right, at + measure(out),
+                context) + Arm64.pop_operands()
+
+        provided node.op == "+":
+            out = out + Arm64.add_operands()
+        otherwise provided node.op == "-":
+            out = out + Arm64.subtract_operands()
+        otherwise:
+            out = out + Arm64.multiply_operands()
+
+        provided node.op == "*":
+            give out + Arm64.jump_if_multiply_overflow(Codegen.target("Runtime.overflow", context),
+                    at + measure(out))
+
+        give out + Arm64.jump_if_overflow(Codegen.target("Runtime.overflow", context),
+                at + measure(out))
+
+    job index(node: Card, at: Whole, context: Card):
+        base = node.base.type
+
+        provided base == "Phrase" alternatively Types.is_series(base):
+            name = "list_get"
+
+            provided base == "Phrase":
+                name = "text_at"
+            otherwise provided Types.element(base) == "?":
+                name = "list_get_any"
+
+            out = Codegen.pushed([node.base, node.index], [base, "Whole"], at, context)
+            give out + Codegen.runtime(name, 2, at + measure(out), context)
+
+        provided base == "Card":
+            out = Codegen.pushed([node.base, node.index], ["Card", "Phrase"], at,
+                    context) + Arm64.push_integer(0)
+
+            give out + Codegen.runtime("record_get", 3, at + measure(out), context)
+
+        out = Codegen.pushed([node.base, node.index], ["Mixed", "Mixed"], at, context)
+        give out + Codegen.runtime("any_index", 2, at + measure(out), context)
+
+    job field(node: Card, at: Whole, context: Card):
+        out = Codegen.value(node.base, node.base.type, at, context) + Arm64.push_value()
+
+        out = out + Codegen.phrase_address(node.name, at + measure(out),
+                context) + Arm64.push_value()
+
+        provided node.base.type == "Card":
+            out = out + Arm64.push_integer(1)
+            give out + Codegen.runtime("record_get", 3, at + measure(out), context)
+
+        give out + Codegen.runtime("any_field", 2, at + measure(out), context)
+
+    job negate(node: Card, at: Whole, context: Card):
+        provided node.type == "Mixed":
+            out = Arm64.push_integer(2) + Arm64.load_integer(0) + Arm64.push_value() + Arm64.push_integer(1)
+            out = out + Codegen.runtime("box", 2, at + measure(out), context) + Arm64.push_value()
+
+            out = out + Codegen.value(node.value, "Mixed", at + measure(out),
+                    context) + Arm64.push_value()
+
+            give out + Codegen.runtime("any_binary", 3, at + measure(out), context)
+
+        out = Codegen.expression(node.value, at, context) + Arm64.negate_value()
+
+        give out + Arm64.jump_if_overflow(Codegen.target("Runtime.overflow", context),
+                at + measure(out))
+
+    job expression(node: Card, at: Whole, context: Card):
+        kind = node.kind
+
+        provided kind == "integer":
+            give Arm64.load_integer(node.value)
+
+        provided kind == "boolean":
+            provided node.value:
+                give Arm64.load_integer(1)
+
+            give Arm64.load_integer(0)
+
+        provided kind == "absent":
+            give Arm64.clear_value()
+
+        provided kind == "decimal":
+            give Codegen.runtime_call("dec_box",
+                    [{"kind": "integer", "value": node.mantissa, "type": "Whole"},
+                    {"kind": "integer", "value": node.scale, "type": "Whole"}], at, context)
+
+        provided kind == "text":
+            give Codegen.phrase_address(node.value, at, context)
+
+        provided kind == "name":
+            give Arm64.load_slot(context.slots[node.name])
+
+        provided kind == "list":
+            give Codegen.series_literal(node, at, context)
+
+        provided kind == "record":
+            give Codegen.card_literal(node, at, context)
+
+        provided kind == "helper":
+            give Codegen.helper(node, at, context)
+
+        provided kind == "call":
+            provided Intrinsics.find(node.target) != absent:
+                give Codegen.intrinsic(node, at, context)
+
+            give Codegen.call_job(node, at, context)
+
+        provided kind == "not":
+            out = Codegen.expression(node.value, at, context)
+            give out + Codegen.truthy(node.value.type, at + measure(out), context) + Arm64.flip()
+
+        provided kind == "negate":
+            give Codegen.negate(node, at, context)
+
+        provided kind == "logic":
+            give Codegen.logic(node, at, context)
+
+        provided kind == "compare":
+            give Codegen.compare(node, at, context)
+
+        provided kind == "index":
+            give Codegen.index(node, at, context)
+
+        provided kind == "field":
+            give Codegen.field(node, at, context)
+
+        provided kind == "choice":
+            give Codegen.choice(node, at, context)
+
+        give Codegen.binary(node, at, context)
+
+    job choice(node: Card, at: Whole, context: Card):
+        # condition; jz other; then-value; jmp end; other: other-value; end:
+        out = Codegen.expression(node.condition, at, context)
+
+        out = out + Codegen.truthy(node.condition.type, at + measure(out),
+                context) + Arm64.test_value()
+
+        then_at = at + measure(out) + Arm64.branch_size()
+        then_code = Codegen.value(node.then, node.type, then_at, context)
+        other_at = then_at + measure(then_code) + Arm64.jump_size()
+        other_code = Codegen.value(node.otherwise, node.type, other_at, context)
+        out = out + Arm64.jump_if_zero(other_at, at + measure(out)) + then_code
+
+        give out + Arm64.jump(other_at + measure(other_code),
+                then_at + measure(then_code)) + other_code
+
+    # ---------- statements ----------
+    job block(statements: Series, at: Whole, context: Card):
+        out = []
+
+        walk statement through statements:
+            call Bytes.extend(out, Codegen.statement(statement, at + measure(out), context))
+
+        give out
+
+    job leave(at: Whole, context: Card):
+        # the depth decrement that precedes every return from a job that counts
+        # depth
+        provided lacking context.deep:
+            give []
+
+        give Arm64.leave_depth(context.layout.depth, context.layout.text_rva + at)
+
+    job with_tag(value: Card, at: Whole, context: Card):
+        # evaluates a value and pushes it followed by its tag
+        out = Codegen.expression(value, at, context) + Arm64.push_value()
+        give out + Arm64.push_integer(Types.tag(value.type))
+
+    job store(name: Phrase, source: Phrase, at: Whole, context: Card):
+        # coerces the value in X0 from `source` to the variable's type and
+        # stores it
+        out = Codegen.coerce(source, context.types[name], at, context)
+        give out + Arm64.store_slot(context.slots[name])
+
+    job failure(name: Phrase, at: Whole, context: Card):
+        out = Codegen.phrase_address(name, at, context) + Arm64.push_value()
+        give out + Codegen.runtime("named_failure", 1, at + measure(out), context)
+
+    job statement(statement: Card, at: Whole, context: Card):
+        kind = statement.kind
+
+        provided kind == "success":
+            give Codegen.runtime("report_success", 0, at, context)
+
+        provided kind == "fail":
+            give Codegen.failure(statement.name, at, context)
+
+        provided kind == "require":
+            out = Codegen.expression(statement.condition, at, context)
+
+            out = out + Codegen.truthy(statement.condition.type, at + measure(out),
+                    context) + Arm64.test_value()
+
+            failing = Codegen.failure(statement.name, at + measure(out) + Arm64.branch_size(),
+                    context)
+
+            give out + Arm64.jump_if_not_zero(at + measure(out) + Arm64.branch_size() + measure(failing),
+                    at + measure(out)) + failing
+
+        provided kind == "assign":
+            out = Codegen.expression(statement.value, at, context)
+
+            give out + Codegen.store(statement.name, statement.value.type, at + measure(out),
+                    context)
+
+        provided kind == "show":
+            out = Codegen.with_tag(statement.value, at, context)
+            give out + Codegen.runtime("show", 2, at + measure(out), context)
+
+        provided kind == "return":
+            provided context.entry:
+                out = Codegen.with_tag(statement.value, at, context)
+                give out + Codegen.runtime("report", 2, at + measure(out), context)
+
+            out = Codegen.value(statement.value, context.result, at, context)
+
+            provided context.attempts > 0:
+                # leaving through enclosing attempts: restore the handler that
+                # was current before the outermost one
+                out = out + Arm64.restore_outer_handler(context.attempts, context.layout.handler,
+                        context.layout.text_rva + at + measure(out))
+
+            out = out + Codegen.leave(at + measure(out), context)
+            give out + Arm64.return_value()
+
+        provided kind == "add":
+            target = context.types[statement.name]
+
+            provided target == "Mixed":
+                out = Arm64.load_slot(context.slots[statement.name]) + Arm64.push_value()
+
+                out = out + Codegen.value(statement.value, "Mixed", at + measure(out),
+                        context) + Arm64.push_value()
+
+                give out + Codegen.runtime("any_add_item", 2, at + measure(out), context)
+
+            item = Types.element(target)
+
+            provided item == "?":
+                out = Arm64.load_slot(context.slots[statement.name]) + Arm64.push_value()
+
+                out = out + Codegen.value(statement.value, "Mixed", at + measure(out),
+                        context) + Arm64.push_value()
+
+                give out + Codegen.runtime("list_add_any", 2, at + measure(out), context)
+
+            out = Arm64.load_slot(context.slots[statement.name]) + Arm64.push_value()
+
+            out = out + Codegen.value(statement.value, item, at + measure(out),
+                    context) + Arm64.push_value()
+
+            out = out + Arm64.push_integer(Types.tag(item))
+            give out + Codegen.runtime("list_push", 3, at + measure(out), context)
+
+        provided kind == "call":
+            call = statement.call
+            out = []
+
+            provided Intrinsics.find(call.target) != absent:
+                out = Codegen.intrinsic(call, at, context)
+            otherwise:
+                out = Codegen.call_job(call, at, context)
+
+            provided statement.target != absent:
+                out = out + Codegen.store(statement.target, call.type, at + measure(out), context)
+
+            give out
+
+        provided kind == "if":
+            out = Codegen.expression(statement.condition, at, context)
+
+            out = out + Codegen.truthy(statement.condition.type, at + measure(out),
+                    context) + Arm64.test_value()
+
+            then_at = at + measure(out) + Arm64.branch_size()
+            then_code = Codegen.block(statement.then, then_at, context)
+
+            provided measure(statement.otherwise) == 0:
+                give out + Arm64.jump_if_zero(then_at + measure(then_code),
+                        at + measure(out)) + then_code
+
+            else_at = then_at + measure(then_code) + Arm64.jump_size()
+            else_code = Codegen.block(statement.otherwise, else_at, context)
+            out = out + Arm64.jump_if_zero(else_at, at + measure(out)) + then_code
+
+            give out + Arm64.jump(else_at + measure(else_code),
+                    then_at + measure(then_code)) + else_code
+
+        provided kind == "for":
+            give Codegen.for_loop(statement, at, context)
+
+        provided kind == "attempt":
+            give Codegen.attempt(statement, at, context)
+
+        provided kind == "while":
+            give Codegen.while_loop(statement, at, context)
+
+        give Codegen.more(statement, at, context)
+
+    job more(statement: Card, at: Whole, context: Card):
+        # the statements whose work is one runtime call, plus repeat, stop,
+        # skip, and statement groups
+        kind = statement.kind
+
+        provided kind == "block" alternatively kind == "together":
+            give Codegen.block(statement.body, at, context)
+
+        provided kind == "repeat":
+            give Codegen.repeat_loop(statement, at, context)
+
+        provided kind == "stop" alternatively kind == "skip":
+            loop = context.loop
+            out = []
+            inside = context.attempts - loop.attempts
+
+            provided inside > 0:
+                # leaving `inside` attempts: restore the handler saved by the
+                # outermost one and drop their records
+                out = Arm64.restore_outer_handler(inside, context.layout.handler,
+                        context.layout.text_rva + at)
+
+                out = out + Arm64.drop_records(inside)
+
+            target = loop.end
+
+            provided kind == "skip":
+                target = loop.next
+
+            give out + Arm64.jump(target, at + measure(out))
+
+        provided kind == "event":
+            give Codegen.runtime_call("event", [statement.value], at, context)
+
+        provided kind == "check":
+            give Codegen.runtime_call("check_line",
+                    [statement.condition, Codegen.literal_phrase(statement.label)], at, context)
+
+        provided kind == "expect":
+            out = Codegen.expression(statement.condition, at, context)
+
+            out = out + Codegen.truthy(statement.condition.type, at + measure(out),
+                    context) + Arm64.test_value()
+
+            failing = Codegen.failure(statement.name, at + measure(out) + Arm64.branch_size(),
+                    context)
+
+            passing_at = at + measure(out) + Arm64.branch_size() + measure(failing)
+
+            passing = Codegen.runtime_call("expect_line", [Codegen.literal_phrase(statement.name)],
+                    passing_at, context)
+
+            give out + Arm64.jump_if_not_zero(passing_at, at + measure(out)) + failing + passing
+
+        provided kind == "remove":
+            out = Arm64.load_slot(context.slots[statement.name])
+
+            out = out + Codegen.coerce(context.types[statement.name], "Series<?>",
+                    at + measure(out), context) + Arm64.push_value()
+
+            out = out + Codegen.value(statement.value, "Mixed", at + measure(out),
+                    context) + Arm64.push_value()
+
+            give out + Codegen.runtime("list_remove_any", 2, at + measure(out), context)
+
+        stores = {"ask": ["ask", "prompt"], "load": ["storage_load", "path"],
+                "index_by": ["index_records", "collection"]}
+
+        provided keeps_key(stores, kind):
+            entry = stores[kind]
+            nodes = [statement[entry[1]]]
+
+            provided kind == "index_by":
+                nodes = nodes + [Codegen.literal_phrase(statement.key)]
+
+            out = Codegen.runtime_call(entry[0], nodes, at, context)
+            result = context.operations["Runtime." + entry[0]].result
+            give out + Codegen.store(statement.name, result, at + measure(out), context)
+
+        provided kind == "save":
+            give Codegen.runtime_call("storage_save", [statement.value, statement.path], at,
+                    context)
+
+        provided kind == "make_folder":
+            give Codegen.runtime_call("storage_folder", [statement.path], at, context)
+
+        provided kind == "delete":
+            give Codegen.runtime_call("storage_delete", [statement.path], at, context)
+
+        # copy and move
+        moving = {"kind": "boolean", "value": kind == "move", "type": "Truth"}
+
+        give Codegen.runtime_call("storage_copy", [statement["from"], statement["to"], moving], at,
+                context)
+
+    job jumps(statements: Series):
+        # true when `statements` hold a stop or skip that belongs to the loop
+        # around them (not to a nested loop)
+        walk statement through statements:
+            kind = statement.kind
+
+            provided kind == "stop" alternatively kind == "skip":
+                give yes
+
+            provided (kind == "if"
+                    also (Codegen.jumps(statement.then) alternatively Codegen.jumps(statement.otherwise))):
+                give yes
+
+            provided (kind == "attempt"
+                    also (Codegen.jumps(statement.body) alternatively Codegen.jumps(statement.recover))):
+                give yes
+
+            provided ((kind == "block" alternatively kind == "together")
+                    also Codegen.jumps(statement.body)):
+                give yes
+
+        give no
+
+    job loop_body(statements: Series, body_at: Whole, context: Card, next_after: Whole,
+            end_after: Whole):
+        # the body of a loop whose `skip` target is `next_after` bytes after the
+        # body and whose `leave` target is `end_after` bytes after it; a body
+        # with stop or skip is generated twice, first to learn its length, since
+        # every jump has a fixed size
+        loop = {"attempts": context.attempts, "next": 0, "end": 0}
+        body = Codegen.block(statements, body_at, card_set(context, "loop", loop))
+
+        provided lacking Codegen.jumps(statements):
+            give body
+
+        loop = overlay(loop, {"next": body_at + measure(body) + next_after,
+                "end": body_at + measure(body) + end_after})
+
+        give Codegen.block(statements, body_at, card_set(context, "loop", loop))
+
+    job repeat_loop(statement: Card, at: Whole, context: Card):
+        # count = repeat_count(value); index = 0; top: if index >= count: end;
+        # body; index += 1; jmp top
+        line = statement.line
+        index_slot = context.slots[Codegen.hidden("index", line)]
+        count_slot = context.slots[Codegen.hidden("count", line)]
+        out = Codegen.runtime_call("repeat_count", [statement.count], at, context)
+        out = out + Arm64.store_slot(count_slot) + Arm64.clear_slot(index_slot)
+        top = at + measure(out)
+        test = Arm64.load_slot(index_slot) + Arm64.compare_value_slot(count_slot)
+        body_at = top + measure(test) + Arm64.branch_size()
+        step = Arm64.increment_slot(index_slot)
+
+        body = Codegen.loop_body(statement.body, body_at, context, 0,
+                measure(step) + Arm64.jump_size())
+
+        end = body_at + measure(body) + measure(step) + Arm64.jump_size()
+        out = out + test + Arm64.jump_if_greater_or_equal(end, top + measure(test)) + body + step
+        give out + Arm64.jump(top, at + measure(out))
+
+    job attempt(statement: Card, at: Whole, context: Card):
+        # A handler record {recover address, frame pointer, call depth, previous
+        # handler} is pushed and linked into .bss; a named failure anywhere
+        # below (runtime/errors.bcc) jumps to `on failure` with the stack
+        # pointer at the record and the name in the accumulator. The pieces
+        # whose position matters are the same size wherever they sit, so each is
+        # built once to measure it.
+        layout = context.layout
+        code_rva = layout.text_rva
+        inner = card_set(context, "attempts", context.attempts + 1)
+        body_at = at + measure(Arm64.link_handler(layout.handler, layout.depth, 0, at, code_rva))
+        body = Codegen.block(statement.body, body_at, inner)
+        exit_at = body_at + measure(body)
+        leaving = Arm64.unlink_handler(layout.handler, code_rva + exit_at) + Arm64.drop_records(1)
+        recover_at = exit_at + measure(leaving) + Arm64.jump_size()
+        recovery = Arm64.unlink_handler(layout.handler, code_rva + recover_at)
+
+        recovery = recovery + Arm64.restore_depth(layout.depth,
+                code_rva + recover_at + measure(recovery))
+
+        recovery = recovery + Arm64.drop_records(1)
+
+        provided statement.name != absent:
+            recovery = recovery + Codegen.store(statement.name, "Phrase",
+                    recover_at + measure(recovery), context)
+
+        recovery = recovery + Codegen.block(statement.recover, recover_at + measure(recovery),
+                context)
+
+        end = recover_at + measure(recovery)
+
+        out = Arm64.link_handler(layout.handler, layout.depth, recover_at, at,
+                code_rva) + body + leaving
+
+        give out + Arm64.jump(end, at + measure(out)) + recovery
+
+    job while_loop(statement: Card, at: Whole, context: Card):
+        # clear guard; top: condition; jz end; [guard += 1; if guard > limit:
+        # loop_limit]; body; jmp top
+        guard = context.slots[Codegen.hidden("loop", statement.line)]
+        out = Arm64.clear_slot(guard)
+        top = at + measure(out)
+        out = out + Codegen.expression(statement.condition, top, context)
+
+        out = out + Codegen.truthy(statement.condition.type, at + measure(out),
+                context) + Arm64.test_value()
+
+        exit_jump_at = at + measure(out)
+        checks = []
+
+        provided context.counted:
+            checks = Arm64.increment_slot(guard) + Arm64.compare_slot(guard, 100000)
+
+            checks = checks + Arm64.jump_if_greater(Codegen.target("Runtime.loop_limit", context),
+                    exit_jump_at + Arm64.branch_size() + measure(checks))
+
+        body_at = exit_jump_at + Arm64.branch_size() + measure(checks)
+        body = Codegen.loop_body(statement.body, body_at, context, 0, Arm64.jump_size())
+        end = body_at + measure(body) + Arm64.jump_size()
+        out = out + Arm64.jump_if_zero(end, exit_jump_at) + checks + body
+        give out + Arm64.jump(top, at + measure(out))
+
+    job for_loop(statement: Card, at: Whole, context: Card):
+        # list = items of the collection; count = list.count; index = 0 top: if
+        # index >= count: end;
+        # item = items[index]; body; index += 1; jmp top
+        slots = context.slots
+        line = statement.line
+        list_slot = slots[Codegen.hidden("list", line)]
+        index_slot = slots[Codegen.hidden("index", line)]
+        count_slot = slots[Codegen.hidden("count", line)]
+        source = statement.collection.type
+
+        provided statement.key != absent:
+            give Codegen.keyed_loop(statement, at, context)
+
+        out = Codegen.expression(statement.collection, at, context)
+        converter = absent
+
+        provided source == "Phrase":
+            converter = "text_characters"
+
+        provided source == "Card":
+            converter = "record_keys"
+
+        provided source == "Mixed":
+            converter = "any_iterable"
+
+        provided source == "Series<?>":
+            converter = "list_any"
+
+        provided converter != absent:
+            out = out + Arm64.push_value() + Codegen.runtime(converter, 1,
+                    at + measure(out) + Arm64.push_size(), context)
+
+        out = out + Arm64.store_slot(list_slot)
+        out = out + Arm64.read_word() + Arm64.store_slot(count_slot) + Arm64.clear_slot(index_slot)
+        top = at + measure(out)
+        test = Arm64.load_slot(index_slot) + Arm64.compare_value_slot(count_slot)
+        fetch_at = top + measure(test) + Arm64.branch_size()
+        fetch = Arm64.load_slot(list_slot) + Arm64.load_item(index_slot)
+
+        fetch = fetch + Codegen.store(statement.name, statement.item, fetch_at + measure(fetch),
+                context)
+
+        body_at = fetch_at + measure(fetch)
+        step = Arm64.increment_slot(index_slot)
+
+        body = Codegen.loop_body(statement.body, body_at, context, 0,
+                measure(step) + Arm64.jump_size()) + step
+
+        end = body_at + measure(body) + Arm64.jump_size()
+        out = out + test + Arm64.jump_if_greater_or_equal(end, top + measure(test)) + fetch + body
+        give out + Arm64.jump(top, at + measure(out))
+
+    job keyed_loop(statement: Card, at: Whole, context: Card):
+        # each KEY, NAME of VALUE: walks Runtime.pairs(VALUE), a Series of [key,
+        # value] Series
+        slots = context.slots
+        line = statement.line
+        list_slot = slots[Codegen.hidden("list", line)]
+        index_slot = slots[Codegen.hidden("index", line)]
+        count_slot = slots[Codegen.hidden("count", line)]
+        out = Codegen.runtime_call("pairs", [statement.collection], at, context)
+        out = out + Arm64.store_slot(list_slot)
+        out = out + Arm64.read_word() + Arm64.store_slot(count_slot) + Arm64.clear_slot(index_slot)
+        top = at + measure(out)
+        test = Arm64.load_slot(index_slot) + Arm64.compare_value_slot(count_slot)
+        fetch_at = top + measure(test) + Arm64.branch_size()
+        fetch = []
+        part = 0
+
+        walk name through [statement.key, statement.name]:
+            fetch = fetch + Arm64.load_slot(list_slot) + Arm64.load_item(index_slot) + Arm64.push_value() + Arm64.push_integer(part)
+            fetch = fetch + Codegen.runtime("list_get", 2, fetch_at + measure(fetch), context)
+            fetch = fetch + Codegen.store(name, "Mixed", fetch_at + measure(fetch), context)
+            part = part + 1
+
+        body_at = fetch_at + measure(fetch)
+        step = Arm64.increment_slot(index_slot)
+
+        body = Codegen.loop_body(statement.body, body_at, context, 0,
+                measure(step) + Arm64.jump_size()) + step
+
+        end = body_at + measure(body) + Arm64.jump_size()
+        out = out + test + Arm64.jump_if_greater_or_equal(end, top + measure(test)) + fetch + body
+        give out + Arm64.jump(top, at + measure(out))
+
+    # ---------- jobs and layout ----------
+    job job_code(name: Phrase, operation: Card, at: Whole, context: Card):
+        frame = Codegen.frame(operation)
+        counted = lacking keeps_key(operation, "trusted")
+
+        # every job but the core runtime's counts call depth: a program's at
+        # 128, a library's at 8000 (a library recurses over widget trees, and a
+        # bug there must stop with an error, not overflow the stack); loop
+        # passes are counted for programs only
+        deep = counted alternatively lacking begins_with(name, "Runtime.")
+        limit = 128
+
+        provided lacking counted:
+            limit = 8000
+
+        local = overlay(context, {"slots": frame.slots, "entry": name == context.entry_name,
+                "counted": counted, "deep": deep, "types": operation.types,
+                "result": operation.result, "attempts": 0})
+
+        out = Arm64.prologue(frame.size)
+
+        provided deep:
+            out = out + Arm64.enter_depth(context.layout.depth, limit,
+                    Codegen.target("Runtime.depth_limit", context), at + measure(out),
+                    context.layout.text_rva)
+
+        out = out + Codegen.block(operation.body, at + measure(out), local)
+
+        provided local.entry:
+            give out + Codegen.runtime("report_absent", 0, at + measure(out), local)
+
+        out = out + Codegen.leave(at + measure(out), local)
+        give out + Arm64.return_absent()
+
+    job lay_out(operations: Series, context: Card):
+        # one pass: platform routines, start stub, then every job; returns code
+        # and the offsets it produced
+        layout = context.layout
+        platform = Arm64.platform(layout.imports, layout.text_rva)
+        code = []
+        call Bytes.extend(code, platform.code)
+        found = overlay(context.offsets, platform.offsets)
+        start = measure(code)
+
+        call Bytes.extend(code, Arm64.start(layout.imports, context.offsets[context.entry_name],
+                start, layout.text_rva))
+
+        walk item through operations:
+            found = card_set(found, item.name, measure(code))
+
+            call Bytes.extend(code,
+                    Codegen.job_code(item.name, item.operation, measure(code), context))
+
+        give {"code": code, "offsets": found, "entry": start}
+
+    job tables(user: Card, runtime: Card):
+        table = {}
+        order = []
+
+        walk operation through user.operations + runtime.operations:
+            add operation.full to order
+            table = card_set(table, operation.full, operation)
+
+        placeholder = {"write": 0, "exit": 0}
+
+        walk name through order:
+            placeholder = card_set(placeholder, name, 0)
+
+        give {"table": table, "order": order, "placeholder": placeholder}
+
+    job discover(known: Card, entry: Phrase, layout: Card):
+        # which jobs are reachable from the entry, and which imported functions
+        # their code calls.
+        # `known` is Codegen.tables(user, runtime), built once by the caller and
+        # shared with Codegen.program.
+        # Each reachable job is generated once against `layout` (which must
+        # import everything, so no slot is missing), and the call targets and
+        # import names that generation records are collected. Returns
+        # {"reachable", "imports"}.
+        context = {"layout": layout, "offsets": known.placeholder, "entry_name": entry,
+                "operations": known.table, "used": [], "imports": []}
+
+        reachable = [entry]
+        imports = []
+        index = 0
+
+        during index < measure(reachable):
+            found = []
+            taken = []
+
+            call Codegen.job_code(reachable[index], known.table[reachable[index]], 0,
+                    overlay(context, {"used": found, "imports": taken}))
+
+            walk name through found:
+                provided lacking (name among reachable):
+                    add name to reachable
+
+            walk name through taken:
+                provided lacking (name among imports):
+                    add name to imports
+
+            index = index + 1
+
+        give {"reachable": reachable, "imports": imports}
+
+    job program(known: Card, entry: Phrase, layout: Card, reachable: Series):
+        # two layout passes place the reachable jobs, in program order, at their
+        # final offsets;
+        # `layout` imports exactly what Codegen.discover reported
+        operations = []
+
+        walk name through known.order:
+            provided name among reachable:
+                add {"name": name, "operation": known.table[name]} to operations
+
+        context = {"layout": layout, "offsets": known.placeholder, "entry_name": entry,
+                "operations": known.table, "used": [], "imports": []}
+
+        first_layout = Codegen.lay_out(operations, context)
+
+        second = Codegen.lay_out(operations,
+                overlay(context, {"offsets": first_layout.offsets, "used": [], "imports": []}))
+
+        give {"code": second.code, "entry": second.entry}

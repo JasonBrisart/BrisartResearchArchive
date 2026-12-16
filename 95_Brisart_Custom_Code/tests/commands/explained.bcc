@@ -1,0 +1,11 @@
+# Fixture for the explain, why, why-none, and explain-unknown command tests. Its line numbers (call on 4, job on 8, deposit on 10) are in their recorded outputs, so this one comment line is its whole header: a longer one would move them.
+library Shop:
+    job start():
+        call Shop.keep("out.txt", "hello") as kept
+        show kept
+        give success
+
+    job keep(path: Phrase, words: Phrase):
+        require words != "" otherwise EmptyWords
+        deposit words to path
+        give measure(words)

@@ -1,0 +1,245 @@
+## Purpose:
+##     Tests, written in BCC, for the Json library (runtime/library/json.bcc):
+##     reading JSON text into BCC values, writing a value as compact JSON, and
+##     setting it out with an indent.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\json.bcc
+##     build\json-tests.exe`; `bcc verify` does that for every tests\*.bcc file
+##     and runs the result. Json is pure, so the tests call it directly and need
+##     no setup. Every expected value in this file was computed by Python's json
+##     module (json.loads and json.dumps with ensure_ascii=False) when the file
+##     was written, and not worked out by hand and not taken from the library;
+##     each claim was also run against the library then.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     Reading is as strict as json.loads: no trailing comma, no single quote,
+##     no raw control character in a string, no leading zero, no text after the
+##     value; null is absent, a number with a fraction or an exponent is an
+##     Exact, so 0.1 is 0.1; an object keeps the order it was written in; a
+##     surrogate pair is read as one character; writing escapes the quote, the
+##     backslash, and every character under 32.
+##     A program's text literals are ASCII, so the accented letter, the euro
+##     sign, and the face of these claims are built with Strings.from_code (233,
+##     8364, and 128512) and joined into the text, where they were written out
+##     in the file before and the compiler refused the file. The text they make
+##     is the same UTF-8.
+##     The two control characters of the claims about what is written as \u0001
+##     and \u001f, character 1 and character 31, are built the same way
+##     (Strings.from_code), since a text literal may hold only printable ASCII
+##     and a line break, a tab, or a carriage return: compiled code refuses any
+##     other character, and one written into a literal here stopped the whole
+##     file from building.
+##
+## Known limitations:
+##     A number that does not fit an Exact of 18 digits, or an integer over 64
+##     bits, is a problem where Python holds it, and a lone surrogate is a
+##     problem; texts of those kinds are compared with Python in the wider run
+##     and are not in this file. A wider comparison, of 4,000 random documents
+##     read and written and of 2,553 texts, most of them made by changing one or
+##     two characters of a valid document, was made when the library was written
+##     and is not repeated here.
+##
+## Examples:
+##     bcc.exe test tests\json.bcc build\json-tests.exe
+
+raw mode
+
+test "JSON text is read into BCC values as json.loads reads it, with an Exact for a number with a fraction":
+    accent = Strings.from_code(233)
+    euro = Strings.from_code(8364)
+    smile = Strings.from_code(128512)
+    claim Json.value("null") == absent as value_0
+    claim Json.value("true") == yes as value_1
+    claim Json.value("false") == no as value_2
+    claim Json.value("0") == 0 as value_3
+    claim Json.value("-0") == 0 as value_4
+    claim Json.value("42") == 42 as value_5
+    claim Json.value("-17") == -17 as value_6
+    claim Json.value("9223372036854775807") == 9223372036854775807 as value_7
+    claim Json.value("-9223372036854775808") == -9223372036854775808 as value_8
+    claim Json.value("1.5") == 1.5 as value_9
+    claim Json.value("-0.25") == -0.25 as value_10
+    claim Json.value("2.50") == 2.50 as value_11
+    claim Json.value("1e3") == 1000.0 as value_12
+    claim Json.value("1.5E-2") == 0.015 as value_13
+    claim Json.value("0.1") == 0.1 as value_14
+    claim Json.value("\"text\"") == "text" as value_15
+    claim Json.value("\"\"") == "" as value_16
+    claim Json.value("\"a\\nb\\t\\\"q\\\" \\\\ \\/\"") == "a\nb\t\"q\" \\ /" as value_17
+    claim Json.value("\"\\u00e9\\u20ac\"") == accent + euro as value_18
+    claim Json.value("\"\\ud83d\\ude00\"") == smile as value_19
+    claim Json.value("[]") == [] as value_20
+    claim Json.value("{}") == {} as value_21
+    claim Json.value("[1,2,3]") == [1, 2, 3] as value_22
+
+    claim (Json.value("[1, [2, [3, []]], {\"a\": null}]") == [1, [2, [3, []]], {"a": absent}]
+    ) as value_23
+
+    claim Json.value("{\"a\": 1, \"b\": [true, false], \"c\": {\"d\": \"e\"}}") == {"a": 1,
+            "b": [yes, no], "c": {"d": "e"}} as value_24
+
+    claim Json.value("  [ 1 , 2 ]  ") == [1, 2] as value_25
+    claim Json.value("{\"b\": 1, \"a\": 2, \"b\": 3}") == {"b": 3, "a": 2} as value_26
+    claim Json.value("{\"\":0}") == {"": 0} as value_27
+
+    claim (Json.value("[0.1, 0.2, 0.30000000000000004]") == [0.1, 0.2, 0.30000000000000004]
+    ) as value_28
+
+test "a document, an array of numbers, and an object keep their order and their digits":
+    claim Json.parse("[1,2]").ok == yes as a_valid_text_is_ok
+
+    claim (Json.parse("{\"z\": 1, \"a\": 2}").value == {"z": 1, "a": 2}
+    ) as an_object_keeps_the_order_it_was_written_in
+
+    claim (field_names(Json.value("{\"z\": 1, \"a\": 2, \"m\": 3}")) == ["z", "a", "m"]
+    ) as and_so_do_its_keys
+
+    claim Json.value("0.1") == 0.1 as zero_point_one_is_zero_point_one
+    claim Json.value("0.1") + Json.value("0.2") == Json.value("0.3") as and_adds_to_zero_point_three
+
+test "text that is not JSON is told so, as json.loads refuses it":
+    claim Json.parse("").ok == no as refused_0
+    claim Json.parse("  ").ok == no as refused_1
+    claim Json.parse("[1,]").ok == no as refused_2
+    claim Json.parse("[,1]").ok == no as refused_3
+    claim Json.parse("{\"a\":1,}").ok == no as refused_4
+    claim Json.parse("{\"a\"}").ok == no as refused_5
+    claim Json.parse("{a:1}").ok == no as refused_6
+    claim Json.parse("{'a':1}").ok == no as refused_7
+    claim Json.parse("[1 2]").ok == no as refused_8
+    claim Json.parse("01").ok == no as refused_9
+    claim Json.parse("-").ok == no as refused_10
+    claim Json.parse("-01").ok == no as refused_11
+    claim Json.parse("1.").ok == no as refused_12
+    claim Json.parse(".5").ok == no as refused_13
+    claim Json.parse("1e").ok == no as refused_14
+    claim Json.parse("1e+").ok == no as refused_15
+    claim Json.parse("+1").ok == no as refused_16
+    claim Json.parse("0x10").ok == no as refused_17
+    claim Json.parse("[1]]").ok == no as refused_18
+    claim Json.parse("[1] x").ok == no as refused_19
+    claim Json.parse("\"abc").ok == no as refused_20
+    claim Json.parse("\"a\\x\"").ok == no as refused_21
+    claim Json.parse("\"a\nb\"").ok == no as refused_22
+    claim Json.parse("\"a\tb\"").ok == no as refused_23
+    claim Json.parse("\"\\u12\"").ok == no as refused_24
+    claim Json.parse("\"\\u12G4\"").ok == no as refused_25
+    claim Json.parse("[True]").ok == no as refused_26
+    claim Json.parse("[nul]").ok == no as refused_27
+    claim Json.parse("nulll").ok == no as refused_28
+    claim Json.parse("tru").ok == no as refused_29
+    claim Json.parse("{\"a\":1 \"b\":2}").ok == no as refused_30
+    claim Json.parse("NaN").ok == no as refused_31
+    claim Json.parse("Infinity").ok == no as refused_32
+    claim Json.parse("[1,2").ok == no as refused_33
+    claim Json.parse("{\"a\":").ok == no as refused_34
+    claim Json.parse("{\"a\":1").ok == no as refused_35
+
+    claim (Json.parse("[1,]").problem == "a value was expected"
+    ) as the_trailing_comma_says_what_was_wanted
+
+    claim Json.parse("[1,]").place == 3 as and_where
+
+test "a value is written as json.dumps writes it, compact and set out":
+    accent = Strings.from_code(233)
+    euro = Strings.from_code(8364)
+    smile = Strings.from_code(128512)
+    control = Strings.from_code(1) + Strings.from_code(31)
+    claim Json.write(absent) == "null" as write_0
+    claim Json.write(yes) == "true" as write_1
+    claim Json.write(no) == "false" as write_2
+    claim Json.write(0) == "0" as write_3
+    claim Json.write(-5) == "-5" as write_4
+    claim Json.write(1.5) == "1.5" as write_5
+    claim Json.write("a\"b\\c\n\t\r") == "\"a\\\"b\\\\c\\n\\t\\r\"" as write_6
+    claim Json.write([]) == "[]" as write_7
+    claim Json.pretty([], 2) == "[]" as pretty_2_7
+    claim Json.pretty([], 4) == "[]" as pretty_4_7
+    claim Json.write({}) == "{}" as write_8
+    claim Json.pretty({}, 2) == "{}" as pretty_2_8
+    claim Json.pretty({}, 4) == "{}" as pretty_4_8
+    claim Json.write([1, [2, [3]]]) == "[1,[2,[3]]]" as write_9
+
+    claim (Json.pretty([1, [2, [3]]], 2) == "[\n  1,\n  [\n    2,\n    [\n      3\n    ]\n  ]\n]"
+    ) as pretty_2_9
+
+    claim Json.pretty([1, [2, [3]]],
+            4) == "[\n    1,\n    [\n        2,\n        [\n            3\n        ]\n    ]\n]" as pretty_4_9
+
+    claim Json.write({"a": [1, {"b": absent}],
+            "c": accent + euro + smile}) == "{\"a\":[1,{\"b\":null}],\"c\":\"" + accent + euro + smile + "\"}" as write_10
+
+    claim Json.pretty({"a": [1, {"b": absent}], "c": accent + euro + smile},
+            2) == "{\n  \"a\": [\n    1,\n    {\n      \"b\": null\n    }\n  ],\n  \"c\": \"" + accent + euro + smile + "\"\n}" as pretty_2_10
+
+    claim Json.pretty({"a": [1, {"b": absent}], "c": accent + euro + smile},
+            4) == "{\n    \"a\": [\n        1,\n        {\n            \"b\": null\n        }\n    ],\n    \"c\": \"" + accent + euro + smile + "\"\n}" as pretty_4_10
+
+    claim Json.write({"k": 2.50}) == "{\"k\":2.50}" as write_11
+    claim Json.pretty({"k": 2.50}, 2) == "{\n  \"k\": 2.50\n}" as pretty_2_11
+    claim Json.pretty({"k": 2.50}, 4) == "{\n    \"k\": 2.50\n}" as pretty_4_11
+    claim Json.write([control]) == "[\"\\u0001\\u001f\"]" as write_12
+    claim Json.pretty([control], 2) == "[\n  \"\\u0001\\u001f\"\n]" as pretty_2_12
+    claim Json.pretty([control], 4) == "[\n    \"\\u0001\\u001f\"\n]" as pretty_4_12
+
+test "what is written is read back as the same value":
+    accent = Strings.from_code(233)
+    euro = Strings.from_code(8364)
+    smile = Strings.from_code(128512)
+    control = Strings.from_code(1) + Strings.from_code(31)
+    claim Json.value(Json.write(absent)) == absent as round_trip_0
+    claim Json.value(Json.pretty(absent, 2)) == absent as pretty_round_trip_0
+    claim Json.value(Json.write(yes)) == yes as round_trip_1
+    claim Json.value(Json.pretty(yes, 2)) == yes as pretty_round_trip_1
+    claim Json.value(Json.write(no)) == no as round_trip_2
+    claim Json.value(Json.pretty(no, 2)) == no as pretty_round_trip_2
+    claim Json.value(Json.write(0)) == 0 as round_trip_3
+    claim Json.value(Json.pretty(0, 2)) == 0 as pretty_round_trip_3
+    claim Json.value(Json.write(-5)) == -5 as round_trip_4
+    claim Json.value(Json.pretty(-5, 2)) == -5 as pretty_round_trip_4
+    claim Json.value(Json.write(1.5)) == 1.5 as round_trip_5
+    claim Json.value(Json.pretty(1.5, 2)) == 1.5 as pretty_round_trip_5
+    claim Json.value(Json.write("a\"b\\c\n\t\r")) == "a\"b\\c\n\t\r" as round_trip_6
+    claim Json.value(Json.pretty("a\"b\\c\n\t\r", 2)) == "a\"b\\c\n\t\r" as pretty_round_trip_6
+    claim Json.value(Json.write([])) == [] as round_trip_7
+    claim Json.value(Json.pretty([], 2)) == [] as pretty_round_trip_7
+    claim Json.value(Json.write({})) == {} as round_trip_8
+    claim Json.value(Json.pretty({}, 2)) == {} as pretty_round_trip_8
+    claim Json.value(Json.write([1, [2, [3]]])) == [1, [2, [3]]] as round_trip_9
+    claim Json.value(Json.pretty([1, [2, [3]]], 2)) == [1, [2, [3]]] as pretty_round_trip_9
+
+    claim Json.value(Json.write({"a": [1, {"b": absent}], "c": accent + euro + smile})) == {"a": [1,
+            {"b": absent}],
+            "c": accent + euro + smile} as round_trip_10
+
+    claim Json.value(Json.pretty({"a": [1, {"b": absent}], "c": accent + euro + smile},
+            2)) == {"a": [1,
+            {"b": absent}], "c": accent + euro + smile} as pretty_round_trip_10
+
+    claim Json.value(Json.write({"k": 2.50})) == {"k": 2.50} as round_trip_11
+    claim Json.value(Json.pretty({"k": 2.50}, 2)) == {"k": 2.50} as pretty_round_trip_11
+    claim Json.value(Json.write([control])) == [control] as round_trip_12
+    claim Json.value(Json.pretty([control], 2)) == [control] as pretty_round_trip_12
+
+test "text that is not JSON is the failure JsonBadText through Json.value":
+    attempt:
+        broken = Json.value("[1,]")
+        claim no as a_trailing_comma_fails
+    on failure as why:
+        claim why == "JsonBadText" as a_trailing_comma_is_named
+
+    attempt:
+        broken = Json.value("")
+        claim no as nothing_fails
+    on failure as why:
+        claim why == "JsonBadText" as nothing_is_named
+
+    attempt:
+        broken = Json.value("{'a': 1}")
+        claim no as single_quotes_fails
+    on failure as why:
+        claim why == "JsonBadText" as single_quotes_is_named

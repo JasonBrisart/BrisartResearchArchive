@@ -1,0 +1,151 @@
+## Purpose:
+##     The reading of the rail layout, written in BCC raw mode. A BCC source
+##     file may be written in two layouts that mean the same program. In the
+##     plain layout a line is indented by four spaces for each level of block it
+##     is in, as BCC has always been written. In the rail layout each level is
+##     written as a rail mark, a bar and a space, at the start of the line, so
+##     that the structure of a file is drawn in the text itself and survives
+##     whatever copies, mails, or shows it: the lines of a job are `| job` and
+##     below it `| | provided x:` and `| | | give 1`, with no leading spaces
+##     anywhere. This module reads the rail layout. Layout.plain_of(source)
+##     writes a source in the rail layout out again, line for line, as the plain
+##     layout, and the parser reads that, so nothing the parser checks is
+##     checked differently and every error keeps the number of the line it is
+##     on. A source in the plain layout is given back as it is, without a copy.
+##
+## Communication / relationships:
+##     compiler/parser.bcc calls Layout.plain_of at the start of Parser.rows,
+##     the one place where the compiler cuts a source into rows, so every
+##     compile, check, audit, and test reads either layout through it.
+##     tools/layout.bcc writes the rail layout and holds that the two layouts
+##     give the same rows, and tools/format.bcc lays out a file in the rail
+##     layout as its plain layout and writes it in rails again (Format.railed),
+##     with the same proof. tests/layout.bcc checks every job and, for every
+##     .bcc file of the BCC folder, that writing it in the rail layout and
+##     reading it back gives the file exactly. Uses nothing else.
+##
+## Settings / parameters:
+##     Layout.most_marks() -> 64, the most rail marks a line may begin with.
+##     Layout.is_railed(source) -> whether some line of the source begins with a
+##     bar: no code of BCC is written with a bar and none of its lines begins
+##     with one in the plain layout, so a bar at the start of a line is what
+##     makes a source a rail source. Layout.marks_of(line) -> how many rail
+##     marks a line begins with, counting one more than the most when there are
+##     more. Layout.plain_of(source) -> {"error", "text"}: the plain layout of
+##     the source, or the error of the first line that is not a line of the rail
+##     layout. Layout.space_error, Layout.bar_error, and
+##     Layout.many_error(number) -> the three messages, each naming its line.
+##
+## Edge cases:
+##     A line of a rail source is one of four things: a line of rail marks and
+##     text (each mark of the line becomes four spaces), an empty line or one of
+##     spaces only (an empty line), a line of rail marks and nothing else (an
+##     empty line, since it holds no text), or a line that begins with something
+##     else (kept as it is, as a line at level 0 is, which is how the header and
+##     the needs lines are written). A line that begins with a space or a rail
+##     mark that is not followed by a space is refused, and so is one with more
+##     than 64 marks, so a line of a million bars is refused after 65 and does
+##     not cost a loop of that length. The spaces that follow the marks are
+##     kept: a line that is a continuation of a bracket, or a comment, may be
+##     written with its marks and then spaces (`| | | also x`), and becomes the
+##     plain layout of four spaces for each mark and the spaces after them,
+##     which is what it was. A tab is not touched here, and the parser refuses
+##     it as it always has.
+##
+## Known limitations:
+##     A source is in the rail layout when any line begins with a bar, and then
+##     every line must be, so a file of both layouts is refused at its first
+##     line that begins with spaces; the two are not mixed in one file. The rail
+##     layout is read by the compiler, written by `bcc layout`, and laid out by
+##     `bcc fmt`; Studio's editing keys (Tab and Enter put spaces, which a rail
+##     file refuses), the document generator, and the checks of the structure
+##     test do not know it yet, so BCC's own source is written in the plain
+##     layout until they do.
+##
+## Examples:
+##     Layout.plain_of("| job f():\n| | give 1\n") -> the text " job f():\n
+##     give 1\n".
+
+raw mode
+
+library Layout:
+    job most_marks():
+        # the most rail marks a line may begin with: 64. The compiler refuses a
+        # row at about 22 levels of block (Parser.too_deep), so a line with more
+        # cannot compile, and it is refused here after the 65th mark and not
+        # after a loop as long as the line
+        give 64
+
+    job is_railed(source: Phrase):
+        # whether a source is in the rail layout: some line begins with a bar.
+        # Nothing of BCC is written with a bar, and no line of its code begins
+        # with one in the plain layout
+        provided begins_with(source, "|"):
+            give yes
+
+        give "\n|" among source
+
+    job marks_of(raw: Phrase):
+        # how many rail marks a line begins with (`| ` each), counted until one
+        # more than the most. A mark is read by its two characters, and only
+        # where the line is long enough to hold them
+        size = measure(raw)
+        marks = 0
+        reading = yes
+
+        during reading also marks <= Layout.most_marks():
+            at = 2 * marks
+
+            provided (at + 1 < size
+                    also phrase_at(raw, at) == "|"
+                    also phrase_at(raw, at + 1) == " "):
+                marks = marks + 1
+            otherwise:
+                reading = no
+
+        give marks
+
+    job space_error(number: Whole):
+        give ("line " + to_phrase(number) + ": in the rail layout a line begins with a rail mark for each level, and this one begins with a space: write | and a space for each level of indentation (bcc layout rails writes them)")
+
+    job bar_error(number: Whole):
+        give ("line " + to_phrase(number) + ": a rail mark is a | and a space, and the text of a line comes after the last one")
+
+    job many_error(number: Whole):
+        give "line " + to_phrase(number) + ": a line begins with at most " + to_phrase(Layout.most_marks()) + " rail marks"
+
+    job plain_of(source: Phrase):
+        # the source in the plain layout, as {"error", "text"}: a source that is
+        # not in the rail layout is given back as it is. Each line is read for
+        # itself and written as one line, so the lines keep their numbers
+        provided lacking Layout.is_railed(source):
+            give {"error": absent, "text": source}
+
+        out = []
+        number = 0
+
+        walk raw through by_lines(source):
+            number = number + 1
+
+            provided begins_with(raw, "|"):
+                marks = Layout.marks_of(raw)
+
+                provided marks > Layout.most_marks():
+                    give {"error": Layout.many_error(number), "text": ""}
+
+                rest = excerpt(raw, 2 * marks, measure(raw))
+
+                provided rest == "":
+                    add "" to out
+                otherwise provided begins_with(rest, "|"):
+                    give {"error": Layout.bar_error(number), "text": ""}
+                otherwise:
+                    add " " * (4 * marks) + rest to out
+            otherwise provided clear_edges(raw) == "":
+                add "" to out
+            otherwise provided begins_with(raw, " "):
+                give {"error": Layout.space_error(number), "text": ""}
+            otherwise:
+                add raw to out
+
+        give {"error": absent, "text": stitch(out, "\n") + "\n"}

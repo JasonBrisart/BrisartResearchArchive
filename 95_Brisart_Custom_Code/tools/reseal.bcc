@@ -1,0 +1,332 @@
+## Purpose:
+##     `bcc reseal`: makes the compiler that this tree builds the seed
+##     (seed/bcc.exe), in one command and with BCC alone. It builds cli.bcc with
+##     the running compiler (stage 2), builds it again with that result (stage
+##     3), and requires identical bytes, so a compiler that cannot reproduce
+##     itself is never made the seed. It then puts the stage 2 file in place of
+##     seed/bcc.exe, keeps the seed it replaced, and writes seed/bcc.exe.seal.
+##     Nothing here depends on which command interpreter started bcc.
+##     Before it builds anything it seals the runtime: it writes
+##     seed/runtime.seal, the record of the SHA-256 of every file of the runtime
+##     folder, and says which files changed since the record before it
+##     (Reseal.seal_runtime), on the screen and as a `warden runtime sealed`
+##     line of the ledger. From then until the next reseal every compile holds
+##     the runtime to that record (Driver.check_runtime), so a reseal is the one
+##     act that vouches for a changed runtime, and it leaves a line that says
+##     what it vouched for.
+##
+## Communication / relationships:
+##     Called by cli.bcc for `bcc reseal`. Uses tools/verify.bcc for the steps
+##     it shares with `bcc verify` (Verify.build_tool starts the compiler as a
+##     process of its own, Verify.same_file compares two files, Verify.step
+##     prints PASS or FAIL, and Verify.exists asks whether a path is there) and
+##     Evidence.seal (tools/evidence.bcc) to write the seal, so the seal made
+##     here is the one `bcc seal` makes. Files are read and written only through
+##     the runtime (Runtime.read_file, Runtime.save_text, Runtime.replace_file).
+##     It does not run `bcc verify` itself: that rebuilds build/stage2.exe,
+##     which may be the file this process is running from; the next command to
+##     type is `seed\bcc.exe verify`. tests/reseal.bcc tests Reseal.replace on
+##     files it makes under build/reseal-test.
+##
+## Settings / parameters:
+##     Reseal.run(folder) takes the runtime folder (cli.bcc passes
+##     Driver.runtime_folder, or the argument given) and returns the exit code:
+##     0 when the seed is this tree's compiler and is sealed, 1 when a step
+##     failed or the command was refused. It prints RESEAL bcc PATH (the
+##     compiler that is running), PASS or FAIL for each of the two builds and
+##     for their comparison, then SEED REPLACED (and where the old seed is kept)
+##     or SEED CURRENT (seed/bcc.exe already is the stage 2 file), then SEALED
+##     seed/bcc.exe.seal, and last RESEAL OK, or RESEAL FAILED with the reason
+##     (nothing was changed unless the reason says so), or RESEAL REFUSED. The
+##     builds are written to build/reseal-stage2.exe and
+##     build/reseal-stage3.exe, and the seed that is replaced is kept as
+##     build/previous-seed.exe. Reseal.replace(source, target, kept) puts the
+##     file source in place of target and returns "" when that is done, or the
+##     reason when it is not.
+##     Reseal.stages(folder, builder) makes the two builds with `builder` and
+##     says whether they are the same bytes. Reseal.seed_path() and
+##     Reseal.kept_path() are the two paths.
+##     Reseal.seal_runtime(folder) -> "" when the record is written, else why
+##     not; Reseal.collect(root, here, found) adds the .bcc files under a
+##     folder, as paths from it, links not entered;
+##     Reseal.differences(previous, files) -> a row for each file that changed
+##     (`~ PATH`), was added (`+ PATH`), or is gone (`- PATH`);
+##     Reseal.most_shown(rows) is how many are named (25) and the rest are
+##     counted. The screen says `RUNTIME SEALED n file(s) in FOLDER, c changed`.
+##
+## Edge cases:
+##     It runs from the BCC folder, the folder that holds cli.bcc, and refuses
+##     anywhere else.
+##     The running compiler may be the seed itself: Windows does not let a
+##     program that is running be overwritten, but it does let one be renamed,
+##     so the seed is renamed to build/previous-seed.exe first and the new file
+##     is written under the seed's name. When the new file cannot be written the
+##     old seed is put back, and when that cannot be done either, the message
+##     says where the old seed is. A build or a comparison that fails ends the
+##     command before seed/bcc.exe is touched. A tree with no seed/bcc.exe (an
+##     export of the BCC folder leaves .exe files out) is given one, and nothing
+##     is kept aside. `bcc reseal` runs only as the version of this tree (the
+##     version lock of compiler/driver.bcc): a compiler of another version is
+##     refused, and the one thing it can do is build this tree's compiler
+##     (`seed\bcc.exe cli.bcc build\next.exe`), which is then run as
+##     `build\next.exe reseal`.
+##
+## Known limitations:
+##     Each build takes as long as `bcc build cli.bcc`, twice, and has no time
+##     limit. Reseal.replace is tested here with files made for the purpose; the
+##     put-back after a failed write, the two builds, and the seal are not,
+##     since the tests start no process and cannot make a write fail, so `bcc
+##     reseal` run on the BCC folder is the test of those. The seed is replaced
+##     before it is sealed, so an interruption between the two leaves a seed
+##     with the old seal: `bcc seal seed\bcc.exe` writes it again, and `bcc
+##     evidence verify` says so until it is done.
+##     build/previous-seed.exe holds only the seed of the last reseal. The check
+##     is that the new compiler reproduces itself, not that it is right: `bcc
+##     verify` is that check.
+##     A reseal vouches for the runtime as it is and asks nothing of it: it is
+##     the act that says to trust this tree, and the changed files it names are
+##     for a person to read. A reseal run by a compiler that was itself built
+##     from a runtime that was changed outside it seals that runtime.
+##
+## Examples:
+##     seed\bcc.exe reseal
+##     build\next.exe reseal
+
+raw mode
+needs "verify.bcc"
+needs "evidence.bcc"
+needs "../compiler/driver.bcc"
+
+library Reseal:
+    job seed_path():
+        # where the seed is, from the BCC folder
+        give "seed/bcc.exe"
+
+    job kept_path():
+        # where the seed that a reseal replaces is kept
+        give "build/previous-seed.exe"
+
+    job collect(root: Phrase, here: Phrase, found: Series):
+        # the .bcc files under `root`, as paths from it: `here` is the part of
+        # the path below the root that is being listed, "" for the root itself.
+        # A link is not entered, since what is below it is somewhere else
+        place = root
+
+        provided here != "":
+            place = root + "/" + here
+
+        walk name through Runtime.folder_names(place):
+            relative = name
+
+            provided here != "":
+                relative = here + "/" + name
+
+            full = root + "/" + relative
+
+            provided Runtime.is_link(full) == 1:
+                skip
+
+            provided Runtime.is_folder(full):
+                call Reseal.collect(root, relative, found) as inside
+            otherwise provided finishes_with(name, ".bcc"):
+                add relative to found
+
+        give 0
+
+    job differences(previous: Card, files: Card):
+        # what a seal changes of the record before it, one row for each file:
+        # `+ PATH` for a file that was not in it, `~ PATH` for one whose SHA-256
+        # is not what it was, `- PATH` for one that is gone
+        rows = []
+
+        walk name through in_order(field_names(files)):
+            provided lacking keeps_key(previous, name):
+                add "+ " + name to rows
+            otherwise provided previous[name] != files[name]:
+                add "~ " + name to rows
+
+        walk name through in_order(field_names(previous)):
+            provided lacking keeps_key(files, name):
+                add "- " + name to rows
+
+        give rows
+
+    job seal_runtime(folder: Phrase):
+        # vouches for the runtime as it is now: writes the record of it,
+        # seed/runtime.seal (Driver.runtime_text), and says which files it
+        # changed since the record before it, on the screen and in the ledger.
+        # Every compile after this asks the record (Driver.check_runtime), so a
+        # runtime file that changes after this and before the next seal is
+        # refused. Returns "" when it is written, else why not. A reseal is the
+        # one act that vouches for a changed runtime, and it is a line of the
+        # ledger when it does
+        names = []
+        call Reseal.collect(folder, "", names) as listed
+        files = {}
+
+        walk name through in_order(names):
+            call Runtime.read_file(folder + "/" + name) as found
+
+            provided found == -1:
+                give "cannot read " + folder + "/" + name
+
+            files = card_set(files, name, Runtime.sha256_of(Memory.text(found)))
+
+        call Driver.seal_path() as path
+        call Runtime.read_file(path) as before
+        previous = {"ok": no, "files": {}}
+
+        provided before != -1:
+            previous = Driver.runtime_record(Memory.text(before))
+
+        rows = Reseal.differences(previous.files, files)
+
+        provided measure(names) == 0:
+            give "there is no runtime in " + folder + ": nothing to seal"
+
+        call Runtime.make_parents(path) as made
+
+        provided Runtime.save_text(path, Driver.runtime_text(files)) == 0:
+            give "cannot write " + path
+
+        said = "RUNTIME SEALED " + to_phrase(measure(names)) + " file(s) in " + folder + ", " + to_phrase(measure(rows)) + " changed"
+
+        provided lacking previous.ok:
+            said = said + " (there was no valid record before this one)"
+
+        call Runtime.put_line(said) as told
+
+        walk row through excerpt(rows, 0, Reseal.most_shown(rows)):
+            call Runtime.put_line("  " + row) as listed_row
+
+        provided measure(rows) > Reseal.most_shown(rows):
+            call Runtime.put_line("  and " + to_phrase(measure(rows) - Reseal.most_shown(rows)) + " more") as rest
+
+        call Runtime.ledger_note("warden",
+                "runtime sealed files=" + to_phrase(measure(names)) + " changed=" + to_phrase(measure(rows)) + " " + stitch(excerpt(rows,
+                0, Reseal.most_shown(rows)), ",")) as noted
+
+        give ""
+
+    job most_shown(rows: Series):
+        # the most changed files a seal names: 25, and the rest are counted
+        provided measure(rows) > 25:
+            give 25
+
+        give measure(rows)
+
+    job refused(reason: Phrase):
+        call Runtime.put_line("RESEAL REFUSED " + reason) as told
+        give 1
+
+    job stages(folder: Phrase, builder: Phrase):
+        # stage 2 is cli.bcc built by `builder`, and stage 3 is cli.bcc built by
+        # stage 2. Each step prints PASS or FAIL, and the answer is whether all
+        # three held: both builds ran, and they made the same bytes. A step that
+        # fails ends it, since what follows would compare nothing
+        stage_two = "build/reseal-stage2.exe"
+        stage_three = "build/reseal-stage3.exe"
+        call Verify.build_tool("cli.bcc", stage_two, folder, builder, "build") as code
+        call Verify.step("build stage 2 with the running compiler", code == 0) as added
+
+        provided added > 0:
+            give no
+
+        call Verify.build_tool("cli.bcc", stage_three, folder, stage_two, "build") as code
+        call Verify.step("build stage 3 with stage 2", code == 0) as added
+
+        provided added > 0:
+            give no
+
+        call Verify.same_file(stage_two, stage_three) as same
+        call Verify.step("stage 2 and stage 3 are the same bytes", same) as added
+        give added == 0
+
+    job replace(source: Phrase, target: Phrase, kept: Phrase):
+        # puts the file `source` in place of `target`: "" when that is done,
+        # else why it was not. A running program cannot be overwritten on
+        # Windows but can be renamed, so a target that is there is renamed to
+        # `kept` first, and put back when the new file cannot be written
+        call Runtime.read_file(source) as found
+
+        provided found == -1:
+            give "cannot read " + source
+
+        call Verify.exists(target) as there
+        moved = no
+
+        provided there:
+            call Runtime.replace_file(target, kept) as done
+
+            provided done == 0:
+                give "cannot move " + target + " aside to " + kept
+
+            moved = yes
+
+        call Runtime.make_parents(target) as made
+        call Runtime.save_text(target, Memory.text(found)) as written
+
+        provided written == 1:
+            give ""
+
+        provided moved:
+            call Runtime.replace_file(kept, target) as restored
+
+            provided restored == 0:
+                give "cannot write " + target + "; the old seed is kept as " + kept
+
+            give "cannot write " + target + " (the seed that was there is back in place)"
+
+        give "cannot write " + target
+
+    job run(folder: Phrase):
+        # `bcc reseal [RUNTIME_FOLDER]`: the exit code, 0 only when seed/bcc.exe
+        # is this tree's compiler and has its seal
+        call Verify.exists("cli.bcc") as at_root
+
+        provided lacking at_root:
+            call Reseal.refused("run it from the folder that holds cli.bcc") as code
+            give code
+
+        call Runtime.module_path() as builder
+        call Runtime.make_parents("build/reseal-stage2.exe") as made
+        call Runtime.put_line("RESEAL bcc " + builder) as told
+        call Reseal.seal_runtime(folder) as why_not
+
+        provided why_not != "":
+            call Runtime.put_line("RESEAL FAILED the runtime could not be sealed: " + why_not) as told
+            give 1
+
+        call Reseal.stages(folder, builder) as sound
+
+        provided lacking sound:
+            call Runtime.put_line("RESEAL FAILED nothing was changed") as told
+            give 1
+
+        seed = Reseal.seed_path()
+        kept = Reseal.kept_path()
+        call Verify.same_file(seed, "build/reseal-stage2.exe") as current
+
+        provided current:
+            message = "SEED CURRENT " + seed + " already is this tree's compiler"
+            call Runtime.put_line(message) as told
+        otherwise:
+            call Reseal.replace("build/reseal-stage2.exe", seed, kept) as problem
+
+            provided problem != "":
+                call Runtime.put_line("RESEAL FAILED " + problem) as told
+                give 1
+
+            message = "SEED REPLACED " + seed + " (the old one is kept as " + kept + ")"
+            call Runtime.put_line(message) as told
+
+        call Evidence.seal(seed) as sealed
+
+        provided sealed != 0:
+            message = "RESEAL FAILED the seal of " + seed + " could not be written"
+            call Runtime.put_line(message) as told
+            give 1
+
+        message = "RESEAL OK run seed\\bcc.exe verify to check everything with it"
+        call Runtime.put_line(message) as told
+        give 0

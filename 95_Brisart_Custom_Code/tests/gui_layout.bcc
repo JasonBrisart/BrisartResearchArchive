@@ -1,0 +1,327 @@
+## Purpose:
+##     Tests, written in BCC, for the toolkit's layout
+##     (runtime/library/gui/layout.bcc), run headless: the exact rectangles of a
+##     worked example, and the rules for nesting, expanding, hiding, tabs, and
+##     aligned captions. The other parts of the toolkit are tested in the files
+##     beside this one (tests/gui_model.bcc for the model and its statements,
+##     tests/gui_input.bcc for input, and tests/gui_paint.bcc for painting), the
+##     real window path in tests/gui_messages.bcc and
+##     tests/programs/gui_window.bcc, and the example programs in
+##     tests/gui_examples.bcc.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\gui_layout.bcc
+##     build\gui-layout-tests.exe`;
+##     `bcc verify` does that for every tests\*.bcc file. It asks the toolkit
+##     for rectangles (GUI.rect_of) and never draws, and it needs nothing from
+##     the runtime, so it is an ordinary program, not a raw-mode one, and builds
+##     its own small windows instead of using the shared helpers in
+##     tests/support/gui.bcc.
+##
+## Settings / parameters:
+##     Every test begins with GUI.reset(), which forgets all widgets, so the
+##     tests do not depend on each other.
+##
+## Edge cases:
+##     The expected rectangles in "layout by the rules" are worked out by hand
+##     from the font metrics (a character cell is 12 by 20 pixels at the default
+##     scale of 2) and the layout rules written in
+##     runtime/library/gui/layout.bcc, not read back from the program.
+##
+## Known limitations:
+##     Checks sizes and positions, not how they are drawn (tests/gui_paint.bcc)
+##     or how the mouse reaches them (tests/gui_input.bcc).
+##
+## Examples:
+##     bcc.exe test tests\gui_layout.bcc build\gui-layout-tests.exe
+
+test "layout by the rules":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "headless": yes}) as window
+    call GUI.label(window, {"id": "hello", "text": "Hello"}) as hello
+    call GUI.button(window, {"id": "ok", "text": "OK"}) as ok
+    call GUI.rect_of("main") as outer
+    claim outer == [0, 0, 320, 200] as a_window_is_at_least_320_by_200
+    call GUI.rect_of("hello") as label_rect
+
+    claim (label_rect == [8, 8, 304, 24]
+    ) as a_label_is_5_cells_plus_4_wide_and_one_line_plus_4_tall_stretched_across
+
+    call GUI.rect_of("ok") as button_rect
+
+    claim (button_rect == [8, 36, 304, 32]
+    ) as the_button_is_2_cells_plus_24_wide_and_one_line_plus_12_tall_below_a_4_pixel_gap
+
+    call GUI.set("ok", "fill", "none") as unstretched
+    call GUI.rect_of("ok") as natural
+    claim natural == [8, 36, 48, 32] as fill_none_keeps_the_natural_width
+    call GUI.set("hello", "visible", no) as hidden
+    call GUI.rect_of("ok") as moved_up
+    claim moved_up == [8, 8, 48, 32] as a_hidden_widget_takes_no_space
+    call GUI.rect_of("hello") as hidden_rect
+    claim hidden_rect == absent as and_has_no_rectangle
+    call GUI.set("ok", "width", 100) as fixed
+    call GUI.set("ok", "height", 50) as fixed_tall
+    call GUI.rect_of("ok") as sized
+    claim sized == [8, 8, 100, 50] as a_fixed_size_wins
+
+test "when the children need more room than there is, the ones that grow give it up and the others stay inside":
+    call GUI.reset() as clean
+
+    call GUI.window({"id": "main", "width": 400, "height": 300, "headless": yes,
+            "padding": 0}) as window
+
+    call GUI.column(window, {"id": "col", "expand": yes, "padding": 0, "gap": 0}) as col
+    call GUI.button(col, {"id": "top", "text": "Top", "height": 40}) as top
+
+    call GUI.code(col,
+            {"id": "editor", "accessible_name": "Editor", "rows": 40, "expand": yes}) as editor
+
+    call GUI.button(col, {"id": "panel", "text": "Panel", "height": 60}) as panel
+    call GUI.status(col, {"id": "line", "text": "ready"}) as line
+    call GUI.rect_of("editor") as editor_rect
+    call GUI.rect_of("panel") as panel_rect
+    call GUI.rect_of("line") as line_rect
+    claim editor_rect[3] < 40 * 20 + 8 as the_editor_gave_up_its_forty_rows
+
+    claim (panel_rect[1] + panel_rect[3] <= 300
+            also line_rect[1] + line_rect[3] <= 300
+    ) as the_panel_and_the_status_line_stay_inside_the_window
+
+    claim (editor_rect[1] + editor_rect[3] == panel_rect[1]
+            also panel_rect[1] + panel_rect[3] == line_rect[1]
+    ) as nothing_overlaps_and_nothing_is_left_over
+
+    call GUI.set("editor", "rows", 2) as short
+    call GUI.rect_of("editor") as grown
+
+    claim (grown[3] == 300 - 40 - 60 - line_rect[3]
+            also grown[1] == 40) as with_room_to_spare_it_grows_as_before
+
+    call GUI.set("panel", "height", 400) as tall_panel
+    call GUI.rect_of("editor") as squeezed_out
+    claim squeezed_out[3] == 0 as when_even_that_is_not_enough_it_gives_up_everything_it_has
+    call GUI.rect_of("panel") as stuck
+    claim stuck[3] == 400 as and_the_others_keep_their_own_size_and_overflow
+
+test "two that grow share what they give up in proportion to their size":
+    call GUI.reset() as clean
+
+    call GUI.window({"id": "main", "width": 400, "height": 300, "headless": yes,
+            "padding": 0}) as window
+
+    call GUI.column(window, {"id": "col", "expand": yes, "padding": 0, "gap": 0}) as col
+    call GUI.button(col, {"id": "fixed", "text": "F", "height": 100}) as fixed
+
+    call GUI.listbox(col, {"id": "big", "accessible_name": "Big", "items": [], "height": 300,
+            "expand": yes}) as big
+
+    call GUI.listbox(col, {"id": "small", "accessible_name": "Small", "items": [], "height": 100,
+            "expand": yes}) as small
+
+    call GUI.rect_of("big") as big_rect
+    call GUI.rect_of("small") as small_rect
+    claim big_rect[3] + small_rect[3] == 200 as together_they_take_what_is_left
+
+    claim (big_rect[3] == 150
+            also small_rect[3] == 50
+    ) as each_gave_up_a_share_of_the_shortage_in_proportion_to_its_own_size_three_to_one
+
+    claim small_rect[1] + small_rect[3] == 300 as and_the_last_ends_at_the_bottom_of_the_window
+
+test "a splitter is a bar across the whole of its row or column, and the children of a container are its own when none is hidden":
+    call GUI.reset() as clean
+
+    call GUI.window({"id": "main", "width": 400, "height": 300, "headless": yes,
+            "padding": 0}) as window
+
+    call GUI.row(window, {"id": "r", "expand": yes, "padding": 0, "gap": 0}) as r
+    call GUI.label(r, {"id": "a", "text": "A", "width": 50}) as a
+    call GUI.splitter(r, {"id": "s"}) as s
+    call GUI.label(r, {"id": "b", "text": "B", "width": 50}) as b
+    call GUI.rect_of("s") as bar
+    call GUI.rect_of("r") as row
+    claim bar == [50, 0, 6, row[3]] as in_a_row_it_is_6_wide_and_runs_the_whole_height
+
+    claim (GUILayout.visible_children(GUI.state(), "r") == ["a", "s", "b"]
+            also GUILayout.visible_children(GUI.state(), "r") == GUI.widget("r").children
+    ) as when_nothing_is_hidden_the_children_are_the_containers_own
+
+    call GUI.show("s", no) as hidden
+
+    claim (GUILayout.visible_children(GUI.state(), "r") == ["a", "b"]
+            also GUI.widget("r").children == ["a", "s", "b"]
+    ) as a_hidden_child_is_left_out_and_the_container_keeps_it
+
+    call GUI.rect_of("b") as moved
+    claim moved[0] == 50 as and_takes_no_room
+    call GUI.show("s", yes) as shown
+    claim GUILayout.visible_children(GUI.state(), "r") == ["a", "s", "b"] as and_comes_back
+
+    claim (GUILayout.row_like("row")
+            also GUILayout.row_like("toolbar")
+            also GUILayout.row_like("menu")
+            also lacking GUILayout.row_like("column")
+            also lacking GUILayout.row_like("tabs")
+    ) as row_like_is_the_three_containers_whose_children_are_side_by_side
+
+test "setting what a widget already has changes nothing and lays nothing out again, and setting something else does":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 400, "height": 300, "headless": yes}) as window
+    call GUI.label(window, {"id": "l", "text": "same"}) as label
+
+    call GUI.listbox(window,
+            {"id": "list", "accessible_name": "List", "items": ["a", "b", "c"], "rows": 3}) as list
+
+    call GUI.frame(window) as drawn
+    claim lacking GUI.state().relayout as a_picture_has_just_been_made
+    call GUI.set("l", "text", "same") as unchanged
+    claim lacking GUI.state().relayout as setting_the_same_text_does_not_lay_out_again
+    call GUI.set("list", "items", ["a", "b", "c"]) as same_items
+    claim lacking GUI.state().relayout as nor_does_setting_the_same_items
+    call GUI.set("l", "text", "different") as changed
+
+    claim (GUI.state().relayout
+            also GUI.get("l", "text") == "different") as but_setting_a_different_one_does
+
+    call GUI.frame(window) as drawn_again
+    call GUI.set("list", "items", ["a", "b"]) as fewer
+
+    claim (GUI.state().relayout
+            also GUI.get("list", "items") == ["a", "b"]) as and_so_does_a_list_that_is_not_the_same
+
+    call GUI.frame(window) as drawn_third
+    call GUI.set("l", "color", "red") as new_key
+    claim GUI.state().relayout as a_property_the_widget_did_not_have_is_set
+
+test "the chosen tab fills everything under the strip, so what is in it expands into the pane when the pane is made taller":
+    call GUI.reset() as clean
+
+    call GUI.window({"id": "main", "width": 400, "height": 400, "headless": yes,
+            "padding": 0}) as window
+
+    call GUI.column(window, {"id": "col", "expand": yes, "padding": 0, "gap": 0}) as col
+    call GUI.label(col, {"id": "above", "text": "above", "expand": yes}) as above
+    call GUI.tabs(col, {"id": "panes", "height": 150}) as panes
+    call GUI.tab(panes, {"id": "first", "text": "First"}) as first
+
+    call GUI.listbox(first, {"id": "lines", "accessible_name": "Lines", "items": ["a"], "rows": 2,
+            "expand": yes}) as lines
+
+    call GUI.tab(panes, {"id": "second", "text": "Second"}) as second
+    call GUI.label(second, {"id": "other", "text": "other"}) as other
+    call GUI.rect_of("panes") as pane
+    call GUI.rect_of("first") as tab
+    call GUI.rect_of("lines") as list
+
+    claim (tab[0] == pane[0]
+            also tab[2] == pane[2]
+            also tab[1] == pane[1] + 5 * 4 + 12
+            also tab[1] + tab[3] == pane[1] + pane[3]
+    ) as the_chosen_tab_is_the_whole_pane_under_the_strip_and_not_just_as_large_as_its_contents
+
+    claim (list[3] > 5 * 4 * 2 + 8
+            also list[1] + list[3] <= pane[1] + pane[3]
+    ) as and_the_list_in_it_that_expands_takes_the_rest_of_it
+
+    call GUI.set("panes", "height", 300) as taller
+    call GUI.rect_of("panes") as taller_pane
+    call GUI.rect_of("lines") as taller_list
+
+    claim (taller_pane[3] == 300
+            also taller_list[3] == list[3] + 150
+    ) as made_150_taller_the_pane_gives_all_of_it_to_the_list
+
+    call GUI.set("panes", "selection", 1) as other_tab
+    call GUI.rect_of("second") as second_tab
+
+    claim (second_tab[1] == taller_pane[1] + 5 * 4 + 12
+            also second_tab[3] == taller_pane[3] - 5 * 4 - 12
+    ) as the_other_tab_is_the_whole_pane_too_when_it_is_the_one_chosen
+
+    call GUI.rect_of("other") as label_rect
+
+    claim (label_rect[1] == second_tab[1] + 8
+            also label_rect[3] <= 5 * 4 + 4
+    ) as and_what_does_not_expand_keeps_its_own_size_at_the_top_of_the_tab_inside_its_padding
+
+test "layout of containers":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 400, "height": 300, "headless": yes}) as window
+    call GUI.column(window, {"id": "col", "expand": yes}) as col
+    call GUI.row(col, {"id": "line"}) as line
+    call GUI.button(line, {"id": "a", "text": "A"}) as a
+    call GUI.spacer(line, {"id": "gap"}) as gap
+    call GUI.button(line, {"id": "b", "text": "B"}) as b
+    call GUI.label(col, {"id": "last", "text": "end"}) as last_label
+    call GUI.rect_of("a") as ra
+    call GUI.rect_of("b") as rb
+    call GUI.rect_of("gap") as rgap
+    call GUI.rect_of("line") as rline
+
+    claim (ra[0] < rgap[0]
+            also rgap[0] + rgap[2] <= rb[0] + 0
+            also rb[0] > ra[0] + ra[2]) as row_children_go_left_to_right
+
+    claim (rb[0] + rb[2] == rline[0] + rline[2] - 4
+    ) as the_spacer_pushes_the_last_button_to_the_right_edge_of_the_padded_row
+
+    claim ra[1] == rb[1] also ra[3] == rb[3] as row_children_share_a_line
+    call GUI.rect_of("last") as rlast
+    claim rlast[1] > rline[1] + rline[3] - 1 as the_next_row_is_below
+
+    walk child through ["line", "last"]:
+        call GUI.rect_of(child) as inside
+        call GUI.rect_of("col") as container
+
+        claim (inside[0] >= container[0]
+                also inside[1] >= container[1]
+                also inside[0] + inside[2] <= container[0] + container[2]
+                also inside[1] + inside[3] <= container[1] + container[3]
+        ) as children_are_inside_their_container
+
+    call GUI.group(window, {"id": "box", "text": "Box"}) as box
+    call GUI.label(box, {"id": "in_box", "text": "x"}) as in_box
+    call GUI.rect_of("box") as rbox
+    call GUI.rect_of("in_box") as rin
+    claim rin[1] >= rbox[1] + 20 as a_group_leaves_room_for_its_title
+    call GUI.tabs(window, {"id": "pages", "selection": 1}) as pages
+    call GUI.tab(pages, {"id": "p0", "text": "Zero"}) as p0
+    call GUI.tab(pages, {"id": "p1", "text": "One"}) as p1
+    call GUI.label(p0, {"id": "in0", "text": "zero"}) as in0
+    call GUI.label(p1, {"id": "in1", "text": "one"}) as in1
+    call GUI.rect_of("in0") as hidden_tab
+    call GUI.rect_of("in1") as shown_tab
+    claim hidden_tab == absent also shown_tab != absent as only_the_selected_tab_is_laid_out
+    call GUI.set("pages", "selection", 0) as flipped
+    call GUI.rect_of("in0") as now_shown
+    call GUI.rect_of("in1") as now_hidden
+    claim now_shown != absent also now_hidden == absent as and_changing_the_selection_swaps_them
+    call GUI.menu(window, {"id": "bar"}) as bar
+    call GUI.menu_item(bar, {"id": "file", "text": "File"}) as file
+    call GUI.rect_of("bar") as rbar
+
+    claim (rbar[0] == 0
+            also rbar[1] == 0
+            also rbar[2] == 400) as a_menu_bar_spans_the_top_of_the_window
+
+test "layout: expanding and aligned captions":
+    call GUI.reset() as clean
+    call GUI.window({"id": "main", "width": 400, "height": 300, "headless": yes}) as window
+    call GUI.column(window, {"id": "col", "gap": 0, "padding": 0, "expand": yes}) as col
+    call GUI.button(col, {"id": "fixed", "text": "x", "fill": "none"}) as fixed
+    call GUI.listbox(col, {"id": "one", "expand": yes, "rows": 2, "items": ["a"]}) as one
+    call GUI.listbox(col, {"id": "two", "expand": yes, "rows": 2, "items": ["a"]}) as two
+    call GUI.rect_of("one") as r1
+    call GUI.rect_of("two") as r2
+    claim r1[3] > 60 also r2[3] > 60 as expanders_take_the_leftover_space
+    claim magnitude(r1[3] - r2[3]) <= 1 as and_share_it_equally
+    call GUI.rect_of("col") as rcol
+    claim r2[1] + r2[3] == rcol[1] + rcol[3] as down_to_the_end_of_the_column
+    call GUI.reset() as again
+    call GUI.window({"id": "main", "width": 500, "height": 300, "headless": yes}) as other
+    call GUI.input(other, {"id": "short", "label": "ID", "value": "x"}) as short
+    call GUI.input(other, {"id": "long", "label": "Description", "value": "y"}) as long
+    call GUI.rect_of("short") as s
+    call GUI.rect_of("long") as l
+    claim s[2] == l[2] also s[0] == l[0] as fields_in_a_column_are_the_same_width

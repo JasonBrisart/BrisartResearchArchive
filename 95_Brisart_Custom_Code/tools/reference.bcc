@@ -1,0 +1,427 @@
+## Purpose:
+##     `bcc help` and `bcc reference`: BCC explains itself, written in BCC. `bcc
+##     help` lists the commands; `bcc help TOPIC` explains one statement,
+##     command, or value type; `bcc reference` prints the whole language
+##     reference in BCC's document format (.bccdoc). The parts that can drift
+##     (the helper names, the domain forms, the intrinsics, the version) are
+##     read from the compiler's own tables at run time, so the reference cannot
+##     disagree with the compiler.
+##
+## Communication / relationships:
+##     cli.bcc calls Reference.help and Reference.reference. Reads
+##     Vocabulary.helpers (compiler/vocabulary.bcc), Intrinsics.table
+##     (compiler/intrinsics.bcc), and Version.current (version.bcc). The
+##     statement and command texts below are the one place they are written
+##     down.
+##
+## Settings / parameters:
+##     Topics are the statement names (show, define, walk, pick, all or nothing,
+##     window, place, ...), the command names (build, test, run, verify, reseal,
+##     check, types, audit, lint, explain, why, trace, studio, reproducible,
+##     fmt, hash, evidence, package, help, reference, version), the value types
+##     (Whole, Exact, Phrase, Truth, Series, Card, absent), the libraries
+##     (Clock, Files, Command, Paths, Bccdoc, Log, Strings, Sets, Lists, Maths,
+##     Stats, Random, BigInt, Json, Regex, Encryption, GUI), and the guides,
+##     which explain a tool or a way of writing and not a statement of the
+##     language (operator-words, studio-keys, words). A topic prints its syntax
+##     and what it does. The commands include rings, which shows the protection
+##     rings of compiler/rings.bcc.
+##
+## Edge cases:
+##     An unknown topic prints a message and exits 1 with the list of topics.
+##     Topic names are case sensitive. A plain name after by or ordered by or
+##     sorted by, in a help summary as in the language, is the name of a field.
+##
+## Known limitations:
+##     Written in English only; examples are short and live in the topic text,
+##     not in separate files.
+##
+## Examples:
+##     bcc.exe help transaction
+##     bcc.exe reference > REFERENCE.bccdoc
+
+raw mode
+needs "../compiler/intrinsics.bcc"
+needs "../compiler/vocabulary.bcc"
+needs "../version.bcc"
+
+library Reference:
+    job commands():
+        give [
+            {"name": "build", "syntax": "bcc [build] SOURCE.bcc OUTPUT.exe [RUNTIME_FOLDER]",
+            "summary": "compile a program and every module it uses into a Windows executable"},
+            {"name": "buildall", "syntax": "bcc buildall [FOLDER [OUTPUT_FOLDER]]",
+            "summary": "compile everything under a folder (default: the current one): every program (a file whose first job is start) and every file with test blocks, each in a process of its own, into OUTPUT_FOLDER (default FOLDER/build/all) at the same paths; prints what was built, what failed, and the files no program or test uses; exit 1 if a build failed"},
+            {"name": "test", "syntax": "bcc test SOURCE.bcc OUTPUT.exe [RUNTIME_FOLDER]",
+            "summary": "compile the file's test blocks into an executable that runs them and prints PASS or FAIL for each"},
+            {"name": "run", "syntax": "bcc run SOURCE.bcc [ARGUMENT]...",
+            "summary": "build the program to a file of its own in build/, run it with the arguments from the current folder, delete the file, and return the program's exit code; `bcc SOURCE.bcc` with no output file does the same, and it works from any folder (the runtime is BCC_RUNTIME, else the one beside bcc.exe)"},
+            {"name": "verify", "syntax": "bcc verify [RUNTIME_FOLDER]",
+            "summary": "rebuild the compiler twice, run every test file and parity program, check that the rings hold, write and check BCC's evidence, check BCC Studio, and print VERIFY OK or VERIFY FAILED"},
+            {"name": "reseal", "syntax": "bcc reseal [RUNTIME_FOLDER]",
+            "summary": "from the BCC folder, build this tree's compiler twice (stage 2 with the running compiler, stage 3 with stage 2), require identical bytes, put stage 2 in place of seed\\bcc.exe (the seed it replaces is kept as build\\previous-seed.exe), and write seed\\bcc.exe.seal (bcc verify is the next step)"},
+            {"name": "check", "syntax": "bcc check SOURCE.bcc [RUNTIME_FOLDER]",
+            "summary": "report the first compile error without building anything"},
+            {"name": "types", "syntax": "bcc types SOURCE.bcc [RUNTIME_FOLDER]",
+            "summary": "show the type the compiler chose for every parameter, variable, and result"},
+            {"name": "audit", "syntax": "bcc audit SOURCE.bcc [RUNTIME_FOLDER]",
+            "summary": "show what each operation may touch: effects, calls, and the authorities the program needs, then ASKS (the asks line that says exactly that) and IMPACT rows that say in plain words what the program runs, adds, removes, reads, changes, and shows, and whether it needs the internet"},
+            {"name": "scan", "syntax": "bcc scan SOURCE.bcc [RUNTIME_FOLDER]",
+            "summary": "what a program can do, before it is built or run: its ring, what it says it needs (asks), what it reaches, the paths it changes (those written in it, which are checked against BCC's own code, and how many are made when it runs), what it does in plain words, and a level of risk with the reasons: low, medium, or high (it starts programs, deletes files, or names a path in BCC's own code); exit 1 for high, 0 otherwise"},
+            {"name": "rings",
+            "syntax": "bcc rings [SOURCE.bcc [RUNTIME_FOLDER] | verify | between A B]",
+            "summary": "show the ten protection rings, where each lives, the sectors (the kinds of reach, each with the outermost ring that may use it: storage, environment, clipboard, processes), and what each ring may know (a ring may know the data of the sectors it may use and of no other, so a higher ring never knows more than a lower one); with a program, the ring of every module and the rule that put it there, the ring of every job, and each gate it goes through to reach a lower ring with what makes it a gate; verify prints the fingerprint of the ring tables and the folder whose files are BCC's own, and runs the check every compile asks first (the tables keep their own rules, no gate is wider than the sector it reaches, every authority is in a sector or open to every ring); between A B puts two rings side by side: what each may know, what both may, what only one may and so never passes to the other, and what a call from each to the other is"},
+            {"name": "warden", "syntax": "bcc warden SOURCE.bcc [RUNTIME_FOLDER]",
+            "summary": "what the warden saw of a program. The warden watches every program BCC compiles, as part of the compile and not as a separate step: no compile starts with tables that break their own rules, a program with no ring for a module is refused, a call to a lower ring is refused unless it goes through a gate, a job that reaches a sector closed to its ring is refused, and so is a call that would carry what the receiving ring may not know, and each refusal is said at the file and line it is in, `PATH: line N: MESSAGE`, which BCC Studio marks on the row; this command prints each module with its ring and its rows of code, how many jobs and places that can bring something in were looked at, what the whole program reads and how far no call may go (FLOOR), each place that reaches a sector at its file and line, and every call between two rings at its line with what each side may know and what passes"},
+            {"name": "lint", "syntax": "bcc lint SOURCE.bcc [RUNTIME_FOLDER]",
+            "summary": "report unused variables, unreachable statements, uncalled operations, and variables named like helpers"},
+            {"name": "explain", "syntax": "bcc explain SOURCE.bcc [OPERATION] [RUNTIME_FOLDER]",
+            "summary": "describe an operation (or every one): its shape, callers, calls, authorities and the line that brings in each, the named failures that can leave it, and its variables"},
+            {"name": "why", "syntax": "bcc why SOURCE.bcc AUTHORITY [RUNTIME_FOLDER]",
+            "summary": "show every call route from the entry operation to a line that makes the program need AUTHORITY (for example storage.write); exit 1 when nothing does"},
+            {"name": "trace", "syntax": "bcc trace SOURCE.bcc [ARGUMENT]...",
+            "summary": "like run, with a TRACE OPERATION:LINE line on standard error before every statement of the program's own code"},
+            {"name": "studio", "syntax": "bcc studio [--detach] [FILE.bcc]",
+            "summary": "open BCC Studio, a window written in BCC to write, check, run, build (one file or all), and test programs (bcc help studio-keys); --detach opens no console window; bcc with no arguments opens Studio"},
+            {"name": "reproducible", "syntax": "bcc reproducible SOURCE.bcc [RUNTIME_FOLDER]",
+            "summary": "build the program twice in fresh processes, print each build's SHA-256, and exit 1 unless the bytes are identical"},
+            {"name": "record", "syntax": "bcc record PROGRAM.bcc | FOLDER [RUNTIME_FOLDER]",
+            "summary": "build and run a program and keep what it prints as its .expected file, which bcc verify compares every run with; for a folder, every program that has no .expected yet. It never replaces an .expected file, and what it keeps is what this compiler prints now: a baseline, not proof that the output is right"},
+            {"name": "fmt", "syntax": "bcc fmt [--check] FILE.bcc | FILE.bccdoc",
+            "summary": "put a file in canonical layout: line endings, trailing spaces, blank lines set by rule alone (one after the header, one round every job, block, and statement of more than one row, one above a note that begins a paragraph, and no other), the final newline, comments filled as paragraphs to 80 columns (a comment row that begins with a dash is an item of a list and keeps its own row) and bracketed lines of code broken after a comma so that no line of code is longer than 100 columns where that is possible (it says how many it could not shorten). A file in the rail layout is laid out in the rail layout, and written only when the compiler reads the result as the same rows. For a .bccdoc document it wraps each row at 80 columns, continues it on the lines under it indented four spaces, and puts exactly one blank line between every two blocks (a list of one-line items, a command, or a table stays together as one block, and an item of more than one line is set apart); it refuses a .bccdoc that is not a document, and a file inside a reserved folder (a name that begins .bcc-)"},
+            {"name": "layout", "syntax": "bcc layout rails|plain SOURCE.bcc OUTPUT.bcc",
+            "summary": "write a file in the other of the two layouts of a BCC source: the plain layout is indented by four spaces for each level of block, the rail layout writes a rail mark (a bar and a space) for each level at the start of the line, and the compiler reads either; nothing is written until the compiler reads both texts and finds that every row has the same line, level, and text, and a file is never written over; exit 0 written, 1 refused, 2 cannot read or write"},
+            {"name": "hash", "syntax": "bcc hash FILE...",
+            "summary": "print the SHA-256 of each file"},
+            {"name": "seal", "syntax": "bcc seal FILE",
+            "summary": "write FILE.seal, the one line `NAME sealed DIGEST` that records what FILE was; the seed's seal is seed\\bcc.exe.seal"},
+            {"name": "evidence", "syntax": "bcc evidence [OUTPUT] | verify [EVIDENCE]",
+            "summary": "write what the BCC folder holds (the SHA-256 and size of every file, the version, the time, the compiler, the seed, the machine, and a closing seal; default build/EVIDENCE.bccdoc), or check an evidence file against the BCC folder as it is now and list every file modified, added, or removed"},
+            {"name": "ledger",
+            "syntax": "bcc ledger [show [COUNT] | summary | tree | find WORD | alerts | anchor FILE | check-anchor FILE]",
+            "summary": "BCC keeps a ledger of everything it does and of everything it starts: every file it reads, writes, replaces, or deletes, every folder it makes or lists, every program it starts and the code it ended with, every variable it sets, every failure that ended a run, and what the warden decided about each program (accepted, or refused and why), one line each, in .bcc-ledger- and the version, in the BCC folder (BCC_LEDGER names another), where no version reads the ledger of another, a file for each process, each line chained to the one before it by a SHA-256; a program started by a bcc command is in the same ledger, and a process that cannot write its ledger does not run; bcc ledger checks every line and every file and says where a line was changed, taken out, or put in (LEDGER OK, or LEDGER BROKEN and each PROBLEM; exit 1), and show prints the last COUNT lines (40) with their time and the process that wrote them, and summary says what BCC ran, made, and removed, each once: the programs it started, the files and folders it made or changed, what it deleted, what the warden accepted and refused, the programs that reached something and did not say so, and whether any line of a network was ever written, how many processes began, who ran them and on which machine, over what time, how they ended, and what failed; tree shows every process under the process that started it (the first line of each file says which, and who ran it, and where); find prints every line about a word, such as a file name or a program, in time order and exits 1 when there is none; alerts checks the chain and says what is to be looked at, high (a chain that does not follow itself, a runtime that was not the one sealed), medium (a program refused, one that reached something without saying so, a failure that ended a process), and info, and exits 1 for a high one; anchor FILE writes a sealed record of every file of the ledger, how many lines it has and the hash of the last, once and never over a file, and check-anchor FILE finds a file that was cut short or removed since, which the chain of a file cannot show of its own end; a process that cannot write its ledger waits about six seconds for a file another program holds, and when it still cannot it ends and says why; nothing in BCC changes or removes a line"},
+            {"name": "built", "syntax": "bcc built FILE",
+            "summary": "whether the ledger holds the line `built` of an executable, found by its SHA-256 as it is on the disk now: BCC records every executable it writes (its SHA-256, size, source, ring, and what it asked for and reaches) and starts only what it just built; exit 0 recorded, 1 not recorded, 3 the ledger records this path with another SHA-256 (it is not what was built), 2 it cannot be read"},
+            {"name": "doc", "syntax": "bcc doc SOURCE.bcc [OUTPUT.bccdoc]",
+            "summary": "a source file as a document of the document format: its header's sections, what it needs, each library with every job's signature and the comment under it, and its tests; printed, or written to OUTPUT, where bcc fmt keeps it in the one layout and Studio shows it"},
+            {"name": "package", "syntax": "bcc package build|verify|lock|install ...",
+            "summary": "build, check, lock, and install offline packages (bcc help package)"},
+            {"name": "help", "syntax": "bcc help [TOPIC]",
+            "summary": "list the commands, or explain a statement, command, or type"},
+            {"name": "reference", "syntax": "bcc reference",
+            "summary": "print the language reference in BCC document format"},
+            {"name": "version", "syntax": "bcc version", "summary": "print the BCC version"}
+        ]
+
+    job statements():
+        give [
+            {"name": "show", "syntax": "show VALUE",
+            "summary": "write VALUE and a line break to standard output; a Truth prints as yes or no, an Exact keeps its scale, and Series and Cards print as [1,2,3] and {\"name\":\"Ada\"} with Phrases quoted and absent written absent"},
+            {"name": "assignment",
+            "syntax": "NAME = VALUE   NAME += VALUE   NAME -= VALUE   NAME *= VALUE",
+            "summary": "give a variable a value; a variable may hold different types over time"},
+            {"name": "define", "syntax": "define NAME = VALUE   redefine NAME = VALUE",
+            "summary": "define makes a new name (an error if it exists, or inside a loop); redefine changes an existing one"},
+            {"name": "give", "syntax": "give VALUE   give success",
+            "summary": "end the operation with a value; in the entry operation the value is the program's RESULT line and give success reports RESULT success"},
+            {"name": "call", "syntax": "call Library.job(ARGUMENTS) [as NAME]",
+            "summary": "run a job as a statement, optionally keeping its result; jobs with effects (files, windows) must be called this way"},
+            {"name": "provided",
+            "syntax": "provided CONDITION:  /  otherwise provided CONDITION:  /  otherwise:",
+            "summary": "run a block when the condition holds; nonzero numbers, yes, and non-empty Phrase, Series, and Cards hold. Inside an expression, provided CONDITION gives VALUE otherwise OTHER chooses between two values"},
+            {"name": "barring",
+            "syntax": "barring CONDITION:  /  otherwise barring CONDITION:",
+            "summary": "run a block when the whole condition does not hold; barring CONDITION: is provided lacking (CONDITION): and takes an otherwise block the same way"},
+            {"name": "guard",
+            "syntax": "give VALUE provided CONDITION   leave provided CONDITION   skip provided CONDITION   fail NAME provided CONDITION",
+            "summary": "end a statement with provided CONDITION to do it only when the condition holds: give 0 provided done is provided done: and, one level in, give 0. For give, leave, skip, fail, show, add, remove, discard, deposit, duplicate, and relocate; a value written provided A gives B otherwise C is not a guard"},
+            {"name": "increase", "syntax": "increase NAME [AMOUNT]   decrease NAME [AMOUNT]",
+            "summary": "add to a variable, or take from it: 1 when no AMOUNT is given; increase count is count += 1 and decrease left 5 is left -= 5. NAME is one variable. Either may end with a guard: increase score 5 provided hit"},
+            {"name": "pick", "syntax": "pick VALUE:  one of A, B:  ...  otherwise:",
+            "summary": "compare VALUE with each one of branch in order (several values mean any of them) and run the first block that matches"},
+            {"name": "during", "syntax": "during CONDITION:",
+            "summary": "repeat a block while the condition holds; a loop that runs more than 100000 times in one pass is an error"},
+            {"name": "walk",
+            "syntax": "walk NAME through VALUE:   walk KEY, NAME through VALUE:   walk NAME from FIRST to LAST:   walk NAME from FIRST down to LAST:   (any of them may end with where CONDITION:)",
+            "summary": "walk a Series, the characters of Phrase, or the keys of a Card; with two names also get the index (or the key and its value). from FIRST to LAST walks FIRST, LAST, and every whole number between (walk i from 1 to 3: is 1, 2, 3), and from FIRST down to LAST walks them from the larger to the smaller; both are walk NAME through counting(...), so a walk over more than 10000000 numbers is refused. Ending a walk with where CONDITION: runs its block only for the values for which the condition holds (walk n through ns where n > 1: is the walk with provided n > 1: as the first row of its block, and skip works in it as it does there)"},
+            {"name": "awaiting", "syntax": "awaiting CONDITION:",
+            "summary": "run a block over and over until the whole condition holds; awaiting CONDITION: is during lacking (CONDITION): (the condition is looked at before each round, so a block whose condition already holds does not run)"},
+            {"name": "exchange", "syntax": "exchange NAME against OTHER",
+            "summary": "put two variables in each other's place: exchange low against high; both are variables (not xs[0] or a field) of the same kind, and not the same one twice. It is three assignments through a name the compiler makes for the moment"},
+            {"name": "rounds", "syntax": "rounds COUNT:",
+            "summary": "run a block COUNT times (a non-negative Whole)"},
+            {"name": "leave", "syntax": "leave   skip",
+            "summary": "inside a loop: leave leaves the loop, skip goes to its next pass"},
+            {"name": "add", "syntax": "add VALUE to NAME   remove VALUE from NAME",
+            "summary": "append to a Series in place, or remove the first equal item; every name for the same Series sees the change"},
+            {"name": "attempt", "syntax": "attempt:  ...  on failure [as NAME]:  ...",
+            "summary": "run a block; if a named failure is raised inside it, run the on failure block (NAME holds the failure's name); runtime errors are not recoverable"},
+            {"name": "fail",
+            "syntax": "fail NAME   require CONDITION otherwise NAME   expect CONDITION otherwise NAME",
+            "summary": "raise a named failure; require raises it when the condition is false, expect also reports EXPECT PASS when it holds"},
+            {"name": "claim", "syntax": "claim CONDITION as LABEL",
+            "summary": "record CHECK PASS or CHECK FAIL on standard error and go on; in a test block a failed claim fails the test"},
+            {"name": "all or nothing", "syntax": "all or nothing:",
+            "summary": "make the block's storage changes whole or not at all: a failure or runtime error undoes every deposit, discard, duplicate, relocate, and new folder; give, leave, and skip may not leave it"},
+            {"name": "together", "syntax": "together:",
+            "summary": "a block of call statements, run in order"},
+            {"name": "ask", "syntax": "ask PROMPT as NAME",
+            "summary": "print PROMPT and a space, then read one line of standard input into NAME; end of input is an error"},
+            {"name": "lookup", "syntax": "lookup LIST by KEY [as NAME]",
+            "summary": "build a Card from each item's KEY field (as Phrase) to the item; a missing or repeated key is an error"},
+            {"name": "filter", "syntax": "filter LIST where CONDITION as NAME",
+            "summary": "the items of LIST for which CONDITION holds, with `item` standing for the current one"},
+            {"name": "collect", "syntax": "collect ITEM from LIST [where CONDITION] as NAME",
+            "summary": "build a Series from another: ITEM is worked out for every element of LIST (for those where CONDITION holds, when given), with `item` standing for the current one; filter LIST where CONDITION as NAME is collect item from LIST where CONDITION as NAME"},
+            {"name": "unpack", "syntax": "unpack LIST into a, b, c",
+            "summary": "give each name the item of LIST at its position; the failure DealWrongLength unless LIST has exactly as many items as there are names"},
+            {"name": "retrieve", "syntax": "retrieve PATH as NAME",
+            "summary": "read a file: a path that ends in .bccv is BCC value text and becomes the value it holds (a failure if it is not value text); any other file is a Phrase"},
+            {"name": "deposit", "syntax": "deposit VALUE to PATH",
+            "summary": "write a Phrase unchanged, or any other value as BCC value text (its path must end in .bccv), replacing the file in one step"},
+            {"name": "storage",
+            "syntax": "folder PATH   discard PATH   duplicate A to B   relocate A to B",
+            "summary": "folder and file changes; paths are relative to the current folder, with no .. and no drive"},
+            {"name": "window", "syntax": "window SPECIFICATION as NAME",
+            "summary": "open a window (a Card such as {\"id\": \"main\", \"title\": \"Hello\"}) and name it; written as GUI.window, so everything about it is in the GUI library (bcc help GUI)"},
+            {"name": "place", "syntax": "place CONTROL SPECIFICATION inside PARENT as NAME",
+            "summary": "put a control (column, row, group, tabs, tab, label, button, input, password, textarea, checkbox, radio, select, listbox, table, slider, progress, separator, splitter, spacer, status, toolbar, tree, canvas, code, menu, menu_item) in a window or container"},
+            {"name": "adjust", "syntax": "adjust WIDGET PROPERTY to VALUE",
+            "summary": "set a property of a widget (text, value, items, rows, selection, enabled, visible, title, minimum, maximum, width, height, accessible_name)"},
+            {"name": "react", "syntax": "react WIDGET EVENT run Library.job",
+            "summary": "name the operation that handles an event (click, change, submit, select, open, close, focus, blur, key, timer); GUI.run then returns events that carry it"},
+            {"name": "note", "syntax": "note VALUE",
+            "summary": "write EVENT and the value to standard error"},
+            {"name": "record-type", "syntax": "record Name:  field: Type",
+            "summary": "declare a record type that can be used as a parameter type (the command that keeps a program's output is `bcc help record`)"},
+            {"name": "test-block", "syntax": "test \"name\":",
+            "summary": "a block of claims that `bcc test` runs (the command is `bcc help test`); ignored by a normal build"},
+            {"name": "example",
+            "syntax": "example CALL gives VALUE   example CALL fails NAME   (the first rows of a job)",
+            "summary": "an example of what the job does, written beside the job: `bcc test` checks that CALL gives VALUE, or that it stops with the failure NAME (the name fail, require, or expect raises), and a normal build ignores it. Write CALL as any other job would: example Shop.total([1, 2]) gives 3, example Shop.take([]) fails EmptyShelf"},
+            {"name": "job", "syntax": "job name(a, b: Type, ...):   library Name:  job name(...):",
+            "summary": "define operations; the first one is the program's entry. A parameter needs no type (it then holds any value). Types: Whole, Exact, Truth, Phrase, Card, Mixed, Series, Series<T>, and declared record names"},
+            {"name": "needs", "syntax": "needs \"relative/path.bcc\"",
+            "summary": "include another file this file needs; it is read once however many files need it"},
+            {"name": "asks", "syntax": "asks storage.read, console.write   or   asks nothing",
+            "summary": "say what the program needs to run, after its needs lines; the compiler then refuses it if it reaches any authority it did not ask for, or asks for one it never reaches (bcc audit lists the authorities)"},
+            {"name": "raw mode", "syntax": "raw mode   (first line)",
+            "summary": "unlock the low-level operations the runtime is written with; ordinary programs do not need it"}
+        ]
+
+    job types_topics():
+        give [
+            {"name": "Whole", "syntax": "42  -7  9223372036854775807  1_000_000",
+            "summary": "64-bit whole numbers; overflow is an error. A _ between two digits is only a separator for the eye (1_000_000 is 1000000, and 1_000.5 is 1000.5); one anywhere else is refused. quotient(a, b) divides and truncates toward zero; % takes the sign of the divisor"},
+            {"name": "Exact", "syntax": "0.1  2.50  100.00",
+            "summary": "exact base-10 numbers with about 18 significant digits; 0.1 + 0.2 is exactly 0.3; / on Wholes gives a Whole when exact and an Exact otherwise; rounding is half to even; a result that does not fit is an error"},
+            {"name": "Phrase", "syntax": "\"text\"",
+            "summary": "UTF-8 text; length and indexing count characters; + joins, and writes a Whole, an Exact, or yes or no beside text (\"Saved \" + count + \" files\"), * repeats; literals are ASCII with the escapes \\n \\r \\t \\\" \\\\"},
+            {"name": "Truth", "syntax": "yes  no   0 <= x < 10",
+            "summary": "also, alternatively, and lacking combine them; comparisons give them, among and outside ask whether a value is in a Series, Card, or Phrase. A chain of < and <= (or of > and >=) such as 0 <= x < 10 is 0 <= x also x < 10: every link goes the same way, and each middle part is read twice, so it is a name or a number (put anything else in a name first). == and != do not chain"},
+            {"name": "Series", "syntax": "[1, 2, 3]  xs[0]  xs[-1]",
+            "summary": "ordered values; negative indexes count from the end; + joins two Series; tack changes one in place"},
+            {"name": "Card", "syntax": "{\"name\": \"Ada\"}  r.name  r[\"name\"]",
+            "summary": "values by Phrase key, in insertion order; a missing key is an error"},
+            {"name": "absent", "syntax": "absent",
+            "summary": "no value; it equals only itself, and an operation that can end without give gives absent"}
+        ]
+
+    job libraries():
+        # the libraries: what each is for, the jobs it offers, and how the host
+        # (not the program) controls it
+        give [
+            {"name": "Clock",
+            "syntax": "Clock.now parse seconds from_seconds add_seconds difference_seconds before after date year month day weekday format",
+            "summary": "timestamps as Phrase in one form (2026-11-27T18:05:09Z, UTC, whole seconds); only now reads the machine (reach Clock.now() as stamp); invalid input is the failure InvalidTimestamp"},
+            {"name": "Files", "syntax": "Files.exists is_folder list size lease release holds",
+            "summary": "ask about files before touching them (reach Files.exists(\"a.txt\") as present); lease(folder, wait_ms) gives this program a folder until release or exit, so programs sharing it take turns (StorageLeaseBusy when another holds it past wait_ms, StorageLeaseHeld when this one already does)"},
+            {"name": "Command", "syntax": "Command.arguments environment",
+            "summary": "the arguments a program was started with and the environment variables it can see"},
+            {"name": "Encryption",
+            "syntax": "Encryption.encrypt encrypt_with decrypt hash hmac derive_key seal open random_hex hex_encode hex_decode secrets_equal",
+            "summary": "SHA-256, HMAC, PBKDF2, ChaCha20-Poly1305 and random numbers, written in BCC; encrypt(text, passphrase) gives a token only the passphrase opens and that fails if one character changes (EncryptionAuthenticationFailed); encrypt_with(text, passphrase, iterations) chooses the key-derivation cost, 1000 to 5000000, where encrypt uses 100000; never reuse a nonce"},
+            {"name": "Paths",
+            "syntax": "Paths.normalize join join_all name parent extension stem with_extension is_absolute parts",
+            "summary": "file paths as Phrase: tidy, join, and take them apart (Paths.extension(\"a/b.tar.gz\") is \".gz\"); never touches a file"},
+            {"name": "Bccdoc",
+            "syntax": "Bccdoc.rows problems canonical layout_row fill_row tokens together grouped literal words width step examples",
+            "summary": "BCC's document format for any program: read a document's rows, find what is wrong with one and on which line, and write one in the layout every tool of BCC reads (80 columns, one blank line between blocks); a program that writes a report or a record for a person writes it with Bccdoc.canonical, and bcc fmt and Studio then read it as they read BCC's own"},
+            {"name": "Log", "syntax": "Log.write lines levels",
+            "summary": "a plain log file: reach Log.write(path, level, message) adds a timestamped line (levels debug, info, warn, error); reach Log.lines(path) reads the lines back"},
+            {"name": "Strings",
+            "syntax": "Strings.pad_zeros initial_capital flip_case backwards chars code from_code is_digits is_letters is_letters_or_digits is_blank is_capitals is_lowercase is_name cut_first cut_last find find_last trim_chars trim_chars_start trim_chars_end minus_start minus_end split_limit split_limit_end exchange_characters delete_characters tabs_to_spaces with_commas distance closest words_of count_of center wrap_at begins_with_any finishes_with_any fixed",
+            "summary": "words, counting, centering, wrapping to a width, begins and ends with any of several, and a number with fixed places (Strings.fixed(2.675, 2) is \"2.68\"), besides: text operations the helpers lack: zero padding, case, kinds of character, partition, finding from a position or from the right, stripping a set of characters, limited splits, translating, tabs, character numbers, thousands separators, the edit distance between two Phrases and the nearest of a list for a did-you-mean message (StringsEmptySeparator, StringsBadIndex, StringsBadTable, StringsBadCharacter, StringsBadCode)"},
+            {"name": "Sets",
+            "syntax": "Sets.members union intersection difference symmetric_difference is_subset is_superset is_disjoint same_members with_member without_member",
+            "summary": "sets of values as plain Series that keep the order of first appearance: reach Sets.union(a, b), intersection, difference, symmetric_difference, the questions is_subset, is_superset, is_disjoint, same_members, and with_member and without_member; what Python's set does, pure and with no second kind of value"},
+            {"name": "Lists",
+            "syntax": "Lists.chunks windows rotated transposed flattened runs most_common cartesian permutations combinations running_total differences interleave stepped index_of_greatest index_of_least sorted_place with_sorted is_sorted repeated filled",
+            "summary": "what itertools, bisect, collections.Counter, and a[start:stop:step] do for a Series, pure: chunks, windows, rotated, transposed, flattened, runs, most_common, cartesian, permutations, combinations, running_total, differences, interleave, stepped (a slice with a step), index_of_greatest and index_of_least, sorted_place and with_sorted (bisect), is_sorted, repeated, and filled"},
+            {"name": "Maths",
+            "syntax": "Maths.pi e tau floor ceiling sign floor_divide divide_with_rest gcd lcm factorial choose arrange_count whole_root power_mod is_prime prime_factors digits_of to_base from_base square_root exponential natural_log log_base common_log power sine cosine tangent arc_tangent arc_tangent_of arc_sine arc_cosine hypotenuse degrees radians",
+            "summary": "what math does, pure and in Exact numbers instead of floating point: floor, ceiling, gcd, lcm, factorial, choose, whole_root, power_mod, is_prime, prime_factors, to_base and from_base, and square_root, exponential, natural_log, log_base, power, sine, cosine, tangent, arc_tangent, arc_tangent_of, arc_sine, arc_cosine, hypotenuse, degrees, radians, pi, e, and tau, each good to about 15 digits; a result that cannot be computed is a named failure (MathsBadValue, MathsOverflow)"},
+            {"name": "Stats",
+            "syntax": "Stats.mean median median_low median_high mode modes spread variance population_variance deviation population_deviation percentile quantiles covariance correlation weighted_average geometric_mean harmonic_mean",
+            "summary": "what statistics does for a Series of numbers, pure and exact in 18 digits: mean, median, median_low, median_high, mode, modes, spread, variance and deviation (sample), population_variance and population_deviation, percentile, quantiles, covariance, correlation, weighted_average, geometric_mean, and harmonic_mean"},
+            {"name": "Random",
+            "syntax": "Random.start draw between chance pick shuffle sample weighted_pick normal",
+            "summary": "repeatable random numbers with no hidden generator: reach Random.start(seed) for a state, and every job takes a state and gives {\"value\", \"state\"}: draw (0 up to 1), between, chance, pick, shuffle, sample, weighted_pick, and normal; the same seed gives the same numbers everywhere; for numbers that must not be guessed use Encryption.random_hex"},
+            {"name": "BigInt",
+            "syntax": "BigInt.is_number negate magnitude sign is_even digit_count from_whole to_whole compare add subtract multiply divide_with_rest floor_divide remainder power power_mod gcd square_root factorial",
+            "summary": "whole numbers of any size as Phrases of digits, what Python's int does when it grows: add, subtract, multiply, divide_with_rest, floor_divide, remainder, power, power_mod, gcd, square_root, factorial, compare, negate, magnitude, sign, is_even, digit_count, is_number, and from_whole and to_whole (a number that does not fit 64 bits is BigIntOverflow)"},
+            {"name": "Json", "syntax": "Json.parse value write pretty",
+            "summary": "JSON text to BCC values and back, as Python's json does: reach Json.parse(text) for {\"ok\", \"value\"} or {\"ok\": no, \"problem\", \"place\"}, Json.value(text) for the value or the failure JsonBadText, Json.write(value) for compact text, and Json.pretty(value, indent); null is absent, 0.1 is an Exact and not a binary approximation, and an object keeps its order"},
+            {"name": "Regex",
+            "syntax": "Regex.compile find find_from match_at_start matches find_all texts replace replace_limit split split_limit escape",
+            "summary": "regular expressions as Python's re does them, found by following every way at once so no pattern can take longer than the text times the pattern: reach Regex.find(pattern, text), find_all, matches (the whole text), match_at_start, replace, replace_limit, split, split_limit, texts, and escape; a match is {\"start\", \"end\", \"text\", \"groups\", \"named\"}; compile a pattern once with Regex.compile(pattern, flags) (flags i, m, s); no backreference or lookaround in a pattern"},
+            {"name": "GUI",
+            "syntax": "GUI.window column row group tabs tab label button input password textarea checkbox radio select listbox table slider progress separator splitter spacer status toolbar tree canvas code menu menu_item get set assign enable show focus on emit next run close destroy append remove clear select_index dialog clipboard_get clipboard_set shortcut timer cancel_timer theme scale look maximize popup_menu open_menu prepare dpi screen title validate snapshot make file_dialog feed press type key frame frame_hash save_frame pop idle wait reset",
+            "summary": "windows and widgets drawn by BCC itself; GUI.run waits for the user and returns one event at a time; BCC_GUI=headless runs with no window and BCC_GUI_SCRIPT feeds scripted input; GUI.frame, frame_hash, and save_frame give the picture, press, type, and key drive it without a person; make(kind, parent, spec) builds any widget by name; feed sends one input event to a window; pop takes the next queued event or gives absent, where next gives an idle event instead; scale sets the size of everything drawn, from 2 (the font's own pixels) to 8 in halves of a font pixel, and look chooses classic or modern drawing, both while a window is open if need be; maximize opens the window to the whole screen; popup_menu opens the menu of a menu_item at a place of the window (the answer to the event context, which the right button sends) and open_menu where the item hangs; prepare, called before the first window, makes the program aware of the display's scaling (so Windows stops stretching its window) and gives the DPI, dpi gives the DPI last known (96 is no scaling, 192 is 200 percent), screen the size of the screen in pixels, and title the text of the window's title bar; wait moves a headless run's clock forward; reset forgets every window and widget; file_dialog shows no file picker and gives the next scripted answer or the spec's default"}
+        ]
+
+    job guides():
+        # explanations that belong to no one statement, command, or library: how
+        # a tool is used
+        give [
+            {"name": "operator-words",
+            "syntax": "a equals b   a differs from b   a below b   a above b   a at most b   a at least b   a plus b   a minus b   a times b   a divided by b   a remainder after dividing by b",
+            "summary": "the comparisons and the arithmetic, said in words: equals is ==, differs from is !=, below is <, above is >, at most is <=, at least is >=, plus is +, minus is -, times is *, divided by is /, and remainder after dividing by is %. A word is read as its operator only straight after something that has a value (a name, a number, a Phrase, or a closing bracket), so a variable called below or times is still a variable in front of an operator or after one, and a row means what it means written with the symbols: 1 plus 2 times 3 is 1 + 2 * 3, and 0 at most x below 10 is the chain 0 <= x < 10. Words and symbols may be mixed in one row, and a phrase is taken whole: differs alone is a name"},
+            {"name": "studio-keys",
+            "syntax": "Ctrl+S save  Ctrl+Shift+S save all  Ctrl+N new  Ctrl+W close  F3 / Shift+F3 find next / previous  F5 run  F6 check  F7 build  F8 test  F9 build all  F4 audit (what the program may touch)  Ctrl+Equals (the = key) or Ctrl+Shift+Equals larger interface size  Ctrl+Minus smaller  Ctrl+0 automatic interface size  Ctrl+G go to line  Ctrl+P open a file by name  Ctrl+M matching bracket  Ctrl+Shift+T reopen closed file  F10 menus  Ctrl+Tab next file  Ctrl+Shift+Tab previous file",
+            "summary": "BCC Studio's keys. In the editor: arrows, Home, End, Page Up, and Page Down move (with Shift they select, with Ctrl they go by words or to the ends of the file); Enter keeps the indent; Tab and Shift+Tab indent and dedent the selected lines; Ctrl+A, Ctrl+C, Ctrl+X, and Ctrl+V select all, copy, cut, and paste; Ctrl+Z undoes and Ctrl+Y (or Ctrl+Shift+Z) redoes; Ctrl+/ comments and uncomments; Ctrl+D duplicates the line, Ctrl+Shift+K deletes it, Ctrl+Enter opens a new line below (with Shift, above), Ctrl+Shift+Up and Ctrl+Shift+Down move it, and Ctrl+Backspace and Ctrl+Delete delete a word; Ctrl+F goes to Find, which marks every match as you type and says Match 3 of 12. The right button opens a menu. In a text field Ctrl+A selects all, Shift with the arrows selects, Ctrl with them goes by words, and Escape returns to the editor. The bars between the panes can be dragged (a double-click puts one back). Ctrl with the mouse wheel changes the interface size. The Filter field above the project list narrows it to the files whose path has what you type (Ctrl+P goes there, Enter opens the first match). Check, Run, Build, Build all, Test, Format, and Lint save every changed file first and run alongside the window, and Stop ends a command; Build all builds every program and test file under the folder Studio works in. Unsaved edits are kept in recovery files (every twenty seconds and on closing) and come back the next time the file is opened; Save or Revert removes them"},
+            {"name": "words", "syntax": "bcc help words",
+            "summary": "the statement words of the language that are not spelled out by their names, and what each does"},
+        ]
+
+    job topics():
+        # every topic `bcc help` can explain, in the order it lists them:
+        # commands, statements, value types, libraries, guides
+        give Reference.commands() + Reference.statements() + Reference.types_topics() + Reference.libraries() + Reference.guides()
+
+    job find_topic(name: Phrase):
+        walk item through Reference.topics():
+            provided item.name == name:
+                give item
+
+        give absent
+
+    job help(topic: Phrase):
+        provided topic == "":
+            call Runtime.put_line("BCC " + Version.current() + " - commands (bcc help TOPIC for details)") as ignored
+
+            walk item through Reference.commands():
+                call Runtime.put_line("  " + fill_back(item.name, 10,
+                        " ") + item.summary) as ignored
+
+            give 0
+
+        found = Reference.find_topic(topic)
+
+        provided found == absent:
+            call Runtime.put_line("no help for " + topic) as ignored
+            names = []
+
+            walk item through Reference.topics():
+                add item.name to names
+
+            call Runtime.put_line("topics: " + stitch(names, ", ")) as ignored
+            give 1
+
+        call Runtime.put_line(found.syntax) as ignored
+        call Runtime.put_line("  " + found.summary) as ignored
+
+        provided topic == "words":
+            call Reference.words() as ignored_words
+
+        give 0
+
+    job word_meanings():
+        # the statement words that need explaining: {word, what it is}; the
+        # order is the order `bcc help words` prints
+        give [
+            {"word": "library",
+            "meaning": "a named group of jobs in a file: `library Shop:` and then its jobs, indented; a job is called as Shop.total(...)"},
+            {"word": "record",
+            "meaning": "declares a record type, a set of named fields with types, that a job's parameters may use"},
+            {"word": "define",
+            "meaning": "makes a new variable: `define count = 0` (an error if the name exists)"},
+            {"word": "redefine",
+            "meaning": "changes a variable that already exists: `redefine count = count + 1`"},
+            {"word": "call",
+            "meaning": "runs a job as a statement; jobs that touch the machine (files, windows, the clock) must be called this way, so every effect is visible"},
+            {"word": "add",
+            "meaning": "adds an item to the end of a Series: `add 5 to numbers`"},
+            {"word": "remove",
+            "meaning": "removes the first equal item from a Series: `remove 5 from numbers`"},
+            {"word": "filter",
+            "meaning": "the items of a Series that pass a condition: `filter numbers where item > 1 as big`"},
+            {"word": "collect",
+            "meaning": "a new Series made by working something out for each item: `collect item * 2 from numbers as doubled`"},
+            {"word": "lookup",
+            "meaning": "a table from a key to the item, made from a Series of cards: `lookup people by id as person`"},
+            {"word": "unpack",
+            "meaning": "gives a name to each item of a Series, in order: `unpack pair into left, right`"},
+            {"word": "require",
+            "meaning": "stops with a named failure unless the condition holds: `require count > 0 otherwise Empty`"},
+            {"word": "expect",
+            "meaning": "like require, and also prints EXPECT PASS when the condition holds"},
+            {"word": "fail", "meaning": "stops with a named failure: `fail Empty`"},
+            {"word": "attempt",
+            "meaning": "runs a block and, if a named failure is raised in it, runs the `on failure` block after it"},
+            {"word": "test",
+            "meaning": "a block of claims that `bcc test` runs: `test \"a total adds up\":`"},
+            {"word": "skip", "meaning": "inside a loop, goes to the next pass"},
+            {"word": "window",
+            "meaning": "opens a window and names it: `window {\"id\": \"main\"} as main`"},
+            {"word": "fails",
+            "meaning": "in an example row, says the call stops with that failure: `example Shop.take([]) fails Empty`"}
+        ]
+
+    job words():
+        # `bcc help words`: what each of these words is
+        call Runtime.put_line("") as ignored
+
+        walk item through Reference.word_meanings():
+            call Runtime.put_line("  " + fill_back(item.word, 10, " ") + item.meaning) as ignored
+
+        call Runtime.put_line("") as ignored
+        give 0
+
+    job section(heading: Phrase, items: Series):
+        # the rows of one part of the reference: its heading and an item for
+        # each topic
+        rows = ["part " + heading]
+
+        walk item through items:
+            add "item " + item.syntax + " :: " + item.summary to rows
+
+        give rows
+
+    job reference():
+        # the whole language reference as the rows of a document, passed through
+        # Bccdoc.canonical, so that what is printed is in the one layout `bcc
+        # fmt` gives a document (long rows continued on the lines under them, a
+        # blank line before each part)
+        rows = ["title BCC " + Version.current() + " language reference",
+                "note Generated by bcc reference from the compiler's own tables."]
+
+        rows = rows + Reference.section("Commands", Reference.commands())
+        rows = rows + Reference.section("Statements", Reference.statements())
+        rows = rows + Reference.section("Values", Reference.types_topics())
+        names = Vocabulary.helpers()
+        intrinsics = in_order(field_names(Intrinsics.table()))
+
+        rows = rows + ["part Helpers (" + to_phrase(measure(names)) + ")",
+                "note " + stitch(in_order(names), " ")]
+
+        rows = rows + Reference.section("Libraries", Reference.libraries())
+        rows = rows + Reference.section("Guides", Reference.guides())
+
+        rows = rows + ["part Raw mode intrinsics (" + to_phrase(measure(intrinsics)) + ")",
+                "note " + stitch(intrinsics, " ")]
+
+        walk line through by_lines(Bccdoc.canonical(stitch(rows, "\n") + "\n")):
+            call Runtime.put_line(line) as printed
+
+        give 0

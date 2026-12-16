@@ -1,0 +1,151 @@
+## Purpose:
+##     Tests, written in BCC, for the Random library
+##     (runtime/library/random.bcc): a state from a seed, the draw from 0 up to
+##     1, a whole number in a range, a chance, a pick, a shuffle, a sample, a
+##     pick by weight, and a normal number.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\random.bcc
+##     build\random-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file and runs the result. Random is pure, so the tests call it directly
+##     and need no setup. Every expected value in this file was computed by a
+##     second implementation of the same generator written outside BCC, and the
+##     exact values it gives when the file was written, and not worked out by
+##     hand and not taken from the library; each claim was also run against the
+##     library then.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     The same seed always gives the same numbers; a job takes a state and
+##     gives {"value", "state"}, so a run is repeated exactly and goes on from
+##     the state it gives back; a range that is wider than 4.6e18, a sample
+##     larger than the items, a probability outside 0 to 1, no items, and bad
+##     weights are named failures.
+##
+## Known limitations:
+##     The numbers are those of this generator and not of Python's, so only the
+##     properties that do not depend on the generator (a shuffle is a
+##     permutation, a sample has no repeats, a chance of 0 never holds) are
+##     compared with what Python guarantees. A wider comparison, of 4,976 calls
+##     against the second implementation of the generator and of tests of what
+##     it gives (a die by chi-square, the draw by Kolmogorov-Smirnov over many
+##     seeds, the six orders of a shuffle of three items, a pick by weight, and
+##     the normal draw by Shapiro-Wilk), was made when the library was written
+##     and is not repeated here; the draw from one seed (7) deviated at p of
+##     0.001 over 5000 draws, and the header of the library says so.
+##
+## Examples:
+##     bcc.exe test tests\random.bcc build\random-tests.exe
+
+raw mode
+
+test "a seed makes a state, and the same state always gives the same number: this is the Lehmer generator worked out again outside BCC":
+    claim Random.start(0) == 1 as start_0
+    claim Random.start(1) == 2 as start_1
+    claim Random.start(7) == 8 as start_7
+    claim Random.start(2026) == 2027 as start_2026
+    claim Random.start(-5) == 6 as start_minus_5
+    claim Random.start(123456789) == 123456790 as start_123456789
+    claim Random.start(1099511627776) == 1025 as start_1099511627776
+    claim Random.between(Random.start(1), 0, 1000000).value == 559697 as between_value_1
+    claim Random.between(Random.start(1), 0, 1000000).state == 365211588 as between_state_1
+    claim Random.pick(Random.start(1), ["a", "b", "c", "d", "e", "f", "g"]).value == "g" as pick_1
+    claim magnitude(Random.draw(Random.start(1)).value - 0.000044955485572484) < 0.000000000000000002 as draw_1
+    claim Random.between(Random.start(7), 0, 1000000).value == 683285 as between_value_7
+    claim Random.between(Random.start(7), 0, 1000000).state == 1460846352 as between_state_7
+    claim Random.pick(Random.start(7), ["a", "b", "c", "d", "e", "f", "g"]).value == "g" as pick_7
+    claim magnitude(Random.draw(Random.start(7)).value - 0.000179823339273799) < 0.000000000000000002 as draw_7
+    claim Random.between(Random.start(2026), 0, 1000000).value == 452688 as between_value_2026
+    claim Random.between(Random.start(2026), 0, 1000000).state == 774757154 as between_state_2026
+
+    claim (Random.pick(Random.start(2026), ["a", "b", "c", "d", "e", "f", "g"]).value == "c"
+    ) as pick_2026
+
+    claim magnitude(Random.draw(Random.start(2026)).value - 0.045562776016024857) < 0.000000000000000002 as draw_2026
+    claim Random.between(Random.start(99999), 0, 1000000).value == 52718 as between_value_99999
+    claim Random.between(Random.start(99999), 0, 1000000).state == 525949559 as between_state_99999
+
+    claim (Random.pick(Random.start(99999), ["a", "b", "c", "d", "e", "f", "g"]).value == "b"
+    ) as pick_99999
+
+    claim magnitude(Random.draw(Random.start(99999)).value - 0.247793600773672364) < 0.000000000000000002 as draw_99999
+
+test "a run is repeated exactly, and goes on from the state a job gives back":
+    first = Random.between(Random.start(2026), 1, 6)
+    second = Random.between(first.state, 1, 6)
+    again = Random.between(Random.start(2026), 1, 6)
+    claim first.value == 2 as the_first_die
+    claim second.value == 4 as the_second_die
+    claim second.state == 635781070 as the_state_after_two_dice
+    claim again == first as the_same_seed_gives_the_same_throw
+
+test "shuffle and sample give what was there, in another order, and keep the original":
+    items = [1, 2, 3, 4, 5, 6]
+    mixed = Random.shuffle(Random.start(5), items)
+    picked = Random.sample(Random.start(5), items, 3)
+    claim in_order(mixed.value) == [1, 2, 3, 4, 5, 6] as a_shuffle_is_a_permutation
+    claim measure(picked.value) == 3 as a_sample_has_the_count_asked
+    claim measure(without_repeats(picked.value)) == 3 as and_no_item_twice
+    claim items == [1, 2, 3, 4, 5, 6] as the_series_given_is_as_it_was
+    claim Random.shuffle(Random.start(5), items) == mixed as and_a_shuffle_is_repeatable
+
+test "a weight chooses with its share, a chance holds, and a normal number has a mean":
+    claim (Random.weighted_pick(Random.start(3), ["only"], [4]).value == "only"
+    ) as one_item_is_always_the_pick
+
+    claim (Random.weighted_pick(Random.start(3), ["a", "b"], [0, 5]).value == "b"
+    ) as a_weight_of_none_is_never_picked
+
+    claim Random.chance(Random.start(3), 0).value == no as a_chance_of_none_never_holds
+    claim Random.chance(Random.start(3), 1).value == yes as a_chance_of_all_always_holds
+
+test "a range, items, a sample, a probability, or weights that cannot be used are named failures":
+    attempt:
+        broken = Random.between(Random.start(1), 3, 2)
+        claim no as a_high_under_the_low_fails
+    on failure as why:
+        claim why == "RandomBadRange" as a_high_under_the_low_is_named
+
+    attempt:
+        broken = Random.between(Random.start(1), 0, 4611686018427387904)
+        claim no as a_range_too_wide_fails
+    on failure as why:
+        claim why == "RandomBadRange" as a_range_too_wide_is_named
+
+    attempt:
+        broken = Random.chance(Random.start(1), 2)
+        claim no as a_probability_over_one_fails
+    on failure as why:
+        claim why == "RandomBadRange" as a_probability_over_one_is_named
+
+    attempt:
+        broken = Random.pick(Random.start(1), [])
+        claim no as picking_from_nothing_fails
+    on failure as why:
+        claim why == "RandomNoItems" as picking_from_nothing_is_named
+
+    attempt:
+        broken = Random.sample(Random.start(1), [1], 2)
+        claim no as a_sample_larger_than_the_items_fails
+    on failure as why:
+        claim why == "RandomBadRange" as a_sample_larger_than_the_items_is_named
+
+    attempt:
+        broken = Random.weighted_pick(Random.start(1), [1, 2], [1])
+        claim no as weights_of_another_count_fails
+    on failure as why:
+        claim why == "RandomBadWeights" as weights_of_another_count_is_named
+
+    attempt:
+        broken = Random.weighted_pick(Random.start(1), [1, 2], [0, 0])
+        claim no as weights_that_add_up_to_nothing_fails
+    on failure as why:
+        claim why == "RandomBadWeights" as weights_that_add_up_to_nothing_is_named
+
+    attempt:
+        broken = Random.weighted_pick(Random.start(1), [1, 2], [1, -1])
+        claim no as a_negative_weight_fails
+    on failure as why:
+        claim why == "RandomBadWeights" as a_negative_weight_is_named

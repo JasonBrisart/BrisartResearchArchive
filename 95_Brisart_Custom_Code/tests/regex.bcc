@@ -1,0 +1,827 @@
+## Purpose:
+##     Tests, written in BCC, for the Regex library (runtime/library/regex.bcc):
+##     finding a pattern, the match at the start, whether the whole text fits,
+##     every match, replacing, splitting, escaping, and the failures for a
+##     pattern that cannot be used.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\regex.bcc
+##     build\regex-tests.exe`; `bcc verify` does that for every tests\*.bcc file
+##     and runs the result. Regex is pure, so the tests call it directly and
+##     need no setup. Every expected value in this file was computed by Python's
+##     re module (with the ASCII flag, which is what \d, \w, \s, and \b mean
+##     here) when the file was written, and not worked out by hand and not taken
+##     from the library; each claim was also run against the library then.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     The leftmost match wins and, among the matches at one place, the first
+##     way the pattern lists wins, as in Python; an empty match is found where
+##     no non-empty match covers, as in Python 3.7; a group that did not take
+##     part is absent; the flags are i, m, and s; \d, \w, \s, and \b are about
+##     ASCII; a pattern that is not valid is RegexBadPattern, one with a
+##     backreference, a lookaround, or a possessive quantifier is
+##     RegexUnsupported, and one of more than 3000 steps is RegexTooBig.
+##
+## Known limitations:
+##     The cases here are chosen to cover each part of the syntax and each
+##     operation; the patterns and texts that were generated at random are in
+##     the wider run. For the two patterns (a*)* and (a|b*)*c, in which a group
+##     that can match empty text is repeated by *, only the start, the end, and
+##     the text of the match are compared with Python: Python records the empty
+##     round that ends the loop as the group, and this engine the last round
+##     that took a character (see the header of the library). A wider
+##     comparison, of 32,000 comparisons on 800 patterns generated at random and
+##     of 56,000 on 1,400 before the library was laid out by bcc fmt, of find,
+##     match, fullmatch, finditer, sub, split, and the forms with a limit, found
+##     3 patterns that differ, all in what a group captured and none in what
+##     matched, and is not repeated here.
+##
+## Examples:
+##     bcc.exe test tests\regex.bcc build\regex-tests.exe
+
+raw mode
+
+test "the first match: where it is, what it holds, and what its groups captured":
+    claim Regex.find("a", "banana") == {"start": 1, "end": 2, "text": "a", "groups": [],
+            "named": {}} as find_0
+
+    claim Regex.find("a+", "baaad") == {"start": 1, "end": 4, "text": "aaa", "groups": [],
+            "named": {}} as find_1
+
+    claim Regex.find("a*", "baaac") == {"start": 0, "end": 0, "text": "", "groups": [],
+            "named": {}} as find_2
+
+    claim Regex.find("a?b", "ab b") == {"start": 0, "end": 2, "text": "ab", "groups": [],
+            "named": {}} as find_3
+
+    claim Regex.find("a{2}", "aaaaa") == {"start": 0, "end": 2, "text": "aa", "groups": [],
+            "named": {}} as find_4
+
+    claim Regex.find("a{1,2}", "aaaaa") == {"start": 0, "end": 2, "text": "aa", "groups": [],
+            "named": {}} as find_5
+
+    claim Regex.find("a{2,}", "aaaaa") == {"start": 0, "end": 5, "text": "aaaaa", "groups": [],
+            "named": {}} as find_6
+
+    claim Regex.find("a{,2}", "aaa") == {"start": 0, "end": 2, "text": "aa", "groups": [],
+            "named": {}} as find_7
+
+    claim Regex.find("a+?", "aaa") == {"start": 0, "end": 1, "text": "a", "groups": [],
+            "named": {}} as find_8
+
+    claim Regex.find("a*?b", "aaab") == {"start": 0, "end": 4, "text": "aaab", "groups": [],
+            "named": {}} as find_9
+
+    claim (Regex.find(".", "a\nb") == {"start": 0, "end": 1, "text": "a", "groups": [], "named": {}}
+    ) as find_10
+
+    claim Regex.find(".+", "one\ntwo") == {"start": 0, "end": 3, "text": "one", "groups": [],
+            "named": {}} as find_11
+
+    claim Regex.find(Regex.compile(".+", "s"), "one\ntwo") == {"start": 0, "end": 7,
+            "text": "one\ntwo", "groups": [], "named": {}} as find_12
+
+    claim Regex.find("[abc]+", "xxabcabcxx") == {"start": 2, "end": 8, "text": "abcabc",
+            "groups": [], "named": {}} as find_13
+
+    claim Regex.find("[^abc]+", "abcxyzabc") == {"start": 3, "end": 6, "text": "xyz", "groups": [],
+            "named": {}} as find_14
+
+    claim Regex.find("[a-c0-2]+", "z0a1b2c3") == {"start": 1, "end": 7, "text": "0a1b2c",
+            "groups": [], "named": {}} as find_15
+
+    claim Regex.find("[]a]+", "]a]b") == {"start": 0, "end": 3, "text": "]a]", "groups": [],
+            "named": {}} as find_16
+
+    claim Regex.find("[b-]+", "a-b-c") == {"start": 1, "end": 4, "text": "-b-", "groups": [],
+            "named": {}} as find_17
+
+    claim Regex.find("\\d+", "a12b345") == {"start": 1, "end": 3, "text": "12", "groups": [],
+            "named": {}} as find_18
+
+    claim Regex.find("\\D+", "12ab34") == {"start": 2, "end": 4, "text": "ab", "groups": [],
+            "named": {}} as find_19
+
+    claim Regex.find("\\w+", "--ab_1--") == {"start": 2, "end": 6, "text": "ab_1", "groups": [],
+            "named": {}} as find_20
+
+    claim Regex.find("\\W+", "ab--cd") == {"start": 2, "end": 4, "text": "--", "groups": [],
+            "named": {}} as find_21
+
+    claim Regex.find("\\s+", "a  \t b") == {"start": 1, "end": 5, "text": "  \t ", "groups": [],
+            "named": {}} as find_22
+
+    claim Regex.find("\\S+", "  ab  cd") == {"start": 2, "end": 4, "text": "ab", "groups": [],
+            "named": {}} as find_23
+
+    claim Regex.find("[\\d_]+", "a1_2b") == {"start": 1, "end": 4, "text": "1_2", "groups": [],
+            "named": {}} as find_24
+
+    claim Regex.find("\\bcat\\b", "cat concat cat.") == {"start": 0, "end": 3, "text": "cat",
+            "groups": [], "named": {}} as find_25
+
+    claim Regex.find("\\Bcat", "cat concat") == {"start": 7, "end": 10, "text": "cat", "groups": [],
+            "named": {}} as find_26
+
+    claim Regex.find("^a", "ab\na") == {"start": 0, "end": 1, "text": "a", "groups": [],
+            "named": {}} as find_27
+
+    claim Regex.find(Regex.compile("^a", "m"), "ab\na") == {"start": 0, "end": 1, "text": "a",
+            "groups": [], "named": {}} as find_28
+
+    claim Regex.find("b$", "ab\nb") == {"start": 3, "end": 4, "text": "b", "groups": [],
+            "named": {}} as find_29
+
+    claim Regex.find(Regex.compile("b$", "m"), "ab\nb") == {"start": 1, "end": 2, "text": "b",
+            "groups": [], "named": {}} as find_30
+
+    claim Regex.find("\\Aab", "abab") == {"start": 0, "end": 2, "text": "ab", "groups": [],
+            "named": {}} as find_31
+
+    claim Regex.find("ab\\Z", "abab") == {"start": 2, "end": 4, "text": "ab", "groups": [],
+            "named": {}} as find_32
+
+    claim Regex.find("a|b|c", "xbxcxa") == {"start": 1, "end": 2, "text": "b", "groups": [],
+            "named": {}} as find_33
+
+    claim Regex.find("ab|a", "ab") == {"start": 0, "end": 2, "text": "ab", "groups": [],
+            "named": {}} as find_34
+
+    claim Regex.find("a|ab", "ab") == {"start": 0, "end": 1, "text": "a", "groups": [],
+            "named": {}} as find_35
+
+    claim Regex.find("(a)(b)?", "ac ab") == {"start": 0, "end": 1, "text": "a",
+            "groups": ["a", absent], "named": {}} as find_36
+
+    claim Regex.find("(a|b)+", "abba") == {"start": 0, "end": 4, "text": "abba", "groups": ["a"],
+            "named": {}} as find_37
+
+    claim Regex.find("(?:a|b)+", "abba") == {"start": 0, "end": 4, "text": "abba", "groups": [],
+            "named": {}} as find_38
+
+    claim Regex.find("(?P<x>a)(?P<y>b)", "xab") == {"start": 1, "end": 3, "text": "ab",
+            "groups": ["a", "b"], "named": {"x": "a", "y": "b"}} as find_39
+
+    claim Regex.find("(\\d+)-(\\d+)", "tel 12-345") == {"start": 4, "end": 10, "text": "12-345",
+            "groups": ["12", "345"], "named": {}} as find_40
+
+    claim Regex.find("(a*)*", "aab").start == 0 as find_41_start_only
+    claim Regex.find("(a*)*", "aab").end == 2 as find_41_end_only
+    claim Regex.find("(a*)*", "aab").text == "aa" as find_41_text_only
+    claim Regex.find("(a|b*)*c", "aabbc").start == 0 as find_42_start_only
+    claim Regex.find("(a|b*)*c", "aabbc").end == 5 as find_42_end_only
+    claim Regex.find("(a|b*)*c", "aabbc").text == "aabbc" as find_42_text_only
+
+    claim Regex.find("(a*)+", "b") == {"start": 0, "end": 0, "text": "", "groups": [""],
+            "named": {}} as find_43
+
+    claim (Regex.find("x*", "abc") == {"start": 0, "end": 0, "text": "", "groups": [], "named": {}}
+    ) as find_44
+
+    claim (Regex.find("", "abc") == {"start": 0, "end": 0, "text": "", "groups": [], "named": {}}
+    ) as find_45
+
+    claim Regex.find(Regex.compile("A", "i"), "aAa") == {"start": 0, "end": 1, "text": "a",
+            "groups": [], "named": {}} as find_46
+
+    claim Regex.find(Regex.compile("[a-c]+", "i"), "xAbCx") == {"start": 1, "end": 4, "text": "AbC",
+            "groups": [], "named": {}} as find_47
+
+    claim Regex.find("a.c", "a\nc") == absent as find_48
+
+    claim Regex.find(Regex.compile("a.c", "s"), "a\nc") == {"start": 0, "end": 3, "text": "a\nc",
+            "groups": [], "named": {}} as find_49
+
+    claim Regex.find("\\.", "a.b") == {"start": 1, "end": 2, "text": ".", "groups": [],
+            "named": {}} as find_50
+
+    claim Regex.find("\\\\", "a\\b") == {"start": 1, "end": 2, "text": "\\", "groups": [],
+            "named": {}} as find_51
+
+    claim Regex.find("\\*+", "a***b") == {"start": 1, "end": 4, "text": "***", "groups": [],
+            "named": {}} as find_52
+
+    claim Regex.find("\\t", "a\tb") == {"start": 1, "end": 2, "text": "\t", "groups": [],
+            "named": {}} as find_53
+
+    claim Regex.find("(a)|(b)", "b") == {"start": 0, "end": 1, "text": "b", "groups": [absent, "b"],
+            "named": {}} as find_54
+
+    claim Regex.find("(?:(a)|b)*", "ab") == {"start": 0, "end": 2, "text": "ab", "groups": ["a"],
+            "named": {}} as find_55
+
+    claim (Regex.find("^$", "") == {"start": 0, "end": 0, "text": "", "groups": [], "named": {}}
+    ) as find_56
+
+test "the match at the start, and whether the whole text fits":
+    claim Regex.match_at_start("a", "banana") == absent as match_at_start_0
+    claim lacking Regex.matches("a", "banana") as matches_0
+    claim Regex.match_at_start("a+", "baaad") == absent as match_at_start_1
+    claim lacking Regex.matches("a+", "baaad") as matches_1
+
+    claim Regex.match_at_start("a*", "baaac") == {"start": 0, "end": 0, "text": "", "groups": [],
+            "named": {}} as match_at_start_2
+
+    claim lacking Regex.matches("a*", "baaac") as matches_2
+
+    claim Regex.match_at_start("a?b", "ab b") == {"start": 0, "end": 2, "text": "ab", "groups": [],
+            "named": {}} as match_at_start_3
+
+    claim lacking Regex.matches("a?b", "ab b") as matches_3
+
+    claim Regex.match_at_start("a{2}", "aaaaa") == {"start": 0, "end": 2, "text": "aa",
+            "groups": [], "named": {}} as match_at_start_4
+
+    claim lacking Regex.matches("a{2}", "aaaaa") as matches_4
+
+    claim Regex.match_at_start("a{1,2}", "aaaaa") == {"start": 0, "end": 2, "text": "aa",
+            "groups": [], "named": {}} as match_at_start_5
+
+    claim lacking Regex.matches("a{1,2}", "aaaaa") as matches_5
+
+    claim Regex.match_at_start("a{2,}", "aaaaa") == {"start": 0, "end": 5, "text": "aaaaa",
+            "groups": [], "named": {}} as match_at_start_6
+
+    claim Regex.matches("a{2,}", "aaaaa") as matches_6
+
+    claim Regex.match_at_start("a{,2}", "aaa") == {"start": 0, "end": 2, "text": "aa", "groups": [],
+            "named": {}} as match_at_start_7
+
+    claim lacking Regex.matches("a{,2}", "aaa") as matches_7
+
+    claim Regex.match_at_start("a+?", "aaa") == {"start": 0, "end": 1, "text": "a", "groups": [],
+            "named": {}} as match_at_start_8
+
+    claim Regex.matches("a+?", "aaa") as matches_8
+
+    claim Regex.match_at_start("a*?b", "aaab") == {"start": 0, "end": 4, "text": "aaab",
+            "groups": [], "named": {}} as match_at_start_9
+
+    claim Regex.matches("a*?b", "aaab") as matches_9
+
+    claim Regex.match_at_start(".", "a\nb") == {"start": 0, "end": 1, "text": "a", "groups": [],
+            "named": {}} as match_at_start_10
+
+    claim lacking Regex.matches(".", "a\nb") as matches_10
+
+    claim Regex.match_at_start(".+", "one\ntwo") == {"start": 0, "end": 3, "text": "one",
+            "groups": [], "named": {}} as match_at_start_11
+
+    claim lacking Regex.matches(".+", "one\ntwo") as matches_11
+
+    claim Regex.match_at_start(Regex.compile(".+", "s"), "one\ntwo") == {"start": 0, "end": 7,
+            "text": "one\ntwo", "groups": [], "named": {}} as match_at_start_12
+
+    claim Regex.matches(Regex.compile(".+", "s"), "one\ntwo") as matches_12
+    claim Regex.match_at_start("[abc]+", "xxabcabcxx") == absent as match_at_start_13
+    claim lacking Regex.matches("[abc]+", "xxabcabcxx") as matches_13
+    claim Regex.match_at_start("[^abc]+", "abcxyzabc") == absent as match_at_start_14
+    claim lacking Regex.matches("[^abc]+", "abcxyzabc") as matches_14
+    claim Regex.match_at_start("[a-c0-2]+", "z0a1b2c3") == absent as match_at_start_15
+    claim lacking Regex.matches("[a-c0-2]+", "z0a1b2c3") as matches_15
+
+    claim Regex.match_at_start("[]a]+", "]a]b") == {"start": 0, "end": 3, "text": "]a]",
+            "groups": [], "named": {}} as match_at_start_16
+
+    claim lacking Regex.matches("[]a]+", "]a]b") as matches_16
+    claim Regex.match_at_start("[b-]+", "a-b-c") == absent as match_at_start_17
+    claim lacking Regex.matches("[b-]+", "a-b-c") as matches_17
+    claim Regex.match_at_start("\\d+", "a12b345") == absent as match_at_start_18
+    claim lacking Regex.matches("\\d+", "a12b345") as matches_18
+    claim Regex.match_at_start("\\D+", "12ab34") == absent as match_at_start_19
+    claim lacking Regex.matches("\\D+", "12ab34") as matches_19
+    claim Regex.match_at_start("\\w+", "--ab_1--") == absent as match_at_start_20
+    claim lacking Regex.matches("\\w+", "--ab_1--") as matches_20
+    claim Regex.match_at_start("\\W+", "ab--cd") == absent as match_at_start_21
+    claim lacking Regex.matches("\\W+", "ab--cd") as matches_21
+    claim Regex.match_at_start("\\s+", "a  \t b") == absent as match_at_start_22
+    claim lacking Regex.matches("\\s+", "a  \t b") as matches_22
+    claim Regex.match_at_start("\\S+", "  ab  cd") == absent as match_at_start_23
+    claim lacking Regex.matches("\\S+", "  ab  cd") as matches_23
+    claim Regex.match_at_start("[\\d_]+", "a1_2b") == absent as match_at_start_24
+    claim lacking Regex.matches("[\\d_]+", "a1_2b") as matches_24
+
+    claim Regex.match_at_start("\\bcat\\b", "cat concat cat.") == {"start": 0, "end": 3,
+            "text": "cat", "groups": [], "named": {}} as match_at_start_25
+
+    claim lacking Regex.matches("\\bcat\\b", "cat concat cat.") as matches_25
+    claim Regex.match_at_start("\\Bcat", "cat concat") == absent as match_at_start_26
+    claim lacking Regex.matches("\\Bcat", "cat concat") as matches_26
+
+    claim Regex.match_at_start("^a", "ab\na") == {"start": 0, "end": 1, "text": "a", "groups": [],
+            "named": {}} as match_at_start_27
+
+    claim lacking Regex.matches("^a", "ab\na") as matches_27
+
+    claim Regex.match_at_start(Regex.compile("^a", "m"), "ab\na") == {"start": 0, "end": 1,
+            "text": "a", "groups": [], "named": {}} as match_at_start_28
+
+    claim lacking Regex.matches(Regex.compile("^a", "m"), "ab\na") as matches_28
+    claim Regex.match_at_start("b$", "ab\nb") == absent as match_at_start_29
+    claim lacking Regex.matches("b$", "ab\nb") as matches_29
+    claim Regex.match_at_start(Regex.compile("b$", "m"), "ab\nb") == absent as match_at_start_30
+    claim lacking Regex.matches(Regex.compile("b$", "m"), "ab\nb") as matches_30
+
+    claim Regex.match_at_start("\\Aab", "abab") == {"start": 0, "end": 2, "text": "ab",
+            "groups": [], "named": {}} as match_at_start_31
+
+    claim lacking Regex.matches("\\Aab", "abab") as matches_31
+    claim Regex.match_at_start("ab\\Z", "abab") == absent as match_at_start_32
+    claim lacking Regex.matches("ab\\Z", "abab") as matches_32
+    claim Regex.match_at_start("a|b|c", "xbxcxa") == absent as match_at_start_33
+    claim lacking Regex.matches("a|b|c", "xbxcxa") as matches_33
+
+    claim Regex.match_at_start("ab|a", "ab") == {"start": 0, "end": 2, "text": "ab", "groups": [],
+            "named": {}} as match_at_start_34
+
+    claim Regex.matches("ab|a", "ab") as matches_34
+
+    claim Regex.match_at_start("a|ab", "ab") == {"start": 0, "end": 1, "text": "a", "groups": [],
+            "named": {}} as match_at_start_35
+
+    claim Regex.matches("a|ab", "ab") as matches_35
+
+    claim Regex.match_at_start("(a)(b)?", "ac ab") == {"start": 0, "end": 1, "text": "a",
+            "groups": ["a", absent], "named": {}} as match_at_start_36
+
+    claim lacking Regex.matches("(a)(b)?", "ac ab") as matches_36
+
+    claim Regex.match_at_start("(a|b)+", "abba") == {"start": 0, "end": 4, "text": "abba",
+            "groups": ["a"], "named": {}} as match_at_start_37
+
+    claim Regex.matches("(a|b)+", "abba") as matches_37
+
+    claim Regex.match_at_start("(?:a|b)+", "abba") == {"start": 0, "end": 4, "text": "abba",
+            "groups": [], "named": {}} as match_at_start_38
+
+    claim Regex.matches("(?:a|b)+", "abba") as matches_38
+    claim Regex.match_at_start("(?P<x>a)(?P<y>b)", "xab") == absent as match_at_start_39
+    claim lacking Regex.matches("(?P<x>a)(?P<y>b)", "xab") as matches_39
+
+test "every match, left to right, none overlapping, and the texts of them":
+    claim Regex.find_all("a",
+            "banana") == [{"start": 1, "end": 2, "text": "a", "groups": [], "named": {}},
+            {"start": 3, "end": 4, "text": "a", "groups": [], "named": {}},
+            {"start": 5, "end": 6, "text": "a", "groups": [], "named": {}}] as find_all_0
+
+    claim Regex.texts("a", "banana") == ["a", "a", "a"] as texts_0
+
+    claim Regex.find_all("a+", "baaad") == [{"start": 1, "end": 4, "text": "aaa", "groups": [],
+            "named": {}}] as find_all_1
+
+    claim Regex.texts("a+", "baaad") == ["aaa"] as texts_1
+
+    claim Regex.find_all("a*",
+            "baaac") == [{"start": 0, "end": 0, "text": "", "groups": [], "named": {}},
+            {"start": 1, "end": 4, "text": "aaa", "groups": [], "named": {}},
+            {"start": 4, "end": 4, "text": "", "groups": [], "named": {}},
+            {"start": 5, "end": 5, "text": "", "groups": [], "named": {}}] as find_all_2
+
+    claim Regex.texts("a*", "baaac") == ["", "aaa", "", ""] as texts_2
+
+    claim Regex.find_all("a?b",
+            "ab b") == [{"start": 0, "end": 2, "text": "ab", "groups": [], "named": {}},
+            {"start": 3, "end": 4, "text": "b", "groups": [], "named": {}}] as find_all_3
+
+    claim Regex.texts("a?b", "ab b") == ["ab", "b"] as texts_3
+
+    claim Regex.find_all("a{2}",
+            "aaaaa") == [{"start": 0, "end": 2, "text": "aa", "groups": [], "named": {}},
+            {"start": 2, "end": 4, "text": "aa", "groups": [], "named": {}}] as find_all_4
+
+    claim Regex.texts("a{2}", "aaaaa") == ["aa", "aa"] as texts_4
+
+    claim Regex.find_all("a{1,2}",
+            "aaaaa") == [{"start": 0, "end": 2, "text": "aa", "groups": [], "named": {}},
+            {"start": 2, "end": 4, "text": "aa", "groups": [], "named": {}},
+            {"start": 4, "end": 5, "text": "a", "groups": [], "named": {}}] as find_all_5
+
+    claim Regex.texts("a{1,2}", "aaaaa") == ["aa", "aa", "a"] as texts_5
+
+    claim Regex.find_all("a{2,}", "aaaaa") == [{"start": 0, "end": 5, "text": "aaaaa", "groups": [],
+            "named": {}}] as find_all_6
+
+    claim Regex.texts("a{2,}", "aaaaa") == ["aaaaa"] as texts_6
+
+    claim Regex.find_all("a{,2}",
+            "aaa") == [{"start": 0, "end": 2, "text": "aa", "groups": [], "named": {}},
+            {"start": 2, "end": 3, "text": "a", "groups": [], "named": {}},
+            {"start": 3, "end": 3, "text": "", "groups": [], "named": {}}] as find_all_7
+
+    claim Regex.texts("a{,2}", "aaa") == ["aa", "a", ""] as texts_7
+
+    claim Regex.find_all("a+?",
+            "aaa") == [{"start": 0, "end": 1, "text": "a", "groups": [], "named": {}},
+            {"start": 1, "end": 2, "text": "a", "groups": [], "named": {}},
+            {"start": 2, "end": 3, "text": "a", "groups": [], "named": {}}] as find_all_8
+
+    claim Regex.texts("a+?", "aaa") == ["a", "a", "a"] as texts_8
+
+    claim Regex.find_all("a*?b", "aaab") == [{"start": 0, "end": 4, "text": "aaab", "groups": [],
+            "named": {}}] as find_all_9
+
+    claim Regex.texts("a*?b", "aaab") == ["aaab"] as texts_9
+
+    claim Regex.find_all(".",
+            "a\nb") == [{"start": 0, "end": 1, "text": "a", "groups": [], "named": {}},
+            {"start": 2, "end": 3, "text": "b", "groups": [], "named": {}}] as find_all_10
+
+    claim Regex.texts(".", "a\nb") == ["a", "b"] as texts_10
+
+    claim Regex.find_all(".+",
+            "one\ntwo") == [{"start": 0, "end": 3, "text": "one", "groups": [], "named": {}},
+            {"start": 4, "end": 7, "text": "two", "groups": [], "named": {}}] as find_all_11
+
+    claim Regex.texts(".+", "one\ntwo") == ["one", "two"] as texts_11
+
+    claim Regex.find_all(Regex.compile(".+", "s"), "one\ntwo") == [{"start": 0, "end": 7,
+            "text": "one\ntwo", "groups": [], "named": {}}] as find_all_12
+
+    claim Regex.texts(Regex.compile(".+", "s"), "one\ntwo") == ["one\ntwo"] as texts_12
+
+    claim Regex.find_all("[abc]+", "xxabcabcxx") == [{"start": 2, "end": 8, "text": "abcabc",
+            "groups": [], "named": {}}] as find_all_13
+
+    claim Regex.texts("[abc]+", "xxabcabcxx") == ["abcabc"] as texts_13
+
+    claim Regex.find_all("[^abc]+", "abcxyzabc") == [{"start": 3, "end": 6, "text": "xyz",
+            "groups": [], "named": {}}] as find_all_14
+
+    claim Regex.texts("[^abc]+", "abcxyzabc") == ["xyz"] as texts_14
+
+    claim Regex.find_all("[a-c0-2]+", "z0a1b2c3") == [{"start": 1, "end": 7, "text": "0a1b2c",
+            "groups": [], "named": {}}] as find_all_15
+
+    claim Regex.texts("[a-c0-2]+", "z0a1b2c3") == ["0a1b2c"] as texts_15
+
+    claim Regex.find_all("[]a]+", "]a]b") == [{"start": 0, "end": 3, "text": "]a]", "groups": [],
+            "named": {}}] as find_all_16
+
+    claim Regex.texts("[]a]+", "]a]b") == ["]a]"] as texts_16
+
+    claim Regex.find_all("[b-]+", "a-b-c") == [{"start": 1, "end": 4, "text": "-b-", "groups": [],
+            "named": {}}] as find_all_17
+
+    claim Regex.texts("[b-]+", "a-b-c") == ["-b-"] as texts_17
+
+    claim Regex.find_all("\\d+",
+            "a12b345") == [{"start": 1, "end": 3, "text": "12", "groups": [], "named": {}},
+            {"start": 4, "end": 7, "text": "345", "groups": [], "named": {}}] as find_all_18
+
+    claim Regex.texts("\\d+", "a12b345") == ["12", "345"] as texts_18
+
+    claim Regex.find_all("\\D+", "12ab34") == [{"start": 2, "end": 4, "text": "ab", "groups": [],
+            "named": {}}] as find_all_19
+
+    claim Regex.texts("\\D+", "12ab34") == ["ab"] as texts_19
+
+    claim Regex.find_all("\\w+", "--ab_1--") == [{"start": 2, "end": 6, "text": "ab_1",
+            "groups": [], "named": {}}] as find_all_20
+
+    claim Regex.texts("\\w+", "--ab_1--") == ["ab_1"] as texts_20
+
+    claim Regex.find_all("\\W+", "ab--cd") == [{"start": 2, "end": 4, "text": "--", "groups": [],
+            "named": {}}] as find_all_21
+
+    claim Regex.texts("\\W+", "ab--cd") == ["--"] as texts_21
+
+    claim Regex.find_all("\\s+", "a  \t b") == [{"start": 1, "end": 5, "text": "  \t ",
+            "groups": [], "named": {}}] as find_all_22
+
+    claim Regex.texts("\\s+", "a  \t b") == ["  \t "] as texts_22
+
+    claim Regex.find_all("\\S+",
+            "  ab  cd") == [{"start": 2, "end": 4, "text": "ab", "groups": [], "named": {}},
+            {"start": 6, "end": 8, "text": "cd", "groups": [], "named": {}}] as find_all_23
+
+    claim Regex.texts("\\S+", "  ab  cd") == ["ab", "cd"] as texts_23
+
+    claim Regex.find_all("[\\d_]+", "a1_2b") == [{"start": 1, "end": 4, "text": "1_2", "groups": [],
+            "named": {}}] as find_all_24
+
+    claim Regex.texts("[\\d_]+", "a1_2b") == ["1_2"] as texts_24
+
+    claim Regex.find_all("\\bcat\\b",
+            "cat concat cat.") == [{"start": 0, "end": 3, "text": "cat", "groups": [], "named": {}},
+            {"start": 11, "end": 14, "text": "cat", "groups": [], "named": {}}] as find_all_25
+
+    claim Regex.texts("\\bcat\\b", "cat concat cat.") == ["cat", "cat"] as texts_25
+
+    claim Regex.find_all("\\Bcat", "cat concat") == [{"start": 7, "end": 10, "text": "cat",
+            "groups": [], "named": {}}] as find_all_26
+
+    claim Regex.texts("\\Bcat", "cat concat") == ["cat"] as texts_26
+
+    claim Regex.find_all("^a", "ab\na") == [{"start": 0, "end": 1, "text": "a", "groups": [],
+            "named": {}}] as find_all_27
+
+    claim Regex.texts("^a", "ab\na") == ["a"] as texts_27
+
+    claim Regex.find_all(Regex.compile("^a", "m"),
+            "ab\na") == [{"start": 0, "end": 1, "text": "a", "groups": [], "named": {}},
+            {"start": 3, "end": 4, "text": "a", "groups": [], "named": {}}] as find_all_28
+
+    claim Regex.texts(Regex.compile("^a", "m"), "ab\na") == ["a", "a"] as texts_28
+
+    claim Regex.find_all("b$", "ab\nb") == [{"start": 3, "end": 4, "text": "b", "groups": [],
+            "named": {}}] as find_all_29
+
+    claim Regex.texts("b$", "ab\nb") == ["b"] as texts_29
+
+    claim Regex.find_all(Regex.compile("b$", "m"),
+            "ab\nb") == [{"start": 1, "end": 2, "text": "b", "groups": [], "named": {}},
+            {"start": 3, "end": 4, "text": "b", "groups": [], "named": {}}] as find_all_30
+
+    claim Regex.texts(Regex.compile("b$", "m"), "ab\nb") == ["b", "b"] as texts_30
+
+    claim Regex.find_all("\\Aab", "abab") == [{"start": 0, "end": 2, "text": "ab", "groups": [],
+            "named": {}}] as find_all_31
+
+    claim Regex.texts("\\Aab", "abab") == ["ab"] as texts_31
+
+    claim Regex.find_all("ab\\Z", "abab") == [{"start": 2, "end": 4, "text": "ab", "groups": [],
+            "named": {}}] as find_all_32
+
+    claim Regex.texts("ab\\Z", "abab") == ["ab"] as texts_32
+
+    claim Regex.find_all("a|b|c",
+            "xbxcxa") == [{"start": 1, "end": 2, "text": "b", "groups": [], "named": {}},
+            {"start": 3, "end": 4, "text": "c", "groups": [], "named": {}},
+            {"start": 5, "end": 6, "text": "a", "groups": [], "named": {}}] as find_all_33
+
+    claim Regex.texts("a|b|c", "xbxcxa") == ["b", "c", "a"] as texts_33
+
+    claim Regex.find_all("ab|a", "ab") == [{"start": 0, "end": 2, "text": "ab", "groups": [],
+            "named": {}}] as find_all_34
+
+    claim Regex.texts("ab|a", "ab") == ["ab"] as texts_34
+
+    claim Regex.find_all("a|ab",
+            "ab") == [{"start": 0, "end": 1, "text": "a", "groups": [], "named": {}}] as find_all_35
+
+    claim Regex.texts("a|ab", "ab") == ["a"] as texts_35
+
+    claim Regex.find_all("(a)(b)?",
+            "ac ab") == [{"start": 0, "end": 1, "text": "a", "groups": ["a", absent], "named": {}},
+            {"start": 3, "end": 5, "text": "ab", "groups": ["a", "b"], "named": {}}] as find_all_36
+
+    claim Regex.texts("(a)(b)?", "ac ab") == ["a", "ab"] as texts_36
+
+    claim Regex.find_all("(a|b)+", "abba") == [{"start": 0, "end": 4, "text": "abba",
+            "groups": ["a"], "named": {}}] as find_all_37
+
+    claim Regex.texts("(a|b)+", "abba") == ["abba"] as texts_37
+
+    claim Regex.find_all("(?:a|b)+", "abba") == [{"start": 0, "end": 4, "text": "abba",
+            "groups": [], "named": {}}] as find_all_38
+
+    claim Regex.texts("(?:a|b)+", "abba") == ["abba"] as texts_38
+
+    claim Regex.find_all("(?P<x>a)(?P<y>b)", "xab") == [{"start": 1, "end": 3, "text": "ab",
+            "groups": ["a", "b"], "named": {"x": "a", "y": "b"}}] as find_all_39
+
+    claim Regex.texts("(?P<x>a)(?P<y>b)", "xab") == ["ab"] as texts_39
+
+    claim Regex.find_all("(\\d+)-(\\d+)", "tel 12-345") == [{"start": 4, "end": 10,
+            "text": "12-345", "groups": ["12", "345"], "named": {}}] as find_all_40
+
+    claim Regex.texts("(\\d+)-(\\d+)", "tel 12-345") == ["12-345"] as texts_40
+
+    claim (column_of(Regex.find_all("(a*)*", "aab"), "text") == ["aa", "", ""]
+    ) as find_all_41_texts_only
+
+    claim Regex.texts("(a*)*", "aab") == ["aa", "", ""] as texts_41
+
+    claim (column_of(Regex.find_all("(a|b*)*c", "aabbc"), "text") == ["aabbc"]
+    ) as find_all_42_texts_only
+
+    claim Regex.texts("(a|b*)*c", "aabbc") == ["aabbc"] as texts_42
+
+    claim Regex.find_all("(a*)+",
+            "b") == [{"start": 0, "end": 0, "text": "", "groups": [""], "named": {}},
+            {"start": 1, "end": 1, "text": "", "groups": [""], "named": {}}] as find_all_43
+
+    claim Regex.texts("(a*)+", "b") == ["", ""] as texts_43
+
+    claim Regex.find_all("x*",
+            "abc") == [{"start": 0, "end": 0, "text": "", "groups": [], "named": {}},
+            {"start": 1, "end": 1, "text": "", "groups": [], "named": {}},
+            {"start": 2, "end": 2, "text": "", "groups": [], "named": {}},
+            {"start": 3, "end": 3, "text": "", "groups": [], "named": {}}] as find_all_44
+
+    claim Regex.texts("x*", "abc") == ["", "", "", ""] as texts_44
+
+    claim Regex.find_all("",
+            "abc") == [{"start": 0, "end": 0, "text": "", "groups": [], "named": {}},
+            {"start": 1, "end": 1, "text": "", "groups": [], "named": {}},
+            {"start": 2, "end": 2, "text": "", "groups": [], "named": {}},
+            {"start": 3, "end": 3, "text": "", "groups": [], "named": {}}] as find_all_45
+
+    claim Regex.texts("", "abc") == ["", "", "", ""] as texts_45
+
+    claim Regex.find_all(Regex.compile("A", "i"),
+            "aAa") == [{"start": 0, "end": 1, "text": "a", "groups": [], "named": {}},
+            {"start": 1, "end": 2, "text": "A", "groups": [], "named": {}},
+            {"start": 2, "end": 3, "text": "a", "groups": [], "named": {}}] as find_all_46
+
+    claim Regex.texts(Regex.compile("A", "i"), "aAa") == ["a", "A", "a"] as texts_46
+
+    claim Regex.find_all(Regex.compile("[a-c]+", "i"), "xAbCx") == [{"start": 1, "end": 4,
+            "text": "AbC", "groups": [], "named": {}}] as find_all_47
+
+    claim Regex.texts(Regex.compile("[a-c]+", "i"), "xAbCx") == ["AbC"] as texts_47
+    claim Regex.find_all("a.c", "a\nc") == [] as find_all_48
+    claim Regex.texts("a.c", "a\nc") == [] as texts_48
+
+    claim Regex.find_all(Regex.compile("a.c", "s"), "a\nc") == [{"start": 0, "end": 3,
+            "text": "a\nc", "groups": [], "named": {}}] as find_all_49
+
+    claim Regex.texts(Regex.compile("a.c", "s"), "a\nc") == ["a\nc"] as texts_49
+
+    claim Regex.find_all("\\.", "a.b") == [{"start": 1, "end": 2, "text": ".", "groups": [],
+            "named": {}}] as find_all_50
+
+    claim Regex.texts("\\.", "a.b") == ["."] as texts_50
+
+    claim Regex.find_all("\\\\", "a\\b") == [{"start": 1, "end": 2, "text": "\\", "groups": [],
+            "named": {}}] as find_all_51
+
+    claim Regex.texts("\\\\", "a\\b") == ["\\"] as texts_51
+
+    claim Regex.find_all("\\*+", "a***b") == [{"start": 1, "end": 4, "text": "***", "groups": [],
+            "named": {}}] as find_all_52
+
+    claim Regex.texts("\\*+", "a***b") == ["***"] as texts_52
+
+    claim Regex.find_all("\\t", "a\tb") == [{"start": 1, "end": 2, "text": "\t", "groups": [],
+            "named": {}}] as find_all_53
+
+    claim Regex.texts("\\t", "a\tb") == ["\t"] as texts_53
+
+    claim Regex.find_all("(a)|(b)", "b") == [{"start": 0, "end": 1, "text": "b",
+            "groups": [absent, "b"], "named": {}}] as find_all_54
+
+    claim Regex.texts("(a)|(b)", "b") == ["b"] as texts_54
+
+    claim Regex.find_all("(?:(a)|b)*",
+            "ab") == [{"start": 0, "end": 2, "text": "ab", "groups": ["a"], "named": {}},
+            {"start": 2, "end": 2, "text": "", "groups": [absent], "named": {}}] as find_all_55
+
+    claim Regex.texts("(?:(a)|b)*", "ab") == ["ab", ""] as texts_55
+
+    claim Regex.find_all("^$",
+            "") == [{"start": 0, "end": 0, "text": "", "groups": [], "named": {}}] as find_all_56
+
+    claim Regex.texts("^$", "") == [""] as texts_56
+
+test "replacing, with a group and the whole match put back, and a limit":
+    claim Regex.replace("\\s+", "a  b   c", " ") == "a b c" as replace_0
+    claim Regex.replace_limit("\\s+", "a  b   c", " ", 1) == "a b   c" as replace_limit_0
+    claim Regex.replace("(\\w)(\\d)", "a1 b2", "\\2\\1") == "1a 2b" as replace_1
+    claim Regex.replace_limit("(\\w)(\\d)", "a1 b2", "\\2\\1", 1) == "1a b2" as replace_limit_1
+    claim Regex.replace("(?P<w>\\w+)", "hi there", "<\\g<w>>") == "<hi> <there>" as replace_2
+
+    claim (Regex.replace_limit("(?P<w>\\w+)", "hi there", "<\\g<w>>", 1) == "<hi> there"
+    ) as replace_limit_2
+
+    claim Regex.replace("a*", "baac", "-") == "-b--c-" as replace_3
+    claim Regex.replace_limit("a*", "baac", "-", 1) == "-baac" as replace_limit_3
+    claim Regex.replace("x", "abc", "y") == "abc" as replace_4
+    claim Regex.replace_limit("x", "abc", "y", 1) == "abc" as replace_limit_4
+    claim Regex.replace("(a)|b", "ab", "[\\1]") == "[a][]" as replace_5
+    claim Regex.replace_limit("(a)|b", "ab", "[\\1]", 1) == "[a]b" as replace_limit_5
+    claim Regex.replace("\\d", "a1b2c3", "\\g<0>\\g<0>") == "a11b22c33" as replace_6
+    claim Regex.replace_limit("\\d", "a1b2c3", "\\g<0>\\g<0>", 1) == "a11b2c3" as replace_limit_6
+    claim Regex.replace("b", "abab", "\\\\n") == "a\\na\\n" as replace_7
+    claim Regex.replace_limit("b", "abab", "\\\\n", 1) == "a\\nab" as replace_limit_7
+
+test "splitting at a pattern, with the groups of each match between the pieces":
+    claim Regex.split(",\\s*", "a, b,c") == ["a", "b", "c"] as split_0
+    claim Regex.split_limit(",\\s*", "a, b,c", 1) == ["a", "b,c"] as split_limit_0
+    claim Regex.split("\\s+", "  a b  ") == ["", "a", "b", ""] as split_1
+    claim Regex.split_limit("\\s+", "  a b  ", 1) == ["", "a b  "] as split_limit_1
+    claim Regex.split("(,)", "a,b,c") == ["a", ",", "b", ",", "c"] as split_2
+    claim Regex.split_limit("(,)", "a,b,c", 1) == ["a", ",", "b,c"] as split_limit_2
+    claim Regex.split("x*", "abc") == ["", "a", "b", "c", ""] as split_3
+    claim Regex.split_limit("x*", "abc", 1) == ["", "abc"] as split_limit_3
+    claim Regex.split("(a)|b", "1a2b3") == ["1", "a", "2", absent, "3"] as split_4
+    claim Regex.split_limit("(a)|b", "1a2b3", 1) == ["1", "a", "2b3"] as split_limit_4
+    claim Regex.split("\\d", "a1b2c") == ["a", "b", "c"] as split_5
+    claim Regex.split_limit("\\d", "a1b2c", 1) == ["a", "b2c"] as split_limit_5
+    claim Regex.split("z", "abc") == ["abc"] as split_6
+    claim Regex.split_limit("z", "abc", 1) == ["abc"] as split_limit_6
+
+test "escaping text so that it matches only itself, and finding from a place":
+    claim Regex.escape("1+1=2?") == "1\\+1=2\\?" as escape_0
+    claim Regex.matches(Regex.escape("1+1=2?"), "1+1=2?") as an_escaped_text_matches_itself_0
+    claim Regex.escape("a.b*c") == "a\\.b\\*c" as escape_1
+    claim Regex.matches(Regex.escape("a.b*c"), "a.b*c") as an_escaped_text_matches_itself_1
+    claim Regex.escape("(x)[y]{z}") == "\\(x\\)\\[y\\]\\{z\\}" as escape_2
+    claim Regex.matches(Regex.escape("(x)[y]{z}"), "(x)[y]{z}") as an_escaped_text_matches_itself_2
+    claim Regex.escape("plain") == "plain" as escape_3
+    claim Regex.matches(Regex.escape("plain"), "plain") as an_escaped_text_matches_itself_3
+    claim Regex.escape("a b\tc") == "a\\ b\\\tc" as escape_4
+    claim Regex.matches(Regex.escape("a b\tc"), "a b\tc") as an_escaped_text_matches_itself_4
+    claim Regex.escape("^$|\\") == "\\^\\$\\|\\\\" as escape_5
+    claim Regex.matches(Regex.escape("^$|\\"), "^$|\\") as an_escaped_text_matches_itself_5
+    claim Regex.escape("#&~-") == "\\#\\&\\~\\-" as escape_6
+    claim Regex.matches(Regex.escape("#&~-"), "#&~-") as an_escaped_text_matches_itself_6
+
+    claim Regex.find_from("a", "banana", 2) == {"start": 3, "end": 4, "text": "a", "groups": [],
+            "named": {}} as find_from_0
+
+    claim Regex.find_from("a", "banana", 6) == absent as find_from_1
+
+    claim Regex.find_from("a", "banana", 0) == {"start": 1, "end": 2, "text": "a", "groups": [],
+            "named": {}} as find_from_2
+
+    claim Regex.find_from("\\d+", "a1b22c333", 3) == {"start": 3, "end": 5, "text": "22",
+            "groups": [], "named": {}} as find_from_3
+
+test "a pattern that is not valid, that this engine does not have, or that is too big is a named failure":
+    attempt:
+        broken = Regex.find("(", "a")
+        claim no as a_group_not_closed_fails
+    on failure as why:
+        claim why == "RegexBadPattern" as a_group_not_closed_is_named
+
+    attempt:
+        broken = Regex.find("[a", "a")
+        claim no as a_class_not_closed_fails
+    on failure as why:
+        claim why == "RegexBadPattern" as a_class_not_closed_is_named
+
+    attempt:
+        broken = Regex.find("*a", "a")
+        claim no as nothing_to_repeat_fails
+    on failure as why:
+        claim why == "RegexBadPattern" as nothing_to_repeat_is_named
+
+    attempt:
+        broken = Regex.find("a{2,1}", "a")
+        claim no as a_count_that_runs_backwards_fails
+    on failure as why:
+        claim why == "RegexBadPattern" as a_count_that_runs_backwards_is_named
+
+    attempt:
+        broken = Regex.find("[z-a]", "a")
+        claim no as a_range_that_runs_backwards_fails
+    on failure as why:
+        claim why == "RegexBadPattern" as a_range_that_runs_backwards_is_named
+
+    attempt:
+        broken = Regex.find("a\\", "a")
+        claim no as a_pattern_ending_in_a_backslash_fails
+    on failure as why:
+        claim why == "RegexBadPattern" as a_pattern_ending_in_a_backslash_is_named
+
+    attempt:
+        broken = Regex.find("\\q", "a")
+        claim no as an_escape_that_is_not_known_fails
+    on failure as why:
+        claim why == "RegexBadPattern" as an_escape_that_is_not_known_is_named
+
+    attempt:
+        broken = Regex.compile("a", "x")
+        claim no as a_flag_that_is_not_known_fails
+    on failure as why:
+        claim why == "RegexBadPattern" as a_flag_that_is_not_known_is_named
+
+    attempt:
+        broken = Regex.find("(a)\\1", "aa")
+        claim no as a_backreference_fails
+    on failure as why:
+        claim why == "RegexUnsupported" as a_backreference_is_named
+
+    attempt:
+        broken = Regex.find("(?=a)", "a")
+        claim no as a_lookahead_fails
+    on failure as why:
+        claim why == "RegexUnsupported" as a_lookahead_is_named
+
+    attempt:
+        broken = Regex.find("a*+", "a")
+        claim no as a_possessive_quantifier_fails
+    on failure as why:
+        claim why == "RegexUnsupported" as a_possessive_quantifier_is_named
+
+    attempt:
+        broken = Regex.find("a{2000}", "a")
+        claim no as a_count_too_big_fails
+    on failure as why:
+        claim why == "RegexTooBig" as a_count_too_big_is_named
+
+    attempt:
+        broken = Regex.replace("a", "a", "\\2")
+        claim no as a_group_that_is_not_there_fails
+    on failure as why:
+        claim why == "RegexBadReplacement" as a_group_that_is_not_there_is_named
+
+    attempt:
+        broken = Regex.replace("a", "a", "\\q")
+        claim no as an_escape_that_is_not_its_own_fails
+    on failure as why:
+        claim why == "RegexBadReplacement" as an_escape_that_is_not_its_own_is_named

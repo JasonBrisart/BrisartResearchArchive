@@ -1,0 +1,286 @@
+## Purpose:
+##     SHA-256 for compiled BCC, written in raw mode: the hash of any Phrase
+##     (its bytes), as 64 lowercase hexadecimal characters. It is how BCC proves
+##     that a file, a package, or the compiler itself is the one it should be:
+##     `bcc hash`, `bcc package`, `bcc evidence`, and the sha256() helper all
+##     use it.
+##
+## Communication / relationships:
+##     runtime/helpers.bcc calls sha256_text for the sha256() helper;
+##     runtime/storage.bcc's read_file supplies the bytes of a file. Tools and
+##     libraries hash Phrase through sha256_of:
+##     tools/evidence.bcc (hash, evidence), tools/verify.bcc (reproducible),
+##     tools/package.bcc, runtime/library/encryption.bcc (Encryption.hash), and
+##     runtime/library/gui/draw.bcc (frame_hash).
+##     runtime/crypto.bcc builds HMAC and PBKDF2 on sha_compress, sha_feed, and
+##     sha_new_state. It uses only the bitwise intrinsics Math.bit_and, bit_or,
+##     bit_xor, shift_left, and shift_right, and the allocator in
+##     runtime/memory.bcc.
+##
+## Settings / parameters:
+##     sha256_text(value) takes the address of a Phrase and returns the address
+##     of a 64-character Phrase. Words are 32-bit values held in 64-bit Wholes
+##     and reduced with a mask after every addition. The 64 round constants and
+##     the 8 starting values are stored as hexadecimal text and read when first
+##     needed, so the file holds no long literals of numbers.
+##
+##     sha_new_state, sha_copy_state, sha_feed, and sha_compress expose the
+##     algorithm in pieces for runtime/crypto.bcc (HMAC and PBKDF2 keep the
+##     state after a fixed first block and reuse it).
+##
+## Edge cases:
+##     The message is padded as the standard requires (a 1 bit, zeros, then the
+##     bit length as 8 big-endian bytes), so an empty Phrase hashes to
+##     e3b0c442... and "abc" to ba7816bf.... The allocator returns memory that
+##     was never used, so the zero padding is already in place; the padding is
+##     nevertheless written explicitly.
+##
+## Known limitations:
+##     About 20 microseconds per 64-byte block in compiled code (1 MB takes
+##     about a second); the whole message is copied once into a padded buffer.
+##
+## Examples:
+##     Runtime.sha256_text(Memory.address("abc"))  ->  "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+
+raw mode
+
+job sha_constants():
+    give "428a2f9871374491b5c0fbcfe9b5dba53956c25b59f111f1923f82a4ab1c5ed5d807aa9812835b01243185be550c7dc372be5d7480deb1fe9bdc06a7c19bf174e49b69c1efbe47860fc19dc6240ca1cc2de92c6f4a7484aa5cb0a9dc76f988da983e5152a831c66db00327c8bf597fc7c6e00bf3d5a7914706ca63511429296727b70a852e1b21384d2c6dfc53380d13650a7354766a0abb81c2c92e92722c85a2bfe8a1a81a664bc24b8b70c76c51a3d192e819d6990624f40e3585106aa07019a4c1161e376c082748774c34b0bcb5391c0cb34ed8aa4a5b9cca4f682e6ff3748f82ee78a5636f84c878148cc7020890befffaa4506cebbef9a3f7c67178f2"
+
+job sha_initial():
+    give "6a09e667bb67ae853c6ef372a54ff53a510e527f9b05688c1f83d9ab5be0cd19"
+
+job sha_hex_digit(byte: Whole):
+    provided byte >= 97:
+        give byte - 87
+
+    give byte - 48
+
+job sha_load_words(text_value: Phrase, word_count: Whole):
+    # `count` 32-bit words from hexadecimal text, into a new array of 8-byte
+    # cells
+    source = Memory.address(text_value)
+    words = Runtime.allocate(8 * word_count)
+    index = 0
+
+    during index < word_count:
+        word = 0
+        digit = 0
+
+        during digit < 8:
+            word = Math.shift_left(word,
+                    4) + Runtime.sha_hex_digit(Memory.read_byte(source + 8 + 8 * index + digit))
+
+            digit += 1
+
+        call Memory.write(words + 8 * index, word)
+        index += 1
+
+    give words
+
+job sha_rotr(x: Whole, n: Whole):
+    give Math.bit_and(Math.bit_or(Math.shift_right(x, n), Math.shift_left(x, 32 - n)), 4294967295)
+
+job sha_mask(x: Whole):
+    give Math.bit_and(x, 4294967295)
+
+job sha_expand(w: Whole):
+    # words 16 to 63 of the message schedule from words 0 to 15
+    t = 16
+
+    during t < 64:
+        a = Memory.read(w + 8 * (t - 15))
+        b = Memory.read(w + 8 * (t - 2))
+
+        s0 = Math.bit_xor(Math.bit_xor(Runtime.sha_rotr(a, 7), Runtime.sha_rotr(a, 18)),
+                Math.shift_right(a, 3))
+
+        s1 = Math.bit_xor(Math.bit_xor(Runtime.sha_rotr(b, 17), Runtime.sha_rotr(b, 19)),
+                Math.shift_right(b, 10))
+
+        call Memory.write(w + 8 * t,
+                Runtime.sha_mask(Memory.read(w + 8 * (t - 16)) + s0 + Memory.read(w + 8 * (t - 7)) + s1))
+
+        t += 1
+
+    give 0
+
+job sha_block(state: Whole, block: Whole, w: Whole, k: Whole, v: Whole):
+    # one 64-byte block: `state` holds the 8 chaining words, `v` is scratch for
+    # the 8 working variables a..h
+    t = 0
+
+    during t < 16:
+        at = block + 4 * t
+
+        word = Math.shift_left(Memory.read_byte(at), 24) + Math.shift_left(Memory.read_byte(at + 1),
+                16) + Math.shift_left(Memory.read_byte(at + 2), 8) + Memory.read_byte(at + 3)
+
+        call Memory.write(w + 8 * t, word)
+        t += 1
+
+    call Runtime.sha_compress(state, w, k, v)
+    give 0
+
+job sha_compress(state: Whole, w: Whole, k: Whole, v: Whole):
+    # the compression function on a block already loaded as 16 words at `w`
+    # (8-byte cells; the cells after them are filled by the message schedule):
+    # updates the 8 chaining words at `state`. HMAC and PBKDF2
+    # (runtime/crypto.bcc) call this directly so they can set the words of a
+    # block without turning them into bytes and back.
+    call Runtime.sha_expand(w)
+    t = 0
+
+    during t < 8:
+        call Memory.write(v + 8 * t, Memory.read(state + 8 * t))
+        t += 1
+
+    t = 0
+
+    during t < 64:
+        a = Memory.read(v)
+        b = Memory.read(v + 8)
+        c = Memory.read(v + 16)
+        d = Memory.read(v + 24)
+        e = Memory.read(v + 32)
+        f = Memory.read(v + 40)
+        g = Memory.read(v + 48)
+        h = Memory.read(v + 56)
+
+        big1 = Math.bit_xor(Math.bit_xor(Runtime.sha_rotr(e, 6), Runtime.sha_rotr(e, 11)),
+                Runtime.sha_rotr(e, 25))
+
+        choose = Math.bit_xor(Math.bit_and(e, f), Math.bit_and(Math.bit_xor(e, 4294967295), g))
+        first_term = Runtime.sha_mask(h + big1 + choose + Memory.read(k + 8 * t) + Memory.read(w + 8 * t))
+
+        big0 = Math.bit_xor(Math.bit_xor(Runtime.sha_rotr(a, 2), Runtime.sha_rotr(a, 13)),
+                Runtime.sha_rotr(a, 22))
+
+        majority = Math.bit_xor(Math.bit_xor(Math.bit_and(a, b), Math.bit_and(a, c)),
+                Math.bit_and(b, c))
+
+        second = Runtime.sha_mask(big0 + majority)
+        call Memory.write(v + 56, g)
+        call Memory.write(v + 48, f)
+        call Memory.write(v + 40, e)
+        call Memory.write(v + 32, Runtime.sha_mask(d + first_term))
+        call Memory.write(v + 24, c)
+        call Memory.write(v + 16, b)
+        call Memory.write(v + 8, a)
+        call Memory.write(v, Runtime.sha_mask(first_term + second))
+        t += 1
+
+    t = 0
+
+    during t < 8:
+        call Memory.write(state + 8 * t,
+                Runtime.sha_mask(Memory.read(state + 8 * t) + Memory.read(v + 8 * t)))
+
+        t += 1
+
+    give 0
+
+job sha_hex_word(word: Whole, target: Whole):
+    digits = Memory.address("0123456789abcdef")
+    index = 0
+
+    during index < 8:
+        nibble = Math.bit_and(Math.shift_right(word, 28 - 4 * index), 15)
+        call Memory.write_byte(target + index, Memory.read_byte(digits + 8 + nibble))
+        index += 1
+
+    give 0
+
+job sha256_text(value: Whole):
+    size = Memory.read(value)
+    padded = (Math.quotient(size + 8, 64) + 1) * 64
+    buffer = Runtime.allocate(padded)
+    call Runtime.copy_bytes(buffer, value + 8, size)
+    call Memory.write_byte(buffer + size, 128)
+    index = size + 1
+
+    during index < padded:
+        call Memory.write_byte(buffer + index, 0)
+        index += 1
+
+    bits = size * 8
+    index = 0
+
+    during index < 8:
+        call Memory.write_byte(buffer + padded - 1 - index,
+                Math.bit_and(Math.shift_right(bits, 8 * index), 255))
+
+        index += 1
+
+    state = Runtime.sha_load_words(Runtime.sha_initial(), 8)
+    k = Runtime.sha_load_words(Runtime.sha_constants(), 64)
+    w = Runtime.allocate(512)
+    v = Runtime.allocate(64)
+    at = 0
+
+    during at < padded:
+        call Runtime.sha_block(state, buffer + at, w, k, v)
+        at += 64
+
+    result = Runtime.text_new(64)
+    index = 0
+
+    during index < 8:
+        call Runtime.sha_hex_word(Memory.read(state + 8 * index), result + 8 + 8 * index)
+        index += 1
+
+    give result
+
+job sha256_of(content: Phrase):
+    # the SHA-256 of a Phrase as a Phrase (the typed form of sha256_text, for
+    # tools)
+    give Memory.text(Runtime.sha256_text(Memory.address(content)))
+
+job sha_new_state():
+    # a fresh chaining state (the standard starting values) in 8 eight-byte
+    # cells
+    give Runtime.sha_load_words(Runtime.sha_initial(), 8)
+
+job sha_copy_state(state: Whole, target: Whole):
+    t = 0
+
+    during t < 8:
+        call Memory.write(target + 8 * t, Memory.read(state + 8 * t))
+        t += 1
+
+    give target
+
+job sha_feed(state: Whole, data: Whole, size: Whole, prefix: Whole):
+    # hashes `size` bytes at `data` onto `state`, which already holds the hash
+    # of `prefix` bytes (a multiple of 64), and finishes the message: padding
+    # with the length of prefix + size bytes.
+    # Leaves the 8 words of the digest in `state`.
+    padded = (Math.quotient(size + 8, 64) + 1) * 64
+    buffer = Runtime.allocate(padded)
+    call Runtime.copy_bytes(buffer, data, size)
+    call Memory.write_byte(buffer + size, 128)
+    index = size + 1
+
+    during index < padded:
+        call Memory.write_byte(buffer + index, 0)
+        index += 1
+
+    bits = (prefix + size) * 8
+    index = 0
+
+    during index < 8:
+        call Memory.write_byte(buffer + padded - 1 - index,
+                Math.bit_and(Math.shift_right(bits, 8 * index), 255))
+
+        index += 1
+
+    k = Runtime.sha_load_words(Runtime.sha_constants(), 64)
+    w = Runtime.allocate(512)
+    v = Runtime.allocate(64)
+    at = 0
+
+    during at < padded:
+        call Runtime.sha_block(state, buffer + at, w, k, v)
+        at += 64
+
+    give state

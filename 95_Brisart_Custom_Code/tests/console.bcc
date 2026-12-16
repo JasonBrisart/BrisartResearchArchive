@@ -1,0 +1,98 @@
+## Purpose:
+##     Tests, written in BCC, for what the tools print through Runtime.put_line
+##     and Runtime.warn_line (runtime/console.bcc): a line that holds a control
+##     character never reaches the terminal with it. What a tool prints may come
+##     from a source program, a record, or a file it was given, and an escape
+##     sequence in it is run by the terminal that shows it: it can clear the
+##     screen, move the cursor back over the lines before it, or change the
+##     window's title. The jobs tested are the two that decide,
+##     Runtime.control_byte (is this byte one that may not be printed) and
+##     Runtime.printable (the Phrase with each such byte written as ?). And that
+##     a record written to standard error (Runtime.one_line, through which every
+##     ERROR and evidence line goes) is one line whatever it holds, so a field
+##     name or a path a program chose cannot start a line the run log would keep
+##     as evidence.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\console.bcc
+##     build\console-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file and runs the result. The jobs are in runtime/console.bcc and are
+##     called by Runtime.put_line and Runtime.warn_line, which every command and
+##     tool prints through. It is a raw-mode test because they are runtime
+##     primitives. A program's own `show` does not go through them, so a program
+##     may still print colours.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     A tab, a line feed, and a carriage return that begins a line feed (a
+##     CRLF) are kept; every other byte below 32, and 127, becomes ?, which
+##     includes a carriage return on its own (it moves the cursor to the start
+##     of the line and overwrites what was printed there). Bytes above 127 are
+##     kept, so UTF-8 text is not changed. A line with nothing to change is the
+##     same Phrase, not a copy.
+##
+## Known limitations:
+##     Tests the text the jobs give and not what a terminal does with it. The
+##     control characters of the 8-bit range (0x80 to 0x9F) are not changed: in
+##     UTF-8 they are parts of other characters.
+##
+## Examples:
+##     bcc.exe test tests\console.bcc build\console-tests.exe
+
+raw mode
+
+test "a line a tool prints holds no control character that a terminal would act on":
+    escape = Runtime.char_text(27)
+
+    claim (Runtime.printable("plain text") == "plain text"
+            also Runtime.printable("") == ""
+            also Runtime.printable("a\tb\nc") == "a\tb\nc"
+            also Runtime.printable("a\r\nb") == "a\r\nb"
+            also Runtime.printable("caf" + Runtime.char_text(195)) == "caf" + Runtime.char_text(195)
+    ) as ordinary_text_tabs_crlf_and_utf8_are_kept
+
+    claim (Runtime.printable("x" + escape + "[2Jy") == "x?[2Jy"
+            also Runtime.printable("a" + escape + "]0;title" + Runtime.char_text(7) + "b") == "a?]0;title?b"
+            also Runtime.printable(escape) == "?") as an_escape_sequence_is_made_harmless
+
+    claim (Runtime.printable("a" + Runtime.char_text(0) + "b") == "a?b"
+            also Runtime.printable("a" + Runtime.char_text(127) + "b") == "a?b"
+            also Runtime.printable("a" + Runtime.char_text(7) + "b") == "a?b"
+            also Runtime.printable("abc" + Runtime.char_text(8) + Runtime.char_text(8) + "xyz") == "abc??xyz"
+    ) as nul_delete_bell_and_backspace_are_made_harmless
+
+    claim (Runtime.printable("a\rb") == "a?b"
+            also Runtime.printable("ab\r") == "ab?"
+            also Runtime.printable("a\r\n\rb") == "a\r\n?b"
+    ) as a_carriage_return_is_kept_only_in_a_crlf
+
+test "control_byte says which bytes of a Phrase may not be printed":
+    text = "a\tb\nc\r\nd" + Runtime.char_text(27) + Runtime.char_text(127) + "e\r"
+    address = Memory.address(text)
+    size = Memory.read(address)
+    found = []
+    index = 0
+
+    during index < size:
+        provided Runtime.control_byte(address, index, size) == 1:
+            add index to found
+
+        index = index + 1
+
+    claim found == [8, 9, 11] as only_the_escape_the_delete_and_the_lone_carriage_return
+
+test "a record written to standard error is one line, whatever a program put in it":
+    claim Runtime.one_line("READ notes/a.txt") == "READ notes/a.txt" as an_ordinary_record_is_kept
+    claim Runtime.one_line("field\nGRANTED 3 storage.read secret") == "field?GRANTED 3 storage.read secret" as a_line_break_cannot_start_a_forged_record
+
+    claim (Runtime.one_line("a\r\nb") == "a??b"
+            also Runtime.one_line("a\tb") == "a?b"
+            also Runtime.one_line("a" + Runtime.char_text(27) + "b") == "a?b"
+            also Runtime.one_line("a" + Runtime.char_text(127)) == "a?"
+    ) as every_control_character_is_made_one_mark
+
+    claim (Runtime.one_line("") == ""
+            also Runtime.one_line("caf" + Runtime.char_text(195)) == "caf" + Runtime.char_text(195)
+    ) as nothing_and_utf8_are_kept

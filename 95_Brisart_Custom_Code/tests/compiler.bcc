@@ -1,0 +1,1950 @@
+## Purpose:
+##     Unit tests, written in BCC, for the compiler in compiler/: byte encoding,
+##     AArch64 instruction encodings (including the sequence that calls into
+##     Windows with its first eight arguments in registers and the rest on the
+##     stack), the parser's accepted language and its error messages (the
+##     expression grammar is compiler/expressions.bcc's), the checker's rules
+##     (names, calls, arity, purity, raw mode, define and redefine, loops,
+##     declared types) and type inference, module merging, Exact literals and
+##     division, the shape of the produced executable, the statements `bcc
+##     trace` adds (Pipeline.traced), which runtime files a program is given
+##     (Pipeline.needed, Parser.call_targets), parameters without a type, how
+##     `collect` and `unpack` are lowered (what they run as is tests/forms.bcc),
+##     that BCC accepts only its own words, and that a word of another language
+##     is no word of it (compiler/vocabulary.bcc, which also owns the helper
+##     names), the table of Windows functions the checker and the executable
+##     writer share (compiler/winapi.bcc), what a type is and how two types
+##     relate (compiler/types.bcc), and the table of jobs the compiler
+##     implements inline (compiler/intrinsics.bcc). That the library names,
+##     files, help, and tests agree with the registry is tests/registry.bcc, and
+##     the effects libraries give are tests/effects.bcc. And that
+##     GetFinalPathNameByHandleA is imported from KERNEL32 with four arguments.
+##     And that a short form is held to the nesting limit as the compiler reads
+##     it: a statement at block level 21 is read, and the same statement with a
+##     guard, which is read one level deeper, is refused on the line it was
+##     written. And that a row of more than 32,768 characters, a bracket that
+##     runs on past it, and a line of hundreds of spaces are each refused by
+##     their line, and a bracket that closes within the limit is read as before.
+##     A number may be written with an exponent (6.02e23, 1e-9) and is an Exact;
+##     the lexer writes it out as digits and a point.
+##     And that the comparisons and the arithmetic may be written in words
+##     (equals, differs from, below, above, at most, at least, plus, minus,
+##     times, divided by, remainder after dividing by): each is read as its
+##     symbol, only straight after a value, whole or not at all, and a row
+##     written with them builds to the same executable as the row with the
+##     symbols.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\compiler.bcc
+##     build\compiler-tests.exe`; `bcc verify` (tools/verify.bcc) does that for
+##     every tests\*.bcc file and runs the result. Uses compiler/pipeline.bcc,
+##     which loads every other compiler/ file the build needs, so the tests
+##     exercise the compiler by running it.
+##
+## Settings / parameters:
+##     Program.runtime() returns a stub runtime that defines every job
+##     compiler/codegen.bcc calls, each of which only exits; helper calls
+##     therefore report "is not compiled yet" here, and the real runtime is
+##     exercised by tests/decimal.bcc and the parity programs in tests/programs.
+##
+## Edge cases:
+##     Each encoding check names the AArch64 instruction form it expects (adds,
+##     subs, smulh and mul and a compare of the high half, mov and movk, b, bl,
+##     b.ne over b, cmp and cset, stp for a frame, adrp and ldr and blr for an
+##     import call). A row nested too deeply to compile (brackets or blocks) is
+##     refused with its line and the rule. Program.runtime() is a stub with
+##     thirteen jobs, so a program checked with it may use only the helpers the
+##     checker types without the runtime (range, quotient, type_name, text,
+##     length, slice, unique, sorted, join, index_of, integer) and none of the
+##     runtime's libraries; a test that checks a program written with an actor
+##     form uses Program.actors_runtime(), the stub with the Actors library
+##     added.
+##
+## Known limitations:
+##     These tests describe compiled output by its bytes; the behaviour of
+##     running executables is checked by the parity programs, which `bcc verify`
+##     compiles, runs, and compares with their recorded output.
+##
+## Examples:
+##     bcc.exe test tests\compiler.bcc build\compiler-tests.exe
+
+needs "../compiler/pipeline.bcc"
+needs "../compiler/vocabulary.bcc"
+needs "../compiler/expressions.bcc"
+needs "../compiler/types.bcc"
+needs "../compiler/intrinsics.bcc"
+
+job runtime():
+    # a stub runtime: every job compiled code can call, each of which only exits
+    give Pipeline.prepare([Program.stub_source()]).runtime
+
+job stub_source():
+    # the source of the stub runtime
+    names = ["show(v: Whole, t: Whole)", "report(v: Whole, t: Whole)", "report_success()",
+            "report_absent()", "overflow()", "loop_limit()", "depth_limit()", "division_by_zero()",
+            "tx_begin()", "tx_commit()", "tx_rollback()", "tx_fail(failure: Phrase)",
+            "trace_line(where: Phrase, line: Whole)"]
+
+    source = "raw mode\n"
+
+    walk name through names:
+        source = source + "job " + name + ":\n    call Process.exit(0)\n"
+
+    give source
+
+job scoped_runtime():
+    # the stub runtime with the job whose text Pipeline.with_scope sets
+    source = Program.stub_source() + "job scope_rules():\n    give \"BCC-SCOPE-NONE\"\n"
+    give Pipeline.prepare([source]).runtime
+
+test "little-endian and two's-complement encoding":
+    claim Bytes.le(258, 2) == [2, 1] as two_bytes
+    claim Bytes.le(-1, 4) == [255, 255, 255, 255] as minus_one_in_four_bytes
+    claim Bytes.le(-9223372036854775808, 8) == [0, 0, 0, 0, 0, 0, 0, 128] as minimum_integer
+
+    claim (Bytes.le(9223372036854775807, 8) == [255, 255, 255, 255, 255, 255, 255, 127]
+    ) as maximum_integer
+
+    claim Bytes.align(513, 512) == 1024 also Bytes.align(512, 512) == 512 as alignment
+
+test "instruction encodings":
+    claim Arm64.add_operands() == [0, 0, 1, 171] as add_is_adds
+    claim Arm64.subtract_operands() == [0, 0, 1, 235] as subtract_is_subs
+
+    claim (Arm64.multiply_operands() == [2, 124, 65, 155, 0, 124, 1, 155, 95, 252, 128, 235]
+    ) as multiply_checks_the_high_half
+
+    claim Arm64.negate_value() == [224, 3, 0, 235] as negate_is_negs
+    claim Arm64.load_integer(1) == [32, 0, 128, 210] as a_small_constant_is_one_instruction
+    claim Arm64.load_integer(-1) == [0, 0, 128, 146] as minus_one_is_movn
+    claim Arm64.load_integer(-2) == [32, 0, 128, 146] as minus_two_is_movn_one
+    claim Arm64.load_integer(65536) == [32, 0, 160, 210] as a_constant_in_the_second_chunk
+    claim Arm64.load_integer(4294967296) == [32, 0, 192, 210] as a_constant_in_the_third_chunk
+
+    claim (Arm64.load_integer(65537) == [32, 0, 128, 210, 32, 0, 160, 242]
+    ) as two_chunks_are_movz_and_movk
+
+    claim Arm64.load_integer(0) == [0, 0, 128, 210] as zero_is_movz_zero
+
+    claim (Arm64.load_integer(-9223372036854775808) == [0, 0, 240, 210]
+    ) as the_minimum_whole_is_one_chunk_and_three_empty
+
+    claim Arm64.jump(100, 0) == [25, 0, 0, 20] as a_forward_jump
+    claim Arm64.jump(0, 12) == [253, 255, 255, 23] as a_backward_jump
+    claim Arm64.call(8, 0) == [2, 0, 0, 148] as a_call
+
+    claim (Arm64.jump_if_zero(100, 0) == [65, 0, 0, 84, 24, 0, 0, 20]
+    ) as jump_if_zero_is_a_short_branch_over_a_jump
+
+    claim Arm64.jump_if_not_zero(100, 0) == [64, 0, 0, 84, 24, 0, 0, 20] as jump_if_not_zero
+    claim Arm64.jump_if_overflow(100, 8) == [71, 0, 0, 84, 22, 0, 0, 20] as jump_if_overflow
+    claim Arm64.compare("<") == [31, 0, 1, 235, 224, 167, 159, 154] as less_than
+    claim Arm64.compare("==") == [31, 0, 1, 235, 224, 23, 159, 154] as equal
+
+    claim Arm64.push_value() + Arm64.pop_value() + Arm64.pop_right() == [224, 15, 31, 248, 224, 7,
+            65, 248, 225, 7, 65, 248] as push_and_pop
+
+    claim Arm64.pop_operands() == [225, 3, 0, 170, 224, 7, 65, 248] as the_operands
+    claim Arm64.prologue(32) == [253, 123, 191, 169, 253, 3, 0, 145, 255, 131, 0, 209] as a_frame
+
+    claim (Arm64.return_value() == [191, 3, 0, 145, 253, 123, 193, 168, 192, 3, 95, 214]
+    ) as and_leaving_it
+
+    claim (Arm64.load_slot(-8) + Arm64.store_slot(-8) == [160, 131, 95, 248, 160, 131, 31, 248]
+    ) as a_local_in_reach
+
+    claim Arm64.load_slot(16) == [160, 3, 65, 248] as an_argument_in_ldur_reach
+    claim Arm64.load_slot(512) == [160, 3, 65, 249] as and_one_beyond_it
+
+    claim (Arm64.load_slot(-1000) == [17, 125, 128, 210, 177, 3, 17, 203, 32, 2, 64, 249]
+    ) as a_local_out_of_reach
+
+    claim (Arm64.adjust_stack(5000) == [255, 195, 63, 209, 255, 3, 0, 249, 255, 99, 14, 209]
+    ) as a_frame_over_a_page_touches_each_page_it_passes
+
+    claim Arm64.adjust_stack(4080) == [255, 195, 63, 209] as a_frame_of_4080_bytes_is_one_step
+
+    claim (Arm64.test_value() + Arm64.truth() == [31, 0, 0, 241, 31, 0, 0, 241, 224, 7, 159, 154]
+    ) as the_test
+
+    claim Arm64.flip() == [48, 0, 128, 210, 0, 0, 16, 202] as flip
+
+    claim Arm64.signed_divide() + Arm64.remainder_to_value() == [3, 12, 193, 154, 98, 128, 1, 155,
+            224, 3, 3, 170, 224, 3, 2, 170] as the_divide
+
+    claim (Arm64.bitwise("shl") + Arm64.bitwise("shr") == [0, 32, 193, 154, 0, 36, 193, 154]
+    ) as shifts
+
+    claim Arm64.read_word() + Arm64.read_byte() + Arm64.write_word() + Arm64.write_byte() == [0, 0,
+            64, 249, 0, 0, 64, 57, 32, 0, 0, 249, 32, 0, 0, 57] as memory
+
+    claim Arm64.narrow(32) + Arm64.narrow(16) + Arm64.narrow(8) + Arm64.read_32() + Arm64.write_32() == [224,
+            3, 0, 42, 0, 60, 0, 83, 0, 28, 0, 83, 0, 0, 64, 185, 32, 0, 0, 185] as widths
+
+    claim (Arm64.address_of(12304, 16384) == [224, 255, 255, 240, 0, 64, 0, 145]
+    ) as an_address_in_the_page_before
+
+    claim (Arm64.call_import(12312, 16384) == [240, 255, 255, 240, 16, 14, 64, 249, 0, 2, 63, 214]
+    ) as an_import_call
+
+    claim Arm64.argument_slot(3, 0) == 48 as an_argument_slot
+
+    claim Arm64.call_windows(12304, 2, 16384) == [243, 3, 0, 145, 96, 10, 64, 249, 97, 2, 64, 249,
+            240, 255, 255, 240, 16, 10, 64, 249, 0, 2, 63, 214, 127, 130, 0,
+            145] as a_call_into_windows_with_two_arguments_takes_both_from_the_pushed_slots_into_registers
+
+    claim Arm64.call_windows(12304, 10, 16384) == [243, 3, 0, 145, 255, 67, 0, 209, 112, 10, 64,
+            249, 240, 3, 0, 249, 112, 2, 64, 249, 240, 7, 0, 249, 96, 74, 64, 249, 97, 66, 64, 249,
+            98, 58, 64, 249, 99, 50, 64, 249, 100, 42, 64, 249, 101, 34, 64, 249, 102, 26, 64, 249,
+            103, 18, 64, 249, 240, 255, 255, 240, 16, 10, 64, 249, 0, 2, 63, 214, 127, 130, 2,
+            145] as and_with_ten_the_last_two_go_on_the_stack_at_sp_and_sp_plus_8_in_a_16_byte_aligned_area
+
+test "parser accepts the Whole subset":
+    parsed = Parser.program("job start():\n    x = -(2 + 3) * 4\n    during x < 0:\n        x += 7\n    provided x == 1:\n        show x\n    otherwise provided x > 1:\n        show 0 - x\n    otherwise:\n        give success\n    give x\n")
+    claim parsed.error == absent as parsed
+    claim measure(parsed.operations[0].body) == 4 as four_statements
+    claim parsed.operations[0].body[2].otherwise[0].kind == "if" as elif_is_nested_if
+
+test "parser and checker report the first problem with its line":
+    claim (Pipeline.check(["job start():\n    show 7 / 2 + 7 % 2\n"], Program.runtime()).ok
+    ) as division_and_modulo
+
+    claim Pipeline.check(["job start():\n    show y\n"],
+            Program.runtime()).error == "line 2: unknown name y" as unknown_name
+
+    claim (Pipeline.check(["job start():\n    show 1 < 2\n"], Program.runtime()).ok
+    ) as comparison_value
+
+    claim Pipeline.check(["job start():\n    provided 1 == 2 == 3:\n        show 1\n"],
+            Program.runtime()).error == "line 2: a comparison has two sides; join two comparisons with also: a < b also b < c" as chained
+
+    claim Pipeline.check(["job start():\n    show 9223372036854775808\n"],
+            Program.runtime()).error == "line 2: Whole literal 9223372036854775808 does not fit in 64 bits" as literal_range
+
+    claim Pipeline.check(["job start():\n    give 1\nshow 1\n"],
+            Program.runtime()).error == "line 3: expected job name(...):" as program_shape
+
+    claim Pipeline.check(["job start():\n    show nonsense([1])\n"],
+            Program.runtime()).error == "line 2: unknown helper: nonsense; if it is one of your own jobs, write Program.nonsense(...)" as unknown_helper
+
+test "executable layout":
+    compiled = Pipeline.build(["job start():\n    give 42\n"], Program.runtime(), "program")
+    image = compiled.bytes
+    claim compiled.ok as compiled
+    claim excerpt(image, 0, 2) == [77, 90] as dos_signature
+    claim excerpt(image, 64, 70) == [80, 69, 0, 0, 100, 170] as pe_signature_and_arm64
+    claim excerpt(image, 88, 90) == [11, 2] as pe32_plus
+    claim measure(image) % 512 == 0 as file_alignment
+
+    claim image == Pipeline.build(["job start():\n    give 42\n"], Program.runtime(),
+            "program").bytes as deterministic
+
+test "a text literal is written as UTF-8, any character of Unicode but a control character":
+    e_acute = Strings.from_code(233)
+    yen = Strings.from_code(165)
+    snowman = Strings.from_code(9731)
+    smile = Strings.from_code(128578)
+
+    claim (Bytes.utf8("abc") == Bytes.ascii("abc")
+            also Bytes.utf8("a\tb\nc\r") == Bytes.ascii("a\tb\nc\r")
+    ) as plain_ascii_is_the_bytes_it_always_was
+
+    claim (Bytes.utf8("caf" + e_acute) == [99, 97, 102, 195, 169]
+            also Bytes.utf8(yen) == [194, 165]
+            also Bytes.utf8(snowman) == [226, 152, 131]
+            also Bytes.utf8(smile) == [240, 159, 153, 130]
+    ) as two_three_and_four_byte_characters_are_their_UTF_8_bytes
+
+    claim (Bytes.utf8_of(128) == [194, 128]
+            also Bytes.utf8_of(2047) == [223, 191]
+            also Bytes.utf8_of(2048) == [224, 160, 128]
+            also Bytes.utf8_of(65535) == [239, 191, 191]
+            also Bytes.utf8_of(65536) == [240, 144, 128, 128]
+            also Bytes.utf8_of(1114111) == [244, 143, 191, 191]
+    ) as each_length_begins_and_ends_where_UTF_8_says
+
+    claim (Bytes.code_of(e_acute) == 233
+            also Bytes.code_of(smile) == 128578
+            also Bytes.code_of("A") == 65
+            also Bytes.is_text("caf" + e_acute + " " + snowman + smile)
+            also Bytes.is_text("")) as a_character_of_any_script_is_a_character_a_literal_may_hold
+
+    claim (Bytes.is_text("a" + Strings.from_code(27) + "[2J") == no
+            also Bytes.is_text(Strings.from_code(0)) == no
+            also Bytes.is_text(Strings.from_code(7)) == no
+            also Bytes.is_text(Strings.from_code(127)) == no
+            also Bytes.is_text(Strings.from_code(133)) == no
+            also Bytes.is_text(Strings.from_code(155)) == no
+            also Bytes.is_text("\t\n\r") == yes
+    ) as a_control_character_is_refused_so_a_literal_cannot_carry_an_escape_sequence
+
+    claim (Bytes.shown("a" + Strings.from_code(27) + "[2J") == "a?[2J"
+            also Bytes.shown("caf" + e_acute) == "caf" + e_acute
+    ) as and_the_message_shows_it_as_a_question_mark
+
+    refused = ""
+
+    attempt:
+        call Bytes.utf8("x" + Strings.from_code(27)) as ignored
+    on failure as why:
+        refused = why
+
+    claim refused == "BadTextLiteral" as writing_one_anyway_is_the_failure_BadTextLiteral
+    section = Pe.phrase_section(["caf" + e_acute])
+
+    claim (excerpt(section.bytes, 0, 8) == Bytes.le(5, 8)
+            also excerpt(section.bytes, 8, 13) == [99, 97, 102, 195, 169]
+            also section.placed["caf" + e_acute].size == 5
+    ) as the_executable_holds_the_byte_length_and_the_UTF_8_bytes
+
+    worded = Pipeline.build(["job start():\n    show \"caf" + e_acute + "\"\n    give 0\n"],
+            Program.runtime(), "program")
+
+    claim worded.ok as a_program_with_a_letter_outside_ASCII_in_a_literal_builds
+
+    escaped = Pipeline.build(["job start():\n    show \"a" + Strings.from_code(27) + "[2J\"\n    give 0\n"],
+            Program.runtime(), "program")
+
+    claim (escaped.ok == no
+            also begins_with(escaped.error, "a text literal holds a control character")
+            also holds(escaped.error, "a?[2J")
+    ) as and_one_with_an_escape_character_is_refused_with_the_character_shown_as_a_question_mark
+
+test "every import slot is on an 8-byte boundary, whatever the number of libraries":
+    section = Pe.phrase_section(["a", "bcd"])
+    claim measure(section.bytes) % 8 == 0 as the_literals_end_on_a_boundary
+    one = Pe.layout(section, [])
+    two = Pe.layout(section, ["SystemFunction036"])
+    three = Pe.layout(section, ["SystemFunction036", "RegisterClassA"])
+    four = Pe.layout(section, ["SystemFunction036", "RegisterClassA", "SetDIBitsToDevice"])
+
+    walk image through [one, two, three, four]:
+        unaligned = []
+
+        walk name through field_names(image.imports):
+            provided (image.rva + 0 + image.imports[name] - image.rva) % 8 != 0:
+                add name to unaligned
+
+        claim (unaligned == []
+                also image.address_directory[0] % 8 == 0
+        ) as every_slot_and_the_table_start_on_a_multiple_of_eight
+
+    claim (two.import_directory[1] == 60
+            also three.import_directory[1] == 80
+            also four.import_directory[1] == 100
+    ) as the_directory_keeps_its_true_size_though_the_block_is_padded
+
+    claim measure(two.bytes) % 2 == 0 as and_the_section_still_ends_on_a_boundary_of_two
+
+test "jobs, parameters, and calls":
+    parsed = Parser.program("job start():\n    call Program.log(2) as r\n    give Program.twice(r)\njob twice(n: Whole):\n    give n * 2\njob log(v: Whole):\n    show v\n    give v\n")
+    claim parsed.error == absent also measure(parsed.operations) == 3 as three_operations
+
+    claim (parsed.operations[1].parameters == [{"name": "n", "type": "Whole", "declared": "Whole"}]
+    ) as parameters
+
+    claim (parsed.operations[0].body[0].call.target == "Program.log"
+            also parsed.operations[0].body[0].target == "r") as call_statement
+
+    claim Pipeline.check(["job start():\n    call Program.log(2) as r\n    give Program.twice(r)\njob twice(n: Whole):\n    give n * 2\njob log(v: Whole):\n    show v\n    give v\n"],
+            Program.runtime()).ok as accepted
+
+    claim Parser.program("job start():\n    give 1\njob start():\n    give 2\n").error == "line 3: duplicate job Program.start" as duplicate_operation
+
+    claim (Parser.program("test x:\n    claim yes as y\n").error == "line 1: tests are named test \"name\":"
+            also Parser.program("test x:\n    claim yes as y\n").error == "line 1: tests are named test \"name\":"
+    ) as a_test_without_a_name_is_told_to_write_the_plain_word_whichever_spelling_it_used
+
+    claim Parser.program("job f(a: Widget):\n    give 1\n").operations[0].parameters[0].type == "Card" as capitalised_names_are_records
+    claim Parser.program("job f(a: Exact):\n    give 1\n").operations[0].parameters[0].type == "Mixed" as decimals_are_any
+
+    claim Pipeline.check(["job f(a: Widget):\n    give 1\n"],
+            Program.runtime()).error == "line 1: unknown type: Widget" as undeclared_record_types
+
+    claim Parser.program("job f(a: Series<Phrase>, b: Series):\n    give 1\n").operations[0].parameters == [{"name": "a",
+            "type": "Series<Phrase>", "declared": "Series<Phrase>"}, {"name": "b",
+            "type": "Series<?>", "declared": "Series"}] as list_parameters
+
+    claim (Parser.program("job start():\n    give\n").error == "line 2: unknown statement: give"
+    ) as bare_give
+
+test "checker rules":
+    runtime = Program.runtime()
+
+    claim Pipeline.check(["job start():\n    give Program.loud(1)\njob loud(v: Whole):\n    show v\n    give v\n"],
+            runtime).error == "line 2: Program.loud has effects (console.write); use `call Program.loud(...) as NAME` so the effect stays visible" as purity
+
+    claim Pipeline.check(["job start():\n    give Program.outer(1)\njob outer(v: Whole):\n    call Program.loud(v)\n    give v\njob loud(v: Whole):\n    show v\n    give v\n"],
+            runtime).error == "line 2: Program.outer has effects (console.write); use `call Program.outer(...) as NAME` so the effect stays visible" as transitive_purity
+
+    claim Pipeline.check(["job start():\n    give Program.add(1)\njob add(a: Whole, b: Whole):\n    give a + b\n"],
+            runtime).error == "line 2: Program.add expects 2 arguments, received 1" as arity
+
+    claim Pipeline.check(["job start():\n    give Program.gone(1)\n"],
+            runtime).error == "line 2: unknown job in expression: Program.gone" as unknown_in_expression
+
+    claim Pipeline.check(["job start():\n    call Clock.now()\n"],
+            runtime).error == "line 2: unknown job: Clock.now" as unknown_system
+
+    claim Pipeline.check(["job start():\n    call Runtime.report(1)\n"],
+            runtime).error == "line 2: Runtime jobs are internal to the compiler: Runtime.report" as runtime_is_internal
+
+    claim Pipeline.check(["job start():\n    give Memory.heap()\n"],
+            runtime).error == "line 2: Memory.heap is only available in raw mode" as system_only
+
+    claim Pipeline.check(["raw mode\njob start():\n    give Console.text(\"x\")\n"],
+            runtime).error == "line 3: Console.text produces no value; use call Console.text(...)" as statement_only
+
+    claim Pipeline.check(["raw mode\njob start():\n    call Memory.write(\"x\", 1)\n"],
+            runtime).error == "line 3: Memory.write argument 1 must be Whole, received Phrase" as typed_intrinsics
+
+    claim Pipeline.check(["job start():\n    give Program.f(1)\njob f(n: Whole):\n    give success\n"],
+            runtime).error == "line 4: give success is only compiled in the entry job" as success_in_entry_only
+
+    claim Pipeline.prepare(["job f():\n    give 1\n"]).error == "runtime: runtime sources must begin with raw mode" as runtime_shape
+
+test "type inference":
+    parsed = Parser.program("job start():\n    xs = []\n    add \"a\" to xs\n    n = Program.count(xs)\n    give n > 0 also \"a\" among xs\njob count(items: Series<Phrase>):\n    give measure(items)\n")
+    checked = Checker.program(parsed, {"system": yes, "operations": []})
+    claim checked.error == absent as accepted
+    claim checked.user.operations[0].types.xs == "Series<Phrase>" as refined_by_add
+    claim checked.user.operations[0].types.n == "Whole" as from_return_type
+    claim checked.user.operations[0].result == "Truth" as entry_result
+    claim checked.user.operations[1].body[0].value.type == "Whole" as annotated
+
+    recursive = Checker.program(Parser.program("job start():\n    give Program.fib(10)\njob fib(n: Whole):\n    provided n < 2:\n        give n\n    give Program.fib(n - 1) + Program.fib(n - 2)\n"),
+            {"system": yes, "operations": []})
+
+    claim recursive.user.operations[1].result == "Whole" as recursion_settles
+
+test "a Phrase and a value are joined with +, and what cannot be joined is refused":
+    runtime = Program.runtime()
+
+    claim Pipeline.check(["job start():\n    n = 3\n    show \"Saved \" + n + \" files\"\n"],
+            runtime).ok as a_Phrase_and_a_Whole_are_joined
+
+    claim (Pipeline.check(["job start():\n    show 1 + \"a\"\n"], runtime).ok
+    ) as and_a_Whole_and_a_Phrase_the_other_way_round
+
+    claim (Pipeline.check(["job start():\n    show \"ready: \" + yes\n"], runtime).ok
+    ) as a_Truth_is_written_yes_or_no
+
+    claim Pipeline.check(["job start():\n    n = 2\n    show \"a\" + n + \"b\" + n * 2\n"],
+            runtime).ok as a_chain_is_joined_from_the_left_and_the_arithmetic_in_it_is_done_first
+
+    claim (Pipeline.check(["job start():\n    show 1 + 2 + \"x\"\n"], runtime).ok
+    ) as numbers_before_the_Phrase_are_added_first
+
+    claim Pipeline.check(["job start():\n    n = 3\n    show \"Saved \" + to_phrase(n) + \" files\"\n"],
+            runtime).ok as the_longer_form_with_to_phrase_still_works
+
+    typed = Checker.program(Parser.program("job start():\n    n = 3\n    give \"Saved \" + n\n"),
+            {"system": yes, "operations": []})
+
+    claim (typed.error == absent
+            also typed.user.operations[0].result == "Phrase") as the_joined_expression_is_a_Phrase
+
+    claim (typed.user.operations[0].body[1].value.right.kind == "helper"
+            also typed.user.operations[0].body[1].value.right.name == "text"
+    ) as and_the_number_is_written_by_the_helper_to_phrase_the_compiler_puts_there
+
+    claim Pipeline.check(["job start():\n    show \"a\" + [1]\n"],
+            runtime).error == "line 2: + needs two Wholes, two Phrases, two Series, or a Phrase and a Whole, Exact, or Truth, received Phrase and Series<Whole>" as a_Series_is_not_joined_to_a_Phrase
+
+    claim Pipeline.check(["job start():\n    c = {\"a\": 1}\n    show \"a\" + c\n"],
+            runtime).ok == no as nor_is_a_Card
+
+    claim Pipeline.check(["job start():\n    show 1 - \"a\"\n"],
+            runtime).error == "line 2: - needs two Wholes, received Whole and Phrase" as and_only_plus_joins_so_minus_is_still_refused
+
+    claim (Checker.joins_text("Phrase", "Whole")
+            also Checker.joins_text("Truth", "Phrase")
+            also Checker.joins_text("Phrase", "Exact")
+    ) as joins_text_says_yes_for_a_Phrase_and_a_value_in_either_order
+
+    claim (lacking Checker.joins_text("Phrase", "Phrase")
+            also lacking Checker.joins_text("Whole", "Whole")
+            also lacking Checker.joins_text("Phrase", "Card")
+            also lacking Checker.joins_text("Series<Whole>", "Phrase")
+    ) as but_not_two_Phrases_two_numbers_or_a_Phrase_and_a_collection
+
+test "type errors":
+    runtime = Program.runtime()
+
+    claim Pipeline.check(["job start():\n    show [1] + \"a\"\n"],
+            runtime).error == "line 2: + needs two Wholes, two Phrases, two Series, or a Phrase and a Whole, Exact, or Truth, received Series<Whole> and Phrase" as plus_types
+
+    claim (Pipeline.check(["job start():\n    xs = []\n    show xs[0]\n"], runtime).ok
+    ) as items_of_an_untyped_list_are_any
+
+    claim Pipeline.check(["job start():\n    show [1] < [2]\n"],
+            runtime).error == "line 2: cannot order Series<Whole> and Series<Whole>" as list_ordering
+
+    claim Pipeline.check(["job start():\n    walk x through 5:\n        show x\n"],
+            runtime).error == "line 2: walk loops run over a Series, Card, or Phrase, received Whole" as for_needs_a_collection
+
+    claim Pipeline.check(["job start():\n    xs = [1]\n    add \"a\" to xs\n"],
+            runtime).error == "line 3: xs holds Series<Whole> and cannot take Phrase; a compiled list keeps one item type" as list_layout
+
+    claim Pipeline.check(["job start():\n    give Program.f(1)\njob f(n: Whole):\n    n = \"a\"\n    give n\n"],
+            runtime).error == "line 4: n is a parameter of type Whole and cannot hold Phrase" as parameter_type
+
+    claim Pipeline.check(["job start():\n    r = {}\n    show r.\n"],
+            runtime).error == "line 3: expected a field name after ." as field_name
+
+    claim Pipeline.check(["job start():\n    x = 3\n    show x.name\n"],
+            runtime).error == "line 3: field access needs a Card, received Whole" as field_on_integer
+
+    claim Pipeline.check(["job start():\n    show \"k\" among 5\n"],
+            runtime).error == "line 2: membership needs a Series, Card, or Phrase, received Whole" as membership
+
+test "dynamic values":
+    typed = Checker.program(Parser.program("job start():\n    x = 1\n    x = \"a\"\n    mixed = [1, \"two\", absent]\n    r = {\"k\": [1]}\n    v = r.k\n    w = Program.maybe(0)\n    give Program.none()\njob maybe(n: Whole):\n    provided n > 0:\n        give n\njob none():\n    x = 1\n"),
+            Program.runtime())
+
+    claim typed.error == absent as accepted
+    types = typed.user.operations[0].types
+    claim types.x == "Mixed" as two_types_make_any
+    claim types.mixed == "Series<Mixed>" as mixed_items_are_boxed
+    claim types.r == "Card" also types.v == "Mixed" as fields_are_any
+    claim typed.user.operations[1].result == "Mixed" as falling_off_makes_any
+    claim typed.user.operations[0].body[6].value.type == "Mixed" as no_return_value_is_absent
+    systems = Parser.program("library Shop:\n    job start():\n        give Shop.total([1, 2])\n    job total(items: Series<Whole>):\n        give measure(items)\n")
+    claim systems.operations[1].full == "Shop.total" as system_operations
+
+    claim Pipeline.check(["library Shop:\n    job start():\n        give Shop.total([1, 2])\n    job total(items: Series<Whole>):\n        give measure(items)\n"],
+            Program.runtime()).ok as system_calls
+
+    claim Parser.program("library Runtime:\n    job start():\n        give 1\n").error == "line 1: the library name Runtime is reserved" as reserved_system
+
+    claim (Expressions.parse("stitch([\"x\"], \"-\")").error == absent
+    ) as text_tokens_are_not_operators
+
+test "language features of the compiler itself":
+    runtime = Program.runtime()
+    rows = Parser.rows("job start():\n    x = [\n        1,\n        2,\n    ]\n    y = \"# not a comment\"  # a comment\n")
+    claim rows.error == absent also measure(rows.rows) == 3 as continuation_lines
+    claim rows.rows[1].text == "x = [ 1, 2, ]" as joined_with_spaces
+    claim rows.rows[2].text == "y = \"# not a comment\"" as hash_inside_text
+    claim Parser.rows("job start():\n    x = (1\n").error == "line 2: bracket opened here is never closed" as unclosed_bracket
+
+    claim (Parser.program("job start():\n    call = 1\n    give call\n").error == absent
+    ) as assignment_before_keywords
+
+    claim (Pipeline.check(["job start():\n    give 9223372036854775807\n"], runtime).ok
+    ) as largest_literal
+
+    claim Pipeline.check(["job start():\n    show provided 1 < 2 gives 3 otherwise 4\n    show \"a\" * 3\n"],
+            runtime).ok as choice_and_repetition
+
+    claim Pipeline.check(["job start():\n    xs = [3, 1]\n    show in_order(xs) + without_repeats(xs)\n    show by_lines(\"a\\nb\") + [kind_of(1), phrase_at(\"ab\", 1)]\n"],
+            runtime).ok as more_helpers
+
+    claim Pipeline.check(["job start():\n    attempt:\n        fail Boom\n    on failure as why:\n        show why\n"],
+            runtime).ok as attempt_and_recover
+
+    claim Parser.program("job start():\n    attempt:\n        fail Boom\n").error == "line 2: attempt: needs a matching on failure: block" as on_failure_required
+
+    claim Pipeline.check(["job start():\n    call Program.total([1, 2]) as n\n    give n\njob total(xs: Series):\n    sum = 0\n    walk x through xs:\n        sum = sum + x\n    add 3 to xs\n    give sum\n"],
+            runtime).ok as untyped_list_parameters
+
+    claim Pipeline.check(["job start():\n    call Runtime.allocate(8)\n"],
+            runtime).error == "line 2: Runtime jobs are internal to the compiler: Runtime.allocate" as runtime_needs_system_mode
+
+test "modules":
+    runtime = Program.runtime()
+
+    claim Parser.program("raw mode\nneeds \"a.bcc\"\nneeds \"../b.bcc\"\njob start():\n    give 1\n").uses == ["a.bcc",
+            "../b.bcc"] as uses_are_recorded
+
+    claim Pipeline.named_modules("needs \"lib/x.bcc\"\njob start():\n    give 1\n") == ["lib/x.bcc"] as cli_uses
+
+    claim (Pipeline.resolve("compiler/driver.bcc", "../tools/lint.bcc") == "tools/lint.bcc"
+    ) as parent_folder
+
+    claim (Pipeline.resolve("cli.bcc", "compiler/parser.bcc") == "compiler/parser.bcc"
+            also Pipeline.resolve("compiler/driver.bcc", "pipeline.bcc") == "compiler/pipeline.bcc"
+    ) as same_folder
+
+    claim Pipeline.resolve("a\\b\\c.bcc", "./d.bcc") == "a/b/d.bcc" as backslashes
+    claim Pipeline.resolve("x.bcc", "../../y.bcc") == "../../y.bcc" as leading_parents_kept
+
+    claim Pipeline.check(["needs \"lib.bcc\"\nlibrary App:\n    job start():\n        give Lib.twice(2)\n",
+            "library Lib:\n    job twice(n: Whole):\n        give n * 2\n"],
+            runtime).ok as merged_modules
+
+    claim Pipeline.check(["library App:\n    job start():\n        give 1\n",
+            "library App:\n    job other():\n        give 2\n"],
+            runtime).error == "duplicate library: App" as duplicate_systems
+
+test "statements of the full language":
+    runtime = Program.runtime()
+    program = Parser.program("record Point:\n    x: Whole\ntest \"ignored\":\n    claim 1 == 1 as one\nx = 1\npick x:\n    one of 1, 2:\n        show \"low\"\n    otherwise:\n        show \"other\"\nfilter [1] where item > 0 as found\n")
+    claim program.error == absent as parsed
+    claim program.records == {"Point": {"x": "Whole"}} as records_declared
+    claim program.operations[0].full == "Program.start" as top_level_statements_form_the_entry
+    body = program.operations[0].body
+
+    claim (body[1].kind == "if"
+            also body[1].condition.op == "in"
+            also body[1].otherwise[0].kind == "show") as match_is_an_if_chain
+
+    claim (body[2].kind == "block"
+            also body[2].body[1].body[0].condition.left.name == "#item11"
+    ) as find_binds_a_hidden_item
+
+    claim (Parser.program("x = 1\nall or nothing:\n    deposit 1 to \"a\"\n").error == absent
+    ) as transactions_parse
+
+    claim Pipeline.check(["job start():\n    all or nothing:\n        give 1\n"],
+            runtime).error == "line 3: give cannot leave an all or nothing: block; end the block first" as no_return_from_a_transaction
+
+    claim Pipeline.check(["rounds 2:\n    all or nothing:\n        leave\n"],
+            runtime).error == "line 3: leave cannot jump out of an all or nothing: block; use it inside a loop that is inside the block" as no_stop_from_a_transaction
+
+    claim Parser.program("window {\"id\": \"main\"} as main\nplace button {\"text\": \"OK\"} inside main as ok\nadjust ok text to \"Go\"\nreact ok click run App.go\n").error == absent as toolkit_statements_parse
+    toolkit = Parser.program("window {\"id\": \"main\"} as main\nplace button {\"text\": \"a, b\"} inside main as ok\nadjust ok text to \"Go\"\nreact ok click run App.go\n").operations[0].body
+
+    claim (toolkit[0].call.target == "GUI.window"
+            also toolkit[0].target == "main") as window_is_a_call_on_the_toolkit
+
+    claim (toolkit[1].call.target == "GUI.button"
+            also measure(toolkit[1].call.arguments) == 2
+            also toolkit[1].target == "ok") as make_is_a_constructor_call_with_the_parent_first
+
+    claim (toolkit[2].call.target == "GUI.set"
+            also toolkit[2].call.arguments[1].value == "text"
+            also toolkit[2].target == absent) as change_is_a_set
+
+    claim (toolkit[3].call.target == "GUI.on"
+            also toolkit[3].call.arguments[2].value == "App.go") as when_is_a_handler_registration
+
+    claim (Parser.program("download \"http://h.test/\" as page\n").error
+            == "line 1: unknown statement: download \"http://h.test/\" as page"
+    ) as download_is_not_a_statement_since_bcc_has_no_networking
+
+    claim Parser.program("window oops\n").error == "line 1: window syntax is: window SPECIFICATION as NAME" as a_malformed_window_is_refused
+    claim Parser.program("place blob {} inside main as b\n").error == "line 1: unknown GUI control: blob" as an_unknown_control_is_refused
+    claim Parser.program("adjust ok colour to 3\n").error == "line 1: adjust requires a widget name and a known property" as an_unknown_property_is_refused
+    claim Parser.program("react ok hover run App.go\n").error == "line 1: react requires a widget name and a known event" as an_unknown_event_is_refused
+    claim Parser.program("react ok click run nowhere\n").error == "line 1: react handler must be Library.job" as the_operation_must_be_qualified
+    claim Parser.program("job f(m: Card, o: Point, p: Phrase, q: Series<Phrase>, r: Exact, s: Mixed):\n    give 1\n").operations[0].parameters[0].type == "Card" as declared_types
+
+    claim (Parser.program("job f(m: Card, o: Point, p: Phrase, q: Series<Phrase>, r: Exact, s: Mixed):\n    give 1\n").operations[0].parameters[1].type == "Card"
+            also Parser.program("job f(m: Card, o: Point, p: Phrase, q: Series<Phrase>, r: Exact, s: Mixed):\n    give 1\n").operations[0].parameters[3].type == "Series<Phrase>"
+            also Parser.program("job f(m: Card, o: Point, p: Phrase, q: Series<Phrase>, r: Exact, s: Mixed):\n    give 1\n").operations[0].parameters[4].type == "Mixed"
+    ) as and_a_declared_shape_is_a_record_a_list_keeps_its_item_and_a_decimal_is_boxed
+
+    claim Pipeline.check(["x = 1\nleave\n"],
+            runtime).error == "line 2: leave is only compiled inside a loop" as stop_needs_a_loop
+
+    claim Pipeline.check(["x = 1\ndefine x = 2\n"],
+            runtime).error == "line 2: define cannot replace existing name: x" as let_is_new
+
+    claim Pipeline.check(["redefine y = 2\n"],
+            runtime).error == "line 1: redefine needs an existing name: y" as set_is_existing
+
+    claim Pipeline.check(["rounds 2:\n    define z = 1\n"],
+            runtime).error == "line 2: define inside a loop would run again on the next pass and fail; use =" as let_in_loops
+
+    claim Pipeline.check(["job f(p: Person):\n    give 1\n"],
+            runtime).error == "line 1: unknown type: Person" as unknown_types
+
+    claim Pipeline.check(["show 1 / 3\nshow 0.5 + 0.25\n"], runtime).ok as decimals_compile
+
+    claim Pipeline.check(["show average([1, 2])\n"],
+            runtime).error == "line 1: average() is not compiled yet" as helpers_come_from_the_runtime_in_use
+
+    claim Pipeline.check(["show in_capitals(\"a\")\n"],
+            runtime).error == "line 1: in_capitals() is not compiled yet" as another_helper_uses_the_runtime_helper
+
+    claim Pipeline.check(["deposit 1 to 2\n"],
+            runtime).error == "line 1: storage paths are Phrase, received Whole" as storage_paths
+
+test "decimal literals and division in the compiler":
+    runtime = Program.runtime()
+    tokens = Lexer.tokens("1.50 + x.y + 7")
+    claim tokens.tokens[0].kind == "decimal" also tokens.tokens[0].text == "1.50" as decimal_token
+
+    claim (tokens.tokens[2].kind == "name"
+            also tokens.tokens[3].text == ".") as field_access_is_not_a_decimal
+
+    literal = Expressions.parse("0.250")
+
+    claim (literal.node == {"kind": "decimal", "mantissa": 250, "scale": 3}
+    ) as literal_keeps_its_scale
+
+    claim Expressions.parse("1.1234567890123456789").error == "Exact literal 1.1234567890123456789 has more digits than an Exact holds (about 18)" as too_many_digits
+
+    typed = Checker.program(Parser.program("job start():\n    a = 6 / 3\n    b = 7 % 2\n    c = 0.5\n    give a\n"),
+            {"system": yes, "operations": []})
+
+    claim typed.error == absent as accepted
+
+    claim (typed.user.operations[0].types.a == "Mixed"
+            also typed.user.operations[0].types.b == "Whole") as division_is_dynamic_modulo_is_not
+
+    claim typed.user.operations[0].types.c == "Mixed" as decimals_are_any_values
+
+    claim (Pipeline.check(["job start():\n    give quotient(7, 2) + 0.5\n"], runtime).ok
+    ) as quotient_is_an_integer_helper
+
+test "trace puts a TRACE call before every statement at every depth":
+    parsed = Parser.program("job start():\n    x = 1\n    provided x == 1:\n        show x\n    otherwise:\n        x = 2\n    give x\n")
+    traced = Pipeline.traced(parsed.operations)
+    body = traced[0].body
+    claim measure(body) == 6 as three_statements_and_three_traces
+
+    claim (body[0].call.target == "Runtime.trace_line"
+            also body[0].call.arguments[0].value == "Program.start"
+            also body[0].call.arguments[1].value == 2) as names_the_operation_and_line
+
+    claim (body[3].kind == "if"
+            also measure(body[3].then) == 2
+            also body[3].then[0].call.arguments[1].value == 4) as inside_then
+
+    claim (measure(body[3].otherwise) == 2
+            also body[3].otherwise[0].call.arguments[1].value == 6) as inside_else
+
+    source = "job start():\n    x = 1\n    give x\n"
+    traced_build = Pipeline.build([source], Program.runtime(), "trace")
+    claim traced_build.ok as a_traced_program_compiles
+
+    claim (traced_build.bytes != Pipeline.build([source], Program.runtime(), "program").bytes
+    ) as and_is_not_the_plain_build
+
+test "parameters may leave their type out":
+    claim Parser.program("job add(a, b: Whole):\n    give 1\n").operations[0].parameters == [{"name": "a",
+            "type": "Mixed", "declared": "Mixed"}, {"name": "b", "type": "Whole",
+            "declared": "Whole"}] as an_untyped_parameter_holds_anything
+
+    claim Parser.program("job f(1):\n    give 1\n").error == "line 1: parameters are names, optionally with a type: name or name: Type" as a_bad_parameter_is_explained
+
+    claim Pipeline.check(["job start():\n    give Program.twice(4)\njob twice(n):\n    give n * 2\n"],
+            Program.runtime()).ok as untyped_parameters_type_check
+
+test "BCC has its own words and no one else's":
+    runtime = Program.runtime()
+    claim Parser.program("def f():\n    give 1\n").error != absent as no_def
+
+    claim (Parser.program("job start():\n    break\n").error == "line 2: unknown statement: break"
+    ) as no_break
+
+    claim Parser.program("job start():\n    try:\n        skip\n").error != absent as no_try
+    claim Parser.program("job start():\n    show(1, 2)\n").error != absent as show_takes_one_value
+
+    claim Pipeline.check(["job start():\n    show True\n"],
+            runtime).error == "line 2: unknown name True" as no_capital_true
+
+    claim Pipeline.check(["job start():\n    show None\n"],
+            runtime).error == "line 2: unknown name None" as no_none
+
+    claim Expressions.parse("x is y").error == "unexpected is" as no_is
+    claim Expressions.parse("xs[1:3]").error == "expected ]" as no_slice_syntax
+    claim Expressions.parse("(x).upper()").error == "only Library.job(...) calls are allowed; a helper takes its value inside the brackets, such as upper(x)" as a_helper_is_written_with_its_value_inside
+
+    claim Pipeline.check(["job start():\n    x = \"a\"\n    show x.upper()\n"],
+            runtime).error == "line 3: unknown job in expression: x.upper" as and_x_dot_upper_is_a_call_on_a_system_that_does_not_exist
+
+test "a program is given the runtime files its calls need, and no others":
+    plain = Pipeline.needed(["job start():\n    give 1\n"])
+    claim plain == Pipeline.core_files() as a_plain_program_needs_only_the_core
+
+    claim (Pipeline.needed(["this is not a program ((("]) == plain
+    ) as and_so_does_one_that_does_not_parse
+
+    claim "text.bcc" among plain also "values.bcc" among plain as the_core_is_always_there
+    called = Pipeline.needed(["job start():\n    show Clock.parse(\"2026-01-01\")\n    call Files.exists(\"a\") as there\n    give 1\n"])
+
+    claim ("library/clock.bcc" among called
+            also "library/files.bcc" among called) as the_called_libraries_are_needed
+
+    claim (lacking ("library/gui/model.bcc" among called)
+            also lacking ("library/encryption.bcc" among called)
+            also lacking ("crypto.bcc" among called)) as the_others_are_not
+
+    nested = Pipeline.needed(["job start():\n    provided yes:\n        call Files.exists(\"a\") as there\n    give Clock.year(\"2026-01-01\")\n"])
+
+    claim ("library/files.bcc" among nested
+            also "library/clock.bcc" among nested) as calls_in_blocks_and_expressions_count
+
+    claim "library/paths.bcc" among Pipeline.needed(["job start():\n    give 1\ntest \"t\":\n    claim Paths.name(\"a/b\") == \"b\" as e\n"]) as calls_in_test_blocks_count
+    claim "crypto.bcc" among Pipeline.needed(["job start():\n    show Encryption.hash(\"a\")\n    give 1\n"]) as encryption_needs_the_primitives
+    gui = Pipeline.needed(["window {} as w\n"])
+
+    claim ("library/gui/model.bcc" among gui
+            also "library/gui/paint.bcc" among gui
+            also "library/gui/host.bcc" among gui
+            also "library/gui/font.bcc" among gui) as a_window_statement_needs_every_toolkit_part
+
+    logging = Pipeline.needed(["job start():\n    call Log.write(\"a.txt\", \"info\", \"x\") as line\n    give 1\n"])
+
+    claim ("library/log.bcc" among logging
+            also "library/clock.bcc" among logging
+            also "library/files.bcc" among logging) as the_log_needs_the_clock_and_files
+
+    dates = Pipeline.needed(["job start():\n    give Clock.year(\"2024-01-01\")\n"])
+
+    claim ("library/clock.bcc" among dates
+            also lacking ("library/files.bcc" among dates)
+            also lacking ("library/log.bcc" among dates)
+    ) as the_calendar_needs_the_clock_but_not_files
+
+    both = Pipeline.needed(["job start():\n    call Clock.now() as stamp\n    call Log.write(\"a.txt\", \"info\", \"x\") as line\n    give Clock.year(\"2024-01-01\")\n"])
+
+    claim (measure(without_repeats(both)) == measure(both)
+    ) as a_file_two_libraries_need_is_loaded_once
+
+    claim (excerpt(both, 0, measure(Pipeline.core_files())) == Pipeline.core_files()
+    ) as the_core_comes_first
+
+    found = []
+
+    call Parser.call_targets(Parser.program("job start():\n    call Shop.a(Shop.b(1)) as x\n    give Shop.b(2)\n").operations,
+            found) as walked
+
+    claim found == ["Shop.a", "Shop.b"] as each_call_target_is_found_once_in_order
+
+test "only a raw-mode source may define a library with a reserved name":
+    claim Parser.program("raw mode\nlibrary GUI:\n    job start():\n        give 1\n").error == absent as the_library_itself_can
+
+test "every Windows function is listed once, and the checker and the executable writer read that one list":
+    functions = []
+    intrinsics = []
+
+    walk row through WinApi.functions():
+        claim (measure(row) >= 5
+                also finishes_with(row[0], ".dll")
+                also kind_of(row[1]) == "Phrase"
+                also row[1] != "") as a_row_names_a_library_and_a_function
+
+        claim (row[2] == absent
+                alternatively kind_of(row[2]) == "Phrase") as the_intrinsic_is_a_name_or_absent
+
+        claim (kind_of(row[3]) == "Whole"
+                also row[3] >= 0
+                also row[3] <= 12) as the_arguments_are_at_most_twelve
+
+        claim row[4] among [0, 8, 16, 32] as the_width_is_a_known_size
+        add row[1] to functions
+
+        provided row[2] != absent:
+            add row[2] to intrinsics
+            entry = Intrinsics.windows_entry(row[2])
+
+            claim (entry.kernel == row[1]
+                    also entry.arguments == row[3]
+                    also entry.width == row[4]) as the_checker_reads_the_same_row
+
+    claim measure(without_repeats(functions)) == measure(functions) as a_function_is_listed_once
+
+    claim (measure(without_repeats(intrinsics)) == measure(intrinsics)
+    ) as an_intrinsic_is_listed_once_so_none_replaces_another
+
+    claim measure(functions) == measure(intrinsics) + 1 as only_ExitProcess_has_no_intrinsic
+    claim Pe.every() == functions as the_executable_writer_sees_every_function_in_table_order
+    catalog = Pe.catalog()
+
+    claim (field_names(catalog) == ["KERNEL32.dll", "USER32.dll", "GDI32.dll", "ADVAPI32.dll"]
+    ) as the_libraries_in_table_order
+
+    claim (excerpt(catalog["KERNEL32.dll"], 0, 3) == Pe.always()
+    ) as the_always_imported_functions_come_first
+
+    claim (catalog["GDI32.dll"] == ["SetDIBitsToDevice"]
+            also Pe.library_of("FindWindowA") == "USER32.dll"
+            also Pe.library_of("RegisterClassA") == "USER32.dll"
+            also Intrinsics.windows_entry("draw_bits").arguments == 12
+            also Intrinsics.windows_entry("key_state").width == 16
+            also Pe.library_of("SystemFunction036") == "ADVAPI32.dll"
+            also Intrinsics.windows_entry("random_bytes").arguments == 2
+    ) as each_function_is_imported_from_its_library
+
+    claim Pe.library_of("NoSuchFunction") == absent as and_an_unknown_one_from_none
+
+    claim (Pe.library_of("FlushFileBuffers") == "KERNEL32.dll"
+            also Intrinsics.windows_entry("flush_file").arguments == 1
+    ) as a_file_is_flushed_through_kernel32
+
+    claim (Pe.library_of("CreatePipe") == "KERNEL32.dll"
+            also Intrinsics.windows_entry("create_pipe").arguments == 4
+            also Intrinsics.windows_entry("create_pipe").kernel == "CreatePipe"
+            also Pe.library_of("SetHandleInformation") == "KERNEL32.dll"
+            also Intrinsics.windows_entry("handle_flags").arguments == 3
+            also Pe.library_of("GetConsoleOutputCP") == "KERNEL32.dll"
+            also Intrinsics.windows_entry("console_code_page").arguments == 0
+            also Pe.library_of("SetConsoleOutputCP") == "KERNEL32.dll"
+            also Intrinsics.windows_entry("set_console_code_page").arguments == 1
+    ) as a_pipe_a_handle_flag_and_the_console_code_page_are_in_the_table_for_their_first_use
+
+    claim Intrinsics.windows_entry("create_file") == {"arguments": 7, "value": yes,
+            "effect": "windows.call", "kernel": "CreateFileA", "width": 0} as an_intrinsic_record
+
+    claim (Intrinsics.windows_entry("def_window_proc").address
+            also lacking keeps_key(Intrinsics.windows_entry("create_file"), "address")
+    ) as only_the_window_procedure_yields_an_address
+
+    claim (Intrinsics.windows_entry("no_such_call") == absent
+            also Intrinsics.find("Windows.create_file") == Intrinsics.windows_entry("create_file")
+    ) as lookups_agree_and_unknown_is_absent
+
+    windows = 0
+
+    walk name through field_names(Intrinsics.table()):
+        provided begins_with(name, "Windows."):
+            windows = windows + 1
+
+    claim windows == measure(intrinsics) as the_whole_intrinsic_table_has_one_entry_per_intrinsic
+
+test "the helper names are Vocabulary's, and the expression grammar asks for them":
+    claim Expressions.value_of("1 + 2", 7) == {"error": absent,
+            "node": Expressions.parse("1 + 2").node} as a_statement_field_is_an_expression
+
+    refused = Expressions.value_of("1 +", 7)
+
+    claim (refused.node == absent
+            also begins_with(refused.error, "line 7: ")) as an_error_in_a_field_names_the_line
+
+    claim (Expressions.parse("1 +").error != absent
+            also lacking begins_with(Expressions.parse("1 +").error, "line")
+    ) as but_a_bare_expression_has_no_line
+
+    claim (Expressions.call(Lexer.tokens("Shop.total(1, 2)").tokens, 0).node.kind == "call"
+    ) as a_call_statement_reads_the_same_call
+
+test "types: the tag of every type, and how two types relate":
+    claim (Types.tag("Whole") == 1
+            also Types.tag("Truth") == 2
+            also Types.tag("Phrase") == 3
+            also Types.tag("Card") == 5
+            also Types.tag("Mixed") == 6) as the_tag_of_each_type
+
+    claim (Types.tag("Series<Phrase>") == 4
+            also Types.tag("Series<Series<Whole>>") == 4) as every_list_has_the_list_tag
+
+    claim Types.tag("?") == 0 also Types.tag("Nothing") == 0 as and_anything_else_has_none
+
+    claim (Types.is_series("Series<Phrase>")
+            also lacking Types.is_series("Phrase")
+            also lacking Types.is_series("Series")) as only_List_of_something_is_a_list
+
+    claim (Types.element("Series<Phrase>") == "Phrase"
+            also Types.element("Series<Series<Whole>>") == "Series<Whole>"
+    ) as an_element_is_what_is_inside_the_brackets
+
+    claim (Types.exact("?", "Phrase") == "Phrase"
+            also Types.exact("Phrase", "?") == "Phrase"
+            also Types.exact("Whole", "Whole") == "Whole"
+    ) as unknown_gives_way_to_what_it_is_compared_with
+
+    claim (Types.exact("Whole", "Phrase") == absent
+            also Types.exact("Series<Whole>", "Whole") == absent
+    ) as different_layouts_have_no_exact_type
+
+    claim (Types.exact("Series<?>", "Series<Whole>") == "Series<Whole>"
+            also Types.exact("Series<Series<?>>",
+                    "Series<Series<Phrase>>") == "Series<Series<Phrase>>"
+    ) as an_unknown_item_type_is_filled_in_at_any_depth
+
+    claim (Types.exact("Series<Whole>", "Series<Phrase>") == absent
+            also Types.exact("Series<Mixed>", "Series<Whole>") == absent
+    ) as two_lists_with_different_items_have_no_exact_type
+
+    claim (Types.merge("Whole", "Whole") == "Whole"
+            also Types.merge("Series<?>", "Series<Phrase>") == "Series<Phrase>"
+    ) as merging_keeps_the_exact_type
+
+    claim (Types.merge("Whole", "Phrase") == "Mixed"
+            also Types.merge("Series<Whole>", "Series<Phrase>") == "Mixed"
+    ) as and_otherwise_gives_any
+
+    claim (Types.assignable("Whole", "Mixed")
+            also Types.assignable("Mixed", "Whole")
+            also Types.assignable("?", "Phrase")
+            also Types.assignable("Phrase", "?")) as any_and_unknown_are_assignable_both_ways
+
+    claim (lacking Types.assignable("Whole", "Phrase")
+            also lacking Types.assignable("Series<Whole>", "Series<Phrase>")
+            also Types.assignable("Series<Whole>", "Series<?>")
+    ) as and_other_types_only_to_themselves
+
+    claim (Types.orderable("Whole", "Whole")
+            also Types.orderable("Phrase", "Phrase")
+            also Types.orderable("Mixed", "Truth")) as these_can_be_ordered
+
+    claim (lacking Types.orderable("Whole", "Phrase")
+            also lacking Types.orderable("Truth", "Truth")) as and_these_never_can_be
+
+test "intrinsics: one table of what the compiler implements inline":
+    claim (Intrinsics.find("Memory.read") == {"arguments": 1, "value": yes, "effect": absent}
+    ) as a_pure_read_of_a_word
+
+    claim (Intrinsics.find("Memory.write").effect == "memory.write"
+            also lacking Intrinsics.find("Memory.write").value
+    ) as a_write_has_an_effect_and_no_value
+
+    claim (Intrinsics.find("Math.quotient").arguments == 2
+            also Intrinsics.find("Console.text").effect == "console.write"
+            also Intrinsics.find("Process.exit").effect == "process.exit"
+    ) as arity_and_effect_of_others
+
+    claim (Intrinsics.find("Memory.text").result == "Phrase"
+            also Intrinsics.find("Memory.any").result == "Mixed") as two_of_them_say_what_they_yield
+
+    claim (Intrinsics.find("Shop.total") == absent
+            also Intrinsics.find("Memory") == absent
+            also Intrinsics.find("Windows.no_such_call") == absent) as anything_else_is_absent
+
+    core = Intrinsics.core()
+    claim measure(field_names(core)) > 0 as there_are_core_intrinsics
+    wrong = []
+
+    walk name through field_names(core):
+        entry = core[name]
+        system_name = cut_at(name, ".")[0]
+
+        provided lacking (system_name among ["Memory", "Math", "Console", "Process"]):
+            add name + " is in no known system" to wrong
+
+        provided kind_of(entry.arguments) != "Whole" alternatively kind_of(entry.value) != "Truth":
+            add name + " has no arguments or value" to wrong
+
+        provided Intrinsics.find(name) != entry:
+            add name + " is found differently" to wrong
+
+    claim wrong == [] as every_core_intrinsic_is_well_formed_and_found_as_it_is_listed
+    table = Intrinsics.table()
+    missing = []
+
+    walk name through field_names(core):
+        provided lacking keeps_key(table, name) alternatively table[name] != core[name]:
+            add name to missing
+
+    claim missing == [] as the_whole_table_holds_every_core_intrinsic_unchanged
+    only_windows = []
+
+    walk name through field_names(table):
+        provided lacking keeps_key(core, name) also lacking begins_with(name, "Windows."):
+            add name to only_windows
+
+    claim only_windows == [] as the_only_additions_to_the_core_are_windows_functions
+
+test "collect and unpack are lowered to statements the checker already knows":
+    program = Parser.program("xs = [1, 2, 3]\ncollect item * 2 from xs where item > 1 as doubled\nunpack xs into a, b, c\n")
+    claim program.error == absent as the_forms_parse
+    body = program.operations[0].body
+    gathered = body[1]
+
+    claim (gathered.kind == "block"
+            also gathered.body[0].name == "#gathered2"
+            also gathered.body[1].kind == "for"
+            also gathered.body[2].name == "doubled"
+    ) as gather_is_a_hidden_list_a_loop_and_an_assignment
+
+    claim (gathered.body[1].name == "#item2"
+            also gathered.body[1].body[0].kind == "if"
+            also gathered.body[1].body[0].condition.left.name == "#item2"
+    ) as the_condition_reads_the_hidden_item
+
+    claim (gathered.body[1].body[0].then[0].kind == "add"
+            also gathered.body[1].body[0].then[0].value.left.name == "#item2"
+            also gathered.body[1].body[0].then[0].name == "#gathered2"
+    ) as and_so_does_the_item_that_is_kept
+
+    claim (gathered.body[2].value == {"kind": "name", "name": "#gathered2"}
+    ) as the_result_is_assigned_last
+
+    plain = Parser.program("collect item + 1 from [1, 2] as more\n").operations[0].body[0]
+    claim plain.body[1].body[0].kind == "add" as without_where_every_item_is_kept
+    dealt = body[2]
+
+    claim (dealt.body[0].name == "#deal3"
+            also dealt.body[1].kind == "require"
+            also dealt.body[1].name == "DealWrongLength"
+            also dealt.body[1].condition.right.value == 3) as deal_checks_the_length
+
+    claim (dealt.body[2].name == "a"
+            also dealt.body[2].value.index.value == 0
+            also dealt.body[4].name == "c"
+            also dealt.body[4].value.index.value == 2) as and_assigns_each_name_its_position
+
+    claim Parser.program("filter [1] where item > 0 as found\n").operations[0].body[0].body[2].name == "found" as find_is_gather_with_item_itself
+
+    claim (Parser.program("collect \"from\" from words as t\n").error == absent
+    ) as a_from_inside_a_text_belongs_to_the_text
+
+    claim Parser.program("collect item from xs\n").error == "line 1: unknown statement: collect item from xs" as gather_without_as_is_not_a_statement
+    claim Parser.program("collect item from xs as 5\n").error == "line 1: use collect ITEM from LIST [where CONDITION] as NAME" as the_result_must_be_a_name
+    claim Parser.program("collect item as t\n").error == "line 1: use collect ITEM from LIST [where CONDITION] as NAME" as gather_needs_from
+    claim Parser.program("unpack xs into a, a\n").error == "line 1: use unpack LIST into a, b, c with each name written once" as a_name_is_written_once
+
+test "the forms type check like the statements they stand for":
+    runtime = Program.runtime()
+
+    claim Pipeline.check(["job start():\n    xs = [1, 2, 3]\n    collect item * 2 from xs where item > 1 as doubled\n    give doubled\n"],
+            runtime).ok as gather_checks
+
+    claim Pipeline.check(["job start():\n    xs = [1, 2, 3]\n    collect item from xs as xs\n    give xs\n"],
+            runtime).ok as the_result_may_be_the_list_it_reads
+
+    claim (Pipeline.check(["job start():\n    unpack [1, 2] into a, b\n    give a + b\n"],
+            runtime).ok
+    ) as deal_checks
+
+    claim Pipeline.check(["job start():\n    collect item from nothing as found\n"],
+            runtime).error == "line 2: unknown name nothing" as gather_needs_a_list_that_exists
+
+    claim Pipeline.check(["job start():\n    unpack [1, 2] into a, b\n    give to_phrase(a) * b\n"],
+            runtime).ok as dealt_names_have_the_item_type
+
+    claim Pipeline.check(["job start():\n    unpack [1, 2] into a, b\n    give to_phrase(a) * to_phrase(b)\n"],
+            runtime).error != absent as and_a_Phrase_is_not_repeated_a_Phrase_of_times
+
+test "the words for choosing, repeating, giving back, and combining conditions are BCC's own":
+    classify = Parser.program("job start():\n    provided x > 1 also y < 2:\n        show 1\n    otherwise provided lacking z alternatively w:\n        give 2\n    otherwise:\n        give success\n").operations[0].body
+
+    claim (classify[0].kind == "if"
+            also classify[0].condition == {"kind": "logic", "op": "and", "left": {"kind": "compare",
+                    "op": ">", "left": {"kind": "name", "name": "x"},
+                    "right": {"kind": "integer", "value": 1}}, "right": {"kind": "compare",
+                    "op": "<", "left": {"kind": "name", "name": "y"},
+                    "right": {"kind": "integer", "value": 2}}}
+    ) as provided_and_also_make_an_if_and_an_and
+
+    claim (classify[0].otherwise[0].kind == "if"
+            also classify[0].otherwise[0].condition.op == "or"
+            also classify[0].otherwise[0].condition.left.kind == "not"
+    ) as otherwise_provided_is_the_next_condition_and_lacking_is_not
+
+    claim (classify[0].otherwise[0].then[0].kind == "return"
+            also classify[0].otherwise[0].otherwise[0].kind == "success"
+    ) as give_is_return_and_give_success_is_success
+
+    loop = Parser.program("job start():\n    during n > 0:\n        n -= 1\n    walk key, item through found:\n        show item\n    walk x through [1, 2]:\n        skip\n").operations[0].body
+
+    claim (loop[0].kind == "while"
+            also loop[1].kind == "for"
+            also loop[1].key == "key"
+            also loop[1].name == "item"
+            also loop[2].key == absent) as during_and_each_are_the_loops
+
+    claim (Expressions.parse("a among b").node.op == "in"
+            also Expressions.parse("a outside b").node.op == "not in"
+    ) as among_and_outside_ask_about_membership
+
+    claim (Expressions.parse("lacking a among b").node.kind == "not"
+            also Expressions.parse("lacking a among b").node.value.op == "in"
+    ) as lacking_covers_the_whole_comparison
+
+    claim (Expressions.parse("a alternatively b also c").node.op == "or"
+            also Expressions.parse("a alternatively b also c").node.right.op == "and"
+    ) as also_binds_tighter_than_alternatively
+
+    chosen = Expressions.parse("provided n > 0 gives 1 otherwise provided n == 0 gives 2 otherwise 3").node
+
+    claim (chosen.kind == "choice"
+            also chosen.then == {"kind": "integer", "value": 1}
+            also chosen.otherwise.kind == "choice"
+            also chosen.otherwise.otherwise == {"kind": "integer", "value": 3}
+    ) as a_value_is_chosen_condition_first_and_chains
+
+    claim Expressions.parse("provided a gives b").error == "expected otherwise after the value of provided ... gives" as a_choice_needs_otherwise
+    claim Expressions.parse("provided a otherwise b").error == "expected gives after the condition of provided" as and_then
+    claim Expressions.parse("1 + provided a gives 2 otherwise 3").error == "provided ... gives ... otherwise ... is a whole expression: write it by itself or in brackets" as and_stands_alone_or_in_brackets
+
+    claim (Expressions.parse("1 + (provided a gives 2 otherwise 3)").error == absent
+    ) as in_brackets_it_is_part_of_more
+
+    claim Expressions.parse("a == b == c").error == "a comparison has two sides; join two comparisons with also: a < b also b < c" as the_message_uses_also
+    claim Expressions.parse("a among b outside c").error == "a comparison has two sides; join two comparisons with also: a < b also b < c" as and_for_the_membership_words
+    claim Parser.program("job start():\n    otherwise:\n        give 1\n").error == "line 2: otherwise: without a matching provided" as otherwise_alone_is_refused
+    claim Parser.program("job start():\n    otherwise provided x:\n        give 1\n").error == "line 2: otherwise provided x: without a matching provided" as and_so_is_otherwise_provided
+    claim Parser.program("job start():\n    walk x in xs:\n        skip\n").error == "line 2: unknown statement: walk x in xs:" as walk_takes_through_and_not_in
+    claim Parser.program("job start():\n    walk 5 through xs:\n        skip\n").error == "line 2: use walk NAME through VALUES: or walk KEY, NAME through VALUES:" as each_takes_a_name
+    claim Parser.program("job start():\n    pick n:\n        one of 1:\n            give 1\n        otherwise:\n            give 2\n").error == absent as match_ends_with_otherwise
+    claim Parser.program("job start():\n    pick n:\n        otherwise:\n            give 2\n        one of 1:\n            give 1\n").error == "line 5: otherwise: must be the last branch of pick" as and_otherwise_comes_last
+
+    claim Pipeline.check(["job start():\n    walk x through 5:\n        show x\n"],
+            Program.runtime()).error == "line 2: walk loops run over a Series, Card, or Phrase, received Whole" as each_over_an_integer_is_refused
+
+    claim Pipeline.check(["job start():\n    show \"k\" among 5\n"],
+            Program.runtime()).error == "line 2: membership needs a Series, Card, or Phrase, received Whole" as among_over_an_integer_is_refused
+
+    claim Pipeline.check(["job start():\n    show 1 among \"abc\"\n"],
+            Program.runtime()).error == "line 2: among on Phrase needs a Phrase, received Whole" as and_among_a_text_needs_a_text
+
+    claim Pipeline.check(["job start():\n    show 1 outside \"abc\"\n"],
+            Program.runtime()).error == "line 2: outside on Phrase needs a Phrase, received Whole" as outside_says_outside
+
+    claim Pipeline.check(["job start():\n    provided yes:\n        give 1\n    give 2\n"],
+            Program.runtime()).ok as a_provided_program_type_checks
+
+    claim Pipeline.check(["job start():\n    give Program.f(1)\njob f(n: Whole):\n    give success\n"],
+            Program.runtime()).error == "line 4: give success is only compiled in the entry job" as give_success_is_the_entry_only
+
+    claim Pipeline.check(["job start():\n    all or nothing:\n        give 1\n"],
+            Program.runtime()).error == "line 3: give cannot leave an all or nothing: block; end the block first" as give_cannot_leave_a_transaction
+
+test "BCC has only its own words: a word of another language is no word of BCC, and nothing says what it was":
+    claim Parser.program("job start():\n    if x:\n        give 1\n").error == "line 2: unknown statement: if x:" as if_is_an_unknown_statement
+    claim Parser.program("job start():\n    while x:\n        leave\n").error == "line 2: unknown statement: while x:" as while_is_an_unknown_statement
+    claim Parser.program("job start():\n    print 1\n").error == "line 2: unknown statement: print 1" as print_is_an_unknown_statement
+    claim Parser.program("job start():\n    return 1\n").error == "line 2: unknown statement: return 1" as return_is_an_unknown_statement
+
+    claim (Parser.program("job start():\n    for x in xs:\n        skip\n").error != absent
+            also Parser.program("job start():\n    provided x:\n        give 1\n    else:\n        give 2\n").error != absent
+    ) as for_and_else_are_refused
+
+    claim (Expressions.parse("a and b").error != absent
+            also Expressions.parse("a or b").error != absent
+            also Expressions.parse("not a").error != absent
+            also Expressions.parse("a in b").error != absent
+            also Expressions.parse("x if c else y").error != absent
+    ) as the_operator_words_of_other_languages_do_not_join_an_expression
+
+    claim (Expressions.parse("true").error == absent
+            also Expressions.parse("false").error == absent
+    ) as true_and_false_are_names_like_any_other
+
+    claim Parser.program("job start():\n    place button {} in main as b\n").error == "line 2: place syntax is: place CONTROL SPECIFICATION inside PARENT as NAME" as place_takes_inside
+
+    claim (Lexer.tokens("item.in + x.not + y.then").ok
+    ) as a_field_may_be_named_like_a_word_of_another_language
+
+    claim Lexer.tokens("\"and or not in true then\"").ok as and_so_may_a_phrase
+    claim Parser.program("job start():\n    if_found = 1\n    format = 2\n    index = 3\n    check = 4\n    give if_found + format + index + check\n").error == absent as a_name_that_only_begins_like_a_word_of_another_language
+
+    claim (Vocabulary.hint("while x:") == absent
+            also Vocabulary.hint("print(1, 2)") == absent) as no_word_of_another_language_has_a_hint
+
+    claim (Vocabulary.hint("increase a, b") == "`increase` is written: increase NAME or increase NAME AMOUNT, where NAME is one variable"
+            also begins_with(Vocabulary.hint("walk n from 1"), "`walk` is written: ")
+    ) as a_word_of_bcc_written_wrongly_says_how_it_is_written
+
+    claim (Expressions.parse("length(xs)").error == "unknown helper: length; if it is one of your own jobs, write Program.length(...)"
+            also Expressions.parse("text(1)").error == "unknown helper: text; if it is one of your own jobs, write Program.text(...)"
+            also Expressions.parse("card_has(x, 1)").error == "unknown helper: card_has; if it is one of your own jobs, write Program.card_has(...)"
+    ) as a_helper_name_of_another_language_is_an_unknown_helper
+
+    claim (Expressions.parse("average(xs)").error == absent
+            also Expressions.parse("quotient(1, 2)").error == absent) as a_helper_of_bcc_is_read
+
+    claim (Pipeline.check(["job f(a: Integer):\n    give 1\n"],
+            Program.runtime()).error == "line 1: unknown type: Integer"
+            also Pipeline.check(["job f(a: Text):\n    give 1\n"],
+                    Program.runtime()).error == "line 1: unknown type: Text"
+            also Parser.program("job f(a: List<Text>):\n    give 1\n").error != absent
+    ) as a_type_name_of_another_language_is_an_unknown_type
+
+    claim (measure(Vocabulary.words()) == measure(without_repeats(Vocabulary.words()))
+            also "provided" among Vocabulary.words()
+            also "if" outside Vocabulary.words()) as the_words_are_listed_once
+
+    claim (field_names(Vocabulary.usage()) == ["barring", "increase", "decrease", "awaiting",
+            "exchange"]
+            also measure(field_names(Vocabulary.helper_words())) == 82
+    ) as the_usage_of_each_short_form_and_the_helper_names_are_counted
+
+test "the words for a new name, a changed name, a matched value, a condition that must hold, and a Series given out are BCC's own":
+    names = Parser.program("define x = 1\nredefine x = 2\n").operations[0].body
+
+    claim (names[0].binding == "let"
+            also names[1].binding == "set"
+            also names[0].name == "x") as define_makes_a_name_and_redefine_changes_it
+
+    claim (Parser.program("define 5 = 1\n").error == "line 1: use define NAME = VALUE"
+            also Parser.program("redefine x\n").error != absent) as both_take_a_name_and_a_value
+
+    chosen = Parser.program("job start():\n    pick n:\n        one of 1, 2:\n            show 1\n        one of 3:\n            show 3\n        otherwise:\n            show 0\n").operations[0].body[0]
+
+    claim (chosen.kind == "if"
+            also chosen.condition.op == "in"
+            also chosen.otherwise[0].condition.op == "=="
+            also chosen.otherwise[0].otherwise[0].kind == "show"
+    ) as pick_is_an_if_chain_over_the_one_of_branches
+
+    claim Parser.program("job start():\n    pick n:\n        one of  :\n            show 1\n").error == "line 3: one of needs at least one value" as one_of_needs_values
+    claim Parser.program("job start():\n    pick n:\n        show 1\n").error == "line 3: pick branches use one of VALUE: or otherwise:" as a_pick_holds_only_branches
+    claim Parser.program("job start():\n    pick n:\n        otherwise:\n            show 1\n").error == "line 2: pick needs at least one one of branch" as and_one_of_at_least
+    insisted = Parser.program("require x > 0 otherwise Bad\nexpect x < 9 otherwise Worse\n").operations[0].body
+
+    claim (insisted[0].kind == "require"
+            also insisted[0].name == "Bad"
+            also insisted[0].condition.op == ">"
+            also insisted[1].kind == "expect"
+            also insisted[1].name == "Worse") as insist_and_confirm_name_the_failure
+
+    claim (Parser.program("require x otherwise 5\n").error == "line 1: require ends with otherwise NAME"
+            also Parser.program("expect x otherwise 5\n").error == "line 1: expect ends with otherwise NAME"
+    ) as a_failure_has_a_name
+
+    handled = Parser.program("job start():\n    attempt:\n        fail Boom\n    on failure as why:\n        show why\n").operations[0].body[0]
+
+    claim (handled.kind == "attempt"
+            also handled.name == "why"
+            also handled.recover[0].kind == "show"
+    ) as on_failure_is_what_an_attempt_does_when_it_fails
+
+    claim Parser.program("job start():\n    attempt:\n        fail Boom\n    on failure:\n        show 1\n").operations[0].body[0].name == absent as on_failure_may_leave_the_name_out
+    claim Parser.program("job start():\n    attempt:\n        fail Boom\n").error == "line 2: attempt: needs a matching on failure: block" as an_attempt_needs_on_failure
+    claim Parser.program("job start():\n    attempt:\n        fail Boom\n    on failure as 5:\n        show 1\n").error == "line 4: use on failure: or on failure as NAME:" as and_on_failure_takes_a_name
+    claim Parser.program("job start():\n    on failure:\n        show 1\n").error == "line 2: on failure: without a matching attempt:" as on_failure_alone_is_refused
+    shaped = Parser.program("record Point:\n    x: Whole\n    y: Whole\njob start():\n    give 1\n")
+    claim shaped.records == {"Point": {"x": "Whole", "y": "Whole"}} as shape_declares_a_record_type
+
+    claim (Parser.program("record point:\n    x: Whole\n").error == "line 1: record names are capitalised identifiers"
+            also Parser.program("record P:\n    x: Whole\nrecord P:\n    y: Whole\n").error == "line 3: duplicate record: P"
+            also Parser.program("record P:\n    x Whole\n").error == "line 2: record fields use name: Type"
+    ) as and_its_rules
+
+    claim Parser.program("needs \"a.bcc\"\nneeds \"../b.bcc\"\njob start():\n    give 1\n").uses == ["a.bcc",
+            "../b.bcc"] as needs_names_a_file
+
+    claim Parser.program("needs lib\njob start():\n    give 1\n").error == "line 1: needs takes a quoted path: needs \"file.bcc\"" as needs_takes_a_quoted_path
+    claim Parser.program("job start():\n    unpack xs into a, a\n").error == "line 2: use unpack LIST into a, b, c with each name written once" as deal_takes_each_name_once
+
+    claim Pipeline.check(["job start():\n    pick 1:\n        one of 1:\n            give 1\n        otherwise:\n            give 2\n"],
+            Program.runtime()).ok as a_pick_type_checks
+
+    claim Pipeline.check(["job start():\n    define x = 1\n    redefine x = x + 1\n    require x == 2 otherwise Off\n    give x\n"],
+            Program.runtime()).ok as and_fresh_revise_and_insist
+
+    claim Pipeline.check(["record P:\n    x: Whole\njob f(p: P):\n    give p.x\njob start():\n    give Program.f({\"x\": 1})\n"],
+            Program.runtime()).ok as a_shape_names_a_parameter_type
+
+    claim Pipeline.check(["job f(p: Path):\n    give 1\n"],
+            Program.runtime()).error == "line 1: unknown type: Path" as path_is_not_a_type_of_bcc
+
+    claim Pipeline.check(["job f(m: Map<Phrase, Whole>):\n    give 1\n"],
+            Program.runtime()).error == "line 1: parameter m has a type the compiled language does not have: Map<Phrase, Whole>" as and_neither_is_map
+
+    claim Pipeline.check(["job f(o: Optional<Phrase>):\n    give 1\n"],
+            Program.runtime()).error == "line 1: parameter o has a type the compiled language does not have: Optional<Phrase>" as nor_optional
+
+    claim Pipeline.check(["job f(r: Result):\n    give 1\n"],
+            Program.runtime()).error == "line 1: unknown type: Result" as nor_result
+
+test "the words for jobs, libraries, tests, claims, and the rest of the statements are BCC's own":
+    program = Parser.program("raw mode\nneeds \"a.bcc\"\nrecord Point:\n    x: Whole\ntest \"works\":\n    claim 1 == 1 as one\nlibrary Shop:\n    job total(items: Series<Whole>, rate: Truth):\n        add 1 to items\n        remove 1 from items\n        give measure(items)\n")
+
+    claim (program.error == absent
+            also program.system
+            also program.uses == ["a.bcc"]
+            also program.records == {"Point": {"x": "Whole"}}) as the_declarations_are_read
+
+    claim (program.operations[0].full == "Shop.total"
+            also program.operations[0].parameters == [{"name": "items", "type": "Series<Whole>",
+                    "declared": "Series<Whole>"}, {"name": "rate", "type": "Truth",
+                    "declared": "Truth"}]
+    ) as a_library_holds_jobs
+
+    claim (program.tests[0].name == "works"
+            also program.tests[0].body[0].kind == "check") as a_trial_holds_claims
+
+    claim (program.operations[0].body[0].kind == "add"
+            also program.operations[0].body[1].kind == "remove"
+    ) as tack_and_strike_are_add_and_remove
+
+    claim Parser.program("job start():\n    walk x through [1, 2]:\n        skip\n    rounds 2:\n        leave\n    attempt:\n        fail Boom\n    on failure as why:\n        show why\n").error == absent as the_loops_and_failures_are_read
+    flow = Parser.program("job start():\n    walk key, item through found:\n        show item\n    rounds 3:\n        skip\n").operations[0].body
+
+    claim (flow[0].kind == "for"
+            also flow[0].key == "key"
+            also flow[1].kind == "repeat"
+            also flow[1].body[0].kind == "skip") as walk_rounds_and_skip
+
+    claim Parser.program("job start():\n    call Files.exists(\"a\") as found\n    give found\n").operations[0].body[0].kind == "call" as reach_is_a_call
+    storage = Parser.program("job start():\n    retrieve \"a\" as data\n    deposit data to \"b\"\n    folder \"c\"\n    discard \"d\"\n    duplicate \"a\" to \"e\"\n    relocate \"a\" to \"f\"\n").operations[0].body
+
+    claim (storage[0].kind == "load"
+            also storage[1].kind == "save"
+            also storage[2].kind == "make_folder"
+            also storage[3].kind == "delete"
+            also storage[4].kind == "copy"
+            also storage[5].kind == "move") as the_storage_statements
+
+    shapes = Parser.program("job start():\n    filter [1, 2] where item > 1 as found\n    collect item * 2 from found as doubled\n    lookup [{\"id\": 1}] by id as table\n").operations[0].body
+
+    claim (shapes[0].kind == "block"
+            also shapes[1].kind == "block"
+            also shapes[2].kind == "index_by") as sift_harvest_and_catalog
+
+    gui = Parser.program("job start():\n    window {\"id\": \"main\"} as main\n    place button {\"text\": \"OK\"} inside main as ok\n    adjust ok text to \"Go\"\n    react ok click run App.go\n").operations[0].body
+
+    claim (gui[0].call.target == "GUI.window"
+            also gui[1].call.target == "GUI.button"
+            also gui[2].call.target == "GUI.set"
+            also gui[3].call.target == "GUI.on") as the_windowing_statements
+
+    claim (Expressions.parse("provided a gives 1 otherwise 2").node.kind == "choice"
+    ) as gives_chooses_a_value
+
+    claim (Expressions.parse("yes").node == {"kind": "boolean", "value": yes}
+            also Expressions.parse("no").node == {"kind": "boolean", "value": no}) as yes_and_no
+
+    claim (Parser.program("job start():\n    call Files.exists(\"a\")\n    give 1\n").error == absent
+            also Parser.program("job start():\n    call\n").error == "line 2: unknown statement: call"
+    ) as a_statement_word_needs_its_object
+
+test "the type names and helper names are BCC's own":
+    claim (Parser.type_of("Whole") == "Whole"
+            also Parser.type_of("Truth") == "Truth"
+            also Parser.type_of("Phrase") == "Phrase"
+            also Parser.type_of("Card") == "Card"
+            also Parser.type_of("Mixed") == "Mixed") as the_names
+
+    claim (Parser.type_of("Exact") == "Mixed"
+            also Parser.type_of("Series") == "Series<?>"
+            also Parser.type_of("Series<Phrase>") == "Series<Phrase>"
+            also Parser.type_of("Series<Series<Whole>>") == "Series<Series<Whole>>"
+    ) as exact_is_boxed_and_a_series_keeps_its_item
+
+    claim (Parser.type_of("List<Phrase>") == absent
+            also Parser.type_of("Optional<Phrase>") == absent
+            also Parser.type_of("Series<Nothing>") == "Series<Card>"
+            also Parser.type_of("Integer") == "Card"
+            also Parser.type_of("whole") == absent
+    ) as a_capitalised_name_is_a_record_and_nothing_else_is_a_type
+
+    wrong = []
+
+    walk written through field_names(Vocabulary.helper_words()):
+        provided Vocabulary.canonical(written) != Vocabulary.helper_words()[written]:
+            add written to wrong
+
+    claim wrong == [] as every_helper_name_is_the_compilers_name_for_it
+
+    claim (Vocabulary.canonical("measure") == "length"
+            also Vocabulary.canonical("field_names") == "keys"
+            also Vocabulary.canonical("first_item") == "first"
+            also Vocabulary.canonical("measure") == "length"
+            also Vocabulary.canonical("length") == "length"
+    ) as helper_names_and_the_compilers_own_names
+
+    claim Expressions.parse("measure(xs)").node == {"kind": "helper", "name": "measure",
+            "arguments": [{"kind": "name", "name": "xs"}]} as a_helper_is_written_with_its_own_name
+
+    claim Expressions.parse("nonesuch(xs)").error == "unknown helper: nonesuch; if it is one of your own jobs, write Program.nonesuch(...)" as an_unknown_helper_is_refused
+
+    claim (measure(Vocabulary.helpers()) == 82
+            also measure(without_repeats(Vocabulary.helpers())) == 82
+    ) as there_are_82_helper_names_written_once
+
+    claim Pipeline.check(["job start():\n    xs = [1, 2]\n    give measure(xs) + add_up(xs)\n"],
+            Program.runtime()).error == "line 3: add_up() is not compiled yet" as the_checker_names_the_helper_as_written
+
+    claim Pipeline.check(["job start():\n    give in_capitals(\"a\")\n"],
+            Program.runtime()).error == "line 2: in_capitals() is not compiled yet" as and_another_one
+
+    claim Parser.program("job f(a: Whole, b: Phrase, c: Series<Truth>, d: Card, e: Mixed):\n    give 1\n").operations[0].parameters[2] == {"name": "c",
+            "type": "Series<Truth>",
+            "declared": "Series<Truth>"} as a_parameter_keeps_its_declared_spelling
+
+test "the helpers of BCC's own value text are read":
+    claim (Expressions.parse("to_value_text(x)").error == absent
+            also Expressions.parse("from_value_text(x)").error == absent
+            also Expressions.parse("is_value_text(x)").error == absent) as the_new_names_are_read
+
+    claim (keeps_key(Vocabulary.helper_words(), "to_value_text")
+            also keeps_key(Vocabulary.helper_words(), "from_value_text")
+            also keeps_key(Vocabulary.helper_words(), "is_value_text")) as and_are_helpers
+
+    claim lacking keeps_key(Pipeline.libraries(), "Data") as there_is_no_data_library
+
+    claim (keeps_key(Pipeline.libraries(), "Encryption")
+            also keeps_key(Pipeline.libraries(), "Strings")) as the_other_libraries_are_there
+
+test "explain and why print the words a program is written in":
+    claim (Vocabulary.statement_word("load") == "retrieve"
+            also Vocabulary.statement_word("save") == "deposit"
+            also Vocabulary.statement_word("make_folder") == "folder"
+            also Vocabulary.statement_word("delete") == "discard") as the_storage_statements
+
+    claim (Vocabulary.statement_word("copy") == "duplicate"
+            also Vocabulary.statement_word("move") == "relocate") as copy_and_move
+
+    claim (Vocabulary.statement_word("stop") == "leave"
+            also Vocabulary.statement_word("skip") == "skip"
+            also Vocabulary.statement_word("repeat") == "rounds") as loops
+
+    claim (Vocabulary.statement_word("check") == "claim"
+            also Vocabulary.statement_word("fail") == "fail"
+            also Vocabulary.statement_word("add") == "add"
+            also Vocabulary.statement_word("remove") == "remove"
+            also Vocabulary.statement_word("index_by") == "lookup") as the_rest
+
+    claim (Vocabulary.statement_word("show") == "show"
+            also Vocabulary.statement_word("Shop.keep") == "Shop.keep"
+    ) as any_other_name_is_returned_as_it_is
+
+    unspoken = []
+
+    walk kind through ["load", "save", "make_folder", "delete", "copy", "move", "stop", "skip",
+            "repeat", "check", "fail", "add", "remove", "index_by"]:
+        provided lacking (Vocabulary.statement_word(kind) among Vocabulary.words()):
+            add kind to unspoken
+
+    claim unspoken == [] as every_word_it_gives_is_a_word_of_the_language
+
+test "a Phrase is read one character at a time in a single pass, and a character is a code point":
+    accent = Strings.from_code(233)
+    walked = []
+
+    walk character through "ab" + accent + "c":
+        add character to walked
+
+    claim (walked == ["a", "b", accent, "c"]
+            also measure(walked) == 4) as walking_a_phrase_gives_its_code_points
+
+    empty = []
+
+    walk character through "":
+        add character to empty
+
+    claim empty == [] as an_empty_phrase_has_no_characters
+
+    claim (Lexer.tokens("a " + accent).error == "unexpected character " + accent + " at column 3"
+    ) as a_character_outside_ascii_is_named_with_its_column
+
+    claim (Lexer.tokens("\"" + accent + "x\"").tokens[0].value == accent + "x"
+    ) as and_inside_a_phrase_literal_it_is_kept
+
+    claim (Lexer.tokens("\"abc").error == "unterminated text literal at column 1"
+            also Lexer.tokens("\"a\\").error == "unterminated text literal at column 1"
+    ) as an_unterminated_literal_is_refused_where_it_began
+
+    claim (Lexer.tokens("\"a\\q\"").error == "unsupported escape \\q at column 3"
+    ) as an_unknown_escape_is_named_with_its_column
+
+    claim (Lexer.tokens("12.5 + x_1").tokens[0].kind == "decimal"
+            also Lexer.tokens("12.5 + x_1").tokens[2].text == "x_1"
+            also Lexer.tokens("12 <= 3").tokens[1].text == "<="
+    ) as numbers_names_and_two_character_operators
+
+test "a long expression and a long row cost their length, not its square":
+    long = "1" + copies(" + 1", 3000)
+    lexed = Lexer.tokens(long)
+
+    claim (lexed.ok
+            also measure(lexed.tokens) == 6002) as three_thousand_terms_are_6001_tokens_and_the_end
+
+    claim (lexed.tokens[6000].text == "1"
+            also lexed.tokens[6001].kind == "end") as and_every_one_is_there
+
+    row = "xs = [" + copies("1, ", 3000) + "1]\n"
+    parsed = Parser.program(row)
+
+    claim (parsed.error == absent
+            also measure(parsed.operations[0].body[0].value.items) == 3001
+    ) as a_long_row_is_one_statement
+
+    claim (Parser.scan_line("a = \"#\" # comment [", 0) == {"code": "a = \"#\" ", "depth": 0}
+    ) as a_hash_inside_a_phrase_does_not_start_a_comment
+
+    claim (Parser.scan_line("f(x, [1, {", 2).depth == 5
+            also Parser.scan_line("]})", 3).depth == 0) as brackets_are_counted_across_lines
+
+test "example rows at the top of a job become claims that bcc test runs":
+    counted = Parser.program("library Shop:\n    job count(items):\n        example Shop.count([1, 2]) gives 2\n        example Shop.count([]) gives 0\n        give measure(items)\n\n    job twice(n):\n        give n * 2\n")
+
+    claim (counted.error == absent
+            also measure(counted.operations) == 2) as a_job_with_examples_parses
+
+    claim (measure(counted.tests) == 1
+            also counted.tests[0].name == "examples of Shop.count"
+            also counted.tests[0].line == 3) as one_trial_for_the_job_that_has_examples
+
+    labels = []
+    notes = 0
+
+    walk statement through counted.tests[0].body:
+        provided statement.kind == "check":
+            add statement.label to labels
+
+        provided statement.kind == "if":
+            notes += measure(statement.then)
+
+    claim (labels == ["Shop_count_example_1", "Shop_count_example_2"]
+    ) as one_claim_per_example_labelled_in_order
+
+    claim notes == 2 as and_one_note_each_that_runs_only_when_the_example_fails
+
+    claim (measure(counted.operations[0].body) == 1
+            also counted.operations[0].body[0].kind == "return"
+    ) as the_examples_are_not_statements_of_the_job
+
+    plain = Parser.program("job f(n):\n    example Program.f(2) gives 4\n    give n * 2\n")
+
+    claim (plain.tests[0].name == "examples of Program.f"
+            also plain.tests[0].body[3].label == "Program_f_example_1"
+    ) as a_job_outside_a_library_is_named_Program
+
+    mixed = Parser.program("test \"one\":\n    claim 1 == 1 as same\n\njob f(n):\n    example Program.f(2) gives 4\n    give n * 2\n")
+
+    claim (measure(mixed.tests) == 2
+            also mixed.tests[0].name == "one"
+            also mixed.tests[1].name == "examples of Program.f"
+    ) as trials_come_first_then_the_examples_in_file_order
+
+    claim Parser.program("job f(n):\n    give n\n").tests == [] as no_examples_no_trial
+    assigned = Parser.program("job f(n):\n    example = n\n    example += 1\n    give example\n")
+    claim assigned.error == absent also assigned.tests == [] as a_name_example_is_still_a_name
+    claim Parser.program("job f(n):\n    give n\n    example Program.f(1) gives 1\n").error == "line 3: `example` goes at the top of a job, before its other statements: example CALL gives VALUE, or example CALL fails NAME" as an_example_after_a_statement_is_refused
+    claim Parser.program("job f(n):\n    example  gives 1\n    give n\n").error == "line 2: write example CALL gives VALUE, or example CALL fails NAME" as an_example_without_a_call_is_refused
+
+    claim begins_with(Parser.program("job f(n):\n    give n\njob g(n):\n    example Program.g([) gives 1\n    give n\n").error,
+            "line 4: ") as a_call_that_is_not_an_expression_is_refused_with_its_line
+
+test "an example may say that a job stops, and the words of an example row are found outside Phrase literals and brackets":
+    stops = Parser.program("library Shop:\n    job take(items):\n        example Shop.take([]) fails EmptyShelf\n        example Shop.take([4]) gives 4\n        require measure(items) > 0 otherwise EmptyShelf\n        give items[0]\n")
+
+    claim (stops.error == absent
+            also measure(stops.tests) == 1
+            also stops.tests[0].name == "examples of Shop.take"
+    ) as a_flags_example_and_a_gives_example_make_one_trial
+
+    labels = []
+
+    walk statement through stops.tests[0].body:
+        provided statement.kind == "check":
+            add statement.label to labels
+
+    claim (labels == ["Shop_take_example_1", "Shop_take_example_2"]
+    ) as each_example_has_one_claim_numbered_in_file_order
+
+    claim (stops.tests[0].body[0].kind == "assign"
+            also stops.tests[0].body[1].kind == "attempt"
+            also stops.tests[0].body[1].name == "why_1"
+    ) as a_fails_example_runs_the_call_under_attempt
+
+    claim Parser.program("job f(n):\n    example Program.f(0) fails 5\n    give n\n").error == "line 2: write example CALL fails NAME, the name of a failure, as fail NAME does" as the_name_of_the_failure_is_a_name
+    claim Parser.program("job f(n):\n    example  fails Bad\n    give n\n").error == "line 2: write example CALL gives VALUE, or example CALL fails NAME" as a_flags_example_without_a_call_is_refused
+
+    claim Parser.example_parts("example Shop.say(\"it gives\") gives \"it flags\"") == {"kind": "gives",
+            "call": "Shop.say(\"it gives\")",
+            "rest": "\"it flags\""} as the_words_inside_a_phrase_literal_do_not_end_the_call
+
+    claim Parser.example_parts("example Shop.pick(provided a gives b otherwise c) fails Bad") == {"kind": "fails",
+            "call": "Shop.pick(provided a gives b otherwise c)",
+            "rest": "Bad"} as nor_do_the_words_between_brackets
+
+    claim Parser.example_parts("example Shop.f(1) gives provided a gives b otherwise c")["rest"] == "provided a gives b otherwise c" as a_value_may_hold_the_inline_choice
+
+    claim (Parser.example_parts("example Shop.f(1) fails Bad gives 1")["kind"] == "fails"
+    ) as the_first_word_outside_wins
+
+    claim (Parser.marker_places("a, b, c", ", ") == [1, 4]
+            also Parser.marker_places("f(a, b), \"x, y\", c", ", ") == [7, 15]
+            also Parser.marker_places("abc", ", ") == []
+    ) as marker_places_skips_brackets_and_literals
+
+    claim (Parser.split_once("a from b", " from ") == ["a", "b"]
+            also Parser.split_once("a from b from c", " from ") == absent
+            also Parser.split_once("f(a from b)", " from ") == absent
+    ) as split_once_still_wants_exactly_one
+
+test "a chain of comparisons is the comparisons joined with also, and its middle parts are plain":
+    claim (Expressions.parse("0 <= x < 10").node == {"kind": "logic", "op": "and",
+            "left": {"kind": "compare", "op": "<=", "left": {"kind": "integer", "value": 0},
+                    "right": {"kind": "name", "name": "x"}},
+            "right": {"kind": "compare", "op": "<", "left": {"kind": "name", "name": "x"},
+                    "right": {"kind": "integer", "value": 10}}}
+    ) as two_links_are_two_comparisons_joined_with_also
+
+    claim (Expressions.parse("0 <= x < 10").node == Expressions.parse("0 <= x also x < 10").node
+            also Expressions.parse("9 > x >= 1").node == Expressions.parse("9 > x also x >= 1").node
+            also Expressions.parse("a < b <= c < d").node == Expressions.parse("a < b also b <= c also c < d").node
+            also Expressions.parse("a < p.q < c").node == Expressions.parse("a < p.q also p.q < c").node
+            also Expressions.parse("a < -b < c").node == Expressions.parse("a < -b also -b < c").node
+            also Expressions.parse("0 <= x < 10 also y").node == Expressions.parse("0 <= x also x < 10 also y").node
+    ) as longer_chains_and_field_and_minus_middles_read_the_same_way
+
+    claim (Expressions.parse("a < b > c").error == "a chain of comparisons goes one way: a < b <= c, or a > b >= c"
+            also Expressions.parse("a >= b <= c").error == "a chain of comparisons goes one way: a < b <= c, or a > b >= c"
+    ) as every_link_goes_the_same_way
+
+    claim (Expressions.parse("measure(xs) < n < measure(ys)").error == absent
+            also Expressions.parse("0 <= measure(xs) < 3").error == "in a chain of comparisons each middle part is read twice, so it has to be a name or a number: 0 <= size < limit; put anything else in a name first"
+            also Expressions.parse("a < f(b) < c").error == "unknown helper: f; if it is one of your own jobs, write Program.f(...)"
+            also Expressions.parse("a < xs[1] < c").error == "in a chain of comparisons each middle part is read twice, so it has to be a name or a number: 0 <= size < limit; put anything else in a name first"
+            also Expressions.parse("a < Shop.size() < c").error == "in a chain of comparisons each middle part is read twice, so it has to be a name or a number: 0 <= size < limit; put anything else in a name first"
+    ) as a_middle_that_calls_or_indexes_would_be_worked_out_twice_and_is_refused_but_the_ends_may_be_anything
+
+    claim (Expressions.parse("a < b == c").error == "a comparison has two sides; join two comparisons with also: a < b also b < c"
+            also Expressions.parse("a == b < c").error == "a comparison has two sides; join two comparisons with also: a < b also b < c"
+            also Expressions.parse("a < b among c").error == "a comparison has two sides; join two comparisons with also: a < b also b < c"
+            also Expressions.parse("a < b < c == d").error == "a comparison has two sides; join two comparisons with also: a < b also b < c"
+    ) as other_comparisons_are_still_two_sided
+
+test "a _ between two digits is only a separator, and nowhere else":
+    claim (Lexer.tokens("1_000_000").tokens[0] == {"kind": "integer", "text": "1000000"}
+            also Lexer.tokens("2_5").tokens[0] == {"kind": "integer", "text": "25"}
+            also Lexer.tokens("1_000.000_5").tokens[0] == {"kind": "decimal", "text": "1000.0005"}
+            also Expressions.parse("1_000 + 2_000").node == Expressions.parse("1000 + 2000").node
+            also Expressions.parse("9_223_372_036_854_775_807").node == {"kind": "integer",
+                    "value": 9223372036854775807}
+    ) as separators_leave_the_digits_and_nothing_else
+
+    claim (Lexer.tokens("x1_000").tokens[0] == {"kind": "name", "text": "x1_000"}
+            also Lexer.tokens("_1").tokens[0] == {"kind": "name", "text": "_1"}
+            also Lexer.tokens("\"1_0\"").tokens[0].value == "1_0"
+    ) as a_name_and_a_phrase_keep_their_underscores
+
+    claim (Lexer.tokens("1_").error == "a digit separator _ goes between two digits, as in 1_000_000, at column 2"
+            also Lexer.tokens("1__0").error == "a digit separator _ goes between two digits, as in 1_000_000, at column 2"
+            also Lexer.tokens("10_a").error == "a digit separator _ goes between two digits, as in 1_000_000, at column 3"
+            also Lexer.tokens("1_000._5").tokens[0] == {"kind": "integer", "text": "1000"}
+            also Lexer.tokens("1_000.5_").error == "a digit separator _ goes between two digits, as in 1_000_000, at column 8"
+    ) as a_separator_at_the_end_doubled_or_before_a_letter_is_refused_with_its_column
+
+test "the comparisons and the arithmetic can be said in words, each word read as the symbol it names":
+    claim (Expressions.parse("a equals b").node == Expressions.parse("a == b").node
+            also Expressions.parse("a differs from b").node == Expressions.parse("a != b").node
+            also Expressions.parse("a below b").node == Expressions.parse("a < b").node
+            also Expressions.parse("a above b").node == Expressions.parse("a > b").node
+            also Expressions.parse("a at most b").node == Expressions.parse("a <= b").node
+            also Expressions.parse("a at least b").node == Expressions.parse("a >= b").node
+    ) as each_comparison_in_words_is_the_comparison_in_symbols
+
+    claim (Expressions.parse("a plus b").node == Expressions.parse("a + b").node
+            also Expressions.parse("a minus b").node == Expressions.parse("a - b").node
+            also Expressions.parse("a times b").node == Expressions.parse("a * b").node
+            also Expressions.parse("a divided by b").node == Expressions.parse("a / b").node
+            also Expressions.parse("a remainder after dividing by b").node == Expressions.parse("a % b").node
+    ) as each_sum_in_words_is_the_sum_in_symbols
+
+    claim (Expressions.parse("1 plus 2 times 3").node == Expressions.parse("1 + 2 * 3").node
+            also Expressions.parse("(1 plus 2) times 3").node == Expressions.parse("(1 + 2) * 3").node
+            also Expressions.parse("0 at most x below 10").node == Expressions.parse("0 <= x < 10").node
+            also Expressions.parse("x above 1 also x below 9").node == Expressions.parse("x > 1 also x < 9").node
+            also Expressions.parse("lacking a equals b").node == Expressions.parse("lacking a == b").node
+            also Expressions.parse("measure(xs) at least 2 plus n").node == Expressions.parse("measure(xs) >= 2 + n").node
+            also Expressions.parse("a plus b == c").node == Expressions.parse("a + b == c").node
+            also Expressions.parse("\"a\" plus \"b\"").node == Expressions.parse("\"a\" + \"b\"").node
+    ) as words_and_symbols_group_alike_and_can_be_mixed_in_one_row
+
+test "a plain word is a name unless a value comes right before it, and a phrase is read whole or not at all":
+    claim (Lexer.tokens("below").tokens[0] == {"kind": "name", "text": "below"}
+            also Lexer.tokens("below plus above").tokens[0] == {"kind": "name", "text": "below"}
+            also Lexer.tokens("below plus above").tokens[1] == {"kind": "operator", "text": "+"}
+            also Lexer.tokens("below plus above").tokens[2] == {"kind": "name", "text": "above"}
+            also Lexer.tokens("above above below").tokens[1] == {"kind": "operator", "text": ">"}
+            also Lexer.tokens("above above below").tokens[2] == {"kind": "name", "text": "below"}
+            also Lexer.tokens("x.times").tokens[2] == {"kind": "name", "text": "times"}
+            also Lexer.tokens("f(a, times)").tokens[4] == {"kind": "name", "text": "times"}
+            also Lexer.tokens("xs[below]").tokens[2] == {"kind": "name", "text": "below"}
+    ) as a_word_is_a_name_where_no_value_comes_before_it
+
+    claim (Expressions.parse("lacking above among queue").error == absent
+            also Expressions.parse("below among queue").error == absent
+            also Expressions.parse("provided below gives above otherwise times").error == absent
+            also Lexer.tokens("Shop.add(x) as below").tokens[7] == {"kind": "name", "text": "below"}
+            also Lexer.tokens("Shop.add(x) as below").tokens[6] == {"kind": "name", "text": "as"}
+    ) as and_after_the_words_that_begin_an_operand_or_name_a_result
+
+    claim (Lexer.tokens("\"a plus b\"").tokens[0].value == "a plus b"
+            also Lexer.tokens("\"a plus b\"").tokens[1].kind == "end"
+            also Lexer.tokens("x equals \"below\"").tokens[2].value == "below"
+    ) as a_phrase_keeps_its_words
+
+    claim (Expressions.parse("a differs b").error != absent
+            also Expressions.parse("a divided b").error != absent
+            also Expressions.parse("a at b").error != absent
+            also Expressions.parse("a remainder after b").error != absent
+            also Expressions.parse("a plus").error != absent
+            also Expressions.parse("a equals b equals c").error != absent
+    ) as half_a_phrase_is_no_operator_and_an_operator_needs_both_sides
+
+test "the plain words are one table: no phrase or operator twice, every operator the grammar has, and the heads the lexer looks for":
+    phrases = []
+    symbols = []
+    heads = []
+
+    walk entry through Vocabulary.operator_words():
+        add stitch(entry.words, " ") to phrases
+        add entry.symbol to symbols
+        add entry.words[0] to heads
+
+    claim (measure(phrases) == measure(without_repeats(phrases))
+            also measure(symbols) == measure(without_repeats(symbols))
+    ) as no_phrase_and_no_operator_is_listed_twice
+
+    claim (without_repeats(heads) == Vocabulary.operator_heads()
+    ) as the_heads_are_the_first_words_of_the_phrases
+
+    claim (measure(Vocabulary.operator_words()[0].words) == 4
+            also Vocabulary.operator_words()[0].symbol == "%") as the_longest_phrase_is_first
+
+    walk symbol through symbols:
+        claim (symbol among ["+", "-", "*", "/", "%", "==", "!=", "<", "<=", ">", ">="]
+        ) as every_phrase_stands_for_an_operator_the_grammar_reads
+
+    claim (Vocabulary.operand_stoppers() == ["also", "alternatively", "lacking", "among", "outside",
+            "provided", "gives", "otherwise", "as"]
+    ) as the_names_after_which_no_value_has_been_read
+
+test "a row written with the words builds to the program the same row written with the symbols builds to, byte for byte":
+    runtime = Program.runtime()
+
+    pairs = [
+        ["job start():\n    x = 5\n    give x plus 2 times 3 minus 1\n",
+                "job start():\n    x = 5\n    give x + 2 * 3 - 1\n"],
+        ["job start():\n    x = 5\n    provided x at least 1 also x below 10:\n        give 1\n    give 0\n",
+                "job start():\n    x = 5\n    provided x >= 1 also x < 10:\n        give 1\n    give 0\n"],
+        ["job start():\n    x = 5\n    provided 0 at most x below 10:\n        give 1\n    give 0\n",
+                "job start():\n    x = 5\n    provided 0 <= x < 10:\n        give 1\n    give 0\n"],
+        ["job start():\n    x = 5\n    provided x equals 5:\n        give 1\n    give 0\n",
+                "job start():\n    x = 5\n    provided x == 5:\n        give 1\n    give 0\n"],
+        ["job start():\n    x = 5\n    provided x differs from 5:\n        give 1\n    give 0\n",
+                "job start():\n    x = 5\n    provided x != 5:\n        give 1\n    give 0\n"],
+        ["job start():\n    x = 5\n    provided x above 1 alternatively x below 0:\n        give 1\n    give 0\n",
+                "job start():\n    x = 5\n    provided x > 1 alternatively x < 0:\n        give 1\n    give 0\n"],
+        ["job start():\n    below = 2\n    above = 9\n    give above minus below\n",
+                "job start():\n    below = 2\n    above = 9\n    give above - below\n"]]
+
+    walk pair through pairs:
+        worded = Pipeline.build([pair[0]], runtime, "program")
+        symbols = Pipeline.build([pair[1]], runtime, "program")
+
+        claim (worded.ok
+                also symbols.ok
+                also worded.bytes == symbols.bytes) as the_words_build_to_the_same_executable
+
+test "the new forms build to the program they stand for, byte for byte":
+    # built with the stub runtime above, so only programs that need no runtime
+    # job of their own: the ones that count (walk from to) and filter (walk
+    # where) have their trees compared in tests/spelling.bcc
+    runtime = Program.runtime()
+
+    pairs = [
+        ["job start():\n    n = 0\n    awaiting n >= 3:\n        n += 1\n    give n\n",
+                "job start():\n    n = 0\n    during lacking (n >= 3):\n        n += 1\n    give n\n"],
+        ["job start():\n    x = 5\n    provided 0 <= x < 10:\n        give 1\n    give 0\n",
+                "job start():\n    x = 5\n    provided 0 <= x also x < 10:\n        give 1\n    give 0\n"],
+        ["job start():\n    x = 5\n    give 9 > x >= 1 > 0\n",
+                "job start():\n    x = 5\n    give 9 > x also x >= 1 also 1 > 0\n"],
+        ["job start():\n    give 1_000_000 + 2_5\n", "job start():\n    give 1000000 + 25\n"],
+        ["job start():\n    a = 1\n    b = 2\n    exchange a against b\n    give a\n",
+                "job start():\n    a = 1\n    b = 2\n    held = a\n    a = b\n    b = held\n    give a\n"],
+        ["job start():\n    a = 1\n    b = 2\n    n = 0\n    awaiting n >= 3:\n        exchange a against b\n        n += 1\n    give a\n",
+                "job start():\n    a = 1\n    b = 2\n    n = 0\n    during lacking (n >= 3):\n        held = a\n        a = b\n        b = held\n        n += 1\n    give a\n"]]
+
+    walk pair through pairs:
+        shorter = Pipeline.build([pair[0]], runtime, "program")
+        longer = Pipeline.build([pair[1]], runtime, "program")
+
+        claim (shorter.ok
+                also longer.ok
+                also shorter.bytes == longer.bytes) as the_forms_build_to_the_same_executable
+
+test "a row nested too deeply is refused by its line, and what the limit allows is compiled":
+    indent = copies("    ", 1)
+    seven = Parser.program("job start():\n    show " + copies("(", 7) + "1" + copies(")", 7) + "\n")
+    claim seven.error == absent as seven_levels_of_brackets_are_read
+    eight = Parser.program("job start():\n    show " + copies("(", 8) + "1" + copies(")", 8) + "\n")
+
+    claim (eight.error == "line 2: this line is nested too deeply to compile: its brackets nest 8 deep and it is at block level 1 (the compiler's own call depth is limited: 4 for each block level and 11 for each bracket level may not come to more than 86)"
+    ) as eight_are_refused_with_the_line_and_the_rule
+
+    claim (Parser.program("job start():\n    x = " + copies("[", 8) + "1" + copies("]",
+            8) + "\n").error != absent
+            also Parser.program("job start():\n    x = " + copies("{\"a\": ", 8) + "1" + copies("}",
+                    8) + "\n").error != absent
+    ) as lists_and_cards_nest_the_same_way
+
+    claim (Parser.program("job start():\n    show \"" + copies("(", 40) + "\"\n").error == absent
+    ) as brackets_inside_a_phrase_do_not_count
+
+    claim (Parser.program("job start():\n    show (1 +\n        (2 + (3 + (4 + (5 + (6 + (7 + (8))))))))\n").error != absent
+    ) as a_row_that_continues_over_lines_is_one_row
+
+    twenty = "job start():\n    x = 1\n"
+    position = 0
+
+    during position < 20:
+        twenty = twenty + copies("    ", position + 1) + "provided x == 1:\n"
+        position = position + 1
+
+    claim (Parser.program(twenty + copies("    ", 21) + "show 1\n").error == absent
+    ) as twenty_blocks_deep_are_read
+
+    claim begins_with(Parser.program(twenty + copies("    ",
+            21) + "provided x == 1:\n" + copies("    ", 22) + "show 1\n").error,
+            "line 24: this line is nested too deeply to compile: its brackets nest 0 deep and it is at block level 22") as twenty_two_are_refused
+
+    claim (Parser.too_deep(1, 7) == no
+            also Parser.too_deep(1, 8) == yes
+            also Parser.too_deep(21, 0) == no
+            also Parser.too_deep(22, 0) == yes
+            also Parser.too_deep(10, 4) == no
+            also Parser.too_deep(10, 5) == yes) as the_rule_is_four_a_block_and_eleven_a_bracket
+
+    claim (Parser.nesting("(a[b]{c})") == 2
+            also Parser.nesting("((()))") == 3
+            also Parser.nesting("\"((((\" + (1)") == 1
+            also Parser.nesting("\"a\\\"(\" + [1]") == 1
+            also Parser.nesting("") == 0
+            also Parser.nesting("))((") == 0) as the_nesting_of_a_row
+
+test "a short form is held to the nesting limit as it is read, not as it is written":
+    twenty = "job start():\n    x = 1\n"
+    position = 0
+
+    during position < 20:
+        twenty = twenty + copies("    ", position + 1) + "provided x == 1:\n"
+        position = position + 1
+
+    claim (Parser.program(twenty + copies("    ", 21) + "show 1\n").error == absent
+    ) as a_statement_at_block_level_21_is_read
+
+    claim (begins_with(Parser.program(twenty + copies("    ",
+            21) + "show 1 provided x == 1\n").error,
+            "line 23: this line is nested too deeply to compile: its brackets nest 0 deep and it is at block level 22")
+    ) as with_a_guard_it_is_one_level_deeper_as_read_and_is_refused_on_the_line_it_was_written
+
+test "a row may have at most 32,768 characters, and one too long is refused by its line before anything reads it":
+    refused = "line 2: this row has more than 32768 characters, and a row may have at most that many (join the pieces of a long Phrase with +, one on each line)"
+    claim Parser.row_limit() == 32768 as the_limit_is_two_to_the_fifteenth
+    long = "job start():\n    x = \"" + copies("a", 32770) + "\"\n    give 0\n"
+
+    claim (Parser.program(long).error == refused
+    ) as a_row_of_one_line_that_is_too_long_is_refused_on_its_line
+
+    piece = "        \"" + copies("a", 100) + "\",\n"
+    runs_on = "job start():\n    x = [\n" + copies(piece, 400) + "    ]\n    give 0\n"
+    claim Parser.program(runs_on).error == "line 2: this row has more than 32768 characters, and a row may have at most that many (join the pieces of a long Phrase with +, one on each line)" as a_bracket_that_runs_on_is_refused_by_its_first_line
+    within = "job start():\n    x = [\n" + copies(piece, 20) + "    ]\n    give 0\n"
+    claim Parser.program(within).error == absent as and_one_within_the_limit_is_read_as_before
+
+    claim holds(Parser.program("job start():\n    x = (\n        1,\n").error,
+            "line 2: bracket opened here is never closed") as a_bracket_never_closed_is_still_found_by_its_line
+
+    spaced = Parser.program("job start():\n" + copies(" ", 300) + "give 0\n").error
+
+    claim begins_with(spaced,
+            "line 2: this line is nested too deeply to compile: its brackets nest 0 deep and it is at block level") as a_line_of_spaces_is_read_in_a_few_steps_and_refused_as_too_deep
+
+test "a number may be written with an exponent, as science writes it, and is an Exact":
+    claim (Lexer.shifted("1", "", -9) == "0.000000001"
+            also Lexer.shifted("2", "5", 3) == "2500.0"
+            also Lexer.shifted("1", "50", -1) == "0.15"
+            also Lexer.shifted("12", "34", -2) == "0.1234"
+    ) as the_point_moves_and_the_fraction_keeps_no_zeros_at_its_end_but_one
+
+    claim (1e-9 == 0.000000001
+            also 2.5e3 == 2500
+            also 1.5E+2 == 150
+            also kind_of(1e3) == "Exact") as an_exponent_is_read_where_a_number_is_written
+
+    far = Pipeline.check(["job start():\n    show 1e99\n"], Program.runtime()).error
+
+    claim (holds(far, "the exponent of a number is at most 40 either way")
+    ) as an_exponent_that_could_never_fit_is_refused
+
+    big = Pipeline.check(["job start():\n    show 6.02e23\n"], Program.runtime()).error
+
+    claim (holds(big, "has more digits than an Exact holds")
+    ) as a_number_too_large_for_an_Exact_is_refused_as_before
+
+    named = Pipeline.check(["job start():\n    e5 = 2\n    show e5 * 3\n"], Program.runtime()).ok
+    claim named as a_name_that_begins_with_e_is_still_a_name

@@ -1,0 +1,1069 @@
+## Purpose:
+##     Tests, written in BCC, for the warden (compiler/warden.bcc) and the law
+##     it applies (compiler/rings.bcc): a statement or a call that reaches a
+##     sector is held to the sector's limit, a call between two rings is a
+##     channel and carries only what the receiving ring may know, what a job
+##     holds is what it learns itself and what every job that reaches it hands
+##     it, a program is never watched with fewer rings than modules or with
+##     tables that break their own rules, a refusal says its line and its
+##     module, and a program that says what it needs to run (the asks line) is
+##     held to exactly that, while one from outside BCC's folders that says
+##     nothing and reaches an authority is refused with the line to write.
+##     The impact rows of `bcc audit` (Warden.impact_lines) are held here too:
+##     each authority is said under the heading it belongs to, a program that
+##     reaches nothing does nothing, and the internet is none.
+##     The asks line is held to the authorities of a sector: a program that only
+##     prints, reads the clock, or draws a window has nothing to ask for, and
+##     may say so with asks nothing.
+##     The write fence is held here as well: a program placed at ring 8 or 9
+##     does not name a path in BCC's own code or a way out of its folder in a
+##     statement that changes a path (Warden.fenced_path, Warden.path_sites,
+##     Warden.fence), and `bcc scan` (Warden.scan_rows, Warden.risk_of) says
+##     what a program does, in a level of risk with its reasons, before it is
+##     built.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\warden.bcc
+##     build\warden-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file. Verdict.of_one and Verdict.of_modules (tests/support/verdict.bcc)
+##     check a program against the real runtime at the rings given, through
+##     Pipeline.check_in, which is the checker and the warden and not the way a
+##     program is built: Driver.fronted adds the asks rule for a program at ring
+##     8 or 9, and its pure jobs (Warden.undeclared, Driver.over_limits) are
+##     tried here and in tests/run.bcc without a program.
+##
+## Settings / parameters:
+##     None. The trials write no file and set no environment variable. A program
+##     under trial is a Phrase in the test, so its rings are the ones the trial
+##     passes.
+##
+## Edge cases:
+##     The trials that check a program at ring 8 without an asks line (saving,
+##     loading, a call through a job) pass on purpose: Pipeline.check_in does
+##     not ask for the line, Driver.fronted does, and `bcc audit` must read a
+##     program without one to write it. What is held here for the asks line is
+##     that one that is written is exact: too little, too much, a misspelt
+##     authority, and a line in a module other than the program's are each
+##     refused.
+##
+## Known limitations:
+##     Nothing here compiles or runs a program: the warden decides from the
+##     checked program, and what a compiled executable does is the code
+##     generator's and the runtime's, tried in tests/compiler.bcc and the parity
+##     programs. The ring of a module is given by the trial and not found from a
+##     file's place (tests/rings.bcc and tests/run.bcc try that).
+##
+## Examples:
+##     Verdict.of_one("job start():\n    deposit \"x\" to \"a.txt\"\n    give 0\n",
+##     9) is a message that holds "reaches storage.write", and the same
+##     program at ring 8 is "ok".
+
+raw mode
+needs "../compiler/warden.bcc"
+needs "../compiler/rings.bcc"
+needs "../compiler/effects.bcc"
+needs "../compiler/pipeline.bcc"
+needs "../compiler/driver.bcc"
+needs "support/verdict.bcc"
+
+library WardenTests:
+    job lcg(seed: Whole):
+        # the next number of a small generator, so the samples are the same on
+        # every run
+        give (seed * 75 + 74) % 65537
+
+    job sample(seed: Whole):
+        # a program of eight jobs, J0 to J7, made from `seed`: {"graph": the
+        # calls of each job, "effects": what each job reaches itself}
+        names = ["J0", "J1", "J2", "J3", "J4", "J5", "J6", "J7"]
+        graph = {}
+        effects = {}
+        state = seed
+
+        walk name through names:
+            targets = []
+
+            walk other through names:
+                state = WardenTests.lcg(state)
+
+                provided other != name also state % 5 == 0:
+                    add other to targets
+
+            graph = card_set(graph, name, targets)
+
+        walk name through names:
+            state = WardenTests.lcg(state)
+            own = []
+
+            provided state % 4 == 0:
+                own = ["storage.read"]
+            otherwise provided state % 7 == 0:
+                own = ["process.run"]
+
+            effects = card_set(effects, name, own)
+
+        give {"graph": graph, "effects": effects}
+
+    job held(graph: Card, effects: Card):
+        # what each job of `graph` holds, as {job: the outermost ring that may
+        # know all of it}, from the jobs the compiler uses (Warden.held_limits
+        # works by place in the order of the graph, and this puts the names
+        # back)
+        sectors = Rings.sectors()
+        learned = []
+
+        walk name through field_names(graph):
+            add Warden.learns_in(name, effects, sectors) to learned
+
+        give Warden.named(field_names(graph),
+                Warden.held_limits(learned, Warden.edges_of(graph), sectors))
+
+    job learned_of(graph: Card, effects: Card):
+        # the sectors each job of `graph` learns, as the channels read them
+        learned = {}
+        sectors = Rings.sectors()
+
+        walk name through field_names(graph):
+            learned = card_set(learned, name, Warden.learns_in(name, effects, sectors))
+
+        give learned
+
+    job ancestors(graph: Card, name: Phrase):
+        # `name` and every job that reaches it by calls, found by searching
+        # again until nothing is added: the definition of who may hand a job
+        # anything
+        found = [name]
+        grew = yes
+
+        during grew:
+            grew = no
+
+            walk caller through field_names(graph):
+                provided lacking (caller among found):
+                    walk target through graph[caller]:
+                        provided target among found also lacking (caller among found):
+                            add caller to found
+                            grew = yes
+
+        give found
+
+test "a statement that reaches a sector is held to the sector's limit, as a call to a gate is":
+    saves = "job start():\n    deposit \"x\" to \"notes/a.txt\"\n    give 0\n"
+    call Verdict.of_one(saves, 9) as saves_at_9
+
+    claim (holds(saves_at_9,
+            "ring violation: Program.start (ring 9, untrusted code) reaches storage.write")
+            also holds(saves_at_9, "the storage sector")
+            also holds(saves_at_9, "for code at ring 8 or lower")
+    ) as writing_a_file_with_a_statement_is_refused_to_untrusted_code_and_says_why
+
+    call Verdict.of_one(saves, 8) as saves_at_8
+    call Verdict.of_one(saves, 7) as saves_at_7
+    claim saves_at_8 == "ok" also saves_at_7 == "ok" as and_accepted_at_ring_8_and_inward
+    loads = "job start():\n    retrieve \"notes/a.txt\" as text\n    give 0\n"
+    call Verdict.of_one(loads, 9) as loads_at_9
+    call Verdict.of_one(loads, 8) as loads_at_8
+
+    claim (holds(loads_at_9, "reaches storage.read")
+            also loads_at_8 == "ok") as reading_a_file_is_the_same
+
+    pure = "job start():\n    show to_phrase(measure([1, 2, 3]))\n    give 0\n"
+    call Verdict.of_one(pure, 9) as pure_at_9
+    claim pure_at_9 == "ok" as a_program_that_only_computes_is_accepted_at_ring_9
+    through = "job save():\n    deposit \"x\" to \"a.txt\"\n    give 0\n\njob start():\n    call Program.save() as saved\n    give 0\n"
+    call Verdict.of_one(through, 9) as through_at_9
+    call Verdict.of_one(through, 8) as through_at_8
+
+    claim (holds(through_at_9, "Program.save (ring 9, untrusted code) reaches storage.write")
+            also through_at_8 == "ok"
+    ) as a_job_that_reaches_a_sector_is_named_and_what_calls_it_inherits_it
+
+    files = "job start():\n    call Files.exists(\"a.txt\") as there\n    give 0\n"
+    call Verdict.of_one(files, 9) as files_at_9
+
+    claim (holds(files_at_9, "Files.exists is a gate for code at ring 8 or lower")
+    ) as and_a_call_to_a_gate_is_still_held_by_its_limit
+
+    names = []
+
+    walk sector through Rings.sectors():
+        walk authority through sector.authorities:
+            add authority to names
+
+    claim in_order(names) == ["clipboard.read", "clipboard.write", "environment.read",
+            "process.run", "storage.delete", "storage.read",
+            "storage.write"] as the_authorities_the_sectors_cover_are_these_seven
+
+test "what a job knows is the data its authorities bring in, and writing alone teaches it nothing":
+    effects = {"Reader.run": ["storage.read", "console.write"], "Writer.run": ["storage.write"],
+            "Mixed.run": ["process.run", "environment.read"], "Runner.run": ["process.run"],
+            "Quiet.run": []}
+
+    claim (Warden.learns("Reader.run", effects) == ["storage"]
+            also Warden.learns("Writer.run", effects) == []
+            also Warden.learns("Mixed.run", effects) == ["environment", "processes"]
+            also Warden.learns("Runner.run", effects) == ["processes"]
+            also Warden.learns("Quiet.run", effects) == []
+            also Warden.learns("Nobody.run", effects) == []
+    ) as a_job_knows_the_sectors_it_reads_from_in_the_order_they_are_listed
+
+    claim (Warden.reaches("Writer.run", effects) == ["storage"]
+            also Warden.reaches("Mixed.run", effects) == ["environment", "processes"]
+            also Warden.reaches("Reader.run", effects) == ["storage"]
+            also Warden.reaches("Quiet.run", effects) == []
+    ) as but_it_reaches_every_sector_it_touches_which_is_what_calling_it_brings_the_caller
+
+test "a call between two rings is a channel, and what passes is what the sender knows that the receiver's ring may not":
+    plan = {"Program.start": 8, "Helper.parse": 9}
+    graph = {"Program.start": ["Helper.parse", "Strings.closest"], "Helper.parse": []}
+
+    effects = {"Program.start": ["storage.read", "console.write"], "Helper.parse": [],
+            "Strings.closest": []}
+
+    found = Warden.channels(plan, graph, effects)
+    claim measure(found) == 2 as two_calls_cross_between_rings
+
+    claim (found[0].caller == "Program.start"
+            also found[0].caller_ring == 8
+            also found[0].target == "Helper.parse"
+            also found[0].target_ring == 9
+            also found[0].direction == "outward") as the_first_goes_outward_to_untrusted_code
+
+    claim (found[0].caller_knows == ["storage"]
+            also found[0].target_knows == []
+            also found[0].passes == ["storage"]
+            also found[0].returns == []
+            also lacking found[0].allowed
+    ) as and_would_carry_what_the_caller_read_to_a_ring_that_may_not_know_it
+
+    claim (found[1].target == "Strings.closest"
+            also found[1].target_ring == 3
+            also found[1].direction == "inward"
+            also found[1].passes == []
+            also found[1].returns == []
+            also found[1].allowed) as the_second_goes_inward_to_a_pure_library_and_passes_nothing
+
+    quiet = Warden.channels(plan, graph,
+            {"Program.start": ["console.write"], "Helper.parse": [], "Strings.closest": []})
+
+    claim (quiet[0].allowed
+            also quiet[1].allowed) as a_caller_that_only_prints_passes_nothing_to_anyone
+
+    writes = Warden.channels(plan, {"Program.start": ["Helper.parse"]},
+            {"Program.start": ["storage.write"], "Helper.parse": []})
+
+    claim (writes[0].caller_knows == []
+            also writes[0].allowed) as and_one_that_only_writes_has_learned_nothing_to_pass
+
+    inward = Warden.channels({"Program.start": 9}, {"Program.start": ["Files.exists"]},
+            {"Program.start": ["storage.read"], "Files.exists": ["storage.read"]})
+
+    claim (inward[0].direction == "inward"
+            also inward[0].target_ring == 2
+            also inward[0].target_knows == ["storage"]
+            also inward[0].target_reaches == ["storage"]
+            also inward[0].returns == ["storage"]
+            also inward[0].passes == []
+            also lacking inward[0].allowed
+    ) as a_ring_calling_inward_may_not_be_given_what_it_may_not_know_either
+
+    studio = Warden.channels({"Studio.run": 7, "Tool.x": 8}, {"Studio.run": ["Tool.x"]},
+            {"Studio.run": ["process.run", "storage.read", "storage.write"], "Tool.x": []})
+
+    claim (studio[0].caller_knows == ["storage", "processes"]
+            also studio[0].passes == ["processes"]
+    ) as ring_7_may_pass_ring_8_what_both_may_know_but_not_what_only_ring_7_may
+
+    claim (Warden.channels({"A.run": 9, "B.run": 9}, {"A.run": ["B.run"]},
+            {"A.run": ["storage.read"]}) == []
+    ) as two_jobs_at_one_ring_are_not_a_channel
+
+test "a channel that carries what the receiver may not know is refused, and the line says which side would learn what":
+    outward = Warden.channels({"Program.start": 8, "Helper.twice": 9},
+            {"Program.start": ["Helper.twice"]},
+            {"Program.start": ["storage.read"], "Helper.twice": []})
+
+    claim (Warden.leak_message(outward[0]) == "information leak: Program.start (ring 8, approved programs) knows storage (ring 8 and inward), directly or through what it calls, and calls Helper.twice (ring 9, untrusted code), which may not know it, so what Program.start learned could reach Helper.twice; the program cannot call a ring that may not know what it reads: place the job at a ring that may know it, or take the reading out of the program (`bcc rings between 8 9` says what each may know)"
+    ) as an_outward_leak_names_who_knows_what_and_who_would_learn_it
+
+    inward = Warden.channels({"Program.start": 9}, {"Program.start": ["Files.exists"]},
+            {"Program.start": ["storage.read"], "Files.exists": ["storage.read"]})
+
+    claim (Warden.leak_message(inward[0]) == "information leak: Files.exists (ring 2, system services) knows storage (ring 8 and inward), directly or through what it calls, and would give it to Program.start (ring 9, untrusted code), which may not know it; `bcc rings between 9 2` says what each may know"
+    ) as and_so_does_one_that_would_be_given_what_it_may_not_know
+
+    plan = {"Program.start": 8, "Helper.parse": 9, "Helper.other": 9}
+    effects = {"Program.start": ["storage.read"], "Helper.parse": [], "Helper.other": []}
+
+    claim (Warden.leaked(plan, {"Program.start": ["Helper.parse"]}, effects) != absent
+            also Warden.leaked(plan, {"Program.start": []}, effects) == absent
+    ) as one_that_carries_it_is_refused_and_a_program_with_no_such_call_is_not
+
+    claim (holds(Warden.leaked(plan, {"Program.start": ["Helper.parse", "Helper.other"]},
+            effects).message,
+            "(and 1 more calls that carry what the receiver may not know)")
+    ) as the_refusal_says_how_many_more_there_are
+
+test "a program that would hand what a trusted ring learned to a less trusted one is refused, and a program that does not is not":
+    reading = "job start():\n    retrieve \"notes/a.txt\" as text\n    show Helper.twice(2)\n"
+    quiet = "job start():\n    show Helper.twice(2)\n"
+    helper = "library Helper:\n    job twice(n: Whole):\n        give n * 2\n"
+    call Verdict.of_modules([reading, helper], [8, 9]) as leaks
+
+    claim (holds(leaks,
+            "information leak: Program.start (ring 8, approved programs) knows storage (ring 8 and inward)")
+            also holds(leaks, "calls Helper.twice (ring 9, untrusted code), which may not know it")
+            also holds(leaks, "`bcc rings between 8 9`")
+    ) as an_approved_program_that_reads_a_file_may_not_call_untrusted_code
+
+    call Verdict.of_modules([reading, helper], [8, 8]) as together
+    claim together == "ok" as but_the_same_two_modules_at_one_ring_may_talk
+    call Verdict.of_modules([quiet, helper], [8, 9]) as quiet_to_untrusted
+    claim quiet_to_untrusted == "ok" as and_a_job_that_reads_nothing_may_call_untrusted_code
+    call Verdict.of_modules([reading, helper], [7, 9]) as studio_reading
+
+    claim holds(studio_reading,
+            "information leak: Program.start (ring 7, BCC Studio) knows storage") as the_same_holds_for_a_ring_above_8
+
+    call Verdict.of_modules([reading, helper], [9, 9]) as untrusted_reading
+
+    claim (holds(untrusted_reading, "reaches storage.read")
+    ) as and_untrusted_code_that_reads_is_refused_before_it_can_pass_anything
+
+test "a job holds what the jobs that call it hand it, so a job that reaches nothing may not pass on what its caller read":
+    plan = {"Program.start": 8, "Loader.fetch": 8, "Mid.pass_on": 8, "Helper.twice": 9}
+
+    graph = {"Program.start": ["Loader.fetch", "Mid.pass_on"], "Loader.fetch": ["Files.exists"],
+            "Mid.pass_on": ["Helper.twice"], "Helper.twice": []}
+
+    effects = {"Program.start": ["storage.read"], "Loader.fetch": ["storage.read"],
+            "Mid.pass_on": ["console.write"],
+            "Helper.twice": [], "Files.exists": ["storage.read"]}
+
+    learned = WardenTests.learned_of(graph, effects)
+    held = WardenTests.held(graph, effects)
+
+    claim (learned["Program.start"] == ["storage"]
+            also learned["Mid.pass_on"] == []
+            also learned["Helper.twice"] == []
+    ) as only_the_jobs_that_reach_storage_learn_it_themselves
+
+    claim (held["Program.start"] == 8
+            also held["Loader.fetch"] == 8
+            also held["Mid.pass_on"] == 8
+            also held["Helper.twice"] == 8
+    ) as but_every_job_the_reader_calls_holds_it_down_every_chain_of_calls
+
+    found = Warden.channels(plan, graph, effects)
+    claim measure(found) == 2 as two_calls_cross_between_rings
+
+    claim (found[1].caller == "Mid.pass_on"
+            also found[1].target == "Helper.twice"
+            also found[1].caller_knows == []
+            also found[1].caller_limit == 8
+            also found[1].passes == ["storage"]
+            also found[1].origin == "Program.start"
+            also found[1].origin_ring == 8
+            also lacking found[1].allowed
+    ) as the_job_in_the_middle_learned_nothing_and_is_still_held_to_what_it_was_handed
+
+    claim (found[0].caller == "Loader.fetch"
+            also found[0].target == "Files.exists"
+            also found[0].caller_limit == 8
+            also found[0].origin == ""
+            also found[0].allowed) as and_a_call_to_a_library_that_may_know_it_is_still_free
+
+    claim (Warden.leak_message(found[1]) == "information leak: Mid.pass_on (ring 8, approved programs) holds storage (ring 8 and inward), handed down by Program.start (ring 8, approved programs), which learned it, directly or through what it calls, and Mid.pass_on calls Helper.twice (ring 9, untrusted code), which may not know it, so what Program.start learned could reach Helper.twice through Mid.pass_on; the program cannot call a ring that may not know what it reads: place the job at a ring that may know it, or take the reading out of the program (`bcc rings between 8 9` says what each may know)"
+    ) as the_refusal_names_who_hands_it_down_and_who_would_receive_it
+
+    claim (holds(Warden.leaked(plan, graph, effects).message, "handed down by Program.start")
+    ) as and_the_program_is_refused
+
+    claim (Warden.floor("Program.start", effects).names == ["storage"]
+            also Warden.floor("Program.start", effects).limit == 8
+            also Warden.floor("Mid.pass_on", effects).limit == 9
+    ) as the_program_as_a_whole_holds_what_its_entry_learns_and_the_floor_says_how_far_it_may_go
+
+    chain_plan = {"Program.start": 8, "Loader.fetch": 8, "Chain.a": 8, "Chain.b": 8,
+            "Helper.twice": 9}
+
+    chain_graph = {"Program.start": ["Loader.fetch", "Chain.a"], "Loader.fetch": [],
+            "Chain.a": ["Chain.b"],
+            "Chain.b": ["Helper.twice"], "Helper.twice": []}
+
+    chain_effects = {"Program.start": ["storage.read"], "Loader.fetch": ["storage.read"],
+            "Chain.a": [],
+            "Chain.b": [], "Helper.twice": []}
+
+    chain = Warden.channels(chain_plan, chain_graph, chain_effects)
+
+    claim (measure(chain) == 1
+            also chain[0].caller == "Chain.b"
+            also chain[0].passes == ["storage"]
+            also chain[0].origin == "Program.start"
+    ) as it_holds_down_a_chain_of_any_length_and_the_one_call_that_would_pass_it_is_the_one_refused
+
+    quiet_plan = {"Program.start": 8, "Mid.pass_on": 8, "Helper.twice": 9}
+
+    quiet_graph = {"Program.start": ["Mid.pass_on"], "Mid.pass_on": ["Helper.twice"],
+            "Helper.twice": []}
+
+    quiet_effects = {"Program.start": ["console.write"], "Mid.pass_on": ["console.write"],
+            "Helper.twice": []}
+
+    claim (Warden.floor("Program.start", quiet_effects).names == []
+            also Warden.floor("Program.start", quiet_effects).limit == 9
+    ) as a_program_that_reads_nothing_has_no_floor
+
+    claim (Warden.leaked(quiet_plan, quiet_graph, quiet_effects) == absent
+            also WardenTests.held(quiet_graph, quiet_effects)["Helper.twice"] == 9
+    ) as a_program_in_which_nothing_reads_a_sector_holds_nothing_and_passes_nothing
+
+test "what a caller learns and what it is handed are both held, each from its own source":
+    plan = {"Program.start": 7, "Mid.both": 7, "Helper.twice": 9}
+    graph = {"Program.start": ["Mid.both"], "Mid.both": ["Helper.twice"], "Helper.twice": []}
+
+    effects = {"Program.start": ["storage.read", "process.run"], "Mid.both": ["process.run"],
+            "Helper.twice": []}
+
+    found = Warden.channels(plan, graph, effects)
+
+    claim (measure(found) == 1
+            also found[0].caller_knows == ["processes"]
+            also found[0].caller_limit == 7
+            also found[0].passes == ["storage", "processes"]
+            also found[0].origin == "Program.start"
+    ) as it_learned_the_window_itself_was_handed_storage_and_would_pass_both
+
+    claim (holds(Warden.leak_message(found[0]),
+            "holds storage (ring 8 and inward), processes (ring 7 and inward), handed down by Program.start (ring 7, BCC Studio)")
+    ) as and_the_line_says_both
+
+    claim (Warden.floor("Program.start", effects).names == ["storage", "processes"]
+            also Warden.floor("Program.start", effects).limit == 7
+    ) as and_the_floor_is_the_lowest_limit_of_all_it_reads
+
+    sectors = Rings.sectors()
+    callers = Warden.callers_of(graph)
+
+    claim (callers == {"Mid.both": ["Program.start"], "Helper.twice": ["Mid.both"]}
+            also Warden.held_names("Helper.twice", callers, WardenTests.learned_of(graph, effects),
+                    sectors) == ["storage", "processes"]
+            also Warden.origin_of("storage", "Helper.twice", callers,
+                    WardenTests.learned_of(graph, effects)) == "Program.start"
+            also Warden.origin_of("storage", "Program.start", callers,
+                    WardenTests.learned_of(graph, effects)) == ""
+    ) as the_callers_and_the_names_are_found_by_searching_up_the_calls
+
+test "a program that hands a file on through a job in the middle is refused, and one that does not is not":
+    program = "job start():\n    call Loader.fetch() as got\n    call Mid.pass_on() as shown\n    give 0\n"
+    loader = "library Loader:\n    job fetch():\n        retrieve \"notes/a.txt\" as text\n        give 0\n"
+    mid = "library Mid:\n    job pass_on():\n        show Helper.twice(2)\n        give 0\n"
+    helper = "library Helper:\n    job twice(n: Whole):\n        give n * 2\n"
+    call Verdict.of_modules([program, loader, mid, helper], [8, 8, 8, 9]) as forwarded
+
+    claim (holds(forwarded,
+            "information leak: Mid.pass_on (ring 8, approved programs) holds storage (ring 8 and inward), handed down by Program.start (ring 8, approved programs)")
+            also holds(forwarded,
+                    "Mid.pass_on calls Helper.twice (ring 9, untrusted code), which may not know it")
+    ) as a_file_read_at_ring_8_may_not_reach_untrusted_code_by_way_of_a_job_in_the_middle
+
+    call Verdict.of_modules([program, loader, mid, helper], [8, 8, 8, 8]) as at_one_ring
+    claim at_one_ring == "ok" as but_the_same_four_modules_at_one_ring_may_talk
+    quiet = "job start():\n    call Mid.pass_on() as shown\n    give 0\n"
+    call Verdict.of_modules([quiet, mid, helper], [8, 8, 9]) as quiet_program
+
+    claim (quiet_program == "ok"
+    ) as and_a_program_that_reads_nothing_may_call_untrusted_code_through_any_job
+
+test "what a job holds is what every job that reaches it learns, however the calls run":
+    sectors = Rings.sectors()
+    wrong = []
+    lowered = 0
+
+    walk seed through [11, 176, 4242, 31337, 65000, 777]:
+        made = WardenTests.sample(seed)
+        learned = WardenTests.learned_of(made.graph, made.effects)
+        held = WardenTests.held(made.graph, made.effects)
+
+        walk name through field_names(made.graph):
+            known = []
+
+            walk above through WardenTests.ancestors(made.graph, name):
+                known = known + learned[above]
+
+            provided held[name] != Rings.limit_of(known, sectors):
+                add "seed " + to_phrase(seed) + " " + name to wrong
+
+            provided held[name] < Rings.limit_of(learned[name], sectors):
+                lowered = lowered + 1
+
+    claim (wrong == []
+    ) as the_lowest_limit_of_what_a_job_and_its_callers_learn_is_what_it_holds_on_every_sample
+
+    claim lowered > 0 as and_the_samples_are_not_empty_since_calls_lowered_some_jobs
+
+    claim (Rings.limit_of([], sectors) == 9
+            also Rings.limit_of(["storage"], sectors) == 8
+            also Rings.limit_of(["storage", "processes"], sectors) == 7
+            also Rings.limit_of(["processes", "storage"], sectors) == 7
+    ) as a_set_of_sectors_is_its_lowest_limit_in_any_order
+
+    claim (Rings.joined(["processes"], ["storage"], sectors) == ["storage", "processes"]
+            also Rings.joined([], [], sectors) == []
+            also Rings.unknown_in(["storage", "processes"], 8, sectors) == ["processes"]
+            also Rings.unknown_in(["storage", "processes"], 9, sectors) == ["storage", "processes"]
+            also Rings.unknown_in(["storage", "processes"], 7, sectors) == []
+    ) as and_a_join_and_the_sectors_a_ring_may_not_know_keep_the_order_the_sectors_are_listed_in
+
+test "the program is read by place: each call finds its target once, and what a job holds is found by reaching down the calls":
+    graph = {"P.p0": ["P.p1", "P.p2", "Files.exists"], "P.p1": ["P.p3"], "P.p2": ["P.p3"],
+            "P.p3": ["P.p1"],
+            "P.p4": ["P.p3"], "P.p5": []}
+
+    claim (Warden.edges_of(graph) == [[1, 2, 0 - 1], [3], [3], [1], [3], []]
+    ) as every_call_is_the_place_of_its_target_or_minus_one_for_a_job_that_is_not_of_the_program
+
+    claim Warden.edges_of({}) == [] as and_an_empty_program_has_no_calls
+    sectors = Rings.sectors()
+    learned = [["storage"], [], [], [], ["processes"], []]
+    held = Warden.held_limits(learned, Warden.edges_of(graph), sectors)
+
+    claim (held == [8, 7, 8, 7, 7, 9]
+    ) as a_job_reached_by_the_innermost_limit_holds_it_whatever_else_reaches_it_and_what_nothing_reaches_holds_nothing
+
+    claim (held[1] == 7
+            also held[3] == 7
+            also held[2] == 8
+            also held[5] == 9
+    ) as p1_is_called_at_ring_8_by_p0_and_at_ring_7_by_the_cycle_from_p4_and_holds_the_lower
+
+    claim Warden.held_limits([[], [], [], [], [], []], Warden.edges_of(graph), sectors) == [9, 9, 9,
+            9, 9, 9
+    ] as a_program_in_which_nothing_is_learned_holds_nothing_in_any_job
+
+    claim Warden.held_limits([], [], sectors) == [] as and_an_empty_program_holds_nothing
+    loop = {"L.a": ["L.b"], "L.b": ["L.a"]}
+
+    claim (Warden.held_limits([["storage"], []], Warden.edges_of(loop), sectors) == [8, 8]
+            also Warden.held_limits([[], ["processes"]], Warden.edges_of(loop), sectors) == [7, 7]
+    ) as a_cycle_ends_and_holds_what_is_learned_anywhere_in_it
+
+test "a list of authorities is read for what it brings in and what it touches, in the order the sectors are listed":
+    sectors = Rings.sectors()
+
+    claim (Rings.learns_of(["process.run", "environment.read", "storage.read"],
+            sectors) == ["storage", "environment", "processes"]
+            also Rings.learns_of(["storage.write", "console.write"], sectors) == []
+            also Rings.learns_of([], sectors) == []
+            also Rings.learns_of(["storage.read", "storage.delete"], sectors) == ["storage"]
+    ) as the_sectors_a_list_learns_from_come_in_the_order_the_sectors_are_listed_and_writing_alone_is_not_one
+
+    claim (Rings.reaches_of(["storage.write"], sectors) == ["storage"]
+            also Rings.reaches_of(["process.run", "clipboard.write"], sectors) == ["clipboard",
+                    "processes"]
+            also Rings.reaches_of(["console.write", "clock.read"], sectors) == []
+    ) as and_what_it_touches_includes_what_it_only_writes_but_not_what_every_ring_may_use
+
+    effects = {"A.run": ["storage.read"], "A.write": ["storage.write"]}
+
+    claim (Warden.learns_in("A.run", effects, sectors) == Rings.learns_of(["storage.read"], sectors)
+            also Warden.learns_in("A.write", effects, sectors) == []
+            also Warden.learns_in("Nobody.run", effects, sectors) == []
+            also Warden.reaches_in("A.write", effects, sectors) == ["storage"]
+    ) as a_job_by_name_is_the_same_as_its_list_and_a_name_with_no_effects_learns_nothing
+
+    claim (Warden.named(["a", "b"], [1, 2]) == {"a": 1, "b": 2}
+            also Warden.named([], []) == {}) as a_series_put_under_names_is_a_card
+
+test "no program is watched with fewer rings than modules, and none with none":
+    claim (Warden.unrung([], 1) == "a ring is needed for each module: 1 modules and 0 rings"
+    ) as a_program_with_no_rings_is_refused_and_not_left_unwatched
+
+    claim (Warden.unrung([9], 1) == absent
+            also Warden.unrung([0, 9], 2) == absent
+            also Warden.unrung([], 0) == absent) as one_ring_for_each_module_is_accepted
+
+    claim (Warden.unrung([9], 2) == "a ring is needed for each module: 2 modules and 1 rings"
+            also Warden.unrung([9, 9],
+                    1) == "a ring is needed for each module: 1 modules and 2 rings"
+    ) as and_too_few_or_too_many_are_each_refused
+
+test "the compiler refuses a program it has no rings for, where it once checked none":
+    program = "job start():\n    give 0\n"
+    call Driver.prepared_for([program], "runtime") as runtime
+
+    claim (Pipeline.front_in([program], [], runtime, "program").error
+            == "a ring is needed for each module: 1 modules and 0 rings"
+    ) as the_compiler_will_not_check_a_program_without_rings
+
+    claim lacking Pipeline.check_in([program], [], runtime).ok as and_so_for_every_other_way_in
+
+    claim (Pipeline.front_in([program], [9], runtime, "program").error == absent
+            also Pipeline.front([program], runtime, "program").error == absent
+    ) as while_a_program_with_a_ring_is_watched_and_accepted
+
+    claim (Pipeline.as_tests([program, program]) == [0, 0]
+            also Pipeline.as_tests([]) == []
+    ) as and_the_rings_of_the_tests_of_the_compiler_are_ring_0_one_for_each_module
+
+test "the warden does not watch with tables that break their own rules, and says which rule":
+    tables = Rings.tables()
+    declared = Effects.declared()
+    authorities = Effects.authorities()
+
+    claim (Warden.launch() == []
+            also Warden.launch_refusal() == absent
+    ) as the_tables_as_they_stand_keep_every_rule_and_every_compile_goes_on
+
+    wide = card_set(tables, "sectors",
+            [{"name": "everything", "limit": 9, "libraries": [], "jobs": [],
+            "authorities": [], "learns": [], "what": "anything"}])
+
+    claim (Warden.launch_in(wide, declared, authorities)
+            == ["the sector everything is open to ring 9, which is no sector at all"]
+    ) as a_sector_open_to_ring_9_is_found
+
+    claim (Warden.launch_in(tables, declared, authorities + ["telepathy.use"])
+            == ["the authority telepathy.use is in no sector and is not open to every ring, so no ring is told whether it may know it"]
+    ) as an_authority_no_ring_was_told_about_is_found
+
+    wider = card_set(tables, "limits", card_set(tables.limits, "Files", 9))
+    found = Warden.launch_in(wider, declared, authorities)
+
+    claim (found == ["Files.holds reaches storage.read (the storage sector, ring 8 and inward) but is a gate for code at ring 9 or lower",
+            "Files.lease reaches storage.write (the storage sector, ring 8 and inward) but is a gate for code at ring 9 or lower",
+            "Files.release reaches storage.write (the storage sector, ring 8 and inward) but is a gate for code at ring 9 or lower"]
+    ) as a_gate_wider_than_its_sector_is_found_for_each_job_it_opens
+
+    claim (Warden.launch_text([]) == absent
+            also Warden.launch_text(["a"]) == "the warden will not watch a program with tables that break their own rules: a"
+            also Warden.launch_text(["a", "b",
+                    "c"]) == "the warden will not watch a program with tables that break their own rules: a (and 2 more; `bcc rings verify` lists every one)"
+    ) as the_refusal_names_the_first_problem_and_how_many_more_there_are
+
+test "a refusal says the line and the module it is in, found by walking the job":
+    read = {"full": "Program.start", "line": 3,
+            "body": [{"kind": "load", "line": 4}, {"kind": "show", "line": 5}]}
+
+    found = Warden.review({"Program.start": 9}, {"Program.start": 1},
+            {"user": {"operations": [read]},
+            "effects": {"Program.start": ["storage.read", "console.write"]},
+            "graph": {"Program.start": []}})
+
+    claim (found.module == 1
+            also found.error == "line 4: ring violation: Program.start (ring 9, untrusted code) reaches storage.read, which is the storage sector (read, write, and remove files): it is for code at ring 8 or lower; see `bcc rings`, or let the host build the program at ring 8 with BCC_RING=8"
+    ) as a_statement_that_reaches_a_closed_sector_is_refused_at_its_line_and_its_module
+
+    twice = {"full": "Program.start", "line": 3, "body": [{"kind": "show", "line": 5},
+            {"kind": "call", "line": 9,
+            "call": {"kind": "call", "target": "Files.exists", "arguments": []}, "target": absent},
+            {"kind": "call", "line": 6,
+            "call": {"kind": "call", "target": "Files.exists", "arguments": []}, "target": absent}]}
+
+    found = Warden.review({"Program.start": 9}, {"Program.start": 2},
+            {"user": {"operations": [twice]},
+            "effects": {"Program.start": ["storage.read"], "Files.exists": ["storage.read"]},
+            "graph": {"Program.start": ["Files.exists"]}})
+
+    claim (found.module == 2
+            also found.error == "line 6: ring violation: Program.start (ring 9, untrusted code) calls Files.exists (ring 2, system services): Files.exists is a gate for code at ring 8 or lower, and the caller is at ring 9; see `bcc rings`, or let the host build the program at a lower ring with BCC_RING"
+    ) as a_call_it_may_not_make_is_refused_at_the_first_line_that_makes_it
+
+    leaking = {"full": "Program.start", "line": 3, "body": [{"kind": "load", "line": 4},
+            {"kind": "call", "line": 5,
+            "call": {"kind": "call", "target": "Helper.twice", "arguments": []}, "target": absent}]}
+
+    helper = {"full": "Helper.twice", "line": 1, "body": []}
+
+    checked = {"user": {"operations": [leaking, helper]},
+            "effects": {"Program.start": ["storage.read"], "Helper.twice": []},
+            "graph": {"Program.start": ["Helper.twice"], "Helper.twice": []}}
+
+    found = Warden.review({"Program.start": 8, "Helper.twice": 9},
+            {"Program.start": 0, "Helper.twice": 1}, checked)
+
+    claim (found.module == 0
+            also holds(found.error,
+                    "line 5: information leak: Program.start (ring 8, approved programs) knows storage")
+    ) as a_call_that_would_carry_what_the_receiver_may_not_know_is_refused_at_its_line
+
+    claim Warden.review({"Program.start": 8, "Helper.twice": 8},
+            {"Program.start": 0, "Helper.twice": 1},
+            checked) == absent as and_a_program_that_complies_is_not_refused
+
+    unwritten = Warden.review({"Test.t1": 9}, {},
+            {"user": {"operations": []}, "effects": {"Test.t1": ["storage.read"]},
+            "graph": {"Test.t1": []}})
+
+    claim (unwritten.module == 0
+            also begins_with(unwritten.error,
+                    "ring violation: Test.t1 (ring 9, untrusted code) reaches storage.read")
+    ) as a_job_the_compiler_wrote_has_no_line_and_its_refusal_is_the_message_alone
+
+    claim (Warden.located(12, "m") == "line 12: m"
+            also Warden.located(0, "m") == "m"
+    ) as a_line_is_said_the_way_the_compiler_says_every_other_and_no_line_is_not_said_as_line_0
+
+test "the walk of a job finds every place that can bring something in, with the line it is at":
+    table = Effects.of_statements()
+
+    nested = {"kind": "if", "line": 3, "then": [{"kind": "save", "line": 4}],
+            "otherwise": [{"kind": "delete", "line": 6}]}
+
+    shown = {"kind": "show", "line": 8,
+            "value": {"kind": "call", "target": "Paths.name", "arguments": []}}
+
+    claim (Warden.sites_of({"full": "X.y", "line": 2, "body": [nested, shown]}, table)
+            == [{"line": 4, "what": "save", "call": no}, {"line": 6, "what": "delete", "call": no},
+            {"line": 8, "what": "show", "call": no}, {"line": 8, "what": "Paths.name", "call": yes}]
+    ) as the_statements_with_effects_and_the_calls_are_found_in_blocks_and_a_call_in_an_expression_takes_its_statements_line
+
+    claim (Warden.sites_of({"full": "X.y", "line": 2, "body": []}, table) == []
+    ) as a_job_with_nothing_in_it_has_no_place
+
+    effects = {"Files.exists": ["storage.read"], "Paths.name": []}
+    declared = Effects.declared()
+
+    claim (Warden.gives({"line": 1, "what": "save", "call": no}, effects, table,
+            declared) == ["storage.write"]
+            also Warden.gives({"line": 1, "what": "Files.exists", "call": yes}, effects, table,
+                    declared) == ["storage.read"]
+            also Warden.gives({"line": 1, "what": "Paths.name", "call": yes}, effects, table,
+                    declared) == []
+            also Warden.gives({"line": 1, "what": "Memory.write", "call": yes}, effects, table,
+                    declared) == ["memory.write"]
+    ) as what_a_place_brings_is_what_its_statement_gives_or_what_the_job_it_calls_reaches_or_an_intrinsics_own
+
+    call_site = {"kind": "call", "line": 5,
+            "call": {"kind": "call", "target": "Files.exists", "arguments": []}, "target": absent}
+
+    reading = {"full": "Program.start", "line": 3,
+            "body": [{"kind": "load", "line": 4}, call_site, {"kind": "show", "line": 6}]}
+
+    pure = {"full": "Other.pure", "line": 1,
+            "body": [{"kind": "call", "line": 2, "call": {"kind": "call", "target": "Paths.name",
+            "arguments": []}, "target": absent}]}
+
+    claim (Warden.call_line(reading, "Files.exists", table) == 5
+            also Warden.call_line(reading, "Nobody.run", table) == 0
+            also Warden.reach_line(reading, "storage.read", {"Files.exists": ["storage.read"]},
+                    table, declared) == 4
+            also Warden.reach_line(reading, "clipboard.read", {"Files.exists": ["storage.read"]},
+                    table, declared) == 0
+    ) as the_first_line_of_a_call_and_of_a_reach_is_found_and_a_missing_one_is_line_0
+
+    seen = Warden.watch({"user": {"operations": [reading, pure]},
+            "effects": {"Program.start": ["storage.read", "console.write"], "Other.pure": [],
+            "Files.exists": ["storage.read"], "Paths.name": []},
+            "graph": {}})
+
+    claim (seen.jobs == 2
+            also seen.sites == 4
+            also seen.reaching == [{"job": "Program.start", "line": 4, "what": "load", "call": no,
+                    "authorities": ["storage.read"], "sectors": ["storage"]},
+                    {"job": "Program.start", "line": 5, "what": "Files.exists", "call": yes,
+                    "authorities": ["storage.read"], "sectors": ["storage"]}]
+    ) as the_watch_counts_every_place_and_lists_those_that_reach_a_sector_in_the_order_of_the_jobs_and_lines
+
+    claim (Warden.operation_named([reading, pure], "Other.pure") == pure
+            also Warden.operation_named([reading, pure], "Nobody.run") == absent
+    ) as a_job_is_found_by_its_full_name
+
+test "what a program reaches is said as an asks line, and a program from outside BCC's folders must say it":
+    claim Warden.asks_line([]) == "asks nothing" as a_program_that_reaches_nothing_asks_for_nothing
+
+    claim (Warden.asks_line(["storage.read", "memory.write", "console.write", "storage.read"])
+            == "asks storage.read"
+    ) as the_line_names_each_authority_of_a_sector_once_and_leaves_out_what_every_ring_has_and_what_the_runtime_does_inside
+
+    claim (Warden.asks_line(["console.write", "console.read", "clock.read", "gui.use",
+            "random.read",
+            "process.read"]) == "asks nothing"
+    ) as a_program_that_only_prints_asks_the_clock_draws_and_reads_its_arguments_asks_for_nothing
+
+    claim (Warden.asks_line(["storage.write", "environment.read", "clipboard.read",
+            "process.run", "storage.delete"])
+            == "asks clipboard.read, environment.read, process.run, storage.delete, storage.write"
+    ) as and_every_authority_of_a_sector_is_asked_for_in_order
+
+    claim (Warden.undeclared(8, no, []) == absent
+            also Warden.undeclared(8, no, ["memory.write", "windows.call"]) == absent
+    ) as a_program_at_ring_8_that_only_computes_need_say_nothing
+
+    claim (Warden.undeclared(8, no,
+            ["console.write", "console.read", "clock.read", "gui.use"]) == absent
+            also Warden.undeclared(9, no,
+                    ["console.write", "random.read", "process.read"]) == absent
+    ) as nor_one_that_only_prints_reads_the_clock_or_draws_a_window_which_every_ring_may
+
+    refused = Warden.undeclared(8, no, ["storage.read", "console.write"])
+
+    claim (holds(refused, "this program is at ring 8")
+            also holds(refused, "reaches storage.read, and does not say so")
+            also holds(refused, "Add this line after its needs lines: asks storage.read")
+    ) as a_program_at_ring_8_that_reaches_an_authority_and_says_nothing_is_refused_with_the_line_to_write
+
+    claim (holds(Warden.undeclared(9, no, ["storage.read"]), "this program is at ring 9")
+    ) as and_so_is_one_at_ring_9
+
+    claim (Warden.undeclared(8, yes, ["storage.read"]) == absent
+            also Warden.undeclared(7, no, ["storage.read"]) == absent
+            also Warden.undeclared(0, no, ["storage.read"]) == absent
+    ) as one_that_says_it_and_BCC_s_own_code_are_not_asked_again_here
+
+    claim (Warden.ledger_text(no, [], []) == "asks=undeclared reaches=none"
+            also Warden.ledger_text(yes, [], []) == "asks=none reaches=none"
+            also Warden.ledger_text(yes, ["storage.read"], ["storage.read", "console.write",
+                    "memory.write"]) == "asks=storage.read reaches=storage.read"
+    ) as the_ledger_keeps_what_a_program_said_and_what_it_reaches_apart
+
+test "what a program does to the machine and to the world is said in plain words, and the internet is said first as none":
+    quiet = Warden.impact_lines([])
+
+    claim (quiet == ["IMPACT runs: none", "IMPACT adds: none", "IMPACT removes: none",
+            "IMPACT reads: nothing", "IMPACT changes: nothing", "IMPACT shows: nothing",
+            "IMPACT internet: none: BCC has no network, so a program it builds cannot need the internet"]
+    ) as a_program_that_reaches_nothing_does_nothing_to_the_machine
+
+    busy = Warden.impact_lines(["storage.read", "storage.write", "storage.delete", "process.run",
+            "environment.read", "clipboard.write", "console.write", "gui.use",
+            "memory.write", "windows.call"])
+
+    claim (holds(busy[0], "starts other programs")
+            also holds(busy[1], "makes or changes files and folders")
+            also holds(busy[2], "deletes files and folders")
+            also busy[3] == "IMPACT reads: files, the environment"
+            also busy[4] == "IMPACT changes: the clipboard"
+            also busy[5] == "IMPACT shows: text in the console, a window of its own"
+    ) as each_authority_is_said_under_the_heading_it_belongs_to_and_the_runtime_inside_is_not_said
+
+    claim (holds(busy[6], "IMPACT internet: none")
+    ) as and_reaching_all_of_that_is_still_not_the_internet
+
+    online = Warden.impact_lines(["storage.read", "network.use", "network.use"])
+
+    claim (online[6] == "IMPACT internet: needs the internet: network.use"
+            also measure(online) == 7
+    ) as an_authority_of_a_network_is_said_to_need_the_internet_once_if_BCC_ever_has_one
+
+test "a program that says what it needs to run is held to exactly that":
+    body = "job start():\n    deposit \"x\" to \"notes/a.txt\"\n    give 0\n"
+    call Verdict.of_one("asks storage.write\n\n" + body, 8) as asked
+    claim asked == "ok" as a_program_that_asks_for_what_it_reaches_is_accepted
+    call Verdict.of_one(body, 8) as silent
+    claim silent == "ok" as a_program_without_an_asks_line_is_held_to_the_rings_alone
+    call Verdict.of_one("asks nothing\n\n" + body, 8) as unasked
+
+    claim (holds(unasked, "the program asks for nothing, and Program.start reaches storage.write")
+            also holds(unasked, "add storage.write to the asks line")
+    ) as reaching_what_was_not_asked_for_is_refused_and_says_which_job
+
+    call Verdict.of_one("asks storage.write, console.write\n\n" + body, 8) as extra
+    shows = "job start():\n    show 1\n    give 0\n"
+    call Verdict.of_one("asks nothing\n\n" + shows, 8) as prints
+    claim prints == "ok" as a_program_that_only_prints_may_say_it_asks_for_nothing
+    both = "job start():\n    deposit \"x\" to \"notes/a.txt\"\n    show 1\n    give 0\n"
+    call Verdict.of_one("asks storage.write\n\n" + both, 8) as writes_and_prints
+    call Verdict.of_one("asks storage.write, console.write\n\n" + both, 8) as says_all_of_it
+
+    claim (writes_and_prints == "ok"
+            also says_all_of_it == "ok"
+    ) as a_program_that_also_prints_need_not_ask_for_printing_and_may
+
+    claim (holds(extra, "the program asks for console.write, which nothing it runs reaches")
+    ) as asking_for_what_is_never_reached_is_refused_too
+
+    call Verdict.of_one("asks storage.writes\n\n" + body, 8) as unknown
+
+    claim (holds(unknown, "asks names storage.writes, which is not an authority BCC knows")
+    ) as a_misspelt_authority_is_refused
+
+    call Verdict.of_one("asks storage read\n\n" + body, 8) as malformed
+
+    claim (holds(malformed, "line 1: asks takes authorities separated by commas")
+    ) as a_line_that_is_not_a_list_of_authorities_is_refused
+
+    call Verdict.of_one("asks nothing\n\njob start():\n    total = measure([1, 2, 3])\n    give 0\n",
+            9) as pure
+
+    claim pure == "ok" as a_program_that_only_computes_may_say_it_asks_for_nothing
+
+    call Verdict.of_modules([body,
+            "asks nothing\n\nlibrary Helper:\n    job one():\n        give 1\n"],
+            [8, 8]) as in_a_module
+
+    claim (holds(in_a_module, "asks belongs to the program's own file")
+    ) as only_the_program_itself_may_say_what_it_asks_for
+
+test "a program from outside BCC's folders does not write BCC's own code by a path written in it, and a way out of its folder is refused as well":
+    claim (Warden.fenced_path("tools/x.bcc")
+            also Warden.fenced_path("Tools\\X.bcc")
+            also Warden.fenced_path("./compiler/lexer.bcc")
+            also Warden.fenced_path("runtime/process.bcc")
+            also Warden.fenced_path("seed/bcc.exe")
+            also Warden.fenced_path("docs/README.bccdoc")
+            also Warden.fenced_path("examples/a.bcc")
+            also Warden.fenced_path("tests/run.bcc")
+            also Warden.fenced_path("cli.bcc")
+            also Warden.fenced_path("VERSION.BCC")
+            also Warden.fenced_path("BCC Studio.bat")
+            also Warden.fenced_path("tools")
+    ) as BCC_s_own_folders_and_the_files_at_its_root_are_fenced_in_any_case_and_with_either_slash
+
+    claim (Warden.fenced_path("../x.txt")
+            also Warden.fenced_path("notes/../../x.txt")
+            also Warden.fenced_path("C:/x.txt")
+            also Warden.fenced_path("notes/a:b")
+    ) as and_so_is_a_way_out_of_the_folder_a_program_runs_in_or_a_drive
+
+    claim (lacking Warden.fenced_path("build/a.txt")
+            also lacking Warden.fenced_path("notes/a.txt")
+            also lacking Warden.fenced_path("a.txt")
+            also lacking Warden.fenced_path("programs/lab/data.txt")
+            also lacking Warden.fenced_path("toolsy/a.txt")
+            also lacking Warden.fenced_path("cli.bccx")
+            also lacking Warden.fenced_path("")
+            also lacking Warden.fenced_path(".")
+    ) as what_a_program_writes_in_its_own_folder_in_build_or_in_programs_is_not
+
+test "the paths a typed tree changes are found, the ones written in it and the ones made when it runs":
+    body = [{"kind": "save", "line": 3, "value": {"kind": "text", "value": "x"},
+                    "path": {"kind": "text", "value": "tools/a.bcc"}},
+            {"kind": "delete", "line": 5, "path": {"kind": "name", "name": "where"}},
+            {"kind": "copy", "line": 7, "from": {"kind": "text", "value": "tools/in.txt"},
+                    "to": {"kind": "text", "value": "notes/out.txt"}},
+            {"kind": "move", "line": 9, "from": {"kind": "text", "value": "notes/a"},
+                    "to": {"kind": "text", "value": "runtime/b"}},
+            {"kind": "load", "line": 11, "path": {"kind": "text", "value": "cli.bcc"}}]
+
+    literals = []
+    dynamics = []
+    call Warden.path_sites(body, 1, literals, dynamics) as walked
+    paths = []
+    kinds = []
+
+    walk site through literals:
+        add site.path to paths
+        add site.what to kinds
+
+    claim (paths == ["tools/a.bcc", "notes/out.txt", "notes/a", "runtime/b"]
+            also kinds == ["save", "copy", "move", "move"]
+            also literals[0].line == 3
+            also literals[3].line == 9
+    ) as a_save_a_copy_to_and_a_move_from_and_to_are_found_with_their_lines_and_what_is_only_read_is_not
+
+    claim dynamics == [5] as and_a_path_that_is_not_written_in_the_program_is_counted_by_its_line
+
+    claim (Warden.fenced_of(literals) == ["tools/a.bcc", "runtime/b"]
+    ) as the_fenced_ones_are_those_in_BCC_s_own_code_each_once
+
+    twice = [{"line": 1, "what": "save", "path": "tools/a"},
+            {"line": 2, "what": "save", "path": "tools/a"}]
+
+    claim Warden.fenced_of(twice) == ["tools/a"] as and_a_path_written_twice_is_one
+    operations = [{"full": "Program.start", "line": 1, "body": body}]
+    at_eight = Warden.fence({"Program.start": 8}, operations)
+
+    claim (at_eight != absent
+            also holds(at_eight.error, "Program.start (ring 8, ")
+            also holds(at_eight.error, ") writes tools/a.bcc on line 3, which is BCC's own code")
+            also holds(at_eight.error, "It writes in its own folder, or in build/")
+    ) as a_program_at_ring_8_that_names_a_path_in_BCC_s_own_code_is_refused_with_the_path_and_the_line
+
+    claim (Warden.fence({"Program.start": 7}, operations) == absent
+            also Warden.fence({"Program.other": 8}, operations) == absent
+            also Warden.fence({"Program.start": 8},
+                    [{"full": "Program.start", "line": 1, "body": [body[1], body[2]]}]) == absent
+    ) as BCC_s_own_code_at_a_lower_ring_and_a_program_whose_paths_are_not_in_it_are_not
+
+test "a program that writes a path in BCC's own code is refused when it is checked, and one that writes in its own folder is not":
+    inside = "job start():\n    deposit \"x\" to \"tools/a.bcc\"\n    give 0\n"
+    call Verdict.of_one(inside, 8) as at_eight
+
+    claim (holds(at_eight, "Program.start (ring 8, ")
+            also holds(at_eight, ") writes tools/a.bcc on line 2, which is BCC's own code")
+    ) as depositing_into_tools_is_refused_to_an_approved_program
+
+    call Verdict.of_one("job start():\n    deposit \"x\" to \"notes/a.txt\"\n    give 0\n",
+            8) as own_folder
+
+    call Verdict.of_one("job start():\n    deposit \"x\" to \"build/a.txt\"\n    give 0\n",
+            8) as in_build
+
+    claim (own_folder == "ok"
+            also in_build == "ok") as and_writing_in_its_own_folder_or_in_build_is_not
+
+    call Verdict.of_one(inside, 7) as at_seven
+    claim at_seven == "ok" as and_BCC_s_own_code_at_ring_7_is_held_by_review_and_not_by_this
+    call Verdict.of_one("job start():\n    discard \"cli.bcc\"\n    give 0\n", 8) as discarding
+
+    call Verdict.of_one("job start():\n    relocate \"a.txt\" to \"docs/a.txt\"\n    give 0\n",
+            8) as relocating
+
+    call Verdict.of_one("job start():\n    deposit \"x\" to \"../up.txt\"\n    give 0\n",
+            8) as climbing
+
+    claim (holds(discarding, "writes cli.bcc on line 2")
+            also holds(relocating, "writes docs/a.txt on line 2")
+            also holds(climbing, "writes ../up.txt on line 2")
+    ) as discarding_a_file_of_BCC_moving_one_into_docs_and_climbing_out_are_refused_too
+
+    chosen = "job start():\n    target = \"tools/a\"\n    deposit \"x\" to target\n    give 0\n"
+    call Verdict.of_one(chosen, 8) as made_when_it_runs
+
+    claim (made_when_it_runs == "ok"
+    ) as a_path_made_when_the_program_runs_is_not_seen_here_which_is_why_bcc_scan_counts_them
+
+test "how much a program can do is a level from a rule, with its reasons, and the report says what it found":
+    claim (Warden.risk_of([], 0, 0).level == "low"
+            also Warden.risk_of(["console.write", "clock.read", "gui.use", "storage.read"], 0,
+                    0).level == "low"
+            also Warden.risk_of([], 0, 0).why == ["it reaches nothing beyond what every ring has"]
+    ) as a_program_that_reaches_nothing_beyond_every_ring_is_low
+
+    claim (Warden.risk_of(["storage.write"], 0, 0).level == "medium"
+            also Warden.risk_of(["storage.write"], 0, 0).why == ["it writes files or folders"]
+            also Warden.risk_of(["environment.read", "clipboard.read"], 0, 0).level == "medium"
+            also Warden.risk_of([], 0, 3).level == "medium"
+    ) as one_that_writes_files_reads_the_environment_or_the_clipboard_or_writes_paths_it_makes_is_medium
+
+    risky = Warden.risk_of(["storage.write", "process.run"], 0, 2)
+
+    claim (risky.level == "high"
+            also risky.why == ["it starts other programs", "it writes files or folders",
+                    "2 path(s) it writes are made when it runs"]
+            also Warden.risk_of(["storage.delete"], 0, 0).level == "high"
+            also Warden.risk_of([], 1, 0).level == "high"
+            also Warden.risk_of([], 1, 0).why == ["it names 1 path(s) in BCC's own code"]
+    ) as one_that_starts_programs_deletes_files_or_names_BCC_s_own_code_is_high_and_the_reasons_come_in_order
+
+    rows = Warden.scan_rows("lab/run.bcc", 8, yes, ["storage.write"],
+            ["storage.write", "console.write", "memory.write"],
+            [{"line": 3, "what": "save", "path": "tools/a.bcc"},
+            {"line": 4, "what": "save", "path": "notes/a.txt"}], [6])
+
+    claim (measure(rows) == 15
+            also rows[0] == "SCAN lab/run.bcc"
+            also rows[1] == "RING 8 " + Rings.name_of(8)
+            also rows[2] == "ASKS asks storage.write"
+            also rows[3] == "REACHES console.write, storage.write"
+            also rows[4] == "PATHS 2 written in the program: save tools/a.bcc (line 3), save notes/a.txt (line 4)"
+            also rows[5] == "PATHS 1 made when it runs, which only the ledger will show"
+            also rows[6] == "FENCE 1 path(s) in BCC's own code: tools/a.bcc"
+    ) as the_report_says_the_program_its_ring_what_it_asks_and_reaches_its_paths_and_the_fence
+
+    claim (holds(rows[7], "IMPACT runs: none")
+            also holds(rows[8], "IMPACT adds: makes or changes files and folders")
+            also rows[14] == "RISK high: it names 1 path(s) in BCC's own code, it writes files or folders, 1 path(s) it writes are made when it runs"
+    ) as then_what_it_does_in_plain_words_and_the_level_of_risk_with_its_reasons
+
+    quiet = Warden.scan_rows("a.bcc", 9, no, [], [], [], [])
+
+    claim (quiet[2] == "ASKS none written"
+            also quiet[3] == "REACHES nothing"
+            also quiet[4] == "PATHS 0 written in the program: nothing"
+            also quiet[6] == "FENCE none of its paths is in BCC's own code"
+            also quiet[14] == "RISK low: it reaches nothing beyond what every ring has"
+            also Warden.scan_rows("a.bcc", 8, yes, [], [], [], [])[2] == "ASKS asks nothing"
+    ) as a_program_that_does_nothing_is_low_and_one_that_wrote_no_asks_line_is_told_so

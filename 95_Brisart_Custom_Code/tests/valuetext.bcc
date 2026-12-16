@@ -1,0 +1,210 @@
+## Purpose:
+##     Tests, written in BCC, for BCC's own text form of a value
+##     (runtime/valuetext.bcc): that every kind of value has exactly one text
+##     (absent `~`, a Truth `y` or `n`, a Whole `w36;`, an Exact `x150,2;`, a
+##     Phrase `p3:Ada`, a Series `s2:w1;w2;`, a Card `c1:p1:aw1;`), that reading
+##     the text gives the value back (and writing it again gives the same
+##     bytes), that a Phrase is copied byte for byte whatever it holds, that
+##     white space between values is ignored, and that every way a text can fail
+##     to be value text is refused: a number written two ways, a count that
+##     promises more than the text holds, a repeated key, a text that goes on
+##     after the value, a value nested deeper than 512 levels. The tests run as
+##     the BCC runtime does, so a `bcc test` of this file built for Windows
+##     ARM64 is the test of the runtime's own reader and writer.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\valuetext.bcc
+##     build\valuetext-tests.exe`;
+##     `bcc verify` does that for every tests\*.bcc file and runs the result.
+##     The helpers are to_value_text, from_value_text, and is_value_text
+##     (compiler/vocabulary.bcc lists them);
+##     runtime/helpers.bcc calls runtime/valuetext.bcc for each. What `deposit`
+##     and `retrieve` do with a .bccv path is tests/programs/storage.bcc, which
+##     compares the whole run with its recorded output.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     A Phrase is counted in bytes, so a character of two bytes counts two. A
+##     Whole is written the one way: no plus sign, no leading zero, no -0, and
+##     it must fit 64 bits. The smallest Whole is written by subtraction,
+##     because the largest literal is the largest Whole. An Exact has a scale
+##     from 0 to 18.
+##
+## Known limitations:
+##     from_value_text on text that is not value text stops the program (it is a
+##     runtime error, not a failure a program can recover from), so these tests
+##     ask is_value_text instead.
+##
+## Examples:
+##     bcc.exe test tests\valuetext.bcc build\valuetext-tests.exe
+
+job nested_example():
+    give [{"a": [1, 2.5, "x", absent, yes]}, "tail"]
+
+test "every kind of value has one text":
+    claim (to_value_text(absent) == "~"
+            also to_value_text(yes) == "y"
+            also to_value_text(no) == "n") as absent_and_the_truth_values
+
+    claim (to_value_text(36) == "w36;"
+            also to_value_text(-5) == "w-5;"
+            also to_value_text(0) == "w0;") as a_whole_is_w_digits_and_a_semicolon
+
+    claim (to_value_text(9223372036854775807) == "w9223372036854775807;"
+            also to_value_text(-9223372036854775807 - 1) == "w-9223372036854775808;"
+    ) as the_largest_and_the_smallest_whole
+
+    claim (to_value_text(1.50) == "x150,2;"
+            also to_value_text(0.5) == "x5,1;"
+            also to_value_text(-2.25) == "x-225,2;"
+            also to_value_text(3.0) == "x30,1;") as an_exact_keeps_its_mantissa_and_scale
+
+    claim (to_value_text("Ada") == "p3:Ada"
+            also to_value_text("") == "p0:") as a_phrase_is_p_its_byte_count_and_its_bytes
+
+    claim (to_value_text([1, 2]) == "s2:w1;w2;"
+            also to_value_text([]) == "s0:") as a_series_is_s_its_count_and_its_items
+
+    claim (to_value_text({"a": 1}) == "c1:p1:aw1;"
+            also to_value_text({}) == "c0:") as a_card_is_c_its_count_and_key_value_pairs
+
+    claim to_value_text({"b": 1, "a": 2}) == "c2:p1:bw1;p1:aw2;" as a_card_keeps_its_own_order
+    claim to_value_text([yes, absent, "x", [2]]) == "s4:y~p1:xs1:w2;" as items_may_be_of_any_kind
+
+    claim to_value_text({"name": "Ada", "age": 36, "tags": [yes,
+            absent]}) == "c3:p4:namep3:Adap3:agew36;p4:tagss2:y~" as the_example_of_the_header
+
+test "a Phrase is copied byte for byte":
+    claim (to_value_text("a:b;c") == "p5:a:b;c"
+            also to_value_text("say \"hi\"") == "p8:say \"hi\"") as nothing_is_escaped
+
+    claim to_value_text("one\ntwo\t3") == "p9:one\ntwo\t3" as line_breaks_and_tabs_are_kept
+    accent = Strings.from_code(233)
+
+    claim (to_value_text("caf" + accent) == "p5:caf" + accent
+            also measure(from_value_text("p5:caf" + accent)) == 4
+    ) as a_character_of_two_bytes_counts_two
+
+    claim (from_value_text("p3:a;b") == "a;b"
+            also from_value_text("p2:~~") == "~~"
+            also from_value_text("p4:p1:x") == "p1:x") as value_text_inside_a_phrase_is_only_bytes
+
+    claim measure(from_value_text(to_value_text(copies("abc", 1000)))) == 3000 as a_long_phrase
+
+test "reading the text gives the value back":
+    claim (from_value_text("w36;") == 36
+            also from_value_text("w-5;") == -5
+            also from_value_text("~") == absent) as numbers_and_absent
+
+    claim from_value_text("y") == yes also from_value_text("n") == no as the_truth_values
+
+    claim (from_value_text("x150,2;") == 1.50
+            also to_phrase(from_value_text("x150,2;")) == "1.50"
+            also to_phrase(from_value_text("x5,0;")) == "5.0"
+            also to_value_text(to_exact(3)) == "x3,0;"
+    ) as an_exact_keeps_its_scale_even_when_it_is_0
+
+    claim (from_value_text("p3:Ada") == "Ada"
+            also from_value_text("s2:w1;w2;") == [1, 2]
+            also from_value_text("c1:p1:aw1;") == {"a": 1}) as phrases_series_and_cards
+
+    claim (from_value_text("s0:") == []
+            also from_value_text("c0:") == {}) as the_empty_series_and_card
+
+    claim (from_value_text("c2:p1:bw1;p1:aw2;") == {"b": 1, "a": 2}
+            also field_names(from_value_text("c2:p1:bw1;p1:aw2;")) == ["b", "a"]
+    ) as a_card_keeps_the_order_it_was_written_in
+
+    claim (kind_of(from_value_text("s0:")) == "Series"
+            also kind_of(from_value_text("c0:")) == "Card"
+            also kind_of(from_value_text("p0:")) == "Phrase"
+            also kind_of(from_value_text("w1;")) == "Whole"
+            also kind_of(from_value_text("y")) == "Truth") as each_comes_back_as_its_own_kind
+
+    nested = {"id": 7, "tags": ["a", "b"], "inner": {"ok": yes, "none": absent, "price": 2.50},
+            "list": [[1], [], [2, [3]]]}
+
+    claim from_value_text(to_value_text(nested)) == nested as a_value_survives_the_round_trip
+
+    claim (to_value_text(from_value_text(to_value_text(nested))) == to_value_text(nested)
+    ) as and_so_does_its_text
+
+test "white space between values is ignored":
+    claim (from_value_text(" s2: w1; w2; ") == [1, 2]
+            also from_value_text("s2:w1;w2;\n") == [1, 2]) as a_file_may_end_with_a_line_break
+
+    claim from_value_text("c1:\n  p1:a\n  w1;\n") == {"a": 1} as a_card_may_be_spread_over_lines
+    claim from_value_text("p3: ab") == " ab" as but_not_inside_a_phrase
+
+    claim (lacking is_value_text("w 1;")
+            also lacking is_value_text("w1 ;")
+            also lacking is_value_text("s 2:w1;w2;")) as nor_inside_a_number_or_a_count
+
+test "every way a text can fail to be value text is refused":
+    claim (lacking is_value_text("")
+            also lacking is_value_text("   ")
+            also lacking is_value_text("hello")
+            also lacking is_value_text("q")) as nothing_and_other_text
+
+    claim (lacking is_value_text("w01;")
+            also lacking is_value_text("w-0;")
+            also lacking is_value_text("w+1;")
+            also lacking is_value_text("w;")
+            also lacking is_value_text("w1")
+            also lacking is_value_text("w1.5;")) as a_whole_is_written_the_one_way
+
+    claim (lacking is_value_text("w9223372036854775808;")
+            also is_value_text("w9223372036854775807;")
+            also lacking is_value_text("w-9223372036854775809;")
+            also is_value_text("w-9223372036854775808;")) as and_must_fit_64_bits
+
+    claim (lacking is_value_text("x150;")
+            also lacking is_value_text("x150,;")
+            also lacking is_value_text("x01,1;")
+            also lacking is_value_text("x1,19;")
+            also is_value_text("x1,18;")
+            also lacking is_value_text("x1,01;")) as an_exact_has_a_mantissa_and_a_scale_of_0_to_18
+
+    claim (lacking is_value_text("p03:abc")
+            also lacking is_value_text("p4:abc")
+            also lacking is_value_text("p3abc")
+            also lacking is_value_text("p-1:")) as a_phrase_count_must_be_right
+
+    claim (lacking is_value_text("s2:w1;")
+            also lacking is_value_text("s1:w1;w2;")
+            also lacking is_value_text("s2w1;w2;")) as a_series_count_must_be_right
+
+    claim (lacking is_value_text("s999999999999:")
+            also lacking is_value_text("c999999999:")
+            also lacking is_value_text("s1000000000000000000:")
+    ) as a_count_that_promises_more_than_the_text_holds
+
+    claim (lacking is_value_text("c1:w1;w1;")
+            also lacking is_value_text("c1:p1:a")
+            also lacking is_value_text("c2:p1:aw1;p1:aw2;")
+    ) as a_card_needs_a_phrase_key_a_value_and_no_repeated_key
+
+    claim (lacking is_value_text("w1;w2;")
+            also lacking is_value_text("~~")
+            also lacking is_value_text("yn")
+            also lacking is_value_text("w1; x")) as nothing_may_follow_the_value
+
+test "a value may be nested 512 levels and no more":
+    claim is_value_text(copies("s1:", 512) + "~") as the_limit_is_512_levels
+    claim lacking is_value_text(copies("s1:", 513) + "~") as one_more_level_is_refused
+    claim lacking is_value_text(copies("c1:p1:a", 513) + "~") as a_card_inside_a_card_counts_too
+
+test "the helpers agree with one another":
+    claim (is_value_text(to_value_text(Program.nested_example()))
+            also is_value_text("~")
+            also is_value_text("p0:")) as written_text_is_value_text
+
+    claim (is_value_text(to_value_text(yes))
+            also is_value_text(to_value_text(1.5))
+            also is_value_text(to_value_text("x"))) as for_every_kind
+
+    claim (lacking is_value_text(5)
+            also lacking is_value_text(absent)
+            also lacking is_value_text([1])) as only_a_phrase_can_be_value_text

@@ -1,0 +1,582 @@
+## Purpose:
+##     The mathematics a program needs beyond + - * / %, written in BCC: whole
+##     numbers (floor, ceiling, sign, greatest common divisor, factorial, the
+##     number of ways to choose, prime tests and factors, roots, powers modulo a
+##     number, digits and bases) and Exact numbers (square root, powers,
+##     exponential, logarithms, the trigonometric functions and their inverses,
+##     the constants). It is BCC's answer to Python's math: where Python
+##     computes with floating point, BCC computes with Exact numbers, so every
+##     result is a decimal that says exactly what it is, with the digits it has
+##     and no binary surprises.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Maths job. Pure: no job here
+##     has an effect, so each can be used inside an expression, and none changes
+##     what it is given. It uses the helpers measure, excerpt, magnitude,
+##     raised, quotient, to_whole, to_phrase, phrase_at, greatest, and least,
+##     and the Exact arithmetic of the runtime. User programs may not define a
+##     library named Maths. tests/maths.bcc checks every job against the results
+##     of Python's math module, sympy for primes, and, for the Exact functions,
+##     mpmath at fifty digits.
+##
+## Settings / parameters:
+##     Whole numbers: Maths.floor(x), Maths.ceiling(x), Maths.sign(x) (-1, 0, or
+##     1), Maths.floor_divide(a, b) and Maths.divide_with_rest(a, b) (the
+##     quotient rounded down, and [quotient, rest] with the rest taking the sign
+##     of b, as Python's // and divmod), Maths.gcd(a, b), Maths.lcm(a, b),
+##     Maths.factorial(n), Maths.choose(n, k) and Maths.arrange_count(n, k)
+##     (math.comb and math.perm), Maths.whole_root(n) (math.isqrt),
+##     Maths.power_mod(base, exponent, modulus), Maths.is_prime(n),
+##     Maths.prime_factors(n) (in order, with repeats), Maths.digits_of(n), and
+##     Maths.to_base(n, base) and Maths.from_base(text, base) for bases 2 to 36,
+##     in small letters. Exact numbers: Maths.square_root(x),
+##     Maths.exponential(x), Maths.natural_log(x), Maths.log_base(x, base),
+##     Maths.common_log(x), Maths.power(base, exponent) (a Whole exponent
+##     exactly, any other through the logarithm), Maths.sine(x), cosine(x),
+##     tangent(x) (x in radians), Maths.arc_tangent(x), Maths.arc_tangent_of(y,
+##     x) (the angle of the point, in the right quarter), Maths.arc_sine(x),
+##     Maths.arc_cosine(x), Maths.hypotenuse(a, b), Maths.degrees(angle),
+##     Maths.radians(angle), and the constants Maths.pi(), Maths.e(), and
+##     Maths.tau().
+##
+## Edge cases:
+##     The failures are named: MathsBadValue (a root or logarithm of a number
+##     out of range, a factorial of a negative, a modulus under 1),
+##     MathsOverflow (a result, or the working to reach it, that does not fit in
+##     a Whole: a factorial over 20, a choose or an arrangement count over the
+##     largest Whole, an exponential over e to the 43rd), MathsTooLarge (a prime
+##     test or a power modulo a number above 2 to the 62nd), MathsBadBase, and
+##     MathsBadDigits. The exponential of a number under -42 is 0.0. The
+##     greatest common divisor is never negative, and gcd(0, 0) is 0.
+##     Maths.floor_divide and divide_with_rest by 0 stop the program as division
+##     by zero does everywhere.
+##
+## Known limitations:
+##     An Exact has about 18 digits, so a result is good to about 15 significant
+##     digits: the last digits of Maths.exponential, Maths.natural_log, and the
+##     trigonometric functions can differ from the exact value by a few units.
+##     The trigonometric functions reduce their argument by 2 pi, which has 18
+##     digits, so the error grows with the size of the argument (about 1e-12 for
+##     an argument of a million radians).
+##     Maths.prime_factors divides by every number up to the square root of the
+##     rest, so it is for numbers up to about 1e12. Maths.factorial and
+##     Maths.choose stay in a Whole: a factorial over 20 is the failure
+##     MathsOverflow, where Python's grows without end (see BigInt).
+##
+## Examples:
+##     Maths.gcd(12, -18)                -> 6
+##     Maths.floor(-2.5)                 -> -3
+##     Maths.choose(10, 3)               -> 120
+##     Maths.to_base(255, 16)            -> "ff"
+##     Maths.square_root(2)              -> 1.414213562373095049
+
+raw mode
+
+library Maths:
+    job pi():
+        give 3.141592653589793238
+
+    job e():
+        give 2.718281828459045235
+
+    job tau():
+        give 6.283185307179586477
+
+    job ln_two():
+        give 0.693147180559945309
+
+    job ln_ten():
+        give 2.302585092994045684
+
+    job floor(x):
+        whole = to_whole(x)
+
+        provided x < 0 also x != whole:
+            give whole - 1
+
+        give whole
+
+    job ceiling(x):
+        whole = to_whole(x)
+
+        provided x > 0 also x != whole:
+            give whole + 1
+
+        give whole
+
+    job sign(x):
+        provided x > 0:
+            give 1
+
+        provided x < 0:
+            give 0 - 1
+
+        give 0
+
+    job floor_divide(a: Whole, b: Whole):
+        # from the quotient that cuts toward zero, so that a number next to the
+        # smallest Whole does not overflow on the way (a - a % b would)
+        cut = quotient(a, b)
+        rest = a - cut * b
+
+        provided rest != 0 also (rest < 0) != (b < 0):
+            give cut - 1
+
+        give cut
+
+    job divide_with_rest(a: Whole, b: Whole):
+        cut = quotient(a, b)
+        rest = a - cut * b
+
+        provided rest != 0 also (rest < 0) != (b < 0):
+            give [cut - 1, rest + b]
+
+        give [cut, rest]
+
+    job gcd(a: Whole, b: Whole):
+        left = magnitude(a)
+        right = magnitude(b)
+
+        during right != 0:
+            rest = left % right
+            left = right
+            right = rest
+
+        give left
+
+    job lcm(a: Whole, b: Whole):
+        provided a == 0 alternatively b == 0:
+            give 0
+
+        give magnitude(quotient(a, Maths.gcd(a, b)) * b)
+
+    job factorial(n: Whole):
+        provided n < 0:
+            fail MathsBadValue
+
+        provided n > 20:
+            fail MathsOverflow
+
+        total = 1
+
+        walk factor through counting(2, n + 1):
+            total = total * factor
+
+        give total
+
+    job choose(n: Whole, k: Whole):
+        provided n < 0 alternatively k < 0:
+            fail MathsBadValue
+
+        provided k > n:
+            give 0
+
+        picks = least(k, n - k)
+        total = 1
+
+        walk step through counting(1, picks + 1):
+            top = n - picks + step
+
+            provided total > quotient(9223372036854775807, top):
+                fail MathsOverflow
+
+            total = quotient(total * top, step)
+
+        give total
+
+    job arrange_count(n: Whole, k: Whole):
+        provided n < 0 alternatively k < 0:
+            fail MathsBadValue
+
+        provided k > n:
+            give 0
+
+        total = 1
+
+        walk step through counting(0, k):
+            top = n - step
+
+            provided total > quotient(9223372036854775807, top):
+                fail MathsOverflow
+
+            total = total * top
+
+        give total
+
+    job whole_root(n: Whole):
+        provided n < 0:
+            fail MathsBadValue
+
+        provided n < 2:
+            give n
+
+        guess = least(n, 3037000499)
+
+        during yes:
+            following = quotient(guess + quotient(n, guess), 2)
+
+            provided following >= guess:
+                give guess
+
+            guess = following
+
+    job multiply_mod(a: Whole, b: Whole, modulus: Whole):
+        # a times b modulo `modulus` without a product that does not fit: the
+        # bits of b added one at a time (modulus is under 2 to the 62nd)
+        total = 0
+        part = a % modulus
+        rest = b
+
+        during rest > 0:
+            provided rest % 2 == 1:
+                total = (total + part) % modulus
+
+            part = (part + part) % modulus
+            rest = quotient(rest, 2)
+
+        give total
+
+    job power_mod(base: Whole, exponent: Whole, modulus: Whole):
+        provided modulus < 1 alternatively exponent < 0:
+            fail MathsBadValue
+
+        provided modulus > 4611686018427387904:
+            fail MathsTooLarge
+
+        total = 1 % modulus
+        part = base % modulus
+        rest = exponent
+
+        during rest > 0:
+            provided rest % 2 == 1:
+                total = Maths.multiply_mod(total, part, modulus)
+
+            part = Maths.multiply_mod(part, part, modulus)
+            rest = quotient(rest, 2)
+
+        give total
+
+    job witness_fails(n: Whole, base: Whole, odd_part: Whole, twos: Whole):
+        # whether `base` proves that n is composite (Miller-Rabin)
+        value = Maths.power_mod(base, odd_part, n)
+
+        provided value == 1 alternatively value == n - 1:
+            give no
+
+        rounds twos - 1:
+            value = Maths.multiply_mod(value, value, n)
+
+            provided value == n - 1:
+                give no
+
+        give yes
+
+    job is_prime(n: Whole):
+        provided n < 2:
+            give no
+
+        provided n > 4611686018427387904:
+            fail MathsTooLarge
+
+        walk small through [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]:
+            provided n == small:
+                give yes
+
+            provided n % small == 0:
+                give no
+
+        odd_part = n - 1
+        twos = 0
+
+        during odd_part % 2 == 0:
+            odd_part = quotient(odd_part, 2)
+            twos += 1
+
+        walk base through [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]:
+            provided Maths.witness_fails(n, base, odd_part, twos):
+                give no
+
+        give yes
+
+    job prime_factors(n: Whole):
+        provided n < 1:
+            fail MathsBadValue
+
+        found = []
+        rest = n
+        divisor = 2
+
+        during divisor <= quotient(rest, divisor):
+            provided rest % divisor == 0:
+                add divisor to found
+                rest = quotient(rest, divisor)
+            otherwise provided divisor == 2:
+                divisor = 3
+            otherwise:
+                divisor += 2
+
+        provided rest > 1:
+            add rest to found
+
+        give found
+
+    job digits_of(n: Whole):
+        found = []
+
+        walk character through to_phrase(magnitude(n)):
+            add to_whole(character) to found
+
+        give found
+
+    job to_base(n: Whole, base: Whole):
+        provided base < 2 alternatively base > 36:
+            fail MathsBadBase
+
+        provided n == 0:
+            give "0"
+
+        letters = "0123456789abcdefghijklmnopqrstuvwxyz"
+        found = []
+        rest = magnitude(n)
+
+        during rest > 0:
+            add phrase_at(letters, rest % base) to found
+            rest = quotient(rest, base)
+
+        text = stitch(back_to_front(found), "")
+
+        provided n < 0:
+            give "-" + text
+
+        give text
+
+    job from_base(text: Phrase, base: Whole):
+        provided base < 2 alternatively base > 36:
+            fail MathsBadBase
+
+        letters = "0123456789abcdefghijklmnopqrstuvwxyz"
+        negative = begins_with(text, "-")
+        body = text
+
+        provided negative:
+            body = excerpt(text, 1, measure(text))
+
+        provided body == "":
+            fail MathsBadDigits
+
+        total = 0
+
+        walk character through in_lowercase(body):
+            digit = place_of(letters, character)
+
+            provided digit < 0 alternatively digit >= base:
+                fail MathsBadDigits
+
+            total = total * base + digit
+
+        provided negative:
+            give 0 - total
+
+        give total
+
+    job square_root(x):
+        provided x < 0:
+            fail MathsBadValue
+
+        provided x == 0:
+            give 0.0
+
+        guess = 1.0
+
+        provided x >= 1:
+            guess = Maths.whole_root(to_whole(x)) + 0.0
+
+        rounds 100:
+            following = (guess + x / guess) / 2
+
+            provided magnitude(following - guess) < 0.000000000000000002:
+                give following
+
+            guess = following
+
+        give guess
+
+    job exponential(x):
+        provided x > 43:
+            fail MathsOverflow
+
+        provided x < 0 - 42:
+            give 0.0
+
+        reduced = x
+        halvings = 0
+
+        during magnitude(reduced) > 0.25:
+            reduced = reduced / 2
+            halvings += 1
+
+        term = 1.0
+        total = 1.0
+
+        walk step through counting(1, 60):
+            term = term * reduced / step
+            total = total + term
+
+            provided magnitude(term) < 0.000000000000000001:
+                leave
+
+        rounds halvings:
+            total = total * total
+
+        give total
+
+    job natural_log(x):
+        provided x <= 0:
+            fail MathsBadValue
+
+        scaled = x + 0.0
+        twos = 0
+
+        during scaled > 1.5:
+            scaled = scaled / 2
+            twos += 1
+
+        during scaled < 0.75:
+            scaled = scaled * 2
+            twos -= 1
+
+        ratio = (scaled - 1) / (scaled + 1)
+        square = ratio * ratio
+        term = ratio
+        total = ratio
+
+        walk step through counting(1, 60):
+            term = term * square
+            total = total + term / (2 * step + 1)
+
+            provided magnitude(term) < 0.000000000000000001:
+                leave
+
+        give 2 * total + twos * Maths.ln_two()
+
+    job log_base(x, base):
+        provided base <= 0 alternatively base == 1:
+            fail MathsBadValue
+
+        give Maths.natural_log(x) / Maths.natural_log(base)
+
+    job common_log(x):
+        give Maths.natural_log(x) / Maths.ln_ten()
+
+    job power(base, exponent):
+        provided kind_of(exponent) == "Whole":
+            give raised(base, exponent)
+
+        provided base <= 0:
+            fail MathsBadValue
+
+        give Maths.exponential(exponent * Maths.natural_log(base))
+
+    job reduced_angle(x):
+        # x in radians held between -pi and pi
+        turns = Maths.floor(x / Maths.tau() + 0.5)
+        give x - turns * Maths.tau()
+
+    job sine(x):
+        angle = Maths.reduced_angle(x)
+        square = angle * angle
+        term = angle
+        total = angle
+
+        walk step through counting(1, 60):
+            term = 0 - term * square / ((2 * step) * (2 * step + 1))
+            total = total + term
+
+            provided magnitude(term) < 0.000000000000000001:
+                leave
+
+        give total
+
+    job cosine(x):
+        angle = Maths.reduced_angle(x)
+        square = angle * angle
+        term = 1.0
+        total = 1.0
+
+        walk step through counting(1, 60):
+            term = 0 - term * square / ((2 * step - 1) * (2 * step))
+            total = total + term
+
+            provided magnitude(term) < 0.000000000000000001:
+                leave
+
+        give total
+
+    job tangent(x):
+        divisor = Maths.cosine(x)
+
+        provided divisor == 0:
+            fail MathsBadValue
+
+        give Maths.sine(x) / divisor
+
+    job arc_tangent(x):
+        provided x < 0:
+            give 0 - Maths.arc_tangent(0 - x)
+
+        provided x > 1:
+            give Maths.pi() / 2 - Maths.arc_tangent(1 / x)
+
+        half = x / (1 + Maths.square_root(1 + x * x))
+        quarter = half / (1 + Maths.square_root(1 + half * half))
+        square = quarter * quarter
+        term = quarter
+        total = quarter
+
+        walk step through counting(1, 80):
+            term = 0 - term * square
+            total = total + term / (2 * step + 1)
+
+            provided magnitude(term) < 0.000000000000000001:
+                leave
+
+        give 4 * total
+
+    job arc_tangent_of(y, x):
+        provided x > 0:
+            give Maths.arc_tangent(y / x)
+
+        provided x < 0:
+            provided y >= 0:
+                give Maths.arc_tangent(y / x) + Maths.pi()
+
+            give Maths.arc_tangent(y / x) - Maths.pi()
+
+        provided y > 0:
+            give Maths.pi() / 2
+
+        provided y < 0:
+            give 0 - Maths.pi() / 2
+
+        give 0.0
+
+    job arc_sine(x):
+        provided x < 0 - 1 alternatively x > 1:
+            fail MathsBadValue
+
+        give Maths.arc_tangent_of(x, Maths.square_root(1 - x * x))
+
+    job arc_cosine(x):
+        provided x < 0 - 1 alternatively x > 1:
+            fail MathsBadValue
+
+        give Maths.pi() / 2 - Maths.arc_sine(x)
+
+    job hypotenuse(a, b):
+        give Maths.square_root(a * a + b * b)
+
+    job degrees(angle):
+        give angle * 180 / Maths.pi()
+
+    job radians(angle):
+        give angle * Maths.pi() / 180

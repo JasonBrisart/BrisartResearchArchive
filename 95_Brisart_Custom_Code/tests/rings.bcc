@@ -1,0 +1,1006 @@
+## Purpose:
+##     Tests, written in BCC, for the protection rings (compiler/rings.bcc) and
+##     for the compiler's use of them (Pipeline.front_in and Driver.rings): the
+##     ten rings, the ring a module gets from the place its file is, the
+##     runtime's gates, the call rule on a call graph, the raw mode rule, and
+##     whole programs that must be refused or accepted at a given ring,
+##     including through the real runtime. The tables are also read against the
+##     runtime's own files, so a library added without a ring, or a gate that
+##     names a job that is gone, fails here and not in a user's program. It also
+##     checks that every module's ring comes with the rule that placed it; that
+##     every inward call says what let it through or why it was refused, once
+##     for each target, and a refusal says how many more there are; and that the
+##     tables have one text and one fingerprint and keep their own rules,
+##     finding a library outside rings 2 to 4, a core gate outside its rings, a
+##     limit for a library with no gates or below its own ring, and an override
+##     of a job that is not a gate. And that every job of BCC's own tools that
+##     writes the evidence, a package, a build, or the seed is out of reach of
+##     ring 8 and in reach of ring 7, which is why outside code is never placed
+##     there. And that the jobs of the runtime core open to programs at ring 8
+##     and 9 are exactly the nine the compiler writes on their behalf for tests,
+##     transactions, and trace, so a new gate open to them fails here until it
+##     is reviewed. And that the libraries any program may call at all (a gate
+##     open to ring 9) are exactly the twenty-one reviewed, so a library added
+##     to the runtime is looked at before every program can call it, and that
+##     Files and Log, kept for a lower ring, are not among them. And that a
+##     program is held to the limit of a sector as it is to the limit of a gate:
+##     a statement such as deposit or retrieve at ring 9 is refused naming the
+##     job, the authority, and the sector, and accepted at ring 8 and inward; a
+##     job that calls one inherits it; a program that only computes is accepted
+##     at ring 9; and the seven authorities the sectors cover are these. And
+##     that a ring may know the data of the sectors it may use and of no other,
+##     and never more than a ring below it; that a job knows the sectors its
+##     authorities read from and writing alone teaches it nothing; that a call
+##     between two rings is a channel and what passes is what the sender knows
+##     that the receiver's ring may not, in either direction, refused in words
+##     that say which side would learn what; that two rings can be put side by
+##     side; and that the rings check themselves: every authority is in a sector
+##     or open to every ring, no gate is wider than its sector, and a sector
+##     listed twice, one that learns what it does not cover, and an authority in
+##     two places are each found. And that a job holds what the jobs that call
+##     it hand it as well as what it learns itself: a job that reaches nothing
+##     may not pass on what its caller read, down any chain of calls, in whole
+##     programs as in hand-made ones; that what a caller learns and what it is
+##     handed are each said from their own source; and, on samples made by a
+##     small generator, that the one number a job holds is the lowest limit
+##     among everything learned by every job that can reach it, which is the
+##     definition and not the way the number is found. And that the program is
+##     read by place: each call is the place of its target in the order of the
+##     graph or -1 for a job that is not of the program, and what a job holds is
+##     found by reaching down the calls from the innermost limit outward, in a
+##     diamond with a cycle and an unreachable job, with nothing learned, in an
+##     empty program, and in a cycle; and that a list of authorities is read for
+##     what it brings in and what it touches in the order the sectors are
+##     listed.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\rings.bcc
+##     build\rings-tests.exe`; `bcc verify` does that for every tests\*.bcc file
+##     and runs the result, from the BCC folder.
+##     It runs in ring 0 (Rings.placement: tests\ is the supervisor's), so it
+##     may call any job. It calls Rings, Pipeline.check_in, Pipeline.inspect_in,
+##     Pipeline.build_in, Driver.prepared_for, and Driver.rings, reads
+##     runtime\*.bcc, runtime\library\*.bcc, and runtime\library\gui\*.bcc with
+##     Files.list and `retrieve`, and sets BCC_RING for a moment. The programs
+##     are written here as Phrase literals. It is a raw-mode test because the
+##     runtime jobs it names are raw-mode jobs.
+##
+## Settings / parameters:
+##     None; BCC_RING is set and put back to nothing by the one trial that reads
+##     it.
+##
+## Edge cases:
+##     A ring-9 program is the case that matters: it may call a gate, may not
+##     call a private job of a library or a Runtime job, may not be raw mode,
+##     and may not call the compiler or the tools. The same program at the
+##     library's own ring or at ring 0 is accepted (a call inside a ring is not
+##     a crossing, and ring 0 may call anything). A call outward, from the
+##     compiler to code of an outside program, is accepted. The jobs the
+##     compiler writes into a program (the transaction jobs of `all or
+##     nothing:`, the test jobs of a test build, the trace job of `bcc trace`)
+##     are gates for every ring, so a ring-9 program that uses those statements
+##     still compiles. A program that BCC's own tests build with Pipeline.check
+##     or Pipeline.build is at ring 0, where tests/ is placed, and may call
+##     anything; one given an empty plan is refused (Warden.unrung), since no
+##     program is built unwatched.
+##
+## Known limitations:
+##     Tests the verdict of the compiler on programs and the tables against the
+##     files; it does not run a built program, since a ring is a compile-time
+##     fact. The trials that prepare the runtime take a moment each.
+##
+## Examples:
+##     bcc.exe test tests\rings.bcc build\rings-tests.exe
+
+raw mode
+needs "../compiler/rings.bcc"
+needs "../compiler/pipeline.bcc"
+needs "../compiler/driver.bcc"
+needs "../compiler/effects.bcc"
+needs "support/verdict.bcc"
+
+library RingTests:
+    job runtime_files():
+        # every file of the runtime that defines a library or a job
+        paths = []
+
+        walk folder through ["runtime", "runtime/library", "runtime/library/gui"]:
+            call Files.list(folder) as names
+
+            walk name through names:
+                provided finishes_with(name, ".bcc"):
+                    add folder + "/" + name to paths
+
+        give paths
+
+    job open_libraries():
+        # the libraries of the runtime with at least one gate open to ring 9, in
+        # order: what code from outside may call at all.
+        # A library listed with "*" is open at its library's limit
+        tables = Rings.tables()
+        found = []
+
+        walk library through field_names(tables.gates):
+            listing = tables.gates[library]
+            names = ["any"]
+
+            provided kind_of(listing) != "Phrase":
+                names = listing
+
+            walk name through names:
+                provided (Rings.limit_in(library + "." + name, tables) >= 9
+                        also lacking (library among found)):
+                    add library to found
+
+        give in_order(found)
+
+    job reaching_files():
+        # the files of the libraries (runtime/library) that call a Runtime job
+        # reaching storage, the environment, or another program, in order, read
+        # from their source: a comment is not code
+        primitives = ["read_file", "read_shared", "save_text", "write_atomic", "write_new",
+                "write_file",
+                "make_parents", "remove_tree", "replace_file", "attributes", "is_folder", "is_link",
+                "folder_names", "file_size", "file_stamp", "env", "set_env", "run_command",
+                "run_command_until", "start_command", "start_command_with", "start_detached",
+                "finish_command", "command_running", "module_path"]
+
+        call RingTests.runtime_files() as paths
+        found = []
+
+        walk path through paths:
+            provided begins_with(path, "runtime/library/"):
+                retrieve path as content
+                reaches = no
+
+                walk row through by_lines(content):
+                    provided lacking begins_with(clear_edges(row), "#"):
+                        walk primitive through primitives:
+                            provided holds(row, "Runtime." + primitive + "("):
+                                reaches = yes
+
+                provided reaches:
+                    add path to found
+
+        give in_order(found)
+
+    job survey():
+        # what the files define: {"libraries": the names, "jobs": {library: its
+        # jobs}, "top": the jobs written outside a library, which are Runtime
+        # jobs}
+        call RingTests.runtime_files() as paths
+        libraries = []
+        jobs = {}
+        top = []
+
+        walk path through paths:
+            retrieve path as content
+            current = ""
+
+            walk row through by_lines(content):
+                provided begins_with(row, "library ") also finishes_with(row, ":"):
+                    current = excerpt(row, 8, measure(row) - 1)
+
+                    provided lacking (current among libraries):
+                        add current to libraries
+                        jobs = card_set(jobs, current, [])
+                otherwise provided begins_with(row, "job "):
+                    current = ""
+                    add cut_at(excerpt(row, 4, measure(row)), "(")[0] to top
+                otherwise provided current != "" also begins_with(row, "    job "):
+                    named = cut_at(excerpt(row, 8, measure(row)), "(")[0]
+                    jobs = card_set(jobs, current, jobs[current] + [named])
+
+        give {"libraries": libraries, "jobs": jobs, "top": top}
+
+test "there are ten rings, named from the machine outwards":
+    claim (measure(Rings.names()) == 10
+            also Rings.names()[0] == "the machine"
+            also Rings.names()[1] == "the runtime core"
+            also Rings.names()[5] == "the compiler"
+            also Rings.names()[9] == "untrusted code") as ten_rings_with_their_names
+
+    claim (Rings.name_of(3) == "the standard library"
+            also Rings.name_of(7) == "BCC Studio"
+            also Rings.name_of(0 - 1) == "no ring"
+            also Rings.name_of(10) == "no ring") as a_ring_is_named_and_a_number_outside_has_no_name
+
+    claim (measure(Rings.places()) == 10
+            also holds(Rings.places()[0], "Windows.*")
+            also holds(Rings.places()[9], "outside BCC's own folders")
+    ) as each_ring_says_where_it_is
+
+    claim (Rings.raw_limit() == 7
+            also Rings.fallback() == 9) as raw_mode_is_for_rings_up_to_7_and_outsiders_are_9
+
+    claim (Rings.reach(5) == 7
+            also Rings.reach(6) == 7
+            also Rings.reach(7) == 7
+            also Rings.reach(8) == 8
+            also Rings.reach(9) == 9
+            also Rings.reach(0) == 0) as only_rings_up_to_7_may_call_the_compiler_and_the_tools
+
+test "the ring of a module is the place its file is, and anything uncertain is untrusted":
+    claim (Rings.placement("cli.bcc", "", 9).ring == 6
+            also Rings.placement("version.bcc", "", 9).ring == 5
+            also Rings.placement("compiler/driver.bcc", "", 9).ring == 5
+            also Rings.placement("compiler/rings.bcc", "", 9).ring == 5
+            also Rings.placement("tools/format.bcc", "", 9).ring == 6
+            also Rings.placement("tools/studio.bcc", "", 9).ring == 7
+            also Rings.placement("tools/studio/document.bcc", "", 9).ring == 7
+            also Rings.placement("programs/lab/run.bcc", "", 9).ring == 8
+            also Rings.placement("Programs\\Lab\\Player.bcc", "", 9).ring == 8
+    ) as the_places_of_bccs_own_folders
+
+    claim (Rings.placement("tests/files.bcc", "", 9).ring == 0
+            also Rings.placement("tests/fixtures/gui_app.bcc", "", 9).ring == 0
+            also Rings.placement("tests/json.bcc", "", 9).ring == 0) as the_tests_run_in_ring_0
+
+    claim (Rings.placement("examples/values.bcc", "", 9).ring == 9
+            also Rings.placement("examples/libraries.bcc", "", 9).ring == 9
+            also Rings.placement("myprogram.bcc", "", 9).ring == 9
+            also Rings.placement("apps/window.bcc", "", 9).ring == 9
+            also Rings.placement("runtime/storage.bcc", "", 9).ring == 9
+            also Rings.placement("toolsx/a.bcc", "", 9).ring == 9
+            also Rings.placement("", "", 9).ring == 9
+            also Rings.placement(".", "", 9).ring == 9) as everything_else_takes_the_fallback
+
+    claim (Rings.placement("./tools/format.bcc", "", 9).ring == 6
+            also Rings.placement("Tools\\Chain.bcc", "", 9).ring == 6
+            also Rings.placement("TOOLS/format.bcc", "", 9).ring == 6
+            also Rings.placement("tools//format.bcc", "", 9).ring == 6
+    ) as a_path_is_read_the_way_windows_reads_it
+
+    claim (Rings.placement("C:\\proj\\tools\\x.bcc", "", 9).ring == 9
+            also Rings.placement("/etc/tools/x.bcc", "", 9).ring == 9
+            also Rings.placement("../tools/x.bcc", "", 9).ring == 9
+            also Rings.placement("tools/../../x.bcc", "", 9).ring == 9
+    ) as an_absolute_or_climbing_path_cannot_claim_a_ring
+
+    claim (Rings.placement("examples/x.bcc", "", 6).ring == 6
+            also Rings.placement("examples/x.bcc", "", 0).ring == 0
+            also Rings.placement("tools/format.bcc", "", 0).ring == 6
+    ) as the_host_sets_the_fallback_and_nothing_else
+
+    home = "C:\\Brisart\\BCC"
+
+    claim (Rings.placement("C:\\Brisart\\BCC\\tools\\format.bcc", home, 9).ring == 6
+            also Rings.placement("c:/brisart/bcc/tools/studio.bcc", home, 9).ring == 7
+            also Rings.placement("C:\\Brisart\\BCC\\cli.bcc", home, 9).ring == 6
+            also Rings.placement("C:\\Brisart\\BCC\\tests\\x.bcc", home, 9).ring == 0
+    ) as inside_the_folder_bcc_was_found_in
+
+    claim (Rings.placement("C:\\Brisart\\BCCevil\\tools\\x.bcc", home, 9).ring == 9
+            also Rings.placement("D:\\proj\\tools\\x.bcc", home, 9).ring == 9
+            also Rings.placement("tools/format.bcc", home, 9).ring == 9
+            also Rings.placement("C:\\Brisart\\BCC\\..\\evil\\x.bcc", home, 9).ring == 9
+            also Rings.placement("C:\\Brisart\\BCC\\examples\\x.bcc", home, 9).ring == 9
+    ) as outside_it_or_not_provably_inside_it_is_untrusted
+
+test "a runtime job has a ring by its name, and a gate has a limit":
+    claim (Rings.of_runtime("Runtime.put_line") == 1
+            also Rings.of_runtime("Files.exists") == 2
+            also Rings.of_runtime("Clock.now") == 2
+            also Rings.of_runtime("Strings.is_digits") == 3
+            also Rings.of_runtime("GUIPaint.row") == 3
+            also Rings.of_runtime("Nothing.listed") == 2
+    ) as the_ring_of_a_runtime_job_and_of_a_library_that_is_not_listed
+
+    claim (Rings.gate_limit("Runtime.put_line") == 6
+            also Rings.gate_limit("Runtime.read_file") == 7
+            also Rings.gate_limit("Runtime.write_file") == 0 - 1
+            also Rings.gate_limit("Runtime.write_atomic") == 5
+            also Rings.gate_limit("Runtime.write_new") == 7
+            also Rings.gate_limit("Runtime.without_nul") == 3
+            also Rings.gate_limit("Runtime.nul_at") == 0 - 1
+            also Rings.gate_limit("Runtime.is_link") == 7
+            also Rings.gate_limit("Runtime.aead_seal") == 2
+            also Rings.gate_limit("Runtime.text_new") == 3
+    ) as a_runtime_job_is_a_gate_for_the_rings_that_need_it
+
+    claim (Rings.gate_limit("Runtime.ledger_note") == 6
+            also Rings.gate_limit("Runtime.ledger_open") == 6
+            also Rings.gate_limit("Runtime.ledger_folder") == 6
+            also Rings.gate_limit("Runtime.ledger_genesis") == 6
+            also Rings.gate_limit("Runtime.ledger_digits") == 6
+            also Rings.gate_limit("Runtime.ledger_link") == 6
+            also Rings.gate_limit("Runtime.ledger_body") == 0 - 1
+            also Rings.gate_limit("Runtime.ledger_append") == 0 - 1
+            also Rings.gate_limit("Runtime.ledger_emit") == 0 - 1
+    ) as the_toolchain_may_write_the_ledger_and_read_it_and_no_one_else_may_write_a_line
+
+    claim (Rings.refusal({"Program.start": 6}, {"Program.start": ["Runtime.ledger_note"]}) == absent
+            also Rings.refusal({"Program.start": 8},
+                    {"Program.start": ["Runtime.ledger_note"]}) != absent
+            also Rings.refusal({"Program.start": 9},
+                    {"Program.start": ["Runtime.ledger_note"]}) != absent
+            also Rings.refusal({"Program.start": 8},
+                    {"Program.start": ["Runtime.ledger_open"]}) != absent
+    ) as a_program_at_ring_8_or_9_cannot_write_a_line_of_the_ledger
+
+    claim (Rings.gate_limit("Runtime.show") == 0 - 1
+            also Rings.gate_limit("Runtime.no_such_job") == 0 - 1
+    ) as every_other_runtime_job_is_private_to_the_core
+
+    claim (Rings.gate_limit("Runtime.read_at") == 0 - 1
+            also Rings.gate_limit("Runtime.names_in") == 0 - 1
+    ) as the_storage_helpers_are_private_to_the_core
+
+    claim (Rings.gate_limit("Runtime.working_folder") == 7
+            also Rings.gate_limit("Runtime.path_key") == 7
+    ) as the_two_path_jobs_are_gates_for_the_tools
+
+    claim (Rings.gate_limit("Runtime.tx_begin") == 9
+            also Rings.gate_limit("Runtime.tx_commit") == 9
+            also Rings.gate_limit("Runtime.tx_rollback") == 9
+            also Rings.gate_limit("Runtime.tx_fail") == 9
+            also Rings.gate_limit("Runtime.test_begin") == 9
+            also Rings.gate_limit("Runtime.test_failed") == 9
+            also Rings.gate_limit("Runtime.test_end") == 9
+            also Rings.gate_limit("Runtime.test_finish") == 9
+            also Rings.gate_limit("Runtime.trace_line") == 9
+    ) as the_jobs_the_compiler_writes_into_a_program_are_gates_for_every_ring
+
+    claim (Rings.gate_limit("Strings.chars") == 9
+            also Rings.gate_limit("Strings.is_digits") == 9
+            also Rings.gate_limit("Paths.join") == 9
+            also Rings.gate_limit("Strings.closest") == 9
+            also Rings.gate_limit("GUI.button") == 9
+    ) as the_public_jobs_of_a_library_are_gates_for_every_ring
+
+    claim (Rings.gate_limit("Strings.is_lower_letter") == 0 - 1
+            also Rings.gate_limit("Strings.is_lower_letter") == 0 - 1
+            also Rings.gate_limit("Paths.unify") == 0 - 1
+            also Rings.gate_limit("Command.nothing") == 9
+            also Rings.gate_limit("Nothing.listed") == 0 - 1
+    ) as the_other_jobs_are_private_and_a_library_that_is_all_public_has_no_private_job
+
+    claim (Rings.gate_limit("Files.exists") == 8
+            also Rings.gate_limit("Command.environment") == 8
+            also Rings.gate_limit("Command.arguments") == 9
+            also Rings.gate_limit("GUI.clipboard_get") == 8
+            also Rings.gate_limit("GUI.button") == 9
+    ) as a_gate_can_have_a_limit_of_its_own_and_so_can_a_library
+
+    claim (measure(Rings.members(2)) == 5
+            also "Files" among Rings.members(2)
+            also "Clock" among Rings.members(2)
+            also "Strings" among Rings.members(3)
+            also "Regex" among Rings.members(3)
+            also "BigInt" among Rings.members(3)
+            also Rings.members(4) == []
+            also Rings.members(1) == []
+            also Rings.members(9) == []) as the_members_of_a_ring
+
+test "a call that goes inward is refused unless it goes through a gate":
+    claim (Rings.refusal({"Program.start": 9}, {"Program.start": ["Strings.is_digits"]}) == absent
+    ) as a_gate_is_called_from_ring_9
+
+    why = Rings.refusal({"Program.start": 9}, {"Program.start": ["Strings.is_lower_letter"]})
+
+    claim (why == "ring violation: Program.start (ring 9, untrusted code) calls Strings.is_lower_letter (ring 3, the standard library): Strings.is_lower_letter is not a gate of Strings (ring 3), so code at ring 4 or higher cannot call it; see `bcc rings`, or let the host build the program at a lower ring with BCC_RING"
+    ) as a_job_that_is_not_a_gate_is_refused_with_both_rings_and_the_rule
+
+    claim (Rings.refusal({"Program.start": 9},
+            {"Program.start": ["Files.exists"]}) == "ring violation: Program.start (ring 9, untrusted code) calls Files.exists (ring 2, system services): Files.exists is a gate for code at ring 8 or lower, and the caller is at ring 9; see `bcc rings`, or let the host build the program at a lower ring with BCC_RING"
+    ) as a_gate_that_stops_at_ring_8_is_refused_at_ring_9
+
+    claim (Rings.refusal({"Program.start": 7}, {"Program.start": ["Files.exists"]}) == absent
+            also Rings.refusal({"Program.start": 8}, {"Program.start": ["Files.exists"]}) == absent
+            also Rings.refusal({"Program.start": 9}, {"Program.start": ["Files.exists"]}) != absent
+            also Rings.refusal({"Program.start": 8},
+                    {"Program.start": ["Runtime.read_file"]}) != absent
+            also Rings.refusal({"Program.start": 7},
+                    {"Program.start": ["Runtime.read_file"]}) == absent
+    ) as and_accepted_inside_its_limit
+
+    claim (Rings.refusal({"Program.start": 3},
+            {"Program.start": ["Strings.is_lower_letter"]}) == absent
+            also Rings.refusal({"Program.start": 1},
+                    {"Program.start": ["Strings.is_lower_letter"]}) == absent
+            also Rings.refusal({"Program.start": 0},
+                    {"Program.start": ["Runtime.show", "Strings.is_lower_letter"]}) == absent
+    ) as the_same_ring_a_higher_ring_and_ring_0_are_not_inward_calls
+
+    claim (Rings.refusal({"Program.start": 6}, {"Program.start": ["Runtime.warn_line"]}) == absent
+            also Rings.refusal({"Program.start": 7},
+                    {"Program.start": ["Runtime.warn_line"]}) != absent
+            also Rings.refusal({"Program.start": 6}, {"Program.start": ["Runtime.show"]}) != absent
+    ) as the_runtime_gates_have_limits_that_follow_who_calls_them
+
+    claim (Rings.refusal({"Program.start": 9, "Parser.program": 5},
+            {"Program.start": ["Parser.program"]}) == "ring violation: Program.start (ring 9, untrusted code) calls Parser.program (ring 5, the compiler): ring 5 is the compiler, and only code at ring 7 or lower may call into it; see `bcc rings`, or let the host build the program at a lower ring with BCC_RING"
+            also Rings.refusal({"Cli.start": 6, "Driver.build": 5},
+                    {"Cli.start": ["Driver.build"]}) == absent
+            also Rings.refusal({"Studio.start": 7, "Chain.append": 6},
+                    {"Studio.start": ["Chain.append"]}) == absent
+            also Rings.refusal({"Program.start": 8, "Chain.append": 6},
+                    {"Program.start": ["Chain.append"]}) != absent
+    ) as the_compiler_and_the_tools_are_for_rings_up_to_7
+
+    claim (Rings.refusal({"Compiler.run": 5, "Outside.work": 9},
+            {"Compiler.run": ["Outside.work"]}) == absent) as a_call_outward_is_always_allowed
+
+    reported = Rings.refusal({"A.one": 9, "B.two": 9},
+            {"A.one": ["Strings.is_digits", "Strings.is_lower_letter", "Paths.unify"],
+            "B.two": ["Strings.chars"]})
+
+    claim (holds(reported, "calls Strings.is_lower_letter")
+    ) as the_first_violation_is_the_one_reported
+
+    claim Rings.refusal({}, {}) == absent as no_calls_no_violation
+
+test "raw mode is for rings 0 to 7":
+    claim (Rings.raw_refusal("Program.start", 0) == absent
+            also Rings.raw_refusal("Program.start", 6) == absent
+            also Rings.raw_refusal("Program.start", 7) == absent) as rings_up_to_7_may_be_raw
+
+    claim (Rings.raw_refusal("Program.start",
+            9) == "raw mode is for rings 0 to 7 only, and Program.start is at ring 9 (untrusted code): raw mode reaches the machine and the runtime's own jobs. Write it without raw mode, or let the host build it at a lower ring with BCC_RING"
+            also Rings.raw_refusal("module 2", 8) != absent) as rings_8_and_9_may_not
+
+test "every library of the runtime has a ring and a gate list, and every entry names something that exists":
+    call RingTests.survey() as found
+    rings = Rings.library_rings()
+    gates = Rings.gates()
+    unringed = []
+    ungated = []
+
+    walk name through found.libraries:
+        provided lacking keeps_key(rings, name):
+            add name to unringed
+
+        provided lacking keeps_key(gates, name):
+            add name to ungated
+
+    claim measure(found.libraries) > 12 as the_files_were_read
+    claim unringed == [] as every_library_has_a_ring
+    claim ungated == [] as and_an_entry_in_the_gate_table
+    stale = []
+
+    walk name through field_names(rings):
+        provided lacking (name among found.libraries):
+            add name to stale
+
+    walk name through field_names(gates):
+        provided lacking (name among found.libraries):
+            add name to stale
+
+    walk name through field_names(Rings.library_limits()):
+        provided lacking (name among found.libraries):
+            add name to stale
+
+    claim stale == [] as no_table_names_a_library_that_is_gone
+    missing = []
+
+    walk name through field_names(gates):
+        provided kind_of(gates[name]) == "Series":
+            walk gate through gates[name]:
+                provided lacking (gate among found.jobs[name]):
+                    add name + "." + gate to missing
+
+    claim missing == [] as every_gate_names_a_job_that_exists
+    unknown = []
+
+    walk name through field_names(Rings.core_gates()):
+        provided lacking (name among found.top):
+            add "Runtime." + name to unknown
+
+    claim unknown == [] as every_core_gate_names_a_runtime_job
+    unlisted = []
+
+    walk name through field_names(Pipeline.libraries()):
+        provided lacking keeps_key(rings, name):
+            add name to unlisted
+
+    claim unlisted == [] as every_library_a_program_can_call_has_a_ring
+
+    claim (Rings.gate_limit("GUIDraw.save_picture") == 8
+            also "save_picture" among gates["GUIDraw"]) as a_job_limit_names_a_gate_that_exists
+
+    low = []
+
+    walk name through field_names(rings):
+        provided rings[name] < 2 alternatively rings[name] > 4:
+            add name to low
+
+    claim low == [] as libraries_are_in_rings_2_to_4
+
+    claim (measure(field_names(Rings.core_gates())) == 77
+    ) as the_runtimes_system_call_table_is_77_jobs
+
+test "the jobs of the standard library that a program is likely to call are gates for ring 9":
+    claim (Rings.gate_limit("Strings.flip_case") == 9
+            also Rings.gate_limit("Strings.is_blank") == 9
+            also Rings.gate_limit("Strings.trim_chars_start") == 9
+            also Rings.gate_limit("Paths.normalize") == 9
+    ) as for_example_the_jobs_of_strings_and_maths
+
+test "a program is checked in the ring it is built at, through the real runtime":
+    gate = "job start():\n    show Strings.is_digits(\"12\")\n"
+    private = "job start():\n    show Strings.is_lower_letter(\"a\")\n"
+    call Verdict.of_one(gate, 9) as through_a_gate
+    claim through_a_gate == "ok" as a_gate_of_the_standard_library_is_callable_from_ring_9
+    call Verdict.of_one(private, 9) as refused
+
+    claim begins_with(refused,
+            "line 2: ring violation: Program.start (ring 9, untrusted code) calls Strings.is_lower_letter (ring 3, the standard library): Strings.is_lower_letter is not a gate of Strings (ring 3), so code at ring 4 or higher cannot call it") as a_private_job_is_refused_with_the_rule
+
+    call Verdict.of_one(private, 3) as same_ring
+    claim same_ring == "ok" as the_same_ring_is_not_a_crossing
+    call Verdict.of_one(private, 0) as supervisor
+    claim supervisor == "ok" as and_ring_0_may_call_anything
+    call Driver.prepared_for([gate], "runtime") as runtime
+    unchecked = Pipeline.check([private], runtime)
+
+    claim (unchecked.ok
+    ) as a_program_the_tests_of_the_compiler_build_is_at_ring_0_where_it_may_call_anything
+
+    claim (lacking Pipeline.check_in([private], [], runtime).ok
+    ) as but_one_with_an_empty_plan_is_refused_and_not_left_unwatched
+
+    mismatch = Pipeline.check_in([gate], [9, 9], runtime)
+
+    claim (mismatch.error == "a ring is needed for each module: 1 modules and 2 rings"
+    ) as a_plan_has_a_ring_for_each_module
+
+test "a program outside BCC's folders can build a window with a menu, a toolbar, and a list":
+    window = "job start():\n    call GUI.window({\"id\": \"main\", \"title\": \"x\"}) as main\n    call GUI.toolbar(\"main\", {\"id\": \"bar\"}) as bar\n    call GUI.menu(\"main\", {\"id\": \"file\"}) as file\n    call GUI.menu_item(\"file\", {\"id\": \"open\"}) as item\n    call GUI.listbox(\"main\", {\"id\": \"names\"}) as names\n    give 0\n"
+    call Verdict.of_one(window, 9) as at_9
+    claim at_9 == "ok" as the_widgets_of_the_toolkit_are_for_ring_9
+    internal = "job start():\n    call GUI.fire_timers() as ignored\n    give 0\n"
+    call Verdict.of_one(internal, 9) as internal_at_9
+
+    claim (holds(internal_at_9, "GUI.fire_timers is not a gate of GUI (ring 3)")
+    ) as but_the_toolkits_internals_are_not
+
+test "raw mode and the runtime's own jobs are for the rings that may have them":
+    plain = "raw mode\njob start():\n    give 0\n"
+    call Verdict.of_one(plain, 9) as raw_at_9
+    claim raw_at_9 == "raw mode is for rings 0 to 7 only, and Program.start is at ring 9 (untrusted code): raw mode reaches the machine and the runtime's own jobs. Write it without raw mode, or let the host build it at a lower ring with BCC_RING" as raw_mode_is_refused_at_ring_9
+    call Verdict.of_one(plain, 8) as raw_at_8
+    claim begins_with(raw_at_8, "raw mode is for rings 0 to 7 only") as and_at_ring_8
+    call Verdict.of_one(plain, 7) as raw_at_7
+    claim raw_at_7 == "ok" as and_accepted_at_ring_7
+    printing = "raw mode\njob start():\n    call Runtime.put_line(\"x\") as ignored\n    give 0\n"
+    call Verdict.of_one(printing, 6) as printing_at_6
+    claim printing_at_6 == "ok" as a_tool_may_print_through_the_runtimes_gate
+    call Verdict.of_one(printing, 7) as printing_at_7
+
+    claim (holds(printing_at_7, "Runtime.put_line is a gate for code at ring 6 or lower")
+    ) as but_Studio_may_not_the_gate_stops_at_6
+
+    call Verdict.of_one(printing, 0) as printing_at_0
+    claim printing_at_0 == "ok" as and_ring_0_may
+    inward = "raw mode\njob start():\n    call Runtime.show(1, 1) as ignored\n    give 0\n"
+    call Verdict.of_one(inward, 6) as show_at_6
+
+    claim (holds(show_at_6, "Runtime.show is not a gate of Runtime (ring 1)")
+    ) as a_runtime_job_that_is_not_a_gate_is_refused_even_in_raw_mode
+
+    call Verdict.of_one(inward, 1) as show_at_1
+    claim show_at_1 == "ok" as but_the_core_may_call_it
+
+test "the compiler and the tools are for rings up to 7, and a call outward is free":
+    program = "job start():\n    show Helper.twice(2)\n"
+    helper = "library Helper:\n    job twice(n: Whole):\n        give n * 2\n"
+    call Verdict.of_modules([program, helper], [5, 9]) as outward
+    claim outward == "ok" as the_compiler_calling_code_of_an_outside_program_is_outward
+    call Verdict.of_modules([program, helper], [9, 9]) as together
+    claim together == "ok" as two_modules_at_one_ring_are_not_a_crossing
+    call Verdict.of_modules([program, helper], [9, 5]) as inward
+
+    claim (inward == "line 2: ring violation: Program.start (ring 9, untrusted code) calls Helper.twice (ring 5, the compiler): ring 5 is the compiler, and only code at ring 7 or lower may call into it; see `bcc rings`, or let the host build the program at a lower ring with BCC_RING"
+    ) as untrusted_code_cannot_call_the_compiler
+
+    call Verdict.of_modules([program, helper], [7, 6]) as studio_to_a_tool
+    claim studio_to_a_tool == "ok" as Studio_may_call_a_tool
+    call Verdict.of_modules([program, helper], [8, 6]) as approved_to_a_tool
+
+    claim (holds(approved_to_a_tool, "only code at ring 7 or lower may call into it")
+    ) as an_approved_program_may_not
+
+test "the statements the compiler writes calls for, a test build, and a trace are checked and still compile at ring 9":
+    transacting = "job start():\n    all or nothing:\n        show 1\n"
+    call Verdict.of_one(transacting, 9) as transaction_at_9
+    claim transaction_at_9 == "ok" as all_or_nothing_compiles_at_ring_9
+    call Driver.prepared_for([transacting], "runtime") as runtime
+    traced = Pipeline.build_in([transacting], [9], runtime, "trace")
+    claim traced.ok as and_so_does_a_trace_build
+    testing = "test \"one is one\":\n    claim 1 == 1 as one\n"
+    call Driver.prepared_for([testing], "runtime") as test_runtime
+    built = Pipeline.build_in([testing], [9], test_runtime, "test")
+    claim built.ok as and_a_test_build_of_a_program_outside_bccs_folders
+    inspected = Pipeline.inspect_in([transacting], [6], runtime)
+    claim inspected.error == absent as inspecting_gives_the_ring_of_each_job
+    claim inspected.rings["Program.start"] == 6 as and_the_jobs_of_the_first_module_are_at_its_ring
+
+test "the host sets the ring of code outside BCC's folders, and BCC's own folders keep theirs":
+    call Runtime.set_env("BCC_RING", "") as cleared
+    call Driver.fallback_ring() as unset
+    claim unset == 9 as no_BCC_RING_is_ring_9
+    call Runtime.set_env("BCC_RING", "6") as six
+    call Driver.fallback_ring() as set_to_six
+    claim set_to_six == 9 as BCC_RING_6_is_ignored_because_outside_code_is_never_below_ring_8
+    call Runtime.set_env("BCC_RING", "8") as eight
+    call Driver.fallback_ring() as set_to_eight
+    claim set_to_eight == 8 as BCC_RING_8_is_ring_8
+
+    walk given_value through ["0", "1", "3", "5", "6", "7", "10", "66", "x", "-1", "8 ", " 8"]:
+        call Runtime.set_env("BCC_RING", given_value) as bad
+        call Driver.fallback_ring() as refused
+        claim refused == 9 as below_8_or_anything_but_one_digit_is_ignored
+
+    call Runtime.set_env("BCC_RING", "") as restored
+
+    claim (Driver.home_of("C:\\Lab\\BCC\\seed\\bcc.exe") == "c:/lab/bcc"
+            also Driver.home_of("c:/lab/bcc/build/stage2.exe") == "c:/lab/bcc"
+            also Driver.home_of("C:/Lab/BCC/Seed/bcc.exe") == "c:/lab/bcc"
+    ) as the_bcc_folder_is_above_seed_or_build
+
+    claim (Driver.home_of("C:\\Users\\ada\\Downloads\\bcc.exe") == ":none"
+            also Driver.home_of("C:\\tools\\bcc.exe") == ":none"
+            also Driver.home_of("bcc.exe") == ":none"
+            also Driver.home_of("seed/bcc.exe") == ":none"
+    ) as a_compiler_anywhere_else_trusts_no_folder
+
+    claim (Driver.absolute("tests/x.bcc", "c:/lab/bcc") == "c:/lab/bcc/tests/x.bcc"
+            also Driver.absolute("C:\\x\\y.bcc", "c:/lab/bcc") == "C:/x/y.bcc"
+            also Driver.absolute("/x.bcc", "c:/lab/bcc") == "/x.bcc"
+    ) as a_relative_path_is_read_in_the_folder_bcc_runs_in
+
+    elsewhere = Driver.absolute("tests/evil.bcc", "c:/users/ada/work")
+
+    claim (Rings.placement(elsewhere, "c:/lab/bcc", 9).ring == 9
+            also Rings.placement(Driver.absolute("tests/x.bcc", "c:/lab/bcc"), "c:/lab/bcc",
+                    9).ring == 0
+            also Rings.placement("c:/users/ada/work/tests/evil.bcc", ":none", 9).ring == 9
+    ) as a_folder_that_looks_like_bccs_is_not_bccs_unless_it_is_where_the_compiler_is
+
+    call Driver.ring_home() as home
+    call Runtime.module_path() as this_test
+
+    claim (home != ":none"
+            also home == Driver.home_of(this_test)
+    ) as this_test_belongs_to_the_bcc_folder_it_was_built_in
+
+    call Runtime.working_folder() as here
+
+    provided here == home:
+        call Driver.rings(["cli.bcc", "tools/studio.bcc", "examples/values.bcc", "tests/rings.bcc",
+                "compiler/rings.bcc"]) as plan
+
+        claim plan == [6, 7, 9, 0, 5] as each_module_gets_the_ring_of_its_place
+        call Runtime.set_env("BCC_RING", "8") as lifted
+        call Driver.rings(["examples/values.bcc", "cli.bcc"]) as lifted_plan
+
+        claim (lifted_plan == [8, 6]
+        ) as the_host_lifts_outside_code_to_ring_8_and_no_further_and_nothing_else
+
+        call Runtime.set_env("BCC_RING", "") as put_back
+
+test "every module's ring comes with the rule that placed it there":
+    placed = Rings.placement("programs/lab/run.bcc", "", 9)
+
+    claim (placed.ring == 8
+            also placed.rule == "under programs/, the approved programs"
+            also lacking placed.fallback) as an_approved_program_says_why
+
+    claim Rings.placement("tools/studio/view.bcc", "",
+            9).rule == "tools/studio.bcc or tools/studio/, BCC Studio" as studio_says_why
+
+    climbing = Rings.placement("tools/../../x.bcc", "", 9)
+
+    claim (climbing.ring == 9
+            also climbing.fallback
+            also climbing.rule == "a path that climbs with .. is never BCC's own"
+    ) as a_climbing_path_says_why_it_is_outside
+
+    away = Rings.placement("D:\\proj\\tools\\x.bcc", "C:\\Brisart\\BCC", 9)
+
+    claim (away.rule == "it is outside the folder BCC was found in"
+            also away.fallback) as a_path_outside_the_folder_says_so
+
+    lowered = Rings.placement("examples/x.bcc", "", 6)
+
+    claim (lowered.ring == 6
+            also lowered.fallback
+            also lowered.rule == "it is in none of BCC's own folders"
+    ) as the_fallback_is_marked_so_the_driver_can_name_bcc_ring
+
+test "every inward call says what let it through, or why it was refused":
+    graph = {"Program.start": ["Strings.is_digits", "Strings.is_lower_letter", "Strings.is_digits",
+            "Clock.now"]}
+
+    found = Rings.crossings({"Program.start": 9}, graph)
+    claim measure(found) == 3 as each_target_is_listed_once
+
+    claim (found[0].allowed
+            also found[0].how == "a gate of Strings for code at ring 9 or lower"
+    ) as a_gate_says_whose_and_for_which_rings
+
+    claim (lacking found[1].allowed
+            also holds(found[1].how, "is not a gate of Strings")) as a_refused_call_says_why
+
+    claim found[2].target == "Clock.now" also found[2].target_ring == 2 as the_target_ring_is_kept
+    row = Rings.crossing_row(found[0])
+    claim row == "Program.start 9 -> Strings.is_digits 3 through: a gate of Strings for code at ring 9 or lower" as a_crossing_is_one_line
+
+    claim begins_with(Rings.crossing_row(found[1]),
+            "Program.start 9 -> Strings.is_lower_letter 3 refused: ") as a_refused_crossing_is_one_line
+
+    tables = Rings.tables()
+
+    claim Rings.passage("Runtime.put_line", 1, no,
+            tables) == "a gate of the runtime core for code at ring 6 or lower" as a_core_gate_says_so
+
+    claim Rings.passage("Command.environment", 2, no,
+            tables) == "a gate of Command with a limit of its own, for code at ring 8 or lower" as a_gate_with_its_own_limit_says_so
+
+    claim Rings.passage("Command.arguments", 2, no,
+            tables) == "a gate of Command, every job of which is public to code at ring 9 or lower" as a_public_library_says_so
+
+    claim Rings.passage("Parser.program", 5, yes,
+            tables) == "a job of the program at ring 5, which code at ring 7 or lower may call" as a_job_of_the_program_says_so
+
+    claim Rings.crossings({"Compiler.run": 5, "Outside.work": 9},
+            {"Compiler.run": ["Outside.work"]}) == [] as an_outward_call_is_no_crossing
+
+    two = Rings.refusal({"Program.start": 9},
+            {"Program.start": ["Strings.is_lower_letter", "Paths.unify"]})
+
+    claim (holds(two, "calls Strings.is_lower_letter")
+            also holds(two, "(and 1 more inward calls without a gate;")
+    ) as a_refusal_says_how_many_more_there_are
+
+test "the ring tables have one fingerprint and keep their own rules":
+    text = Rings.table_text()
+
+    claim (holds(text, "override Command.environment 8\n")
+            also holds(text, "limit Files 8\n")
+            also holds(text, "gates Command *\n")) as every_table_is_in_the_text
+
+    claim (holds(text, "ring 9 untrusted code reach 9\n")
+            also holds(text, "raw-limit 7\n")) as the_rings_and_the_limits_are_in_the_text
+
+    claim (Rings.fingerprint() == Encryption.hash(text)
+            also measure(Rings.fingerprint()) == 64) as the_fingerprint_is_the_digest_of_the_text
+
+    claim Rings.table_text() == text as the_text_is_the_same_every_time
+    claim Rings.consistency(Rings.tables()) == [] as the_tables_keep_their_rules
+    tables = Rings.tables()
+    bad = card_set(tables, "libraries", card_set(tables.libraries, "Bad", 7))
+
+    claim (holds(Rings.consistency(bad)[0], "library Bad is at ring 7")
+    ) as a_library_outside_rings_2_to_4_is_found
+
+    loose = card_set(tables, "core", card_set(tables.core, "loose", 0))
+
+    claim (holds(Rings.consistency(loose)[0], "core gate loose has the limit 0")
+    ) as a_core_gate_outside_its_rings_is_found
+
+    stray = card_set(tables, "limits", card_set(tables.limits, "Nowhere", 5))
+
+    claim (holds(Rings.consistency(stray)[0], "Nowhere has no gates")
+    ) as a_limit_for_a_library_with_no_gates_is_found
+
+    low = card_set(tables, "limits", card_set(tables.limits, "Files", 1))
+
+    claim (holds(Rings.consistency(low)[0], "the limit of Files is below its own ring")
+    ) as a_limit_below_its_ring_is_found
+
+    wrong = card_set(tables, "overrides", card_set(tables.overrides, "Strings.is_lower_letter", 9))
+
+    claim (holds(Rings.consistency(wrong)[0], "names a job that is not a gate")
+    ) as an_override_of_a_job_that_is_no_gate_is_found
+
+test "the jobs of BCC's own tools are out of reach of every program at ring 8 or 9":
+    tools = ["Evidence.write", "Evidence.verify", "Package.install", "Package.lock", "Verify.run",
+            "Reseal.run",
+            "Format.run", "Buildall.run"]
+
+    refused = []
+    allowed = []
+
+    walk target through tools:
+        provided Rings.refusal({"Program.start": 8, target: 6},
+                {"Program.start": [target]}) != absent:
+            add target to refused
+
+        provided Rings.refusal({"Program.start": 7, target: 6},
+                {"Program.start": [target]}) == absent:
+            add target to allowed
+
+    claim refused == tools as no_program_at_ring_8_or_9_can_call_the_toolchain
+    claim allowed == tools as code_at_ring_7_can_which_is_why_outside_code_is_never_placed_there
+    claim Rings.lowest_outside() == 8 as outside_code_is_ring_8_or_9_and_never_below
+
+test "the runtime's own jobs open to programs at ring 8 or 9 are exactly the ones the compiler writes for them":
+    core = Rings.core_gates()
+    open_to_programs = []
+
+    walk name through field_names(core):
+        provided core[name] >= Rings.lowest_outside():
+            add name to open_to_programs
+
+    wanted = ["test_begin", "test_end", "test_failed", "test_finish", "trace_line", "tx_begin",
+            "tx_commit", "tx_fail", "tx_rollback"]
+
+    claim (in_order(open_to_programs) == wanted
+    ) as only_the_test_transaction_and_trace_jobs_and_no_other
+
+test "the libraries any program may call at all are exactly these, so a new library is looked at before it is open to every program":
+    reviewed = ["Bccdoc", "BigInt", "Clock", "Command", "Encryption", "GUI", "GUIDraw", "GUIFont",
+            "GUIHost", "GUIInput", "GUILayout", "GUIPaint", "Json", "Lists", "Maths", "Paths",
+            "Random", "Regex", "Sets", "Stats", "Strings"]
+
+    reachable = RingTests.open_libraries()
+    claim reachable == reviewed as the_libraries_open_to_every_program_are_the_reviewed_twenty_one
+
+    claim (lacking ("Files" among reachable)
+            also lacking ("Log" among reachable)
+    ) as the_libraries_that_reach_storage_are_not_among_them
+
+    claim (Rings.gate_limit("Paths.join") == 9
+            also Rings.gate_limit("Strings.closest") == 9
+            also Rings.gate_limit("Command.arguments") == 9
+            also Rings.gate_limit("Runtime.read_file") < 9
+    ) as a_job_of_a_pure_library_is_open_and_a_primitive_that_reaches_the_machine_is_not
+
+test "a ring number never goes down: a gate is open to every ring up to its limit and to none above it":
+    gates = [{"target": "Strings.closest", "limit": 9}, {"target": "Files.exists", "limit": 8},
+            {"target": "Command.environment", "limit": 8},
+            {"target": "GUI.clipboard_get", "limit": 8}, {"target": "GUI.save_frame", "limit": 8},
+            {"target": "Runtime.read_file", "limit": 7},
+            {"target": "Runtime.put_line", "limit": 6}]
+
+    wrong = []
+
+    walk gate through gates:
+        walk ring through counting(0, 10):
+            allowed = Rings.refusal({"Program.start": ring},
+                    {"Program.start": [gate.target]}) == absent
+
+            provided allowed != (ring <= gate.limit):
+                add gate.target + " at ring " + to_phrase(ring) to wrong
+
+    claim wrong == [] as every_gate_is_open_to_the_rings_up_to_its_limit_and_to_none_above_it
+
+    claim (Rings.gate_limit("Files.exists") == 8
+            also Rings.gate_limit("Command.environment") == 8
+    ) as and_the_limits_are_the_ones_the_sectors_give
+
+test "every kind of reach out of a program is a sector, and no sector is open to ring 9":
+    reaching = ["storage.read", "storage.write", "storage.delete", "environment.read",
+            "clipboard.read", "clipboard.write", "process.run"]
+
+    declared = Effects.declared()
+    open_to_nine = []
+
+    walk name through field_names(declared):
+        walk authority through declared[name]:
+            provided authority among reaching also Rings.gate_limit(name) >= 9:
+                add name + " (" + authority + ")" to open_to_nine
+
+    claim (open_to_nine == []
+    ) as no_job_the_effects_table_gives_a_reaching_authority_is_open_to_ring_9
+
+    walk sector through Rings.sectors():
+        claim (sector.limit < Rings.fallback()
+        ) as every_sector_is_closed_to_the_ring_of_code_from_outside
+
+    names = []
+
+    walk sector through Rings.sectors():
+        add sector.name to names
+
+    claim (names == ["storage", "environment", "clipboard", "processes"]
+    ) as the_sectors_are_these_four
+
+    wide = card_set(Rings.tables(), "sectors",
+            [{"name": "everything", "limit": 9, "libraries": [], "jobs": [], "authorities": [],
+                    "learns": [], "what": "anything"}])
+
+    claim holds(Rings.consistency(wide)[0],
+            "the sector everything is open to ring 9, which is no sector at all"
+    ) as a_sector_open_to_ring_9_is_found
+
+    claim Rings.consistency(Rings.tables()) == [] as and_the_tables_as_they_stand_keep_every_rule
+
+test "a ring may know the data of the sectors it may use and of no other, and never more than a ring below it":
+    claim Rings.knowledge(9) == [] as untrusted_code_may_know_the_data_of_no_sector
+
+    claim (Rings.knowledge(8) == ["storage", "environment", "clipboard"]
+    ) as an_approved_program_may_know_what_it_may_touch
+
+    claim (Rings.knowledge(7) == ["storage", "environment", "clipboard", "processes"]
+            also Rings.knowledge(0) == Rings.knowledge(7)) as BCCs_own_code_may_know_all_of_it
+
+    lower = []
+
+    walk ring through counting(0, 9):
+        walk name through Rings.knowledge(ring + 1):
+            provided lacking (name among Rings.knowledge(ring)):
+                add "ring " + to_phrase(ring + 1) + " may know " + name + " and ring " + to_phrase(ring) + " may not" to lower
+
+    claim lower == [] as no_ring_may_know_what_a_ring_below_it_may_not
+
+test "two rings side by side: what each may know, what only one may, and how a call between them goes":
+    pair = Rings.between(8, 9)
+
+    claim (pair.first_knows == ["storage", "environment", "clipboard"]
+            also pair.second_knows == []
+            also pair.shared == []
+            also pair.first_only == ["storage", "environment", "clipboard"]
+            also pair.second_only == []
+    ) as ring_8_may_know_three_sectors_and_ring_9_none_so_nothing_is_shared
+
+    claim (pair.first_calling == "outward: allowed, and what only ring 8 may know does not pass"
+            also pair.second_calling == "inward: only code at ring 8 or lower may call into it"
+    ) as ring_8_may_call_9_but_nothing_passes_and_9_may_not_call_8_at_all
+
+    seven = Rings.between(7, 8)
+
+    claim (seven.shared == ["storage", "environment", "clipboard"]
+            also seven.first_only == ["processes"]
+            also seven.second_only == []
+            also seven.second_calling == "inward: only code at ring 7 or lower may call into it"
+    ) as ring_7_shares_three_sectors_with_ring_8_and_keeps_one_to_itself
+
+    claim (Rings.between(3,
+            3).first_calling == "the same ring: not a crossing, and nothing is held back"
+            also Rings.between(9,
+                    0).first_calling == "inward: ring 0 is reached only by raw mode, which is for rings 0 to 7"
+            also Rings.between(8,
+                    2).first_calling == "inward: only through a gate of ring 2, each open to code only up to its limit"
+    ) as the_same_ring_the_machine_and_a_library_are_each_said_as_what_they_are
+
+test "the rings check themselves: every authority is in a sector or open, no gate is wider than its sector, and the sectors keep their rules":
+    claim (Rings.unclassified(Effects.authorities()) == []
+            also measure(Effects.authorities()) == 13
+    ) as every_one_of_the_thirteen_authorities_the_tables_name_is_in_a_sector_or_open_to_every_ring
+
+    claim (Rings.unclassified(["storage.read", "clock.read", "telepathy.use"]) == ["telepathy.use"]
+    ) as one_in_neither_is_found
+
+    claim (Rings.gate_problems(Effects.declared(), Rings.tables()) == []
+    ) as no_declared_job_is_a_gate_wider_than_the_sector_it_reaches
+
+    base = Rings.tables()
+    wider = card_set(base, "limits", card_set(base.limits, "Files", 9))
+
+    claim (Rings.gate_problems({"Files.exists": ["storage.read"]}, wider)
+            == ["Files.exists reaches storage.read (the storage sector, ring 8 and inward) but is a gate for code at ring 9 or lower"]
+    ) as a_gate_wider_than_its_sector_is_found
+
+    twice = card_set(base, "sectors",
+            Rings.sectors() + [{"name": "storage", "limit": 8, "libraries": [],
+            "jobs": [], "authorities": [], "learns": [], "what": "again"}])
+
+    claim (Rings.consistency(twice) == ["the sector storage is listed twice"]
+    ) as a_sector_listed_twice_is_found
+
+    strays = card_set(base, "sectors", [{"name": "x", "limit": 8, "libraries": [], "jobs": [],
+            "authorities": ["storage.read"], "learns": ["clipboard.read"], "what": "x"}])
+
+    claim (Rings.consistency(strays) == ["the sector x learns clipboard.read, which it does not cover"]
+    ) as a_sector_that_learns_what_it_does_not_cover_is_found
+
+    twofold = card_set(base, "sectors", [{"name": "a", "limit": 8, "libraries": [], "jobs": [],
+            "authorities": ["storage.read"], "learns": [], "what": "a"},
+            {"name": "b", "limit": 8, "libraries": [], "jobs": [],
+            "authorities": ["storage.read", "clock.read"], "learns": [], "what": "b"}])
+
+    claim (Rings.consistency(twofold) == ["storage.read is in two sectors, so who may know what it brings could be said either way",
+            "clock.read is in the sector b and is also open to every ring"]
+    ) as an_authority_in_two_sectors_or_in_a_sector_and_open_is_found
+
+    claim Rings.consistency(base) == [] as and_the_tables_as_they_stand_keep_every_rule
+
+test "only these library files call a storage, environment, or process primitive, so a new one is looked at before it is open":
+    call RingTests.reaching_files() as reaching
+
+    claim reaching == ["runtime/library/command.bcc", "runtime/library/files.bcc",
+            "runtime/library/gui/draw.bcc", "runtime/library/gui/host.bcc",
+            "runtime/library/gui/run.bcc",
+            "runtime/library/log.bcc"] as the_files_that_reach_the_machine_are_the_reviewed_six

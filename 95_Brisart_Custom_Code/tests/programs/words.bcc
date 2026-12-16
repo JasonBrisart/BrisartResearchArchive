@@ -1,0 +1,60 @@
+## Purpose:
+##     A parity program for tools/verify.bcc (`bcc verify`): the comparisons and
+##     the arithmetic written in words (plus, minus, times, remainder after
+##     dividing by, equals, differs from, below, above, at most, at least), in a
+##     show, in a condition, in a chain, in the where of a walk, and in a give,
+##     and two names (below and above) that are also words and are still names.
+##
+## Communication / relationships:
+##     Compiled by bcc and run by `bcc verify`; its standard output must equal
+##     the sibling .expected file.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     Two variables are named below and above, which are words of the
+##     operators: a word is an operator only straight after a value, so `below
+##     plus above` adds two variables and `above above below` compares them. A
+##     row written with the symbols is the same program; tests/compiler.bcc
+##     holds that byte for byte.
+##
+## Known limitations:
+##     Covers each word once, and divided by is not here: tests/compiler.bcc
+##     holds that it is the symbol / and that the two build to the same bytes,
+##     and a division of Wholes is shown by the programs that already divide.
+##
+## Examples:
+##     seed\bcc.exe tests\programs\words.bcc build\words.exe
+
+job start():
+    a = 7
+    b = 3
+    show a plus b
+    show a minus b
+    show a times b
+    show a remainder after dividing by b
+    show a above b
+    show a below b
+    show a equals b
+    show a differs from b
+    show a at least 7
+    show a at most 6
+
+    provided 1 at most b below 10:
+        show "in range"
+
+    provided lacking a equals b:
+        show "not equal"
+
+    total = 0
+
+    walk n from 1 to 10 where n remainder after dividing by 3 equals 0:
+        show n
+        increase total n
+
+    below = 4
+    above = 9
+    show below plus above
+    show above above below
+    give total plus 1

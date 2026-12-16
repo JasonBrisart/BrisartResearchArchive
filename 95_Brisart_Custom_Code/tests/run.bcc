@@ -1,0 +1,625 @@
+## Purpose:
+##     Tests, written in BCC, for how a BCC program is genuinely run:
+##     Driver.runtime_folder finds the runtime from the environment, the working
+##     folder, or the installation, Driver.home is the folder above it (where a
+##     double-clicked bcc.exe opens Studio), Driver.tool_path finds a file of
+##     the installation (tools/studio.bcc) from any folder, Driver.scratch names
+##     a file no other run shares, and `bcc run` builds a program, runs it with
+##     the arguments it was given, hands back its output and exit code, and
+##     leaves no executable behind. And that the runtime is taken from the
+##     folder bcc runs in only when that folder is the BCC folder, and otherwise
+##     only from beside the compiler. And that a program file is not written
+##     where BCC trusts code by its folder (Driver.code_place_for, which `bcc
+##     package install` asks): the tools, the compiler, the tests, cli.bcc, and
+##     version.bcc of the BCC folder are refused, with the ring named, while
+##     programs/, a folder of no ring, and any folder outside the BCC folder are
+##     allowed. And that a path Windows resolves into one of those folders is
+##     refused as that folder however it is written (a name and its return, a
+##     name with a trailing dot or space, the \\?\ form, a rooted path, any
+##     case), that c:name is refused since the folder of a drive cannot be told
+##     from text, and that Driver.written_key gives the path as Windows will
+##     read it. And that an error of the parser or of the warden is said at the
+##     file of the module it is in (Driver.refused_at), `PATH: line N: MESSAGE`,
+##     which BCC Studio marks, and an error that names no module is said at the
+##     program. And that BCC runs as one version only: the version a version.bcc
+##     names is read (Driver.version_in), the folder the tests run in is this
+##     version, a bcc.exe of this version is not refused (Driver.locked), and
+##     the one thing a bcc.exe of another version may do is say its version or
+##     build this tree's compiler (Driver.crossing).
+##     It also holds that a program too large to compile is refused:
+##     Driver.over_limits says why, with the counts, past 512 files or 16 MiB of
+##     source, and the limits leave BCC's own largest program far inside them.
+##     It also holds the record of the runtime (Driver.runtime_text,
+##     Driver.runtime_record, Driver.runtime_refusal, Driver.check_runtime):
+##     written and read back, refused in each way it can be wrong, and held
+##     against the files of the runtime as they are now; the ceiling a process
+##     may be given (Driver.memory_ceiling, and a process that ends at it); the
+##     line of the ledger that says what a build made (Driver.facts_text,
+##     Driver.built_text); and that an executable BCC built is found by its
+##     SHA-256 and one that was changed is not (bcc built).
+##     A bcc.exe of another release than the folder is not held to the folder's
+##     runtime record, and the ledger line says so (Driver.runtime_crossing).
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\run.bcc
+##     build\run-tests.exe`; `bcc verify` does that for every tests\*.bcc file
+##     and runs the result from the BCC folder, where `runtime` is the working
+##     folder's own. The `bcc run` test starts the compiler named by
+##     BCC_COMPILER (tests/support/fixture.bcc) on
+##     tests/fixtures/command_args.bcc (and, for the stop file, on
+##     tests/fixtures/heartbeat.bcc, a program that never ends).
+##
+## Settings / parameters:
+##     BCC_RUNTIME and BCC_STOP_FILE are changed while a test runs and put back
+##     as they were.
+##
+## Edge cases:
+##     The runtime folder found beside bcc.exe cannot be tested here: the test
+##     executable is in build/ and no runtime folder is beside it, so what is
+##     checked is the order (environment, then the working folder) and that a
+##     file of the installation is named beside the runtime folder the
+##     environment names. The scratch files are counted by name in build/ before
+##     and after the run, so a leftover of an earlier failed run is not mistaken
+##     for this one.
+##
+## Known limitations:
+##     No second process runs at the same time as the first, so that two runs
+##     never share a file is shown by the two names differing, not by a race.
+##     The stop file is made before the program starts, so what is tested is
+##     that a program still running when the file is seen is ended, not the
+##     moment a person presses Stop (tests/studio.bcc presses it).
+##
+## Examples:
+##     bcc.exe test tests\run.bcc build\run-tests.exe
+
+raw mode
+needs "support/fixture.bcc"
+needs "../compiler/driver.bcc"
+needs "../version.bcc"
+
+library Running:
+    job scratch_files():
+        # the names in build/ that a `bcc run` makes: run-8 hex digits.exe
+        found = []
+
+        walk name through Runtime.folder_names("build"):
+            provided begins_with(name, "run-") also finishes_with(name, ".exe"):
+                add name to found
+
+        give in_order(found)
+
+test "a program too large to compile is refused before it is read in full":
+    claim (Driver.over_limits(3, 1000) == ""
+            also Driver.over_limits(Driver.most_files(), Driver.most_characters()) == ""
+    ) as a_program_up_to_the_limits_is_read
+
+    claim holds(Driver.over_limits(Driver.most_files() + 1, 10),
+            "the program needs 513 files, and BCC reads at most 512 for one program"
+    ) as one_that_needs_too_many_files_is_refused_and_says_how_many
+
+    claim holds(Driver.over_limits(2, Driver.most_characters() + 1),
+            "the program's files come to 16777217 characters, and BCC reads at most 16777216"
+    ) as one_that_comes_to_too_much_source_is_refused_and_says_how_much
+
+    claim (Driver.most_files() >= 10 * 32
+            also Driver.most_file_bytes() >= 20 * 172659
+            also Driver.most_characters() >= Driver.most_file_bytes()
+    ) as the_limits_leave_BCC_s_own_largest_program_and_file_far_inside_them
+
+test "the runtime folder is the environment's, else the working folder's":
+    call Runtime.env("BCC_RUNTIME") as original
+    call Runtime.set_env("BCC_RUNTIME", "") as cleared
+    call Driver.runtime_folder() as here
+    claim here == "runtime" as the_bcc_folder_uses_its_own_runtime_folder
+    call Runtime.set_env("BCC_RUNTIME", "D:/elsewhere/runtime") as named
+    call Driver.runtime_folder() as given
+    claim given == "D:/elsewhere/runtime" as a_named_runtime_wins
+    call Runtime.set_env("BCC_RUNTIME", original) as restored
+
+test "a file of the installation is found from the working folder, else beside the runtime":
+    call Runtime.env("BCC_RUNTIME") as original
+    call Runtime.set_env("BCC_RUNTIME", "") as cleared
+    call Driver.tool_path("tools/studio.bcc") as present
+    claim present == "tools/studio.bcc" as a_file_in_the_working_folder_is_named_as_it_is
+    call Runtime.set_env("BCC_RUNTIME", "D:/elsewhere/runtime") as named
+    call Driver.tool_path("tools/nonesuch.bcc") as beside
+    claim beside == "D:/elsewhere/tools/nonesuch.bcc" as else_it_is_beside_the_runtime_folder
+    call Runtime.set_env("BCC_RUNTIME", "runtime") as local
+    call Driver.tool_path("tools/nonesuch.bcc") as unchanged
+    claim unchanged == "tools/nonesuch.bcc" as a_runtime_folder_with_no_parent_names_nothing_new
+    call Runtime.set_env("BCC_RUNTIME", original) as restored
+
+test "the installation's root is the folder above the runtime, which is where a double-clicked bcc.exe opens Studio":
+    call Runtime.env("BCC_RUNTIME") as original
+    call Runtime.set_env("BCC_RUNTIME", "") as cleared
+    call Driver.home() as here
+    claim here == "." as the_bcc_folder_is_the_working_folder
+    call Runtime.set_env("BCC_RUNTIME", "C:/Users/lab/bcc/runtime") as named
+    call Driver.home() as installed
+    claim installed == "C:/Users/lab/bcc" as else_it_is_above_the_runtime_folder
+    call Runtime.set_env("BCC_RUNTIME", original) as restored
+
+test "BCC runs as one version: the version of a folder is read from its version.bcc, and a bcc.exe of another version may only build its compiler":
+    claim Driver.version_in("give \"1.2.3\"\n") == "1.2.3" as the_version_is_what_the_give_row_holds
+
+    claim (Driver.version_in("## Examples:\n##     Version.current()  -> \"9.9.9\"\n\nlibrary Version:\n    job current():\n        give \"1.2.3\"\n") == "1.2.3"
+    ) as a_comment_that_names_another_version_is_not_the_version
+
+    claim (Driver.version_in("") == ""
+            also Driver.version_in("give 1\n") == ""
+            also Driver.version_in("give \"1.2.3\" + x\n") == ""
+    ) as a_file_with_no_version_row_has_no_version
+
+    call Runtime.env("BCC_RUNTIME") as original
+    call Runtime.set_env("BCC_RUNTIME", "") as cleared
+    call Driver.tree_version() as tree
+    call Driver.locked(["bcc.exe", "verify"]) as refusal
+    call Runtime.set_env("BCC_RUNTIME", original) as restored
+    claim tree == Version.current() as the_folder_the_tests_run_in_is_this_version
+    claim refusal == "" as and_a_bcc_of_this_version_is_not_refused
+
+    claim (Driver.crossing(["bcc.exe", "version"])
+            also Driver.crossing(["bcc.exe", "build", "cli.bcc", "build/next.exe"])
+            also Driver.crossing(["bcc.exe", "build", "cli.bcc", "build/next.exe", "runtime"])
+            also Driver.crossing(["bcc.exe", "cli.bcc", "build\\next.exe"])
+            also Driver.crossing(["bcc.exe", "cli.bcc", "build/next.exe", "runtime"])
+    ) as another_version_may_say_its_version_and_build_the_compiler_of_the_tree
+
+    claim (lacking Driver.crossing(["bcc.exe"])
+            also lacking Driver.crossing(["bcc.exe", "verify"])
+            also lacking Driver.crossing(["bcc.exe", "reseal"])
+            also lacking Driver.crossing(["bcc.exe", "studio"])
+            also lacking Driver.crossing(["bcc.exe", "help"])
+            also lacking Driver.crossing(["bcc.exe", "run", "cli.bcc"])
+            also lacking Driver.crossing(["bcc.exe", "version", "extra"])
+            also lacking Driver.crossing(["bcc.exe", "cli.bcc"])
+            also lacking Driver.crossing(["bcc.exe", "cli.bcc", "input.txt"])
+            also lacking Driver.crossing(["bcc.exe", "build", "cli.bcc"])
+            also lacking Driver.crossing(["bcc.exe", "build", "tools/studio.bcc", "build/s.exe"])
+    ) as and_nothing_else
+
+test "a program that is built only to be run has a file of its own":
+    call Driver.scratch("run") as first
+    call Driver.scratch("run") as second
+    claim first != second as no_two_runs_share_a_file
+
+    claim (begins_with(first, "build/run-")
+            also finishes_with(first, ".exe")
+            also measure(first) == measure("build/run-") + 8 + measure(".exe")
+    ) as it_is_in_build_with_eight_digits_and_ends_in_exe
+
+    call Driver.scratch("studio") as other
+    claim begins_with(other, "build/studio-") as and_the_prefix_says_what_it_is_for
+
+test "bcc run ends the program when the stop file appears, and leaves it alone when it does not":
+    call Fixture.compiler() as compiler
+
+    provided compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Runtime.env("BCC_STOP_FILE") as original_stop
+        call Runtime.make_parents("build/run-stop.txt") as made
+        call Runtime.save_text("build/run-stop.txt", "stop\n") as written
+        call Runtime.set_env("BCC_STOP_FILE", "build/run-stop.txt") as named
+
+        call Runtime.run_command(Runtime.quote_argument(compiler) + " run tests/fixtures/heartbeat.bcc",
+                "", "build/run-stop.out", "build/run-stop.err") as ended
+
+        claim (ended == 3221225786
+        ) as a_program_that_never_ends_is_ended_with_the_interrupted_exit_code
+
+        call Runtime.remove_tree("build/run-stop.txt") as removed
+
+        call Runtime.run_command(Runtime.quote_argument(compiler) + " run tests/fixtures/command_args.bcc one",
+                "", "build/run-stop.out", "build/run-stop.err") as natural
+
+        call Fixture.read("build/run-stop.out") as natural_output
+
+        claim (natural == 0
+                also natural_output == "[one]\nRESULT success\n"
+        ) as a_program_that_ends_by_itself_is_left_alone_while_the_file_is_watched_for
+
+        call Runtime.set_env("BCC_STOP_FILE", original_stop) as restored_stop
+
+test "bcc run builds, runs with the arguments, and leaves no executable behind":
+    call Fixture.compiler() as compiler
+
+    provided compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Runtime.make_parents("build/run-test.out") as made
+        call Running.scratch_files() as before
+        line = Runtime.quote_argument(compiler) + " run tests/fixtures/command_args.bcc one " + Runtime.quote_argument("two words")
+        call Runtime.run_command(line, "", "build/run-test.out", "build/run-test.err") as code
+        claim code == 0 as the_programs_exit_code_comes_back
+        call Fixture.read("build/run-test.out") as printed
+
+        claim (printed == "[one]\n[two words]\nRESULT success\n"
+        ) as the_program_got_its_arguments_and_wrote_to_the_console
+
+        call Running.scratch_files() as after
+        claim after == before as and_no_executable_is_left_behind
+
+test "an error is placed at the file of the module it is in, and else at the program":
+    paths = ["main.bcc", "lib/helper.bcc"]
+
+    claim (Driver.refused_at("line 3: bad", 1, paths, "main.bcc") == "lib/helper.bcc: line 3: bad"
+            also Driver.refused_at("line 3: bad", 0, paths, "main.bcc") == "main.bcc: line 3: bad"
+    ) as an_error_the_parser_or_the_warden_puts_in_a_module_is_said_at_that_modules_file
+
+    claim (Driver.refused_at("bad", 0 - 1, paths, "main.bcc") == "main.bcc: bad"
+            also Driver.refused_at("bad", 2, paths, "main.bcc") == "main.bcc: bad"
+            also Driver.refused_at("bad", absent, paths, "main.bcc") == "main.bcc: bad"
+    ) as and_one_that_names_no_module_or_a_module_that_is_not_there_is_said_at_the_program
+
+    claim (Driver.module_of({"error": "x"}) == 0 - 1
+            also Driver.module_of({"error": "x", "module": 2}) == 2
+    ) as the_module_a_result_says_or_minus_one
+
+test "a double-clicked file inside the BCC folder opens Studio in the BCC folder":
+    compiler = "C:\\Labs\\BCC\\seed\\bcc.exe"
+
+    inside = Driver.studio_place(["C:\\Labs\\BCC\\programs\\lab\\run.bcc"],
+            compiler)
+
+    claim (inside.folder == "C:/Labs/BCC"
+            also inside.files == ["programs/lab/run.bcc"]
+    ) as a_program_runs_from_the_BCC_folder_at_its_ring
+
+    claim Driver.studio_place(["c:/labs/bcc/Programs/X/run.bcc"],
+            compiler).files == ["Programs/X/run.bcc"] as case_does_not_matter
+
+    elsewhere = Driver.studio_place(["C:\\Work\\a.bcc"], compiler)
+
+    claim (elsewhere.folder == ""
+            also elsewhere.files == ["C:\\Work\\a.bcc"]) as a_file_elsewhere_opens_in_its_own_folder
+
+    claim (Driver.studio_place([], compiler).folder == ""
+            also Driver.studio_place(["a.bcc"], "C:/tools/bcc.exe").folder == ""
+    ) as nothing_to_place_or_a_compiler_not_in_seed_changes_nothing
+
+test "the runtime is taken from the folder bcc runs in only when that is the BCC folder":
+    claim Driver.runtime_candidates("c:/lab/bcc/seed/bcc.exe", no) == ["c:/lab/bcc/seed/runtime",
+            "c:/lab/bcc/runtime"] as elsewhere_only_beside_the_compiler
+
+    claim Driver.runtime_candidates("c:/lab/bcc/seed/bcc.exe", yes) == ["runtime",
+            "c:/lab/bcc/seed/runtime",
+            "c:/lab/bcc/runtime"] as in_the_bcc_folder_its_own_runtime_first
+
+    call Driver.in_home() as at_home
+    call Driver.ring_home() as home
+    call Runtime.working_folder() as here
+
+    claim (at_home == (here == home also home != ":none")
+    ) as in_home_is_whether_bcc_runs_in_its_own_folder
+
+test "a program file is not written where BCC trusts code by its folder, and anything elsewhere is anyone's":
+    home = "c:/lab/bcc"
+
+    claim (holds(Driver.code_place_for("tools/demo.bcc", home, home), "ring 6")
+    ) as not_among_the_tools_at_ring_6
+
+    claim (holds(Driver.code_place_for("compiler/demo.bcc", home, home), "ring 5")
+    ) as nor_in_the_compiler_at_ring_5
+
+    claim (holds(Driver.code_place_for("tests/demo.bcc", home, home), "ring 0")
+    ) as nor_among_the_tests_at_ring_0
+
+    claim (holds(Driver.code_place_for("cli.bcc", home, home), "ring 6")
+    ) as nor_as_the_command_line_itself
+
+    claim (holds(Driver.code_place_for("version.bcc", home, home), "ring 5")
+    ) as nor_as_the_version_compiled_into_the_compiler
+
+    claim (holds(Driver.code_place_for("tools/studio/demo.bcc", home, home), "ring 7")
+    ) as and_studio_is_ring_7_which_the_grants_do_not_hold_either
+
+    claim (Driver.code_place_for("programs/demo/run.bcc", home, home) == ""
+            also Driver.code_place_for("build/demo.bcc", home, home) == ""
+            also Driver.code_place_for("demo.bcc", home, home) == ""
+            also Driver.code_place_for("examples/demo.bcc", home, home) == ""
+    ) as programs_are_ring_8_and_a_folder_of_no_ring_is_ring_9
+
+    claim (Driver.code_place_for("c:/lab/bccx/tools/demo.bcc", home, home) == ""
+            also Driver.code_place_for("d:/work/tools/demo.bcc", home, home) == ""
+            also Driver.code_place_for("../demo.bcc", home, home) == ""
+    ) as outside_the_bcc_folder_the_same_names_are_anyones
+
+    claim (Driver.code_place_for("tools/demo.bcc", home, ":none") == ""
+    ) as with_no_bcc_folder_nothing_is_trusted_by_place
+
+test "a path that Windows resolves into a folder of BCC's own is refused as that folder, however it is written":
+    home = "c:/lab/bcc"
+
+    claim (holds(Driver.code_place_for("tools/../tools/demo.bcc", home, home), "ring 6")
+            also holds(Driver.code_place_for("programs/../tools/demo.bcc", home, home), "ring 6")
+            also holds(Driver.code_place_for("build/../compiler/demo.bcc", home, home), "ring 5")
+    ) as a_path_that_goes_back_a_name_is_read_where_it_ends_up
+
+    claim (holds(Driver.code_place_for("tools./demo.bcc", home, home), "ring 6")
+            also holds(Driver.code_place_for("tools /demo.bcc", home, home), "ring 6")
+            also holds(Driver.code_place_for("compiler.../demo.bcc", home, home), "ring 5")
+    ) as a_name_with_dots_or_spaces_on_its_end_is_the_name_without_them_as_windows_reads_it
+
+    claim (holds(Driver.code_place_for("\\\\?\\C:\\Lab\\BCC\\tools\\demo.bcc", "d:/work", home),
+            "ring 6")
+            also holds(Driver.code_place_for("\\\\.\\c:\\lab\\bcc\\tools\\demo.bcc", "d:/work",
+                    home), "ring 6")
+    ) as the_device_forms_are_the_path_without_them
+
+    claim (holds(Driver.code_place_for("/lab/bcc/tools/demo.bcc", home, home), "ring 6")
+            also holds(Driver.code_place_for("\\lab\\bcc\\tools\\demo.bcc", home, home), "ring 6")
+            also Driver.code_place_for("/lab/bcc/tools/demo.bcc", "d:/work", home) == ""
+    ) as a_rooted_path_is_on_the_drive_it_is_run_on_and_so_is_another_place_from_another_drive
+
+    claim (holds(Driver.code_place_for("C:\\LAB\\Bcc\\Tools\\Demo.bcc", "d:/work", home), "ring 6")
+    ) as the_letters_make_no_difference
+
+    claim (holds(Driver.code_place_for("c:tools/demo.bcc", home, home), "c:name")
+            also holds(Driver.code_place_for("c:demo.bcc", home, home), "c:name")
+    ) as a_path_written_c_name_cannot_be_told_and_is_refused
+
+    claim (Driver.code_place_for("a/./b/../demo.bcc", home, home) == ""
+            also Driver.code_place_for("c:/../demo.bcc", home, home) == ""
+            also Driver.code_place_for("programs/a/../b/demo.bcc", home, home) == ""
+    ) as and_a_path_that_ends_up_in_a_free_place_is_still_free
+
+test "the full path a command is handed is told as Windows will resolve it, as far as text can say":
+    claim (Driver.written_key("tools/../tools/x.bcc", "c:/lab/bcc").key == "c:/lab/bcc/tools/x.bcc"
+    ) as a_name_and_its_return
+
+    claim Driver.written_key("../x.bcc", "C:\\Lab\\BCC").key == "c:/lab/x.bcc" as the_folder_above
+
+    claim (Driver.written_key("a/./b/../c.bcc", "c:/lab/bcc").key == "c:/lab/bcc/a/c.bcc"
+    ) as a_dot_is_nothing
+
+    claim (Driver.written_key("c:/../x.bcc", "c:/lab").key == "c:/x.bcc"
+    ) as the_top_of_a_drive_has_nothing_above_it
+
+    claim (Driver.written_key("tools./x.bcc", "c:/lab/bcc").key == "c:/lab/bcc/tools/x.bcc"
+    ) as a_trailing_dot_is_dropped
+
+    claim (Driver.written_key("/lab/x.bcc", "d:/work").key == "d:/lab/x.bcc"
+    ) as a_rooted_path_takes_the_drive_it_is_run_on
+
+    claim (Driver.written_key("\\\\?\\C:\\Lab\\x.bcc", "d:/work").key == "c:/lab/x.bcc"
+    ) as the_device_prefix_is_taken_off
+
+    drive_relative = Driver.written_key("c:x.bcc", "c:/lab")
+
+    claim (drive_relative.key == ""
+            also drive_relative.error != "") as c_name_is_refused_with_a_reason
+
+    claim Driver.written_key("tools/x.bcc", "c:/lab/bcc").error == "" as and_a_plain_path_has_none
+
+test "the path a command is handed is read in the folder bcc runs in, and the real folder is refused by any spelling of it":
+    call Driver.ring_home() as bcc_home
+    call Runtime.working_folder() as here
+
+    provided here == bcc_home:
+        call Driver.code_place_refusal("tools/never-written.bcc") as in_tools
+        call Driver.code_place_refusal("tools/../tools/never-written.bcc") as climbing_in_tools
+        call Driver.code_place_refusal("programs/never-written.bcc") as in_programs
+        call Driver.code_place_refusal("build/never-written.bcc") as in_build
+
+        claim (holds(in_tools, "ring 6")
+                also holds(climbing_in_tools, "ring 6")
+                also in_programs == ""
+                also in_build == ""
+        ) as the_folder_bcc_runs_in_is_the_bcc_folder_so_its_tools_are_refused_and_its_programs_are_not
+
+test "the record of the runtime is written and read strictly, and each way it can be wrong is said":
+    one = SealTests.digest("a")
+    two = SealTests.digest("b")
+    files = {"console.bcc": one, "library/clock.bcc": two}
+    text = Driver.runtime_text(files)
+    record = Driver.runtime_record(text)
+
+    claim (record.ok
+            also record.files["console.bcc"] == one
+            also record.files["library/clock.bcc"] == two
+            also measure(field_names(record.files)) == 2) as a_record_is_read_back_as_it_was_written
+
+    claim (begins_with(text, "runtime sealed ")
+            also holds(text, "\n" + one + " console.bcc\n" + two + " library/clock.bcc\n")
+    ) as its_rows_are_in_the_order_of_the_paths_under_a_first_line_that_seals_them
+
+    claim (Driver.runtime_rows(files) == [one + " console.bcc", two + " library/clock.bcc"]
+            also Driver.runtime_text({}) == "runtime sealed " + Runtime.sha256_of("\n") + "\n\n"
+    ) as and_a_runtime_with_no_files_is_a_record_with_no_rows
+
+    claim (lacking Driver.runtime_record("").ok
+            also holds(Driver.runtime_record("").why, "the first line is not")
+            also holds(Driver.runtime_record("runtime sealed short\n").why, "the first line is not")
+            also holds(Driver.runtime_record("other sealed " + one + "\n").why,
+                    "the first line is not")
+    ) as a_first_line_that_is_not_runtime_sealed_and_a_digest_is_refused
+
+    claim (holds(Driver.runtime_record("runtime sealed " + one + "\n").why, "do not agree")
+            also holds(Driver.runtime_record(substitute(text, two + " library",
+                    one + " library")).why, "do not agree")
+            also holds(Driver.runtime_record(text + one + " extra.bcc\n").why, "do not agree")
+    ) as a_row_changed_added_or_taken_out_no_longer_agrees_with_the_first_line
+
+    twice_body = one + " a.bcc\n" + one + " a.bcc\n"
+    twice = Driver.runtime_record("runtime sealed " + Runtime.sha256_of(twice_body) + "\n" + twice_body)
+    loose_body = "not a row\n"
+    loose = Driver.runtime_record("runtime sealed " + Runtime.sha256_of(loose_body) + "\n" + loose_body)
+
+    claim (lacking twice.ok
+            also holds(twice.why, "the path a.bcc is in the record twice")
+            also lacking loose.ok
+            also holds(loose.why, "a row is not `DIGEST PATH`: not a row")
+    ) as a_path_named_twice_and_a_row_that_is_not_a_digest_and_a_path_are_refused_with_the_row
+
+    claim (Driver.is_digest(one)
+            also lacking Driver.is_digest(in_capitals(one))
+            also lacking Driver.is_digest(excerpt(one, 0, 63))
+            also lacking Driver.is_digest(one + "a")
+            also lacking Driver.is_digest(fill_front("", 64, "g"))
+    ) as a_digest_is_64_letters_or_digits_up_to_f_in_small_letters
+
+test "a runtime file is held to its record: what is changed, added, or not sealed is refused, and says which":
+    one = SealTests.digest("a")
+    two = SealTests.digest("b")
+
+    record = Driver.runtime_record(Driver.runtime_text({"console.bcc": one,
+            "library/clock.bcc": two}))
+
+    claim (Driver.runtime_refusal(record, ["console.bcc", "library/clock.bcc"], [one, two]) == ""
+            also Driver.runtime_refusal(record, [], []) == ""
+            also Driver.runtime_refusal(record, ["library/clock.bcc"], [two]) == ""
+    ) as the_files_that_were_sealed_are_accepted_whatever_part_of_them_is_read
+
+    changed = Driver.runtime_refusal(record, ["console.bcc"], [two])
+
+    claim (holds(changed, "the runtime file console.bcc is not what was sealed")
+            also holds(changed, "it is " + two)
+            also holds(changed, "the record has " + one)
+    ) as a_file_that_is_not_what_was_sealed_is_refused_with_both_digests
+
+    added = Driver.runtime_refusal(record, ["console.bcc", "new.bcc"], [one, one])
+
+    claim (holds(added, "the runtime file new.bcc is not in the record of the runtime")
+            also holds(added, "added after the runtime was sealed")
+    ) as and_a_file_the_record_does_not_list_is_refused_as_added
+
+test "the runtime read now is the runtime that was sealed, and a changed one is refused":
+    call Runtime.read_file("runtime/console.bcc") as console
+    call Runtime.read_file("runtime/memory.bcc") as memory
+    claim console != -1 also memory != -1 as the_runtime_files_are_there
+    names = ["console.bcc", "memory.bcc"]
+    sources = [Memory.text(console), Memory.text(memory)]
+    call Driver.check_runtime(names, sources) as accepted
+    claim accepted == "" as the_runtime_files_are_the_ones_the_record_names
+    call Driver.check_runtime(names, [Memory.text(console) + " ", Memory.text(memory)]) as altered
+
+    claim (holds(altered, "the runtime file console.bcc is not what was sealed")
+    ) as a_file_with_one_more_character_is_refused
+
+    call Driver.check_runtime(["no-such-file.bcc"], ["x"]) as unlisted
+
+    claim (holds(unlisted, "is not in the record of the runtime")
+    ) as and_one_the_record_does_not_list_is_refused
+
+    call Driver.seal_path() as path
+    claim holds(path, "seed/runtime.seal") as the_record_is_beside_the_seal_of_the_seed
+
+test "a bcc.exe of another release than the folder does not check the folder's runtime record, and says so":
+    claim (Driver.runtime_crossing("1.193.0", "1.193.0") == ""
+            also Driver.runtime_crossing("1.193.0", "") == ""
+    ) as one_release_and_a_folder_that_says_nothing_are_checked_as_always
+
+    said = Driver.runtime_crossing("1.193.0", "1.194.0")
+
+    claim (begins_with(said,
+            "runtime not checked: this bcc.exe is BCC 1.193.0 and the BCC folder is BCC 1.194.0")
+            also holds(said, "bcc reseal seals the runtime of 1.194.0 and says which files changed")
+    ) as another_release_is_not_held_to_the_record_of_the_folder_and_the_ledger_line_says_why
+
+test "a process may be given a ceiling for what it asks of the allocator, and a ceiling that cannot be read is refused":
+    claim (Driver.memory_ceiling("").ok
+            also Driver.memory_ceiling("").bytes == 0
+            also Driver.memory_ceiling("1").bytes == 1048576
+            also Driver.memory_ceiling("512").bytes == 536870912
+            also Driver.memory_ceiling("65536").bytes == 68719476736
+    ) as no_ceiling_and_a_whole_number_of_megabytes_from_1_to_65536_are_read
+
+    claim (lacking Driver.memory_ceiling("0").ok
+            also lacking Driver.memory_ceiling("65537").ok
+            also lacking Driver.memory_ceiling("12x").ok
+            also lacking Driver.memory_ceiling("-5").ok
+            also lacking Driver.memory_ceiling("100000").ok
+            also lacking Driver.memory_ceiling(" 5").ok
+    ) as anything_else_is_not_a_ceiling_and_is_not_read_as_none
+
+    claim (holds(Driver.memory_ceiling("abc").why,
+            "BCC_MEMORY_LIMIT_MB must be a whole number of megabytes from 1 to 65536")
+            also holds(Driver.memory_ceiling("abc").why, "and it is abc")
+    ) as and_it_says_what_it_wanted_and_what_it_got
+
+    call Fixture.compiler() as compiler
+    call Runtime.env("BCC_MEMORY_LIMIT_MB") as before
+    call Runtime.set_env("BCC_MEMORY_LIMIT_MB", "1") as limited
+
+    ended = Runtime.run_command(Runtime.quote_argument(compiler) + " check cli.bcc", "",
+            "build/ceiling.out", "build/ceiling.err")
+
+    call Runtime.set_env("BCC_MEMORY_LIMIT_MB", "abc") as misread
+
+    refused = Runtime.run_command(Runtime.quote_argument(compiler) + " version", "",
+            "build/ceiling-bad.out", "build/ceiling-bad.err")
+
+    call Runtime.set_env("BCC_MEMORY_LIMIT_MB", before) as restored
+    claim ended == 5 as a_compile_given_one_megabyte_ends_with_the_code_of_a_runtime_error
+    call Fixture.read("build/ceiling.err") as said
+    claim holds(said, "ERROR memory limit exceeded") as and_says_why
+
+    claim (refused == 1
+    ) as and_a_ceiling_that_is_not_a_number_ends_the_command_before_it_does_anything
+
+    call Fixture.read("build/ceiling-bad.err") as why
+    claim holds(why, "BCC_MEMORY_LIMIT_MB must be a whole number of megabytes") as and_says_so
+
+test "what a build says of itself is one line of the ledger, with the SHA-256 of the file as it is on the disk":
+    one = SealTests.digest("c")
+    facts = Driver.facts_text("lab/my run.bcc", 3, one, 8, "asks=storage.read reaches=storage.read")
+    claim facts == "modules=3 source_sha=" + one + " ring=8 asks=storage.read reaches=storage.read compiler=" + Version.current() + " source=lab/my_run.bcc" as the_facts_are_the_modules_the_digest_of_the_source_the_ring_what_it_asked_the_release_and_the_source
+
+    claim (Driver.built_text("build/a b.exe", one, 1234,
+            facts) == "sha256=" + one + " size=1234 " + facts + " exe=build/a_b.exe"
+            also Driver.safe_field("") == "none"
+            also Driver.safe_field("a b c") == "a_b_c"
+    ) as the_line_is_the_digest_the_size_the_facts_and_the_file_with_no_space_in_a_name
+
+    claim (begins_with(Driver.budget_text(), "heap_used=")
+            also holds(Driver.budget_text(), " heap_committed=")
+    ) as and_the_budget_line_says_what_the_process_asked_of_the_allocator
+
+    call Driver.digest_of_file("build/never-built-this.exe") as missing
+    claim missing == "" as a_file_that_is_not_there_has_no_digest
+
+test "an executable BCC built is found in the ledger by its SHA-256, and one that was changed or never built is not":
+    call Fixture.build("tests/fixtures/ledger_touch.bcc", "build/built_probe.exe") as built
+    claim built == 0 as the_fixture_builds
+    call Fixture.compiler() as compiler
+
+    recorded = Runtime.run_command(Runtime.quote_argument(compiler) + " built build/built_probe.exe",
+            "",
+            "build/built_probe.out", "build/built_probe.err")
+
+    call Fixture.read("build/built_probe.out") as said
+
+    claim (recorded == 0
+            also begins_with(said, "BUILT build/built_probe.exe sha256 ")
+            also holds(said, "] built sha256=")
+            also holds(said, " exe=build/built_probe.exe")
+    ) as an_executable_the_build_wrote_is_recorded_with_its_digest_and_where_it_is
+
+    call Runtime.read_file("build/built_probe.exe") as found
+    call Runtime.save_text("build/built_probe.exe", Memory.text(found) + "x") as altered
+
+    changed = Runtime.run_command(Runtime.quote_argument(compiler) + " built build/built_probe.exe",
+            "",
+            "build/built_probe.out", "build/built_probe.err")
+
+    call Fixture.read("build/built_probe.out") as after
+
+    claim (changed == 3
+            also begins_with(after, "CHANGED build/built_probe.exe has sha256 ")
+    ) as the_same_file_with_one_more_byte_is_changed_and_the_ledger_says_it_is_not_what_was_built
+
+    unknown = Runtime.run_command(Runtime.quote_argument(compiler) + " built tests/fixtures/ledger_touch.bcc",
+            "",
+            "build/built_probe.out", "build/built_probe.err")
+
+    call Fixture.read("build/built_probe.out") as never
+
+    claim (unknown == 1
+            also begins_with(never, "UNKNOWN tests/fixtures/ledger_touch.bcc sha256 ")
+    ) as and_a_file_BCC_never_built_is_unknown
+
+library SealTests:
+    job digest(letter: Phrase):
+        # a SHA-256 made of one letter, for the records the trials write
+        give fill_front("", 64, letter)

@@ -1,0 +1,163 @@
+## Purpose:
+##     The files of the folder BCC Studio was started in, written in BCC raw
+##     mode: which files are the ones to edit (BCC sources, documents, value
+##     files, and the recorded test files, never generated output or hidden
+##     folders), and the rows of the project list the window shows, with folders
+##     that open and close.
+##     Project.scan finds the files; Project.rows turns a list of paths and the
+##     folders that are open into the rows to show; Project.in_folder and
+##     Project.find_row answer what a click on a row means.
+##
+## Communication / relationships:
+##     tools/studio.bcc calls Project.scan once when it starts (and again when a
+##     file is made or the list is refreshed), keeps the folders that are open,
+##     and calls Project.rows after every click on a folder. The paths are the
+##     ones Studio opens and saves, so they use / and are relative to the folder
+##     Studio started in. Reads folders through Runtime.folder_names and
+##     Runtime.is_folder. tests/studio_project.bcc checks Project.rows and
+##     Project.editable, and scans a small tree it makes under build/.
+##
+## Settings / parameters:
+##     Project.scan(prefix, found, depth) adds to `found` every editable file
+##     below the folder `prefix` ("" for the working folder, otherwise `a/b/`),
+##     looking at most 8 folders deep and stopping at 3000 files; it skips
+##     folders that start with a dot and the folders build and seed.
+##     Project.editable(name) is true for names ending .bcc, .bccdoc, .bccv,
+##     .args, .expected, .exit, .input, or .seal. Project.rows(paths, expanded)
+##     -> a Series of {"label", "path", "kind"} where kind is "folder" (path
+##     ends with /) or "file", in the order of the paths, each indented two
+##     spaces for every folder it is inside; `expanded` is a Card of folder path
+##     to yes. Project.find_row(rows, path) is the position of a path in the
+##     rows, or -1.
+##
+## Edge cases:
+##     A folder with nothing editable in it is not listed. A folder shown closed
+##     hides every file and folder inside it, however deep. Folder rows come
+##     before the first file in them, in the order of the sorted paths, so a
+##     file next to a folder sorts among its own rows. A folder that is a
+##     junction or a symbolic link (Runtime.is_link) is not entered: what is
+##     below it is somewhere else, and may be outside the tree or the tree
+##     itself, which made the walk run for ever. It is not shown in the project
+##     tree.
+##     The folders build and seed, every folder that begins with a dot (.bcc-
+##     updates and the ledger among them), and PROJECT_CONTEXT_EXPORTS are not
+##     entered: they hold what BCC and the export tool write, not the project,
+##     and the last holds a copy of the tree for every export, which sorted
+##     before cli.bcc and filled the 3000 files the list stops at. It is the
+##     name Evidence.generated and the launcher leave out too.
+##
+## Known limitations:
+##     A very large tree is cut at 3000 files, and a file added by another
+##     program appears only when the list is scanned again. Names are compared
+##     as they are (upper case sorts before lower case).
+##
+## Examples:
+##     Project.rows(["a.bcc", "tools/b.bcc"], {"tools/": yes})   ->   a row for a.bcc, one for the folder tools/, and one for tools/b.bcc
+
+raw mode
+
+library Project:
+    job editable(name: Phrase):
+        walk suffix through [".bcc", ".bccdoc", ".bccv", ".args", ".expected", ".exit", ".input",
+                ".seal"]:
+            provided finishes_with(name, suffix):
+                give yes
+
+        give no
+
+    job scan(prefix: Phrase, found: Series, depth: Whole):
+        folder = prefix
+
+        provided folder == "":
+            folder = "."
+
+        walk name through Runtime.folder_names(folder):
+            path = prefix + name
+
+            provided measure(found) < 3000 also Runtime.is_link(path) == 0:
+                provided Runtime.is_folder(path):
+                    provided (depth < 8
+                            also lacking begins_with(name, ".")
+                            also lacking (name among ["build", "seed", "PROJECT_CONTEXT_EXPORTS"])):
+                        call Project.scan(path + "/", found, depth + 1) as inside
+                otherwise provided Project.editable(name):
+                    add path to found
+
+        give found
+
+    job indent(depth: Whole):
+        give fill_front("", depth * 2, " ")
+
+    job matching(paths: Series, text: Phrase):
+        # the files whose path has every word of `text` in it (case does not
+        # matter), as rows of the project list, at most 200, each shown as its
+        # name and then the folder it is in. Words are split at spaces
+        words = []
+
+        walk word through cut_at(clear_edges(text), " "):
+            provided word != "":
+                add in_lowercase(word) to words
+
+        out = []
+
+        walk path through in_order(paths):
+            lowered = in_lowercase(path)
+            every = yes
+
+            walk word through words:
+                provided lacking (word among lowered):
+                    every = no
+
+            provided every also measure(out) < 200:
+                parts = cut_at(path, "/")
+                label = "  " + parts[measure(parts) - 1]
+
+                provided measure(parts) > 1:
+                    label = label + "   (" + stitch(excerpt(parts, 0, measure(parts) - 1),
+                            "/") + ")"
+
+                add {"label": label, "path": path, "kind": "file"} to out
+
+        give out
+
+    job rows(paths: Series, expanded: Card):
+        out = []
+        seen = {}
+
+        walk path through in_order(paths):
+            parts = cut_at(path, "/")
+            shown = yes
+            folder = ""
+            depth = 0
+
+            during depth < measure(parts) - 1:
+                folder = folder + parts[depth] + "/"
+                open = keeps_key(expanded, folder) also expanded[folder] == yes
+
+                provided shown also lacking keeps_key(seen, folder):
+                    seen = card_set(seen, folder, 1)
+                    marker = "[+] "
+
+                    provided open:
+                        marker = "[-] "
+
+                    add {"label": Project.indent(depth) + marker + parts[depth], "path": folder,
+                            "kind": "folder"} to out
+
+                provided lacking open:
+                    shown = no
+
+                depth = depth + 1
+
+            provided shown:
+                add {"label": Project.indent(measure(parts) - 1) + "    " + parts[measure(parts) - 1],
+                        "path": path, "kind": "file"} to out
+
+        give out
+
+    job find_row(rows: Series, path: Phrase):
+        walk position, row through rows:
+            provided row.path == path:
+                give position
+
+        give -1

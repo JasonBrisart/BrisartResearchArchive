@@ -1,0 +1,187 @@
+## Purpose:
+##     Tests, written in BCC, for the problems list of BCC Studio
+##     (tools/studio/problems.bcc): every shape of line the compiler and its
+##     tools print for a place a program was refused, a line with no path, the
+##     runtime's own prefix, a Windows path with a drive letter, the lines that
+##     are not problems, a line number that is not a number, a message that
+##     holds another `: line 5:`, a path with ./ or \, two paths that name one
+##     file, the rows of one file, the label the list shows, and whether a
+##     program uses `needs`. And that a refusal of the warden (`PATH: line N:
+##     ring violation: ...`, `PATH: line N: information leak: ...`) is a problem
+##     at the file and the line it names, so BCC Studio marks the row of the
+##     program in which a ring is crossed.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\studio_problems.bcc
+##     build\studio_problems-tests.exe`; `bcc verify` does that for every
+##     tests\*.bcc file and runs the result from the BCC folder. It calls
+##     Problems jobs only, on text written here in the shapes tools/lint.bcc,
+##     compiler/driver.bcc, and compiler/parser.bcc print.
+##
+## Settings / parameters:
+##     No settings. A problem is {"path", "row", "text", "kind"} with the row
+##     counted from 0.
+##
+## Edge cases:
+##     Two lines with the same place and message are one problem; two with the
+##     same place and different messages are two.
+##
+## Known limitations:
+##     The compiler says the module for the errors of the parser and of the
+##     warden and not for the checker's, so the tests check that a refusal of
+##     the warden is given to the file it names, and that a problem with no path
+##     is given to the file that was being worked on and that a program that
+##     uses `needs` is recognised, which is how the window warns that the row
+##     may belong to a module.
+##
+## Examples:
+##     bcc.exe test tests\studio_problems.bcc build\studio_problems-tests.exe
+
+raw mode
+needs "../tools/studio/problems.bcc"
+
+test "a FAILED row of bcc buildall is a problem in the file it names, and the other rows are not":
+    printed = "BUILDALL . to ./build/all: 4 builds from 5 files\nBUILT   a.bcc  (program, 41472 bytes)  ./build/all/a.exe\nFAILED  tools/b.bcc  (program)  tools/b.bcc: line 7: unknown name x\nFAILED  tests/t.bcc  (test)  C:/work/tests/t.bcc: line 3: unknown name y\nFAILED  c.bcc  (program)  the build ended with exit code 1 and no message\nUNUSED  d.bcc  (no program or test uses it, so nothing compiled it)\nBUILDALL FAILED: 3 of 4 builds did not compile\n"
+    found = Problems.parse(printed, "")
+
+    claim found == [{"path": "tools/b.bcc", "row": 6, "text": "unknown name x", "kind": "error"},
+            {"path": "tests/t.bcc", "row": 2, "text": "unknown name y",
+            "kind": "error"}] as each_failed_file_is_a_problem_at_its_own_path_and_line
+
+    claim (Problems.failed_line("FAILED  c.bcc  (program)  no line here") == absent
+            also Problems.failed_line("FAILED  odd row") == absent
+            also Problems.failed_line("BUILT   a.bcc  (program, 1 bytes)  x.exe") == absent
+    ) as a_row_with_no_line_to_go_to_is_no_problem
+
+    claim Problems.parse("FAILED  x.bcc  (program)  x.bcc: line 2: m\nFAILED  x.bcc  (program)  x.bcc: line 2: m\n",
+            "") == [{"path": "x.bcc", "row": 1, "text": "m",
+            "kind": "error"}] as and_the_same_failure_is_listed_once
+
+test "the compiler's lines are problems":
+    found = Problems.parse("build/a.bcc: line 2: unknown name x\n", "other.bcc")
+
+    claim (measure(found) == 1
+            also found[0].path == "build/a.bcc"
+            also found[0].row == 1
+            also found[0].text == "unknown name x"
+            also found[0].kind == "error") as a_path_a_line_and_a_message
+
+    bare = Problems.parse("line 7: expect ends with otherwise NAME\n", "tools/x.bcc")
+
+    claim (bare[0].path == "tools/x.bcc"
+            also bare[0].row == 6) as a_line_with_no_path_belongs_to_the_file_being_worked_on
+
+    runtime = Problems.parse("runtime: line 12: bad\n", "a.bcc")
+
+    claim (runtime[0].path == "runtime"
+            also runtime[0].row == 11) as the_runtimes_own_sources_are_named_runtime
+
+    drive = Problems.parse("C:\\work\\a.bcc: line 3: bad thing\r\n", "x")
+
+    claim (drive[0].path == "C:/work/a.bcc"
+            also drive[0].row == 2
+            also drive[0].text == "bad thing") as a_drive_letter_is_not_the_end_of_the_path
+
+    claim (Problems.parse("./a.bcc: line 1: m\n", "a")[0].path == "a.bcc"
+    ) as a_leading_dot_slash_is_dropped
+
+    twice = Problems.parse("a.bcc: line 4: see b.bcc: line 9: x\n", "a")
+
+    claim (measure(twice) == 1
+            also twice[0].row == 3
+            also twice[0].text == "see b.bcc: line 9: x") as the_first_line_marker_ends_the_path
+
+test "a refusal of the warden is a problem at the file and the line it is in, so the editor marks the row":
+    said = "tools/x.bcc: line 12: ring violation: Program.start (ring 9, untrusted code) reaches storage.read, which is the storage sector (read, write, and remove files): it is for code at ring 8 or lower; see `bcc rings`, or let the host build the program at ring 8 with BCC_RING=8\n"
+    found = Problems.parse(said, "tools/other.bcc")
+
+    claim (measure(found) == 1
+            also found[0].path == "tools/x.bcc"
+            also found[0].row == 11
+            also begins_with(found[0].text,
+                    "ring violation: Program.start (ring 9, untrusted code) reaches storage.read")
+            also found[0].kind == "error"
+    ) as the_module_the_warden_names_and_the_line_it_gives_are_the_row_that_is_marked_and_not_the_file_being_worked_on
+
+    leak = Problems.parse("tools/y.bcc: line 5: information leak: Program.start (ring 8, approved programs) knows storage (ring 8 and inward), directly or through what it calls, and calls Helper.twice (ring 9, untrusted code), which may not know it; place the job at a ring that may know it (`bcc rings between 8 9` says what each may know)\n",
+            "tools/other.bcc")
+
+    claim (measure(leak) == 1
+            also leak[0].path == "tools/y.bcc"
+            also leak[0].row == 4) as and_so_is_a_refusal_for_what_a_call_would_carry
+
+test "the lint tool's lines are advice":
+    advice = Problems.parse("tools/a.bcc:14: L001 total is assigned and never read\nLINT 1 issue(s)\n",
+            "x")
+
+    claim (measure(advice) == 1
+            also advice[0].path == "tools/a.bcc"
+            also advice[0].row == 13
+            also advice[0].kind == "advice") as a_path_a_line_a_code_and_a_message
+
+    claim (advice[0].text == "L001 total is assigned and never read"
+    ) as the_code_is_part_of_the_message
+
+    drive = Problems.parse("C:\\w\\a.bcc:9: L003 f is never called\n", "x")
+
+    claim (drive[0].path == "C:/w/a.bcc"
+            also drive[0].row == 8) as the_colon_of_a_drive_letter_is_skipped
+
+test "what is not a problem is left out":
+    claim (Problems.parse("OK build/a.bcc\n[exit 0]\nhello\nRESULT 7\n", "a") == []
+    ) as verdicts_exit_lines_and_output_are_not_problems
+
+    claim (Problems.parse("a.bcc: line 0: x\na.bcc: line x: y\na.bcc: line 3 y\n", "a") == []
+    ) as a_line_number_must_be_a_number_above_zero_followed_by_a_colon
+
+    claim Problems.parse("", "a") == [] as nothing_printed_is_no_problem
+
+    claim measure(Problems.parse("a.bcc: line 2: m\na.bcc: line 2: m\na.bcc: line 3: m\na.bcc: line 3: n\n",
+            "a")) == 3 as the_same_place_and_message_is_listed_once
+
+test "files, rows, and labels":
+    found = Problems.parse("a.bcc: line 2: m\nA.BCC: line 5: n\nb.bcc: line 1: o\n", "a")
+
+    claim (Problems.rows_for(found, "a.bcc") == [1, 4]
+    ) as the_rows_of_one_file_ignoring_the_case_of_its_name
+
+    claim (Problems.same_file("Tools\\A.bcc", "tools/a.bcc")
+    ) as slashes_and_case_do_not_make_two_files
+
+    claim lacking Problems.same_file("a.bcc", "b.bcc") as two_names_are_two_files
+    claim Problems.label(found[0]) == "a.bcc:2  m" as the_list_names_the_place_counting_from_one
+
+    claim (Problems.names_modules("raw mode\nneeds \"x.bcc\"\n")
+            also lacking Problems.names_modules("job start():\n    give 1\n")
+    ) as a_program_that_needs_modules_is_recognised
+
+test "a problem is explained in plain words, with BCC's own way of writing it":
+    told = Problems.explain("unknown statement: frobnicate x")
+    claim told != absent as an_unknown_statement_is_explained
+    claim holds(told.try, "NAME = VALUE") as and_the_way_to_write_it_is_BCC_s_own
+
+    claim (holds(Problems.explain("unknown name total").why, "total is used here")
+            also holds(Problems.explain("unknown name total").try, "total = ...")
+    ) as an_unknown_name_is_named_in_the_advice
+
+    claim (Problems.explain("unexpected indentation") != absent
+            also Problems.explain("expected an indented block") != absent
+            also Problems.explain("expected )") != absent
+            also Problems.explain("Files.exists has effects (storage.read); use `call Files.exists(...) as NAME` so the effect stays visible") != absent
+    ) as indentation_blocks_brackets_and_effects_are_explained
+
+    claim (Problems.explain("add statements are written add VALUE to NAME") == absent
+    ) as a_message_that_already_says_how_is_left_as_it_is
+
+    found = Problems.parse("a.bcc: line 3: add statements are written add VALUE to NAME\na.bcc: line 5: unknown name x\n",
+            "a.bcc")
+
+    rows = Problems.advice_rows(found)
+
+    claim (measure(rows) == 3
+            also rows[0] == "  First     a.bcc:5  unknown name x"
+            also begins_with(rows[1], "  Why       x is used here")
+            also begins_with(rows[2], "  Try       Give it a value first")
+    ) as the_first_problem_with_words_is_the_one_explained
+
+    claim Problems.advice_rows([]) == [] as no_problems_no_advice

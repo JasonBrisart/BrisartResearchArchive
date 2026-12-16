@@ -1,0 +1,265 @@
+## Purpose:
+##     Helpers the toolkit's tests share, written in BCC: a standard window with
+##     the controls most tests need, the events the toolkit has for a window as
+##     readable Phrases, and the colour of one pixel of a drawn frame. Each GUI
+##     test file builds its widgets the same way and reads the same things back,
+##     so that is written once, here. Bars is the same for menus: a window with
+##     a menu bar of three menus (File, Edit, and Plain, which has no entries),
+##     a click, the events of the window as text, and where an entry of an open
+##     menu is. Fields is the same for text fields (a text field, a password
+##     field, and a text area: the keys, the selection, the clipboard, the
+##     events as Cards or names, and the x of a character). Strips is the same
+##     for a strip of tabs (any number, with or without a close button, the last
+##     one chosen).
+##
+## Communication / relationships:
+##     Used through `needs "support/gui.bcc"` by tests/gui_layout.bcc,
+##     tests/gui_input.bcc, and tests/gui_paint.bcc. It is a module for those
+##     tests, not a test: it has no test blocks, and `bcc verify` builds only
+##     the files directly in tests/. It is a raw-mode module because Scene.pixel
+##     reads memory (Memory.read32); the first source of a build decides the
+##     mode of everything merged with it (Pipeline.front), so a test that
+##     imports it is a raw-mode file too.
+##     It calls the toolkit (runtime/library/gui/model.bcc) and nothing else.
+##
+## Settings / parameters:
+##     Scene.form() -> Phrase: resets the toolkit, then builds a headless window
+##     "main" (480 by 400) holding a column "root" with an input "name" (value
+##     "Ada"), a check box "agree", two radio buttons "red" and "blue" (red
+##     chosen), a drop-down "role", a list "pets" (cat, dog, fish, owl, three
+##     rows), a slider "level" (0 to 100, at 50), a text area "notes" (two
+##     lines), and a button "ok"; it returns the window's id.
+##     Scene.drain(window) -> Series of Phrase: runs the window until it is idle
+##     and returns every event as "type:widget" (an event with no widget, a
+##     timer or a dialog, shows its value instead). Scene.pixel(ctx, x, y) ->
+##     Whole: the colour word at x, y of the picture GUI.frame returned
+##     (0xRRGGBB).
+##
+## Edge cases:
+##     form() starts by resetting the toolkit, so a test that calls it begins
+##     from nothing. pixel does not check that x and y are inside the picture: a
+##     point outside reads whatever memory follows. drain returns an empty
+##     Series when the window has no events.
+##
+## Known limitations:
+##     The form has no tabs, menus, table, or tree; the tests that need those
+##     build their own.
+##     Headless only: it never opens a window.
+##
+## Examples:
+##     call Scene.form() as window
+##     call Scene.drain(window) as seen          -> for example ["click:ok"]
+##     call GUI.frame(window) as picture
+##     Scene.pixel(picture, x, y)               -> 15790320 for a pixel of the page colour (0xF0F0F0)
+
+raw mode
+
+library Scene:
+    job drain(window: Phrase):
+        # every event the toolkit has for the window, as "type:widget" Phrases
+        # (an event with no widget, a timer or a dialog, shows its value
+        # instead)
+        seen = []
+        call GUI.run(window) as event
+
+        during event.type != "idle":
+            who = event.widget
+
+            provided who == absent:
+                who = event.value
+
+            add event.type + ":" + to_phrase(who) to seen
+            call GUI.run(window) as event
+
+        give seen
+
+    job pixel(ctx: Whole, x: Whole, y: Whole):
+        give Memory.read32(Memory.read(ctx) + (y * Memory.read(ctx + 8) + x) * 4)
+
+    job form():
+        # a window with the controls most tests need; returns the window id
+        call GUI.reset() as ignored
+
+        call GUI.window({"id": "main", "title": "Form", "width": 480, "height": 400,
+                "headless": yes}) as window
+
+        call GUI.column(window, {"id": "root"}) as root
+        call GUI.input(root, {"id": "name", "label": "Name", "value": "Ada"}) as name
+        call GUI.checkbox(root, {"id": "agree", "text": "I agree", "value": no}) as agree
+        call GUI.radio(root, {"id": "red", "text": "Red", "option": "red", "value": "red"}) as red
+
+        call GUI.radio(root,
+                {"id": "blue", "text": "Blue", "option": "blue", "value": "red"}) as blue
+
+        call GUI.select(root, {"id": "role", "label": "Role",
+                "items": ["Researcher", "Administrator", "Guest"], "value": "Researcher"}) as role
+
+        call GUI.listbox(root, {"id": "pets", "accessible_name": "Pets",
+                "items": ["cat", "dog", "fish", "owl"], "rows": 3}) as pets
+
+        call GUI.slider(root, {"id": "level", "accessible_name": "Level", "minimum": 0,
+                "maximum": 100, "value": 50}) as level
+
+        call GUI.textarea(root,
+                {"id": "notes", "label": "Notes", "value": "one\ntwo", "rows": 3}) as notes
+
+        call GUI.button(root, {"id": "ok", "text": "OK"}) as ok
+        give window
+
+library Bars:
+    job window():
+        # a window with a menu bar of three menus (File with a rule, a disabled
+        # entry, and a ticked one; Edit; and Plain, which has no entries) and a
+        # label under it, drawn once, and the window's id
+        call GUI.reset() as clean
+        call GUI.window({"id": "main", "width": 600, "height": 300, "headless": yes}) as window
+        call GUI.menu(window, {"id": "bar"}) as bar
+
+        call GUI.menu_item(bar, {"id": "m_file", "text": "File",
+                "entries": [{"id": "new", "text": "New", "shortcut": "Ctrl+N"},
+                {"id": "open", "text": "Open"}, {"separator": yes},
+                {"id": "save", "text": "Save", "shortcut": "Ctrl+S", "enabled": no},
+                {"id": "dark", "text": "Dark theme", "checked": yes}]}) as file
+
+        call GUI.menu_item(bar, {"id": "m_edit", "text": "Edit",
+                "entries": [{"id": "undo", "text": "Undo"},
+                {"id": "redo", "text": "Redo"}]}) as edit
+
+        call GUI.menu_item(bar, {"id": "m_plain", "text": "Plain"}) as plain
+        call GUI.label(window, {"id": "body", "text": "body"}) as body
+        call GUI.frame(window) as drawn
+        give window
+
+    job click(window: Phrase, x: Whole, y: Whole):
+        call GUI.feed(window, {"type": "mouse_move", "x": x, "y": y, "held": no}) as moved
+        call GUI.feed(window, {"type": "mouse_down", "x": x, "y": y, "button": 1}) as down
+        call GUI.feed(window, {"type": "mouse_up", "x": x, "y": y, "button": 1}) as up
+        give 0
+
+    job seen():
+        # the events the window has, as "type:widget:value", skipping focus and
+        # blur
+        found = []
+        call GUI.pop() as event
+
+        during event != absent:
+            provided event.type != "focus" also event.type != "blur":
+                add event.type + ":" + to_phrase(event.widget) + ":" + to_phrase(event.value) to found
+
+            call GUI.pop() as event
+
+        give found
+
+    job entry_top(ident: Phrase, index: Whole):
+        # the y of the top of entry `index` of the open menu of `ident`
+        box = GUIPaint.menu_geometry(GUI.state(), ident)
+        top = box[1] + 2
+        position = 0
+        props = GUI.record_of(GUI.widget(ident).props)
+
+        walk entry through props.entries:
+            provided position == index:
+                give top
+
+            top = top + GUIPaint.menu_entry_height(entry, GUI.state().scale)
+            position = position + 1
+
+        give top
+
+library Fields:
+    job window():
+        # a window with a text field (Find, "hello world foo"), a password field
+        # (Key, "secret"), and a text area (Notes, three rows), drawn once, and
+        # the window's id
+        call GUI.reset() as clean
+        call GUI.window({"id": "main", "width": 600, "height": 300, "headless": yes}) as window
+        call GUI.column(window, {"id": "col", "expand": yes}) as col
+
+        call GUI.input(col, {"id": "f", "label": "Find", "value": "hello world foo",
+                "accessible_name": "Find"}) as find_field
+
+        call GUI.password(col, {"id": "p", "label": "Key", "value": "secret",
+                "accessible_name": "Key"}) as key_field
+
+        call GUI.textarea(col, {"id": "t", "label": "Notes", "value": "one two\nthree four\nfive",
+                "rows": 4, "accessible_name": "Notes"}) as notes
+
+        call GUI.frame(window) as drawn
+        give window
+
+    job press(window: Phrase, name: Phrase, ctrl: Truth, shift: Truth):
+        call GUI.key(window, name, ctrl, shift) as pressed
+        give 0
+
+    job range(ident: Phrase):
+        # [first, last] of the selection of a field (the same number twice when
+        # nothing is selected)
+        props = GUI.record_of(GUI.widget(ident).props)
+        length = measure(GUILayout.words(props, "value"))
+        give [GUILayout.select_low(props, length), GUILayout.select_high(props, length)]
+
+    job value(ident: Phrase):
+        give GUILayout.words(GUI.record_of(GUI.widget(ident).props), "value")
+
+    job clipboard():
+        call GUI.clipboard_get() as held
+        give GUI.text_of(held)
+
+    job heard():
+        # every event the window has, as Cards, except focus and blur
+        found = []
+        call GUI.pop() as event
+
+        during event != absent:
+            provided event.type != "focus" also event.type != "blur":
+                add event to found
+
+            call GUI.pop() as event
+
+        give found
+
+    job names(events: Series):
+        # the events as "type:widget", in order
+        found = []
+
+        walk event through events:
+            add event.type + ":" + to_phrase(event.widget) to found
+
+        give found
+
+    job x_of(ident: Phrase, character: Whole):
+        # the x at the middle of character `character` of a field's text: the
+        # field's left, its caption, 6 pixels of padding, and 12 pixels (at the
+        # default size) for each character before it
+        rect = GUI.rect_of(ident)
+        give rect[0] + GUILayout.caption_width(GUI.state(), ident, 12) + 6 + 12 * character + 3
+
+    job mouse(window: Phrase, x: Whole, y: Whole, kind: Phrase, clicks: Whole, shift: Truth):
+        call GUI.feed(window, {"type": kind, "x": x, "y": y, "button": 1, "clicks": clicks,
+                "shift": shift, "held": kind == "mouse_move"}) as fed
+
+        give 0
+
+library Strips:
+    job window(count: Whole, closable: Truth, names: Series):
+        # a window with a strip of `count` tabs (named from `names`, or "tab
+        # N"), the last one chosen, and the strip's id is "strip"; drawn once
+        call GUI.reset() as clean
+
+        call GUI.window({"id": "main", "width": 600, "height": 300, "headless": yes,
+                "padding": 0}) as window
+
+        call GUI.column(window, {"id": "col", "expand": yes, "padding": 0}) as col
+        call GUI.tabs(col, {"id": "strip", "height": 5 * 4 + 13, "closable": closable}) as strip
+
+        walk number through counting(0, count):
+            label = "tab " + to_phrase(number)
+
+            provided number < measure(names):
+                label = names[number]
+
+            call GUI.tab(strip, {"id": "t" + to_phrase(number), "text": label}) as made
+
+        call GUI.set("strip", "selection", count - 1) as chosen
+        call GUI.frame(window) as drawn
+        give window

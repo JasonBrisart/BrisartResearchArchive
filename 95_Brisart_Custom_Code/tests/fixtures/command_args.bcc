@@ -1,0 +1,36 @@
+## Purpose:
+##     A one-purpose program for tests/command.bcc: it prints every command-line
+##     argument it was given, each on its own line between square brackets, so
+##     the test can see exactly where Command.arguments cut the command line and
+##     what it kept.
+##
+## Communication / relationships:
+##     Built by tests/command.bcc with `bcc build` and started with a command
+##     line chosen to exercise the splitting rules (spaces, double quotes, an
+##     empty argument, a backslash before a quote, backslashes that are not
+##     before a quote). Its standard output is read back from a file by the
+##     test. It needs the Command library, which is loaded because the program
+##     calls it.
+##
+## Settings / parameters:
+##     None of its own: the arguments it prints are the ones it is started with.
+##
+## Edge cases:
+##     An empty argument prints as [] and is still a line. The program name is
+##     not an argument and is not printed.
+##
+## Known limitations:
+##     Prints each argument as Phrase, so an argument that contains a line break
+##     would spread over several lines; the test does not use one.
+##
+## Examples:
+##     bcc.exe build tests\fixtures\command_args.bcc build\command_args.exe
+##     build\command_args.exe one "two words"     prints [one] and [two words]
+
+job start():
+    call Command.arguments() as arguments
+
+    walk argument through arguments:
+        show "[" + argument + "]"
+
+    give success

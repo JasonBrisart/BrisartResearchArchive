@@ -1,0 +1,339 @@
+## Purpose:
+##     The running part of BCC's graphical toolkit, written in BCC: GUI.run, the
+##     loop that lets the user act and hands the program one event at a time,
+##     and the jobs that make a picture of the window and drive it without a
+##     person (simulated clicks and typing, scripted input, saving a frame as a
+##     picture). It joins the model (model.bcc), layout, painting, input, and
+##     host into one frame cycle:
+##     collect input, update widgets, lay out, draw, show.
+##
+## Communication / relationships:
+##     Adds jobs to the GUI library (model.bcc): run, frame, frame_hash,
+##     save_frame, rect_of, feed, press, type, key, and the internal
+##     window_size, ensure_layout, step_window, window_closed, and script_step.
+##     A windowed run waits in GUI.run, polling GUIHost.pump about every 15
+##     milliseconds; a headless run takes its input from the file named by
+##     BCC_GUI_SCRIPT (value text of a Series of Cards) and a virtual clock that
+##     only scripted "wait" entries advance, so the same script always gives the
+##     same events and the same pictures.
+##
+## Settings / parameters:
+##     Script entries ({"type": ...}): press (widget) clicks a widget by moving
+##     the pointer to its centre; type (text) types characters;
+##     key (name, ctrl, shift) presses a key; mouse_down, mouse_up, mouse_move,
+##     wheel, char, resize give raw events; wait (milliseconds) advances the
+##     virtual clock; dialog (value) queues the answer to the next dialog; frame
+##     (path) saves the picture so far as a BCC picture file. An entry whose
+##     type is an event name (click, change, submit, select, open, close, focus,
+##     blur, key, timer) and which names a "widget" produces that event
+##     directly. GUI.run(window) returns the first pending event, or {"type":
+##     "idle"} when a headless run is out of input.
+##
+## Edge cases:
+##     After the window is closed GUI.run keeps returning a "close" event rather
+##     than waiting. An unknown script entry type is the failure GUIBadArgument,
+##     never ignored. A window is as big as its spec's width and height, or as
+##     its content wants when it has none, and never smaller than 320 by 200: a
+##     smaller size that is asked for is drawn at 320 by 200.
+##
+## Known limitations:
+##     The allocator never frees, so everything a windowed run does allocates a
+##     little for good.
+##     Measured: about 250 bytes for a mouse move (over the same widget; nothing
+##     is laid out again for a hover, a focus change, a caret, or a selection),
+##     about 1.3 KB for a key press, and 11 to 42 KB for a frame, which is drawn
+##     only when something visible changed. An idle window sleeps in the
+##     operating system and costs almost nothing; an hour of continuous
+##     interaction costs tens to a few hundred megabytes. A program that must
+##     stay open for days of use should restart. (A garbage collector is the
+##     real fix and does not exist yet.) One window is shown at a time.
+##
+## Examples:
+##     call GUI.run(main) as event
+##     call GUI.save_frame(main, "build/main.bccpic") as saved
+
+raw mode
+
+library GUI:
+    job window_size(state: Card, window: Phrase):
+        props = GUI.record_of(GUI.widget(window).props)
+        natural = GUILayout.measure(state, window, 3 * state.scale, 5 * state.scale)
+        width = GUILayout.number(props, "width", natural[0])
+        height = GUILayout.number(props, "height", natural[1])
+
+        provided width < 320:
+            width = 320
+
+        provided height < 200:
+            height = 200
+
+        give [width, height]
+
+    job ensure_layout(state: Card, window: Phrase):
+        provided state.relayout alternatively measure(state.rects) == 0:
+            size = GUI.window_size(state, window)
+            call GUILayout.compute(state, window, size[0], size[1]) as laid
+
+        give 0
+
+    job rect_of(ident: Mixed):
+        state = GUI.state()
+        call GUI.widget(ident) as checked
+        call GUI.ensure_layout(state, GUIInput.window_of(ident)) as laid
+        rects = GUI.record_of(state.rects)
+
+        provided keeps_key(rects, ident):
+            give rects[ident]
+
+        give absent
+
+    job frame(window: Mixed):
+        call GUI.widget(window) as checked
+        state = GUI.state()
+        call GUIHost.attach(state, window) as attached
+        call GUI.ensure_layout(state, window) as laid
+        call GUIPaint.render(state, window) as ctx
+        call Runtime.record_assign(state, "dirty", no) as clean
+        give ctx
+
+    job frame_hash(window: Mixed):
+        call GUI.frame(window) as ctx
+        give GUIDraw.checksum(ctx)
+
+    job save_frame(window: Mixed, path: Mixed):
+        call GUI.frame(window) as ctx
+        give GUIDraw.save_picture(ctx, path)
+
+    job feed(window: Mixed, event: Mixed):
+        call GUI.widget(window) as checked
+        state = GUI.state()
+        call GUIHost.attach(state, window) as attached
+        call GUI.ensure_layout(state, window) as laid
+        call GUIInput.handle(state, window, event) as handled
+        give 0
+
+    job press(ident: Mixed):
+        call GUI.widget(ident) as checked
+        window = GUIInput.window_of(ident)
+        call GUI.rect_of(ident) as rect
+
+        provided rect == absent:
+            fail GUIBadArgument
+
+        x = rect[0] + quotient(rect[2], 2)
+        y = rect[1] + quotient(rect[3], 2)
+        call GUI.feed(window, {"type": "mouse_move", "x": x, "y": y}) as moved
+        call GUI.feed(window, {"type": "mouse_down", "x": x, "y": y, "button": 1}) as down
+        call GUI.feed(window, {"type": "mouse_up", "x": x, "y": y, "button": 1}) as up
+        give ident
+
+    job type(window: Mixed, value: Mixed):
+        walk character through GUI.text_of(value):
+            call GUI.feed(window, {"type": "char", "text": character}) as typed
+
+        give 0
+
+    job key(window: Mixed, name: Mixed, ctrl: Mixed, shift: Mixed):
+        call GUI.feed(window, {"type": "key", "name": name, "ctrl": ctrl == yes,
+                "shift": shift == yes}) as pressed
+
+        give 0
+
+    job load_script(state: Card):
+        provided state.loaded:
+            give 0
+
+        call Runtime.record_assign(state, "loaded", yes) as marked
+        path = Runtime.env("BCC_GUI_SCRIPT")
+
+        provided path == "":
+            give 0
+
+        found = Runtime.read_file(path)
+
+        provided found == -1:
+            fail GUIBadArgument
+
+        script_entries = from_value_text(Memory.text(found))
+
+        provided kind_of(script_entries) != "Series":
+            fail GUIBadArgument
+
+        call Runtime.record_assign(state, "script", script_entries) as stored
+        give 0
+
+    job script_step(state: Card, window: Phrase, entry: Mixed):
+        provided kind_of(entry) != "Card" alternatively lacking keeps_key(entry, "type"):
+            fail GUIBadArgument
+
+        kind = entry.type
+
+        provided kind == "wait":
+            call Runtime.record_assign(state, "clock",
+                    state.clock + GUILayout.number(entry, "milliseconds", 0)) as advanced
+        otherwise provided kind == "press":
+            call GUI.press(entry.widget) as pressed
+        otherwise provided kind == "type":
+            call GUI.type(window, GUILayout.words(entry, "text")) as typed
+        otherwise provided kind == "dialog":
+            call Runtime.record_assign(state, "dialogs", state.dialogs + [entry.value]) as queued
+        otherwise provided kind == "frame":
+            call GUI.save_frame(window, entry.path) as saved
+        otherwise provided kind == "resize":
+            call GUIInput.resize(state, window, entry.width, entry.height) as resized
+        otherwise provided (kind among ["mouse_down", "mouse_up", "mouse_move", "wheel", "char"]
+                alternatively (kind == "key" also keeps_key(entry, "name"))):
+            call GUI.feed(window, entry) as fed
+        otherwise provided (kind among ["click", "change", "submit", "select", "open", "close",
+                "focus", "blur", "key", "timer", "cancel", "menu"]
+                also keeps_key(entry, "widget")):
+            value = absent
+
+            provided keeps_key(entry, "value"):
+                value = entry.value
+
+            call GUI.emit(entry.widget, kind, value) as emitted
+        otherwise:
+            fail GUIBadArgument
+
+        give 0
+
+    job popup_menu(ident: Mixed, x: Whole, y: Whole):
+        # opens the menu of a menu_item (one with `entries`) with its top left
+        # at x, y of the window, as a context menu is: the program answers the
+        # event `context` with it. The menu is moved to stay inside the window,
+        # and is like a menu of the bar in every other way
+        call GUI.widget(ident) as checked
+
+        provided lacking GUIInput.has_entries(ident):
+            fail GUIBadArgument
+
+        state = GUI.state()
+        call GUIInput.open_menu(state, ident) as opened
+        call Runtime.record_assign(state, "menu_at", [x, y]) as placed
+        give ident
+
+    job open_menu(ident: Mixed):
+        # opens the menu of a menu_item where its item hangs (as pressing it
+        # does), for a key that opens the menu bar
+        call GUI.widget(ident) as checked
+
+        provided lacking GUIInput.has_entries(ident):
+            fail GUIBadArgument
+
+        call GUIInput.open_menu(GUI.state(), ident) as opened
+        give ident
+
+    job prepare():
+        # a program that wants to be sharp on a display with scaling calls this
+        # first, before it makes its window: it is told the DPI of the display
+        # (96 is no scaling, 144 is 150 percent, 192 is 200 percent) and Windows
+        # stops stretching the window's picture, so the program must make its
+        # own window and text as large as the display needs (GUI.dpi, and
+        # GUI.scale). It gives the DPI. A program that does not call it is
+        # stretched by Windows, as before. A headless run does nothing to
+        # Windows and says BCC_GUI_DPI, or 96
+        give GUIHost.aware(GUI.state())
+
+    job dpi():
+        # the DPI the program last knew of: 96 before GUI.prepare, then the
+        # display's, and the window's own once it is open on a monitor of
+        # another (a `dpi` event says so)
+        give GUI.state().dpi
+
+    job screen():
+        # the size of the screen in pixels, [width, height], or [0, 0] when it
+        # is not known (a headless run)
+        give GUIHost.screen(GUI.state())
+
+    job title(text: Phrase):
+        # the text in the window's title bar and on its taskbar button, as a
+        # program says what it has open. It may change at any time; in a
+        # headless run it is kept and shown nowhere
+        provided text == "":
+            fail GUIBadArgument
+
+        call GUI.set_field("title", text) as kept
+        call GUIHost.retitle(GUI.state(), text) as shown
+        give text
+
+    job maximize():
+        # the window takes the whole screen (a program that has made its text
+        # larger calls this, so that there is room for it); with no window, in a
+        # headless run, it does nothing
+        call GUIHost.maximize(GUI.state()) as done
+        give 0
+
+    job window_closed(state: Card):
+        host = GUI.record_of(state.host)
+
+        give state.mode == "windows" also keeps_key(host,
+                "closed_reported") also host.closed_reported
+
+    job step_window(state: Card, window: Phrase):
+        # one pass of a windowed run: collect input, apply it, and show the
+        # frame when something changed
+        host = GUI.record_of(state.host)
+        size = GUIHost.client_size(state)
+
+        provided size[0] > 0 also size[1] > 0:
+            call GUIInput.resize(state, window, size[0], size[1]) as resized
+
+        call GUIHost.pump(state, window) as inputs
+
+        walk event through inputs:
+            provided event.type == "close":
+                call GUI.emit(window, "close", absent) as closing
+            otherwise provided event.type == "dpi":
+                call Runtime.record_assign(state, "dpi", event.value) as rescaled
+                call GUI.touch() as laid_out_again
+
+                call GUI.push({"type": "dpi", "widget": window, "value": event.value,
+                        "operation": absent}) as told
+            otherwise:
+                call GUI.ensure_layout(state, window) as laid
+                call GUIInput.handle(state, window, event) as handled
+
+        provided state.dirty also size[0] > 0 also size[1] > 0:
+            call GUI.frame(window) as ctx
+            call GUIHost.present(state, ctx) as shown
+
+        give 0
+
+    job run(ident: Mixed):
+        call GUI.widget(ident) as checked
+        window = GUIInput.window_of(ident)
+        state = GUI.state()
+        call GUIHost.attach(state, window) as attached
+        call GUI.load_script(state) as loaded
+
+        during yes:
+            call GUI.pop() as found
+
+            provided found != absent:
+                give found
+
+            call GUI.fire_timers() as fired
+
+            provided measure(state.events) == 0:
+                provided state.mode == "headless":
+                    provided measure(state.script) == 0:
+                        give GUI.idle()
+
+                    entry = state.script[0]
+
+                    call Runtime.record_assign(state, "script",
+                            excerpt(state.script, 1, measure(state.script))) as consumed
+
+                    call GUI.script_step(state, window, entry) as stepped
+                otherwise:
+                    call GUI.step_window(state, window) as stepped
+
+                    provided measure(state.events) == 0:
+                        provided GUI.window_closed(state):
+                            give {"type": "close", "widget": window, "value": absent,
+                                    "operation": absent}
+
+                        call GUIHost.idle_wait(state) as slept
+
+        give GUI.idle()

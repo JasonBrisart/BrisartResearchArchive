@@ -1,0 +1,37 @@
+## Purpose:
+##     The one source of the BCC release version, and the one version BCC runs
+##     as: a bcc.exe works only with the BCC folder whose version.bcc names the
+##     version it was compiled with, and reads nothing of another.
+##
+## Communication / relationships:
+##     Compiled into bcc.exe (bcc version, bcc help, bcc reference, bcc
+##     evidence) and read by tests/structure.bcc, which requires the README
+##     title and the newest changelog entry to name it, and by
+##     tools/evidence.bcc (evidence of another version is refused),
+##     tools/package.bcc (a package of another version is refused), and
+##     compiler/driver.bcc, which compares it with the version.bcc of the folder
+##     bcc.exe compiles with (Driver.locked) and names the ledger folder with it
+##     (Driver.ledger_folder). The hash of seed/bcc.exe is not here: a file
+##     cannot contain the hash of the program it is compiled into, so it is
+##     recorded beside the binary in seed/bcc.exe.seal (`bcc.exe sealed DIGEST`,
+##     written by `bcc seal` and `bcc reseal`), which tests/structure.bcc and
+##     `bcc evidence verify` compare with the binary.
+##
+## Settings / parameters:
+##     Version.current() returns a semantic version Phrase.
+##
+## Edge cases:
+##     Changing the version changes bcc.exe (the text is compiled in), so a
+##     release changes the version first, then rebuilds the seed and records its
+##     hash, both of which `bcc reseal` does.
+##
+## Known limitations:
+##     The version is in bcc.exe and in what it writes, not in the programs it
+##     builds: a program a person writes is not locked to the BCC that built it.
+##
+## Examples:
+##     Version.current()  -> "1.213.0"
+
+library Version:
+    job current():
+        give "1.213.0"

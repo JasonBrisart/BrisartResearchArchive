@@ -1,0 +1,5 @@
+child exit 5
+boom.txt left behind: no
+kept.txt kept: yes
+kept.txt holds: before
+RESULT success

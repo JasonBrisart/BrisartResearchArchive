@@ -1,0 +1,411 @@
+## Purpose:
+##     Tests, written in BCC, for BCC's encryption (runtime/crypto.bcc,
+##     runtime/library/encryption.bcc): hexadecimal text, HMAC-SHA-256,
+##     PBKDF2-HMAC-SHA-256, ChaCha20-Poly1305 (the RFC 8439 vectors and 24
+##     randomized cases whose sizes straddle the 16- and 64-byte block
+##     boundaries), the password-based encrypt and decrypt, and every way a
+##     ciphertext can be damaged.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\encryption.bcc
+##     build\encryption-tests.exe`;
+##     `bcc verify` does that for every tests\*.bcc file. The expected values
+##     are literals produced by independent implementations of the published
+##     standards (FIPS 180-4, RFC 2104, RFC 8018, RFC 8439), and the 36 that can
+##     be recomputed from the literals alone (12 hash, HMAC, and PBKDF2 values
+##     and the 24 ChaCha20-Poly1305 cases) were checked again on 2026-11-28
+##     against a second independent implementation: all match. Nothing here
+##     computes its own expectation, and none of those implementations is used
+##     by BCC.
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     Empty plaintext and empty associated data are tested, as are lengths 1,
+##     15, 16, 17, 63, 64, 65, 127, 128, 129, 255 and 1000. A key derivation
+##     with 100000 iterations is tested once (about two seconds).
+##
+## Known limitations:
+##     Tests agreement with the standard, not resistance to side channels.
+##
+## Examples:
+##     bcc.exe test tests\encryption.bcc build\encryption-tests.exe
+
+test "hexadecimal text":
+    claim (Encryption.hex_encode("foobar") == "666f6f626172"
+            also Encryption.hex_decode("666F6f626172") == "foobar") as hexadecimal_either_case
+
+    claim (Encryption.hex_decode(Encryption.hex_encode("tab\there\nline")) == "tab\there\nline"
+    ) as hexadecimal_round_trip
+
+    attempt:
+        show Encryption.hex_decode("abc")
+        claim no as odd_length
+    on failure as why:
+        claim why == "EncryptionBadInput" as odd_length_is_refused
+
+    attempt:
+        show Encryption.hex_decode("zz")
+        claim no as not_hex
+    on failure as why:
+        claim why == "EncryptionBadInput" as non_hex_is_refused
+
+test "hashing and HMAC":
+    claim Encryption.hash("abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" as sha256_of_abc
+
+    claim Encryption.hmac("key",
+            "The quick brown fox jumps over the lazy dog") == "f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8" as hmac_published_example
+
+    claim Encryption.hmac("",
+            "czFyyyDy_%~!3=]7s&?R_j6KW!`[QcN<-}MF^v2m/=g(|.\"`GA/[>;Y") == "e5cbbd7624549ae344a657e14c3431647541348b70de1cd07ad799b68dddde07" as hmac_key_0_bytes_message_55
+
+    claim Encryption.hmac("swymbmipgqckqohwnvpo",
+            "}") == "8b402a99458e99434171cade997204a151527ca27b4c757f1702b42630318007" as hmac_key_20_bytes_message_1
+
+    claim Encryption.hmac("nbdyfejdqnhzmxzopafgjzwtxrldqmesezvwdqhgrpmfnxnezggiricwaqfifcam",
+            "p") == "7f74519c185242d3e2e57faf30e70070d8d9609dfe6bebb844b92324ed7a09dc" as hmac_key_64_bytes_message_1
+
+    claim Encryption.hmac("akvwnuntgqlrztzfeoxlfrmuzdjdwuyosvallxvlfptujmundsiunthofawxabcsb",
+            "") == "5c47514d7dd2ed3060230216896e1ce4f0f9d58ca538696234d2e79d733d8d03" as hmac_key_65_bytes_message_0
+
+    claim Encryption.hmac("erjnratstptirvushjghemyxeeonhekpecybczkgnlcftepceqlegqcwtgmbrpjybajvzwgeyqieewbapuzpwoyihlnupxiczflbekddncvfquaqxqsellraflclmlxfwbj",
+            "#oz|Gp,#~^#^q6f\\-DT]2_U28,l8 |q69: q&rQTJ;\"0GgAZ'&TTieSP\"g}NRZ1vjFzgz/{<viVKY0X~VmEOk'./Z7Dl'b^/oT9:") == "c641158b8a37b8676f7afc6e6f6e7a6f8a585588c62122692a6998ec17c5ae73" as hmac_key_131_bytes_message_100
+
+    claim (Encryption.secrets_equal("abc", "abc")
+            also lacking Encryption.secrets_equal("abc", "abd")
+            also lacking Encryption.secrets_equal("abc", "abcd")) as comparing_secrets
+
+test "PBKDF2-HMAC-SHA-256":
+    claim Encryption.derive_key("password", "73616c74",
+            1) == "120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b" as iterations_1
+
+    claim Encryption.derive_key("password", "73616c74",
+            2) == "ae4d0c95af6b46d32d0adff928f06dd02a303f8ef3c251dfd6e2d85a95474c43" as iterations_2
+
+    claim Encryption.derive_key("password", "73616c74",
+            4096) == "c5e478d59288c841aa530db6845c4c8d962893a001ce4e11a4963873aa98134a" as iterations_4096
+
+    claim Encryption.derive_key("correct horse battery staple", "000102030405060708090a0b0c0d0e0f",
+            100000) == "49d49c25f597846209f0d92e7770ab64e1c75e94b4ce6c509265ee67175d2a1e" as one_hundred_thousand_iterations
+
+    claim Encryption.derive_key("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "00",
+            3) == "3e0bfbc3b27eca6ce4d01bcc3bfeed9e1e49a212ffabc329d6d8f34f3e0fd587" as password_longer_than_a_block
+
+    attempt:
+        show Encryption.derive_key("p", "00", 0)
+        claim no as zero_iterations
+    on failure as why:
+        claim why == "EncryptionBadInput" as zero_iterations_refused
+
+test "ChaCha20-Poly1305 (RFC 8439)":
+    sealed = Encryption.seal("Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it.",
+            "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+            "070000004041424344454647", Encryption.hex_decode("50515253c0c1c2c3c4c5c6c7"))
+
+    claim sealed == "d31a8d34648e60db7b86afbc53ef7ec2a4aded51296e08fea9e2b5a736ee62d63dbea45e8ca9671282fafb69da92728b1a71de0a9e060b2905d6a5b67ecd3b3692ddbd7f2d778b8c9803aee328091b58fab324e4fad675945585808b4831d7bc3ff4def08e4b7a9de576d26586cec64b61161ae10b594f09e26a7e902ecbd0600691" as section_2_8_2_ciphertext_and_tag
+    claim finishes_with(sealed, "1ae10b594f09e26a7e902ecbd0600691") as the_published_tag
+
+    claim Encryption.open(sealed,
+            "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+            "070000004041424344454647",
+            Encryption.hex_decode("50515253c0c1c2c3c4c5c6c7")) == "Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it." as opens_again
+
+test "ChaCha20-Poly1305 against an independent implementation":
+    claim Encryption.seal("", "8a9f82128e072dea717ae6644ee45e03373deb594ba324d12d245b0495b2b641",
+            "71ad720e772f66796a6013a4",
+            "P43jH<[}WKnuFl\\z@") == "8ee0bf259c3b567e5b8f3567f9c7a493" as plaintext_0_bytes_aad_17
+
+    claim Encryption.seal("u", "fa1ff2b0ea9a886e25c5cc96e6057b8847d845d0b8818da4d36dc14c36933bed",
+            "e96a70a4416d6c35298dd5a8",
+            "lH#(K$S)S[*e") == "bf7e1e6f32af45753fee72efa0e2e99ccf" as plaintext_1_bytes_aad_12
+
+    claim Encryption.seal("DdgDA<<x=dy #2W",
+            "85898f47d0766dd2af9d9b1fe36545da5cd78882abd5cc45b0bdf7e7dae31939",
+            "df9dc664b6aa437ec284d732",
+            "^Vx _5ewpVTDe@k8") == "9226052d4d9c0ce79466f01e9d571cac78060eacfd833b847aa459eff239f3" as plaintext_15_bytes_aad_16
+
+    claim Encryption.seal("2n7+p$)T3/C(87<G",
+            "e364dbf0025a868e6b60b8cc7a869978fdc1bb8963e63336d01dc25838ad3a0f",
+            "468d733e6076bd7040689f1b",
+            "") == "f0726d1ae2ed29913aa049b9132f316b2ebff06d799aa8f7309e62e1aefbc544" as plaintext_16_bytes_aad_0
+
+    claim Encryption.seal("jd}:/YUbi9QR:Qt~3",
+            "a63c186c8f4549682c0a18d944aff74c6b7bd459c5c07eb85c8d3cefce15fb71",
+            "7471090cfdc9f0b73ce4f968",
+            ",") == "8032dad95b60d9ff4ee59ebd7ca73d738879ea739d81d11b020918a6125e3766d6" as plaintext_17_bytes_aad_1
+
+    claim Encryption.seal("yIhT621Nx.oVT>2OymxH9FwopY\"=mR5:!#e%LEC+}PXOv~zSc)Oe7m_]} jQYKZ",
+            "c051cbe857abf65f6cc86e4aac0e2ead3d7922242baa556875b1f11b1ae1cb2a",
+            "5eea6dc22a1d4b63ee257f3d",
+            "MY(o8&@ujF{5QF.f}") == "10d1671da209b6c32637e891bb6e3c7c2e5fc0f69a6f76df62afea0d39ab177f276462e158d7cf18db4dabc47ca249ad05de52844f416094f68c182fccd231cbcce425ce1e6d4bb356b904e46ded97" as plaintext_63_bytes_aad_17
+
+    claim Encryption.seal("$g7h}:bi8|w~sV$}w}&>`AveA\\BzDE@(4+oUr_v+>;rVBn,/h{,v?3J<5_Qs20{s",
+            "46361de37428c9607fc7a275850c379b6bbb3a3c8e46816f2b5732c9c1173520",
+            "d8ea380a02f6decdd8f30804",
+            "X") == "0b690cbc640f16ac406bc231e1ece5b0dfedd69841cc4a30c642a52f68576a5d55b05659e3fee193546474efedb7308c51ea14a0cb242a0bbbc5be511c385b3fdc7937f71ca8b15ada954cb607004a74" as plaintext_64_bytes_aad_1
+
+    claim Encryption.seal(";e&<=`NzD2MD7MvQ4V)>Xtq|^uJWpG#HZ'j4jtf80-^s\\cxF!FT|M,2!GTRf=V,Fo",
+            "bfe0f15001894d63b1713c53c58eacc00e55b99297a831ee6fd040982825c7ad",
+            "b27611da4f98d17d9cf658a0",
+            "") == "5fbfb2e952469427b8ea2fa7128cbaf73ab21725fd5cc293480440fea64ebb109daf2dc427bb0d0be9aad10c628e089db8345023215c10947fbfe32deb4a6b1052ad876afe1b151860d78cb98b7b784ac0" as plaintext_65_bytes_aad_0
+
+    claim Encryption.seal("oGjf\\vNrvM8y6aDPQK23Mg1PAJIL,$,es`ZtFL^bRu!\"&&Er4_YrZ:6ie)K\"+Jw/mD`jN5f*dnm./*vJH]o&vBD{O;SFPzn5tSbp@QU+\\u<0{Ag0'-Y>91tk&}Qxcut",
+            "8142410d84f1e6e259ba04589486ea090c9e801a08d8c2a4a3fefb096afe3f1c",
+            "93b5b3c1d6a1f4c382d28043",
+            "") == "204aa11f6b9a86268dfb948925d9101ab814a30a24c0ecaba18bdf60bd7636f0398baca01de61442460325a441ba8e4c218f72d1e3e3ba1c033b5bae4e834155f9da8c6ac6ad225709eada674a6f2e1b36f3fc81f30d90f50df848116bd2eb2c06865fe5c5f900a5011dbb94524f9d4886cc82f2f53fb25930748a2f64757c63e4dcc8df42c2a92e70561dd3e57190" as plaintext_127_bytes_aad_0
+
+    claim Encryption.seal("&-|sI\"@np=zK\"shdU^U-C7.Mhn;](W2yei,Ri-c{U@'q8UoQNt]0O'+elL7KjfM,o6PyR!wBh;>MC/VHY,mYmm'f4U7=j,DHQd]m$7fEyTp.nRzYG'obxqcrsqI,}d<q",
+            "bbd1d8021421349db2443f27fa416f9ae844814abcf1c5fdb1702826c8d97eb3",
+            "2f344a45159f5afb6201d433",
+            "L@XZeon~I(,v=mJ2YOJ7.<r$ U*UA$Ct*") == "baa6e80b97887e24cfeb41d2a76de1678508fab0ee811bf3e083cf19fe29ca3423f4c2dce3d727265f9d8128e9067da58a488094c88e8403bce658cc0fe32c9c1c0cb3e8324231ffc34d125572b4e6079410c80987d71f370c83d9dab824c2f1174c32602830c02570dc222391b8002cca300035e6122e624e8e2cb39bf2c66e4dbc79d80c2e082f686f39398fd92065" as plaintext_128_bytes_aad_33
+
+    claim Encryption.seal("*w!NvA~yC7y;aaCq~&7wJSxuSgLp6_<yk{= C*0afh5\"h!V3$nWScz5i\\4TN46rN,35p^HK2bg5.,+@-,0gV@'>kC4mZV^Ou?X-!L9MdxoJPu[y55F@50:vH{noL:\"Ow1",
+            "9a6507ed9a38e3779f815207ca3cd8486e9018e4e8bde66fff4d8f237173d9be",
+            "e072e044a8ae2d7dec6a23e5",
+            "A") == "5b0d20a5f71cad27bfc132ff5f5038a6de94ca2e29ad7ddac6f56293eae31d82eb65a7f2b69c7e841de1abf635fc99e1e23bdf08224c60501f41692e9a6beae67577c61b4ea191fb2e8d6536da9b156793dcbe86950d2c85e80e7b4f04cad2929a61b8585b21af1ec60914f7f94fa88ad61042004b24607d1498f671a196a6812f2affcffb8b782e99ebf7bddc593821cf" as plaintext_129_bytes_aad_1
+
+    claim Encryption.seal("n\",slK7c36N[Q}=>:YvIr</y4)^hk]nyy:M4U\\>1xP_|UJiGw1\\5/aI?&o>p7M{7)=EYfA($cO.|>5bp~s4Rt9 pTG{KLZL4V<$P3G\\U'!}}Edz-}[3kI}T}tC^% c=3:I;qLs]%\"`*Qi0Hu+AZScp^ap{__Edl+}U\">.@qj\\xm'91lcpUl[%b51KjAlp{G_(M{^d2n7@Mv6ieq=`*)nSQzSYp|$Y8w<PdFcV==1U*sw[-fW~2O$F(o9Q[7voRZ",
+            "af514080161cd8f63670d0bf7ae4e82d60b1adadbbd917baa21b0ba372da1ade",
+            "2b0ff35d67345b459d751a8a",
+            "0EX-VTbu#v#\"mwz0T") == "df0a0f0eaa13d26d24c576f3f766fd215034a26c2a9e3d5b7532f5a86a29a9f368cdf757793c056fd7235315cff6e0437b27eb81baa96bf1329be1fb56a68c7b96bf5f5c97c0a1d4c7dd7c2f9e96b2fe7a58cd811bfd4d788418531378f3c68c09169d14dc748524b0fffdf8ada6de415ef38d2d2ab026ef02acd391117046a5af0ecf8f959486966462b24fb589c852e1d1e77ba032073cb716895a83dc8c4bd696f2dd3967f18980d75bd7348f771eb49687190e35324c63c49f93b9955c50f90f79ab9bce148360df97eb3322bac192a1407f5552c54d0a68dd671848f9481889a854cbcfd01fc46ba496274a9b6cb985f545eb2a01d51c74258c3dedcf57f6797c079f625894e6f8703db736eb" as plaintext_255_bytes_aad_17
+
+    claim Encryption.seal("/]/q5A*bo%D?&0Whm9G*i[<,PO?9'(EX;i./+/Ct,imJd }H-^%Ebza%v4;BnFD|kC{eG;|L(\\%,g]oEtZKeH4<Pn<2zY(~0}dm,l8n5Soh8d>ZaL]$e#|(t%5u3g&3THh[!%:xouhj/|Ap3Mu>:DP;uVyqusb*ObM3i4}mJAASUu2I>9&|^%'qyS`e!\"Yg{N[Re-JN|N/7f|H|1yMI=uxVyaKS^5]|PNMk.j(JQpN3$I.,r;p?q`FC*VH+]M{(]GmsX:__A/v3-w44R.}]+%Gh>0}LXQEk0F-*O*:BalBRlk\"%&IV!`R;q_oXB<$(3Xe2oM:do #O<.?2i~G$NSD6>T%uNxy[7WDYWh_|lsX#1*\\n4!dkwd(QZo*6Sa;K#u:$r ZQYNOv52CRaH?0c9]%E1lJ0Q*\\PlpS[,g@7KEr(Z|<k(wMgw7PnTAsWLTTU4m~R1eu61sf--fj_u<D7y-d0z8:&f9W~Eq5^Hfxcw7#9DgTit,=cv^\"n\\lR'GBNQ|*aeH48n7]<pvsGXtf#@zc(kAZ\"J{\\E%|DZvK.41DZ]>7N;X:#I'of>\\?zIEmuYS<h|k+?j9[Q-dc x~:)4DP>z*reryY9Zaq%J}v7Fw3AcBCG^mY-u[yY\"/u*{X5#xlpp7s?Pc2w_VA97[+ry2+.[jPq*W&DC-en:mjjfmJ)%:btA2n\"BBbBZ\"m|AF(6H'4q\"7F` U\"q,IL}[Fg)*KnCUYC^dA@5PM^*$w.2{W*!liAHfr\\D4uTW6RQV*7ajW#SQ^kHwZ\"P;yz/3O}3OY),UgyH$n;Fw 8'tv't-}|BwU*M~R6\"B:?NDyQkh9')oDXk5^^-l@Sg0@7H[b|@/A42Ns7Sp%#~g&+p4?vcW1WdGY~R:9n_]!/U+3-R?,f1+1@%.(N=BP3#en6<s{I&q,F]F\"e&~4yM1zGKOwo~N.rRg<CD=Vw8)y&vwA=+@26IAf~fo*|Hu$.>YX6WwzgCUCe4{6zMuBJ8F!l`BIPo\\%?$i",
+            "e59f407a7472bfde706a618823f930f8bf005d27ea08a98dc1f70ef1b225db60",
+            "ce7fb7120ccb38ebae5a1d7d",
+            "") == "cc8b756074e4a9b060628b64c4e065a3eefbdc10ea7c2d68f3769337ed0ef41350750ab60a1da7a3721fe4a85112cec49b05dadf06b9cef0c94d600c09f44d4c6054af8f03a10e228f87762c176096ebd39ec2d16b9bdd84faec4cddfdbf9abde05de3d88a23b2176df1390e7d52affeed6c1e43619062a7eb8c606b0a76e86a45fed6d5546953b422f1f4ff10f1157cf9da4fdad6fe4b3fcda8bcbd9915820b9676aff275108e4d9f66f057b7cc9823d4f64def8820f1f96ab81e9afe37091daaedb6859ffd33e19cce973a0f3627ea8502b38447260f3c0dbd9f1c5fa99c1fab7b3019ad98e8955bcdd8ac191fa058ad5343ee0e0566feaab7c8f9a8484ca3a03f9aa3d2b343913869eab73dfeb83bd46b26b91576accc3a6e13aa22d3935f21683db57e0e836649b2930ae53a14a56a7379542f73ddc2616611d088ae0f58cae4362bb5b53fe6299ed95864a5a8a8176362e94595f610f92ac573e6c9218d88a0d55022ba5f5456360cc1236350eebb7280868b2f53285904dcc9008826ccb0f6c0f38e93656eb43b9c3cf70f65cd376662f38c5a18de6ce3d95224e2584ca618710342f43c8530ea47a3b06568b4e32703f7beacfa805684d0321dd54d7057610b649d860f30e2a281d60ca3dcbfc0da756a85e7278862de6470ed22c7f4f6f1cd85c28a73b38adb083642449db2e801505bf5a708d7aea1e52869de821baabbc5a5115cc06616f0df66ab5832711e5bda7c9f5f223e2fda104450e0bbad20a1a4fc3cd550ddf8731bf7bb78f36a247b7a3213094e6cd144520ec2a8486597d90fc061694e3efc9618c54a5ae2040591c7a9bf224d0d6477920d0181519a435f037094eab53113bbe416730338598596df1a7eee86eb54e818e2b0bc5ef02092c6b99e7ff062436590de23bf73a19eccbbd4405199257280e70f0199333caed8149e479a0210bff28686f04c75befb482483dc10b6122595813726246b873902d372edcad583f97d7b615f211720027f17789f1500866573fbfb7bf2f213c897877033340a848754df99be4d475cdeee18bd94f7a0117434658e74fd71545a5dd07c89e18883c980f2cf09436c15be0001978481400d4ae78b30e552bd0a34aa76c9092b8d0991bc9fd536139a534ed85cb6c44577815a6a9b52d98a1af484c21c72073f1ffd675b159203b89204a1469858cd5f0880a663a68852eae1dd82b62ea3bbd4d6809be681188cd698dc89c66b188c281c5dd7784d9ef63e4161fa5dd6154b5837d00b1bc0bda64660a0b88c5ea3a8b217a9f02979cb53d45bdfb622672e0c0e8b22aa57541fd0e063f2ba5c1790628f458f300e3823c4f4c6e7f73110d6dd9e8ee832c6b6288dd56274eef746c1dcce9c8da1915c7f87ade452205451944b4816d89b6dd3e3f1f01fe48a6f451e4c682d22" as plaintext_1000_bytes_aad_0
+
+    claim Encryption.seal("qGvDj9GLy-'k[-v;@n:7-e.w]_QM*pJ",
+            "f8a8ed305b8c82c6aa0fc0282dc64155ea8354a7413110eb25e2e55069117a55",
+            "7e11cdd22a4b840bba1461fe",
+            "1NA;[[8c00>K") == "5e2c58176a0d7a4958ee27cb6e526e7d723743f91340efce2aba7a3277ede21aeed67169e818ffb3d551799cdd03aa" as plaintext_31_bytes_aad_12
+
+    claim Encryption.seal("iZ[5P)|()]0}NUtokrX2E0$=20!TnAZ*",
+            "d724e3b92f60f62987ecbae1641fadd43923bd57d85da8ef24888eb3f58655fb",
+            "b623bfbd84abbb7929c40ac0",
+            "]") == "b5d90ef1169ab49385af4ca53cd9b09c04123887a857931fd83b4d4a36444b69975c8fb66cc79825c37e38adc70ea3a6" as plaintext_32_bytes_aad_1
+
+    claim Encryption.seal("587sR:dFOupn\\>7V6):rVlQVyh@Z_=w D",
+            "9a4a94cf34f924ada3e61185a156ef454f83754596c56f3582869876fa45f3ef",
+            "22b137becffea7cfcd72c0b7",
+            "lk[*%u82GP)N") == "574a78e43ead4be4b37d8844e8a9ae71f9602ea22dd2f1451c082f0894e9e328955c312c9be3187a2d48d9b8aeaa933584" as plaintext_33_bytes_aad_12
+
+    claim Encryption.seal("+ZsJs,AW|I}UeH9iwQ6;b4UKg=Uv)W6''Wx\\AYx,~&*JgCs",
+            "c3fcae29d2188315ebdbb5c628349d7d42301378059779d4f51bc368b067dfd5",
+            "d8cf5facae67c7a4904b0dfd",
+            "zk\"yXO*~GIk-") == "9fc5b07b06dcf35cd4fb56fd1392aee6b1f956cf28723751a1b546fedfe93df835621423b3241fd59f7f6b1ded4d9209c1c16ce360bbcc5a80b7209729167e" as plaintext_47_bytes_aad_12
+
+    claim Encryption.seal("$R.sm(8hcu(wWl'NAAi)NvK,E}7iBO>?aQ%Liej|p{kR)Yxk",
+            "66443a0bcd8592cf079ba1818c0acdc20391b92a86c87b9948869c826755d432",
+            "78d8f7ad15e3dacb0000703e",
+            "Msvh){Sy|QM_s5K$]") == "5a801ced4be1ad058d3e1ae666e3fe6b71935e20c961791406b1865491e76522cf2b915f959693685dab05802060cbffe44e33f954b12c5ea531066c0c506f6e" as plaintext_48_bytes_aad_17
+
+    claim Encryption.seal("zXHrI>]ogW'.tH^hBD\\9f)~*GREw}o>CgK|9KIS\\'1%qhaEhm",
+            "3aecef0b9456e10ab63ec6cb6b7b5855752139c477b6929beaac7a5915a5c634",
+            "5ddb2e3dc1fa22254050c66c",
+            ".#^#T%^Ju 3N") == "db9bab033a7912ff034c632a86a787e676fa88869a024f62c4d348fdefbb72f214b73218367efe929d77cf45dbb0fa8a8c2fb942390b211939db0f1ee8d3d80630" as plaintext_49_bytes_aad_12
+
+    claim Encryption.seal("+2d)X}96??A6fLAz\" 9QM,?di>bJOcX^~;;djMVwzBTSL%G25V~\\))&Jo\"=dx-f/CkjX;\\YJ(>A2V:2*V>JwG5McNB7-EYlL3500>*1Fmq^b{wvd+e)jaa>Q4!][qb'iQOdyp@B^D$~NR6IgZq`,mr'rSJWmM+VVExf<Dq[Kb99hWIQ8Z)]XI1SQxHq^*r~",
+            "a1afba697a785fb419aeaa362f0500c0669315ecdf6ece9fa5a17e7114d91cac",
+            "50f894ccb4fd02bf28aa944e",
+            "KDa`kLM;\"[4Xdqj<.") == "9ff5305d6b0a484f83abc97669a277e71c9e734b6fb03af6287fb97e369fd418c56f92928065c851bf1fe7c8e9f025cbd8c52b46f35642d54a652ff16fd8e8b1b80c38871c67104337ddf6769d5e8d329235013bba685f5181cb38f61cf4c84e21ed046e3f97db6b113790f5944ab4f3076a96c35c86c005482d45aa021253025b50f372a27fd01951fcf7cf8283b293a7db6baa8a5eb7c3c35bd2c1221320899d10208bf2946c083ddd1e5845c44dbc2bede8ce8125866ac4624f905fb428558967e9e40a8c07e47e9fb67c11ca54" as plaintext_191_bytes_aad_17
+
+    claim Encryption.seal("4y>Z;t'BHU\"q%a>BGL2Avq8FlK}L~+x5[u=~&j(#-@Iw_#L4;U+vjstl4OOr_1Pl\"r!UOH[57!b@X0;8*LmM5-Bo.W]p+E~PRs.<h6;N=Jlc\"-_0os):^BB!+*%][B<Y)hGQxrxh/7I<uesbIEl3+KFVg/Dn`\"}DEhwj[z;.CP!XkRV4>KTBs,H=7; lKDP:",
+            "1c6fd5d2443bf546f1570d291dd1864d08df3baaff98f398c97abe435d7164a0",
+            "467c19266dd7adcf89d78f17",
+            "@C\"@|76ZpX,T#D8j>C>J{0a<N@AJqLJlC") == "e55b34a979ff3cad1547705ce766cc21637e8c3876abfb9bb9441e422c411b532c5ca86086946650bea5a121eb12ca029ba88a329ef297f3ea882a9182b1716d5f38e1a56e241c406865bc3f571b08f3c9f867aa952e65e4cfb797f82b9b6c0122336b7cd20ce87bbb689337e8b05fa1f1dcef00be41e4c37c01a2bc519ed2dba2558842320fc980f1ff76722628e3de39b8715ca2d0402f4f9cca88488a7c70cacfbbf7b7b95b375661ca69501466de2749e2b8a378ed8c3ab56f19ccd81b1fb54ea81efea6b6f4e40b88d621cddb38" as plaintext_192_bytes_aad_33
+
+    claim Encryption.seal("R\\dVd+Y`UU[G:vG~*F,opbcFNr=Z!z2bI@TC~G+lyIUF])7[H6Dp{RW&i3yo`DFpc:RJ9JCi@f+=Awdhw|$\"I#%tQ6zVdYw?#eHBe3q'WSt^,T>)oNQ7s?]:/L.\\A1{`]s]+WU>z#7*E.%^yIf-z15uKup3>t> U.7k+2&CK'AnMEk@PBp'L*je7D&z1gWex!",
+            "c4a5d43e042957b893d3d91d5d907aa31936c60bc3c05ffaa68654bc067e96e5",
+            "f9eab3e79930a611302cf6b5",
+            "SzT'ml,O!(x<ReuZE") == "3def06285957b47dd42d64a5f4c605475b7138c5f8668acb4723d02a17ca3f82e525dbf35a22eb361eb722bc57bfe7da2d7adf72c37450701052b90d5ca8686d629ee9145ddcae0f82d732e6dd0a7c12bc2c2a0501798933db8414aa4f97d2a21358d2639d64f496a9b5e8d7f3070382b74ccad1521ff0fb82b51043f5579253b4e2c134b0b5faaf5f2d407a9d9be1bf1e81dc36e423c0790cf74c17b943942056c8d1c323d515d71ebf8fb878b38dbae2e30a5151681464de5a7ba5b4f52e8462c5b91a4795ed4751882261ac86d3b99e" as plaintext_193_bytes_aad_17
+
+    claim Encryption.seal("-K,3/U]yKwae`:09w{HIt]Sn\\`}Mm\"AJY'Ax%/0t`/W!O6T8~\\=7J]}A`M,evD|'u)iFf\"=7l5NobpTN6\"TyoTAxq{nzn$!kGze~-I[+eu,X/{j__G$11gd(V*J:3Ry#XpA37Kvy;]s[xD}yK6GdSm=7dQm)~}$tqcI'Zk\\P,fR.B, E,#]1XTx0oXo $y]cM;<B;GS\\VHp^tS+N'x@D>THm|/cilll/xin 'C#*(:'W.-hW/&ykH+ 8*A0M@wtGGTm:,_|@M[MBuBKWQ~xQO>$,\"b>75l/KD:>7!Spd+.kSNoz-zhS's'53&ip81)Mw(vq,IPar)AYWWYDR?~(+FhWER%*%sd?/\\}A$M1K_)-5`ZrF;RZ8g'rFv,v,`>o=.^#k$X%A-jK2>XSWMIu%'wA'(#}%3*!RhUnE7x>|F)Y~VE0opAR}Yg3Dgow]Oe=\\lAwm~&Cnba8*LeLv9d7A8Q3'){W[ZkL+@(e-h-l1A p3SYb]]J=Ba",
+            "93d23fdf49a24cca8094bd0371e399fd2629d91fdb2363b94c265cbdc1900a8a",
+            "78ccde74d67d5c3b73c49979",
+            "]") == "011abe122e01afa442693be170e030f651c9119c3da81dbdc544aea45a3eca0281fb7f45762938e86c6dd55bccb57b2db4dbe0128bf0c5b6060e51c3b6f0ec3c2eea5e61bda7353f7b8bf03516a13c48f544e7ed73331052255dd76c779681de3248256b3b320014859fbc870b85f91c44b608fe82bedcf25f13b23a0b5aab93941e4677d8eed65aaaa2d8aa6ca5c60d3fd7fc229b05d5d8a913735c54b5412bbd0803772bdd09800c4029d70f6b7512eb957fb262b0821ab6c94f399d13eeb5be7a8d9c657c0c61e5b265e77700a286d5378638e7923b162847341a24431dfab25f2b2b5256a8fa1ba29aa9d83ebd91ab764b11816d0c3a9f941cb2c51d30f945aeb1034da43409544e657996755ed3f8e3eb8011612911fdc699014a30ff748eab5835c83aa54780225f91e7590e597d1a91473ed0b5891cf37379450f3900a53edd3b67e65cf79caf0265d08da0d61fd1120213274f56806f84ffe0cfdadc56fee5829efd27458d9f099728aaa8f5ef55b7eb4324329f5ed8882655c3dc1f935a416f5b2f0132e66affb4633eeeeed0690a4f23f31bed5d41cba8c136906b5bb9239e6227be4736c38163a8c461a2305a4365b64e622158a41963f0968f024d9ed875e33fbd9eb4dfca347307d99b820f57ed2c556f4df5ac72d94e86e05824530e4bbfe18f98db0dd0d272b0e0151f342e04e693368b9ce77ff82c32e47b50c41893" as plaintext_500_bytes_aad_1
+
+    claim Encryption.seal("a0c(EFp`y L-^Oa|ae.#=kj*cwCg&Y_-t)L-wS?&%*pGwBM|hV-4#\"qJq=~fvJ^xr\\0Pv*Cn7v3LfW`] a^/rkFraH|j3=E-!]C~qIHG7SH-31el[[N($f _nk5r63q}]~z@S$z:EO:C Aw9Djzo*e\\)Iz|}<]fP/-~Q:6Yr?<tIUvuk5<0F2mJT -zbQ/rU&H(t1+SQi.XFW`4@J<|kqL=;q0'S)yO{Rkne)# )qTQCoGn]:A%@D|6k}aQE*uTkJo;[k_CF6D1Ey>M3e~c6g'{Nm1h]0?} pmO|%RwpqMt^c0rs*:CM6w#kBgj+<q=t7?69f^ 4\\TRl_K2D4K91^Y.n^^t.t@4Bj*f)#de1\\V+5sL7]blyKc*%*^:HVU!^7jyX-@xHd%vdTW,$HnMmc 1yz0OV26KIRTR6W;=}8>c*b(Juw:q!!/Vzm6wT<0.m7ejd540yzlEG,y.A[wN:~jbxivT}#~_|po3!0'^g8?]fu2(!`=GOD=$N. 7l,+ODe)N-VVidic.pkTB],}k\"1>xpN#)hL};F)_qAYY!C?X\\*g&5H,\\X\"\\7d\\,6T.4VF[$\\>U\"rQO>u)aph$T@F>q0Di\\pP>Jp^!$W[Civ$6+'rn Iclg+lI\"5{9>xNC#/ OaV>O}>2p$Tk9k{{V)9~^>$f(?`|\\le4bj]-!4^3*?+%U:fRumOBj%%tr%y;<c- 5[S5L<;H.2Dp;#gY1Edn`y/?xFmXR<T6%GuGN8]Hvgs\"qrw6=Bv?$Uic6+XbPWb0u\\Y(~rj|TT7s",
+            "faacc36539179cd631dac36eb0906d8dfc0c8085a705fa965992b22c8c762334",
+            "8db03bf0f091651be10c26e0",
+            ".Vd|.E1;d#`<hl~&") == "50126b964680f0accd4a2d5588318089b38a789a8ec85ea7ee88faf006e80805d4d3b0ea7db3779cb083d7b7c8702fde29280eebd2a395ca094fb2c4ada2ea5c8bab4c5646017ce9e89e1e94f53db8aba74a956a46318e62384ddf5726bdf44acc262165159695ae59342d293344412ea9ab3373a7766b13a47a293c3cc93e2e67bcdadd2916c146254cc1432727b32cf8c84d4f2cd951bc38d81aded51479eab98ea35232be53c9a7dd03da39d5fc6c1fce00a0dbd8568fa5f4842256e32170ea6073bc76d8e1f73c9717e254972564dd1dd7fbc9bb9c36d997e340df9dcb5fc9efe9acc364803b2b1d55ce5583218d40633675bc9ea585702a74bd02f9922c4ad045de36dbd4e48b53a015b138512f56eb1589c5266238aca37acf3deecf4d5487c39a877c42441c79164b9daf8e87a0e02a6be387f8e0a612b83f117834ad833570950e0c21bbe7de8bb1386a794a95d0fad233cb5084c3649ddd85a5d1944a9f1b5cbd3fa92049feabd9a2ce6c21c9a20f72fa748c6240b5e440153af774ff4507215fcaafc1c5fe4c0c2c56af91de63868624ffa0b73b772dc025a6695e22bd1fc2baefefb2d454feebdd943872326095b14e334011a6eb8f3323ad36aa61a343b3ac5ed9f2fb4075896df2c556c75f02d6914a76784cc7c4a922a876a09dbe9728aa2b5b38421b672428bfa656049dc5121bdcf48066a25a69d8158bad57f92ed6364e12bfb82a3a49c795d4d4ab9b20fdd9dae614d24dc9872e2f69892042efc66636a6e040ad449c95fc827dd185c02f002a5ae24d3429d6462d67a976345001ee02868e068889ebd48853e88fd116745ce5234afb10c47e764a91602d798440aa623ad6e0342dab2c5be84e863fca530419d9cd799d97ea0d87054a9258bcd31ffdb7cba55074fbd5ec22bc80cf94a3ce43e2aabe9825b5bbccb213b622e78f5ab6f1792414427d816c9c6ee3cc5b0c349b366b92c4395f21886002139e5b3827877cf643515ca85ede1307431c44d55a22a1333751bda990e358aa782669207cfbc6b93dae710ac5edcb3299aa725b6620ce72daa34efbbf26f5a882cbcd541b93303889d1fca90ca3cdfd47eb632a7a4580a76c" as plaintext_777_bytes_aad_16
+
+test "authentication":
+    key = "44f8d4252da2481f69250df65a92654854a91b5a867103dc6d4cf0e208aa25c4"
+    nonce = "a73516681f675f42acadce86"
+    sealed = "dda3c22d91acd9f1ad6c42aa4d9529a2b2f00ebd0f84c4c03b2d18af52f9acf4c40be9431c61234f65a2c74c"
+
+    claim (Encryption.open(sealed, key, nonce, "header-v1") == "attack at dawn, bring snacks"
+    ) as the_genuine_message_opens
+
+    attempt:
+        show Encryption.open("0da3c22d91acd9f1ad6c42aa4d9529a2b2f00ebd0f84c4c03b2d18af52f9acf4c40be9431c61234f65a2c74c",
+                key, nonce, "header-v1")
+
+        claim no as a_changed_first_character_accepted
+    on failure as why:
+        claim why == "EncryptionAuthenticationFailed" as a_changed_first_character_is_refused
+
+    attempt:
+        show Encryption.open("dda3c22d91acd9f1ad6c42aa4d9529a2b2f00ebd0f8404c03b2d18af52f9acf4c40be9431c61234f65a2c74c",
+                key, nonce, "header-v1")
+
+        claim no as a_changed_middle_character_accepted
+    on failure as why:
+        claim why == "EncryptionAuthenticationFailed" as a_changed_middle_character_is_refused
+
+    attempt:
+        show Encryption.open("dda3c22d91acd9f1ad6c42aa4d9529a2b2f00ebd0f84c4c03b2d18af52f9acf4c40be9431c61234f65a2c740",
+                key, nonce, "header-v1")
+
+        claim no as a_changed_tag_accepted
+    on failure as why:
+        claim why == "EncryptionAuthenticationFailed" as a_changed_tag_is_refused
+
+    attempt:
+        show Encryption.open("dda3c22d91acd9f1ad6c42aa4d9529a2b2f00ebd0f84c4c03b2d18af52f9acf4c40be9431c61234f65a2c7",
+                key, nonce, "header-v1")
+
+        claim no as a_truncated_message_accepted
+    on failure as why:
+        claim why == "EncryptionAuthenticationFailed" as a_truncated_message_is_refused
+
+    attempt:
+        show Encryption.open(sealed, key, nonce, "header-v2")
+        claim no as different_associated_data_accepted
+    on failure as why:
+        claim why == "EncryptionAuthenticationFailed" as different_associated_data_is_refused
+
+    attempt:
+        show Encryption.open(sealed,
+                "44f8d0252da2481f69250df65a92654854a91b5a867103dc6d4cf0e208aa25c4", nonce,
+                "header-v1")
+
+        claim no as a_different_key_accepted
+    on failure as why:
+        claim why == "EncryptionAuthenticationFailed" as a_different_key_is_refused
+
+    attempt:
+        show Encryption.open(sealed, key, "a73016681f675f42acadce86", "header-v1")
+        claim no as a_different_nonce_accepted
+    on failure as why:
+        claim why == "EncryptionAuthenticationFailed" as a_different_nonce_is_refused
+
+    attempt:
+        show Encryption.open("00", key, nonce, "header-v1")
+        claim no as less_than_a_tag_accepted
+    on failure as why:
+        claim why == "EncryptionAuthenticationFailed" as less_than_a_tag_is_refused
+
+    attempt:
+        show Encryption.open(sealed, "00", nonce, "header-v1")
+        claim no as a_short_key_accepted
+    on failure as why:
+        claim why == "EncryptionBadInput" as a_short_key_is_refused
+
+    attempt:
+        show Encryption.open(sealed, key, "00", "header-v1")
+        claim no as a_short_nonce_accepted
+    on failure as why:
+        claim why == "EncryptionBadInput" as a_short_nonce_is_refused
+
+    attempt:
+        show Encryption.seal("x", "zz" * 32, nonce, "")
+        claim no as a_key_that_is_not_hex_accepted
+    on failure as why:
+        claim why == "EncryptionBadInput" as a_key_that_is_not_hex_is_refused
+
+test "random numbers":
+    call Encryption.random_hex(16) as first_token
+    call Encryption.random_hex(16) as second
+
+    claim (measure(first_token) == 32
+            also measure(second) == 32) as sixteen_bytes_are_32_hex_characters
+
+    claim first_token != second as two_draws_differ
+
+    claim (Encryption.hex_decode(first_token) != Encryption.hex_decode(second)
+    ) as and_so_do_their_bytes
+
+    call Encryption.random_hex(1000) as many
+    claim measure(many) == 2000 as a_thousand_bytes
+    seen = []
+
+    walk position through counting(0, 64):
+        call Encryption.random_hex(1) as byte
+        add byte to seen
+
+    claim measure(without_repeats(seen)) > 30 as one_byte_draws_are_spread_out
+
+    attempt:
+        call Encryption.random_hex(0) as nothing
+        claim no as zero_bytes
+    on failure as why:
+        claim why == "EncryptionBadInput" as zero_bytes_is_refused
+
+test "passphrase encryption":
+    call Encryption.encrypt_with("meet at noon", "correct horse", 1000) as token
+    parts = cut_at(token, ".")
+    claim measure(parts) == 5 also parts[0] == "bccenc1" also parts[1] == "1000" as token_shape
+    claim measure(parts[2]) == 32 also measure(parts[3]) == 24 as salt_and_nonce_sizes
+    claim Encryption.decrypt(token, "correct horse") == "meet at noon" as round_trip
+    claim lacking ("meet" among token) as plaintext_does_not_appear
+    call Encryption.encrypt_with("meet at noon", "correct horse", 1000) as again
+    claim again != token as a_new_salt_and_nonce_every_time
+    claim Encryption.decrypt(again, "correct horse") == "meet at noon" as both_open
+
+    attempt:
+        show Encryption.decrypt(token, "wrong horse")
+        claim no as wrong_passphrase
+    on failure as why:
+        claim why == "EncryptionAuthenticationFailed" as wrong_passphrase_is_refused
+
+    walk position through [10, 25, 40, measure(token) - 3]:
+        changed = excerpt(token, 0, position) + (provided excerpt(token, position,
+                position + 1) != "0" gives "0" otherwise "1") + excerpt(token, position + 1,
+                measure(token))
+
+        attempt:
+            show Encryption.decrypt(changed, "correct horse")
+            claim no as a_changed_token
+        on failure as why:
+            claim (why == "EncryptionAuthenticationFailed"
+                    alternatively why == "EncryptionBadToken"
+                    alternatively why == "EncryptionBadInput") as a_changed_token_is_refused
+
+    attempt:
+        show Encryption.decrypt(substitute(token, "bccenc1.1000.", "bccenc1.1001."),
+                "correct horse")
+
+        claim no as a_changed_iteration_count
+    on failure as why:
+        claim why == "EncryptionAuthenticationFailed" as the_header_is_authenticated
+
+    attempt:
+        show Encryption.decrypt("not a token", "x")
+        claim no as nonsense
+    on failure as why:
+        claim why == "EncryptionBadToken" as nonsense_is_not_a_token
+
+    attempt:
+        show Encryption.decrypt("bccenc1.999999999.00.00.00", "x")
+        claim no as huge_count
+    on failure as why:
+        claim why == "EncryptionBadToken" as absurd_iteration_counts_are_refused
+
+    attempt:
+        show Encryption.decrypt("bccenc1.5.00.00.00", "x")
+        claim no as tiny_count
+    on failure as why:
+        claim why == "EncryptionBadToken" as too_few_iterations_are_refused
+
+    call Encryption.encrypt_with("", "p", 1000) as empty_token
+    claim Encryption.decrypt(empty_token, "p") == "" as empty_text_round_trips
+    call Encryption.encrypt_with("cafe", "p", 1000) as unicode_token
+    claim Encryption.decrypt(unicode_token, "p") == "cafe" as plain_ascii_round_trips
+
+test "the default is strong":
+    call Encryption.encrypt("slow on purpose", "passphrase") as token
+    claim cut_at(token, ".")[1] == "100000" as one_hundred_thousand_iterations
+    claim Encryption.decrypt(token, "passphrase") == "slow on purpose" as and_it_opens

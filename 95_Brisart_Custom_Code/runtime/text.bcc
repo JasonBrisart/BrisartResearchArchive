@@ -1,0 +1,533 @@
+## Purpose:
+##     Phrase values for compiled BCC, written in raw mode (and the byte-string
+##     helpers join_bytes, slice_bytes, zero_bytes, and bytes_base64 for binary
+##     data): creation, concatenation, equality and ordering, code-point length,
+##     indexing, and slicing, substring search, trim, split, prefix and suffix
+##     tests, characters, and conversion between Phrase and Whole.
+##
+## Communication / relationships:
+##     compiler/codegen.bcc calls text_concat for Phrase + Phrase, text_repeat
+##     for Phrase * Whole, text_equal for == and !=, text_length for length(),
+##     text_at for text[i], text_contains for `among`, text_characters for
+##     `walk` over Phrase, and text_slice_points, text_trim, text_split,
+##     text_index_of, text_starts, text_ends, text_lines, and text_integer for
+##     the helpers of the same names.
+##     runtime/values.bcc calls integer_text when rendering; runtime/dynamic.bcc
+##     calls text_compare to order Phrase.
+##     Memory comes from runtime/memory.bcc.
+##
+## Settings / parameters:
+##     A Phrase is the address of an 8-byte UTF-8 byte count followed by the
+##     bytes. Literals in .rdata use the same layout, so a literal and a built
+##     Phrase are interchangeable. Phrase values are never modified after
+##     creation.
+##
+## Edge cases:
+##     Length and indexing count code points (bytes that are not 10xxxxxx
+##     continuation bytes), .
+##     Negative indexes count from the end; an index outside the Phrase calls
+##     Runtime.text_index_error.
+##     integer_text builds digits from a non-positive value, so
+##     -9223372036854775808 converts without overflow.
+##     The empty needle is found in every Phrase, . Slices clamp to the Phrase;
+##     ordering compares UTF-8 bytes, which is code-point order, . trim removes
+##     ASCII whitespace only; split refuses an empty separator; text_integer
+##     accepts optional ASCII whitespace, one sign, and decimal digits, and
+##     anything else is the error "integer() cannot convert Phrase".
+##
+## Known limitations:
+##     Search is a direct byte scan (quadratic in the worst case). Code-point
+##     positions are found by scanning from the start, so measure(),
+##     phrase_at(), excerpt(), and indexing each cost the Phrase's length: a
+##     loop that reads a long Phrase one position at a time is quadratic. `walk`
+##     over a Phrase is one pass over its bytes (text_characters), so read a
+##     Phrase a character at a time with `walk`, or walk it once into a Series
+##     and index that, as compiler/lexer.bcc does.
+##
+## Examples:
+##     greeting = Runtime.text_concat(Memory.address("Hi "), name)
+
+raw mode
+
+job text_new(size: Whole):
+    value = Runtime.allocate(8 + size)
+    call Memory.write(value, size)
+    give value
+
+job text_concat(left: Whole, right: Whole):
+    left_size = Memory.read(left)
+    right_size = Memory.read(right)
+    value = Runtime.text_new(left_size + right_size)
+
+    call Runtime.copy_bytes(Runtime.copy_bytes(value + 8, left + 8, left_size), right + 8,
+            right_size)
+
+    give value
+
+job text_equal(left: Whole, right: Whole):
+    size = Memory.read(left)
+
+    provided size != Memory.read(right):
+        give 0
+
+    index = 0
+
+    during index < size:
+        provided Memory.read_byte(left + 8 + index) != Memory.read_byte(right + 8 + index):
+            give 0
+
+        index += 1
+
+    give 1
+
+job starts_code_point(byte: Whole):
+    provided byte < 128 alternatively byte >= 192:
+        give 1
+
+    give 0
+
+job text_length(value: Whole):
+    size = Memory.read(value)
+    character_count = 0
+    index = 0
+
+    during index < size:
+        character_count += Runtime.starts_code_point(Memory.read_byte(value + 8 + index))
+        index += 1
+
+    give character_count
+
+job text_at(value: Whole, position: Whole):
+    # text[position]; an index outside the Phrase is "text index out of range"
+    provided Runtime.point_in(value, position) == 0:
+        call Runtime.text_index_error()
+
+    give Runtime.text_char(value, position)
+
+job point_in(value: Whole, position: Whole):
+    character_count = Runtime.text_length(value)
+
+    provided position < 0:
+        position += character_count
+
+    provided position < 0 alternatively position >= character_count:
+        give 0
+
+    give 1
+
+job text_char(value: Whole, position: Whole):
+    # text_at(value, position); an index outside the Phrase is "text_at index is
+    # out of range"
+    character_count = Runtime.text_length(value)
+
+    provided position < 0:
+        position += character_count
+
+    provided position < 0 alternatively position >= character_count:
+        call Runtime.fail_message(Memory.address("text_at index is out of range"))
+
+    size = Memory.read(value)
+    seen = -1
+    index = 0
+    start = 0
+
+    during index < size:
+        provided Runtime.starts_code_point(Memory.read_byte(value + 8 + index)) == 1:
+            seen += 1
+
+            provided seen == position:
+                start = index
+
+            provided seen == position + 1:
+                give Runtime.text_slice(value, start, index)
+
+        index += 1
+
+    give Runtime.text_slice(value, start, size)
+
+job text_slice(value: Whole, start: Whole, stop: Whole):
+    result = Runtime.text_new(stop - start)
+    call Runtime.copy_bytes(result + 8, value + 8 + start, stop - start)
+    give result
+
+job text_contains(needle: Whole, haystack: Whole):
+    needle_size = Memory.read(needle)
+    last_start = Memory.read(haystack) - needle_size
+    start = 0
+
+    during start <= last_start:
+        offset = 0
+
+        during (offset < needle_size
+                also Memory.read_byte(haystack + 8 + start + offset) == Memory.read_byte(needle + 8 + offset)):
+            offset += 1
+
+        provided offset == needle_size:
+            give 1
+
+        start += 1
+
+    give 0
+
+job integer_text(number: Whole):
+    buffer = Memory.scratch()
+    position = 32
+    rest = number
+
+    provided rest > 0:
+        rest = 0 - rest
+
+    position -= 1
+    call Memory.write_byte(buffer + position, 48 - Math.remainder(rest, 10))
+    rest = Math.quotient(rest, 10)
+
+    during rest != 0:
+        position -= 1
+        call Memory.write_byte(buffer + position, 48 - Math.remainder(rest, 10))
+        rest = Math.quotient(rest, 10)
+
+    provided number < 0:
+        position -= 1
+        call Memory.write_byte(buffer + position, 45)
+
+    value = Runtime.text_new(32 - position)
+    call Runtime.copy_bytes(value + 8, buffer + position, 32 - position)
+    give value
+
+job text_compare(left: Whole, right: Whole):
+    # -1, 0, or 1, comparing UTF-8 bytes
+    left_size = Memory.read(left)
+    right_size = Memory.read(right)
+    index = 0
+
+    during index < left_size also index < right_size:
+        a = Memory.read_byte(left + 8 + index)
+        b = Memory.read_byte(right + 8 + index)
+
+        provided a < b:
+            give -1
+
+        provided a > b:
+            give 1
+
+        index += 1
+
+    provided left_size < right_size:
+        give -1
+
+    provided left_size > right_size:
+        give 1
+
+    give 0
+
+job point_offset(value: Whole, position: Whole):
+    # byte offset of code point `position` (the byte count when position is the
+    # length)
+    size = Memory.read(value)
+    seen = -1
+    index = 0
+
+    during index < size:
+        provided Runtime.starts_code_point(Memory.read_byte(value + 8 + index)) == 1:
+            seen += 1
+
+            provided seen == position:
+                give index
+
+        index += 1
+
+    give size
+
+job clamp_position(position: Whole, character_count: Whole):
+    provided position < 0:
+        position += character_count
+
+        provided position < 0:
+            position = 0
+
+    provided position > character_count:
+        position = character_count
+
+    give position
+
+job text_slice_points(value: Whole, start: Whole, stop: Whole):
+    character_count = Runtime.text_length(value)
+    start = Runtime.clamp_position(start, character_count)
+    stop = Runtime.clamp_position(stop, character_count)
+
+    provided stop < start:
+        stop = start
+
+    give Runtime.text_slice(value, Runtime.point_offset(value, start),
+            Runtime.point_offset(value, stop))
+
+job is_space(byte: Whole):
+    provided byte == 32 alternatively (byte >= 9 also byte <= 13):
+        give 1
+
+    give 0
+
+job text_trim(value: Whole):
+    start = 0
+    stop = Memory.read(value)
+
+    during start < stop also Runtime.is_space(Memory.read_byte(value + 8 + start)) == 1:
+        start += 1
+
+    during stop > start also Runtime.is_space(Memory.read_byte(value + 7 + stop)) == 1:
+        stop -= 1
+
+    give Runtime.text_slice(value, start, stop)
+
+job text_find(value: Whole, needle: Whole, from: Whole):
+    # byte offset of the first `needle` at or after byte `from`, or -1
+    needle_size = Memory.read(needle)
+    last_start = Memory.read(value) - needle_size
+    start = from
+
+    during start <= last_start:
+        offset = 0
+
+        during (offset < needle_size
+                also Memory.read_byte(value + 8 + start + offset) == Memory.read_byte(needle + 8 + offset)):
+            offset += 1
+
+        provided offset == needle_size:
+            give start
+
+        start += 1
+
+    give -1
+
+job text_split(value: Whole, separator: Whole):
+    provided Memory.read(separator) == 0:
+        call Runtime.fail_message(Memory.address("cut_at() separator must not be empty"))
+
+    parts = Runtime.list_new(4, 3)
+    start = 0
+    found = Runtime.text_find(value, separator, 0)
+
+    during found >= 0:
+        call Runtime.list_push(parts, Runtime.text_slice(value, start, found), 3)
+        start = found + Memory.read(separator)
+        found = Runtime.text_find(value, separator, start)
+
+    call Runtime.list_push(parts, Runtime.text_slice(value, start, Memory.read(value)), 3)
+    give parts
+
+job text_index_of(value: Whole, needle: Whole):
+    found = Runtime.text_find(value, needle, 0)
+
+    provided found < 0:
+        give -1
+
+    give Runtime.text_length(Runtime.text_slice(value, 0, found))
+
+job text_starts(value: Whole, prefix: Whole):
+    size = Memory.read(prefix)
+
+    provided size > Memory.read(value):
+        give 0
+
+    give Runtime.text_equal(Runtime.text_slice(value, 0, size), prefix)
+
+job text_ends(value: Whole, suffix: Whole):
+    size = Memory.read(suffix)
+    total = Memory.read(value)
+
+    provided size > total:
+        give 0
+
+    give Runtime.text_equal(Runtime.text_slice(value, total - size, total), suffix)
+
+job text_characters(value: Whole):
+    # the characters of a Phrase, one Phrase each, in one pass over its bytes: a
+    # character is a byte that starts a code point and the continuation bytes
+    # after it (bytes before the first start belong to no character, as in
+    # text_char)
+    size = Memory.read(value)
+    characters = Runtime.list_new(size, 3)
+    index = 0
+
+    during index < size also Runtime.starts_code_point(Memory.read_byte(value + 8 + index)) == 0:
+        index += 1
+
+    start = index
+
+    during index < size:
+        index += 1
+
+        during (index < size
+                also Runtime.starts_code_point(Memory.read_byte(value + 8 + index)) == 0):
+            index += 1
+
+        call Runtime.list_push(characters, Runtime.text_slice(value, start, index), 3)
+        start = index
+
+    give characters
+
+job text_integer(value: Whole):
+    trimmed = Runtime.text_trim(value)
+    size = Memory.read(trimmed)
+    index = 0
+    negative_flag = 0
+
+    provided (size > 0
+            also (Memory.read_byte(trimmed + 8) == 45 alternatively Memory.read_byte(trimmed + 8) == 43)):
+        provided Memory.read_byte(trimmed + 8) == 45:
+            negative_flag = 1
+
+        index = 1
+
+    provided index >= size:
+        call Runtime.fail_message(Memory.address("to_whole() cannot convert Phrase"))
+
+    result = 0
+
+    during index < size:
+        digit = Memory.read_byte(trimmed + 8 + index) - 48
+
+        provided digit < 0 alternatively digit > 9:
+            call Runtime.fail_message(Memory.address("to_whole() cannot convert Phrase"))
+
+        provided negative_flag == 1:
+            result = result * 10 - digit
+        otherwise:
+            result = result * 10 + digit
+
+        index += 1
+
+    give result
+
+job text_lines(value: Whole):
+    # lines split on \n, \r\n, or \r; a final line break does not add an empty
+    # line, as lines() defines
+    parts = Runtime.list_new(4, 3)
+    size = Memory.read(value)
+    start = 0
+    index = 0
+
+    during index < size:
+        byte = Memory.read_byte(value + 8 + index)
+
+        provided byte == 10 alternatively byte == 13:
+            call Runtime.list_push(parts, Runtime.text_slice(value, start, index), 3)
+
+            provided (byte == 13
+                    also index + 1 < size
+                    also Memory.read_byte(value + 9 + index) == 10):
+                index += 1
+
+            start = index + 1
+
+        index += 1
+
+    provided start < size:
+        call Runtime.list_push(parts, Runtime.text_slice(value, start, size), 3)
+
+    give parts
+
+job text_repeat(value: Whole, repeats: Whole):
+    # Phrase * Whole; a count below 1 gives empty Phrase, and results over
+    # 10000000 bytes fail
+    size = Memory.read(value)
+
+    provided repeats < 1 alternatively size == 0:
+        give Memory.address("")
+
+    provided repeats > Math.quotient(10000000, size):
+        call Runtime.fail_message(Memory.address("text repetition is limited to 10000000 bytes"))
+
+    result = Runtime.text_new(size * repeats)
+    index = 0
+
+    during index < repeats:
+        call Runtime.copy_bytes(result + 8 + size * index, value + 8, size)
+        index += 1
+
+    give result
+
+job char_text(code: Whole):
+    # a Phrase of the single byte `code` (0 to 255), for building text that
+    # holds bytes BCC literals cannot write, such as the NUL separators of a
+    # Windows environment block
+    value = Runtime.text_new(1)
+    call Memory.write_byte(value + 8, code)
+    give Memory.text(value)
+
+job byte_length(value: Phrase):
+    # the number of bytes of a Phrase (length() counts characters, which differ
+    # for non-ASCII text and for binary data)
+    give Memory.read(Memory.address(value))
+
+job slice_bytes(value: Phrase, start: Whole, stop: Whole):
+    # bytes `start` up to `leave` of a byte Phrase (the language's slice()
+    # counts characters, which binary data does not have)
+    give Memory.text(Runtime.text_slice(Memory.address(value), start, stop))
+
+job zero_bytes(byte_count: Whole):
+    result = Runtime.text_new(byte_count)
+    index = 0
+
+    during index < byte_count:
+        call Memory.write_byte(result + 8 + index, 0)
+        index += 1
+
+    give Memory.text(result)
+
+job bytes_base64(value: Phrase, alphabet: Phrase):
+    # the Base64 text of the bytes of `value` in the 64 letters of `alphabet`
+    # (the standard one and the web-safe one), = padded to a multiple of 4. It
+    # writes the text straight into one Phrase, because a Series of every byte
+    # and one of every letter would take about 40 bytes of memory that is never
+    # given back for each byte encoded, which a program that sends a screenshot
+    # each turn cannot afford
+    source = Memory.address(value) + 8
+    size = Memory.read(source - 8)
+    letters = Memory.address(alphabet) + 8
+    result = Runtime.text_new(4 * Math.quotient(size + 2, 3))
+    out = result + 8
+    index = 0
+
+    during index < size:
+        second = 0
+        third = 0
+
+        provided index + 1 < size:
+            second = Memory.read_byte(source + index + 1)
+
+        provided index + 2 < size:
+            third = Memory.read_byte(source + index + 2)
+
+        group = Math.shift_left(Memory.read_byte(source + index), 16) + Math.shift_left(second, 8)
+        group = group + third
+        call Memory.write_byte(out, Memory.read_byte(letters + Math.shift_right(group, 18)))
+
+        call Memory.write_byte(out + 1,
+                Memory.read_byte(letters + Math.bit_and(Math.shift_right(group, 12), 63)))
+
+        # 61 is =
+        call Memory.write_byte(out + 2, 61)
+        call Memory.write_byte(out + 3, 61)
+
+        provided index + 1 < size:
+            call Memory.write_byte(out + 2,
+                    Memory.read_byte(letters + Math.bit_and(Math.shift_right(group, 6), 63)))
+
+        provided index + 2 < size:
+            call Memory.write_byte(out + 3, Memory.read_byte(letters + Math.bit_and(group, 63)))
+
+        out = out + 4
+        index = index + 3
+
+    give Memory.text(result)
+
+job join_bytes(left_text: Phrase, right_text: Phrase):
+    left = Memory.address(left_text)
+    right = Memory.address(right_text)
+    result = Runtime.text_new(Memory.read(left) + Memory.read(right))
+
+    call Runtime.copy_bytes(Runtime.copy_bytes(result + 8, left + 8, Memory.read(left)), right + 8,
+            Memory.read(right))
+
+    give Memory.text(result)

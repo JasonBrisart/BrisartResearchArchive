@@ -1,0 +1,1345 @@
+## Purpose:
+##     The warden of BCC, written in BCC: what watches every program that BCC
+##     compiles. compiler/rings.bcc is the law (the ten rings, the gates, the
+##     sectors, and what each ring may know); this module reads a program
+##     against it, and nothing builds without it.
+##
+##     The watch is part of the compile and is not a step that can be left out.
+##     Pipeline.front_in refuses a program that has no ring for each of its
+##     modules (Warden.unrung), and asks Warden.review of every program the
+##     checker accepts, with the ring of each job (from where its module's file
+##     is), the module each job is in, and what the checker worked out: the
+##     typed jobs, the calls between them, and the authorities each reaches. The
+##     compiler's two ways in, Driver.fronted and Driver.inspected, first ask
+##     Warden.launch_refusal, so no program is read with tables that break their
+##     own rules. The forms of Pipeline that take no rings are the tests of BCC
+##     at ring 0, and a test of tests/structure.bcc holds that nothing else asks
+##     for them.
+##
+##     Review applies three rules, in order. The call rule (Rings.refused): a
+##     call to a lower ring goes through a gate, up to its limit. The reach rule
+##     (Warden.reached): a job reaches only the sectors its ring may use,
+##     whether by a call or by a statement. The rule of what a call may carry
+##     (Warden.leaked): a call between two rings may carry only what the
+##     receiving ring may know, so a job that reads a sector may not hand it, or
+##     call a job that would give it, to a ring that may not know it. A job
+##     holds what it learns itself (Warden.learns_in: the authorities of what it
+##     calls as well as its own) and what every job that can reach it by calls
+##     hands it (Warden.held_limits), because a call may hand its callee
+##     anything its caller holds; every job that runs holds what the whole
+##     program reads (Warden.floor).
+##
+##     Every row of a program is accounted for. The parser reads every row or
+##     refuses the program, every job is placed at a ring, and the watch
+##     (Warden.sites_of, gives, and watch) walks the typed tree of every job for
+##     every place that can bring something in, a statement whose kind has
+##     effects or a call, each with its line. The same walk gives a refusal its
+##     line (Warden.call_line, reach_line), `bcc warden` its report, and `bcc
+##     explain` and `bcc why` their routes. A refusal is said as `line N:
+##     MESSAGE`, and the Driver places it at the file of the module it is in,
+##     `PATH: line N: MESSAGE`, which BCC Studio marks on the row.
+## Communication / relationships:
+##     compiler/pipeline.bcc calls Warden.unrung before it reads a program and
+##     Warden.review after the checker accepts it (Checker.program,
+##     compiler/checker.bcc, gives the typed jobs, their effects, and the call
+##     graph). compiler/driver.bcc calls Warden.launch_refusal at the start of
+##     Driver.fronted and Driver.inspected, and says a refusal at the file of
+##     the module Warden.review names (Driver.refused_at). tools/inspect.bcc
+##     calls Warden.watch, channels, floor, operation_named, and call_line for
+##     `bcc warden`, Warden.launch for `bcc rings verify`, and Warden.sites_of
+##     and Warden.gives for `bcc explain` and `bcc why`. Reads
+##     compiler/rings.bcc (the law), compiler/effects.bcc (what each statement
+##     kind and each job reaches), and compiler/intrinsics.bcc (what an
+##     intrinsic brings). Pure: no job here has an effect. tests/warden.bcc
+##     tests every job, tests/structure.bcc holds that nothing but the tests of
+##     BCC builds a program at ring 0 and that both ways into the compiler ask
+##     the launch check, and tests/studio_problems.bcc that BCC Studio marks the
+##     row of a refusal.
+## Settings / parameters:
+##     Warden.launch() -> the problems of the warden's own tables, one line
+##     each, or []; Warden.launch_in(tables, declared, authorities) is the same
+##     for given tables (the tables keep the rules of the rings, no gate is
+##     wider than the sector it reaches, and every authority is in a sector or
+##     open to every ring). Warden.launch_text(problems) -> the refusal, naming
+##     the first and how many more, or absent; Warden.launch_refusal() ->
+##     Warden.launch_text of Warden.launch(). Warden.unrung(rings, count) ->
+##     absent, or why a program of `count` modules may not be watched with
+##     `rings`. Warden.asked(declares, asks, operations, effects) -> {"error",
+##     "module"} or absent holds a program to its asks line
+##     (compiler/parser.bcc) once the rules above have passed it: every name is
+##     an authority BCC knows (Effects.authorities), every authority of a sector
+##     that a job reaches is named (the open ones, Rings.open_authorities, need
+##     not be), and every name is reached. Warden.found_in(authorities) gives
+##     those of what audit found that BCC knows, each once and in order;
+##     Warden.askable(authorities) those among them that are in a sector, which
+##     are the ones to ask for; Warden.asks_line(authorities) is the line that
+##     says exactly that, which `bcc audit` prints as ASKS;
+##     Warden.undeclared(ring, declares, authorities) says why a program from
+##     outside BCC's folders (Rings.lowest_outside) that reaches an authority of
+##     a sector and wrote no line is refused; Warden.ledger_text(declares, asks,
+##     authorities) is what the ledger keeps of a program it accepted.
+##     Warden.impact_lines(authorities) -> seven rows, "IMPACT runs", "IMPACT
+##     adds", "IMPACT removes", "IMPACT reads", "IMPACT changes", "IMPACT
+##     shows", and "IMPACT internet", each in plain words from the authorities a
+##     program reaches: the programs it starts, the files and folders it makes
+##     or changes, what it deletes, what it reads (files, the environment, the
+##     clipboard, the keyboard), what else of the machine it changes (the
+##     clipboard), and what it shows (text in the console, a window). `bcc
+##     audit` prints them. The internet row says none, because BCC has no
+##     network and so no authority of one, and would name any authority that
+##     begins network, if BCC ever had one. The write fence:
+##     Warden.fenced_path(path) says a literal path names BCC's own code
+##     (Warden.fenced_folders: compiler, docs, examples, runtime, seed, tests,
+##     tools; Warden.fenced_files: cli.bcc, version.bcc, BCC Studio.bat) or a
+##     way out of the folder a program runs in (.. or a drive), in any case and
+##     with either slash; Warden.path_sites(tree, line, literals, dynamics)
+##     finds every path a typed tree changes (a save, a folder made, a discard,
+##     a copy to, a move from and to), the ones written in the program in
+##     `literals` and the line of each one made when it runs in `dynamics`;
+##     Warden.fence(plan, operations) -> {"error", "module"} or absent refuses a
+##     program at ring 8 or 9 (Rings.lowest_outside) that writes a fenced path.
+##     `bcc scan` says the rest: Warden.fenced_of(literals) the fenced paths
+##     once each, Warden.risk_of(authorities, fenced, dynamic) -> {"level": low,
+##     medium, or high, "why"} from a rule (high: it starts programs, deletes
+##     files, or names BCC's own code; medium: it writes files, reads the
+##     environment or the clipboard, writes the clipboard, or writes a path made
+##     when it runs), and Warden.scan_rows(...) the report row by row.
+##
+##     Warden.review(plan, homes, checked) -> absent, or {"error", "module"} for
+##     the first refusal. `plan` is {job: ring}, `homes` {job: the place of its
+##     module in the order of the modules}, and `checked` what Checker.program
+##     gave: the typed jobs (user.operations), the authorities of every job
+##     (effects), and the calls (graph). The error is `line N: MESSAGE` when the
+##     walk of the job finds a line and the message alone when it does not.
+##     Warden.refusal(checked, homes, caller, target, authority, message) places
+##     one refusal (target, the job called, and authority, what the job reaches,
+##     say which line to look for; "" for neither), Warden.located(line,
+##     message) says it, Warden.operation_named(operations, name) finds a job,
+##     and Warden.call_line(operation, target, table) and
+##     Warden.reach_line(operation, authority, effects, table, declared) give
+##     the lowest line, or 0.
+##
+##     Warden.reached(plan, effects) -> absent, or the first job that reaches an
+##     authority of a sector closed to its ring, as {"caller", "authority",
+##     "message"}. Warden.leaked(rings, graph, effects) -> absent, or the first
+##     channel that carries what the receiving ring may not know, as {"caller",
+##     "target", "message"}, the message saying how many more there are.
+##
+##     Warden.sites_of(operation, table) -> the places of a typed job that can
+##     bring something in, each {"line", "what" (the statement kind, or the job
+##     called), "call"}, found by Warden.collect_sites; a call inside an
+##     expression takes the line of the statement that holds it.
+##     Warden.gives(site, effects, table, declared) -> the authorities one place
+##     brings: its statement kind's from `table` (Effects.of_statements), an
+##     intrinsic's own, or what the job it calls reaches. Warden.watch(checked)
+##     -> {"jobs", "sites", "reaching"}: how many jobs, how many places, and
+##     each place that reaches a sector as {"job", "line", "what", "call",
+##     "authorities", "sectors"}.
+##
+##     Warden.learns(job, effects) and Warden.reaches(job, effects) -> the
+##     sectors whose data a job brings in (the ones of which it reaches an
+##     authority that brings data back) and the sectors it touches in any way,
+##     what it calls included; Warden.learns_in and Warden.reaches_in look the
+##     job up once in `effects` and take the table of sectors in hand, which a
+##     loop over a call graph does and does not ask for again, since a literal
+##     is built every time it is asked for. Warden.channels(rings, graph,
+##     effects) -> every call between jobs of two rings, each once and in the
+##     order of the graph, as {caller, caller_ring, target, target_ring,
+##     direction, caller_knows, caller_limit, target_knows, target_reaches,
+##     passes, origin, origin_ring, returns, allowed}: passes is what the caller
+##     holds that the target's ring may not know, origin the job that hands a
+##     sector in passes down to a caller that does not learn it itself (or ""),
+##     and returns what the target knows that the caller's ring may not.
+##     Warden.leak_message(channel) says it in one line.
+##
+##     Warden.edges_of(graph) -> for each job of the program, in the order of
+##     the graph, the place of each job it calls in that order, or -1 for a job
+##     that is not of the program (a library, the runtime), so a call finds its
+##     target by its place. Warden.held_limits(learned, edges, sectors) -> for
+##     each job by its place, the outermost ring that may know all it holds:
+##     what it learns itself and what every job that calls it, by any chain of
+##     calls, holds. It is found by reaching down the calls from the jobs that
+##     learn what only the innermost rings may know, then from the jobs that
+##     learn what the next may, and so on outward, so each job is reached once,
+##     at the lowest limit that reaches it, and nothing is lowered twice or
+##     copied. Warden.callers_of(graph), Warden.named(names, values),
+##     Warden.held_names(name, callers, learned, sectors), and
+##     Warden.origin_of(sector, name, callers, learned) are asked only for a
+##     call that is refused, to say who hands down what it would pass.
+##     Warden.floor(entry, effects) -> {names, limit}: what the whole program
+##     holds, which is what its entry job learns.
+## Edge cases:
+##     A refusal is the first of its rule: the first inward call without a gate
+##     in the order of the graph, the first job in name order that reaches a
+##     closed sector, the first channel that carries too much; where it can,
+##     each says how many more there are, so a program with several is fixed one
+##     at a time but is told.
+##     A program with no asks line passes Pipeline.front_in, and so do the
+##     trials of tests/warden.bcc that check programs at ring 8 without one, and
+##     `bcc audit`, which has to read such a program to write its line for it.
+##     Only Driver.fronted, the way a program is built or run, asks
+##     Warden.undeclared, and only of the ring of the program's own module: a
+##     program at ring 9 reaches no authority of a sector, and BCC's own code
+##     (rings 0 to 7) is reviewed source, not a program anyone hands BCC. A
+##     program that only prints, asks, reads the clock, draws a window, or reads
+##     its own arguments reaches only the open authorities and has nothing to
+##     ask for: 1.187.0 asked it to, which refused every program that shows a
+##     line, and was corrected in 1.190.0.
+##     The fence reads the paths written in the program and cannot read the ones
+##     made when it runs: a program that builds a path from text or from its
+##     arguments passes it, `bcc scan` counts them (PATHS n made when it runs),
+##     and the runtime refuses `..`, a drive, a data stream, a device name, and
+##     every folder that begins .bcc- when the path is opened.
+##     Reading is not fenced, only changing. The folders build and programs are
+##     not fenced: BCC's generated files and the programs that come with BCC
+##     write their own data there.
+##
+##     The line of a refusal is found by walking the typed tree of the job: the
+##     lowest line at which it calls the target or brings in the authority. A
+##     call inside an expression takes the line of the statement that holds it.
+##     A job the compiler wrote (the test blocks of a test build, the main of
+##     one) has no line, and its refusal is the message alone, as is that of a
+##     job whose tree holds no such place. The line is a label: it never changes
+##     what is refused. The module is where the job is (the homes
+##     Pipeline.front_in keeps), and a job a mode adds takes the first module.
+##
+##     A program with no ring for a module is refused and not left unwatched.
+##     BCC's own tests build programs at ring 0 (Pipeline.as_tests), the ring
+##     tests/ is placed at, where every rule passes, which is why no command may
+##     use them.
+##
+##     What a job knows is read from the authorities of what it calls as well as
+##     its own, so a job that calls a reader knows what the reader reads; a job
+##     that only writes learns nothing of the sector it writes to.
+##
+##     A channel is compared as a whole: if the caller holds a sector that the
+##     target's ring may not know, the call is refused, even when the target
+##     would never use what it was given, because the compiler sees which
+##     sectors a job reaches and not which values go where. Calling a less
+##     trusted job is not done from a job that reads nothing: every job that
+##     runs is called, by way of others, by the entry job, so every job that
+##     runs holds what the whole program reads (Warden.floor), and the ways out
+##     are to place the job at a ring that may know it, which is to trust it, or
+##     to take the reading out of the program.
+##
+##     Two jobs at one ring are not a channel, but a job at one ring that is
+##     handed what a job read still holds it: what a job holds is what it learns
+##     and what every job that can reach it by calls learns, because a call may
+##     hand its callee anything its caller holds in the arguments. The compiler
+##     does not follow the arguments, so it takes the safe side and counts all
+##     of it; and since a ring may know a sector exactly when it may use it,
+##     what a job holds is one number, the outermost ring that may know all of
+##     it, which is the lowest limit among everything learned by any job that
+##     can reach it by calls (Warden.held_limits).
+## Known limitations:
+##     The warden is the compiler: it watches what this compiler compiles. A
+##     program compiled by another compiler is not watched, and the first build
+##     of a tree is made by the compiler of another version that builds it (the
+##     one thing the version lock lets a compiler of another version do), which
+##     `bcc reseal` then replaces with the compiler this tree builds.
+##     It is no sandbox against a person who can write BCC's own folders
+##     (compiler/rings.bcc has the rest).
+##     An asks line names authorities, not files: a program that asks for
+##     storage.write says it writes, and the storage sector says where. It is
+##     checked when the program is compiled, and a compiled program carries
+##     nothing of it, so an executable that anything but BCC starts is not held
+##     to it, as it is not held to the rings.
+##     The impact rows say the kind of thing a program does and not the thing:
+##     the paths it writes and the programs it starts are chosen when it runs,
+##     so they are in the ledger (`bcc ledger summary`) and not in the audit.
+##     The fence is a rule about names, not about what a program does with them:
+##     a program placed at ring 8 that writes a path it made, through a symbolic
+##     link, or by starting another program that does, is not seen here; what
+##     keeps BCC's own code from being changed by a program is the three
+##     together, this fence, the runtime's refusal of paths, and the ring of the
+##     program, and a program that must not be trusted with files is placed at
+##     ring 9, which has none.
+##
+##     What it holds back is what a job could have learned from a sector, by the
+##     sectors it reaches or is handed, and not which of its values a call
+##     passes, so a program that must hand a less trusted job something read
+##     from a file cannot, and has to be placed at a ring that may know it. What
+##     comes back from a less trusted job is not restricted: the rules hold back
+##     what may be known and not what may be believed. What comes through an
+##     authority that every ring may use (console, clock, random, a window of
+##     its own, the program's arguments) is known to every ring.
+##
+##     A `react` handler is only a name that the window hands back in an event,
+##     so the program runs it with a call of its own, which is a call the graph
+##     holds. A job that is never called still counts: it holds what its own
+##     callers hand it and what it reads, and may not call what a ring that may
+##     not know it cannot, because the next edit may call it. A window is state
+##     shared by every job of the program (the GUI library keeps it in one
+##     place), so a job that writes what it knows there and another that reads
+##     it back share it with no call between them; that is covered because both
+##     are reached from the entry job, which holds what both learn.
+##
+##     Every row is read and placed at a ring, but the watch looks only at the
+##     places that can bring something in or cross a ring, since a row that does
+##     arithmetic on values it was given can do neither; `bcc warden` says how
+##     many rows were read and how many places were looked at. The line of a
+##     refusal is found in a typed tree whose shape the checker decides, so a
+##     change of that shape loses the line and not the refusal.
+##
+##     What the warden costs was counted, with the cost of the runtime
+##     primitives it uses (a Card lookup is a scan, and every Card update copies
+##     the Card, and a literal is built entry by entry), by running this source
+##     in an interpreter outside BCC, not by timing a build. On bcc.exe, 669
+##     jobs checked against a runtime of 1,054, the launch check is about 213
+##     thousand loop steps and 0.03 MB, and the review is about 10.4 million
+##     steps and 0.5 MB (the call rule 2.7 million, the reach rule 2.3 million,
+##     the rule of what a call may carry 5.4 million), 1 of 6.6 of the effects
+##     closure the checker runs on the same program (68 million); BCC Studio,
+##     374 jobs, is 4.4 million and the largest test, 596 jobs, 9.8 million. It
+##     grows faster than the program, about as the 1.6 to 1.8 power: 10.4
+##     million steps at 669 jobs, 32 million at 1,338, and 109 million at 2,676,
+##     where the call rule is the steepest part (37 million), since
+##     Rings.crossings looks each target up in the card of the rings by name,
+##     where the rule of what a call may carry looks it up by place. `bcc
+##     warden`, which walks every job's tree, costs about 23 million steps and
+##     8.6 MB on bcc.exe, once for a command. What these cost in seconds on a
+##     Windows ARM64 machine is not known, since nothing could be run.
+## Examples:
+##     Warden.unrung([], 1)                    -> "a ring is needed for each module: 1 modules and 0 rings"
+##     Warden.located(12, "ring violation: ")  -> "line 12: ring violation: "
+##     Warden.review(plan, homes, checked)     -> {"error": "line 4: ring violation: Program.start (ring 9, untrusted code) reaches storage.read, which is the storage sector ...", "module": 1}
+##     Warden.review(plan, homes, checked)     -> absent    (the program complies)
+
+raw mode
+needs "rings.bcc"
+needs "effects.bcc"
+needs "intrinsics.bcc"
+
+library Warden:
+    # ---------- the front door: every compile asks it ----------
+    job launch_in(tables: Card, declared: Card, authorities: Series):
+        # the problems of the warden's own tables, one line each, or []: the
+        # tables keep the rules of the rings (Rings.consistency), no job that
+        # reaches a sector is a gate for a ring beyond it (Rings.gate_problems),
+        # and every authority there is is in a sector or open to every ring
+        # (Rings.unclassified), so no ring is left unsaid on what it may know
+        problems = Rings.consistency(tables)
+        problems = problems + Rings.gate_problems(declared, tables)
+
+        walk authority through Rings.unclassified(authorities):
+            add "the authority " + authority + " is in no sector and is not open to every ring, so no ring is told whether it may know it" to problems
+
+        give problems
+
+    job launch():
+        # Warden.launch_in of the tables as they stand: what `bcc rings verify`
+        # prints, and what every compile asks before it reads a program
+        give Warden.launch_in(Rings.tables(), Effects.declared(), Effects.authorities())
+
+    job launch_text(problems: Series):
+        # the refusal for a list of problems, or absent when there are none: the
+        # warden does not watch with tables that break their own rules, since
+        # what it would decide with them is not what the rings say
+        provided measure(problems) == 0:
+            give absent
+
+        said = "the warden will not watch a program with tables that break their own rules: " + problems[0]
+
+        provided measure(problems) > 1:
+            said = said + " (and " + to_phrase(measure(problems) - 1) + " more; `bcc rings verify` lists every one)"
+
+        give said
+
+    job launch_refusal():
+        # the refusal of every compile when the tables are unsound, or absent
+        give Warden.launch_text(Warden.launch())
+
+    job unrung(rings: Series, count: Whole):
+        # why a program of `count` modules may not be watched with these rings,
+        # or absent: each module has a ring, and a program that comes with none
+        # is refused and not left unwatched
+        provided measure(rings) != count:
+            give "a ring is needed for each module: " + to_phrase(count) + " modules and " + to_phrase(measure(rings)) + " rings"
+
+        give absent
+
+    job review(plan: Card, homes: Card, checked: Card):
+        # the program the checker accepted, watched: the three rules in order,
+        # and the first refusal as {"error": the message, with the line it is at
+        # when the walk of the job finds one, "module": the place in the order
+        # of the modules that the job is in}, or absent when the program
+        # complies.
+        # `plan` is the ring of each job, `homes` the module of each job, and
+        # `checked` what Checker.program gave: the typed jobs, their effects,
+        # and the calls between them. The call rule is Rings.refused, the reach
+        # rule Warden.reached, and the rule of what a call may carry
+        # Warden.leaked
+        refused = Rings.refused(plan, checked.graph)
+
+        provided refused != absent:
+            give Warden.refusal(checked, homes, refused.caller, refused.target, "", refused.text)
+
+        reached = Warden.reached(plan, checked.effects)
+
+        provided reached != absent:
+            give Warden.refusal(checked, homes, reached.caller, "", reached.authority,
+                    reached.message)
+
+        leaked = Warden.leaked(plan, checked.graph, checked.effects)
+
+        provided leaked != absent:
+            give Warden.refusal(checked, homes, leaked.caller, leaked.target, "", leaked.message)
+
+        give absent
+
+    job refusal(checked: Card, homes: Card, caller: Phrase, target: Phrase, authority: Phrase,
+            message: Phrase):
+        # one refusal, placed: the line and the module are looked for only now
+        # that there is something to place. `target` is the job called, or "";
+        # `authority` is what the job reaches, or ""; either says which line
+        table = Effects.of_statements()
+        declared = Effects.declared()
+        line = 0
+        operation = Warden.operation_named(checked.user.operations, caller)
+
+        provided operation != absent:
+            provided target != "":
+                line = Warden.call_line(operation, target, table)
+
+            provided authority != "":
+                line = Warden.reach_line(operation, authority, checked.effects, table, declared)
+
+        module = 0
+
+        provided keeps_key(homes, caller):
+            module = homes[caller]
+
+        give {"error": Warden.located(line, message), "module": module}
+
+    job located(line: Whole, message: Phrase):
+        # a message at a line, as the compiler says every refusal that has one
+        # (`line N: MESSAGE`, which BCC Studio marks on the row), or the message
+        # alone for a job the compiler wrote and that has no line
+        provided line > 0:
+            give "line " + to_phrase(line) + ": " + message
+
+        give message
+
+    # ---------- the watch: every place a job can bring something in ----------
+    job collect_sites(value: Mixed, line: Mixed, sites: Series, table: Card):
+        # every place in a typed tree that can bring in an authority: statements
+        # whose kind has effects (save, show, ...) and calls of other jobs, each
+        # as {"line", "what" (statement kind or call target), "call"}; a call
+        # inside an expression takes the line of the statement that holds it
+        kind = kind_of(value)
+
+        provided kind == "Series":
+            walk item through value:
+                call Warden.collect_sites(item, line, sites, table) as ignored
+        otherwise provided kind == "Card":
+            here = line
+
+            provided keeps_key(value, "line") also kind_of(value.line) == "Whole":
+                here = value.line
+
+            provided keeps_key(value, "kind") also kind_of(value.kind) == "Phrase":
+                provided keeps_key(value, "line") also keeps_key(table, value.kind):
+                    add {"line": here, "what": value.kind, "call": no} to sites
+
+                provided (value.kind == "call"
+                        also keeps_key(value, "arguments")
+                        also kind_of(value.target) == "Phrase"):
+                    add {"line": here, "what": value.target, "call": yes} to sites
+
+            walk key through field_names(value):
+                child = value[key]
+
+                provided kind_of(child) == "Series" alternatively kind_of(child) == "Card":
+                    call Warden.collect_sites(child, here, sites, table) as ignored
+
+        give 0
+
+    job sites_of(operation: Card, table: Card):
+        sites = []
+        call Warden.collect_sites(operation.body, operation.line, sites, table) as ignored
+        give sites
+
+    job gives(site: Card, effects: Card, table: Card, declared: Card):
+        # the authorities one site brings into its job
+        provided lacking site.call:
+            give table[site.what]
+
+        intrinsic = Intrinsics.find(site.what)
+
+        provided intrinsic != absent:
+            provided intrinsic.effect == absent:
+                give []
+
+            give [intrinsic.effect]
+
+        give Effects.of_call(effects, site.what, declared)
+
+    job operation_named(operations: Series, name: Phrase):
+        # the typed job with this full name, or absent
+        walk operation through operations:
+            provided operation.full == name:
+                give operation
+
+        give absent
+
+    job call_line(operation: Card, target: Phrase, table: Card):
+        # the first line of the job at which it calls `target`, or 0 when no
+        # line says so
+        found = 0
+
+        walk site through Warden.sites_of(operation, table):
+            provided (site.call
+                    also site.what == target
+                    also site.line > 0
+                    also (found == 0 alternatively site.line < found)):
+                found = site.line
+
+        give found
+
+    job reach_line(operation: Card, authority: Phrase, effects: Card, table: Card, declared: Card):
+        # the first line of the job at which it brings in `authority`, by a
+        # statement or by a call to a job that reaches it, or 0 when no line
+        # says so
+        found = 0
+
+        walk site through Warden.sites_of(operation, table):
+            provided site.line > 0 also (found == 0 alternatively site.line < found):
+                provided authority among Warden.gives(site, effects, table, declared):
+                    found = site.line
+
+        give found
+
+    job watch(checked: Card):
+        # everything the warden saw of a program, as {"jobs", "sites",
+        # "reaching"}:
+        # how many jobs, how many places can bring something in (statements
+        # whose kind has effects, and calls), and each of those that reaches a
+        # sector, as {"job", "line", "what", "call", "authorities", "sectors"},
+        # in the order of the jobs and then of the lines
+        table = Effects.of_statements()
+        declared = Effects.declared()
+        sectors = Rings.sectors()
+        count = 0
+        found = []
+
+        walk operation through checked.user.operations:
+            walk site through Warden.sites_of(operation, table):
+                count = count + 1
+                brought = Warden.gives(site, checked.effects, table, declared)
+                touched = Rings.reaches_of(brought, sectors)
+
+                provided measure(touched) > 0:
+                    add {"job": operation.full, "line": site.line, "what": site.what,
+                            "call": site.call,
+                            "authorities": brought, "sectors": touched} to found
+
+        give {"jobs": measure(checked.user.operations), "sites": count, "reaching": found}
+
+    # ---------- the rules on a program ----------
+    job reached(plan: Card, effects: Card):
+        # the first job of the program that reaches an authority of a sector
+        # closed to its ring, as {"caller", "authority", "message"}, or absent.
+        # `plan` is the ring of each job and `effects` the authorities each job
+        # reaches, what it calls included (compiler/effects.bcc). A call to a
+        # gate is held to its limit by Rings.refused; this holds the rest, the
+        # statements that reach storage and every authority a call brings with
+        # it, to the limit of the sector the authority belongs to
+        sectors = Rings.sectors()
+
+        walk name through in_order(field_names(plan)):
+            ring = plan[name]
+
+            provided keeps_key(effects, name):
+                walk authority through effects[name]:
+                    walk sector through sectors:
+                        provided authority among sector.authorities also ring > sector.limit:
+                            give {"caller": name, "authority": authority,
+                                    "message": Warden.reach_message(name, ring, authority, sector)}
+
+        give absent
+
+    job asked(declares: Truth, asks: Series, operations: Series, effects: Card):
+        # the program held to its asks line (compiler/parser.bcc), as {"error",
+        # "module"}, or absent: every name it asks for is an authority BCC knows
+        # (Effects.authorities), every authority of a sector that one of its
+        # jobs reaches is one it asks for, and every one it asks for is reached,
+        # so the line says what the program needs to run, no more. The open
+        # authorities (Rings.open_authorities) need not be asked for, and may
+        # be, when reached. What only the runtime does inside (memory, the calls
+        # into Windows) is not an authority and is not asked for. A program
+        # without the line is held to the rings alone
+        provided lacking declares:
+            give absent
+
+        known = Effects.authorities()
+        everyone = Rings.open_authorities()
+
+        walk name through asks:
+            provided lacking (name among known):
+                give {"error": "asks names " + name + ", which is not an authority BCC knows; the authorities are " + stitch(known,
+                        ", "),
+                        "module": 0}
+
+        used = []
+
+        walk operation through operations:
+            provided keeps_key(effects, operation.full):
+                walk authority through effects[operation.full]:
+                    provided authority among known:
+                        provided (lacking (authority among asks)
+                                also lacking (authority among everyone)):
+                            give {"error": Warden.unasked_message(operation.full, authority, asks),
+                                    "module": 0}
+
+                        provided lacking (authority among used):
+                            add authority to used
+
+        walk name through asks:
+            provided lacking (name among used):
+                give {"error": "the program asks for " + name + ", which nothing it runs reaches: an asks line names exactly what the program needs, so take it out",
+                        "module": 0}
+
+        give absent
+
+    job found_in(authorities: Series):
+        # the authorities, out of what audit found a program reaches, that BCC
+        # knows, each once and in order: not what the runtime does inside
+        # (memory, the calls into Windows), which is no authority
+        known = Effects.authorities()
+        named = []
+
+        walk authority through authorities:
+            provided authority among known also lacking (authority among named):
+                add authority to named
+
+        give in_order(named)
+
+    job askable(authorities: Series):
+        # the authorities a program must ask for: those it reaches that are in a
+        # sector. The open ones (Rings.open_authorities: printing, the keyboard,
+        # the clock, random numbers, a window, its own arguments) are every
+        # ring's, so a program that only prints or draws has nothing to ask for
+        named = []
+
+        walk authority through Warden.found_in(authorities):
+            provided lacking (authority among Rings.open_authorities()):
+                add authority to named
+
+        give named
+
+    job asks_line(authorities: Series):
+        # the asks line that says exactly what a program reaches, ready to be
+        # written into it: what `bcc audit` prints as ASKS and what the warden
+        # asks of a program that did not write one (Warden.undeclared)
+        named = Warden.askable(authorities)
+
+        provided measure(named) == 0:
+            give "asks nothing"
+
+        give "asks " + stitch(named, ", ")
+
+    job listed(items: Series):
+        provided measure(items) == 0:
+            give "nothing"
+
+        give stitch(items, ", ")
+
+    job impact_lines(authorities: Series):
+        # what a program does to the machine and to the world, in plain words,
+        # from the authorities audit found it reaches: one row each for the
+        # programs it starts, the files and folders it makes or changes, what it
+        # removes, what it reads, what else of the machine it changes, what it
+        # shows, and whether it needs the internet. The paths and the programs
+        # are chosen when it runs, so what is said is the kind of thing and not
+        # the thing; the ledger has each one (bcc ledger summary)
+        named = Warden.found_in(authorities)
+        rows = []
+        runs = "none"
+        adds = "none"
+        removes = "none"
+
+        provided "process.run" among named:
+            runs = "starts other programs, chosen when it runs, each a line of the ledger"
+
+        provided "storage.write" among named:
+            adds = "makes or changes files and folders, chosen when it runs, each a line of the ledger"
+
+        provided "storage.delete" among named:
+            removes = "deletes files and folders"
+
+        reads = []
+
+        walk pair through [["storage.read", "files"], ["environment.read", "the environment"],
+                ["clipboard.read", "the clipboard"], ["console.read", "the keyboard"]]:
+            provided pair[0] among named:
+                add pair[1] to reads
+
+        changes = []
+
+        walk pair through [["clipboard.write", "the clipboard"]]:
+            provided pair[0] among named:
+                add pair[1] to changes
+
+        shows = []
+
+        walk pair through [["console.write", "text in the console"],
+                ["gui.use", "a window of its own"]]:
+            provided pair[0] among named:
+                add pair[1] to shows
+
+        network = []
+
+        walk name through authorities:
+            provided begins_with(name, "network."):
+                add name to network
+
+        internet = "none: BCC has no network, so a program it builds cannot need the internet"
+
+        provided measure(network) > 0:
+            internet = "needs the internet: " + stitch(without_repeats(network), ", ")
+
+        add "IMPACT runs: " + runs to rows
+        add "IMPACT adds: " + adds to rows
+        add "IMPACT removes: " + removes to rows
+        add "IMPACT reads: " + Warden.listed(reads) to rows
+        add "IMPACT changes: " + Warden.listed(changes) to rows
+        add "IMPACT shows: " + Warden.listed(shows) to rows
+        add "IMPACT internet: " + internet to rows
+        give rows
+
+    job fenced_files():
+        # the files at the root of the BCC folder that a program does not write
+        give ["cli.bcc", "version.bcc", "bcc studio.bat"]
+
+    job fenced_folders():
+        # the folders of BCC's own code, that a program does not write into:
+        # not build (what BCC generates, which programs write to as they run)
+        # and not programs (the programs that come with BCC, each a folder of
+        # its own, which write their own data)
+        give ["compiler", "docs", "examples", "runtime", "seed", "tests", "tools"]
+
+    job fenced_path(path: Phrase):
+        # whether a literal path names a place a program may not write: BCC's
+        # own code (Warden.fenced_folders, Warden.fenced_files), or a way out of
+        # the folder a program runs in (.. or a drive, which the runtime refuses
+        # to open as well). Case and the kind of slash do not matter
+        pieces = []
+
+        walk piece through cut_at(stitch(cut_at(in_lowercase(path), "\\"), "/"), "/"):
+            provided piece != "" also piece != ".":
+                add piece to pieces
+
+        provided measure(pieces) == 0:
+            give no
+
+        walk piece through pieces:
+            provided piece == ".." alternatively ":" among piece:
+                give yes
+
+        give pieces[0] among Warden.fenced_folders() alternatively pieces[0] among Warden.fenced_files()
+
+    job written_fields(kind: Phrase):
+        # the fields of a storage statement that name a path it changes: what a
+        # program saves, a folder it makes, what it discards, where it copies
+        # to, and where it moves from and to. What it only reads is not one
+        provided kind == "save" alternatively kind == "make_folder" alternatively kind == "delete":
+            give ["path"]
+
+        provided kind == "copy":
+            give ["to"]
+
+        provided kind == "move":
+            give ["from", "to"]
+
+        give []
+
+    job path_sites(value: Mixed, line: Mixed, literals: Series, dynamics: Series):
+        # every path a typed tree changes: one {"line", "what", "path"} in
+        # `literals` for a path written in the program, and the line in
+        # `dynamics` for a path that is made when it runs
+        kind = kind_of(value)
+
+        provided kind == "Series":
+            walk item through value:
+                call Warden.path_sites(item, line, literals, dynamics) as ignored
+        otherwise provided kind == "Card":
+            here = line
+
+            provided keeps_key(value, "line") also kind_of(value.line) == "Whole":
+                here = value.line
+
+            provided keeps_key(value, "kind") also kind_of(value.kind) == "Phrase":
+                walk field through Warden.written_fields(value.kind):
+                    provided keeps_key(value, field):
+                        node = value[field]
+
+                        provided (kind_of(node) == "Card"
+                                also keeps_key(node, "kind")
+                                also node.kind == "text"):
+                            add {"line": here, "what": value.kind, "path": node.value} to literals
+                        otherwise:
+                            add here to dynamics
+
+            walk key through field_names(value):
+                child = value[key]
+
+                provided kind_of(child) == "Series" alternatively kind_of(child) == "Card":
+                    call Warden.path_sites(child, here, literals, dynamics) as ignored
+
+        give 0
+
+    job fence(plan: Card, operations: Series):
+        # the write fence, {"error", "module"} or absent: a program placed at
+        # ring 8 or 9 (Rings.lowest_outside) does not write BCC's own code by a
+        # path written in it. A path made when the program runs cannot be seen
+        # here, and `bcc scan` says how many there are; the runtime refuses
+        # `..`, a drive, and the folders that begin .bcc-
+        walk operation through operations:
+            provided (keeps_key(plan, operation.full)
+                    also plan[operation.full] >= Rings.lowest_outside()):
+                literals = []
+                dynamics = []
+                call Warden.path_sites(operation.body, operation.line, literals, dynamics) as found
+
+                walk site through literals:
+                    provided Warden.fenced_path(site.path):
+                        give {"error": (operation.full + " (ring " + to_phrase(plan[operation.full]) + ", "
+                                + Rings.name_of(plan[operation.full]) + ") writes " + site.path + " on line "
+                                + to_phrase(site.line) + ", which is BCC's own code, or a way out of the folder it runs in:"
+                                + " a program does not write there. It writes in its own folder, or in build/"),
+                                "module": 0}
+
+        give absent
+
+    job risk_of(authorities: Series, fenced: Whole, dynamic: Whole):
+        # how much a program can do to the machine, from what it reaches, as
+        # {"level": low, medium, or high, "why": the reasons}. High: it starts
+        # programs, deletes files, or names a path in BCC's own code. Medium:
+        # it writes files, reads the environment or the clipboard, writes the
+        # clipboard, or writes a path it makes when it runs. Low: nothing of
+        # those. A rule and not a score, so the same program is the same level,
+        # and the reasons say why
+        named = Warden.found_in(authorities)
+        high = []
+        medium = []
+
+        walk pair through [["process.run", "it starts other programs"],
+                ["storage.delete", "it deletes files or folders"]]:
+            provided pair[0] among named:
+                add pair[1] to high
+
+        provided fenced > 0:
+            add "it names " + to_phrase(fenced) + " path(s) in BCC's own code" to high
+
+        walk pair through [["storage.write", "it writes files or folders"],
+                ["environment.read", "it reads the environment"],
+                ["clipboard.read", "it reads the clipboard"],
+                ["clipboard.write", "it writes the clipboard"]]:
+            provided pair[0] among named:
+                add pair[1] to medium
+
+        provided dynamic > 0:
+            add to_phrase(dynamic) + " path(s) it writes are made when it runs" to medium
+
+        provided measure(high) > 0:
+            give {"level": "high", "why": high + medium}
+
+        provided measure(medium) > 0:
+            give {"level": "medium", "why": medium}
+
+        give {"level": "low", "why": ["it reaches nothing beyond what every ring has"]}
+
+    job fenced_of(literals: Series):
+        # the literal paths of path_sites that name a place a program may not
+        # write, each once, in the order they are written
+        found = []
+
+        walk site through literals:
+            provided Warden.fenced_path(site.path) also lacking (site.path among found):
+                add site.path to found
+
+        give found
+
+    job scan_rows(path: Phrase, ring: Whole, declares: Truth, asks: Series, authorities: Series,
+            literals: Series, dynamics: Series):
+        # the report of `bcc scan`, row by row: the program, its ring, what it
+        # says it needs, what it reaches, the paths it changes and how many are
+        # made when it runs, the fence, what it does in plain words
+        # (Warden.impact_lines), and the level of risk with its reasons
+        rows = ["SCAN " + path, "RING " + to_phrase(ring) + " " + Rings.name_of(ring)]
+        said = "none written"
+
+        provided declares:
+            said = "asks nothing"
+
+            provided measure(asks) > 0:
+                said = "asks " + stitch(asks, ", ")
+
+        add "ASKS " + said to rows
+        add "REACHES " + Warden.listed(Warden.found_in(authorities)) to rows
+        shown = []
+        fenced = Warden.fenced_of(literals)
+
+        walk site through literals:
+            add site.what + " " + site.path + " (line " + to_phrase(site.line) + ")" to shown
+
+        add "PATHS " + to_phrase(measure(literals)) + " written in the program: " + Warden.listed(shown) to rows
+        add "PATHS " + to_phrase(measure(dynamics)) + " made when it runs, which only the ledger will show" to rows
+
+        provided measure(fenced) == 0:
+            add "FENCE none of its paths is in BCC's own code" to rows
+        otherwise:
+            add "FENCE " + to_phrase(measure(fenced)) + " path(s) in BCC's own code: " + Warden.listed(fenced) to rows
+
+        rows = rows + Warden.impact_lines(authorities)
+        risk = Warden.risk_of(authorities, measure(fenced), measure(dynamics))
+        add "RISK " + risk.level + ": " + Warden.listed(risk.why) to rows
+        give rows
+
+    job undeclared(ring: Whole, declares: Truth, authorities: Series):
+        # why a program at `ring` that reaches an authority of a sector and has
+        # no asks line is refused, or absent. A program the host runs from
+        # outside BCC's own folders (Rings.lowest_outside) must say what it
+        # needs to run, so that what it was given is on its own page and in the
+        # ledger, and a program that only computes, prints, reads the clock, or
+        # draws a window needs to say nothing
+        provided declares alternatively ring < Rings.lowest_outside():
+            give absent
+
+        line = Warden.asks_line(authorities)
+
+        provided line == "asks nothing":
+            give absent
+
+        give ("this program is at ring " + to_phrase(ring) + " (" + Rings.name_of(ring)
+                + ") and reaches " + excerpt(line, 5, measure(line))
+                + ", and does not say so: a program outside BCC's own folders must say what it needs to run."
+                + " Add this line after its needs lines: " + line)
+
+    job ledger_text(declares: Truth, asks: Series, authorities: Series):
+        # what the ledger keeps of a program that was accepted: what it said it
+        # needs and what it reaches, so a program that reaches more than it
+        # said, or said nothing, can be found afterwards
+        said = "undeclared"
+
+        provided declares:
+            said = "none"
+
+            provided measure(asks) > 0:
+                said = stitch(asks, ",")
+
+        reaches = "none"
+        named = Warden.askable(authorities)
+
+        provided measure(named) > 0:
+            reaches = stitch(named, ",")
+
+        give "asks=" + said + " reaches=" + reaches
+
+    job unasked_message(job_name: Phrase, authority: Phrase, asks: Series):
+        # why a job reaches what the program did not ask for, and what to do
+        said = "nothing"
+
+        provided measure(asks) > 0:
+            said = stitch(asks, ", ")
+
+        give ("the program asks for " + said + ", and " + job_name + " reaches " + authority
+                + ", directly or through what it calls: add " + authority
+                + " to the asks line, or take the reach out of the program")
+
+    job reach_message(name: Phrase, ring: Whole, authority: Phrase, sector: Card):
+        # why a job reaches an authority of a sector its ring may not reach, in
+        # two pieces so no row is a long chain of joins
+        who = "ring violation: " + name + " (ring " + to_phrase(ring) + ", " + Rings.name_of(ring) + ") reaches " + authority
+
+        give (who + ", which is the " + sector.name + " sector (" + sector.what + "): it is for code at ring "
+                + to_phrase(sector.limit) + " or lower; see `bcc rings`, or let the host build the program at ring 8 with BCC_RING=8")
+
+    job leaked(rings: Card, graph: Card, effects: Card):
+        # the first channel of the program that carries what the receiving ring
+        # may not know, as {"caller", "target", "message"} (the message says how
+        # many more there are), or absent. Placement is the only permission:
+        # what two rings may share is what both may know, and a program gets a
+        # ring from where its file is and from the host, never from what it says
+        refused = []
+
+        walk channel through Warden.channels(rings, graph, effects):
+            provided lacking channel.allowed:
+                add channel to refused
+
+        provided measure(refused) == 0:
+            give absent
+
+        said = Warden.leak_message(refused[0])
+
+        provided measure(refused) > 1:
+            said = said + " (and " + to_phrase(measure(refused) - 1) + " more calls that carry what the receiver may not know)"
+
+        give {"caller": refused[0].caller, "target": refused[0].target, "message": said}
+    # ---------- what a job learns, what it holds, and the channels between
+    # rings ----------
+
+    job learns_in(name: Phrase, effects: Card, sectors: Series):
+        # the sectors whose data the job `name` brings in, what it calls
+        # included: Rings.learns_of what `effects` (the authorities of every
+        # job, compiler/effects.bcc) says it reaches. The job is looked up once,
+        # and `sectors` is the table in hand, since a literal is built every
+        # time it is asked for
+        own = []
+
+        provided keeps_key(effects, name):
+            own = effects[name]
+
+        give Rings.learns_of(own, sectors)
+
+    job learns(name: Phrase, effects: Card):
+        # Warden.learns_in of the sectors as they stand
+        give Warden.learns_in(name, effects, Rings.sectors())
+
+    job reaches_in(name: Phrase, effects: Card, sectors: Series):
+        # the sectors the job `name` touches in any way, what it calls included:
+        # Rings.reaches_of what `effects` says it reaches
+        own = []
+
+        provided keeps_key(effects, name):
+            own = effects[name]
+
+        give Rings.reaches_of(own, sectors)
+
+    job reaches(name: Phrase, effects: Card):
+        # Warden.reaches_in of the sectors as they stand
+        give Warden.reaches_in(name, effects, Rings.sectors())
+
+    job edges_of(graph: Card):
+        # where each job called by a job of the program stands, so that it can
+        # be reached by its place and not looked up by its name again: for each
+        # job of `graph`, in its order, a Series with one place for each job it
+        # calls, in the order it lists them, the place in the order of the graph
+        # or -1 for a job that is not of the program (a library, the runtime).
+        # Each name is looked up once, here
+        names = field_names(graph)
+        calls = field_values(graph)
+        found = []
+
+        walk position through counting(0, measure(names)):
+            at = []
+
+            walk target through calls[position]:
+                add place_of(names, target) to at
+
+            add at to found
+
+        give found
+
+    job named(names: Series, values: Series):
+        # `values` as a Card, each under the name in the same place of `names`
+        found = {}
+
+        walk position through counting(0, measure(names)):
+            found = card_set(found, names[position], values[position])
+
+        give found
+
+    job callers_of(graph: Card):
+        # who calls each job of the program: {job: the jobs that call it}, in
+        # the order of the graph. A call to anything that is not a job of the
+        # program (a library, the runtime) is not in it, since what is called
+        # there does not call back. It is asked only for a call that is refused,
+        # to say who hands down what it would pass
+        found = {}
+
+        walk caller through field_names(graph):
+            walk target through graph[caller]:
+                provided keeps_key(graph, target):
+                    listed = []
+
+                    provided keeps_key(found, target):
+                        listed = found[target]
+
+                    provided lacking (caller among listed):
+                        found = card_set(found, target, listed + [caller])
+
+        give found
+
+    job held_limits(learned: Series, edges: Series, sectors: Series):
+        # for each job of the program, by its place in the order of the graph,
+        # the outermost ring that may know all it holds: what it learns itself
+        # (learned[place], the sector names, Rings.learns_of) and what every job
+        # that calls it hands it, since a call may hand its callee anything its
+        # caller holds, in the arguments it is called with, and so on down every
+        # chain of calls. A ring may know a sector exactly when it may use it,
+        # so what a job holds is one number, the lowest limit among what it
+        # holds (Rings.limit_of), and handing down is a minimum along the calls.
+        # It is found by reaching down the calls from the jobs that learn what
+        # only the innermost rings may know, then from the jobs that learn what
+        # the next may, and so on outward: each job is reached once, by the
+        # lowest limit that reaches it, which is what it holds, so no number is
+        # lowered twice and nothing is copied. A job nothing reaches holds
+        # nothing, which is the limit of every ring. `edges` is Warden.edges_of
+        # of the graph
+        count = measure(learned)
+        own = []
+
+        walk names through learned:
+            add Rings.limit_of(names, sectors) to own
+
+        steps = []
+
+        walk sector through sectors:
+            provided sector.limit < Rings.fallback() also lacking (sector.limit among steps):
+                add sector.limit to steps
+
+        order = []
+        reached = []
+
+        walk step through in_order(steps):
+            at = measure(order)
+
+            walk place through counting(0, count):
+                provided own[place] == step also lacking (place among order):
+                    add place to order
+                    add step to reached
+
+            during at < measure(order):
+                current = order[at]
+                at = at + 1
+
+                walk target through edges[current]:
+                    provided target >= 0 also lacking (target among order):
+                        add target to order
+                        add step to reached
+
+        held = []
+
+        walk place through counting(0, count):
+            where = place_of(order, place)
+            limit = Rings.fallback()
+
+            provided where >= 0:
+                limit = reached[where]
+
+            add limit to held
+
+        give held
+
+    job held_names(name: Phrase, callers: Card, learned: Card, sectors: Series):
+        # the sector names the job `name` holds: what it learns and what every
+        # job that reaches it by calls learns (a search up the callers). It is
+        # asked only for a call that is refused, to say what would be passed:
+        # the decision itself is Warden.held_limits
+        queue = [name]
+        at = 0
+        found = []
+
+        during at < measure(queue):
+            current = queue[at]
+            at = at + 1
+
+            provided keeps_key(learned, current):
+                found = Rings.joined(found, learned[current], sectors)
+
+            provided keeps_key(callers, current):
+                walk above through callers[current]:
+                    provided lacking (above among queue):
+                        add above to queue
+
+        give found
+
+    job origin_of(sector: Phrase, name: Phrase, callers: Card, learned: Card):
+        # the job nearest above `name`, by calls, that itself learns `sector`:
+        # who hands it down, or "" when none does
+        queue = [name]
+        at = 0
+
+        during at < measure(queue):
+            current = queue[at]
+            at = at + 1
+
+            provided (current != name
+                    also keeps_key(learned, current)
+                    also sector among learned[current]):
+                give current
+
+            provided keeps_key(callers, current):
+                walk above through callers[current]:
+                    provided lacking (above among queue):
+                        add above to queue
+
+        give ""
+
+    job channels(rings: Card, graph: Card, effects: Card):
+        # every call in `graph` between jobs of two different rings, each once
+        # and in the order of the graph. A call is a channel: what the caller
+        # holds can travel to the target in what it passes, and what the target
+        # knows can travel back in what it gives. The caller holds what it
+        # learns itself and what is handed to it by every job that calls it
+        # (Warden.held_limits), so a job that reaches nothing but is called by a
+        # job that reads a file may not pass the file on. {"caller",
+        # "caller_ring", "target", "target_ring", "direction": inward (to a
+        # lower ring) or outward, "caller_knows": the sectors the caller learns
+        # itself, "caller_limit": the outermost ring that may know all the
+        # caller holds, "target_knows", "target_reaches": the sectors, "passes":
+        # what the caller holds that the target's ring may not know, "origin":
+        # the job that hands a sector in "passes" down to a caller that does not
+        # learn it itself, or "", and "origin_ring", "returns": what the target
+        # knows that the caller's ring may not, "allowed": nothing passes either
+        # way}.
+        # Every job of the program is looked up once, in the effects and in the
+        # rings, and kept by its place in the order of the graph, so a call
+        # finds its target by its place and not by its name; a target that is
+        # not a job of the program (a library, the runtime) is looked up when a
+        # call to it crosses between rings. Who calls each job is worked out
+        # only for a call that is refused, to say who hands down what it would
+        # pass
+        tables = Rings.tables()
+        sectors = tables.sectors
+        names = field_names(graph)
+        calls = field_values(graph)
+        count = measure(names)
+        learned = []
+        touched = []
+        ringed = []
+
+        walk name through names:
+            own = []
+
+            provided keeps_key(effects, name):
+                own = effects[name]
+
+            add Rings.learns_of(own, sectors) to learned
+            add Rings.reaches_of(own, sectors) to touched
+            add Rings.ring_in(name, rings, tables) to ringed
+
+        edges = Warden.edges_of(graph)
+        limits = Warden.held_limits(learned, edges, sectors)
+        looked = no
+        callers = {}
+        by_name = {}
+        found = []
+
+        walk place through counting(0, count):
+            caller = names[place]
+            caller_ring = ringed[place]
+            caller_knows = learned[place]
+            limit = limits[place]
+            seen = []
+
+            walk index through counting(0, measure(calls[place])):
+                target = calls[place][index]
+                at = edges[place][index]
+                target_ring = 0 - 1
+
+                provided at >= 0:
+                    target_ring = ringed[at]
+                otherwise:
+                    target_ring = Rings.ring_in(target, rings, tables)
+
+                provided target_ring != caller_ring also lacking (target among seen):
+                    add target to seen
+                    target_knows = []
+                    target_reaches = []
+
+                    provided at >= 0:
+                        target_knows = learned[at]
+                        target_reaches = touched[at]
+                    otherwise:
+                        own = []
+
+                        provided keeps_key(effects, target):
+                            own = effects[target]
+
+                        target_knows = Rings.learns_of(own, sectors)
+                        target_reaches = Rings.reaches_of(own, sectors)
+
+                    passes = []
+                    origin = ""
+
+                    provided target_ring > limit:
+                        provided lacking looked:
+                            callers = Warden.callers_of(graph)
+                            by_name = Warden.named(names, learned)
+                            looked = yes
+
+                        passes = Rings.unknown_in(Warden.held_names(caller, callers, by_name,
+                                sectors),
+                                target_ring, sectors)
+
+                        walk sector through passes:
+                            provided origin == "" also lacking (sector among caller_knows):
+                                origin = Warden.origin_of(sector, caller, callers, by_name)
+
+                    origin_ring = 0 - 1
+
+                    provided origin != "":
+                        origin_ring = Rings.ring_in(origin, rings, tables)
+
+                    returns = Rings.unknown_in(target_knows, caller_ring, sectors)
+                    direction = "inward"
+
+                    provided target_ring > caller_ring:
+                        direction = "outward"
+
+                    add {"caller": caller, "caller_ring": caller_ring, "target": target,
+                            "target_ring": target_ring, "direction": direction,
+                            "caller_knows": caller_knows, "caller_limit": limit,
+                            "target_knows": target_knows,
+                            "target_reaches": target_reaches, "passes": passes,
+                            "origin": origin, "origin_ring": origin_ring, "returns": returns,
+                            "allowed": measure(passes) + measure(returns) == 0} to found
+
+        give found
+
+    job leak_message(channel: Card):
+        # why a channel carries what the receiving ring may not know, as one
+        # line saying which side would learn what from whom, and what can be
+        # done. A program that reads a sector gives what it reads to every job
+        # that runs, since each is called, by way of others, by a job that read
+        # it, so the way out is never to call a job from one that reads nothing:
+        # it is to place the job where the reading may be known, or to take the
+        # reading out of the program
+        way = ("the program cannot call a ring that may not know what it reads: place the job at a ring that may know it, "
+                + "or take the reading out of the program (`bcc rings between " + to_phrase(channel.caller_ring) + " "
+                + to_phrase(channel.target_ring) + "` says what each may know)")
+
+        # each side is written once: the name of the job, its ring, and what the
+        # ring is called. A long text is made of a few short pieces and not of
+        # one row of thirty joins, because the compiler reads a row of joins one
+        # call deeper for each join, and only so many calls may be open at once
+        caller_side = (channel.caller + " (ring " + to_phrase(channel.caller_ring) + ", "
+                + Rings.name_of(channel.caller_ring) + ")")
+
+        target_side = (channel.target + " (ring " + to_phrase(channel.target_ring) + ", "
+                + Rings.name_of(channel.target_ring) + ")")
+
+        provided measure(channel.passes) > 0 also channel.origin != "":
+            origin_side = (channel.origin + " (ring " + to_phrase(channel.origin_ring) + ", "
+                    + Rings.name_of(channel.origin_ring) + ")")
+
+            first = ("information leak: " + caller_side + " holds " + Rings.sector_text(channel.passes)
+                    + ", handed down by " + origin_side
+                    + ", which learned it, directly or through what it calls, and ")
+
+            give (first + channel.caller + " calls " + target_side
+                    + ", which may not know it, so what " + channel.origin + " learned could reach "
+                    + channel.target + " through " + channel.caller + "; " + way)
+
+        provided measure(channel.passes) > 0:
+            give ("information leak: " + caller_side + " knows " + Rings.sector_text(channel.passes)
+                    + ", directly or through what it calls, and calls " + target_side
+                    + ", which may not know it, so what " + channel.caller + " learned could reach "
+                    + channel.target + "; " + way)
+
+        give ("information leak: " + target_side + " knows " + Rings.sector_text(channel.returns)
+                + ", directly or through what it calls, and would give it to " + caller_side
+                + ", which may not know it; `bcc rings between " + to_phrase(channel.caller_ring) + " "
+                + to_phrase(channel.target_ring) + "` says what each may know")
+
+    job floor(entry: Phrase, effects: Card):
+        # what the whole program holds, as {"names": the sectors, "limit": the
+        # outermost ring that may know all of it}: what the entry job learns,
+        # which is everything any job that runs learns, since each is reached by
+        # calls from it. Every job that runs holds it, so no call of the program
+        # may go to a ring beyond the limit
+        sectors = Rings.sectors()
+        names = Warden.learns_in(entry, effects, sectors)
+        give {"names": names, "limit": Rings.limit_of(names, sectors)}

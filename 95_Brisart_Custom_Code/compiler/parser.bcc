@@ -1,0 +1,1897 @@
+## Purpose:
+##     Parses BCC source into the job list the Windows ARM64 compiler works on.
+##     A source is `raw mode` (optional), `needs "file.bcc"` lines, top-level
+##     `record Name:` and `test "name":` declarations, and then either top-level
+##     statements (which become the entry job Program.start), `job name(...):`
+##     jobs, or `library Name:` blocks of `job name(...):` members. A job may
+##     begin with `example CALL gives VALUE` and `example CALL fails NAME` rows
+##     which `bcc test` runs as claims and a normal build ignores. Every
+##     statement of the language is recognised: assignment (=, +=, -=, *=,
+##     define, redefine), show, give, give success, call, add, remove, walk (one
+##     or two names), during, rounds, provided / otherwise provided / otherwise,
+##     pick / one of / otherwise, together, all or nothing, attempt / on
+##     failure, fail, require, expect, claim, note, ask, lookup, filter,
+##     collect, unpack, retrieve, deposit, folder, discard, duplicate, relocate,
+##     leave, skip, and the windowing statements window, place, adjust, and
+##     react (written as calls on the GUI library). The expressions inside
+##     statements are compiler/expressions.bcc's. A parameter may leave its type
+##     out (`job total(items, rate: Whole):`) and then holds any value.
+##
+## Communication / relationships:
+##     compiler/vocabulary.bcc owns the words of the statements this file reads.
+##     Parser.rows passes every row through Shorthand.current_rows, which writes
+##     the short forms out as the rows they stand for; Parser.statement asks
+##     (Vocabulary.hint) how a row that no statement matches should be written.
+##     compiler/pipeline.bcc calls Parser.program(source) for every module and
+##     runtime file; Pipeline.named_modules reads the files its `needs` lines
+##     name, and Pipeline.needed and tools/inspect.bcc read what a tree calls
+##     with Parser.call_targets. tools/inspect.bcc and tools/lint.bcc skip the
+##     names the parser makes for what it lowers (Parser.visible). Every
+##     expression and call statement is read by compiler/expressions.bcc
+##     (Expressions.parse, value_of, call), and the parser itself uses
+##     compiler/lexer.bcc for the names in statements and declarations.
+##     compiler/checker.bcc types and checks the tree (and asks
+##     Vocabulary.canonical for the runtime's name of a helper);
+##     compiler/codegen.bcc lowers it. Every result is a Card with an "error"
+##     field (absent on success) so the first problem, with its line number,
+##     reaches the caller unchanged.
+##     compiler/layout.bcc reads the rail layout: Parser.rows asks
+##     Layout.plain_of for the plain layout of a source before it cuts it into
+##     rows, and a source that is in the plain layout comes back as it is, so
+##     every module and every runtime file is read as before and a file in the
+##     rail layout is read by the same rules and the same checks, with its
+##     errors on the same lines.
+##
+## Settings / parameters:
+##     A row that begins with a word that is not a statement of BCC is an
+##     unknown statement.
+##     Indentation is exactly four spaces per level, a statement continues over
+##     following lines while a bracket is open, and a trailing # comment is
+##     removed.
+##     Program:
+##     {"system": whether the source began with `raw mode`, "uses": the paths
+##     its `needs` lines name, "asks": the authorities its `asks` line names,
+##     and "declares": whether it had that line, "records": {Name: {field:
+##     Type}} for its shapes, "tests": [{"name", "body", "line"}] for its tests,
+##     "operations":
+##     [{"name", "full", "parameters":
+##     [{"name", "type", "declared"}], "body", "line"}]}; `full` is
+##     Program.<name> or <Library>.<name>, and the first job is the entry.
+##     The field names and the statement node kinds ("if", "while", "for",
+##     "return", "call", "check", ...) are the compiler's own, not words a
+##     program writes. Parameter types are kept as declared and mapped to their
+##     compiled representation by Parser.type_of.
+##     Statement nodes carry "kind" and "line"; `pick` is lowered to an if
+##     chain; `filter` and `collect` to a `block` of a hidden Series, a loop,
+##     and an assignment (Parser.gather);
+##     `unpack` to a `block` of a hidden copy, a "require" node of the length,
+##     and one assignment per name (Parser.deal); and `all or nothing:` to a
+##     `block` around a guarded attempt, so the checker and the code generator
+##     see only statements they know. The `example` rows at the top of a job are
+##     not statements of it: Parser.examples lowers them to one more entry of
+##     "tests", named "examples of Library.job" (Parser.example_rows). A `gives`
+##     example keeps what the CALL gave and the VALUE in two names (got_N,
+##     want_N), writes `note Library_job_example_N gave X, expected Y` when they
+##     differ, and claims they are equal under the label Library_job_example_N
+##     (N counts from 1). A `fails` example runs the CALL under `attempt:`,
+##     keeps the name it stopped with in stopped_N (absent when it did not
+##     stop), writes a note when that is not NAME, and claims stopped_N ==
+##     "NAME" under the same kind of label. The job's own body begins after the
+##     examples.
+##
+## Edge cases:
+##     A `#` inside a Phrase literal is part of the text. Refused with a
+##     line-numbered message: bare `give`, duplicate jobs or parameters, mixing
+##     `job` and `library` forms, a user program that defines a reserved library
+##     name (Parser.reserved_libraries: the runtime's own libraries, every
+##     standard library, and Program; a `raw mode` source, the runtime and
+##     library, may define them), and whatever an expression refuses
+##     (compiler/expressions.bcc: a Whole literal outside 64 bits, a three-sided
+##     comparison, an unknown helper, `x.f(...)` on a value; the parser adds the
+##     line). The windowing statements (window, place CONTROL, adjust, react)
+##     are written as calls on the GUI library (Parser.toolkit); a malformed one
+##     is refused with its expected syntax. A malformed collect or unpack is
+##     refused with its syntax. `collect`'s ITEM and `where` condition read the
+##     current element as `item`, as `filter`'s condition does; a ` from `, `
+##     where `, or ` as ` inside brackets or a Phrase literal belongs to the
+##     expression, not the statement. Test blocks are kept in "tests" for `bcc
+##     test` and ignored by a normal build, and so are the examples. An
+##     `example` row is refused with its line when it comes after another
+##     statement of the job (it goes first), when CALL or what follows is empty,
+##     when NAME of a `fails` example is not a name, or when its CALL or VALUE
+##     is not an expression. The first ` gives ` or ` fails ` that is outside
+##     every Phrase literal and bracket ends the CALL (Parser.marker_places), so
+##     a CALL may hold those words in a Phrase literal or between its brackets,
+##     and a VALUE may hold the inline `provided C gives V otherwise W`. A row
+##     `example = 3`, `example += 1`, `example -= 1`, or `example *= 2` is an
+##     assignment to a name `example`, not an example. A row whose nesting is
+##     too deep is refused by its line and not by a stop of the compiler: the
+##     compiler is a program, programs may be 128 calls deep, and the parser
+##     calls about 11 jobs for each level of brackets and 4 for each level of
+##     block, so 12 levels of brackets, or 30 of blocks, stopped bcc.exe with
+##     `call depth limit exceeded` and no line. A row may now weigh at most 86,
+##     counting 4 for its block level and 11 for each level of brackets
+##     (Parser.nesting_limit, Parser.too_deep):
+##     that is 7 levels of brackets at the top of a job, 20 levels of blocks, or
+##     4 of brackets at block level 10, and keeps the deepest the compiler goes
+##     at about 100 of 128. The limit is asked of each row after its short form
+##     is written out, so a row with many short forms, which reads deeper than
+##     it is written, is refused on its line and does not run the compiler out
+##     of calls. The heaviest of 26,013 rows of BCC's source weighs 71. A row of
+##     more than 32,768 characters (Parser.row_limit), once the lines of a
+##     bracket are joined, is refused by its line before any short form or other
+##     reader sees it; the longest row of BCC's own source has 18,004.
+##     The asks line, `asks storage.read, console.write` or `asks nothing`, goes
+##     after the needs lines and before everything else, and is read here and
+##     held to by the warden (Warden.asked): this file only checks that it is a
+##     list of names with a point in each. A line that is not is refused with
+##     its line number; a source with no such line declares nothing.
+##     A source in the rail layout is read as its plain layout, which makes four
+##     spaces of every rail mark, so the rule that an indentation is a multiple
+##     of four spaces refuses a row whose text is preceded by spaces
+##     after its marks (`| | give` is read, `| |  give` is not), and the
+##     message that says so speaks of spaces, which are the ones that were made
+##     of the marks and the spaces after them.
+##
+## Known limitations:
+##     The GUI statements need the toolkit library, which only a prepared
+##     runtime has. The splitting of `collect` and `unpack` lines is by the
+##     words from, where, and as, so an expression cannot use those words
+##     outside a Phrase literal or brackets.
+##
+## Examples:
+##     Parser.program("library Shop:\n    job total(items: Series<Whole>):\n        give measure(items)\n")
+##     Parser.program("library Shop:\n    job count(items):\n        example Shop.count([1, 2]) gives 2\n        give measure(items)\n").tests   (one test, "examples of Shop.count")
+##     Parser.program("job take(items):\n    example Program.take([]) fails EmptyShelf\n    require measure(items) > 0 otherwise EmptyShelf\n    give items[0]\n").tests
+##     Parser.program("walk key, value through {\"a\": 1}:\n    show key\n")
+##     Parser.program("collect item * 2 from [1, 2] where item > 1 as doubled\n")   (a `block`: the hidden Series, the loop, then doubled = it)
+
+needs "vocabulary.bcc"
+needs "shorthand.bcc"
+needs "lexer.bcc"
+needs "expressions.bcc"
+needs "layout.bcc"
+
+library Parser:
+    job scan_line(raw: Phrase, depth: Whole):
+        # the code part of one line (a # outside a Phrase literal starts a
+        # comment) and the bracket depth after it
+        quote = no
+        escaped = no
+        index = 0
+        characters = []
+
+        walk piece through raw:
+            add piece to characters
+
+        size = measure(characters)
+
+        during index < size:
+            character = characters[index]
+
+            provided quote:
+                provided escaped:
+                    escaped = no
+                otherwise provided character == "\\":
+                    escaped = yes
+                otherwise provided character == "\"":
+                    quote = no
+            otherwise provided character == "\"":
+                quote = yes
+            otherwise provided character == "#":
+                give {"code": excerpt(raw, 0, index), "depth": depth}
+            otherwise provided character among "([{":
+                depth = depth + 1
+            otherwise provided character among ")]}":
+                depth = depth - 1
+
+            index = index + 1
+
+        give {"code": raw, "depth": depth}
+
+    job nesting(code: Phrase):
+        # the deepest the brackets of one row nest: ( [ { open a level and ) ] }
+        # close one, and whatever is inside a Phrase literal counts for nothing
+        quote = no
+        escaped = no
+        depth = 0
+        deepest = 0
+
+        walk character through code:
+            provided quote:
+                provided escaped:
+                    escaped = no
+                otherwise provided character == "\\":
+                    escaped = yes
+                otherwise provided character == "\"":
+                    quote = no
+            otherwise provided character == "\"":
+                quote = yes
+            otherwise provided character among "([{":
+                depth = depth + 1
+
+                provided depth > deepest:
+                    deepest = depth
+            otherwise provided character among ")]}":
+                depth = depth - 1
+
+        give deepest
+
+    job nesting_limit():
+        # how much nesting a row may have, as 4 for each level of block plus 11
+        # for each level of brackets. A program may be 128 calls deep, the
+        # compiler is one, and this parser (and so the checker and the code
+        # generator, which were measured to go no deeper) calls about 4 jobs for
+        # each level of block and 11 for each level of brackets on top of 14 for
+        # the rest.
+        # 86 keeps the deepest row it allows at about 100 of the 128, with room
+        # for the commands and libraries above it; the heaviest of 26,013 rows
+        # of BCC's own source is 71
+        give 86
+
+    job row_limit():
+        # the most characters a row may have, once the lines of a bracket are
+        # joined: 32,768, where the longest row of BCC's own source has 18,004.
+        # Every reader of a row (the short forms, the lexer, the checker) was
+        # written for a row a person wrote, and some take time or memory in the
+        # square of its length, so a row of a million characters would stop the
+        # compiler for as long as it takes to count them; it is refused first,
+        # by its line, before any reader sees it
+        give 32768
+
+    job too_deep(level: Whole, nest: Whole):
+        give 4 * level + 11 * nest > Parser.nesting_limit()
+
+    job too_long(line: Whole):
+        give {"error": "line " + to_phrase(line) + ": this row has more than " + to_phrase(Parser.row_limit())
+                + " characters, and a row may have at most that many (join the pieces of a long Phrase with +, one on each line)",
+                "rows": []}
+
+    job rows(source: Phrase):
+        # (line, level, text) rows; a line that leaves a bracket open continues
+        # onto the following lines, joined with one space. The lines of a row
+        # that is still open are kept in a list and joined once, and the size of
+        # the row is asked as each line arrives (Parser.row_limit), so a bracket
+        # that is never closed cannot make the compiler copy a growing text for
+        # every line that follows. A source in the rail layout is first written
+        # out as the plain layout, line for line (Layout.plain_of), and what
+        # follows reads that, so both layouts are checked by the same rules and
+        # an error names the same line in either
+        laid = Layout.plain_of(source)
+
+        provided laid.error != absent:
+            give {"error": laid.error, "rows": []}
+
+        out = []
+        number = 0
+        holding = no
+        held = []
+        held_line = 0
+        held_level = 0
+        held_depth = 0
+        held_size = 0
+
+        walk raw through by_lines(laid.text):
+            number = number + 1
+
+            provided holding:
+                scanned = Parser.scan_line(clear_edges(raw), held_depth)
+                piece = clear_edges(scanned.code)
+
+                provided piece != "":
+                    held_size = held_size + measure(piece) + 1
+
+                    provided held_size > Parser.row_limit():
+                        give Parser.too_long(held_line)
+
+                    add piece to held
+                    held_depth = scanned.depth
+
+                    provided held_depth <= 0:
+                        add {"line": held_line, "level": held_level,
+                                "text": stitch(held, " ")} to out
+
+                        holding = no
+                        held = []
+            otherwise:
+                scanned = Parser.scan_line(raw, 0)
+                content = scanned.code
+
+                provided clear_edges(content) != "":
+                    provided place_of(content, "\t") >= 0:
+                        give {"error": "line " + to_phrase(number) + ": tabs are not allowed for indentation",
+                                "rows": []}
+
+                    body = clear_edges(content)
+
+                    provided measure(body) > Parser.row_limit():
+                        give Parser.too_long(number)
+
+                    # the spaces before the row, counted to the most a row may
+                    # be indented and still compile (22 levels of block are
+                    # refused below), so a line of nothing but spaces is read in
+                    # a few steps and not one for each of them
+                    indent = 0
+
+                    during indent < 128 also phrase_at(content, indent) == " ":
+                        indent = indent + 1
+
+                    provided indent % 4 != 0:
+                        give {"error": "line " + to_phrase(number) + ": indentation must be a multiple of four spaces",
+                                "rows": []}
+
+                    provided scanned.depth > 0:
+                        holding = yes
+                        held = [body]
+                        held_line = number
+                        held_level = quotient(indent, 4)
+                        held_depth = scanned.depth
+                        held_size = measure(body)
+                    otherwise:
+                        add {"line": number, "level": quotient(indent, 4), "text": body} to out
+
+        provided holding:
+            give {"error": "line " + to_phrase(held_line) + ": bracket opened here is never closed",
+                    "rows": []}
+
+        # the limit is asked of every row as the compiler will read it, after
+        # the short forms are written out: a stream or a whenever puts its last
+        # row one level in for each keep, and each convert puts the item in
+        # another pair of brackets, so a row that is shallow as written can be
+        # deep as read
+        read = Shorthand.current_rows(out)
+
+        walk row through read:
+            nest = Parser.nesting(row.text)
+
+            provided Parser.too_deep(row.level, nest):
+                give {"error": "line " + to_phrase(row.line)
+                        + ": this line is nested too deeply to compile: its brackets nest "
+                        + to_phrase(nest) + " deep and it is at block level " + to_phrase(row.level)
+                        + " (the compiler's own call depth is limited: 4 for each block level and 11 for each bracket level may not come to more than "
+                        + to_phrase(Parser.nesting_limit()) + ")", "rows": []}
+
+        give {"error": absent, "rows": read}
+
+    job located(message: Phrase, line: Whole):
+        give {"error": "line " + to_phrase(line) + ": " + message, "statements": [], "at": 0}
+
+    job header(row: Card, keyword: Phrase):
+        # "provided x < 3:" -> "x < 3"; absent when the row is not this kind of
+        # block header
+        provided begins_with(row.text, keyword + " ") also finishes_with(row.text, ":"):
+            give clear_edges(excerpt(row.text, measure(keyword) + 1, measure(row.text) - 1))
+
+        give absent
+
+    job block(rows: Series, at: Whole, level: Whole):
+        statements = []
+        index = at
+
+        during index < measure(rows) also rows[index].level >= level:
+            row = rows[index]
+
+            provided row.level > level:
+                give Parser.located("unexpected indentation", row.line)
+
+            parsed = Parser.statement(rows, index, level)
+
+            provided parsed.error != absent:
+                give parsed
+
+            add parsed.node to statements
+            index = parsed.at
+
+        provided measure(statements) == 0:
+            line = 0
+
+            provided at < measure(rows):
+                line = rows[at].line
+
+            give Parser.located("expected an indented block", line)
+
+        give {"error": absent, "statements": statements, "at": index}
+
+    job condition_block(rows: Series, index: Whole, level: Whole, condition_text: Phrase):
+        row = rows[index]
+        condition = Expressions.parse(condition_text)
+
+        provided condition.error != absent:
+            give Parser.located(condition.error, row.line)
+
+        body = Parser.block(rows, index + 1, level + 1)
+
+        provided body.error != absent:
+            give body
+
+        give {"error": absent, "condition": condition.node, "statements": body.statements,
+                "at": body.at}
+
+    job conditional(rows: Series, index: Whole, level: Whole, condition_text: Phrase):
+        row = rows[index]
+        branch = Parser.condition_block(rows, index, level, condition_text)
+
+        provided branch.error != absent:
+            give branch
+        otherwise = []
+
+        at = branch.at
+
+        provided at < measure(rows) also rows[at].level == level:
+            elif_condition = Parser.header(rows[at], "otherwise provided")
+
+            provided elif_condition != absent:
+                nested = Parser.conditional(rows, at, level, elif_condition)
+
+                provided nested.error != absent:
+                    give nested
+                otherwise = [nested.node]
+
+                at = nested.at
+            otherwise provided rows[at].text == "otherwise:":
+                alternative = Parser.block(rows, at + 1, level + 1)
+
+                provided alternative.error != absent:
+                    give alternative
+                otherwise = alternative.statements
+
+                at = alternative.at
+
+        give {"error": absent, "node": {"kind": "if", "line": row.line,
+                "condition": branch.condition, "then": branch.statements, "otherwise": otherwise},
+                "at": at}
+
+    job call_statement(source: Phrase):
+        # "Library.job(arguments)" optionally followed by "as NAME"
+        lexed = Lexer.tokens(source)
+
+        provided lacking lexed.ok:
+            give {"error": lexed.error, "call": absent, "target": absent}
+
+        tokens = lexed.tokens
+
+        provided lacking (tokens[0].kind == "name" also tokens[1].text == "." also tokens[2].kind == "name" also tokens[3].text == "("):
+            give {"error": "call statements use call Library.job(...)", "call": absent,
+                    "target": absent}
+
+        parsed = Expressions.call(tokens, 0)
+
+        provided parsed.error != absent:
+            give {"error": parsed.error, "call": absent, "target": absent}
+
+        at = parsed.at
+
+        provided tokens[at].kind == "end":
+            give {"error": absent, "call": parsed.node, "target": absent}
+
+        provided (tokens[at].text == "as"
+                also tokens[at + 1].kind == "name"
+                also tokens[at + 2].kind == "end"):
+            give {"error": absent, "call": parsed.node, "target": tokens[at + 1].text}
+
+        give {"error": "call statements end with as NAME or nothing", "call": absent,
+                "target": absent}
+
+    job exchange_statement(source: Phrase, line: Whole, index: Whole):
+        # `exchange A against B`, for two different variables: B is put in A and
+        # A in B, through a name the parser makes for the one moment (#exchange
+        # and the line, which no program can write and which `bcc explain`
+        # leaves out), so it is three assignments in a block
+        pieces = Parser.split_last(source, " against ")
+
+        provided pieces == absent:
+            give Parser.located("exchange is written exchange NAME against OTHER", line)
+
+        first = clear_edges(excerpt(pieces[0], 9, measure(pieces[0])))
+        second = pieces[1]
+
+        provided lacking (Parser.is_name(first) also Parser.is_name(second)):
+            give Parser.located("exchange is written exchange NAME against OTHER, where both are variables",
+                    line)
+
+        provided first == second:
+            give Parser.located("exchange needs two different variables, not " + first + " twice",
+                    line)
+
+        held = "#exchange" + to_phrase(line)
+
+        steps = [{"kind": "assign", "line": line, "name": held,
+                "value": {"kind": "name", "name": first}},
+                {"kind": "assign", "line": line, "name": first,
+                "value": {"kind": "name", "name": second}},
+                {"kind": "assign", "line": line, "name": second,
+                "value": {"kind": "name", "name": held}}]
+
+        give {"error": absent, "node": {"kind": "block", "line": line, "body": steps},
+                "at": index + 1}
+
+    job split_last(source: Phrase, keyword: Phrase):
+        # [before, after] around the last `keyword` in `source`, or absent when
+        # it does not occur
+        at = -1
+        found = place_of(source, keyword)
+
+        during found >= 0:
+            at = at + found + 1
+            found = place_of(excerpt(source, at + 1, measure(source)), keyword)
+
+        provided at < 0:
+            give absent
+
+        give [clear_edges(excerpt(source, 0, at)),
+                clear_edges(excerpt(source, at + measure(keyword), measure(source)))]
+
+    job is_name(value: Phrase):
+        lexed = Lexer.tokens(value)
+        give lexed.ok also measure(lexed.tokens) == 2 also lexed.tokens[0].kind == "name"
+
+    job marker_places(value: Phrase, marker: Phrase):
+        # the places (counted in characters) where `marker` begins in `value`
+        # outside every Phrase literal and bracket, in order; the one scanner
+        # behind split_once and the `example` rows.
+        # The Phrase is read once, as a Series of its characters.
+        characters = []
+
+        walk piece through value:
+            add piece to characters
+
+        found = []
+        depth = 0
+        quote = no
+        escaped = no
+        index = 0
+        size = measure(characters)
+        step = measure(marker)
+
+        during index <= size - step:
+            character = characters[index]
+
+            provided quote:
+                provided escaped:
+                    escaped = no
+                otherwise provided character == "\\":
+                    escaped = yes
+                otherwise provided character == "\"":
+                    quote = no
+            otherwise provided character == "\"":
+                quote = yes
+            otherwise provided character among "([{":
+                depth = depth + 1
+            otherwise provided character among ")]}":
+                depth = depth - 1
+
+            provided (lacking quote
+                    also depth == 0
+                    also stitch(excerpt(characters, index, index + step), "") == marker):
+                add index to found
+                index = index + step
+            otherwise:
+                index = index + 1
+
+        give found
+
+    job split_once(value: Phrase, marker: Phrase):
+        # [before, after] around the one `marker` that is outside every string
+        # and bracket, or absent when there is not exactly one
+        found = Parser.marker_places(value, marker)
+
+        provided measure(found) != 1:
+            give absent
+
+        give [clear_edges(excerpt(value, 0, found[0])),
+                clear_edges(excerpt(value, found[0] + measure(marker), measure(value)))]
+
+    job controls():
+        give ["column", "row", "group", "tabs", "tab", "label", "button", "input", "password",
+                "textarea", "checkbox", "radio", "select", "listbox", "table", "slider", "progress",
+                "separator", "splitter", "spacer", "status", "toolbar", "tree", "canvas", "code",
+                "menu", "menu_item"]
+
+    job toolkit(source: Phrase, line: Whole):
+        # the windowing statements, written as calls on the GUI library:
+        #   window SPEC as NAME               -> call GUI.window(SPEC) as NAME
+        #   place CONTROL SPEC inside PARENT as NAME -> call GUI.CONTROL(PARENT,
+        #   SPEC) as NAME
+        #   adjust WIDGET PROPERTY to VALUE   -> call GUI.set(WIDGET, "PROPERTY", VALUE)
+        #   react WIDGET EVENT run Lib.job    -> call GUI.on(WIDGET, "EVENT", "Lib.job")
+        words = cut_at(source, " ")
+        keyword = words[0]
+
+        provided keyword == "window":
+            pieces = Parser.split_once(excerpt(source, 7, measure(source)), " as ")
+
+            provided pieces == absent alternatively lacking Parser.is_name(pieces[1]):
+                give {"error": "line " + to_phrase(line) + ": window syntax is: window SPECIFICATION as NAME"}
+
+            give Parser.toolkit_call("GUI.window", [pieces[0]], pieces[1], line)
+
+        provided keyword == "place":
+            usage = "place syntax is: place CONTROL SPECIFICATION inside PARENT as NAME"
+            head = Parser.split_once(excerpt(source, 6, measure(source)), " as ")
+
+            provided head == absent alternatively lacking Parser.is_name(head[1]):
+                give {"error": "line " + to_phrase(line) + ": " + usage}
+
+            inner = Parser.split_once(head[0], " inside ")
+
+            provided inner == absent alternatively place_of(inner[0], " ") < 0:
+                give {"error": "line " + to_phrase(line) + ": " + usage}
+
+            kind = excerpt(inner[0], 0, place_of(inner[0], " "))
+
+            provided lacking (kind among Parser.controls()):
+                give {"error": "line " + to_phrase(line) + ": unknown GUI control: " + kind}
+
+            give Parser.toolkit_call("GUI." + kind,
+                    [inner[1], clear_edges(excerpt(inner[0], measure(kind), measure(inner[0])))],
+                    head[1], line)
+
+        provided keyword == "adjust":
+            pieces = Parser.split_once(excerpt(source, 7, measure(source)), " to ")
+
+            provided (pieces == absent
+                    alternatively place_of(pieces[0], " ") < 0
+                    alternatively pieces[1] == ""):
+                give {"error": "line " + to_phrase(line) + ": adjust syntax is: adjust WIDGET PROPERTY to VALUE"}
+
+            widget = excerpt(pieces[0], 0, place_of(pieces[0], " "))
+            property = clear_edges(excerpt(pieces[0], measure(widget), measure(pieces[0])))
+
+            provided (lacking Parser.is_name(widget)
+                    alternatively lacking (property among ["text", "value", "items", "rows",
+                            "selection", "enabled", "visible", "title", "minimum", "maximum",
+                            "width", "height", "accessible_name"])):
+                give {"error": "line " + to_phrase(line) + ": adjust requires a widget name and a known property"}
+
+            give Parser.toolkit_call("GUI.set", [widget, "\"" + property + "\"", pieces[1]], absent,
+                    line)
+
+        pieces = Parser.split_once(excerpt(source, 6, measure(source)), " run ")
+
+        provided pieces == absent alternatively place_of(pieces[0], " ") < 0:
+            give {"error": "line " + to_phrase(line) + ": react syntax is: react WIDGET EVENT run Library.job"}
+
+        widget = excerpt(pieces[0], 0, place_of(pieces[0], " "))
+        event = clear_edges(excerpt(pieces[0], measure(widget), measure(pieces[0])))
+
+        provided (lacking Parser.is_name(widget)
+                alternatively lacking (event among ["click", "change", "submit", "select", "open",
+                        "close", "focus", "blur", "key", "timer"])):
+            give {"error": "line " + to_phrase(line) + ": react requires a widget name and a known event"}
+
+        shaped = cut_at(pieces[1], ".")
+
+        provided (measure(shaped) != 2
+                alternatively lacking Parser.is_name(shaped[0])
+                alternatively lacking Parser.is_name(shaped[1])):
+            give {"error": "line " + to_phrase(line) + ": react handler must be Library.job"}
+
+        give Parser.toolkit_call("GUI.on", [widget, "\"" + event + "\"", "\"" + pieces[1] + "\""],
+                absent, line)
+
+    job toolkit_call(target: Phrase, arguments: Series, name: Mixed, line: Whole):
+        nodes = []
+
+        walk argument through arguments:
+            parsed = Expressions.value_of(argument, line)
+
+            provided parsed.error != absent:
+                give {"error": parsed.error}
+
+            add parsed.node to nodes
+
+        give {"error": absent, "node": {"kind": "call", "line": line,
+                "call": {"kind": "call", "target": target, "arguments": nodes}, "target": name}}
+
+    job simple(source: Phrase, line: Whole):
+        # the one-line statements beyond assignment, show, give, call, add,
+        # fail, and require;
+        # absent when none matches. Expression fields are parsed here; failures
+        # come back as {"error"}.
+        node = absent
+        fields = {}
+
+        provided source == "leave" alternatively source == "skip":
+            node = {"kind": "stop"}
+
+            provided source == "skip":
+                node = {"kind": "skip"}
+        otherwise provided (begins_with(source, "define ")
+                alternatively begins_with(source, "redefine ")):
+            word = excerpt(source, 0, place_of(source, " "))
+            parts = cut_at(excerpt(source, measure(word) + 1, measure(source)), " = ")
+
+            provided measure(parts) < 2 alternatively lacking Parser.is_name(clear_edges(parts[0])):
+                give {"error": "line " + to_phrase(line) + ": use " + word + " NAME = VALUE"}
+
+            binding = "set"
+
+            provided word == "define":
+                binding = "let"
+
+            node = {"kind": "assign", "name": clear_edges(parts[0]), "binding": binding}
+            fields = {"value": stitch(excerpt(parts, 1, measure(parts)), " = ")}
+        otherwise provided begins_with(source, "ask ") also place_of(source, " as ") > 0:
+            pieces = Parser.split_last(excerpt(source, 4, measure(source)), " as ")
+
+            provided lacking Parser.is_name(pieces[1]):
+                give {"error": "line " + to_phrase(line) + ": use ask PROMPT as NAME"}
+
+            node = {"kind": "ask", "name": pieces[1]}
+            fields = {"prompt": pieces[0]}
+        otherwise provided begins_with(source, "note "):
+            node = {"kind": "event"}
+            fields = {"value": excerpt(source, place_of(source, " ") + 1, measure(source))}
+        otherwise provided begins_with(source, "remove ") also place_of(source, " from ") > 0:
+            pieces = Parser.split_last(excerpt(source, 7, measure(source)), " from ")
+
+            provided lacking Parser.is_name(pieces[1]):
+                give {"error": "line " + to_phrase(line) + ": use remove VALUE from NAME"}
+
+            node = {"kind": "remove", "name": pieces[1]}
+            fields = {"value": pieces[0]}
+        otherwise provided begins_with(source, "claim ") also place_of(source, " as ") > 0:
+            pieces = Parser.split_last(excerpt(source, 6, measure(source)), " as ")
+            node = {"kind": "check", "label": pieces[1]}
+            fields = {"condition": pieces[0]}
+        otherwise provided begins_with(source, "expect ") also place_of(source, " otherwise ") > 0:
+            pieces = Parser.split_last(excerpt(source, 7, measure(source)), " otherwise ")
+
+            provided lacking Parser.is_name(pieces[1]):
+                give {"error": "line " + to_phrase(line) + ": expect ends with otherwise NAME"}
+
+            node = {"kind": "expect", "name": pieces[1]}
+            fields = {"condition": pieces[0]}
+        otherwise provided begins_with(source, "lookup ") also place_of(source, " by ") > 0:
+            pieces = Parser.split_last(excerpt(source, 7, measure(source)), " by ")
+            key = pieces[1]
+            target = pieces[0] + "_index"
+
+            provided place_of(key, " as ") > 0:
+                named = Parser.split_last(key, " as ")
+                key = named[0]
+                target = named[1]
+
+            provided lacking Parser.is_name(target):
+                give {"error": "line " + to_phrase(line) + ": lookup results are named with as NAME"}
+
+            node = {"kind": "index_by", "key": key, "name": target}
+            fields = {"collection": pieces[0]}
+        otherwise provided (begins_with(source, "filter ")
+                also place_of(source, " where ") > 0
+                also place_of(source, " as ") > 0):
+            at = place_of(source, " where ")
+            rest = Parser.split_last(excerpt(source, at + 7, measure(source)), " as ")
+
+            provided lacking Parser.is_name(rest[1]):
+                give {"error": "line " + to_phrase(line) + ": filter results are named with as NAME"}
+
+            collection = Expressions.value_of(excerpt(source, 7, at), line)
+
+            provided collection.error != absent:
+                give {"error": collection.error}
+
+            condition = Expressions.value_of(rest[0], line)
+
+            provided condition.error != absent:
+                give {"error": condition.error}
+
+            give {"error": absent, "node": Parser.gather({"kind": "name", "name": "item"},
+                    collection.node, condition.node, rest[1], line)}
+        otherwise provided begins_with(source, "collect ") also place_of(source, " as ") > 0:
+            gather_head = Parser.split_last(excerpt(source, 8, measure(source)), " as ")
+            gather_parts = Parser.split_once(gather_head[0], " from ")
+
+            provided lacking Parser.is_name(gather_head[1]) alternatively gather_parts == absent:
+                give {"error": "line " + to_phrase(line) + ": use collect ITEM from LIST [where CONDITION] as NAME"}
+
+            where_parts = Parser.split_once(gather_parts[1], " where ")
+            list_text = gather_parts[1]
+            where_node = absent
+
+            provided where_parts != absent:
+                list_text = where_parts[0]
+                where_read = Expressions.value_of(where_parts[1], line)
+
+                provided where_read.error != absent:
+                    give {"error": where_read.error}
+
+                where_node = where_read.node
+
+            item_read = Expressions.value_of(gather_parts[0], line)
+
+            provided item_read.error != absent:
+                give {"error": item_read.error}
+
+            list_read = Expressions.value_of(list_text, line)
+
+            provided list_read.error != absent:
+                give {"error": list_read.error}
+
+            give {"error": absent, "node": Parser.gather(item_read.node, list_read.node, where_node,
+                    gather_head[1], line)}
+        otherwise provided begins_with(source, "unpack ") also place_of(source, " into ") > 0:
+            deal_head = Parser.split_last(excerpt(source, 7, measure(source)), " into ")
+            deal_names = Parser.names_of(deal_head[1])
+
+            provided deal_names == absent:
+                give {"error": "line " + to_phrase(line) + ": use unpack LIST into a, b, c with each name written once"}
+
+            held = Expressions.value_of(deal_head[0], line)
+
+            provided held.error != absent:
+                give {"error": held.error}
+
+            give {"error": absent, "node": Parser.deal(held.node, deal_names, line)}
+        otherwise provided begins_with(source, "retrieve ") also place_of(source, " as ") > 0:
+            pieces = Parser.split_last(excerpt(source, 9, measure(source)), " as ")
+
+            provided lacking Parser.is_name(pieces[1]):
+                give {"error": "line " + to_phrase(line) + ": use retrieve PATH as NAME"}
+
+            node = {"kind": "load", "name": pieces[1]}
+            fields = {"path": pieces[0]}
+        otherwise provided begins_with(source, "folder "):
+            node = {"kind": "make_folder"}
+            fields = {"path": excerpt(source, 7, measure(source))}
+        otherwise provided begins_with(source, "discard "):
+            node = {"kind": "delete"}
+            fields = {"path": excerpt(source, 8, measure(source))}
+        otherwise provided begins_with(source, "deposit ") also place_of(source, " to ") > 0:
+            pieces = Parser.split_last(excerpt(source, place_of(source, " ") + 1, measure(source)),
+                    " to ")
+
+            node = {"kind": "save"}
+            fields = {"value": pieces[0], "path": pieces[1]}
+        otherwise provided ((begins_with(source, "duplicate ") alternatively begins_with(source,
+                "relocate "))
+                also place_of(source, " to ") > 0):
+            pieces = Parser.split_last(excerpt(source, 10, measure(source)), " to ")
+            node = {"kind": "copy"}
+
+            provided begins_with(source, "relocate "):
+                pieces = Parser.split_last(excerpt(source, 9, measure(source)), " to ")
+                node = {"kind": "move"}
+
+            fields = {"from": pieces[0], "to": pieces[1]}
+        otherwise provided (begins_with(source, "window ")
+                alternatively begins_with(source, "place ")
+                alternatively begins_with(source, "adjust ")
+                alternatively begins_with(source, "react ")):
+            give Parser.toolkit(source, line)
+
+        provided node == absent:
+            give absent
+
+        walk key through field_names(fields):
+            parsed = Expressions.value_of(fields[key], line)
+
+            provided parsed.error != absent:
+                give {"error": parsed.error}
+
+            node = card_set(node, key, parsed.node)
+
+        give {"error": absent, "node": card_set(node, "line", line)}
+
+    job runtime_call(target: Phrase, arguments: Series, line: Whole):
+        # a call statement the compiler writes itself (transaction lowering);
+        # marked trusted so that user code, which may not call Runtime.*
+        # directly, can still contain it
+        give {"kind": "call", "line": line,
+                "call": {"kind": "call", "target": target, "arguments": arguments, "trusted": yes},
+                "target": absent}
+
+    job visible(name: Phrase):
+        # whether a name is one the program wrote. The parser makes hidden names
+        # for what it lowers (#item for a `filter`, #txfailure for a `all or
+        # nothing:`), and they start with #, which no program can write, so
+        # tools that show a program's names (types, lint, explain) skip them.
+        give lacking begins_with(name, "#")
+
+    job call_targets(value: Mixed, found: Series):
+        # adds to `found` the full name of every job a tree calls (Library.job),
+        # each once, in the order first met;
+        # the one walker for "what does this code call", used by Pipeline.needed
+        # (which libraries to load) and tools/inspect.bcc
+        kind = kind_of(value)
+
+        provided kind == "Series":
+            walk item through value:
+                call Parser.call_targets(item, found) as ignored
+        otherwise provided kind == "Card":
+            provided (keeps_key(value, "kind")
+                    also value.kind == "call"
+                    also keeps_key(value, "arguments")
+                    also kind_of(value.target) == "Phrase"):
+                provided lacking (value.target among found):
+                    add value.target to found
+
+            walk key through field_names(value):
+                child = value[key]
+
+                provided kind_of(child) == "Series" alternatively kind_of(child) == "Card":
+                    call Parser.call_targets(child, found) as ignored
+
+        give 0
+
+    job renamed(value: Mixed, old: Phrase, new: Phrase):
+        # a copy of an expression tree in which every name `old` reads `new`
+        # instead
+        provided kind_of(value) == "Series":
+            out = []
+
+            walk item through value:
+                add Parser.renamed(item, old, new) to out
+
+            give out
+
+        provided kind_of(value) != "Card":
+            give value
+
+        provided keeps_key(value, "kind") also value.kind == "name" also value.name == old:
+            give card_set(value, "name", new)
+
+        out = {}
+
+        walk key through field_names(value):
+            out = card_set(out, key, Parser.renamed(value[key], old, new))
+
+        give out
+
+    job gather(item: Card, collection: Card, condition: Mixed, name: Phrase, line: Whole):
+        # `collect ITEM from LIST [where CONDITION] as NAME` lowered to a
+        # `block`: a hidden list, a loop over LIST that adds ITEM for each
+        # element (only those for which CONDITION holds, when there is one) with
+        # `item` bound to the current element, and then NAME = the hidden list.
+        # `filter LIST where CONDITION as NAME` is the same with ITEM being
+        # `item` itself. The loop variable and the list are hidden names, so an
+        # `item` variable outside the statement is neither read nor changed, and
+        # NAME may be a name the LIST expression reads (`collect item * 2 from
+        # xs as xs`), because NAME is only assigned at the end.
+        hidden = "#item" + to_phrase(line)
+        gathered = "#gathered" + to_phrase(line)
+
+        keep = {"kind": "add", "line": line, "value": Parser.renamed(item, "item", hidden),
+                "name": gathered}
+
+        inside = [keep]
+
+        provided condition != absent:
+            inside = [{"kind": "if", "line": line,
+                    "condition": Parser.renamed(condition, "item", hidden), "then": [keep],
+                    "otherwise": []}]
+
+        start = {"kind": "assign", "line": line, "name": gathered,
+                "value": {"kind": "list", "items": []}}
+
+        loop = {"kind": "for", "line": line, "name": hidden, "key": absent,
+                "collection": collection, "body": inside}
+
+        finish = {"kind": "assign", "line": line, "name": name,
+                "value": {"kind": "name", "name": gathered}}
+
+        give {"kind": "block", "line": line, "body": [start, loop, finish]}
+
+    job names_of(source: Phrase):
+        # the names in `a, b, c`, or absent when a piece is not a name or a name
+        # is written twice
+        found = []
+
+        walk piece through cut_at(source, ","):
+            provided (lacking Parser.is_name(clear_edges(piece))
+                    alternatively clear_edges(piece) among found):
+                give absent
+
+            add clear_edges(piece) to found
+
+        give found
+
+    job deal(source: Card, names: Series, line: Whole):
+        # `unpack LIST into a, b, c` lowered to a `block`: LIST is kept in a
+        # hidden name, an `require` fails DealWrongLength unless it holds
+        # exactly as many items as there are names, and each name is assigned
+        # the item at its position
+        hidden = "#deal" + to_phrase(line)
+        held = {"kind": "name", "name": hidden}
+        size_of = {"kind": "helper", "name": "length", "arguments": [held]}
+        body = [{"kind": "assign", "line": line, "name": hidden, "value": source}]
+
+        add {"kind": "require", "line": line, "condition": {"kind": "compare", "op": "==",
+                "left": size_of, "right": {"kind": "integer", "value": measure(names)}},
+                "name": "DealWrongLength"} to body
+
+        position = 0
+
+        walk name through names:
+            add {"kind": "assign", "line": line, "name": name, "value": {"kind": "index",
+                    "base": held, "index": {"kind": "integer", "value": position}}} to body
+
+            position = position + 1
+
+        give {"kind": "block", "line": line, "body": body}
+
+    job match_block(rows: Series, index: Whole, level: Whole, subject_text: Phrase):
+        # pick / one of / otherwise lowered to a nested if chain, one value
+        # compares with ==, several with `among [...]`; the subject is evaluated
+        # again for every case
+        line = rows[index].line
+
+        cases = []
+        otherwise = []
+
+        at = index + 1
+
+        during at < measure(rows) also rows[at].level == level + 1:
+            head = rows[at].text
+
+            provided head == "otherwise:":
+                branch = Parser.block(rows, at + 1, level + 2)
+
+                provided branch.error != absent:
+                    give branch
+                otherwise = branch.statements
+
+                at = branch.at
+
+                provided at < measure(rows) also rows[at].level == level + 1:
+                    give Parser.located("otherwise: must be the last branch of pick", rows[at].line)
+            otherwise:
+                provided lacking (begins_with(head, "one of ") also finishes_with(head, ":")):
+                    give Parser.located("pick branches use one of VALUE: or otherwise:",
+                            rows[at].line)
+
+                case_text = excerpt(head, 7, measure(head) - 1)
+                listed = Expressions.value_of("[" + case_text + "]", rows[at].line)
+
+                provided listed.error != absent:
+                    give {"error": "line " + to_phrase(rows[at].line) + ": invalid values after one of"}
+
+                provided measure(listed.node.items) == 0:
+                    give Parser.located("one of needs at least one value", rows[at].line)
+
+                subject = Expressions.value_of(subject_text, line)
+
+                provided subject.error != absent:
+                    give {"error": subject.error}
+
+                condition = {"kind": "compare", "op": "in", "left": subject.node,
+                        "right": listed.node}
+
+                provided measure(listed.node.items) == 1:
+                    condition = {"kind": "compare", "op": "==", "left": subject.node,
+                            "right": listed.node.items[0]}
+
+                branch = Parser.block(rows, at + 1, level + 2)
+
+                provided branch.error != absent:
+                    give branch
+
+                add {"condition": condition, "body": branch.statements,
+                        "line": rows[at].line} to cases
+
+                at = branch.at
+
+        provided measure(cases) == 0:
+            give Parser.located("pick needs at least one one of branch", line)
+
+        chain = otherwise
+        position = measure(cases) - 1
+
+        during position >= 0:
+            item = cases[position]
+
+            chain = [{"kind": "if", "line": item.line, "condition": item.condition,
+                    "then": item.body, "otherwise": chain}]
+
+            position = position - 1
+
+        give {"error": absent, "node": chain[0], "at": at}
+
+    job statement(rows: Series, index: Whole, level: Whole):
+        row = rows[index]
+        source = row.text
+        line = row.line
+        if_condition = Parser.header(row, "provided")
+
+        provided if_condition != absent:
+            give Parser.conditional(rows, index, level, if_condition)
+
+        while_condition = Parser.header(row, "during")
+
+        provided while_condition != absent:
+            loop = Parser.condition_block(rows, index, level, while_condition)
+
+            provided loop.error != absent:
+                give loop
+
+            give {"error": absent, "node": {"kind": "while", "line": line,
+                    "condition": loop.condition, "body": loop.statements}, "at": loop.at}
+
+        # assignment comes first, so `call = ...` or `show = ...` assign to a
+        # variable
+        walk operator through [" += ", " -= ", " *= ", " = "]:
+            split_at = place_of(source, operator)
+
+            provided split_at > 0:
+                name = clear_edges(excerpt(source, 0, split_at))
+                lexed = Lexer.tokens(name)
+
+                provided (lexed.ok
+                        also measure(lexed.tokens) == 2
+                        also lexed.tokens[0].kind == "name"):
+                    value = Expressions.parse(excerpt(source, split_at + measure(operator),
+                            measure(source)))
+
+                    provided value.error != absent:
+                        give Parser.located(value.error, line)
+
+                    node = value.node
+
+                    provided operator != " = ":
+                        node = {"kind": "binary", "op": excerpt(operator, 1, 2),
+                                "left": {"kind": "name", "name": name}, "right": node}
+
+                    give {"error": absent,
+                            "node": {"kind": "assign", "line": line, "name": name, "value": node},
+                            "at": index + 1}
+
+        repeat_count = Parser.header(row, "rounds")
+
+        provided repeat_count != absent:
+            repeats = Expressions.value_of(repeat_count, line)
+
+            provided repeats.error != absent:
+                give {"error": repeats.error}
+
+            body = Parser.block(rows, index + 1, level + 1)
+
+            provided body.error != absent:
+                give body
+
+            give {"error": absent, "node": {"kind": "repeat", "line": line, "count": repeats.node,
+                    "body": body.statements}, "at": body.at}
+
+        match_subject = Parser.header(row, "pick")
+
+        provided match_subject != absent:
+            give Parser.match_block(rows, index, level, match_subject)
+
+        provided source == "together:":
+            body = Parser.block(rows, index + 1, level + 1)
+
+            provided body.error != absent:
+                give body
+
+            walk item through body.statements:
+                provided item.kind != "call":
+                    give Parser.located("together: holds call statements only", item.line)
+
+            give {"error": absent,
+                    "node": {"kind": "together", "line": line, "body": body.statements},
+                    "at": body.at}
+
+        provided source == "all or nothing:":
+            body = Parser.block(rows, index + 1, level + 1)
+
+            provided body.error != absent:
+                give body
+
+            failure = {"kind": "name", "name": "#txfailure"}
+
+            recovery = [Parser.runtime_call("Runtime.tx_rollback", [], line),
+                    Parser.runtime_call("Runtime.tx_fail", [failure], line)]
+
+            guarded = {"kind": "attempt", "line": line, "body": body.statements,
+                    "recover": recovery, "name": "#txfailure", "guard": yes}
+
+            node = {"kind": "block", "line": line,
+                    "body": [Parser.runtime_call("Runtime.tx_begin", [], line), guarded,
+                    Parser.runtime_call("Runtime.tx_commit", [], line)]}
+
+            give {"error": absent, "node": node, "at": body.at}
+
+        provided (begins_with(source, "walk ")
+                also finishes_with(source, ":")
+                also place_of(source, " through ") > 5):
+            split_at = place_of(source, " through ")
+            name = clear_edges(excerpt(source, 5, split_at))
+            key = absent
+
+            provided place_of(name, ",") > 0:
+                pair = cut_at(name, ",")
+
+                provided (measure(pair) == 2
+                        also Parser.is_name(clear_edges(pair[0]))
+                        also Parser.is_name(clear_edges(pair[1]))
+                        also clear_edges(pair[0]) != clear_edges(pair[1])):
+                    key = clear_edges(pair[0])
+                    name = clear_edges(pair[1])
+
+            checked = Lexer.tokens(name)
+
+            provided (lacking checked.ok
+                    alternatively measure(checked.tokens) != 2
+                    alternatively checked.tokens[0].kind != "name"):
+                give Parser.located("use walk NAME through VALUES: or walk KEY, NAME through VALUES:",
+                        line)
+
+            collection = Expressions.parse(excerpt(source, split_at + 9, measure(source) - 1))
+
+            provided collection.error != absent:
+                give Parser.located(collection.error, line)
+
+            body = Parser.block(rows, index + 1, level + 1)
+
+            provided body.error != absent:
+                give body
+
+            give {"error": absent, "node": {"kind": "for", "line": line, "name": name, "key": key,
+                    "collection": collection.node, "body": body.statements}, "at": body.at}
+
+        provided begins_with(source, "add ") also place_of(source, " to ") > 0:
+            pieces = cut_at(source, " to ")
+            target = clear_edges(pieces[measure(pieces) - 1])
+            checked = Lexer.tokens(target)
+
+            provided (lacking checked.ok
+                    alternatively measure(checked.tokens) != 2
+                    alternatively checked.tokens[0].kind != "name"):
+                give Parser.located("add statements are written add VALUE to NAME", line)
+
+            value = Expressions.parse(excerpt(source, 4, measure(source) - measure(target) - 4))
+
+            provided value.error != absent:
+                give Parser.located(value.error, line)
+
+            give {"error": absent,
+                    "node": {"kind": "add", "line": line, "value": value.node, "name": target},
+                    "at": index + 1}
+
+        provided source == "attempt:":
+            body = Parser.block(rows, index + 1, level + 1)
+
+            provided body.error != absent:
+                give body
+
+            at = body.at
+            handler = absent
+
+            provided at < measure(rows) also rows[at].level == level:
+                handler = rows[at].text
+
+            name = absent
+
+            provided handler != "on failure:":
+                provided (handler == absent
+                        alternatively lacking (begins_with(handler,
+                                "on failure as ") also finishes_with(handler, ":"))):
+                    give Parser.located("attempt: needs a matching on failure: block", line)
+
+                name = clear_edges(excerpt(handler, 14, measure(handler) - 1))
+                checked = Lexer.tokens(name)
+
+                provided (lacking checked.ok
+                        alternatively measure(checked.tokens) != 2
+                        alternatively checked.tokens[0].kind != "name"):
+                    give Parser.located("use on failure: or on failure as NAME:", rows[at].line)
+
+            recovery = Parser.block(rows, at + 1, level + 1)
+
+            provided recovery.error != absent:
+                give recovery
+
+            give {"error": absent, "node": {"kind": "attempt", "line": line,
+                    "body": body.statements, "recover": recovery.statements, "name": name},
+                    "at": recovery.at}
+
+        provided begins_with(source, "on failure"):
+            give Parser.located(source + " without a matching attempt:", line)
+
+        provided begins_with(source, "otherwise provided ") alternatively source == "otherwise:":
+            give Parser.located(source + " without a matching provided", line)
+
+        provided begins_with(source, "exchange "):
+            give Parser.exchange_statement(source, line, index)
+
+        provided begins_with(source, "fail "):
+            name = clear_edges(excerpt(source, 5, measure(source)))
+            checked = Lexer.tokens(name)
+
+            provided (lacking checked.ok
+                    alternatively measure(checked.tokens) != 2
+                    alternatively checked.tokens[0].kind != "name"):
+                give Parser.located("fail takes a failure name: fail NAME", line)
+
+            give {"error": absent, "node": {"kind": "fail", "line": line, "name": name},
+                    "at": index + 1}
+
+        provided begins_with(source, "require ") also place_of(source, " otherwise ") > 0:
+            pieces = cut_at(source, " otherwise ")
+            name = clear_edges(pieces[measure(pieces) - 1])
+            checked = Lexer.tokens(name)
+
+            provided (lacking checked.ok
+                    alternatively measure(checked.tokens) != 2
+                    alternatively checked.tokens[0].kind != "name"):
+                give Parser.located("require ends with otherwise NAME", line)
+
+            condition = Expressions.parse(excerpt(source, 8, measure(source) - measure(name) - 11))
+
+            provided condition.error != absent:
+                give Parser.located(condition.error, line)
+
+            give {"error": absent, "node": {"kind": "require", "line": line,
+                    "condition": condition.node, "name": name}, "at": index + 1}
+
+        provided source == "give success":
+            give {"error": absent, "node": {"kind": "success", "line": line}, "at": index + 1}
+
+        provided begins_with(source, "call "):
+            parsed = Parser.call_statement(excerpt(source, 5, measure(source)))
+
+            provided parsed.error != absent:
+                give Parser.located(parsed.error, line)
+
+            give {"error": absent, "node": {"kind": "call", "line": line, "call": parsed.call,
+                    "target": parsed.target}, "at": index + 1}
+
+        walk keyword through ["show", "give"]:
+            provided begins_with(source, keyword + " "):
+                value = Expressions.parse(excerpt(source, measure(keyword) + 1, measure(source)))
+
+                provided value.error != absent:
+                    give Parser.located(value.error, line)
+
+                node_kind = keyword
+
+                provided keyword == "give":
+                    node_kind = "return"
+
+                give {"error": absent,
+                        "node": {"kind": node_kind, "line": line, "value": value.node},
+                        "at": index + 1}
+
+        simple = Parser.simple(source, line)
+
+        provided simple != absent:
+            provided simple.error != absent:
+                give {"error": simple.error}
+
+            give {"error": absent, "node": simple.node, "at": index + 1}
+
+        provided Parser.is_example(source):
+            give Parser.located("`example` goes at the top of a job, before its other statements: example CALL gives VALUE, or example CALL fails NAME",
+                    line)
+
+        usage = Vocabulary.hint(source)
+
+        provided usage != absent:
+            give Parser.located(usage, line)
+
+        give Parser.located("unknown statement: " + source, line)
+
+    job top_commas(value: Phrase):
+        # `value` split at commas that are not inside < >, so Map<Phrase, Whole>
+        # stays one piece
+        out = []
+        depth = 0
+        start = 0
+        index = 0
+
+        during index < measure(value):
+            character = phrase_at(value, index)
+
+            provided character == "<":
+                depth = depth + 1
+            otherwise provided character == ">":
+                depth = depth - 1
+            otherwise provided character == "," also depth == 0:
+                add excerpt(value, start, index) to out
+                start = index + 1
+
+            index = index + 1
+
+        add excerpt(value, start, measure(value)) to out
+        give out
+
+    job type_of(kind: Phrase):
+        # the compiled representation of a declared type, or absent when the
+        # type does not exist.
+        # The name of a declared record (a capitalised name, which
+        # compiler/checker.bcc resolves once every module is known) is a Card;
+        # Series keeps its item type;
+        # Exact is Mixed (a boxed Exact). A type that BCC does not have (Map,
+        # Result, Optional, Path) is not a type of BCC.
+        provided kind among ["Whole", "Truth", "Phrase", "Card", "Mixed"]:
+            give kind
+
+        provided kind == "Series":
+            give "Series<?>"
+
+        provided kind == "Exact":
+            give "Mixed"
+
+        provided finishes_with(kind, ">"):
+            open_at = place_of(kind, "<")
+            base = excerpt(kind, 0, open_at)
+            inner = excerpt(kind, open_at + 1, measure(kind) - 1)
+
+            provided base == "Series":
+                item = Parser.type_of(inner)
+
+                provided item == absent:
+                    give absent
+
+                give "Series<" + item + ">"
+
+        first_letter = excerpt(kind, 0, 1)
+
+        provided Parser.is_name(kind) also first_letter >= "A" also first_letter <= "Z":
+            give "Card"
+
+        give absent
+
+    job signature(row: Card, keyword: Phrase):
+        # "job name(a: Whole, b):" (the same inside a library) -> {"error",
+        # "name", "parameters"}; a parameter without a type holds any value
+        text_value = row.text
+        width = measure(keyword) + 1
+
+        provided lacking (begins_with(text_value,
+                keyword + " ") also finishes_with(text_value, "):") also place_of(text_value,
+                "(") > width):
+            give {"error": "line " + to_phrase(row.line) + ": expected " + keyword + " name(...):",
+                    "name": absent, "parameters": []}
+
+        open_at = place_of(text_value, "(")
+        name = clear_edges(excerpt(text_value, width, open_at))
+        lexed = Lexer.tokens(name)
+
+        provided (lacking lexed.ok
+                alternatively measure(lexed.tokens) != 2
+                alternatively lexed.tokens[0].kind != "name"):
+            give {"error": "line " + to_phrase(row.line) + ": invalid job name " + name,
+                    "name": absent, "parameters": []}
+
+        inside = clear_edges(excerpt(text_value, open_at + 1, measure(text_value) - 2))
+        parameters = []
+        names = []
+
+        provided inside != "":
+            walk raw through Parser.top_commas(inside):
+                pieces = cut_at(raw, ":")
+                parameter = clear_edges(pieces[0])
+                checked = Lexer.tokens(parameter)
+
+                provided (lacking checked.ok
+                        alternatively measure(checked.tokens) != 2
+                        alternatively checked.tokens[0].kind != "name"):
+                    give {"error": "line " + to_phrase(row.line) + ": parameters are names, optionally with a type: name or name: Type",
+                            "name": absent, "parameters": []}
+
+                declared = "Mixed"
+
+                provided measure(pieces) > 1:
+                    declared = clear_edges(stitch(excerpt(pieces, 1, measure(pieces)), ":"))
+
+                kind = Parser.type_of(declared)
+
+                provided kind == absent:
+                    give {"error": "line " + to_phrase(row.line) + ": parameter " + parameter + " has a type the compiled language does not have: " + declared,
+                            "name": absent, "parameters": []}
+
+                provided parameter among names:
+                    give {"error": "line " + to_phrase(row.line) + ": duplicate parameter " + parameter,
+                            "name": absent, "parameters": []}
+
+                add parameter to names
+                add {"name": parameter, "type": kind, "declared": declared} to parameters
+
+        give {"error": absent, "name": name, "parameters": parameters}
+
+    job reserved_libraries():
+        # library names the compiler owns: runtime jobs and raw-mode intrinsics
+        give ["Runtime", "Memory", "Math", "Console", "Process", "Test", "Windows", "Clock",
+                "Files", "Paths", "Strings", "Log", "Encryption", "Command", "Bccdoc",
+                "GUI", "GUIFont", "GUIDraw", "GUILayout", "GUIPaint", "GUIInput", "GUIHost", "Sets",
+                "Lists", "Maths", "Stats",
+                "Random", "BigInt", "Json", "Regex"]
+
+    job declarations(rows: Series, start: Whole):
+        # top-level `record Name:` and `test "name":` blocks removed from the
+        # rows; returns {"error", "rows", "records": {Name: {field: Type}},
+        # "tests": [{"name", "body", "line"}]}.
+        # Tests are kept so `bcc test` can compile them (Pipeline.build in
+        # "test" mode); a normal build ignores them.
+        remaining = []
+        records = {}
+        tests = []
+        index = start
+
+        during index < measure(rows):
+            row = rows[index]
+            stop_at = index + 1
+
+            during stop_at < measure(rows) also rows[stop_at].level > 0:
+                stop_at = stop_at + 1
+
+            head = row.text
+
+            provided row.level == 0 also begins_with(head, "record ") also finishes_with(head, ":"):
+                name = clear_edges(excerpt(head, 7, measure(head) - 1))
+                first_letter = excerpt(name, 0, 1)
+
+                provided (lacking Parser.is_name(name)
+                        alternatively lacking (first_letter >= "A" also first_letter <= "Z")):
+                    give {"error": "line " + to_phrase(row.line) + ": record names are capitalised identifiers"}
+
+                provided keeps_key(records, name):
+                    give {"error": "line " + to_phrase(row.line) + ": duplicate record: " + name}
+
+                fields = {}
+
+                walk item through excerpt(rows, index + 1, stop_at):
+                    pair = cut_at(item.text, ":")
+
+                    provided (item.level != 1
+                            alternatively measure(pair) < 2
+                            alternatively lacking Parser.is_name(clear_edges(pair[0]))):
+                        give {"error": "line " + to_phrase(item.line) + ": record fields use name: Type"}
+
+                    provided keeps_key(fields, clear_edges(pair[0])):
+                        give {"error": "line " + to_phrase(item.line) + ": duplicate field: " + clear_edges(pair[0])}
+
+                    fields = card_set(fields, clear_edges(pair[0]),
+                            clear_edges(stitch(excerpt(pair, 1, measure(pair)), ":")))
+
+                provided measure(fields) == 0:
+                    give {"error": "line " + to_phrase(row.line) + ": record " + name + " needs at least one field"}
+
+                records = card_set(records, name, fields)
+                index = stop_at
+            otherwise provided (row.level == 0
+                    also begins_with(head, "test ")
+                    also finishes_with(head, ":")):
+                lexed = Lexer.tokens(clear_edges(excerpt(head, 5, measure(head) - 1)))
+
+                provided (lacking lexed.ok
+                        alternatively measure(lexed.tokens) != 2
+                        alternatively lexed.tokens[0].kind != "text"):
+                    give {"error": "line " + to_phrase(row.line) + ": tests are named test \"name\":"}
+
+                body = Parser.block(excerpt(rows, index, stop_at), 1, 1)
+
+                provided body.error != absent:
+                    give {"error": body.error}
+
+                add {"name": lexed.tokens[0].value, "body": body.statements,
+                        "line": row.line} to tests
+
+                index = stop_at
+            otherwise:
+                add row to remaining
+                index = index + 1
+
+        give {"error": absent, "rows": remaining, "records": records, "tests": tests}
+
+    job is_library(text: Phrase):
+        # true for a row that begins a library (`library Name:`), and not for an
+        # assignment to a variable named library (library = 1)
+        provided lacking begins_with(text, "library "):
+            give no
+
+        give lacking Vocabulary.starts_assignment(excerpt(text, 7, measure(text)))
+
+    job is_example(text: Phrase):
+        # true for a row `example CALL gives VALUE` or `example CALL fails
+        # NAME`: it begins with `example `, has ` gives ` or ` fails ` after
+        # that word, and is not an assignment to a name `example` (example = 1,
+        # example += 1, example -= 1, example *= 1)
+        provided lacking begins_with(text, "example "):
+            give no
+
+        provided place_of(text, " gives ") < 7 also place_of(text, " fails ") < 7:
+            give no
+
+        after = excerpt(text, 8, 10)
+
+        provided (begins_with(after, "=")
+                alternatively after == "+="
+                alternatively after == "-="
+                alternatively after == "*="):
+            give no
+
+        give yes
+
+    job example_parts(text: Phrase):
+        # an example row cut into {"kind": "gives" or "fails", "call", "rest"}
+        # at the first ` gives ` or ` fails ` outside every Phrase literal and
+        # bracket, or absent when there is none or the CALL or what follows is
+        # empty
+        body = excerpt(text, 8, measure(text))
+        gives = Parser.marker_places(body, " gives ")
+        failing = Parser.marker_places(body, " fails ")
+
+        provided measure(gives) == 0 also measure(failing) == 0:
+            give absent
+
+        kind = "gives"
+        at = -1
+
+        provided measure(gives) > 0:
+            at = gives[0]
+
+        provided measure(failing) > 0 also (at < 0 alternatively failing[0] < at):
+            kind = "fails"
+            at = failing[0]
+
+        call = clear_edges(excerpt(body, 0, at))
+        rest = clear_edges(excerpt(body, at + 7, measure(body)))
+
+        provided call == "" alternatively rest == "":
+            give absent
+
+        give {"kind": kind, "call": call, "rest": rest}
+
+    job shown(name: Phrase):
+        # the source of an expression that gives the value of `name` as the line
+        # of `show` would write it, a Phrase in double quotes so that "Hello "
+        # and "Hello" differ: (provided kind_of(name) == "Phrase" gives "\"" +
+        # to_phrase(name) + "\"" otherwise to_phrase(name))
+        quoted = "\"\\\"\" + to_phrase(" + name + ") + \"\\\"\""
+        give "(provided kind_of(" + name + ") == \"Phrase\" gives " + quoted + " otherwise to_phrase(" + name + "))"
+
+    job example_rows(parts: Card, number: Phrase, label: Phrase, line: Whole):
+        # the rows one example is lowered to, as the parser reads any rows:
+        # level 1 for a statement and 2 for what is inside one
+        call = parts.call
+        rest = parts.rest
+
+        provided parts.kind == "fails":
+            # the job runs under `attempt:`; the name it stops with is kept in
+            # stopped_N (absent when it did not stop)
+            stopped = "stopped_" + number
+            named = "\"" + rest + "\""
+
+            give [
+                {"line": line, "level": 1, "text": "define " + stopped + " = absent"},
+                {"line": line, "level": 1, "text": "attempt:"},
+                {"line": line, "level": 2, "text": "define gave_" + number + " = " + call},
+                {"line": line, "level": 1, "text": "on failure as why_" + number + ":"},
+                {"line": line, "level": 2, "text": stopped + " = why_" + number},
+                {"line": line, "level": 1, "text": "provided " + stopped + " == absent:"},
+                {"line": line, "level": 2,
+                "text": "note \"" + label + " did not stop, it gave \" + " + Parser.shown("gave_" + number)},
+                {"line": line, "level": 1,
+                "text": "otherwise provided " + stopped + " != " + named + ":"},
+                {"line": line, "level": 2,
+                "text": "note \"" + label + " stopped with \" + " + stopped + " + \", expected " + rest + "\""},
+                {"line": line, "level": 1,
+                "text": "claim " + stopped + " == " + named + " as " + label}
+            ]
+
+        # the two sides are kept in got_N and want_N, so each is evaluated once
+        give [
+            {"line": line, "level": 1, "text": "define got_" + number + " = " + call},
+            {"line": line, "level": 1, "text": "define want_" + number + " = " + rest},
+            {"line": line, "level": 1,
+            "text": "provided got_" + number + " != want_" + number + ":"},
+            {"line": line, "level": 2,
+            "text": "note \"" + label + " gave \" + " + Parser.shown("got_" + number) + " + \", expected \" + " + Parser.shown("want_" + number)},
+            {"line": line, "level": 1,
+            "text": "claim got_" + number + " == want_" + number + " as " + label}
+        ]
+
+    job examples(rows: Series, at: Whole, level: Whole, full: Phrase):
+        # the `example CALL gives VALUE` and `example CALL fails NAME` rows that
+        # begin a job's body (rows[at] onward, at `level`), lowered to one test
+        # named "examples of FULL" (Parser.example_rows says what each becomes).
+        # {"error", "at" (the first row that is not an example), "test"
+        # ({"name", "body", "line"}, or absent when the job has no examples)}
+        index = at
+        lowered = []
+        count = 0
+
+        during (index < measure(rows)
+                also rows[index].level == level
+                also Parser.is_example(rows[index].text)):
+            row = rows[index]
+            parts = Parser.example_parts(row.text)
+
+            provided parts == absent:
+                give {"error": "line " + to_phrase(row.line) + ": write example CALL gives VALUE, or example CALL fails NAME",
+                        "at": index, "test": absent}
+
+            provided parts.kind == "fails" also lacking Parser.is_name(parts.rest):
+                give {"error": "line " + to_phrase(row.line) + ": write example CALL fails NAME, the name of a failure, as fail NAME does",
+                        "at": index, "test": absent}
+
+            count = count + 1
+            number = to_phrase(count)
+            label = stitch(cut_at(full, "."), "_") + "_example_" + number
+
+            walk made through Parser.example_rows(parts, number, label, row.line):
+                add made to lowered
+
+            index = index + 1
+
+        provided count == 0:
+            give {"error": absent, "at": at, "test": absent}
+
+        body = Parser.block(lowered, 0, 1)
+
+        provided body.error != absent:
+            give {"error": body.error, "at": index, "test": absent}
+
+        give {"error": absent, "at": index, "test": {"name": "examples of " + full,
+                "body": body.statements, "line": lowered[0].line}}
+
+    job program(source: Phrase):
+        # one or more `job` jobs (named Program.<name>) or one or more `library
+        # Name:` blocks of `job` members (named Name.<name>), optionally
+        # preceded by `raw mode`; the first job is the entry
+        scanned = Parser.rows(source)
+
+        provided scanned.error != absent:
+            give {"error": scanned.error, "system": no, "operations": []}
+
+        rows = scanned.rows
+        index = 0
+        system_mode = no
+
+        provided measure(rows) > 0 also rows[0].text == "raw mode" also rows[0].level == 0:
+            system_mode = yes
+            index = 1
+
+        uses = []
+
+        during (index < measure(rows)
+                also rows[index].level == 0
+                also begins_with(rows[index].text, "needs ")):
+            lexed = Lexer.tokens(clear_edges(excerpt(rows[index].text, 6,
+                    measure(rows[index].text))))
+
+            provided (lacking lexed.ok
+                    alternatively measure(lexed.tokens) != 2
+                    alternatively lexed.tokens[0].kind != "text"):
+                give {"error": "line " + to_phrase(rows[index].line) + ": needs takes a quoted path: needs \"file.bcc\"",
+                        "system": system_mode, "operations": []}
+
+            add lexed.tokens[0].value to uses
+            index = index + 1
+
+        # `asks AUTHORITY, AUTHORITY` (or `asks nothing`) after the needs lines:
+        # what the program says it needs to run. The warden holds the program to
+        # it exactly (Warden.asked); a source without the line declares nothing
+        # and is held to the rings alone
+        asks = []
+        declares = no
+
+        during (index < measure(rows)
+                also rows[index].level == 0
+                also begins_with(rows[index].text, "asks ")
+                also place_of(rows[index].text, "=") < 0):
+            declares = yes
+            listed = clear_edges(excerpt(rows[index].text, 5, measure(rows[index].text)))
+
+            provided listed != "nothing":
+                walk piece through cut_at(listed, ","):
+                    authority = clear_edges(piece)
+
+                    provided (authority == ""
+                            alternatively place_of(authority, " ") >= 0
+                            alternatively place_of(authority, ".") < 1):
+                        give {"error": "line " + to_phrase(rows[index].line) + ": asks takes authorities separated by commas, such as asks storage.read, console.write, or asks nothing",
+                                "system": system_mode, "operations": []}
+
+                    add authority to asks
+
+            index = index + 1
+
+        declared = Parser.declarations(rows, index)
+
+        provided declared.error != absent:
+            give {"error": declared.error, "system": system_mode, "operations": []}
+
+        rows = declared.rows
+        records = declared.records
+        index = 0
+
+        provided measure(rows) == 0:
+            give {"error": absent, "system": system_mode, "operations": [], "uses": uses,
+                    "asks": asks, "declares": declares,
+                    "records": records, "tests": declared.tests}
+
+        provided lacking (begins_with(rows[0].text,
+                "job ") alternatively Parser.is_library(rows[0].text)):
+            # top-level statements form one entry job, Program.start
+            body = Parser.block(rows, 0, 0)
+
+            provided body.error != absent:
+                give {"error": body.error, "system": system_mode, "operations": []}
+
+            provided body.at < measure(rows):
+                give {"error": "line " + to_phrase(rows[body.at].line) + ": unexpected content",
+                        "system": system_mode, "operations": []}
+
+            start = {"name": "start", "full": "Program.start", "parameters": [],
+                    "body": body.statements, "line": rows[0].line}
+
+            give {"error": absent, "system": system_mode, "operations": [start], "uses": uses,
+                    "asks": asks, "declares": declares,
+                    "records": records, "tests": declared.tests}
+
+        systems_form = Parser.is_library(rows[index].text)
+        operations = []
+        trials = []
+        names = []
+        system_name = "Program"
+
+        during index < measure(rows):
+            row = rows[index]
+
+            provided row.level != 0 also lacking (systems_form also row.level == 1):
+                give {"error": "line " + to_phrase(row.line) + ": unexpected indentation",
+                        "system": system_mode, "operations": []}
+
+            provided systems_form also row.level == 0:
+                provided lacking (begins_with(row.text,
+                        "library ") also finishes_with(row.text, ":")):
+                    give {"error": "line " + to_phrase(row.line) + ": expected library Name:",
+                            "system": system_mode, "operations": []}
+
+                system_name = clear_edges(excerpt(row.text, 8, measure(row.text) - 1))
+                checked = Lexer.tokens(system_name)
+
+                provided (lacking checked.ok
+                        alternatively measure(checked.tokens) != 2
+                        alternatively checked.tokens[0].kind != "name"):
+                    give {"error": "line " + to_phrase(row.line) + ": invalid library name " + system_name,
+                            "system": system_mode, "operations": []}
+
+                provided ((system_name among Parser.reserved_libraries() also lacking system_mode)
+                        alternatively system_name == "Program"):
+                    give {"error": "line " + to_phrase(row.line) + ": the library name " + system_name + " is reserved",
+                            "system": system_mode, "operations": []}
+
+                index = index + 1
+            otherwise:
+                keyword = "job"
+                level = 1
+
+                provided systems_form:
+                    level = 2
+
+                header = Parser.signature(row, keyword)
+
+                provided header.error != absent:
+                    give {"error": header.error, "system": system_mode, "operations": []}
+
+                full = system_name + "." + header.name
+
+                provided full among names:
+                    give {"error": "line " + to_phrase(row.line) + ": duplicate job " + full,
+                            "system": system_mode, "operations": []}
+
+                add full to names
+                lead = Parser.examples(rows, index + 1, level, full)
+
+                provided lead.error != absent:
+                    give {"error": lead.error, "system": system_mode, "operations": []}
+
+                provided lead.test != absent:
+                    add lead.test to trials
+
+                body = Parser.block(rows, lead.at, level)
+
+                provided body.error != absent:
+                    give {"error": body.error, "system": system_mode, "operations": []}
+
+                add {"name": header.name, "full": full, "parameters": header.parameters,
+                        "body": body.statements, "line": row.line} to operations
+
+                index = body.at
+
+        give {"error": absent, "system": system_mode, "operations": operations, "uses": uses,
+                "asks": asks, "declares": declares,
+                "records": records, "tests": declared.tests + trials}

@@ -1,0 +1,80 @@
+## Purpose:
+##     The BCC test runner, written in BCC raw mode and compiled into every
+##     executable that `bcc test` builds: it counts the checks and failures of
+##     each `test` block, prints one PASS or FAIL line per test, and ends the
+##     run with a summary and an exit code (0 when every test passed, 1
+##     otherwise).
+##
+## Communication / relationships:
+##     Pipeline.test_jobs (compiler/pipeline.bcc) generates Test.main, which
+##     calls test_begin, the test body under an `attempt`, test_failed (when the
+##     body raised a named failure), test_end, and finally test_finish. `claim`
+##     statements count failed checks through Runtime.check_line
+##     (runtime/console.bcc), which adds to the first runtime global word.
+##     The counters live in the runtime's global words (Memory.state(),
+##     compiler/pe.bcc): current test's failed checks at word 0, tests run at
+##     word 1, tests failed at word 2, current test name at word 3.
+##
+## Settings / parameters:
+##     Output goes to standard output: "PASS name", "FAIL name", and a final
+##     "TESTS N run, P passed, F failed". Failed checks print "CHECK FAIL label"
+##     and a named failure prints "FAIL failure NAME" on standard error as they
+##     happen.
+##
+## Edge cases:
+##     A runtime error inside a test (overflow, a missing field, ...) is not
+##     recoverable and ends the whole run with exit code 5 and its ERROR line,
+##     exactly as it would in a normal program. An `expect` that does not hold
+##     is a named failure, so it fails its test and the run continues. A failure
+##     name and a test's name are written as one line (Runtime.one_line), so a
+##     name holding a line break cannot add a FAIL, PASS, or TESTS line of its
+##     own.
+##
+## Known limitations:
+##     There is no coverage report and no filtering by name; the whole file's
+##     tests run, in order.
+##
+## Examples:
+##     bcc.exe test tests\compiler.bcc build\tests.exe  then  build\tests.exe
+
+raw mode
+
+job test_begin(name: Phrase):
+    state = Memory.state()
+    call Memory.write(state, 0)
+    call Memory.write(state + 8, Memory.read(state + 8) + 1)
+    call Memory.write(state + 24, Memory.address(name))
+    give 0
+
+job test_failed(failure: Phrase):
+    state = Memory.state()
+    call Memory.write(state, Memory.read(state) + 1)
+    call Runtime.write_error(Memory.address(Runtime.one_line("FAIL failure " + failure) + "\n"))
+    give 0
+
+job test_end():
+    state = Memory.state()
+    verdict = "PASS "
+
+    provided Memory.read(state) > 0:
+        verdict = "FAIL "
+        call Memory.write(state + 16, Memory.read(state + 16) + 1)
+
+    # a test's name is a Phrase literal of the test file, which may hold a line
+    # break; the result is one line, so a name cannot write a TESTS line of its
+    # own that bcc verify would read (Verify.test_summary)
+    named = Runtime.one_line(verdict + Memory.text(Memory.read(state + 24)))
+    call Runtime.write_text(Memory.address(named + "\n"))
+    give 0
+
+job test_finish():
+    state = Memory.state()
+    run = Memory.read(state + 8)
+    failed = Memory.read(state + 16)
+    call Runtime.write_text(Memory.address("TESTS " + to_phrase(run) + " run, " + to_phrase(run - failed) + " passed, " + to_phrase(failed) + " failed\n"))
+
+    provided failed > 0:
+        call Process.exit(1)
+
+    call Process.exit(0)
+    give 0

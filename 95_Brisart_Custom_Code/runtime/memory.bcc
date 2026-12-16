@@ -1,0 +1,111 @@
+## Purpose:
+##     Heap allocation and byte copying for compiled BCC, written in raw mode.
+##     Every Phrase, Series, Card, and box the runtime creates lives in memory
+##     handed out here.
+##
+## Communication / relationships:
+##     Runtime.allocate is called by every runtime file that builds a value
+##     (text, list, record, values, decimal, valuetext, storage, process,
+##     sha256, and crypto), by the Clock and GUI libraries, and by
+##     compiler/driver.bcc;
+##     Runtime.copy_bytes by all of them when they build new values from old
+##     ones. Memory.heap() is the address of the allocator state in .bss
+##     (compiler/pe.bcc): heap base, bytes committed, bytes used. Address space
+##     comes from Windows through the Windows.virtual_alloc intrinsic
+##     (VirtualAlloc).
+##     Runtime.phrase_address(text) is the address of a Phrase, for the places
+##     that keep one as a number: the words of runtime/ledger.bcc in .bss, and
+##     runtime/storage.bcc. Its parameter is a Phrase, so a Mixed that holds one
+##     is unboxed and checked on the way in; Memory.address of a value that is a
+##     Mixed is the address of its box, and a number kept from that and read
+##     back as a Phrase is a Phrase of three bytes.
+##
+## Settings / parameters:
+##     The first allocation reserves 64 GiB of address space (MEM_RESERVE,
+##     PAGE_NOACCESS), which costs no memory.
+##     Memory is committed (MEM_COMMIT, PAGE_READWRITE) in 64 MiB steps as
+##     allocations reach it.
+##     Blocks are rounded up to 8 bytes so every word read is aligned.
+##     The process may be given a ceiling for what it holds: the word 21 of the
+##     runtime's globals (Memory.state() + 168), in bytes, 0 for none, which
+##     Driver.watch sets from BCC_MEMORY_LIMIT_MB for bcc.exe. Runtime.allocate
+##     asks it at every allocation, and a process that would pass it ends with
+##     Runtime.memory_limit (runtime/errors.bcc): "ERROR memory limit exceeded",
+##     exit code 5, and a failure line of the ledger that says the ceiling and
+##     what was held.
+##
+## Edge cases:
+##     A failed reservation or commit, or running past the reservation, calls
+##     Runtime.out_of_memory, which exits with code 5 before anything is
+##     written. A size of 0 still returns a distinct, valid address.
+##
+## Known limitations:
+##     A bump allocator: memory is never freed during a run, so long loops that
+##     build new Phrase or Series consume memory in proportion to the work done,
+##     and the machine's memory, not the reservation, is the practical limit.
+##     The ceiling is for bcc.exe and the tools it runs in its own process, not
+##     for a program BCC builds: nothing sets the word in the start of a
+##     compiled program, so a program has the 64 GiB reservation and no ceiling
+##     of its own. A process counts what the allocator has handed out, and the
+##     allocator never takes anything back, so it is what the process has asked
+##     for in all, not what it holds at one time.
+##
+## Examples:
+##     block = Runtime.allocate(40)
+
+raw mode
+
+job allocate(size: Whole):
+    state = Memory.heap()
+    base = Memory.read(state)
+
+    provided base == 0:
+        call Windows.virtual_alloc(0, 68719476736, 8192, 1) as reserved
+
+        provided reserved == 0:
+            call Runtime.out_of_memory()
+
+        base = reserved
+        call Memory.write(state, base)
+
+    committed = Memory.read(state + 8)
+    used = Memory.read(state + 16)
+    rounded = Math.quotient(size + 7, 8) * 8
+    ceiling = Memory.read(Memory.state() + 168)
+
+    provided ceiling > 0 also used + rounded > ceiling:
+        call Runtime.memory_limit(ceiling)
+
+    provided used + rounded > committed:
+        step = Math.quotient(used + rounded - committed + 67108863, 67108864) * 67108864
+
+        provided committed + step > 68719476736:
+            call Runtime.out_of_memory()
+
+        call Windows.virtual_alloc(base + committed, step, 4096, 4) as done
+
+        provided done == 0:
+            call Runtime.out_of_memory()
+
+        call Memory.write(state + 8, committed + step)
+
+    call Memory.write(state + 16, used + rounded)
+    give base + used
+
+job copy_bytes(target: Whole, source: Whole, byte_count: Whole):
+    index = 0
+
+    during index < byte_count:
+        call Memory.write_byte(target + index, Memory.read_byte(source + index))
+        index += 1
+
+    give target + byte_count
+
+job phrase_address(text: Phrase):
+    # the address of a Phrase, for a place that keeps one as a number (the
+    # ledger's words in .bss). The parameter is a Phrase, so a Mixed that holds
+    # a Phrase is unboxed here, with its type checked, and what is taken is the
+    # address of the Phrase itself. Memory.address of a Mixed is the address of
+    # its box (tag 3, then the address of the Phrase), and a number that is read
+    # back as a Phrase would then be a Phrase of 3 bytes
+    give Memory.address(text)

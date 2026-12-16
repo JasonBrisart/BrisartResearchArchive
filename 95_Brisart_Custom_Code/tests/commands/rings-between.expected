@@ -1,0 +1,8 @@
+RINGS BETWEEN 8 (approved programs) AND 9 (untrusted code)
+8 may know: storage, environment, clipboard
+9 may know: nothing
+both may know: nothing (these may pass either way)
+only 8 may know: storage, environment, clipboard (these never pass to 9)
+only 9 may know: nothing (these never pass to 8)
+8 calling 9: outward: allowed, and what only ring 8 may know does not pass
+9 calling 8: inward: only code at ring 8 or lower may call into it

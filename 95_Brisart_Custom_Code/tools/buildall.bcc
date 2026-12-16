@@ -1,0 +1,402 @@
+## Purpose:
+##     `bcc buildall [FOLDER [OUTPUT_FOLDER]]`: compiles everything under a
+##     folder, where `bcc build` compiles one file. Every program in it is built
+##     into an executable and every file that has test blocks is built into a
+##     test executable (as `bcc test` does), each in a process of its own, so a
+##     file that does not compile is reported and the rest are still built.
+##     It then names the files that no program or test uses, since nothing else
+##     compiles those.
+##
+## Communication / relationships:
+##     cli.bcc calls Buildall.run. Each build is the running bcc.exe started as
+##     `bcc build SOURCE OUTPUT RUNTIME_FOLDER` or `bcc test SOURCE OUTPUT
+##     RUNTIME_FOLDER` (Runtime.run_command), the commands tools/verify.bcc
+##     starts too. This process never compiles anything: it reads each source
+##     file once, to say what it is (Buildall.describe), because the allocator
+##     of compiled BCC never gives memory back and one process that compiled a
+##     hundred programs would hold all of them. Uses Runtime.folder_names,
+##     is_folder, read_file, run_command, make_parents, remove_tree, attributes,
+##     and module_path, and Paths (runtime/library/paths.bcc).
+##     tests/buildall.bcc tests every job that starts no process, and the walk
+##     of a folder (Buildall.collect) in a folder it makes under build/.
+##
+## Settings / parameters:
+##     FOLDER is the folder to build (default: the current folder).
+##     OUTPUT_FOLDER is where the executables go (default: FOLDER/build/all),
+##     each at the path of its source with .bcc replaced by .exe, and a test
+##     file's with -tests.exe: tools/studio.bcc becomes
+##     build/all/tools/studio.exe and tests/run.bcc becomes
+##     build/all/tests/run-tests.exe. A file is a program when its first job is
+##     called start, or when it is written as statements with no job; it is a
+##     test file when a row at the left edge begins `trial ` or `test "`; it can
+##     be both (Buildall.describe). Exit codes: 0 when every build succeeded, 1
+##     when one did not, when FOLDER is not there, when the output folder is in
+##     the reserved folders, or when there is nothing to build, and 2 for a
+##     command line with more than two arguments (the usage).
+##
+## Edge cases:
+##     Not looked in: a folder called build and any folder whose name starts
+##     with a dot (generated output and the records of BCC, as `bcc evidence`
+##     leaves them out); the runtime folder, the one that holds process.bcc,
+##     since its files are compiled into every program as the runtime and are no
+##     program; and the .bcc files of a folder that holds recorded command
+##     tests, the `.args` files of tests/commands, because those files are what
+##     the commands are run on and some are broken on purpose. A file is read by
+##     its rows and not compiled, to say what it is: a row at the left edge that
+##     begins `needs "` names a module, the first `job` row names the first job
+##     (an indented one, when the file is a library written with `library`), and
+##     a file whose first row is none of a job, a library, `needs`, `raw mode`,
+##     a record, or a test is a program of statements. A module is compiled
+##     whenever a program or test that uses it is built; the UNUSED rows name
+##     the ones no program or test uses, which nothing compiles. The reason a
+##     build failed is the first line it wrote to standard error. A folder that
+##     is a junction or a symbolic link (Runtime.is_link) is not entered: what
+##     is below it is somewhere else, and may be outside the tree or the tree
+##     itself, which made the walk run for ever. A link is not built. The output
+##     folder is asked about the reserved folders (a .bcc- folder, or a short
+##     8.3 name that may be one) before anything is made, removed, or built
+##     there: BUILDALL REFUSED, exit 1.
+##
+## Known limitations:
+##     One build at a time, in the order Windows lists the files, with no time
+##     limit on a build. What was built is the list the command prints, and `bcc
+##     reproducible FILE` is what shows that a build is the same bytes twice.
+##     What a file is comes from its text and not from compiling it, so a
+##     program whose first job is not called start is taken for a module and is
+##     named UNUSED when nothing uses it; a file that does not parse is found by
+##     its build, not before. A program that was built is not run. A `needs`
+##     path that leaves FOLDER is followed for what is used but only files below
+##     FOLDER are listed.
+##
+## Examples:
+##     bcc.exe buildall
+##     bcc.exe buildall tools build\tools
+##     bcc.exe buildall C:\labs\project
+
+raw mode
+
+library Buildall:
+    job joined(root: Phrase, relative: Phrase):
+        # the path of `relative` inside `root`: root alone for "", relative
+        # alone for root ".", else root/relative
+        provided relative == "":
+            give root
+
+        provided root == ".":
+            give relative
+
+        give root + "/" + relative
+
+    job skipped_folder(name: Phrase):
+        # a folder that is never looked in: generated output (build) and the
+        # records of BCC and of editors (a name that starts with a dot)
+        give name == "build" alternatively begins_with(name, ".")
+
+    job is_runtime(names: Series):
+        # whether a folder with these names is the runtime folder, the one that
+        # holds process.bcc (what Driver.runtime_folder looks for)
+        give "process.bcc" among names
+
+    job holds_command_tests(names: Series):
+        # whether a folder with these names holds recorded command tests: a
+        # NAME.args beside a NAME.exit and a NAME.expected (tests/commands)
+        walk name through names:
+            provided finishes_with(name, ".args"):
+                give yes
+
+        give no
+
+    job read(path: Phrase):
+        # the text of a file, or "" when it cannot be read
+        found = Runtime.read_file(path)
+
+        provided found == -1:
+            give ""
+
+        give Memory.text(found)
+
+    job collect(root: Phrase, relative: Phrase, found: Series):
+        # every .bcc file below `relative` (a folder inside `root`, "" for root
+        # itself), added to `found` (which it also returns) as a path from root
+        # with / between the names
+        names = Runtime.folder_names(Buildall.joined(root, relative))
+
+        provided Buildall.is_runtime(names):
+            give found
+
+        command_tests = Buildall.holds_command_tests(names)
+
+        walk name through names:
+            path = name
+
+            provided relative != "":
+                path = relative + "/" + name
+
+            provided Runtime.is_link(Buildall.joined(root, path)) == 1:
+                skip
+
+            provided Runtime.is_folder(Buildall.joined(root, path)):
+                provided lacking Buildall.skipped_folder(name):
+                    call Buildall.collect(root, path, found) as ignored
+            otherwise provided finishes_with(name, ".bcc") also lacking command_tests:
+                add path to found
+
+        give found
+
+    job job_name(text: Phrase):
+        # the name in `job NAME(PARAMETERS):`
+        give cut_at(excerpt(text, 4, measure(text)), "(")[0]
+
+    job declaration(row: Phrase):
+        # a row at the left edge that declares and does not run: the mode of a
+        # runtime file, or a record
+        give row == "raw mode" alternatively begins_with(row,
+                "record ")
+
+    job describe(source: Phrase):
+        # what a source file is, from its rows: {"program", "tests", "used"}.
+        # program: the first job is called start, or the file is statements with
+        # no job. tests: a row at the left edge begins `test "`.
+        # used: the paths its `needs "..."` rows name, as written.
+        # The form is "" until a row decides it: "job" (the first job is at the
+        # left edge), "library" (a library, whose first indented job is then the
+        # first job), or "statements".
+        program = no
+        tests = no
+        form = ""
+        used = []
+
+        walk row through by_lines(source):
+            text = clear_edges(row)
+
+            provided text != "" also lacking begins_with(text, "#"):
+                provided begins_with(row, " ") alternatively begins_with(row, "\t"):
+                    provided form == "library" also begins_with(text, "job "):
+                        form = "first job"
+                        program = Buildall.job_name(text) == "start"
+                otherwise provided begins_with(row, "needs \""):
+                    add cut_at(row, "\"")[1] to used
+                otherwise provided begins_with(row, "test \""):
+                    tests = yes
+                otherwise provided form == "":
+                    provided begins_with(row, "job "):
+                        form = "job"
+                        program = Buildall.job_name(text) == "start"
+                    otherwise provided begins_with(row, "library "):
+                        form = "library"
+                    otherwise provided lacking Buildall.declaration(row):
+                        form = "statements"
+                        program = yes
+
+        give {"program": program, "tests": tests, "used": used}
+
+    job output_for(path: Phrase, mode: Phrase):
+        # where the executable of a source file goes, from the output folder:
+        # the path with .bcc made .exe, and -tests.exe for a file built as tests
+        stem = excerpt(path, 0, measure(path) - 4)
+
+        provided mode == "test":
+            give stem + "-tests.exe"
+
+        give stem + ".exe"
+
+    job work(rels: Series, infos: Series):
+        # the builds to make, in the order of the files: {"path", "mode",
+        # "output"}, a program in mode program and a file with test blocks in
+        # mode test. `infos` holds what Buildall.describe said of each file of
+        # `rels`, in the same order
+        items = []
+        index = 0
+
+        during index < measure(rels):
+            path = rels[index]
+            info = infos[index]
+
+            provided info.program:
+                add {"path": path, "mode": "program",
+                        "output": Buildall.output_for(path, "program")} to items
+
+            provided info.tests:
+                add {"path": path, "mode": "test",
+                        "output": Buildall.output_for(path, "test")} to items
+
+            index = index + 1
+
+        give items
+
+    job paths_of(items: Series):
+        # the source paths of the builds, each once
+        out = []
+
+        walk item through items:
+            provided lacking (item.path among out):
+                add item.path to out
+
+        give out
+
+    job count_mode(items: Series, mode: Phrase):
+        total = 0
+
+        walk item through items:
+            provided item.mode == mode:
+                total = total + 1
+
+        give total
+
+    job reached(roots: Series, used_by: Card):
+        # every file that `roots` use through `needs`, the roots included.
+        # used_by gives, for a path, the paths its needs name as written
+        seen = []
+        queue = excerpt(roots, 0, measure(roots))
+        index = 0
+
+        during index < measure(queue):
+            current = queue[index]
+            index = index + 1
+
+            provided lacking (current among seen):
+                add current to seen
+
+                provided keeps_key(used_by, current):
+                    walk written through used_by[current]:
+                        add Paths.join(Paths.parent(current), written) to queue
+
+        give seen
+
+    job unused(rels: Series, seen: Series):
+        # the files of `rels` that are not in `seen`: no program or test uses
+        # them
+        out = []
+
+        walk path through rels:
+            provided lacking (path among seen):
+                add path to out
+
+        give out
+
+    job first_line(text: Phrase):
+        # the first row of a text that is not blank, or ""
+        walk row through by_lines(text):
+            provided clear_edges(row) != "":
+                give clear_edges(row)
+
+        give ""
+
+    job summary(built: Whole, failed: Whole, programs: Whole, tests: Whole, modules: Whole):
+        # the last line of the command
+        provided failed > 0:
+            give "BUILDALL FAILED: " + to_phrase(failed) + " of " + to_phrase(built + failed) + " builds did not compile"
+
+        give "BUILDALL OK: " + to_phrase(built) + " executables built (programs: " + to_phrase(programs) + ", test files: " + to_phrase(tests) + "); module files compiled into them: " + to_phrase(modules)
+
+    job build_one(item: Card, root: Phrase, output: Phrase, runtime_home: Phrase, builder: Phrase):
+        # builds one file in a process of its own, as `bcc build SOURCE OUTPUT
+        # FOLDER` or `bcc test SOURCE OUTPUT FOLDER`: {"ok", "size", "message"},
+        # where message is the first line the build wrote to standard error when
+        # it failed
+        source = Buildall.joined(root, item.path)
+        target = output + "/" + item.output
+        errors = output + "/last-error.txt"
+        verb = "build"
+
+        provided item.mode == "test":
+            verb = "test"
+
+        call Runtime.make_parents(target) as made
+        call Runtime.remove_tree(target) as cleared
+        call Runtime.remove_tree(errors) as cleared_errors
+        line = Runtime.quote_argument(builder) + " " + verb + " " + Runtime.quote_argument(source) + " " + Runtime.quote_argument(target) + " " + Runtime.quote_argument(runtime_home)
+        call Runtime.run_command(line, "", "", errors) as code
+        written = Runtime.read_file(target)
+
+        provided code != 0 alternatively written == -1:
+            call Buildall.read(errors) as detail
+            message = Buildall.first_line(detail)
+
+            provided message == "":
+                message = "the build ended with exit code " + to_phrase(code) + " and no message"
+
+            give {"ok": no, "size": 0, "message": message}
+
+        give {"ok": yes, "size": Memory.read(written), "message": ""}
+
+    job output_refusal(destination: Phrase):
+        # why the executables may not be written under `destination`, or "": not
+        # into the reserved folders, which only BCC's own records are written to
+        # (Runtime.reserved_named). It is asked before anything is made or
+        # removed, because each build makes the folders of its target, removes
+        # what is at it, and has its standard error written to last-error.txt
+        # beside them, and the build that is started afterwards, which refuses
+        # the audit trail itself, cannot undo any of that
+        give Runtime.reserved_named(destination)
+
+    job run(folder: Phrase, output: Phrase, runtime_home: Phrase):
+        # `bcc buildall [FOLDER [OUTPUT_FOLDER]]`: prints one row for every
+        # build and every unused file, then the summary; 0 when every build
+        # succeeded
+        root = Paths.normalize(folder)
+
+        provided Runtime.attributes(root) < 0:
+            call Runtime.warn_line("BUILDALL FAILED " + folder + " is not there") as ignored
+            give 1
+
+        destination = Buildall.joined(root, "build/all")
+
+        provided output != "":
+            destination = Paths.normalize(output)
+
+        refusal = Buildall.output_refusal(destination)
+
+        provided refusal != "":
+            call Runtime.warn_line("BUILDALL REFUSED " + destination + ": " + refusal) as refused
+            give 1
+
+        call Runtime.module_path() as builder
+        found = []
+        call Buildall.collect(root, "", found) as rels
+        infos = []
+        used_by = {}
+
+        walk path through rels:
+            call Buildall.read(Buildall.joined(root, path)) as text
+            info = Buildall.describe(text)
+            add info to infos
+            used_by = card_set(used_by, path, info.used)
+
+        items = Buildall.work(rels, infos)
+
+        provided measure(items) == 0:
+            call Runtime.warn_line("BUILDALL FAILED nothing to build under " + folder + ": " + to_phrase(measure(rels)) + " .bcc files, none a program (first job start) and none with test blocks") as ignored
+            give 1
+
+        call Runtime.put_line("BUILDALL " + root + " to " + destination + ": " + to_phrase(measure(items)) + " builds from " + to_phrase(measure(rels)) + " files") as ignored
+        built = 0
+        failed = 0
+
+        walk item through items:
+            call Buildall.build_one(item, root, destination, runtime_home, builder) as result
+
+            provided result.ok:
+                built = built + 1
+                call Runtime.put_line("BUILT   " + item.path + "  (" + item.mode + ", " + to_phrase(result.size) + " bytes)  " + destination + "/" + item.output) as ignored
+            otherwise:
+                failed = failed + 1
+                call Runtime.put_line("FAILED  " + item.path + "  (" + item.mode + ")  " + result.message) as ignored
+
+        call Runtime.remove_tree(destination + "/last-error.txt") as removed
+        roots = Buildall.paths_of(items)
+        idle = Buildall.unused(rels, Buildall.reached(roots, used_by))
+
+        walk path through idle:
+            call Runtime.put_line("UNUSED  " + path + "  (no program or test uses it, so nothing compiled it)") as ignored
+
+        modules = measure(rels) - measure(roots) - measure(idle)
+
+        call Runtime.put_line(Buildall.summary(built, failed,
+                Buildall.count_mode(items, "program"), Buildall.count_mode(items, "test"),
+                modules)) as ignored
+
+        provided failed > 0:
+            give 1
+
+        give 0

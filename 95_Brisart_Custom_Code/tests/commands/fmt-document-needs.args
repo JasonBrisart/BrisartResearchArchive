@@ -1,0 +1,1 @@
+fmt --check tests/commands/doc-long.bccdoc

@@ -1,0 +1,157 @@
+## Purpose:
+##     Tests, written in BCC, for the way BCC Studio makes a long message
+##     readable (tools/studio/readable.bcc): the width a message is wrapped at,
+##     a line cut into sentences and sentences broken between words, the margin
+##     of a line kept and two spaces added on each row after the first, a line
+##     that fits left exactly as it is, a word longer than the width kept whole,
+##     and the rows of a panel with the problem each row belongs to. Every claim
+##     is about text and needs no window.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test` (the file is
+##     tests\studio_readable.bcc); `bcc verify` does that for every tests\*.bcc
+##     file and runs the result from the BCC folder. It needs only
+##     tools/studio/readable.bcc. The way Studio fills its panels with these
+##     rows, and a click on a row of a long problem, is in tests/studio.bcc.
+##
+## Settings / parameters:
+##     None. Every message in a claim is written out in it, and every expected
+##     row was worked out by an exact copy of the jobs written in another
+##     program, then read against the jobs by hand.
+##
+## Edge cases:
+##     A full stop inside a file name, a job name, or a number is not the end of
+##     a sentence; a line of nothing but spaces that is too long is still one
+##     row, so it does not vanish; a word longer than the width is not cut.
+##
+## Known limitations:
+##     The width is a number of characters and not of pixels, so what a panel
+##     really shows is not tried here.
+##
+## Examples:
+##     bcc.exe test tests\studio_readable.bcc build\studio_readable-tests.exe
+
+raw mode
+needs "../tools/studio/readable.bcc"
+
+test "the width a message is wrapped at follows the editor, and is never narrower than 60 or wider than 140":
+    claim (Readable.width(100) == 98
+            also Readable.width(70) == 68
+            also Readable.width(30) == 60
+            also Readable.width(62) == 60
+            also Readable.width(142) == 140
+            also Readable.width(400) == 140) as the_editors_columns_less_two_kept_between_60_and_140
+
+test "a list is too long when any one of its lines is longer than the width":
+    claim (Readable.too_long(["a", "bb", "ccc"], 3) == no
+            also Readable.too_long(["a", "bb", "ccc"], 2) == yes
+            also Readable.too_long([], 5) == no
+            also Readable.too_long([""], 0) == no) as only_a_line_longer_than_the_width_makes_it_so
+
+test "a line is read for the spaces it begins with and for the sentences it holds":
+    claim (Readable.indent_of("") == 0
+            also Readable.indent_of("abc") == 0
+            also Readable.indent_of("  x") == 2
+            also Readable.indent_of("    ") == 4
+            also Readable.indent_of("a  b") == 0
+    ) as the_spaces_at_the_start_of_a_line_are_counted_and_no_others
+
+    claim (Readable.sentences("one. two. three") == ["one.", "two.", "three"]
+            also Readable.sentences("no full stop here") == ["no full stop here"]
+            also Readable.sentences("") == [""]
+    ) as a_text_is_cut_where_a_full_stop_is_followed_by_a_space_and_the_stop_stays_with_its_sentence
+
+    claim (Readable.sentences("see tools/studio.bcc and Driver.save, 1.5 times, then stop")
+            == ["see tools/studio.bcc and Driver.save, 1.5 times, then stop"]
+    ) as a_file_name_a_job_name_and_a_number_are_not_the_end_of_a_sentence
+
+test "a sentence is broken between words, the first row with its opening and the others with the margin":
+    claim (Readable.broken("aa bb cc dd", 5, "", "  ") == ["aa bb", "  cc", "  dd"]
+    ) as words_are_put_on_a_row_while_they_fit_and_the_rest_go_on_the_next
+
+    claim (Readable.broken("a verylongword b", 6, "", "  ") == ["a", "  verylongword", "  b"]
+    ) as a_word_that_does_not_fit_by_itself_is_kept_whole_on_a_row_of_its_own
+
+    claim (Readable.broken("one  two", 20, "> ", "  ") == ["> one  two"]
+    ) as spaces_between_words_are_kept_where_they_fit_and_the_opening_comes_first
+
+    claim (Readable.broken("aaaa  bbbb  cccc", 10, "", "  ") == ["aaaa  bbbb", "  cccc"]
+    ) as and_dropped_where_a_row_ends
+
+    claim Readable.broken("", 10, "> ", "  ") == [] as a_sentence_with_no_words_has_no_rows
+
+test "a line that fits is left as it is, and one that does not becomes rows with its margin kept":
+    claim (Readable.rows_of("build/x.bcc:2  unknown name missing",
+            100) == ["build/x.bcc:2  unknown name missing"]
+            also Readable.rows_of("", 100) == [""]
+            also Readable.rows_of("  indented but short", 100) == ["  indented but short"]
+    ) as a_line_that_fits_is_one_row_exactly_as_it_was
+
+    claim Readable.rows_of("tests/x.bcc: this program is at ring 9 (untrusted code) and reaches console.write, and does not say so: a program outside BCC's own folders must say what it needs to run. Add this line after its needs lines: asks console.write",
+            100) == ["tests/x.bcc: this program is at ring 9 (untrusted code) and reaches console.write, and does not say",
+            "  so: a program outside BCC's own folders must say what it needs to run.",
+            "  Add this line after its needs lines: asks console.write"] as a_refusal_of_the_warden_is_a_row_for_each_sentence_and_a_break_between_words_where_a_sentence_is_long
+
+    claim Readable.rows_of("information leak: GUI.run (ring 3, the standard library) knows storage (ring 8 and inward), directly or through what it calls, and would give it to Program.start (ring 9, untrusted code), which may not know it",
+            100) == ["information leak: GUI.run (ring 3, the standard library) knows storage (ring 8 and inward), directly",
+            "  or through what it calls, and would give it to Program.start (ring 9, untrusted code), which may",
+            "  not know it"] as a_long_refusal_about_an_information_leak_is_broken_between_words_and_the_continuation_is_indented
+
+    claim Readable.rows_of("    indented explanation that keeps its margin when it is long enough to need breaking into several rows of the panel",
+            100) == ["    indented explanation that keeps its margin when it is long enough to need breaking into several",
+            "      rows of the panel"] as the_spaces_a_line_begins_with_are_kept_and_two_more_follow_on_each_row_after_the_first
+
+    claim Readable.rows_of("see a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/file.bcc for more about this long thing that has to wrap",
+            40) == ["see",
+            "  a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/file.bcc",
+            "  for more about this long thing that",
+            "  has to wrap"] as a_path_longer_than_the_width_is_kept_whole
+
+    claim Readable.rows_of("a   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b   b",
+            40) == ["a   b   b   b   b   b   b   b   b   b",
+            "  b   b   b   b   b   b   b   b   b   b", "  b   b   b   b   b   b   b   b   b   b",
+            "  b"] as spaces_between_words_are_kept_while_they_fit_and_dropped_where_a_row_ends
+
+    claim Readable.rows_of("                                                  x",
+            30) == ["                                                  x"] as a_long_line_of_nothing_but_spaces_is_still_a_row
+
+test "no row of a long message is wider than the width unless a single word is":
+    claim measure(Readable.rows_of("tests/x.bcc: this program is at ring 9 (untrusted code) and reaches console.write, and does not say so: a program outside BCC's own folders must say what it needs to run. Add this line after its needs lines: asks console.write",
+            100)) == 3 as the_warden_refusal_is_3_rows
+
+    all_fit = yes
+
+    walk row through Readable.rows_of("tests/x.bcc: this program is at ring 9 (untrusted code) and reaches console.write, and does not say so: a program outside BCC's own folders must say what it needs to run. Add this line after its needs lines: asks console.write",
+            100):
+        provided measure(row) > 100:
+            all_fit = no
+
+    claim all_fit as and_none_of_them_is_wider_than_the_width
+
+test "the lines of a panel are the rows of each line in order, and a problem's rows say which problem they are":
+    claim Readable.output_rows(["build/x.bcc:2  unknown name missing",
+            "tests/x.bcc: this program is at ring 9 (untrusted code) and reaches console.write, and does not say so: a program outside BCC's own folders must say what it needs to run. Add this line after its needs lines: asks console.write",
+            "[exit 0]"], 100) == ["build/x.bcc:2  unknown name missing",
+            "tests/x.bcc: this program is at ring 9 (untrusted code) and reaches console.write, and does not say",
+            "  so: a program outside BCC's own folders must say what it needs to run.",
+            "  Add this line after its needs lines: asks console.write",
+            "[exit 0]"] as the_rows_of_every_line_come_in_the_order_of_the_lines
+
+    claim Readable.output_rows([], 100) == [] as no_lines_are_no_rows
+
+    made = Readable.problem_rows(["build/x.bcc:2  unknown name missing",
+            "tests/x.bcc: this program is at ring 9 (untrusted code) and reaches console.write, and does not say so: a program outside BCC's own folders must say what it needs to run. Add this line after its needs lines: asks console.write",
+            "b.bcc:4  short"], 100)
+
+    claim made.items == ["build/x.bcc:2  unknown name missing",
+            "tests/x.bcc: this program is at ring 9 (untrusted code) and reaches console.write, and does not say",
+            "  so: a program outside BCC's own folders must say what it needs to run.",
+            "  Add this line after its needs lines: asks console.write",
+            "b.bcc:4  short"] as the_rows_of_the_problems_in_order
+
+    claim made.owners == [0, 1, 1, 1, 2] as and_each_row_says_the_problem_it_belongs_to
+    plain = Readable.problem_rows(["a", "b", "c"], 100)
+
+    claim (plain.items == ["a", "b", "c"]
+            also plain.owners == [0, 1, 2]
+    ) as when_nothing_is_too_long_a_row_is_the_problem_of_its_own_number

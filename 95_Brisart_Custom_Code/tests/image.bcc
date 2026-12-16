@@ -1,0 +1,68 @@
+## Purpose:
+##     Tests, written in BCC, for the executable the compiler writes: that it is
+##     a Windows ARM64 image, which is the one thing compiler/pe.bcc and
+##     compiler/arm64.bcc make. The compiler builds a small program, and the
+##     test reads the header of the file it wrote: the MZ signature, the PE
+##     signature where the DOS header says it is, the machine number 0xAA64, and
+##     the PE32+ magic. That the program then runs is tests/run.bcc, which
+##     starts the same kind of executable.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\image.bcc
+##     build\image-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file. Starts the compiler named by BCC_COMPILER
+##     (tests/support/fixture.bcc) on tests/fixtures/command_args.bcc and reads
+##     the executable with Runtime.read_file and Memory.read_byte.
+##
+## Settings / parameters:
+##     None. The bytes are read at the offsets the PE format defines: 60 (the
+##     offset of the PE header), +4 (the machine), +24 (the optional header's
+##     magic).
+##
+## Edge cases:
+##     Run by hand with no BCC_COMPILER, nothing can be built and the test
+##     records one passing check named compiler_not_found.
+##
+## Known limitations:
+##     Reads only the headers: it says the file is an ARM64 image, not that
+##     every instruction in it is valid. Only a machine of that kind can run it,
+##     so the run is covered by tests/run.bcc, which fails on any machine that
+##     cannot start the executable the compiler wrote.
+##
+## Examples:
+##     bcc.exe test tests\image.bcc build\image-tests.exe
+
+raw mode
+needs "support/fixture.bcc"
+
+test "the executable the compiler writes is a Windows ARM64 image":
+    call Fixture.compiler() as compiler
+
+    provided compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Fixture.build("tests/fixtures/command_args.bcc", "build/image-test.exe") as built
+        claim built == 0 as the_fixture_builds
+        found = Runtime.read_file("build/image-test.exe")
+        claim found != -1 as the_executable_can_be_read
+
+        provided found != -1:
+            base = found + 8
+
+            claim (Memory.read_byte(base) == 77
+                    also Memory.read_byte(base + 1) == 90) as it_starts_with_MZ
+
+            header = Memory.read_byte(base + 60) + 256 * Memory.read_byte(base + 61)
+
+            claim (Memory.read_byte(base + header) == 80
+                    also Memory.read_byte(base + header + 1) == 69
+            ) as the_PE_signature_is_where_the_DOS_header_says
+
+            claim (Memory.read_byte(base + header + 4) == 100
+                    also Memory.read_byte(base + header + 5) == 170) as the_machine_is_ARM64_0xAA64
+
+            claim (Memory.read_byte(base + header + 24) == 11
+                    also Memory.read_byte(base + header + 25) == 2
+            ) as the_optional_header_is_PE32_plus
+
+        call Runtime.remove_tree("build/image-test.exe") as removed

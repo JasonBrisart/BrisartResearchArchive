@@ -1,0 +1,608 @@
+## Purpose:
+##     Proof of what a release contains, written in BCC, and the check of that
+##     proof: `bcc hash` prints the SHA-256 of files, `bcc evidence` writes one
+##     file that says what the BCC folder held, when, which compiler wrote it,
+##     and on which machine (the SHA-256 and size of every file, the version,
+##     the seed, the compiler's own hash, the time, the processor, and a closing
+##     seal over all of it), and `bcc evidence verify` reads such a file back,
+##     recomputes every file, and says what changed since: which files were
+##     modified, added, or removed, whether the seed is still the recorded one,
+##     and whether the evidence file itself was altered after it was written.
+##     Nothing outside BCC is needed to make or check it, so a copy of BCC is
+##     shown to be the one that was released by one command on each side. (The
+##     matching proof for one program, that building it twice gives the same
+##     bytes, is `bcc reproducible`, in tools/verify.bcc with the other checks
+##     that build and compare.) The evidence file is a document of the document
+##     format (runtime/library/bccdoc.bcc): it opens with what it is, its facts
+##     are items and its files the rows of a table, so it reads, checks, lays
+##     out, and colours like every other document of BCC, and its seal is over
+##     its rows and not its layout, so `bcc fmt` cannot break it.
+##
+## Communication / relationships:
+##     cli.bcc calls Evidence.seal, Evidence.hash, Evidence.write, and
+##     Evidence.verify; tests/structure.bcc calls Evidence.files and
+##     Evidence.generated, the one definition of which files are "in the BCC
+##     folder" and which folders are generated output, and tests/evidence.bcc
+##     checks the jobs that read, compare, and write an evidence file. write and
+##     verify share Evidence.fingerprints, so what is written and what is
+##     compared are made by the same code. Hashes come from runtime/sha256.bcc,
+##     folder listings and file reads from runtime/storage.bcc and
+##     runtime/process.bcc, the time from Clock.now, the machine from the
+##     environment (Runtime.env), and the version from version.bcc. Who made the
+##     evidence is not recorded here. Evidence.render and
+##     Evidence.parse_document use Bccdoc.canonical, Bccdoc.rows, and
+##     Bccdoc.problems.
+##
+## Settings / parameters:
+##     `bcc evidence [OUTPUT]` (default build/EVIDENCE.bccdoc) writes a document
+##     (Evidence.render): title BCC evidence; a note saying what it is
+##     (Evidence.purpose); part Facts with the items version, created
+##     (Clock.now, UTC), compiler (the SHA-256 of the bcc.exe that wrote it),
+##     seed (the digest recorded in seed/bcc.exe.seal), seed-actual
+##     (seed/bcc.exe as found), machine (PROCESSOR_ARCHITECTURE and
+##     PROCESSOR_IDENTIFIER, or unknown), and files; part Files with one table
+##     row a file, PATH | DIGEST | BYTES or PATH | unreadable, in path order
+##     with / as the separator; and part Seal with item evidence-seal :: the
+##     SHA-256 of every row above it in the one layout of the document format
+##     (Evidence.seal_of). It is evidence of this version of BCC only: the
+##     version it names must be the one that reads it (Evidence.parse).
+##     Generated output is not listed (Evidence.generated: the build folder, the
+##     PROJECT_CONTEXT_EXPORTS folder of BCC folder exports, and any folder
+##     starting with a dot).
+##     Evidence.files() is the list of paths alone.
+##     `bcc evidence verify [EVIDENCE]` (default build/EVIDENCE.bccdoc) prints
+##     what the file says (version, time, compiler, seed, machine), then one row
+##     per difference, MODIFIED, ADDED, or REMOVED with the path, SEED when the
+##     seed is no longer the recorded one, ALTERED when the closing seal does
+##     not match, and a last row: EVIDENCE OK N file(s) unchanged since TIME
+##     (exit 0), EVIDENCE DIFFERS with the counts (exit 1), or EVIDENCE DAMAGED
+##     with the reason (exit 1) when the file is not evidence at all.
+##     Evidence.parse(content) -> {"problem", "facts", "prints", "seal"};
+##     Evidence.differences(recorded, current) -> {"modified", "added",
+##     "removed"};
+##     Evidence.render(facts, prints) -> the text of an evidence file;
+##     Evidence.file_cells(row) -> {"path", "state"} or absent;
+##     Evidence.machine() -> the machine row's text.
+##     Evidence.sealed_hash(content) -> the digest a seal file holds, or
+##     "missing";
+##     Evidence.is_digest(text) -> whether a text is 64 lowercase hexadecimal
+##     digits, and Evidence.is_count(text) -> whether it is digits only.
+##
+## Edge cases:
+##     A seal and an evidence row are read strictly, so that damage is refused
+##     and not guessed at: a seal is exactly one line, NAME sealed DIGEST, read
+##     from the right (a name that contains the word sealed is fine), and a text
+##     after the digest, a second line, a digest that is not 64 lowercase
+##     hexadecimal digits, or no name gives "missing", which no hash equals; a
+##     file row whose digest is not 64 lowercase hexadecimal digits or whose
+##     size is not digits is not a file row, so the file is DAMAGED. The seed
+##     line is the digest recorded in seed/bcc.exe.seal (`bcc.exe sealed
+##     DIGEST`), and a "seed-actual:" line gives the hash of seed/bcc.exe as
+##     found, so a stale seed shows up as two different lines; verify compares
+##     the seed as found now with seed-actual, since the seal records what the
+##     seed should be and seed-actual what it was. An unreadable file is listed
+##     as "PATH unreadable" instead of a digest, and counts as changed when it
+##     can be read later (and the reverse). An evidence file written inside the
+##     BCC folder (not under build/ or a dot folder) is left out of the
+##     comparison, so writing one and checking it do not disagree about it.
+##     Evidence of another version of BCC, or of any other first line than
+##     `title BCC evidence`, is DAMAGED: BCC reads nothing of another version.
+##     A file with no closing seal, text after it, a row that is not a file row,
+##     or a path listed twice is DAMAGED too, because each of those is how a
+##     file looks that was cut short or edited; a file whose rows were changed
+##     but is otherwise well formed is ALTERED. Line endings do not matter to
+##     the seal (a file saved with Windows line endings still verifies). A path
+##     with spaces is read from the right of its row, where the digest and size
+##     are. An evidence file named `verify` must be written as ./verify, since
+##     `bcc evidence verify` is the check. A different machine, or a different
+##     compiler, than the one that wrote the evidence is a NOTE and never a
+##     failure: the same files give the same hashes anywhere.
+##     `bcc hash` prints "PATH sealed DIGEST" for each file, the same words a
+##     seal file uses. A folder that is a junction or a symbolic link
+##     (Runtime.is_link) is not entered: what is below it is somewhere else, and
+##     may be outside the tree or the tree itself, which made the walk run for
+##     ever. A link is not listed or hashed. A document that Bccdoc.problems
+##     finds wrong, or that has a row outside its three parts, a fact with no
+##     value, a file row whose digest or size is not one, a path listed twice,
+##     another title or version, or no closing seal, is DAMAGED;
+##     one whose words were changed is ALTERED; one laid out again (joined
+##     lines, Windows line endings, bcc fmt) is neither. A file row is read from
+##     the right of its cells, so a path holding ' | ' stays whole. `bcc seal
+##     FILE` writes nothing into the reserved folders: FILE.seal in a .bcc-
+##     folder, or a short 8.3 name that may be one, is refused (exit 2) before
+##     FILE is read.
+##
+## Known limitations:
+##     The closing seal proves the file was not edited, not who wrote it: anyone
+##     can write a new evidence file for any tree, so what makes it evidence is
+##     where the copy is kept (a copy elsewhere). The time and the machine are
+##     what the clock and the environment say: a person who can set an
+##     environment variable can write any machine. Verify reads every file again
+##     and compares by hash and size only; it does not say what changed inside a
+##     modified file. Memory is never freed, so hashing a BCC folder of many
+##     large files needs memory for all of them at once.
+##
+## Examples:
+##     bcc.exe hash seed\bcc.exe
+##     bcc.exe evidence
+##     bcc.exe evidence build\release.bccdoc
+##     bcc.exe evidence verify
+##     bcc.exe evidence verify build\release.bccdoc
+
+raw mode
+needs "../version.bcc"
+
+library Evidence:
+    job is_digest(text: Phrase):
+        # whether a text is a SHA-256 digest as sha256 writes it: 64 lowercase
+        # hexadecimal digits
+        provided measure(text) != 64:
+            give no
+
+        walk character through text:
+            provided lacking (character among "0123456789abcdef"):
+                give no
+
+        give yes
+
+    job is_count(text: Phrase):
+        # whether a text is a size as an evidence row writes it: digits and
+        # nothing else
+        provided text == "":
+            give no
+
+        walk character through text:
+            provided lacking (character among "0123456789"):
+                give no
+
+        give yes
+
+    job sealed_hash(content: Phrase):
+        # the digest a seal file holds. A seal is the one line `NAME sealed
+        # DIGEST`, read from the right so that a name which contains the word
+        # sealed cannot move the digest, and anything else is "missing" (no
+        # digest, so nothing compares equal to it): a second line, text after
+        # the digest, a digest that is not 64 lowercase hexadecimal digits, or
+        # no name
+        rows = by_lines(content)
+
+        provided measure(rows) != 1:
+            give "missing"
+
+        row = rows[0]
+        size = measure(row)
+
+        provided size <= 72:
+            give "missing"
+
+        digest = excerpt(row, size - 64, size)
+
+        provided (lacking Evidence.is_digest(digest)
+                alternatively excerpt(row, size - 72, size - 64) != " sealed "):
+            give "missing"
+
+        give digest
+
+    job seal(path: Phrase):
+        # `bcc seal FILE`: writes FILE.seal, the one line `NAME sealed DIGEST`
+        # that records what FILE was when it was sealed. Nothing is written into
+        # the reserved folders, which only BCC's own records are written to: the
+        # check is made before FILE is read
+        provided Runtime.reserved_named(path + ".seal") != "":
+            call Runtime.warn_line("cannot write " + path + ".seal: " + Runtime.reserved_named(path + ".seal")) as refused
+            give 2
+
+        found = Runtime.read_file(path)
+
+        provided found == -1:
+            call Runtime.warn_line("cannot read " + path) as ignored
+            give 1
+
+        name = path
+
+        walk piece through cut_at(path, "/"):
+            name = piece
+
+        walk piece through cut_at(name, "\\"):
+            name = piece
+
+        provided Runtime.save_text(path + ".seal",
+                name + " sealed " + Runtime.sha256_of(Memory.text(found)) + "\n") == 0:
+            call Runtime.warn_line("cannot write " + path + ".seal") as ignored
+            give 1
+
+        call Runtime.put_line("SEALED " + path + ".seal") as ignored
+        give 0
+
+    job hash(paths: Series):
+        failures = 0
+
+        walk path through paths:
+            found = Runtime.read_file(path)
+
+            provided found == -1:
+                call Runtime.warn_line("cannot read " + path) as ignored
+                failures = failures + 1
+            otherwise:
+                call Runtime.put_line(path + " sealed " + Runtime.sha256_of(Memory.text(found))) as ignored
+
+        provided failures > 0:
+            give 1
+
+        give 0
+
+    job generated(name: Phrase):
+        # whether a folder holds generated output and so is never part of the
+        # BCC folder: build, PROJECT_CONTEXT_EXPORTS (the timestamped exports
+        # Project Context Helper writes into the root), and any folder that
+        # starts with a dot
+        give (name == "build" alternatively name == "PROJECT_CONTEXT_EXPORTS"
+                alternatively begins_with(name, "."))
+
+    job collect(folder: Phrase, files: Series):
+        # every file below `folder` ("." for the current folder), as paths with
+        # /, added to `files` (which it also returns)
+        walk name through Runtime.folder_names(folder):
+            path = name
+
+            provided folder != ".":
+                path = folder + "/" + name
+
+            provided Runtime.is_link(path) == 1:
+                skip
+
+            provided Runtime.is_folder(path):
+                provided lacking Evidence.generated(name):
+                    call Evidence.collect(path, files) as ignored
+            otherwise:
+                add path to files
+
+        give files
+
+    job files():
+        # every file in the BCC folder, as paths with /: the one definition of
+        # "in the BCC folder", shared by `bcc evidence` and the tests of BCC's
+        # shape
+        found = []
+        call Evidence.collect(".", found) as ignored
+        give found
+
+    job unify(path: Phrase):
+        # a path as this module lists it: / as the separator and no leading ./
+        slashed = stitch(cut_at(path, "\\"), "/")
+
+        provided begins_with(slashed, "./"):
+            give excerpt(slashed, 2, measure(slashed))
+
+        give slashed
+
+    job file_digest(path: Phrase):
+        # the SHA-256 of a file, or "missing" when it cannot be read
+        found = Runtime.read_file(path)
+
+        provided found == -1:
+            give "missing"
+
+        give Runtime.sha256_of(Memory.text(found))
+
+    job seed_recorded():
+        # the digest seed/bcc.exe.seal records for the seed, or "missing"
+        recorded = Runtime.read_file("seed/bcc.exe.seal")
+
+        provided recorded == -1:
+            give "missing"
+
+        give Evidence.sealed_hash(Memory.text(recorded))
+
+    job compiler_hash():
+        # the SHA-256 of the bcc.exe that is running, or "missing" when it
+        # cannot be read
+        call Runtime.module_path() as me
+        call Evidence.file_digest(me) as digest
+        give digest
+
+    job machine():
+        # what the environment says this machine's processor is:
+        # PROCESSOR_ARCHITECTURE and PROCESSOR_IDENTIFIER, or "unknown"
+        architecture = clear_edges(Runtime.env("PROCESSOR_ARCHITECTURE"))
+        identifier = clear_edges(Runtime.env("PROCESSOR_IDENTIFIER"))
+
+        provided architecture == "" also identifier == "":
+            give "unknown"
+
+        give clear_edges(architecture + " " + identifier)
+
+    job fingerprints(skip: Phrase):
+        # what the BCC folder is now, as {path: "DIGEST size BYTES"} (or
+        # "unreadable") for every file in it except `skip` (the evidence file,
+        # when it lies inside)
+        call Evidence.files() as files
+        current = {}
+
+        walk path through in_order(files):
+            provided path != skip:
+                found = Runtime.read_file(path)
+
+                provided found == -1:
+                    current = card_set(current, path, "unreadable")
+                otherwise:
+                    current = card_set(current, path,
+                            Runtime.sha256_of(Memory.text(found)) + " size " + to_phrase(Memory.read(found)))
+
+        give current
+
+    job purpose():
+        # the paragraph an evidence document begins with, so a person who opens
+        # one knows what it is without the manual
+        give "What the BCC folder held when this was written: the SHA-256 and the size of every file, and the version, compiler, seed, and machine that wrote it. bcc evidence verify checks the folder against it, and the seal at the end against everything above it."
+
+    job fact_names():
+        give ["version", "created", "compiler", "seed", "seed-actual", "machine"]
+
+    job body_rows(facts: Card, prints: Card):
+        # the rows of an evidence document above its seal: the title, what it
+        # is, its facts as items, and its files as the rows of a table, PATH |
+        # DIGEST | BYTES or PATH | unreadable, in path order
+        rows = ["title BCC evidence", "note " + Evidence.purpose(), "part Facts"]
+
+        walk name through Evidence.fact_names():
+            add "item " + name + " :: " + facts[name] to rows
+
+        paths = in_order(field_names(prints))
+        add "item files :: " + to_phrase(measure(paths)) to rows
+        add "part Files" to rows
+
+        walk path through paths:
+            provided prints[path] == "unreadable":
+                add "row " + path + " | unreadable" to rows
+            otherwise:
+                state = cut_at(prints[path], " ")
+                add "row " + path + " | " + state[0] + " | " + state[2] to rows
+
+        give rows
+
+    job seal_of(rows: Series):
+        # the seal of the rows above it: the SHA-256 of those rows in the one
+        # layout of the document format, so `bcc fmt`, another width, or Windows
+        # line endings change nothing, and a changed word changes it
+        give Runtime.sha256_of(Bccdoc.canonical(stitch(rows, "\n") + "\n"))
+
+    job render(facts: Card, prints: Card):
+        # the text of an evidence file: a document of the document format, read
+        # by the same rules as every document of BCC, laid out by bcc fmt, and
+        # coloured by Studio, with a closing seal over everything above it
+        rows = Evidence.body_rows(facts, prints)
+        sealed = rows + ["part Seal", "item evidence-seal :: " + Evidence.seal_of(rows)]
+        give Bccdoc.canonical(stitch(sealed, "\n") + "\n")
+
+    job file_cells(text: Phrase):
+        # one row of the table of files, without its word, as {"path", "state"}
+        # in the form of a state in Evidence.parse ("DIGEST size BYTES" or
+        # "unreadable"), or absent
+        cells = cut_at(text, " | ")
+        total = measure(cells)
+
+        provided total >= 2 also cells[total - 1] == "unreadable":
+            give {"path": stitch(excerpt(cells, 0, total - 1), " | "), "state": "unreadable"}
+
+        provided (total >= 3
+                also Evidence.is_digest(cells[total - 2])
+                also Evidence.is_count(cells[total - 1])):
+            state = cells[total - 2] + " size " + cells[total - 1]
+            give {"path": stitch(excerpt(cells, 0, total - 2), " | "), "state": state}
+
+        give absent
+
+    job parse_document(content: Phrase):
+        # an evidence document, read by Bccdoc.rows: {"problem", "facts",
+        # "prints", "seal"} as Evidence.parse gives
+        found = Bccdoc.problems(content)
+
+        provided measure(found) > 0:
+            give Evidence.damaged("line " + to_phrase(found[0].line) + ": " + found[0].message)
+
+        rows = Bccdoc.rows(content)
+        facts = {}
+        prints = {}
+        body = []
+        section = ""
+        claimed = ""
+        sealed = no
+
+        walk row through rows:
+            text = row.text
+            at = "line " + to_phrase(row.line)
+
+            provided sealed:
+                give Evidence.damaged("there is text after the closing seal (" + at + ")")
+
+            provided row.indent != 0:
+                give Evidence.damaged(at + " is nested, and nothing in evidence is")
+
+            provided begins_with(text, "title ") also section == "" also measure(body) == 0:
+                provided text != "title BCC evidence":
+                    give Evidence.damaged("the title is not BCC evidence")
+            otherwise provided begins_with(text, "part "):
+                section = excerpt(text, 5, measure(text))
+
+                provided lacking (section among ["Facts", "Files", "Seal"]):
+                    give Evidence.damaged(at + " begins a part evidence does not have: " + section)
+            otherwise provided begins_with(text, "note ") also section == "":
+                provided measure(body) != 1:
+                    give Evidence.damaged(at + " is a note that is not the one under the title")
+            otherwise provided begins_with(text, "item ") also section == "Facts":
+                cut = place_of(text, " :: ")
+
+                provided cut < 0:
+                    give Evidence.damaged(at + " is a fact with no value")
+
+                facts = card_set(facts, excerpt(text, 5, cut),
+                        excerpt(text, cut + 4, measure(text)))
+            otherwise provided begins_with(text, "row ") also section == "Files":
+                entry = Evidence.file_cells(excerpt(text, 4, measure(text)))
+
+                provided entry == absent:
+                    give Evidence.damaged(at + " is not a file row")
+
+                provided keeps_key(prints, entry.path):
+                    give Evidence.damaged(entry.path + " is listed twice")
+
+                prints = card_set(prints, entry.path, entry.state)
+            otherwise provided begins_with(text, "item evidence-seal :: ") also section == "Seal":
+                claimed = excerpt(text, 22, measure(text))
+                sealed = yes
+            otherwise:
+                give Evidence.damaged(at + " is not part of evidence")
+
+            provided section != "Seal":
+                add text to body
+
+        provided measure(rows) == 0 alternatively rows[0].text != "title BCC evidence":
+            give Evidence.damaged("the first line is not title BCC evidence")
+
+        recorded = Evidence.fact(facts, "version")
+
+        provided recorded != Version.current():
+            give Evidence.damaged("it is evidence of BCC " + recorded + " and this is BCC " + Version.current() + ": BCC reads nothing of another version")
+
+        provided lacking sealed:
+            give Evidence.damaged("the closing evidence-seal row is missing, so the file may have been cut short")
+
+        state = "broken"
+
+        provided Evidence.seal_of(body) == claimed:
+            state = "kept"
+
+        give {"problem": absent, "facts": facts, "prints": prints, "seal": state}
+
+    job damaged(why: Phrase):
+        give {"problem": why, "facts": {}, "prints": {}, "seal": "none"}
+
+    job parse(content: Phrase):
+        # reads an evidence file: {"problem": absent, or why it cannot be used,
+        # "facts": the header rows by name, "prints": {path: state}, "seal":
+        # "kept" (the closing seal matches) or "broken" (it does not)}. A file
+        # whose first line is not `title BCC evidence`, or that is evidence of
+        # another version of BCC, has a problem and nothing else
+        rows = by_lines(content)
+
+        provided measure(rows) == 0:
+            give Evidence.damaged("the file is empty")
+
+        provided begins_with(rows[0], "title "):
+            give Evidence.parse_document(content)
+
+        give Evidence.damaged("the first line is not title BCC evidence")
+
+    job differences(recorded: Card, current: Card):
+        # what changed between two sets of fingerprints: {"modified", "added",
+        # "removed"}, each the paths in path order
+        modified = []
+        added = []
+        removed = []
+
+        walk path through in_order(field_names(current)):
+            provided lacking keeps_key(recorded, path):
+                add path to added
+            otherwise provided recorded[path] != current[path]:
+                add path to modified
+
+        walk path through in_order(field_names(recorded)):
+            provided lacking keeps_key(current, path):
+                add path to removed
+
+        give {"modified": modified, "added": added, "removed": removed}
+
+    job fact(facts: Card, name: Phrase):
+        provided keeps_key(facts, name):
+            give facts[name]
+
+        give "not recorded"
+
+    job write(output: Phrase):
+        call Evidence.fingerprints(Evidence.unify(output)) as prints
+        call Evidence.seed_recorded() as recorded_hash
+        call Evidence.file_digest("seed/bcc.exe") as actual
+        call Evidence.compiler_hash() as compiler
+        call Clock.now() as stamp
+
+        facts = {"version": Version.current(), "created": stamp, "compiler": compiler,
+                "seed": recorded_hash, "seed-actual": actual, "machine": Evidence.machine()}
+
+        out = Evidence.render(facts, prints)
+
+        provided Runtime.reserved_named(output) != "":
+            call Runtime.warn_line("cannot write " + output + ": " + Runtime.reserved_named(output)) as refused
+            give 1
+
+        call Runtime.make_parents(output) as ignored
+
+        provided Runtime.save_text(output, out) == 0:
+            call Runtime.warn_line("cannot write " + output) as ignored
+            give 1
+
+        call Runtime.put_line("EVIDENCE " + output + " " + to_phrase(measure(field_names(prints))) + " file(s)") as ignored
+        give 0
+
+    job verify(path: Phrase):
+        # `bcc evidence verify`: read the evidence file, recompute every file,
+        # and say what is different now
+        stored = Runtime.read_file(path)
+
+        provided stored == -1:
+            call Runtime.warn_line("cannot read " + path) as ignored
+            give 1
+
+        parsed = Evidence.parse(Memory.text(stored))
+
+        provided parsed.problem != absent:
+            call Runtime.put_line("EVIDENCE DAMAGED " + path + ": " + parsed.problem) as ignored
+            give 1
+
+        facts = parsed.facts
+        written = Evidence.fact(facts, "created")
+
+        call Runtime.put_line("EVIDENCE " + path + ": version " + Evidence.fact(facts,
+                "version") + ", written " + written + ", compiler " + Evidence.fact(facts,
+                "compiler") + ", seed " + Evidence.fact(facts,
+                "seed-actual") + ", machine " + Evidence.fact(facts, "machine")) as ignored
+
+        call Evidence.fingerprints(Evidence.unify(path)) as current
+        changes = Evidence.differences(parsed.prints, current)
+        problems = 0
+
+        provided parsed.seal == "broken":
+            call Runtime.put_line("ALTERED the evidence file was changed after it was written: its closing seal does not match") as ignored
+            problems = problems + 1
+
+        walk name through changes.modified:
+            call Runtime.put_line("MODIFIED " + name) as ignored
+
+        walk name through changes.added:
+            call Runtime.put_line("ADDED " + name) as ignored
+
+        walk name through changes.removed:
+            call Runtime.put_line("REMOVED " + name) as ignored
+
+        call Evidence.file_digest("seed/bcc.exe") as seed_now
+
+        provided keeps_key(facts, "seed-actual") also facts["seed-actual"] != seed_now:
+            call Runtime.put_line("SEED seed/bcc.exe is not the seed that was recorded (recorded " + facts["seed-actual"] + ", now " + seed_now + ")") as ignored
+            problems = problems + 1
+
+        call Evidence.compiler_hash() as compiler_now
+
+        provided keeps_key(facts, "compiler") also facts["compiler"] != compiler_now:
+            call Runtime.put_line("NOTE the evidence was written by another compiler than this one (this one is " + compiler_now + ")") as ignored
+
+        provided keeps_key(facts, "machine") also facts["machine"] != Evidence.machine():
+            call Runtime.put_line("NOTE the evidence was written on another machine than this one (this one is " + Evidence.machine() + ")") as ignored
+
+        differing = measure(changes.modified) + measure(changes.added) + measure(changes.removed)
+
+        provided differing + problems == 0:
+            call Runtime.put_line("EVIDENCE OK " + to_phrase(measure(field_names(current))) + " file(s) unchanged since " + written) as ignored
+            give 0
+
+        call Runtime.put_line("EVIDENCE DIFFERS: " + to_phrase(measure(changes.modified)) + " modified, " + to_phrase(measure(changes.added)) + " added, " + to_phrase(measure(changes.removed)) + " removed") as ignored
+        give 1

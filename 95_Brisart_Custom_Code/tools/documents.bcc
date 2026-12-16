@@ -1,0 +1,336 @@
+## Purpose:
+##     What BCC's own tools do with documents, on top of the document format
+##     (runtime/library/bccdoc.bcc): colour a line for BCC Studio, check that a
+##     document names only jobs, commands, and files of BCC that exist, and
+##     write a source file as a document of itself. These are BCC's checks of
+##     its own documents, not part of the format, so they live with the tools
+##     and not in the library every program gets.
+##
+## Communication / relationships:
+##     tools/studio/syntax.bcc asks Documents.runs for the colours of a line of
+##     a document. tests/structure.bcc requires every name of Documents.names to
+##     be a job, every command of Documents.commands to be one of
+##     Reference.commands, every file of Documents.paths to exist, and the
+##     document of every source file (Documents.of_source) to have no problem
+##     (Bccdoc.problems). cli.bcc calls Documents.of_source for `bcc doc`, and
+##     tools/studio.bcc for the document of a program it exports. Reads no file;
+##     tests/tools.bcc checks every job without one.
+##
+## Settings / parameters:
+##     Documents.runs(line) -> [first, last, class] for each piece of one line
+##     an editor colours, with the classes of tools/studio/syntax.bcc: the word
+##     that begins a row (1), the version of a release (4), the colons that part
+##     a name from what it does in an item (1), a name or command in backticks
+##     (3), and the text of a code row (3). Documents.names(text) -> every
+##     Library.job in backticks, each once; Documents.quoted(text) -> the text
+##     inside each pair of backticks; Documents.commands(text) -> each word
+##     after `bcc` in backticks that is not a placeholder; Documents.paths(text)
+##     -> each file of BCC named in backticks. Documents.of_source(path, text)
+##     -> the source as a document: title PATH; a part for each header section,
+##     a note for each paragraph, a code row for each line of Examples; part
+##     needs with an item for each module; a part for each library with an item
+##     `Library.job(PARAMETERS)` :: COMMENT for each job; an item `Program.job`
+##     or `Runtime.job` for each job outside a library; and part tests with an
+##     item for each test; built by Documents.header_rows and
+##     Documents.source_rows.
+##
+## Edge cases:
+##     A continuation line is coloured only for its backticks, so the words of a
+##     paragraph are not taken for words of the language. Documents.names checks
+##     only Library.job names whose library name begins with a capital;
+##     Documents.commands leaves out a word in capitals (a placeholder) and
+##     SOURCE.bcc (bcc SOURCE.bcc is bcc build); Documents.paths leaves out
+##     files under build/ and a .bcc- folder, which BCC makes as it runs.
+##
+## Known limitations:
+##     An option of a command is not checked. Documents.of_source reads the
+##     header and the jobs by their layout, which `bcc fmt` keeps; a comment
+##     that is not right under a job's first line is not its description.
+##
+## Examples:
+##     Documents.names("see `Paper.read`")  ->  ["Paper.read"]
+##     bcc.exe doc tools\format.bcc build\format.bccdoc
+
+library Documents:
+    job runs(line: Phrase):
+        # the pieces of one line of a document that an editor colours, as
+        # [first, last, class] in order, with the classes of
+        # tools/studio/syntax.bcc: the word that begins a row (1), the version
+        # of a release (4), the colons that part a name from what it does in an
+        # item (1), a name or command in backticks (3), and the text of a code
+        # row (3). A continuation has only its backticks, and the rest of a line
+        # is plain, so the words of a paragraph are not taken for words of the
+        # language
+        found = []
+        body = clear_edges(line)
+
+        provided body == "":
+            give found
+
+        indent = place_of(line, body)
+        parts = cut_at(body, " ")
+        word = parts[0]
+        row = indent < Bccdoc.step() also (word among Bccdoc.words())
+
+        provided row:
+            add [indent, indent + measure(word), 1] to found
+
+            provided Bccdoc.literal(word) also measure(body) > measure(word):
+                add [indent + measure(word) + 1, indent + measure(body), 3] to found
+                give found
+
+            provided word == "release" also measure(parts) > 1:
+                add [indent + 8, indent + 8 + measure(parts[1]), 4] to found
+
+        is_item = row also word == "item"
+        separated = no
+        position = 0
+        opened = -1
+        previous = ""
+        earlier = ""
+
+        walk character through line:
+            provided character == "`":
+                provided opened < 0:
+                    opened = position
+                otherwise:
+                    add [opened, position + 1, 3] to found
+                    opened = -1
+            otherwise provided is_item also lacking separated also opened < 0 also character == ":":
+                provided previous == ":" also earlier == " ":
+                    add [position - 1, position + 1, 1] to found
+                    separated = yes
+
+            earlier = previous
+            previous = character
+            position = position + 1
+
+        give found
+
+    job names(text: Phrase):
+        # the names of jobs a document speaks of: every Library.job in
+        # backticks, such as `Paper.read`, each once, in the order first named.
+        # tests/structure.bcc requires each to be a job that exists, so a
+        # document cannot speak of a job that was renamed or removed
+        found = []
+        pieces = cut_at(text, "`")
+        position = 1
+
+        during position < measure(pieces):
+            inner = clear_edges(pieces[position])
+            halves = cut_at(inner, ".")
+
+            provided (measure(halves) == 2
+                    also Documents.is_name(halves[0])
+                    also Documents.is_name(halves[1])
+                    also in_capitals(excerpt(halves[0], 0, 1)) == excerpt(halves[0], 0, 1)
+                    also lacking (inner among found)):
+                add inner to found
+
+            position = position + 2
+
+        give found
+
+    job quoted(text: Phrase):
+        # the text inside every pair of backticks, each with its spaces gathered
+        # into one, in order
+        found = []
+        pieces = cut_at(text, "`")
+        position = 1
+
+        during position < measure(pieces):
+            words = []
+
+            walk word through cut_at(pieces[position], " "):
+                provided clear_edges(word) != "":
+                    add clear_edges(word) to words
+
+            add stitch(words, " ") to found
+            position = position + 2
+
+        give found
+
+    job commands(text: Phrase):
+        # every bcc command a document gives in backticks, as the word after
+        # `bcc`, each once: tests/structure.bcc requires each to be a command
+        # bcc has (Reference.commands), so a document cannot tell anyone to run
+        # one that was renamed or removed. A word that is a placeholder (in
+        # capitals) or a program (bcc SOURCE.bcc is bcc build) is not a command
+        found = []
+
+        walk inner through Documents.quoted(text):
+            words = cut_at(inner, " ")
+
+            provided (measure(words) > 1
+                    also (words[0] == "bcc" alternatively words[0] == "bcc.exe")):
+                named = words[1]
+
+                placeholder = in_capitals(named) == named alternatively finishes_with(named,
+                        ".bcc")
+
+                provided lacking placeholder also lacking (named among found):
+                    add named to found
+
+        give found
+
+    job paths(text: Phrase):
+        # every file of BCC a document names in backticks, as a path with /
+        # between its names, each once: a single word with a / or a \ in it that
+        # ends in .bcc, .bccdoc, .seal, or .expected and is not under build/ or
+        # a .bcc- folder, which BCC makes as it runs.
+        # tests/structure.bcc requires each to exist
+        found = []
+
+        walk inner through Documents.quoted(text):
+            path = stitch(cut_at(inner, "\\"), "/")
+            named = lacking (" " among path) also "/" among path
+            ending = no
+
+            walk suffix through [".bcc", ".bccdoc", ".seal", ".expected"]:
+                provided finishes_with(path, suffix):
+                    ending = yes
+
+            made = begins_with(path, "build/") alternatively begins_with(path,
+                    ".bcc-")
+
+            provided named also ending also lacking made also lacking (path among found):
+                add path to found
+
+        give found
+
+    job paragraph(words: Series):
+        # a note of the words gathered so far, or nothing
+        provided measure(words) == 0:
+            give []
+
+        give ["note " + stitch(words, " ")]
+
+    job header_rows(lines: Series):
+        # the six-section header of a source file as rows: {"rows", "end": the
+        # first line after it}. Each section is a part, each paragraph of it a
+        # note, and each line of its Examples a code row
+        rows = []
+        paragraph = []
+        examples = no
+        index = 0
+
+        during index < measure(lines) also begins_with(lines[index], "##"):
+            line = lines[index]
+            body = clear_edges(excerpt(line, 2, measure(line)))
+
+            heading = (begins_with(line, "## ")
+                    also lacking begins_with(line, "##  ")
+                    also finishes_with(body, ":"))
+
+            provided heading alternatively body == "":
+                rows = rows + Documents.paragraph(paragraph)
+                paragraph = []
+
+            provided heading:
+                add "part " + excerpt(body, 0, measure(body) - 1) to rows
+                examples = body == "Examples:"
+            otherwise provided examples also body != "":
+                add "code " + body to rows
+            otherwise provided body != "":
+                add body to paragraph
+
+            index = index + 1
+
+        give {"rows": rows + Documents.paragraph(paragraph), "end": index}
+
+    job closed(signature: Phrase):
+        # whether the first line of a job, as gathered so far, is whole: it ends
+        # with a colon after as many ) as (
+        opened = 0
+
+        walk character through signature:
+            provided character == "(":
+                opened = opened + 1
+            otherwise provided character == ")":
+                opened = opened - 1
+
+        give opened == 0 also finishes_with(signature, ":")
+
+    job source_rows(lines: Series, start: Whole, path: Phrase):
+        # the modules a source needs, its libraries with each job's signature
+        # and the comment under it, its own jobs, and its tests, as rows
+        needed = []
+        rows = []
+        tests = []
+        library = ""
+        top = "Program."
+        index = start
+
+        provided begins_with(path, "runtime/"):
+            top = "Runtime."
+
+        during index < measure(lines):
+            line = lines[index]
+            trimmed = clear_edges(line)
+            index = index + 1
+
+            provided begins_with(line, "needs \""):
+                add "item `" + excerpt(trimmed, 6, measure(trimmed)) + "`" to needed
+            otherwise provided begins_with(line, "library ") also finishes_with(trimmed, ":"):
+                library = excerpt(trimmed, 8, measure(trimmed) - 1)
+                add "part library " + library to rows
+            otherwise provided begins_with(line, "test \"") also finishes_with(trimmed, ":"):
+                add "item " + excerpt(trimmed, 5, measure(trimmed) - 1) to tests
+            otherwise provided (begins_with(line, "job ")
+                    alternatively begins_with(line, "    job ")):
+                signature = excerpt(trimmed, 4, measure(trimmed))
+
+                during lacking Documents.closed(signature) also index < measure(lines):
+                    signature = signature + " " + clear_edges(lines[index])
+                    index = index + 1
+
+                owner = top
+
+                provided begins_with(line, " "):
+                    owner = library + "."
+
+                comment = []
+
+                during index < measure(lines) also begins_with(clear_edges(lines[index]), "#"):
+                    said = clear_edges(lines[index])
+                    add clear_edges(excerpt(said, 1, measure(said))) to comment
+                    index = index + 1
+
+                described = "item `" + owner + excerpt(signature, 0, measure(signature) - 1) + "`"
+
+                provided measure(comment) > 0:
+                    described = described + " :: " + stitch(comment, " ")
+
+                add described to rows
+
+        provided measure(needed) > 0:
+            rows = ["part needs"] + needed + rows
+
+        provided measure(tests) > 0:
+            rows = rows + ["part tests"] + tests
+
+        give rows
+
+    job of_source(path: Phrase, text: Phrase):
+        # a source file as a document, from what the file says of itself:
+        # titled with its path, its header's sections as parts (its Examples as
+        # code rows), then what it needs, each library with every job's
+        # signature and the comment under it, its own jobs, and its tests, in
+        # the one layout of the format. `bcc doc` writes it; tests/structure.bcc
+        # requires the document of every source of BCC to be one Bccdoc.problems
+        # finds nothing wrong with, so a header that would make a bad document
+        # is found where it is written
+        lines = by_lines(text)
+        header = Documents.header_rows(lines)
+        rows = ["title " + path] + header.rows + Documents.source_rows(lines, header.end, path)
+        give Bccdoc.canonical(stitch(rows, "\n") + "\n")
+
+    job is_name(word: Phrase):
+        provided word == "":
+            give no
+
+        walk character through word:
+            provided lacking (character among "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"):
+                give no
+
+        give lacking (excerpt(word, 0, 1) among "0123456789")

@@ -1,0 +1,321 @@
+## Purpose:
+##     What BCC Studio leaves behind when it goes wrong, written in BCC: the
+##     report of a crash, and the trail of what Studio was doing that the report
+##     is made from. A compiled BCC program cannot catch a runtime error
+##     (division by zero, an index out of range, an overflow, a loop that never
+##     ends): it prints one line to standard error and exits with code 5, and
+##     Windows ends a program that breaks its rules (an access violation, a
+##     stack overflow) with a code of its own. So the report is written by the
+##     process that started Studio, which sees the exit code and what Studio
+##     printed, and not by Studio; the failures a program can raise and catch
+##     (`fail`, `require`) Studio catches and reports itself without ending.
+##
+## Communication / relationships:
+##     cli.bcc (Cli.studio) runs Studio, and when it ends with anything but 0
+##     calls Crash.gather and Crash.write, then starts Studio again once with
+##     the report named in the environment variable BCC_STUDIO_RESUME (and, the
+##     second time, BCC_STUDIO_SAFE=yes), up to Crash.relaunches() times.
+##     tools/studio.bcc keeps the trail (Crash.trail_line, Crash.add_trail,
+##     written to Crash.trail_file()), catches the failures it can (Crash.write
+##     with kind "caught"), and at start reads the report it was given
+##     (Crash.headline_of, Crash.rows_of) and shows it in its Output panel.
+##     Evidence.machine (tools/evidence.bcc) names the processor and
+##     Version.current (version.bcc) the release. tests/crash.bcc checks every
+##     pure job; the two that read and write files are checked there against
+##     files it makes under build/.
+##
+## Settings / parameters:
+##     Crash.meaning(code) -> what an exit code says: 0 ended normally, 5 a BCC
+##     runtime error (the message is in the report), 3221225786 interrupted,
+##     3221225477 an access violation, 3221225725 a stack overflow, 3221226505 a
+##     fail-fast, 2147483651 a breakpoint, any other 0xC0000000 or above a
+##     Windows exception named by its number, -1 could not be started, -2 ended
+##     by Stop, anything else the exit code.
+##     Crash.write(facts) writes
+##     build/studio-crash/studio-crash-DATE-TIME.bccdoc and gives its path;
+##     facts is {"kind" (ended or caught), "code", "failure" (a caught failure's
+##     name), "attempt", "stamp", "compiler", "errors" (what Studio printed),
+##     "trail" (its last actions), "recovery" (the names of its recovery
+##     files)}. The trail is one line for each action, `NNNNNN kind detail`,
+##     newest last, at most Crash.trail_limit() (40) lines, and never holds what
+##     was typed: only the kind of event, and the name of the widget, key, or
+##     command. Studio writes it to build/studio-trail.txt as it goes.
+##
+## Edge cases:
+##     A report is a document in BCC's document format (every line begins title,
+##     part, item, or note), so it can be read in Studio or any editor. At most
+##     60 lines of what Studio printed are kept (the first 60), and a line is
+##     cut at 300 characters. Two crashes in the same second would write one
+##     report: the second keeps the file name and replaces it, which is why
+##     Crash.write adds the attempt number to the name. A missing trail or
+##     errors file is not an error: the report says there is nothing. Nothing
+##     here deletes a recovery file or a report;
+##     build/ is generated output and is cleaned by hand. Every control
+##     character but a tab in what Studio printed, in the failure, in the
+##     compiler path, and in a recovery file name is written as a space
+##     (Crash.printable), so a line break in a failure cannot start a row of the
+##     report of its own and an escape sequence cannot reach the editor and the
+##     terminal that show it.
+##
+## Known limitations:
+##     A program cannot be made to say where in its source it failed (compiled
+##     code does not track lines: `bcc trace` shows the statement that was
+##     running), so the report names the last action the person took, which is
+##     close and not exact. A crash so complete that no process is left (power
+##     loss, the machine switched off) leaves no report, only the recovery files
+##     Studio writes every twenty seconds. If Studio cannot open its window at
+##     all, the person sees nothing: the report is written but there is no
+##     window to show it in, and no console in a double-clicked Studio.
+##
+## Examples:
+##     Crash.meaning(3221225477)   -> "stopped by a Windows access violation (0xC0000005): it touched memory that was not its own"
+##     Crash.trail_line(12, "click", "run") -> "000012 click run"
+
+raw mode
+needs "evidence.bcc"
+needs "../version.bcc"
+
+library Crash:
+    job relaunches():
+        give 2
+
+    job trail_limit():
+        give 40
+
+    job folder():
+        give "build/studio-crash"
+
+    job errors_file():
+        # where `bcc studio` keeps what Studio printed to standard error while
+        # it ran
+        give "build/studio-errors.txt"
+
+    job trail_file():
+        give "build/studio-trail.txt"
+
+    job clean(code: Whole):
+        give code == 0
+
+    job hex(value: Whole):
+        digits = "0123456789ABCDEF"
+
+        provided value <= 0:
+            give "0x0"
+
+        text = ""
+        rest = value
+
+        during rest > 0:
+            text = phrase_at(digits, rest % 16) + text
+            rest = quotient(rest, 16)
+
+        give "0x" + text
+
+    job meaning(code: Whole):
+        provided code == 0:
+            give "ended normally"
+
+        provided code == -1:
+            give "could not be started"
+
+        provided code == -2:
+            give "was ended by Stop"
+
+        provided code == 5:
+            give "stopped on a BCC runtime error (the message is below)"
+
+        provided code == 3221225786:
+            give "was interrupted (0xC000013A)"
+
+        provided code == 3221225477:
+            give "stopped by a Windows access violation (0xC0000005): it touched memory that was not its own"
+
+        provided code == 3221225725:
+            give "stopped by a stack overflow (0xC00000FD)"
+
+        provided code == 3221226505:
+            give "stopped by a Windows fail-fast (0xC0000409)"
+
+        provided code == 2147483651:
+            give "stopped at a breakpoint (0x80000003)"
+
+        provided code >= 3221225472:
+            give "stopped by the Windows exception " + Crash.hex(code)
+
+        give "ended with the exit code " + to_phrase(code)
+
+    job trail_line(number: Whole, kind: Phrase, detail: Phrase):
+        line = fill_front(to_phrase(number), 6, "0") + " " + kind
+
+        provided detail != "":
+            line = line + " " + detail
+
+        give line
+
+    job add_trail(rows: Series, line: Phrase, limit: Whole):
+        # the rows with `line` last, the oldest dropped so that no more than
+        # `limit` remain
+        kept = rows + [line]
+
+        provided measure(kept) > limit:
+            give excerpt(kept, measure(kept) - limit, measure(kept))
+
+        give kept
+
+    job file_name(stamp: Phrase, attempt: Whole):
+        # build/studio-crash/studio-crash-20261130-140501-2.bccdoc for
+        # 2026-11-30T14:05:01Z and attempt 2
+        plain = substitute(substitute(substitute(stamp, "-", ""), ":", ""), "T", "-")
+        plain = substitute(plain, "Z", "")
+        give Crash.folder() + "/studio-crash-" + plain + "-" + to_phrase(attempt) + ".bccdoc"
+
+    job printable(text: Phrase):
+        # `text` with every control character but a tab written as a space, so
+        # what a program printed cannot start a row of the report, or carry an
+        # escape sequence to the terminal or the editor that shows it
+        flat = text
+
+        walk code through counting(0, 32):
+            provided code != 9:
+                flat = substitute(flat, Runtime.char_text(code), " ")
+
+        give substitute(flat, Runtime.char_text(127), " ")
+
+    job cut_row(row: Phrase):
+        # one row of what Studio printed, without control characters and at most
+        # 300 characters
+        text = clear_edges(Crash.printable(row))
+
+        provided measure(text) > 300:
+            give excerpt(text, 0, 297) + "..."
+
+        give text
+
+    job words_for(text: Phrase, word: Phrase, limit: Whole):
+        # up to `limit` of the lines of `text`, each as `word` and the line
+        # (blank lines left out)
+        out = []
+
+        walk row through cut_at(text, "\n"):
+            line = Crash.cut_row(row)
+
+            provided line != "" also measure(out) < limit:
+                add word + " " + line to out
+
+        give out
+
+    job headline(facts: Card):
+        provided facts.kind == "caught":
+            give "BCC Studio recovered from an error: " + facts.failure
+
+        give "BCC Studio ended unexpectedly: " + Crash.meaning(facts.code)
+
+    job report(facts: Card):
+        # the text of the report, in the document format
+        rows = ["title " + Crash.printable(Crash.headline(facts))]
+
+        provided facts.kind == "caught":
+            add "note Studio caught this itself and went on: nothing was lost, and what it was doing is below. The failure is a named failure that a BCC program can catch; a runtime error cannot be caught and ends Studio, and then bcc studio writes the report." to rows
+        otherwise:
+            add "note This report was written by bcc studio, which started Studio and saw it end. Studio is started again with this report shown in its Output panel; unsaved work is in the recovery files named below." to rows
+
+        add "part What happened" to rows
+        add "item when :: " + facts.stamp to rows
+
+        provided facts.kind == "caught":
+            add "item failure :: " + Crash.printable(facts.failure) to rows
+        otherwise:
+            add "item exit code :: " + to_phrase(facts.code) + " (" + Crash.meaning(facts.code) + ")" to rows
+
+        add "item Studio :: version " + Version.current() + ", start " + to_phrase(facts.attempt) + " of " + to_phrase(Crash.relaunches() + 1) to rows
+        add "item compiler :: " + Crash.printable(facts.compiler) to rows
+        add "item machine :: " + Evidence.machine() to rows
+        add "part What Studio printed" to rows
+        printed = Crash.words_for(facts.errors, "note", 60)
+
+        provided measure(printed) == 0:
+            add "note nothing: it printed no line to standard error" to rows
+
+        rows = rows + printed
+        add "part What Studio was doing (the last actions, oldest first)" to rows
+        done = Crash.words_for(facts.trail, "note", Crash.trail_limit())
+
+        provided measure(done) == 0:
+            add "note nothing was recorded: Studio ended before its first action" to rows
+
+        rows = rows + done
+        add "part Unsaved work" to rows
+
+        provided measure(facts.recovery) == 0:
+            add "note Studio had written no recovery file, so no edit was waiting to be saved" to rows
+        otherwise:
+            add "note These recovery files are in build/studio-recovery; Studio offers each edit back the next time it opens that file:" to rows
+
+            walk name through facts.recovery:
+                add "item " + Crash.printable(name) to rows
+
+        add "part What to do" to rows
+        add "note If this keeps happening, send this file. bcc ledger show lists what BCC did before it stopped, and bcc trace FILE shows which statement of a program was running when it stopped." to rows
+        give stitch(rows, "\n") + "\n"
+
+    job read_text(path: Phrase):
+        found = Runtime.read_file(path)
+
+        provided found == -1:
+            give ""
+
+        give Memory.text(found)
+
+    job gather(code: Whole, attempt: Whole, compiler: Phrase):
+        # the facts of a Studio that ended with `code`: what it printed (the
+        # file `bcc studio` kept), its trail, and its recovery files
+        call Clock.now() as stamp
+        call Crash.read_text(Crash.errors_file()) as errors
+        call Crash.read_text(Crash.trail_file()) as trail
+        call Runtime.folder_names("build/studio-recovery") as recovery
+
+        give {"kind": "ended", "code": code, "failure": "", "attempt": attempt, "stamp": stamp,
+                "compiler": compiler, "errors": errors, "trail": trail,
+                "recovery": in_order(recovery)}
+
+    job write(facts: Card):
+        # writes the report and gives its path, or "" when it could not be
+        # written
+        path = Crash.file_name(facts.stamp, facts.attempt)
+        call Runtime.make_parents(path) as made
+
+        provided Runtime.save_text(path, Crash.report(facts)) == 0:
+            give ""
+
+        give path
+
+    job headline_of(text: Phrase):
+        # the title line of a report, without the word `title`, or "" when
+        # `text` is not a report
+        walk row through cut_at(text, "\n"):
+            provided begins_with(row, "title "):
+                give clear_edges(excerpt(row, 6, measure(row)))
+
+        give ""
+
+    job rows_of(text: Phrase, limit: Whole):
+        # the lines of a report for Studio's Output panel: the first `limit`
+        # rows, each without its leading word (items and notes), headings in
+        # capitals
+        out = []
+
+        walk row through cut_at(text, "\n"):
+            line = Crash.cut_row(row)
+
+            provided measure(out) < limit:
+                provided begins_with(line, "title "):
+                    add in_capitals(excerpt(line, 6, measure(line))) to out
+                otherwise provided begins_with(line, "part "):
+                    add "" to out
+                    add in_capitals(excerpt(line, 5, measure(line))) to out
+                otherwise provided begins_with(line, "item "):
+                    add "  " + excerpt(line, 5, measure(line)) to out
+                otherwise provided begins_with(line, "note "):
+                    add "  " + excerpt(line, 5, measure(line)) to out
+
+        give out

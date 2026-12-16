@@ -1,0 +1,54 @@
+## Purpose:
+##     How a test asks whether a whole program compiles at given rings, written
+##     in BCC: the program's modules as texts, the ring of each, and the answer
+##     of the compiler as it stands, "ok" or the refusal. The rings and the
+##     warden are tested on whole programs by more than one test file, and this
+##     is the one place that says how, so it is written once.
+##
+## Communication / relationships:
+##     Used through `needs "support/verdict.bcc"` by tests/rings.bcc and
+##     tests/warden.bcc. Prepares the real runtime (Driver.prepared_for,
+##     compiler/driver.bcc) and checks the program with Pipeline.check_in
+##     (compiler/pipeline.bcc), which asks the warden (compiler/warden.bcc) as
+##     every compile does. A raw-mode test, because the compiler it asks is.
+##
+## Settings / parameters:
+##     Verdict.of_modules(sources, rings) -> "ok" or the compile error of the
+##     program whose modules are `sources`, the first being the program, at
+##     `rings`, one ring for each module in the same order.
+##     Verdict.of_one(source, ring) -> the same for a program of one module.
+##
+## Edge cases:
+##     The runtime is the real one, read from the runtime folder of the BCC
+##     folder, so these tests run where `bcc verify` runs them. A program that
+##     does not compile for another reason than the rings answers with that
+##     reason, not with "ok".
+##
+## Known limitations:
+##     Every call prepares the runtime again, which BCC does not free, so a test
+##     file that asks many times should ask for what it needs and no more.
+##
+## Examples:
+##     Verdict.of_one("job start():\n    give 0\n", 9)  -> "ok"
+
+raw mode
+needs "../../compiler/pipeline.bcc"
+needs "../../compiler/driver.bcc"
+
+library Verdict:
+    job of_modules(sources: Series, rings: Series):
+        # "ok" or the compile error of a program whose modules are `sources`, at
+        # `rings`, checked against the real runtime (which is itself checked
+        # against the rings when it is prepared)
+        call Driver.prepared_for(sources, "runtime") as runtime
+        checked = Pipeline.check_in(sources, rings, runtime)
+
+        provided checked.ok:
+            give "ok"
+
+        give checked.error
+
+    job of_one(source: Phrase, ring: Whole):
+        # the same for a program of one module
+        call Verdict.of_modules([source], [ring]) as found
+        give found

@@ -1,0 +1,8 @@
+RINGS BETWEEN 7 (BCC Studio) AND 8 (approved programs)
+7 may know: storage, environment, clipboard, processes
+8 may know: storage, environment, clipboard
+both may know: storage, environment, clipboard (these may pass either way)
+only 7 may know: processes (these never pass to 8)
+only 8 may know: nothing (these never pass to 7)
+7 calling 8: outward: allowed, and what only ring 7 may know does not pass
+8 calling 7: inward: only code at ring 7 or lower may call into it

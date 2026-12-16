@@ -1,0 +1,604 @@
+## Purpose:
+##     Exact numbers for compiled BCC, written in raw mode: BCC's own exact
+##     base-10 number. An Exact is a signed 64-bit mantissa and a scale (the
+##     number of digits after the point), so 0.1 + 0.2 is exactly 0.3 and money,
+##     rates, and measurements keep the digits they were written with.
+##     This file owns the arithmetic, comparison, rounding, parsing, and
+##     printing;
+##     runtime/dynamic.bcc routes mixed Whole and Exact operations here.
+##
+## Communication / relationships:
+##     compiler/codegen.bcc builds a literal with dec_box. runtime/dynamic.bcc
+##     calls dec_binary, dec_compare, dec_from_int, and dec_trunc;
+##     runtime/values.bcc calls dec_text to print and dec_compare to test
+##     equality;
+##     runtime/valuetext.bcc calls dec_cell when it reads an Exact;
+##     runtime/helpers.bcc calls dec_round and dec_parse for round() and
+##     decimal(). An Exact value is the address of a 16-byte cell {mantissa,
+##     scale}; as an Mixed value it is a box of tag 7 whose payload is that
+##     cell.
+##     Cells are never changed after they are built.
+##
+## Settings / parameters:
+##     The scale is 0 to 18 and the mantissa is -9223372036854775807 to
+##     9223372036854775807.
+##     Addition and subtraction keep the larger scale; multiplication adds the
+##     scales. Both are computed exactly, on digits, and then rounded half to
+##     even to as many digits as fit: the mantissa limit (about 19 digits) and
+##     at most 18 after the point. Division produces as many digits as fit and
+##     rounds half to even; % is the remainder with the sign of the divisor.
+##     Printing always shows a point: a scale of 0 prints ".0", and trailing
+##     zeros are kept (2.50 prints 2.50).
+##
+## Edge cases:
+##     Digits beyond what fits are rounded, never dropped silently in the
+##     middle: 2 / 3 * 100 is 66.6666666666666667.
+##     Only when the whole-number part itself cannot fit (about 9.2 * 10^18) is
+##     the result the error "Exact overflow".
+##     Division and modulo by zero fail like Whole division. Comparison never
+##     overflows (it compares whole parts first, then the fractions at a common
+##     scale), so 1.0 == 1 and 2.50 == 2.5 are true. A value is never printed
+##     with an exponent; one may be written in source (1e-9), which
+##     compiler/lexer.bcc reads as the number written out.
+##
+## Known limitations:
+##     About 18 significant digits. A rounded result can differ from the
+##     infinitely precise one in its last digit. No NaN or infinity exists;
+##     there is no way to write one.
+##
+## Examples:
+##     Runtime.dec_text(Runtime.dec_cell(250, 2))   ->  "2.50"
+##     Runtime.dec_text(Runtime.dec_div(one, three))  ->  "0.333333333333333333"
+
+raw mode
+
+job dec_cell(mantissa: Whole, scale: Whole):
+    cell = Runtime.allocate(16)
+    call Memory.write(cell, mantissa)
+    call Memory.write(cell + 8, scale)
+    give cell
+
+job dec_box(mantissa: Whole, scale: Whole):
+    give Runtime.box(Runtime.dec_cell(mantissa, scale), 7)
+
+job dec_overflow():
+    call Runtime.fail_message(Memory.address("Exact overflow: an Exact holds about 18 significant digits"))
+    give 0
+
+job pow10(digits: Whole):
+    result = 1
+    steps = 0
+
+    during steps < digits:
+        result = result * 10
+        steps += 1
+
+    give result
+
+job dec_from_int(value: Whole):
+    provided value == -9223372036854775807 - 1:
+        call Runtime.dec_overflow()
+
+    give Runtime.dec_cell(value, 0)
+
+job dec_scale_up(mantissa: Whole, digits: Whole):
+    # mantissa * 10^digits, or "Exact overflow"
+    result = mantissa
+    steps = 0
+
+    during steps < digits:
+        provided result > 922337203685477580 alternatively result < -922337203685477580:
+            call Runtime.dec_overflow()
+
+        result = result * 10
+        steps += 1
+
+    give result
+
+job dec_round_down(mantissa: Whole, digits: Whole):
+    # mantissa / 10^digits rounded half to even (digits is 1 to 18)
+    divisor = Runtime.pow10(digits)
+    integer_quotient = Math.quotient(mantissa, divisor)
+    remainder = Math.remainder(mantissa, divisor)
+    twice = remainder * 2
+
+    provided twice < 0:
+        twice = 0 - twice
+
+    provided (twice > divisor
+            alternatively (twice == divisor also Math.remainder(integer_quotient, 2) != 0)):
+        provided mantissa < 0:
+            integer_quotient = integer_quotient - 1
+        otherwise:
+            integer_quotient = integer_quotient + 1
+
+    give integer_quotient
+
+job dec_abs(value: Whole):
+    provided value < 0:
+        give 0 - value
+
+    give value
+
+# ---------- arithmetic ---------- ---------- exact digit arithmetic: sums and
+# products are computed on digit Phrase, then rounded to fit ----------
+job dec_digits(value: Whole):
+    # the decimal digits of a non-negative Whole, without leading zeros
+    give Memory.text(Runtime.integer_text(value))
+
+job dec_strip(digits: Phrase):
+    during measure(digits) > 1 also phrase_at(digits, 0) == "0":
+        digits = excerpt(digits, 1, measure(digits))
+
+    give digits
+
+job dec_fits(kept: Phrase):
+    # true when a digit string (no leading zeros) is at most 9223372036854775807
+    give measure(kept) < 19 alternatively (measure(kept) == 19 also kept <= "9223372036854775807")
+
+job dec_from_digits(digits: Phrase, scale: Whole, is_negative: Truth):
+    # the cell for an exact value written as digits and a scale: as many digits
+    # are kept as fit in the mantissa (at most 18 after the point), rounding
+    # half to even; only a whole-number part that cannot fit is an error
+    digits = Runtime.dec_strip(digits)
+    size = measure(digits)
+    drop_count = 0
+
+    provided scale > 18:
+        drop_count = scale - 18
+
+    provided size - drop_count > 19:
+        drop_count = size - 19
+
+    during yes:
+        provided drop_count > scale:
+            call Runtime.dec_overflow()
+
+        padded = digits
+
+        provided drop_count > size:
+            padded = "0" * (drop_count - size) + digits
+
+        total = measure(padded)
+        kept = Runtime.dec_strip(excerpt(padded, 0, total - drop_count))
+
+        provided total - drop_count == 0:
+            kept = "0"
+
+        dropped = excerpt(padded, total - drop_count, total)
+        up = no
+
+        provided drop_count > 0:
+            first_digit = to_whole(excerpt(dropped, 0, 1))
+            rest = excerpt(dropped, 1, measure(dropped))
+            tail = no
+
+            walk character through rest:
+                provided character != "0":
+                    tail = yes
+
+            odd_flag = to_whole(excerpt(kept, measure(kept) - 1, measure(kept))) % 2 == 1
+            up = first_digit > 5 alternatively (first_digit == 5 also (tail alternatively odd_flag))
+
+        provided Runtime.dec_fits(kept):
+            mantissa = to_whole(kept)
+
+            provided lacking up:
+                provided is_negative:
+                    mantissa = 0 - mantissa
+
+                give Runtime.dec_cell(mantissa, scale - drop_count)
+
+            provided mantissa < 9223372036854775807:
+                mantissa = mantissa + 1
+
+                provided is_negative:
+                    mantissa = 0 - mantissa
+
+                give Runtime.dec_cell(mantissa, scale - drop_count)
+
+        drop_count = drop_count + 1
+
+    give 0
+
+job dec_digit_list(digits: Phrase):
+    out = []
+
+    walk character through digits:
+        add to_whole(character) to out
+
+    give out
+
+job dec_digit_compare(x: Phrase, y: Phrase):
+    # -1, 0, or 1 for two non-negative digit strings without leading zeros
+    provided measure(x) != measure(y):
+        provided measure(x) < measure(y):
+            give -1
+
+        give 1
+
+    provided x < y:
+        give -1
+
+    provided x > y:
+        give 1
+
+    give 0
+
+job dec_digit_add(x: Phrase, y: Phrase):
+    left = Runtime.dec_digit_list("0" * (measure(y) - measure(x)) + x)
+    right = Runtime.dec_digit_list("0" * (measure(x) - measure(y)) + y)
+    out = ""
+    carry = 0
+    index = measure(left) - 1
+
+    during index >= 0:
+        digit_sum = left[index] + right[index] + carry
+        out = to_phrase(digit_sum % 10) + out
+        carry = quotient(digit_sum, 10)
+        index = index - 1
+
+    provided carry > 0:
+        out = to_phrase(carry) + out
+
+    give out
+
+job dec_digit_subtract(x: Phrase, y: Phrase):
+    # x - y for digit strings with x at least y
+    left = Runtime.dec_digit_list(x)
+    right = Runtime.dec_digit_list("0" * (measure(x) - measure(y)) + y)
+    out = ""
+    borrow = 0
+    index = measure(left) - 1
+
+    during index >= 0:
+        difference = left[index] - right[index] - borrow
+        borrow = 0
+
+        provided difference < 0:
+            difference = difference + 10
+            borrow = 1
+
+        out = to_phrase(difference) + out
+        index = index - 1
+
+    give Runtime.dec_strip(out)
+
+job dec_add(left: Whole, right: Whole, subtract: Whole):
+    a = Memory.read(left)
+    b = Memory.read(right)
+    scale = Memory.read(left + 8)
+    other = Memory.read(right + 8)
+
+    provided other > scale:
+        scale = other
+
+    x = Runtime.dec_digits(Runtime.dec_abs(a)) + "0" * (scale - Memory.read(left + 8))
+    y = Runtime.dec_digits(Runtime.dec_abs(b)) + "0" * (scale - other)
+    negative_x = a < 0
+    negative_y = b < 0
+
+    provided subtract == 1:
+        negative_y = lacking negative_y
+
+        provided b == 0:
+            negative_y = no
+
+    provided negative_x == negative_y:
+        give Runtime.dec_from_digits(Runtime.dec_digit_add(Runtime.dec_strip(x),
+                Runtime.dec_strip(y)), scale, negative_x)
+
+    order = Runtime.dec_digit_compare(Runtime.dec_strip(x), Runtime.dec_strip(y))
+
+    provided order == 0:
+        give Runtime.dec_cell(0, scale)
+
+    provided order > 0:
+        give Runtime.dec_from_digits(Runtime.dec_digit_subtract(Runtime.dec_strip(x),
+                Runtime.dec_strip(y)), scale, negative_x)
+
+    give Runtime.dec_from_digits(Runtime.dec_digit_subtract(Runtime.dec_strip(y),
+            Runtime.dec_strip(x)), scale, negative_y)
+
+job dec_limbs(value: Whole):
+    # a non-negative Whole as three base-1000000000 limbs, least significant
+    # first
+    give [Math.remainder(value, 1000000000),
+            Math.remainder(Math.quotient(value, 1000000000), 1000000000),
+            Math.quotient(value, 1000000000000000000)]
+
+job dec_product_digits(a: Whole, b: Whole):
+    # the exact product of two non-negative Wholes as decimal digits (up to 38
+    # of them)
+    left = Runtime.dec_limbs(a)
+    right = Runtime.dec_limbs(b)
+    limbs = [0, 0, 0, 0, 0, 0]
+
+    walk i through counting(0, 3):
+        carry = 0
+
+        walk j through counting(0, 3):
+            current = limbs[i + j] + left[i] * right[j] + carry
+            limbs = series_set(limbs, i + j, current % 1000000000)
+            carry = quotient(current, 1000000000)
+
+        limbs = series_set(limbs, i + 3, limbs[i + 3] + carry)
+
+    out = ""
+    index = 5
+
+    during index >= 0:
+        out = out + fill_front(limbs[index], 9, "0")
+        index = index - 1
+
+    give Runtime.dec_strip(out)
+
+job dec_mul(left: Whole, right: Whole):
+    a = Memory.read(left)
+    b = Memory.read(right)
+    scale = Memory.read(left + 8) + Memory.read(right + 8)
+
+    provided a == 0 alternatively b == 0:
+        provided scale > 18:
+            scale = 18
+
+        give Runtime.dec_cell(0, scale)
+
+    is_negative = (a < 0) != (b < 0)
+
+    give Runtime.dec_from_digits(Runtime.dec_product_digits(Runtime.dec_abs(a), Runtime.dec_abs(b)),
+            scale, is_negative)
+
+job dec_digit(remainder: Whole, divisor: Whole):
+    # the next quotient digit of remainder / divisor (remainder < divisor), and
+    # the remainder after it, without ever forming remainder * 10: returns digit
+    # * 2^40 + leftover is not possible, so the pair is returned as a cell
+    digit = 0
+    acc = 0
+    step = 0
+
+    during step < 10:
+        provided acc >= divisor - remainder:
+            acc = acc - (divisor - remainder)
+            digit += 1
+        otherwise:
+            acc = acc + remainder
+
+        step += 1
+
+    give Runtime.dec_cell(digit, acc)
+
+job dec_div(left: Whole, right: Whole):
+    a = Runtime.dec_abs(Memory.read(left))
+    b = Runtime.dec_abs(Memory.read(right))
+
+    provided b == 0:
+        call Runtime.division_by_zero()
+
+    is_negative = (Memory.read(left) < 0) != (Memory.read(right) < 0)
+    scale_left = Memory.read(left + 8)
+    scale_right = Memory.read(right + 8)
+    integer_quotient = Math.quotient(a, b)
+    remainder = Math.remainder(a, b)
+    digits = 0
+
+    during (remainder != 0
+            also integer_quotient <= 922337203685477579
+            also digits + scale_left - scale_right < 18):
+        step = Runtime.dec_digit(remainder, b)
+        integer_quotient = integer_quotient * 10 + Memory.read(step)
+        remainder = Memory.read(step + 8)
+        digits += 1
+
+    provided remainder != 0:
+        step = Runtime.dec_digit(remainder, b)
+        digit = Memory.read(step)
+
+        provided (digit > 5
+                alternatively (digit == 5 also (Memory.read(step + 8) != 0 alternatively Math.remainder(integer_quotient,
+                        2) != 0))):
+            provided integer_quotient == 9223372036854775807:
+                call Runtime.dec_overflow()
+
+            integer_quotient = integer_quotient + 1
+
+    scale = digits + scale_left - scale_right
+
+    provided scale < 0:
+        integer_quotient = Runtime.dec_scale_up(integer_quotient, 0 - scale)
+        scale = 0
+
+    provided is_negative:
+        integer_quotient = 0 - integer_quotient
+
+    give Runtime.dec_cell(integer_quotient, scale)
+
+job dec_modulo(left: Whole, right: Whole):
+    a = Memory.read(left)
+    b = Memory.read(right)
+    scale = Memory.read(left + 8)
+    other = Memory.read(right + 8)
+
+    provided other > scale:
+        scale = other
+
+    a = Runtime.dec_scale_up(a, scale - Memory.read(left + 8))
+    b = Runtime.dec_scale_up(b, scale - other)
+
+    provided b == 0:
+        call Runtime.fail_message(Memory.address("modulo by zero"))
+
+    result = Math.remainder(a, b)
+
+    provided result != 0 also (result < 0) != (b < 0):
+        result = result + b
+
+    give Runtime.dec_cell(result, scale)
+
+job dec_binary(operation: Whole, left: Whole, right: Whole):
+    # job codes as in Runtime.any_binary: 1 +, 2 -, 3 *, 4 /, 5 %; both operands
+    # are cells; the result is a box
+    provided operation == 1:
+        give Runtime.box(Runtime.dec_add(left, right, 0), 7)
+
+    provided operation == 2:
+        give Runtime.box(Runtime.dec_add(left, right, 1), 7)
+
+    provided operation == 3:
+        give Runtime.box(Runtime.dec_mul(left, right), 7)
+
+    provided operation == 4:
+        give Runtime.box(Runtime.dec_div(left, right), 7)
+
+    give Runtime.box(Runtime.dec_modulo(left, right), 7)
+
+# ---------- comparison and conversion ----------
+job dec_sign(value: Whole):
+    provided value < 0:
+        give -1
+
+    provided value > 0:
+        give 1
+
+    give 0
+
+job dec_compare(left: Whole, right: Whole):
+    # -1, 0, or 1; whole parts first, then the fractions at a common scale, so
+    # it cannot overflow
+    a = Memory.read(left)
+    b = Memory.read(right)
+    sign = Runtime.dec_sign(a)
+
+    provided sign != Runtime.dec_sign(b):
+        provided sign < Runtime.dec_sign(b):
+            give -1
+
+        give 1
+
+    provided sign == 0:
+        give 0
+
+    scale_a = Memory.read(left + 8)
+    scale_b = Memory.read(right + 8)
+    unit_a = Runtime.pow10(scale_a)
+    unit_b = Runtime.pow10(scale_b)
+    a = Runtime.dec_abs(a)
+    b = Runtime.dec_abs(b)
+    order = 0
+
+    provided Math.quotient(a, unit_a) != Math.quotient(b, unit_b):
+        provided Math.quotient(a, unit_a) < Math.quotient(b, unit_b):
+            order = -1
+        otherwise:
+            order = 1
+    otherwise:
+        wide = scale_a
+
+        provided scale_b > wide:
+            wide = scale_b
+
+        fraction_a = Math.remainder(a, unit_a) * Runtime.pow10(wide - scale_a)
+        fraction_b = Math.remainder(b, unit_b) * Runtime.pow10(wide - scale_b)
+
+        provided fraction_a < fraction_b:
+            order = -1
+        otherwise provided fraction_a > fraction_b:
+            order = 1
+
+    provided sign < 0:
+        give 0 - order
+
+    give order
+
+job dec_trunc(cell: Whole):
+    # the Whole part, truncated toward zero
+    give Math.quotient(Memory.read(cell), Runtime.pow10(Memory.read(cell + 8)))
+
+job dec_round(cell: Whole, digits: Whole):
+    # rounds half to even at `digits` places after the point (a negative count
+    # rounds to tens, hundreds, ...)
+    mantissa = Memory.read(cell)
+    scale = Memory.read(cell + 8)
+
+    provided digits >= scale:
+        give cell
+
+    provided digits < -18:
+        give Runtime.dec_cell(0, 0)
+
+    provided scale - digits > 18:
+        give Runtime.dec_cell(0, 0)
+
+    rounded = Runtime.dec_round_down(mantissa, scale - digits)
+
+    provided digits > 0:
+        give Runtime.dec_cell(rounded, digits)
+
+    give Runtime.dec_cell(Runtime.dec_scale_up(rounded, 0 - digits), 0)
+
+job dec_text(cell: Whole):
+    mantissa = Memory.read(cell)
+    scale = Memory.read(cell + 8)
+    unit = Runtime.pow10(scale)
+    scale_size = Runtime.dec_abs(mantissa)
+    result = Memory.text(Runtime.integer_text(Math.quotient(scale_size, unit)))
+
+    provided scale == 0:
+        result = result + ".0"
+    otherwise:
+        digits = Memory.text(Runtime.integer_text(Math.remainder(scale_size, unit)))
+        result = result + "." + "0" * (scale - measure(digits)) + digits
+
+    provided mantissa < 0:
+        result = "-" + result
+
+    give Memory.address(result)
+
+job dec_parse(value: Whole):
+    # a cell for Phrase such as " -12.50 " (optional spaces and sign, digits,
+    # optionally a point and digits), or -1 when the text is not an Exact, or -2
+    # when it has more digits than an Exact holds
+    trimmed = Runtime.text_trim(value)
+    size = Memory.read(trimmed)
+    index = 0
+    is_negative = no
+
+    provided (size > 0
+            also (Memory.read_byte(trimmed + 8) == 45 alternatively Memory.read_byte(trimmed + 8) == 43)):
+        is_negative = Memory.read_byte(trimmed + 8) == 45
+        index = 1
+
+    mantissa = 0
+    digits = 0
+    scale = 0
+    seen_point = no
+
+    during index < size:
+        byte = Memory.read_byte(trimmed + 8 + index)
+
+        provided byte == 46 also lacking seen_point:
+            seen_point = yes
+        otherwise provided byte >= 48 also byte <= 57:
+            provided mantissa > 922337203685477579:
+                give -2
+
+            mantissa = mantissa * 10 + (byte - 48)
+            digits += 1
+
+            provided seen_point:
+                scale += 1
+        otherwise:
+            give -1
+
+        index += 1
+
+    provided digits == 0 alternatively scale > 18:
+        provided digits == 0:
+            give -1
+
+        give -2
+
+    provided is_negative:
+        mantissa = 0 - mantissa
+
+    give Runtime.dec_cell(mantissa, scale)

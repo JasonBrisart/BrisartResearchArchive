@@ -1,0 +1,360 @@
+## Purpose:
+##     The one owner of the words a BCC program writes. BCC has words of its own
+##     and says nothing about the words of any other language: a word that is
+##     not BCC's is a name, an unknown statement, an unknown helper, or an
+##     unknown type, and is refused as any of those is. The words: `job` and
+##     `library` (a job, and a named group of jobs), `raw mode`, `needs`,
+##     `record`, `test`, `claim`, `example` (with `gives` and `fails`),
+##     `provided` / `otherwise provided` / `otherwise` and `provided CONDITION
+##     gives VALUE otherwise OTHER`, `pick` / `one of`, `during`, `rounds`,
+##     `walk NAME through VALUES`, `leave` and `skip`, `give` and `show`,
+##     `define` and `redefine`, `call`, `add ... to` and `remove ... from`,
+##     `filter`, `collect`, `lookup`, `unpack`, `require`, `expect`, `fail`,
+##     `attempt:` and `on failure`, `all or nothing:`, `together:`, `retrieve`,
+##     `deposit`, `discard`, `duplicate`, `relocate`, `folder`, `window`, `place
+##     ... inside`, `adjust`, `react`, `ask`, `note`, and in a condition `also`,
+##     `alternatively`, `lacking`, `among`, `outside`; the type names `Whole`,
+##     `Exact`, `Truth`, `Phrase`, `Series`, `Card`, and `Mixed`; the truth
+##     values `yes` and `no`; and the 82 helper names that
+##     Vocabulary.helper_words lists. Every table of names is this file's, so
+##     adding a helper is a change to this file and to the runtime job it names.
+##
+##     The plain words that stand for an operator are this file's too, in
+##     Vocabulary.operator_words: equals, differs from, below, above, at most,
+##     and at least for == != < > <= and >=, and plus, minus, times, divided by,
+##     and remainder after dividing by for + - * / and %. compiler/lexer.bcc
+##     writes each as its operator, and only where an operator can stand
+##     (straight after something that has a value), so a name that is one of
+##     these words is still a name anywhere else.
+##     The short forms (barring, awaiting, increase, decrease, walk from ... to,
+##     a guard) are written out by compiler/shorthand.bcc, which reads rows with
+##     this file's jobs; this file also says how each is written when a row
+##     writes one wrongly.
+##
+## Communication / relationships:
+##     compiler/shorthand.bcc reads rows with Vocabulary.row_head,
+##     Vocabulary.starts_assignment, Vocabulary.is_name, and
+##     Vocabulary.marker_places; compiler/parser.bcc asks Vocabulary.hint for a
+##     row that no statement matches (Parser.statement) and
+##     Vocabulary.starts_assignment to tell a `library` row from an assignment
+##     to a name `library`; compiler/expressions.bcc asks Vocabulary.helpers for
+##     the helper names; compiler/checker.bcc asks Vocabulary.canonical for the
+##     runtime's name for a helper; tools/lint.bcc and tools/reference.bcc ask
+##     Vocabulary.helpers; tools/studio/syntax.bcc asks Vocabulary.words and
+##     Vocabulary.helpers; tools/inspect.bcc asks Vocabulary.statement_word for
+##     the word a statement is written with, in the lines `bcc explain` and `bcc
+##     why` print; tests/compiler.bcc checks that Vocabulary.words lists each
+##     word once and tests/spelling.bcc checks the reading of rows. The names of
+##     the tree's nodes (kind "if", "while", "for", "return", "show", "call",
+##     "check", "stop"; operator "and", "or", "in", "not in") and the names of
+##     the runtime's helper jobs (Runtime.helper_length) are the compiler's own,
+##     not words a program writes.
+##
+## Settings / parameters:
+##     Vocabulary.words() -> the List of the words the language reads (the words
+##     of a phrase such as `all or nothing` are listed one by one).
+##     Vocabulary.row_head(text) -> the first word of a row;
+##     Vocabulary.starts_assignment(rest) -> whether what follows a word begins
+##     an assignment; Vocabulary.is_name(text) -> whether a text is one plain
+##     variable name; Vocabulary.marker_places(text, marker) -> where a marker
+##     begins outside Phrase literals and brackets. Vocabulary.usage() -> {word
+##     of BCC with a short form: how it is written}.
+##     Vocabulary.helper_words() -> {written helper name: the compiler's name
+##     for it}; Vocabulary.helpers() -> every helper name a program may write;
+##     Vocabulary.canonical(name) -> the compiler's name for a helper (a name
+##     that is not a helper name is returned as it is, for the helpers the
+##     parser itself writes, such as length). Vocabulary.statement_word(kind) ->
+##     the word a program writes for a statement the compiler knows by its own
+##     name (load is retrieve). Vocabulary.hint(row) -> how a row that begins
+##     with a word of BCC should be written, or absent.
+##     Vocabulary.operator_words() -> the Series of {"words": the words of one
+##     phrase in order, "symbol": the operator it stands for}, the longer phrase
+##     first where two begin alike; Vocabulary.operator_heads() -> the first
+##     word of each phrase, each once, so that a row with none of them is known
+##     at a glance; Vocabulary.operand_stoppers() -> the names after which no
+##     value has been read yet (also, alternatively, lacking, among, outside,
+##     provided, gives, otherwise, and as), where a plain word is a name.
+##
+## Edge cases:
+##     A statement word is a statement word only at the start of a row, and a
+##     name written like one (`record = 1`, `test += 1`, `skip_first(xs)`) is a
+##     name: the parser takes an assignment first. Only a row no statement
+##     matches is given a hint, so an assignment to a name that begins with a
+##     word of BCC (`record_count = 1`, `format = 2`, `index = 0`) is untouched;
+##     the check is on the first word of the row, so `increase(1)` (no space) is
+##     an unknown statement. Vocabulary.marker_places counts positions in
+##     characters, finds none for an empty marker, and reads the text by
+##     position in a list of characters, so a long row takes time in proportion
+##     to its length (phrase_at counts from the start of a Phrase, which made it
+##     the square of the length). A plain word is a word of an operator only
+##     when the whole phrase is there: differs alone, or at by itself, is a
+##     name, and a phrase cut short is refused by the grammar as a name that has
+##     no place there.
+##
+## Known limitations:
+##     The type names (Phrase, Series, Card) and the helper names are not
+##     renamed by anything: kind_of() answers with the type names at run time
+##     and value text records them. A hint says how to write a row and does not
+##     rewrite the program. Error messages show a row as it was written.
+##     A statement that the parser cuts at a word of its own (remove VALUE from
+##     NAME, collect ITEM from LIST, lookup LIST by KEY) cuts at the first such
+##     word, so a VALUE, an ITEM, or a LIST written with differs from or divided
+##     by is cut inside the phrase: put it in a name first.
+##
+## Examples:
+##     Vocabulary.hint("increase a, b")   -> "`increase` is written: increase NAME or increase NAME AMOUNT, where NAME is one variable"
+##     Vocabulary.hint("while x:")        -> absent
+##     Vocabulary.canonical("measure")    -> "length"
+##     Vocabulary.operator_heads()        -> ["remainder", "divided", "differs", "at", "equals", "below", "above", "plus", "minus", "times"]
+
+library Vocabulary:
+    job row_head(text: Phrase):
+        # the first word of a row: what comes before the first space, or before
+        # the colon of a row that is one word (`attempt:`)
+        space = place_of(text, " ")
+
+        provided space >= 0:
+            give excerpt(text, 0, space)
+
+        provided finishes_with(text, ":"):
+            give excerpt(text, 0, measure(text) - 1)
+
+        give text
+
+    job starts_assignment(rest: Phrase):
+        # whether what follows a word begins an assignment (`= 1`, `+= 1`),
+        # which makes the word a name and not a statement word
+        text = clear_edges(rest)
+
+        provided begins_with(text, "=="):
+            give no
+
+        give begins_with(text, "=") alternatively begins_with(text,
+                "+=") alternatively begins_with(text,
+                "-=") alternatively begins_with(text, "*=")
+
+    job marker_places(text: Phrase, marker: Phrase):
+        # where `marker` begins in `text`, in order, counting only the markers
+        # that are outside a Phrase literal and outside brackets; none for an
+        # empty marker. The text and the marker are each copied once into a list
+        # of characters and read by position there, because phrase_at counts
+        # characters from the start of a Phrase and so reading a long row by it
+        # takes time in the square of its length (the way Parser.scan_line and
+        # the lexer read a row)
+        found = []
+        characters = []
+        wanted = []
+
+        walk piece through text:
+            add piece to characters
+
+        walk piece through marker:
+            add piece to wanted
+
+        quote = no
+        escaped = no
+        depth = 0
+        size = measure(characters)
+        width = measure(wanted)
+        index = 0
+
+        during index < size:
+            character = characters[index]
+
+            provided quote:
+                provided escaped:
+                    escaped = no
+                otherwise provided character == "\\":
+                    escaped = yes
+                otherwise provided character == "\"":
+                    quote = no
+            otherwise provided character == "\"":
+                quote = yes
+            otherwise provided character among "([{":
+                depth = depth + 1
+            otherwise provided character among ")]}":
+                depth = depth - 1
+            otherwise provided (depth == 0
+                    also width > 0
+                    also index + width <= size
+                    also character == wanted[0]):
+                matched = yes
+                step = 1
+
+                during step < width also matched:
+                    provided characters[index + step] != wanted[step]:
+                        matched = no
+
+                    step = step + 1
+
+                provided matched:
+                    add index to found
+
+            index = index + 1
+
+        give found
+
+    job is_name(text: Phrase):
+        # whether `text` is one plain variable name: letters, digits, and _, not
+        # beginning with a digit
+        provided text == "":
+            give no
+
+        provided phrase_at(text, 0) among "0123456789":
+            give no
+
+        walk character through text:
+            provided lacking (character among "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789"):
+                give no
+
+        give yes
+
+    job words():
+        # every word the language writes
+        give ["job", "raw", "mode", "needs", "asks", "claim", "example", "provided", "otherwise",
+                "gives",
+                "pick",
+                "one", "of", "during", "rounds", "walk", "through", "leave", "give", "show", "into",
+                "on",
+                "failure", "all", "or", "nothing", "together", "retrieve", "deposit", "discard",
+                "duplicate",
+                "relocate", "folder", "place", "inside", "adjust", "react", "ask",
+                "note", "also",
+                "alternatively", "lacking", "among", "outside", "yes", "no", "library", "record",
+                "define",
+                "redefine", "call", "add", "remove", "filter", "collect", "lookup", "unpack",
+                "require",
+                "expect", "fail", "attempt", "test", "skip", "window", "fails", "barring",
+                "increase",
+                "decrease", "awaiting", "exchange"]
+
+    job operator_words():
+        # the plain words that stand for an operator, each as {"words": the
+        # words of the phrase in order, "symbol": the operator the grammar
+        # reads}. A phrase that begins with the words of a shorter one comes
+        # first, so the longest is the one found (compiler/lexer.bcc reads this
+        # table in order and takes the first phrase that is all there)
+        give [{"words": ["remainder", "after", "dividing", "by"], "symbol": "%"},
+                {"words": ["divided", "by"], "symbol": "/"},
+                {"words": ["differs", "from"], "symbol": "!="},
+                {"words": ["at", "most"], "symbol": "<="},
+                {"words": ["at", "least"], "symbol": ">="},
+                {"words": ["equals"], "symbol": "=="},
+                {"words": ["below"], "symbol": "<"},
+                {"words": ["above"], "symbol": ">"},
+                {"words": ["plus"], "symbol": "+"},
+                {"words": ["minus"], "symbol": "-"},
+                {"words": ["times"], "symbol": "*"}]
+
+    job operator_heads():
+        # the first word of each phrase of operator_words, each once and in the
+        # order they are first met: a row that has none of these is as the lexer
+        # made it, and the table is not read
+        give ["remainder", "divided", "differs", "at", "equals", "below", "above", "plus", "minus",
+                "times"]
+
+    job operand_stoppers():
+        # the names after which a plain word is a name and not an operator,
+        # because no value has been read for an operator to follow: the words
+        # that begin an operand (also, alternatively, lacking, among, outside,
+        # provided, gives, otherwise) and as, which names what a call made
+        give ["also", "alternatively", "lacking", "among", "outside", "provided", "gives",
+                "otherwise", "as"]
+
+    job usage():
+        # how each word that has a short form is written, for the row that
+        # writes it wrongly
+        give {"barring": "barring CONDITION: runs the block unless the whole condition holds",
+                "increase": "increase NAME or increase NAME AMOUNT, where NAME is one variable",
+                "decrease": "decrease NAME or decrease NAME AMOUNT, where NAME is one variable",
+                "awaiting": "awaiting CONDITION: runs the block over and over until the whole condition holds",
+                "exchange": "exchange NAME against OTHER, where both are variables of the same kind"}
+
+    job helper_words():
+        # the helper names a program writes, each with the name the compiler and
+        # the runtime know it by (Runtime.helper_<name>)
+        give {"magnitude": "abs", "all_hold": "all", "some_hold": "any", "average": "average",
+                "within": "between", "limit_to": "clamp", "first_present": "coalesce",
+                "drop_absent": "compact",
+                "holds": "contains", "tally_of": "count", "to_exact": "decimal",
+                "or_else": "default",
+                "skip_first": "drop", "finishes_with": "ends", "field_pairs": "entries",
+                "numbered": "enumerate", "is_even": "even", "first_item": "first",
+                "unnest": "flatten",
+                "fill_in": "format", "bundle_by": "group_by", "keeps_key": "has",
+                "place_of": "index_of",
+                "to_whole": "integer", "has_nothing": "is_empty", "stitch": "join",
+                "from_value_text": "from_value_text", "to_value_text": "to_value_text",
+                "is_value_text": "is_value_text", "field_names": "keys", "last_item": "last",
+                "measure": "length", "by_lines": "lines", "series_insert": "list_insert",
+                "series_remove_at": "list_remove_at", "series_set": "list_set",
+                "in_lowercase": "lower",
+                "fits_wildcard": "matches", "greatest": "max", "greatest_in": "maximum",
+                "overlay": "merge",
+                "least": "min", "least_in": "minimum", "is_below_zero": "negative",
+                "has_something": "not_empty", "is_odd": "odd", "fill_front": "pad_left",
+                "fill_back": "pad_right", "column_of": "pluck", "is_above_zero": "positive",
+                "raised": "power",
+                "multiplied": "product", "counting": "range", "card_remove": "record_remove",
+                "card_rename": "record_rename", "card_set": "record_set", "copies": "repeat_text",
+                "substitute": "replace", "back_to_front": "reverse", "nearest": "round",
+                "excerpt": "slice",
+                "in_order_by": "sort_by", "in_order": "sorted", "in_order_down": "sorted_desc",
+                "cut_at": "split", "begins_with": "starts", "add_up": "sum", "keep_first": "take",
+                "to_phrase": "text", "phrase_at": "text_at", "phrase_insert": "text_insert",
+                "phrase_remove": "text_remove", "in_title_case": "title", "clear_edges": "trim",
+                "kind_of": "type_name", "without_repeats": "unique", "in_capitals": "upper",
+                "field_values": "values", "leaving_out": "without", "pair_up": "zip",
+                "quotient": "quotient",
+                "sha256": "sha256"}
+
+    job statement_word(kind: Phrase):
+        # the word a program writes for a statement the compiler knows by its
+        # own name (load, save, make_folder, ...), for the lines `bcc explain`
+        # and `bcc why` print; any other name (a call's full name, such as
+        # Shop.keep) is returned as it is
+        spoken = {"load": "retrieve", "save": "deposit", "make_folder": "folder",
+                "delete": "discard", "copy": "duplicate", "move": "relocate", "stop": "leave",
+                "check": "claim", "index_by": "lookup", "repeat": "rounds"}
+
+        provided keeps_key(spoken, kind):
+            give spoken[kind]
+
+        give kind
+
+    job hint(row_text: Phrase):
+        # how a row is written, for a row that begins with a word of BCC and
+        # that no statement matches, or absent: the usage of that word
+        # (Vocabulary.usage), or of a walk written with from and no to
+        head = by_lines(excerpt(row_text, 0, measure(row_text)))[0]
+        space = place_of(row_text, " ")
+
+        provided space >= 0:
+            head = excerpt(row_text, 0, space)
+
+        provided finishes_with(head, ":"):
+            head = excerpt(head, 0, measure(head) - 1)
+
+        provided keeps_key(Vocabulary.usage(), head):
+            give "`" + head + "` is written: " + Vocabulary.usage()[head]
+
+        provided head == "walk" also place_of(row_text, " from ") > 0:
+            give "`walk` is written: walk NAME through VALUES:, walk NAME from FIRST to LAST:, or walk NAME from FIRST down to LAST:, and any of them may end with where CONDITION:"
+
+        give absent
+
+    job helpers():
+        # every helper name a program writes, each a name it calls on its own
+        # (in_capitals(x)): the 82 names of Vocabulary.helper_words
+        give field_names(Vocabulary.helper_words())
+
+    job canonical(name: Phrase):
+        # the compiler's name for a helper written as `name`, or the name itself
+        # (the compiler's own names are what the parser writes for the helpers
+        # it needs, such as length)
+        words = Vocabulary.helper_words()
+
+        provided keeps_key(words, name):
+            give words[name]
+
+        give name

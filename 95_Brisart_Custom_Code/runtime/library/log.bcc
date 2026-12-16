@@ -1,0 +1,100 @@
+## Purpose:
+##     A plain log file for a program, written in BCC: one line per event, each
+##     with the time and a level, added to the end of a file, and a way to read
+##     the entries back. It is for the small tools BCC is used for, where a
+##     readable record of what ran is worth more than a logging framework.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Log job, together with the
+##     Clock library (for the time) and the Files library (for the path rules).
+##     Log.write has the authorities clock.read, storage.read, and storage.write
+##     and Log.lines has storage.read, derived from the primitives they call
+##     (Clock.now, Runtime.read_file, Runtime.make_parents), so both are called
+##     with `call` and show up in `bcc audit`; tests/effects.bcc checks them.
+##     The path follows the storage rules of `retrieve` and `deposit` (relative,
+##     inside the storage root). User programs may not define a library named
+##     Log. tests/log.bcc checks the lines it writes.
+##
+## Settings / parameters:
+##     Log.write(path, level, message) -> Phrase: adds "TIME LEVEL message" and
+##     a line break to the file (created, with its folders, when missing) and
+##     returns the line it wrote. TIME is the UTC time in the form Clock.now
+##     gives (2026-11-27T18:05:09Z); LEVEL is debug, info, warn, or error, in
+##     either case, and is written in capitals. Log.lines(path) -> Series of
+##     Phrase: every non-empty line of the file in order, or an empty Series
+##     when the file does not exist.
+##     Log.levels() -> Series of Phrase: the four levels.
+##
+## Edge cases:
+##     Every control character of a message but a tab (a line break, an escape,
+##     a NUL, a bell, a delete) becomes a space, so one event is always one line
+##     and a message cannot forge the line of another event or move what a
+##     terminal shows. An unknown level is the named failure LogBadLevel; a file
+##     that cannot be written (a folder in the way, a read-only file) is
+##     LogWriteFailed. The whole file is read and written back for each entry,
+##     so two programs writing the same file at once can lose an entry (take a
+##     lease on the folder with Files.lease to prevent that).
+##
+## Known limitations:
+##     Each entry reads and rewrites the whole file, so the cost grows with the
+##     size of the log: it suits logs of up to a few thousand lines, not a
+##     high-volume service. There is no rotation, no size limit, and no
+##     filtering by level when reading.
+##
+## Examples:
+##     call Log.write("logs/run.txt", "info", "started") as line
+##     call Log.lines("logs/run.txt") as entries
+
+raw mode
+
+library Log:
+    job levels():
+        give ["debug", "info", "warn", "error"]
+
+    job entry(stamp: Phrase, level: Phrase, message: Phrase):
+        # the text of one log line (without its line break). Every control
+        # character of the message but a tab becomes a space: a line break would
+        # begin a line the program never wrote, and an escape or a NUL changes
+        # what a terminal or a viewer shows of the lines around it
+        flat = message
+
+        walk code through counting(0, 32):
+            provided code != 9:
+                flat = substitute(flat, Runtime.char_text(code), " ")
+
+        flat = substitute(flat, Runtime.char_text(127), " ")
+        give stamp + " " + in_capitals(level) + " " + flat
+
+    job write(path: Phrase, level: Phrase, message: Phrase):
+        provided lacking (in_lowercase(level) among Log.levels()):
+            fail LogBadLevel
+
+        name = Files.resolve(path)
+        call Clock.now() as stamp
+        written = Log.entry(stamp, level, message)
+        existing = ""
+        found = Runtime.read_file(name)
+
+        provided found != -1:
+            existing = Memory.text(found)
+
+        call Runtime.make_parents(name) as parents
+
+        provided Runtime.save_text(name, existing + written + "\n") == 0:
+            fail LogWriteFailed
+
+        give written
+
+    job lines(path: Phrase):
+        name = Files.resolve(path)
+        found = Runtime.read_file(name)
+        kept_lines = []
+
+        provided found == -1:
+            give kept_lines
+
+        walk row through cut_at(substitute(Memory.text(found), "\r", ""), "\n"):
+            provided row != "":
+                add row to kept_lines
+
+        give kept_lines

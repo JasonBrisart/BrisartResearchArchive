@@ -1,0 +1,449 @@
+## Purpose:
+##     Whole numbers of any size, written in BCC: adding, subtracting,
+##     multiplying, dividing with a rest, raising to a power, the power modulo a
+##     number, the greatest common divisor, the square root, the factorial,
+##     comparing, and turning one back into a Whole when it fits. A Whole in BCC
+##     has 64 bits and an overflow stops the program, which is right for a
+##     counter and wrong for the factorial of 100 or the key of a cipher. A
+##     number of any size is, in BCC, a Phrase of its decimal digits
+##     ("-123456789012345678901234567890"), so it is shown, compared with ==,
+##     deposited, and sent as the text it is, and the jobs here take and give
+##     such Phrases. It is what Python's int is when it grows.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a BigInt job, together with
+##     the Strings library (to read the digits). Pure: no job here has an
+##     effect, so each can be used inside an expression, and none changes what
+##     it is given. It works on the digits in groups of four (limbs of base
+##     10000, the least first), so a product of two limbs is under a hundred
+##     million and a column of them fits a Whole whatever the size. It uses the
+##     helpers measure, excerpt, stitch, fill_front, quotient, counting,
+##     back_to_front, greatest, least, and the Series operators. User programs
+##     may not define a library named BigInt. tests/bigint.bcc checks every job
+##     against Python's int.
+##
+## Settings / parameters:
+##     A number is a Phrase of digits with an optional - or + in front, and
+##     leading zeros are allowed in what is read and never written.
+##     BigInt.is_number(text) -> whether a Phrase is one. BigInt.add(a, b),
+##     BigInt.subtract(a, b), BigInt.multiply(a, b) -> the sum, the difference,
+##     and the product. BigInt.divide_with_rest(a, b) -> [quotient, rest], the
+##     quotient rounded down and the rest with the sign of b, as Python's
+##     divmod; BigInt.floor_divide(a, b) and BigInt.remainder(a, b) are the two
+##     parts. BigInt.power(base, exponent) -> base to a Whole exponent from 0.
+##     BigInt.power_mod(base, exponent, modulus) -> the same modulo a modulus
+##     above 0, without ever holding the whole power. BigInt.gcd(a, b) -> the
+##     greatest common divisor, never negative. BigInt.square_root(a) -> the
+##     greatest whole whose square is not above a. BigInt.factorial(n) -> n!
+##     for a Whole n. BigInt.compare(a, b) -> -1, 0, or 1. BigInt.negate(a),
+##     BigInt.magnitude(a), BigInt.sign(a), BigInt.is_even(a), and
+##     BigInt.digit_count(a). BigInt.from_whole(n) -> the Phrase of a Whole, and
+##     BigInt.to_whole(a) -> the Whole of a number that fits 64 bits.
+##
+## Edge cases:
+##     The failures are named: BigIntBadText (a Phrase that is not a number),
+##     BigIntDivideByZero (a divisor of 0), BigIntBadValue (a negative exponent
+##     or factorial, a modulus under 1, the square root of a negative),
+##     BigIntTooBig (a power of more than 200000 digits, or a factorial over
+##     20000), and BigIntOverflow (a number given to BigInt.to_whole that does
+##     not fit 64 bits). Zero is written 0, never -0.
+##
+## Known limitations:
+##     Multiplication takes time in proportion to the product of the sizes and
+##     division to the product again times 14, so a number of tens of thousands
+##     of digits is slow and one of millions is not for this library. The square
+##     root, the gcd, and the modular power are built on the division and are
+##     slower still.
+##
+## Examples:
+##     BigInt.factorial(25)                   -> "15511210043330985984000000"
+##     BigInt.multiply("99999999999", "99999999999")   -> "9999999999800000000001"
+##     BigInt.divide_with_rest("-7", "2")     -> ["-4", "1"]
+##     BigInt.power_mod("4", "13", "497")     -> "445"
+##     BigInt.to_whole("9223372036854775807") -> 9223372036854775807
+
+raw mode
+
+library BigInt:
+    job is_number(text: Phrase):
+        body = text
+
+        provided begins_with(text, "-") alternatively begins_with(text, "+"):
+            body = excerpt(text, 1, measure(text))
+
+        give Strings.is_digits(body)
+
+    job split(text: Phrase):
+        # {"negative", "limbs": the digits in groups of four, the least first}
+        provided lacking BigInt.is_number(text):
+            fail BigIntBadText
+
+        negative = begins_with(text, "-")
+        body = text
+
+        provided negative alternatively begins_with(text, "+"):
+            body = excerpt(text, 1, measure(text))
+
+        limbs = []
+        cursor = measure(body)
+
+        during cursor > 0:
+            start = greatest(cursor - 4, 0)
+            add to_whole(excerpt(body, start, cursor)) to limbs
+            cursor = start
+
+        limbs = BigInt.trim(limbs)
+        give {"negative": negative also limbs != [0], "limbs": limbs}
+
+    job join(negative: Truth, limbs: Series):
+        top = measure(limbs) - 1
+        parts = [to_phrase(limbs[top])]
+
+        walk cursor through back_to_front(counting(0, top)):
+            add fill_front(to_phrase(limbs[cursor]), 4, "0") to parts
+
+        text = stitch(parts, "")
+
+        provided negative also text != "0":
+            give "-" + text
+
+        give text
+
+    job trim(limbs: Series):
+        size = measure(limbs)
+
+        during size > 1 also limbs[size - 1] == 0:
+            size -= 1
+
+        give excerpt(limbs, 0, size)
+
+    job compare_limbs(a: Series, b: Series):
+        provided measure(a) != measure(b):
+            provided measure(a) < measure(b):
+                give 0 - 1
+
+            give 1
+
+        walk cursor through back_to_front(counting(0, measure(a))):
+            provided a[cursor] != b[cursor]:
+                provided a[cursor] < b[cursor]:
+                    give 0 - 1
+
+                give 1
+
+        give 0
+
+    job add_limbs(a: Series, b: Series):
+        found = []
+        carry = 0
+
+        walk cursor through counting(0, greatest(measure(a), measure(b))):
+            total = carry
+
+            provided cursor < measure(a):
+                total = total + a[cursor]
+
+            provided cursor < measure(b):
+                total = total + b[cursor]
+
+            add total % 10000 to found
+            carry = quotient(total, 10000)
+
+        provided carry > 0:
+            add carry to found
+
+        give found
+
+    job subtract_limbs(a: Series, b: Series):
+        # a is not less than b
+        found = []
+        borrow = 0
+
+        walk cursor through counting(0, measure(a)):
+            total = a[cursor] - borrow
+
+            provided cursor < measure(b):
+                total = total - b[cursor]
+
+            provided total < 0:
+                total += 10000
+                borrow = 1
+            otherwise:
+                borrow = 0
+
+            add total to found
+
+        give BigInt.trim(found)
+
+    job multiply_limbs(a: Series, b: Series):
+        found = []
+        carry = 0
+
+        walk column through counting(0, measure(a) + measure(b) - 1):
+            total = carry
+
+            walk i through counting(greatest(0, column - measure(b) + 1),
+                    least(column, measure(a) - 1) + 1):
+                total = total + a[i] * b[column - i]
+
+            add total % 10000 to found
+            carry = quotient(total, 10000)
+
+        during carry > 0:
+            add carry % 10000 to found
+            carry = quotient(carry, 10000)
+
+        give BigInt.trim(found)
+
+    job multiply_small(a: Series, factor: Whole):
+        found = []
+        carry = 0
+
+        walk limb through a:
+            total = limb * factor + carry
+            add total % 10000 to found
+            carry = quotient(total, 10000)
+
+        during carry > 0:
+            add carry % 10000 to found
+            carry = quotient(carry, 10000)
+
+        give BigInt.trim(found)
+
+    job divide_limbs(a: Series, b: Series):
+        # {"quotient", "rest"} of two sizes, b not 0, by long division: each
+        # limb of the quotient is found by halving the range 0 to 9999
+        provided BigInt.compare_limbs(a, b) < 0:
+            give {"quotient": [0], "rest": a}
+
+        digits = []
+        rest = [0]
+
+        walk cursor through back_to_front(counting(0, measure(a))):
+            rest = BigInt.trim([a[cursor]] + rest)
+
+            provided BigInt.compare_limbs(rest, b) < 0:
+                add 0 to digits
+                skip
+
+            low = 1
+            high = 9999
+
+            during low < high:
+                middle = quotient(low + high + 1, 2)
+
+                provided BigInt.compare_limbs(BigInt.multiply_small(b, middle), rest) <= 0:
+                    low = middle
+                otherwise:
+                    high = middle - 1
+
+            add low to digits
+            rest = BigInt.subtract_limbs(rest, BigInt.multiply_small(b, low))
+
+        give {"quotient": BigInt.trim(back_to_front(digits)), "rest": rest}
+
+    job negate(a: Phrase):
+        x = BigInt.split(a)
+        give BigInt.join(lacking x.negative, x.limbs)
+
+    job magnitude(a: Phrase):
+        give BigInt.join(no, BigInt.split(a).limbs)
+
+    job sign(a: Phrase):
+        x = BigInt.split(a)
+
+        provided x.limbs == [0]:
+            give 0
+
+        provided x.negative:
+            give 0 - 1
+
+        give 1
+
+    job is_even(a: Phrase):
+        give BigInt.split(a).limbs[0] % 2 == 0
+
+    job digit_count(a: Phrase):
+        give measure(BigInt.join(no, BigInt.split(a).limbs))
+
+    job from_whole(n: Whole):
+        give to_phrase(n)
+
+    job to_whole(a: Phrase):
+        x = BigInt.split(a)
+        text = BigInt.join(no, x.limbs)
+        limit = "9223372036854775807"
+
+        provided x.negative:
+            limit = "9223372036854775808"
+
+        provided measure(text) > 19 alternatively (measure(text) == 19 also text > limit):
+            fail BigIntOverflow
+
+        provided x.negative also text == "9223372036854775808":
+            give -9223372036854775808
+
+        provided x.negative:
+            give 0 - to_whole(text)
+
+        give to_whole(text)
+
+    job compare(a: Phrase, b: Phrase):
+        x = BigInt.split(a)
+        y = BigInt.split(b)
+
+        provided x.negative != y.negative:
+            provided x.negative:
+                give 0 - 1
+
+            give 1
+
+        found = BigInt.compare_limbs(x.limbs, y.limbs)
+
+        provided x.negative:
+            give 0 - found
+
+        give found
+
+    job add(a: Phrase, b: Phrase):
+        x = BigInt.split(a)
+        y = BigInt.split(b)
+
+        provided x.negative == y.negative:
+            give BigInt.join(x.negative, BigInt.add_limbs(x.limbs, y.limbs))
+
+        order = BigInt.compare_limbs(x.limbs, y.limbs)
+
+        provided order == 0:
+            give "0"
+
+        provided order > 0:
+            give BigInt.join(x.negative, BigInt.subtract_limbs(x.limbs, y.limbs))
+
+        give BigInt.join(y.negative, BigInt.subtract_limbs(y.limbs, x.limbs))
+
+    job subtract(a: Phrase, b: Phrase):
+        give BigInt.add(a, BigInt.negate(b))
+
+    job multiply(a: Phrase, b: Phrase):
+        x = BigInt.split(a)
+        y = BigInt.split(b)
+        give BigInt.join(x.negative != y.negative, BigInt.multiply_limbs(x.limbs, y.limbs))
+
+    job divide_with_rest(a: Phrase, b: Phrase):
+        x = BigInt.split(a)
+        y = BigInt.split(b)
+
+        provided y.limbs == [0]:
+            fail BigIntDivideByZero
+
+        made = BigInt.divide_limbs(x.limbs, y.limbs)
+        exact = made.rest == [0]
+
+        provided x.negative == y.negative:
+            give [BigInt.join(no, made.quotient), BigInt.join(y.negative, made.rest)]
+
+        provided exact:
+            give [BigInt.join(yes, made.quotient), "0"]
+
+        up = BigInt.add_limbs(made.quotient, [1])
+        gap = BigInt.subtract_limbs(y.limbs, made.rest)
+        give [BigInt.join(yes, up), BigInt.join(y.negative, gap)]
+
+    job floor_divide(a: Phrase, b: Phrase):
+        give BigInt.divide_with_rest(a, b)[0]
+
+    job remainder(a: Phrase, b: Phrase):
+        give BigInt.divide_with_rest(a, b)[1]
+
+    job power(base: Phrase, exponent: Whole):
+        provided exponent < 0:
+            fail BigIntBadValue
+
+        x = BigInt.split(base)
+
+        provided measure(x.limbs) * 4 * exponent > 200000:
+            fail BigIntTooBig
+
+        result = [1]
+        factor = x.limbs
+        rest = exponent
+
+        during rest > 0:
+            provided rest % 2 == 1:
+                result = BigInt.multiply_limbs(result, factor)
+
+            rest = quotient(rest, 2)
+
+            provided rest > 0:
+                factor = BigInt.multiply_limbs(factor, factor)
+
+        give BigInt.join(x.negative also exponent % 2 == 1, result)
+
+    job power_mod(base: Phrase, exponent: Phrase, modulus: Phrase):
+        provided BigInt.sign(exponent) < 0 alternatively BigInt.sign(modulus) < 1:
+            fail BigIntBadValue
+
+        result = BigInt.remainder("1", modulus)
+        factor = BigInt.remainder(base, modulus)
+        rest = exponent
+
+        during BigInt.sign(rest) > 0:
+            provided lacking BigInt.is_even(rest):
+                result = BigInt.remainder(BigInt.multiply(result, factor), modulus)
+
+            rest = BigInt.floor_divide(rest, "2")
+
+            provided BigInt.sign(rest) > 0:
+                factor = BigInt.remainder(BigInt.multiply(factor, factor), modulus)
+
+        give result
+
+    job gcd(a: Phrase, b: Phrase):
+        left = BigInt.magnitude(a)
+        right = BigInt.magnitude(b)
+
+        during BigInt.sign(right) != 0:
+            rest = BigInt.remainder(left, right)
+            left = right
+            right = rest
+
+        give left
+
+    job square_root(a: Phrase):
+        x = BigInt.split(a)
+
+        provided x.negative:
+            fail BigIntBadValue
+
+        provided x.limbs == [0]:
+            give "0"
+
+        text = BigInt.join(no, x.limbs)
+        guess = "1" + copies("0", quotient(measure(text) + 1, 2))
+
+        during yes:
+            following = BigInt.floor_divide(BigInt.add(guess, BigInt.floor_divide(text, guess)),
+                    "2")
+
+            provided BigInt.compare(following, guess) >= 0:
+                give guess
+
+            guess = following
+
+    job factorial(n: Whole):
+        provided n < 0:
+            fail BigIntBadValue
+
+        provided n > 20000:
+            fail BigIntTooBig
+
+        result = [1]
+
+        walk factor through counting(2, n + 1):
+            provided factor < 10000:
+                result = BigInt.multiply_small(result, factor)
+            otherwise:
+                result = BigInt.multiply_limbs(result, BigInt.split(to_phrase(factor)).limbs)
+
+        give BigInt.join(no, result)

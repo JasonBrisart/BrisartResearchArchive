@@ -1,0 +1,3 @@
+job start():
+    show "hello"
+    give 7

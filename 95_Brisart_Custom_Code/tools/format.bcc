@@ -1,0 +1,1213 @@
+## Purpose:
+##     `bcc fmt`: the one canonical layout of a BCC source file, written in BCC.
+##     It moves lines and spaces and nothing else, so it cannot change what a
+##     program means.
+##
+##     The layout it gives every file:
+##     - no line of code over 100 columns where it can be made shorter
+##     - comments filled as paragraphs of at most 80 columns
+##     - a comment row that begins with a dash kept as an item of a list
+##     - a long condition set out one part to a row, so that a claim or a
+##     provided reads as a list of things that must hold
+##     - blank rows set by rule alone, so every file is spaced the same way and
+##     a job reads as paragraphs
+##     - a note kept with the code it describes, two spaces off code it follows
+##     - no trailing spaces, one line ending, and one line break at the end.
+##
+## Communication / relationships:
+##     cli.bcc calls Format.run with the path and a flag;
+##     Format.canonical(source) is the text that results. It reads and writes
+##     the file through runtime/storage.bcc (Runtime.read_file,
+##     Runtime.save_text). The only part of the compiler it uses is
+##     Parser.scan_line (compiler/parser.bcc), the compiler's own rule for where
+##     a Phrase and a comment are and how deep a bracket is, so the formatter
+##     and the compiler can never disagree about what a line holds. A file whose
+##     name ends with .bccdoc is a document and goes to the Bccdoc library.
+##     Nothing else about the program is consulted, so it works on files that do
+##     not compile yet, except a file in the rail layout, whose proof is the
+##     compiler's own reading of its rows (Parser.rows), so a rail file must be
+##     one the compiler reads. tests/tools.bcc checks every job;
+##     tests/structure.bcc requires every .bcc file of the BCC folder to be
+##     canonical.
+##
+## Settings / parameters:
+##     bcc fmt FILE rewrites the file when it is not already canonical and
+##     prints "FORMATTED FILE" or "UNCHANGED FILE", and then how many lines it
+##     could not shorten. bcc fmt --check FILE changes nothing and exits 1,
+##     printing "NEEDS FORMATTING FILE", when the file is not canonical. The
+##     layout is made in two passes. Format.layout(source, width) -> the rows
+##     with comments, notes, conditions, and long lines set (Format.width() is
+##     100, the code; Format.comment_width() is 80, a comment run);
+##     Format.arrange(rows) -> the rows with their blank rows set
+##     (Format.header_end finds the header, Format.paragraph_break the one blank
+##     row an author's is kept for). Format.canonical joins them. The rules,
+##     each a job that is tested by itself: spaced_comment and spaced_note
+##     (`#note` is `# note`), noted_line (`x = 1 # a` is `x = 1  # a`);
+##     wrap_comment, needs_fill, and reflow_comment (a comment is filled as a
+##     paragraph where a row is too long or was broken early); condition_head,
+##     marks, strip_parens, join_rows, condition_rows, and gather (a long claim,
+##     provided, otherwise provided, or during is put in brackets with one part
+##     to a row); scan_cuts, fill, and reflow_code (every other long line is
+##     broken after commas inside brackets); and row_kinds, extent_end,
+##     chain_end, apart, attach, header_end, paragraph_break, and arrange (blank
+##     rows). bcc fmt lays out a file in the rail layout (Layout.is_railed of
+##     compiler/layout.bcc: some line begins with a bar) in the rail layout:
+##     Format.railed(source) -> {"error", "text", "plain"} reads it as its plain
+##     layout (Layout.plain_of), lays that out with Format.canonical, writes the
+##     result in the rail layout again (Rails.written of tools/layout.bcc), and
+##     gives the text only when the compiler reads the two as the same rows
+##     (Rails.same_rows), so a file that is railed stays railed and is never
+##     written as the other layout. A rail file that does not read, or whose
+##     laid out text cannot be proved the same program, is refused with exit 2
+##     and the reason, and changed in no way.
+##
+## Edge cases:
+##     A condition is set out only when it does not fit on a row. It is put in
+##     one pair of brackets, the first part after the bracket and each next part
+##     on a row of its own, eight spaces in, beginning with the word that joins
+##     it: alternatively when the condition has one (it holds less tightly than
+##     also), and also otherwise. The closing bracket is after the last part,
+##     and for a claim whose label would not fit, on a row of its own with the
+##     label. A claim with nothing to break at keeps its condition whole and
+##     puts its label after the closing bracket on the next row. The brackets
+##     are not a different program: the compiler reads (a also b) as it reads a
+##     also b. A condition that was broken somewhere else is read from every
+##     line it is written over and set out again; a statement with a note in the
+##     middle of it, or one that is never closed, is left as it is. Blank rows
+##     are set by rule alone: one after the header (the notes a file begins with
+##     at the left edge); one between neighbouring statements when either is a
+##     job, a test, a library, or a record, or takes more than one row (a block
+##     with what is in it, or a statement written over several rows), or the
+##     second has a note right above it, which begins a new paragraph; and one
+##     between two paragraphs of notes at the same indent, the only blank row an
+##     author's is kept for. A provided with its otherwise rows, or an attempt
+##     with its on failure, is one block, and nothing comes between them. The
+##     blank row goes above the notes that are right above the second statement,
+##     so a note stays with what it says. Statements of one row run together,
+##     and every other blank row is taken away, so two authors' files come out
+##     spaced alike. A comment run is filled again when a row is longer than 80
+##     columns, or a row that does not end a sentence (with . : ; ! or ?) has
+##     room for the first word of the next; the rows of an Examples section are
+##     code, never joined and wrapped only past 100 columns; the rows of a table
+##     (two spaces in a row) and a comment with no space to wrap at are left as
+##     they are. Everything inside a Phrase is left alone, and formatting a
+##     formatted file changes nothing. Line numbers move where a line is wrapped
+##     or broken, a blank row is added or taken away, or a condition is set out,
+##     so a line number in an error message is for the formatted file. The gap
+##     after the # signs of a comment is spaces and tabs, so a row such as
+##     `##<TAB> text` is wrapped with that gap on every row it becomes and
+##     formats to itself: the gap is all of the spaces and tabs after the signs,
+##     so no row loses it and a second `bcc fmt` changes nothing. A file inside
+##     a reserved folder (a name that begins .bcc-) (a name beginning with
+##     .bcc-, Runtime.reserved_named) is never rewritten: bcc fmt says NOT
+##     FORMATTED and why, and exits 2.
+##
+## Known limitations:
+##     It does not align names or comments, put spaces round operators, or break
+##     a long arithmetic expression or a long Phrase: a line it cannot shorten
+##     is the author's, and fmt says how many there are. A condition with no
+##     also or alternatively outside brackets is broken after commas like any
+##     line. A part of a condition that is itself too long is broken after
+##     commas, not at an inner also.
+##
+## Examples:
+##     Format.canonical("x = 1 # a\n") == "x = 1  # a\n"
+##     bcc.exe fmt cli.bcc
+
+raw mode
+needs "../compiler/parser.bcc"
+needs "../compiler/layout.bcc"
+needs "layout.bcc"
+
+library Format:
+    job width():
+        # the longest line of code `bcc fmt` leaves where it can shorten it
+        give 100
+
+    job comment_width():
+        # the longest comment row `bcc fmt` fills to: prose is easier to read in
+        # shorter rows than code is, so a comment is filled to 80 columns and
+        # code is broken at 100
+        give 80
+
+    job right_trim(value: Phrase):
+        size = measure(value)
+
+        during size > 0 also phrase_at(value, size - 1) among " \t":
+            size = size - 1
+
+        give excerpt(value, 0, size)
+
+    job indent_of(line: Phrase):
+        # how many spaces a line begins with
+        count = 0
+
+        walk character through line:
+            provided character != " ":
+                give count
+
+            count = count + 1
+
+        give count
+
+    job comment_prefix(line: Phrase):
+        # for a line that is only a comment: the spaces before its # signs, the
+        # signs, and the spaces and tabs after them (a tab after the signs is
+        # part of the prefix, so a row that is wrapped keeps it, and the next
+        # row does not lose the gap after its ##); "" for any other line
+        size = measure(line)
+        at = Format.indent_of(line)
+
+        provided at >= size alternatively phrase_at(line, at) != "#":
+            give ""
+
+        during at < size also phrase_at(line, at) == "#":
+            at = at + 1
+
+        during at < size also phrase_at(line, at) among " \t":
+            at = at + 1
+
+        give excerpt(line, 0, at)
+
+    job wrap_comment(line: Phrase, width: Whole):
+        # the rows a comment becomes: the words filled into rows of at most
+        # `width` columns, each with the prefix of the comment. A comment that
+        # fits, has aligned columns (two spaces in a row in its words), or has
+        # no space to wrap at is returned as it is
+        prefix = Format.comment_prefix(line)
+
+        provided prefix == "" alternatively measure(line) <= width:
+            give [line]
+
+        text = excerpt(line, measure(prefix), measure(line))
+
+        provided (text == ""
+                alternatively place_of(text, "  ") >= 0
+                alternatively place_of(text, " ") < 0):
+            give [line]
+
+        rows = []
+        current = ""
+
+        walk word through cut_at(text, " "):
+            provided current == "":
+                current = prefix + word
+            otherwise provided measure(current) + 1 + measure(word) <= width:
+                current = current + " " + word
+            otherwise:
+                add current to rows
+                current = prefix + word
+
+        add current to rows
+        give rows
+
+    job scan_cuts(line: Phrase, depth: Whole):
+        # where a line of code may be broken: {"cuts": [[position, depth], ...],
+        # "end": where the code ends}. A cut is the position just after a comma
+        # that is inside a bracket (the depth counts the brackets opened before
+        # it, starting from `depth`, the depth the line begins at) and outside a
+        # Phrase. `end` is where a trailing comment starts, or the length of the
+        # line.
+        # The rules for a Phrase and a comment are those of Parser.scan_line
+        cuts = []
+        quote = no
+        escaped = no
+        level = depth
+        position = 0
+        finish = measure(line)
+
+        walk character through line:
+            position = position + 1
+
+            provided quote:
+                provided escaped:
+                    escaped = no
+                otherwise provided character == "\\":
+                    escaped = yes
+                otherwise provided character == "\"":
+                    quote = no
+            otherwise provided character == "\"":
+                quote = yes
+            otherwise provided character == "#":
+                finish = position - 1
+                leave
+            otherwise provided character among "([{":
+                level = level + 1
+            otherwise provided character among ")]}":
+                level = level - 1
+            otherwise provided character == "," also level >= 1:
+                add [position, level] to cuts
+
+        give {"cuts": cuts, "end": finish}
+
+    job fill(line: Phrase, cuts: Series, indent: Whole, width: Whole):
+        # `line` broken at the given positions (sorted): as many pieces to a row
+        # as fit in `width`, and each row after the first beginning with
+        # `indent` spaces
+        rows = []
+        pad = fill_front("", indent, " ")
+        start = 0
+        current = ""
+
+        walk cut through cuts + [measure(line)]:
+            piece = excerpt(line, start, cut)
+            start = cut
+
+            provided current == "":
+                current = piece
+            otherwise provided measure(current) + measure(piece) <= width:
+                current = current + piece
+            otherwise:
+                add Format.right_trim(current) to rows
+                current = pad + clear_edges(piece)
+
+        add current to rows
+        give rows
+
+    job reflow_code(line: Phrase, depth: Whole, width: Whole):
+        # the rows a line of code becomes. It is broken after commas of its
+        # outermost bracket first, then after the commas inside them, only as
+        # far down as it takes for every row to fit; a trailing comment stays
+        # with the last row. Returned as it is when it fits, when its code fits
+        # (only a comment is long), or when it has no comma inside a bracket
+        scanned = Format.scan_cuts(line, depth)
+        fits = measure(line) <= width alternatively scanned.end <= width
+
+        provided fits alternatively measure(scanned.cuts) == 0:
+            give [line]
+
+        trimmed = Format.right_trim(excerpt(line, 0, scanned.end))
+        tail = excerpt(line, measure(trimmed), measure(line))
+        indent = Format.indent_of(line) + 8
+
+        provided depth > 0:
+            indent = Format.indent_of(line)
+
+        depths = []
+
+        walk cut through scanned.cuts:
+            add cut[1] to depths
+
+        best = [line]
+
+        walk level through in_order(without_repeats(depths)):
+            chosen = []
+
+            walk cut through scanned.cuts:
+                provided cut[1] <= level also cut[0] < measure(trimmed):
+                    add cut[0] to chosen
+
+            best = Format.fill(trimmed, chosen, indent, width)
+            fits = yes
+
+            walk row through best:
+                provided measure(row) > width:
+                    fits = no
+
+            provided fits:
+                leave
+
+        last = measure(best) - 1
+        give excerpt(best, 0, last) + [best[last] + tail]
+
+    job comment_text(line: Phrase, prefix: Phrase):
+        # the words of a comment row after its prefix, or "" when the row has no
+        # words, has another prefix, or has aligned columns (two spaces in a
+        # row)
+        provided Format.comment_prefix(line) != prefix:
+            give ""
+
+        text = excerpt(line, measure(prefix), measure(line))
+
+        provided place_of(text, "  ") >= 0:
+            give ""
+
+        give text
+
+    job list_item(text: Phrase):
+        # whether the words of a comment row begin an item of a list, `- item`:
+        # an item starts a row of its own and is never joined to the row above
+        give begins_with(text, "- ")
+
+    job comment_run(lines: Series, start: Whole):
+        # how many rows from `start` are one run of a comment: the same prefix,
+        # each with words and none with aligned columns
+        prefix = Format.comment_prefix(lines[start])
+        count = 0
+
+        during (start + count < measure(lines)
+                also Format.comment_text(lines[start + count], prefix) != ""):
+            count = count + 1
+
+        give count
+
+    job needs_fill(lines: Series, start: Whole, count: Whole, prefix: Phrase, width: Whole):
+        # whether a run of comment rows is to be filled again: a row is longer
+        # than `width`, or a row that does not end a sentence (with . : ; ! or
+        # ?) was broken early, with room on it for the first word of the row
+        # after it, unless that row begins an item of a list
+        walk index through counting(start, start + count):
+            provided measure(lines[index]) > width:
+                give yes
+
+            provided index + 1 < start + count:
+                text = Format.comment_text(lines[index], prefix)
+                after = Format.comment_text(lines[index + 1], prefix)
+                following = cut_at(after, " ")[0]
+                ended = phrase_at(text, measure(text) - 1) among ".:;!?"
+                room = measure(lines[index]) + 1 + measure(following) <= width
+
+                provided lacking ended also room also lacking Format.list_item(after):
+                    give yes
+
+        give no
+
+    job reflow_comment(lines: Series, start: Whole, count: Whole, width: Whole):
+        # the rows a run of a comment becomes. A run with no row longer than
+        # `width` is left as it is. Otherwise its rows are joined into
+        # paragraphs and each is filled again: a row that ends with . : ; ! or ?
+        # ends its paragraph, a row that begins an item of a list (`- item`)
+        # starts one, and any other row is continued by the next, which is how a
+        # sentence that was broken at any column by hand or by an earlier tool
+        # is put back together
+        prefix = Format.comment_prefix(lines[start])
+
+        provided lacking Format.needs_fill(lines, start, count, prefix, width):
+            give excerpt(lines, start, start + count)
+
+        out = []
+        pieces = []
+
+        walk index through counting(start, start + count):
+            text = Format.comment_text(lines[index], prefix)
+
+            provided Format.list_item(text) also measure(pieces) > 0:
+                walk row through Format.wrap_comment(prefix + stitch(pieces, " "), width):
+                    add row to out
+
+                pieces = []
+
+            add text to pieces
+
+            provided (index == start + count - 1
+                    alternatively phrase_at(text, measure(text) - 1) among ".:;!?"):
+                walk row through Format.wrap_comment(prefix + stitch(pieces, " "), width):
+                    add row to out
+
+                pieces = []
+
+        give out
+
+    job spaced_comment(line: Phrase):
+        # a line that is only a note and has a word right after its #: `#note`
+        # is `# note`. A line of ## is left as it is
+        at = Format.indent_of(line)
+
+        provided (at + 1 < measure(line)
+                also phrase_at(line, at) == "#"
+                also lacking (phrase_at(line, at + 1) among " #")):
+            give excerpt(line, 0, at + 1) + " " + excerpt(line, at + 1, measure(line))
+
+        give line
+
+    job spaced_note(note: Phrase):
+        # a note that follows code, as `# text`: a word right after its # gets a
+        # space
+        provided measure(note) > 1 also lacking (phrase_at(note, 1) among " #"):
+            give "# " + excerpt(note, 1, measure(note))
+
+        give note
+
+    job noted_line(line: Phrase, depth: Whole):
+        # a line of code with a note after it, with the note set two spaces off
+        # the code: `x = 1 #
+        # note` is `x = 1  # note`
+        code = Parser.scan_line(line, depth).code
+
+        provided code == line alternatively clear_edges(code) == "":
+            give line
+
+        give Format.right_trim(code) + "  " + Format.spaced_note(excerpt(line, measure(code),
+                measure(line)))
+
+    job condition_head(body: Phrase):
+        # the word a statement begins with when it is a condition that can be
+        # set out one part to a row, with its space: claim, provided, otherwise
+        # provided, barring, otherwise barring, during, and awaiting; "" for any
+        # other statement
+        walk head through ["claim ", "provided ", "otherwise provided ", "barring ",
+                "otherwise barring ", "during ", "awaiting "]:
+            provided begins_with(body, head):
+                give head
+
+        give ""
+
+    job marks(text: Phrase):
+        # where the words that join the parts of a condition (also,
+        # alternatively) and the word that ends a claim (as) are in `text`,
+        # outside brackets and Phrases: [[the place of the word's first
+        # character, the word], ...]
+        found = []
+        quote = no
+        escaped = no
+        level = 0
+        word = ""
+        start = 0
+        position = 0
+
+        walk character through text:
+            provided quote:
+                provided escaped:
+                    escaped = no
+                otherwise provided character == "\\":
+                    escaped = yes
+                otherwise provided character == "\"":
+                    quote = no
+
+                word = word + character
+            otherwise provided character == " ":
+                provided (level == 0
+                        also (word == "also" alternatively word == "alternatively" alternatively word == "as")):
+                    add [start, word] to found
+
+                word = ""
+                start = position + 1
+            otherwise:
+                provided character == "\"":
+                    quote = yes
+                otherwise provided character among "([{":
+                    level = level + 1
+                otherwise provided character among ")]}":
+                    level = level - 1
+
+                word = word + character
+
+            position = position + 1
+
+        give found
+
+    job strip_parens(condition: Phrase):
+        # the condition without the one pair of brackets that holds all of it:
+        # `(a also b)` is `a also b`, and `(a) also (b)` and everything else is
+        # as it is
+        last = measure(condition) - 1
+
+        provided (last < 1
+                alternatively phrase_at(condition, 0) != "("
+                alternatively phrase_at(condition, last) != ")"):
+            give condition
+
+        level = 0
+        position = 0
+        quote = no
+        escaped = no
+
+        walk character through condition:
+            provided quote:
+                provided escaped:
+                    escaped = no
+                otherwise provided character == "\\":
+                    escaped = yes
+                otherwise provided character == "\"":
+                    quote = no
+            otherwise provided character == "\"":
+                quote = yes
+            otherwise provided character == "(":
+                level = level + 1
+            otherwise provided character == ")":
+                level = level - 1
+
+                provided level == 0 also position < last:
+                    give condition
+
+            position = position + 1
+
+        give clear_edges(excerpt(condition, 1, last))
+
+    job join_rows(pieces: Series):
+        # the rows of a statement written over several lines, joined as the
+        # compiler joins them, with one space, except that no space is put just
+        # inside a bracket (after ( [ { or before ) ] })
+        text = ""
+
+        walk piece through pieces:
+            provided piece == "":
+                skip
+
+            provided (text == ""
+                    alternatively finishes_with(text, "(")
+                    alternatively finishes_with(text, "[")
+                    alternatively finishes_with(text, "{")
+                    alternatively begins_with(piece, ")")
+                    alternatively begins_with(piece, "]")
+                    alternatively begins_with(piece, "}")):
+                text = text + piece
+            otherwise:
+                text = text + " " + piece
+
+        give text
+
+    job condition_rows(indent: Whole, statement: Phrase, note: Phrase, width: Whole):
+        # the rows a condition statement becomes: on one row when it fits in
+        # `width`; otherwise the whole condition in brackets with one part to a
+        # row, each after the first beginning with the word that joins it (also,
+        # or alternatively when the condition has it), eight spaces in, and the
+        # closing bracket after the last part (on a row of its own for a claim
+        # whose label would not fit). [] for a statement that is not a
+        # condition, or has no word to break at
+        head = Format.condition_head(statement)
+
+        provided head == "":
+            give []
+
+        pad = fill_front("", indent, " ")
+        body = excerpt(statement, measure(head), measure(statement))
+        tail = ":"
+
+        provided head == "claim ":
+            at = -1
+
+            walk mark through Format.marks(statement):
+                provided mark[1] == "as":
+                    at = mark[0]
+
+            provided at < 0:
+                give []
+
+            tail = " " + excerpt(statement, at, measure(statement))
+            body = excerpt(statement, measure(head), at - 1)
+        otherwise:
+            provided lacking finishes_with(body, ":"):
+                give []
+
+            body = excerpt(body, 0, measure(body) - 1)
+
+        condition = Format.strip_parens(clear_edges(body))
+        suffix = ""
+
+        provided note != "":
+            suffix = "  " + note
+
+        whole = pad + head + condition + tail
+
+        provided measure(whole) <= width:
+            give [whole + suffix]
+
+        found = Format.marks(condition)
+        joiner = ""
+
+        walk mark through found:
+            provided mark[1] == "also" also joiner == "":
+                joiner = "also"
+
+            provided mark[1] == "alternatively":
+                joiner = "alternatively"
+
+        provided joiner == "":
+            # nothing to break at: a claim whose condition fits on its own row
+            # keeps its label on the next, after the closing bracket
+            opening = pad + head + "(" + condition
+
+            provided head == "claim " also measure(opening) <= width:
+                give [opening, pad + ")" + tail + suffix]
+
+            give []
+
+        pieces = []
+        start = 0
+
+        walk mark through found:
+            provided mark[1] == joiner:
+                add Format.right_trim(excerpt(condition, start, mark[0] - 1)) to pieces
+                start = mark[0] + measure(joiner) + 1
+
+        add excerpt(condition, start, measure(condition)) to pieces
+        rows = [pad + head + "(" + pieces[0]]
+
+        walk index through counting(1, measure(pieces)):
+            add pad + "        " + joiner + " " + pieces[index] to rows
+
+        closing = ")" + tail
+        last = measure(rows) - 1
+
+        provided head != "claim " alternatively measure(rows[last]) + measure(closing) <= width:
+            rows = excerpt(rows, 0, last) + [rows[last] + closing + suffix]
+        otherwise:
+            rows = rows + [pad + closing + suffix]
+
+        out = []
+
+        walk row through rows:
+            provided measure(row) > width:
+                walk piece through Format.reflow_code(row, 0, width):
+                    add piece to out
+            otherwise:
+                add row to out
+
+        give out
+
+    job gather(lines: Series, at: Whole, width: Whole):
+        # the rows a condition statement that starts at line `at` becomes, with
+        # the line it ends on:
+        # {"stop", "rows"}, or absent when the statement is not a condition, has
+        # a note in the middle of it, or is never closed. The statement is read
+        # from all the lines it is written over, so a condition that was broken
+        # somewhere else is set out again
+        line = lines[at]
+
+        provided Format.condition_head(clear_edges(line)) == "":
+            give absent
+
+        first = Parser.scan_line(line, 0)
+        pieces = [clear_edges(first.code)]
+        depth = first.depth
+        note = ""
+
+        provided first.code != line also first.depth > 0:
+            give absent
+
+        provided first.code != line:
+            note = Format.spaced_note(excerpt(line, measure(first.code), measure(line)))
+
+        stop = at
+
+        during depth > 0 also stop + 1 < measure(lines):
+            stop = stop + 1
+            next_line = lines[stop]
+
+            provided clear_edges(next_line) != "":
+                part = Parser.scan_line(next_line, depth)
+
+                provided part.code != next_line also part.depth > 0:
+                    give absent
+
+                provided part.code != next_line:
+                    note = Format.spaced_note(excerpt(next_line, measure(part.code),
+                            measure(next_line)))
+
+                add clear_edges(part.code) to pieces
+                depth = part.depth
+
+        provided depth > 0:
+            give absent
+
+        rows = Format.condition_rows(Format.indent_of(line), Format.join_rows(pieces), note, width)
+
+        provided measure(rows) == 0:
+            give absent
+
+        give {"stop": stop, "rows": rows}
+
+    job layout(source: Phrase, width: Whole):
+        # the rows of the file with every trailing space removed, the long
+        # comments wrapped or reflowed (a comment run to Format.comment_width(),
+        # a row of an Examples section only past `width`, as code), the notes
+        # beside code set two spaces off it, the conditions set out one part to
+        # a row when they are long, and the long lines of code broken at `width`
+        lines = []
+
+        walk raw through by_lines(source):
+            add Format.right_trim(raw) to lines
+
+        rows = []
+        depth = 0
+        section = ""
+        index = 0
+        comment_columns = Format.comment_width()
+
+        during index < measure(lines):
+            line = Format.spaced_comment(lines[index])
+            prefix = Format.comment_prefix(line)
+
+            provided prefix == "## " also finishes_with(line, ":"):
+                section = line
+
+            provided prefix != "":
+                provided line != lines[index]:
+                    lines = excerpt(lines, 0, index) + [line] + excerpt(lines, index + 1,
+                            measure(lines))
+
+                count = Format.comment_run(lines, index)
+
+                provided count > 0 also section != "## Examples:":
+                    walk row through Format.reflow_comment(lines, index, count, comment_columns):
+                        add row to rows
+
+                    index = index + count
+                    skip
+
+                walk row through Format.wrap_comment(line, width):
+                    add row to rows
+
+                index = index + 1
+                skip
+
+            section = ""
+            gathered = absent
+
+            provided depth == 0:
+                gathered = Format.gather(lines, index, width)
+
+            provided gathered != absent:
+                walk row through gathered.rows:
+                    add row to rows
+
+                index = gathered.stop + 1
+                skip
+
+            line = Format.noted_line(lines[index], depth)
+            pieces = [line]
+
+            provided measure(line) > width:
+                pieces = Format.reflow_code(line, depth, width)
+
+            walk piece through pieces:
+                add piece to rows
+
+            depth = greatest(0, Parser.scan_line(line, depth).depth)
+            index = index + 1
+
+        give rows
+
+    job first_word(row: Phrase):
+        # the first word of a row of code, after its indent, without the colon
+        # of a row that is one word (`otherwise:`)
+        body = clear_edges(row)
+        space = place_of(body, " ")
+
+        provided space >= 0:
+            give excerpt(body, 0, space)
+
+        provided finishes_with(body, ":"):
+            give excerpt(body, 0, measure(body) - 1)
+
+        give body
+
+    job continues(row: Phrase):
+        # whether a row goes on the statement above it: otherwise, otherwise
+        # provided, and on failure
+        word = Format.first_word(row)
+
+        give word == "otherwise" alternatively (word == "on" also begins_with(clear_edges(row),
+                "on failure"))
+
+    job unit(row: Phrase):
+        # whether a row begins a job, a test, a library, or a record: they are
+        # always set apart from each other. A name that is one of those words,
+        # as in `record = 1`, is not one
+        word = Format.first_word(row)
+
+        provided lacking (word among ["job", "test", "library", "record"]):
+            give no
+
+        rest = clear_edges(excerpt(clear_edges(row), measure(word), measure(clear_edges(row))))
+
+        give lacking (begins_with(rest, "=") alternatively begins_with(rest,
+                "+=") alternatively begins_with(rest,
+                "-=") alternatively begins_with(rest,
+                "*="))
+
+    job row_kinds(rows: Series):
+        # for each row: 0 a blank row, 1 a note, 2 the start of a statement, 3 a
+        # row that goes on the statement above it (inside its brackets)
+        kinds = []
+        depth = 0
+
+        walk row through rows:
+            body = clear_edges(row)
+
+            provided body == "":
+                add 0 to kinds
+            otherwise provided depth > 0:
+                add 3 to kinds
+            otherwise provided begins_with(body, "#"):
+                add 1 to kinds
+            otherwise:
+                add 2 to kinds
+
+            provided body != "":
+                depth = greatest(0, Parser.scan_line(row, depth).depth)
+
+        give kinds
+
+    job next_kind(kinds: Series, at: Whole):
+        # the kind of the first row after row `at` that is not blank, or -1 when
+        # there is none
+        position = at + 1
+
+        during position < measure(kinds):
+            provided kinds[position] != 0:
+                give kinds[position]
+
+            position = position + 1
+
+        give -1
+
+    job next_row(kinds: Series, at: Whole):
+        # the place of the first row after row `at` that is not blank, or -1
+        # when there is none
+        position = at + 1
+
+        during position < measure(kinds):
+            provided kinds[position] != 0:
+                give position
+
+            position = position + 1
+
+        give -1
+
+    job statement_end(kinds: Series, at: Whole):
+        # the last row of the statement that starts at row `at`: the rows after
+        # it that go on it
+        last = at
+        position = at + 1
+
+        during position < measure(kinds):
+            provided kinds[position] == 3:
+                last = position
+            otherwise provided (kinds[position] != 0
+                    alternatively Format.next_kind(kinds, position) != 3):
+                leave
+
+            position = position + 1
+
+        give last
+
+    job extent_end(rows: Series, kinds: Series, at: Whole):
+        # the last row of the statement at row `at` with everything under it:
+        # the rows after it that are indented further, up to the next statement
+        # at its indent or less. A note at its indent or less belongs to what
+        # comes next
+        indent = Format.indent_of(rows[at])
+        last = Format.statement_end(kinds, at)
+        position = last + 1
+
+        during position < measure(rows):
+            kind = kinds[position]
+
+            provided kind == 2 also Format.indent_of(rows[position]) <= indent:
+                leave
+
+            provided kind == 1 also Format.indent_of(rows[position]) <= indent:
+                leave
+
+            provided kind != 0:
+                last = position
+
+            position = position + 1
+
+        give last
+
+    job chain_end(rows: Series, kinds: Series, at: Whole):
+        # the last row of the statement at row `at` and of the rows that go on
+        # it: a provided that is followed by otherwise rows, or an attempt by on
+        # failure, is one block
+        indent = Format.indent_of(rows[at])
+        last = Format.extent_end(rows, kinds, at)
+
+        during yes:
+            following = Format.next_row(kinds, last)
+
+            provided following < 0 alternatively kinds[following] != 2:
+                leave
+
+            provided (Format.indent_of(rows[following]) != indent
+                    alternatively lacking Format.continues(rows[following])):
+                leave
+
+            last = Format.extent_end(rows, kinds, following)
+
+        give last
+
+    job rows_between(kinds: Series, first: Whole, last: Whole):
+        # how many rows from `first` to `last` are not blank
+        count = 0
+
+        walk position through counting(first, last + 1):
+            provided kinds[position] != 0:
+                count = count + 1
+
+        give count
+
+    job apart(rows: Series, kinds: Series, before: Whole, at: Whole):
+        # whether a blank row goes between the statement that begins at row
+        # `before` and the one that begins at row `at`, which are neighbours:
+        # when either is a job, a test, a library, or a record, or takes more
+        # than one row (a block with what is in it, or a statement written over
+        # several rows), or the second has a note right above it, which begins a
+        # new paragraph. Statements of one row each run together
+        provided Format.unit(rows[before]) alternatively Format.unit(rows[at]):
+            give yes
+
+        provided Format.attach(rows, kinds, at) < at:
+            give yes
+
+        provided Format.rows_between(kinds, before, Format.chain_end(rows, kinds, before)) > 1:
+            give yes
+
+        give Format.rows_between(kinds, at, Format.chain_end(rows, kinds, at)) > 1
+
+    job attach(rows: Series, kinds: Series, at: Whole):
+        # the first row of the statement at row `at` with the notes right above
+        # it at its indent: a blank row is put above these, so that a note stays
+        # with what it says something about
+        indent = Format.indent_of(rows[at])
+        first = at
+
+        during (first > 0
+                also kinds[first - 1] == 1
+                also Format.indent_of(rows[first - 1]) == indent):
+            first = first - 1
+
+        give first
+
+    job header_end(rows: Series, kinds: Series):
+        # the last row of the file's header, the notes the file begins with at
+        # the left edge up to the first row that is not one, or -1 when the file
+        # begins with anything else
+        last = -1
+        position = 0
+
+        during (position < measure(rows)
+                also kinds[position] == 1
+                also Format.indent_of(rows[position]) == 0):
+            last = position
+            position = position + 1
+
+        give last
+
+    job paragraph_break(rows: Series, kinds: Series, before: Whole, after: Whole):
+        # whether a blank row between row `before` and row `after` is the one
+        # kind a file keeps: it parts two paragraphs of notes at the same indent
+        provided before < 0 alternatively after < 0:
+            give no
+
+        provided kinds[before] != 1 alternatively kinds[after] != 1:
+            give no
+
+        give Format.indent_of(rows[before]) == Format.indent_of(rows[after])
+
+    job arrange(rows: Series):
+        # the rows with their blank rows set by rule alone, so that every file
+        # is spaced the same way: one blank row after the header, one between
+        # neighbouring statements when one of them is a job, a test, a library,
+        # a record, or more than one row, put above the notes that belong to the
+        # second, and one between two paragraphs of notes. Every other blank row
+        # is taken away, wherever the author put it
+        total = measure(rows)
+        kinds = Format.row_kinds(rows)
+        header = Format.header_end(rows, kinds)
+        flags = {}
+        heads = {}
+
+        provided header >= 0 also Format.next_row(kinds, header) >= 0:
+            call Runtime.record_assign(flags, to_phrase(Format.next_row(kinds, header)),
+                    yes) as headed
+
+        position = 0
+
+        during position < total:
+            provided kinds[position] == 2:
+                indent = Format.indent_of(rows[position])
+
+                walk key through field_names(heads):
+                    provided to_whole(key) > indent:
+                        heads = leaving_out(heads, key)
+
+                provided lacking Format.continues(rows[position]):
+                    mark = to_phrase(indent)
+
+                    provided (keeps_key(heads, mark)
+                            also Format.apart(rows, kinds, heads[mark], position)):
+                        first = greatest(Format.attach(rows, kinds, position), header + 1)
+                        call Runtime.record_assign(flags, to_phrase(first), yes) as flagged
+
+                    heads = card_set(heads, mark, position)
+
+            position = position + 1
+
+        out = []
+        previous = -1
+        position = 0
+
+        during position < total:
+            provided kinds[position] == 0:
+                provided (Format.paragraph_break(rows, kinds, previous,
+                        Format.next_row(kinds, position))
+                        also out[measure(out) - 1] != ""):
+                    add "" to out
+
+                position = position + 1
+                skip
+
+            provided (keeps_key(flags, to_phrase(position))
+                    also measure(out) > 0
+                    also out[measure(out) - 1] != ""):
+                add "" to out
+
+            add rows[position] to out
+            previous = position
+            position = position + 1
+
+        give out
+
+    job canonical(source: Phrase):
+        # the canonical text of `source`
+        rows = []
+
+        walk row through Format.arrange(Format.layout(source, Format.width())):
+            provided row == "" also measure(rows) > 0 also rows[measure(rows) - 1] == "":
+                skip
+
+            add row to rows
+
+        row_total = measure(rows)
+
+        during row_total > 0 also rows[row_total - 1] == "":
+            row_total = row_total - 1
+
+        provided row_total == 0:
+            give ""
+
+        give stitch(excerpt(rows, 0, row_total), "\n") + "\n"
+
+    job railed(source: Phrase):
+        # a source in the rail layout laid out, in the rail layout: {"error",
+        # "text", "plain"}. It is read as its plain layout, which the compiler
+        # reads it as (Layout.plain_of, the layout of every line kept), laid out
+        # as any plain source is, and written in rails again (Rails.written).
+        # The result is given only when the compiler reads the laid out plain
+        # text and the rails as the same rows, which is the proof `bcc layout`
+        # makes of a conversion; "plain" is the laid out plain text, which is
+        # what the long lines are counted in
+        provided lacking Layout.is_railed(source):
+            give {"error": "this source is not in the rail layout", "text": "", "plain": ""}
+
+        read = Layout.plain_of(source)
+
+        provided read.error != absent:
+            give {"error": read.error, "text": "", "plain": ""}
+
+        plain = Format.canonical(read.text)
+        written = Rails.written(plain)
+
+        provided written.error != absent:
+            give {"error": written.error, "text": "", "plain": ""}
+
+        proof = Rails.same_rows(plain, written.text)
+
+        provided proof.why != "":
+            give {"error": "the laid out text is not the same program in the rail layout (" + proof.why + ")",
+                    "text": "", "plain": ""}
+
+        give {"error": absent, "text": written.text, "plain": plain}
+
+    job long_lines(text: Phrase, width: Whole):
+        # the numbers (counted from 1) of the lines of `text` that are longer
+        # than `width` columns:
+        # the ones `bcc fmt` could not shorten
+        found = []
+        number = 0
+
+        walk line through by_lines(text):
+            number = number + 1
+
+            provided measure(line) > width:
+                add number to found
+
+        give found
+
+    job note_long(wanted: Phrase, why: Phrase):
+        # tells the author, after the verdict, how many lines `bcc fmt` left
+        # that are still over 100 columns, and where the first is
+        found = Format.long_lines(wanted, Format.width())
+
+        provided measure(found) > 0:
+            call Runtime.put_line("NOTE " + to_phrase(measure(found)) + " line(s) are longer than "
+                    + to_phrase(Format.width()) + " columns and fmt cannot shorten them (" + why
+                    + "); the first is line " + to_phrase(found[0])) as printed
+
+        give 0
+
+    job refuse(path: Phrase, source: Phrase):
+        # for a .bccdoc file that is not a document in the format of
+        # docs/README.bccdoc (text that is not rows of the format, or a document
+        # with a mistake): says what is wrong with the first rows and writes
+        # nothing
+        found = Bccdoc.problems(source)
+        shown = 0
+
+        walk problem through found:
+            provided shown < 5:
+                where = path + ":" + to_phrase(problem.line) + ": "
+                call Runtime.warn_line(where + problem.message) as told
+
+            shown = shown + 1
+
+        provided shown > 5:
+            call Runtime.warn_line("(and " + to_phrase(shown - 5) + " more)") as more
+
+        verdict = "NOT FORMATTED " + path + ": it is not a document in the format of "
+        call Runtime.warn_line(verdict + "docs/README.bccdoc") as refused
+        give 2
+
+    job run(path: Phrase, check_only: Truth):
+        found = Runtime.read_file(path)
+
+        provided found == -1:
+            call Runtime.warn_line("cannot read " + path)
+            give 2
+
+        source = Memory.text(found)
+        wanted = ""
+        counted = ""
+        why = "a long condition, Phrase, or claim"
+
+        provided finishes_with(path, ".bccdoc"):
+            provided measure(Bccdoc.problems(source)) > 0:
+                call Format.refuse(path, source) as code
+                give code
+
+            wanted = Bccdoc.canonical(source)
+            counted = wanted
+            why = "a long phrase in backticks"
+        otherwise provided Layout.is_railed(source):
+            # a file in the rail layout is laid out as its plain layout and
+            # written in rails again, and only when the compiler reads the two
+            # as the same program (Format.railed); the long lines are counted in
+            # the plain layout, where a level is four columns and not two
+            laid = Format.railed(source)
+
+            provided laid.error != absent:
+                call Runtime.warn_line("NOT FORMATTED " + path + ": " + laid.error)
+                give 2
+
+            wanted = laid.text
+            counted = laid.plain
+        otherwise:
+            wanted = Format.canonical(source)
+            counted = wanted
+
+        provided wanted == source:
+            call Runtime.put_line("UNCHANGED " + path)
+            call Format.note_long(counted, why) as noted
+            give 0
+
+        provided check_only:
+            call Runtime.put_line("NEEDS FORMATTING " + path)
+            give 1
+
+        # a record of the reserved folders is rewritten by no one but the tool
+        # that keeps it (Runtime.reserved_named), so `bcc fmt` never lays one
+        # out again
+        provided Runtime.reserved_named(path) != "":
+            call Runtime.warn_line("NOT FORMATTED " + path + ": " + Runtime.reserved_named(path))
+            give 2
+
+        provided Runtime.save_text(path, wanted) == 0:
+            call Runtime.warn_line("cannot write " + path)
+            give 2
+
+        call Runtime.put_line("FORMATTED " + path)
+        call Format.note_long(counted, why) as noted_after
+        give 0

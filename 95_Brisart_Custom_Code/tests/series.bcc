@@ -1,0 +1,101 @@
+## Purpose:
+##     Tests, written in BCC, for the helpers that make a new Series in another
+##     order or with an item placed in it (runtime/helpers.bcc), which arrange,
+##     insert, reverse, and shorten write: that in_order_down and in_order_by
+##     give the right order, are stable (items and records with equal values
+##     keep their order), leave an empty Series empty, and order 2,000 numbers
+##     in memory in proportion to n log n; and that series_insert places an item
+##     at the front, in the middle, at the end, before the last for -1, at the
+##     nearest end for a position beyond either, into an empty Series, and
+##     leaves the Series it was given as it was; and that back_to_front turns a
+##     Series end to end, keeps an empty or one-item Series, leaves the one
+##     given alone, and turned twice gives it back. The memory claim is why the
+##     ordering half exists: both helpers were insertion sorts that wrote every
+##     step with series_set, which copies the whole Series, so ordering n items
+##     took memory in proportion to n cubed, and compiled BCC never gives memory
+##     back. And that keep_first keeps the first items in order, leaves a Series
+##     no longer than the count whole, leaves it empty for a count of none or
+##     below, and leaves the Series given alone.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\series.bcc
+##     build\series-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file. Raw mode, to read how much of the heap is used (Memory.heap).
+##
+## Settings / parameters:
+##     None.
+##
+## Edge cases:
+##     The memory limit is 200 words a number for 2,000 numbers (3.2 MB):
+##     several times what a merge sort of 11 levels takes, building each level
+##     afresh, and a tiny part of the many gigabytes the old sort's copies came
+##     to.
+##
+## Known limitations:
+##     in_order (ascending) is the compiler's own list sort
+##     (Runtime.list_sorted), which sorts in place and is not tested for memory
+##     here.
+##
+## Examples:
+##     bcc.exe test tests\series.bcc build\series-tests.exe
+
+raw mode
+
+test "the orders arrange writes are stable and take memory in proportion to n log n":
+    claim in_order_down([3, 1, 2]) == [3, 2, 1] as down_is_from_the_greatest
+    people = [{"n": 2, "id": "a"}, {"n": 1, "id": "b"}, {"n": 2, "id": "c"}, {"n": 1, "id": "d"}]
+    ids = []
+
+    walk person through in_order_by(people, "n"):
+        add person.id to ids
+
+    claim ids == ["b", "d", "a", "c"] as records_with_equal_fields_keep_their_order
+    claim in_order_down([2, 5, 2, 9]) == [9, 5, 2, 2] as equal_numbers_are_both_kept
+    claim in_order_down([]) == [] also in_order_by([], "n") == [] as nothing_orders_to_nothing
+    many = []
+
+    walk number through counting(0, 2000):
+        add (number * 7919) % 2000 to many
+
+    before = Memory.read(Memory.heap() + 16)
+    ordered = in_order_down(many)
+    spent = Memory.read(Memory.heap() + 16) - before
+    claim ordered[0] == 1999 also ordered[1999] == 0 as two_thousand_numbers_are_put_in_order
+    claim spent < 2000 * 8 * 200 as and_it_takes_memory_in_proportion_to_n_log_n_and_not_its_cube
+
+test "series_insert, which insert writes, places an item so it is at the position given":
+    claim series_insert([1, 2, 3], 0, 9) == [9, 1, 2, 3] as at_the_front
+    claim series_insert([1, 2, 3], 1, 9) == [1, 9, 2, 3] as in_the_middle_the_rest_move_along
+    claim series_insert([1, 2, 3], 3, 9) == [1, 2, 3, 9] as one_past_the_last_is_the_end
+    claim series_insert([1, 2, 3], -1, 9) == [1, 2, 9, 3] as minus_one_is_before_the_last
+
+    claim (series_insert([1, 2, 3], 99, 9) == [1, 2, 3, 9]
+            also series_insert([1, 2, 3], -99, 9) == [9, 1, 2, 3]) as beyond_either_end_is_that_end
+
+    claim series_insert([], 0, "a") == ["a"] as into_nothing
+    kept = [1, 2]
+    grown = series_insert(kept, 1, 5)
+    claim kept == [1, 2] also grown == [1, 5, 2] as the_series_given_is_not_changed
+
+test "back_to_front, which reverse writes, turns a Series end to end and leaves the one given alone":
+    claim back_to_front([1, 2, 3]) == [3, 2, 1] as the_last_item_comes_first
+
+    claim (back_to_front([]) == []
+            also back_to_front(["a"]) == ["a"]) as nothing_and_one_item_stay_as_they_are
+
+    kept = [1, 2]
+    turned = back_to_front(kept)
+    claim kept == [1, 2] also turned == [2, 1] as the_series_given_is_not_changed
+    claim back_to_front(back_to_front([4, 5, 6])) == [4, 5, 6] as turning_twice_gives_it_back
+
+test "keep_first, which shorten writes, keeps the first items and never fails on a count":
+    claim keep_first([1, 2, 3, 4], 2) == [1, 2] as the_first_items_are_kept_in_order
+    claim keep_first([1, 2], 5) == [1, 2] as a_series_no_longer_than_the_count_is_left_whole
+
+    claim (keep_first([1, 2], 0) == []
+            also keep_first([1, 2], -3) == []) as a_count_of_none_or_below_leaves_it_empty
+
+    claim keep_first([], 3) == [] as nothing_stays_nothing
+    kept = [7, 8, 9]
+    cut = keep_first(kept, 1)
+    claim kept == [7, 8, 9] also cut == [7] as the_series_given_is_not_changed

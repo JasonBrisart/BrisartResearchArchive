@@ -1,0 +1,89 @@
+## Purpose:
+##     Tests, written in BCC, that the GUI example programs in examples/gui
+##     build with the compiler, run headless, finish with the result they
+##     should, and draw the pictures they should. Each example is compiled to an
+##     executable and run with BCC_GUI=headless and a script that saves the
+##     first frame; the picture's size is checked against what the program asked
+##     for and its SHA-256 against a recorded value.
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\gui_examples.bcc
+##     build\gui-examples-tests.exe`; `bcc verify` does that for every
+##     tests\*.bcc file and sets BCC_COMPILER. It is a raw-mode test so it can
+##     be the host (BCC_GUI, BCC_GUI_SCRIPT); each example is built through
+##     tests/support/fixture.bcc, which also decides the runtime folder
+##     (BCC_RUNTIME).
+##
+## Settings / parameters:
+##     EXAMPLES lists each example, the picture size its window asks for, and
+##     the recorded hash of its first frame. The hashes were recorded after
+##     looking at each picture (the form, the table, the tabs, the drop-down
+##     with its arrow); they are regression anchors:
+##     they say the picture has not changed, not that it is right. If the
+##     toolkit's look is changed on purpose, look at the pictures again and
+##     re-record the hashes.
+##
+## Edge cases:
+##     Where the compiler cannot be found (BCC_COMPILER unset) the test records
+##     one passing check, compiler_not_found.
+##
+## Known limitations:
+##     Checks the first frame only; interaction with the toolkit is covered by
+##     tests/gui_model.bcc, gui_input.bcc, and gui_paint.bcc.
+##
+## Examples:
+##     bcc.exe test tests\gui_examples.bcc build\gui-examples-tests.exe
+
+raw mode
+needs "support/fixture.bcc"
+
+library Cases:
+    job examples():
+        give [
+            {"name": "readable_gui", "width": 320, "height": 200,
+            "hash": "e90f3c3529b318ebbd6f4d5dd20ee829bda8863fd7c0ac83939d3d69a01f86b1"},
+            {"name": "gui_app", "width": 520, "height": 320,
+            "hash": "8626ad87f8eea399db33c40813b9a962b695b8b1ffcf2621d8111e0e17cec132"},
+            {"name": "gui_showcase", "width": 900, "height": 600,
+            "hash": "88e08b0d13ff495a886268a044faa25f6cbe77f2f571cd4c32f95fbbd1b7d6e8"}
+        ]
+
+test "the GUI examples build, run, and draw":
+    call Fixture.compiler() as compiler
+
+    provided compiler == "":
+        claim yes as compiler_not_found
+    otherwise:
+        call Runtime.set_env("BCC_GUI", "headless") as headless
+
+        walk example through Cases.examples():
+            name = example.name
+
+            call Runtime.save_text("build/" + name + ".bccv", to_value_text([{"type": "frame",
+                    "path": "build/" + name + ".bccpic"}])) as wrote
+
+            call Runtime.set_env("BCC_GUI_SCRIPT", "build/" + name + ".bccv") as script
+            call Fixture.build("examples/gui/" + name + ".bcc", "build/" + name + ".exe") as built
+            claim built == 0 as the_example_builds
+
+            call Runtime.run_command(Runtime.quote_argument("build/" + name + ".exe"), "",
+                    "build/" + name + ".run.out", "build/" + name + ".run.err") as ran
+
+            claim ran == 0 as the_example_runs
+            call Fixture.read("build/" + name + ".run.out") as output
+            claim finishes_with(output, "RESULT {card:4}\n") as and_ends_with_its_event
+            call Fixture.read("build/" + name + ".bccpic") as picture
+
+            claim begins_with(picture,
+                    "picture " + to_phrase(example.width) + " " + to_phrase(example.height) + "\n") as the_picture_has_the_size_the_window_asked_for
+
+            provided sha256(picture) != example.hash:
+                # the hash of the picture that was drawn, so a picture that
+                # changed on purpose can be looked at (build/NAME.bccpic) and
+                # its hash recorded above
+                call Runtime.warn_line("PICTURE " + name + " " + sha256(picture)) as told
+
+            claim sha256(picture) == example.hash as and_is_the_one_that_was_looked_at
+
+        call Runtime.set_env("BCC_GUI", "") as unset
+        call Runtime.set_env("BCC_GUI_SCRIPT", "") as unset_script

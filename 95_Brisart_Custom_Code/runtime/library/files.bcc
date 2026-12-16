@@ -1,0 +1,192 @@
+## Purpose:
+##     Asking about files without changing them, and leasing a folder, written
+##     in BCC: whether a path exists, whether it is a folder, what a folder
+##     holds, how large a file is, and an exclusive lease that lets several BCC
+##     programs take turns changing the same folder. They are the questions a
+##     program needs to ask before it saves, loads, or deletes, and the
+##     agreement it needs when it is not the only program writing there.
+##
+## Communication / relationships:
+##     Compiled into a program only when it calls a Files job. Uses the storage
+##     rules of runtime/storage.bcc (the same path checks as `retrieve` and
+##     `deposit`) and the raw-mode Windows.* intrinsics through
+##     Runtime.attributes, Runtime.folder_names, and Runtime.read_file; a lease
+##     is a file FOLDER/.bcc-lease opened with Windows.create_file (CreateFileA)
+##     with no sharing and FILE_FLAG_DELETE_ON_CLOSE, and the leases this
+##     program holds are kept in the runtime's global word 15
+##     (runtime/record.bcc). exists, is_folder, list, and size have the effect
+##     storage.read, derived from the primitives they call; lease and release
+##     (storage.write) and holds (storage.read) are declared in Effects.declared
+##     (compiler/effects.bcc), because they are built on Windows.* functions
+##     that carry no authority of their own. So each is called with `call`,
+##     never inside an expression. Part of the library, which
+##     compiler/checker.bcc treats as trusted code; user programs may not define
+##     a library named Files. Files is in the storage sector, so a program calls
+##     it only at ring 8 or inward (compiler/rings.bcc, Rings.sectors).
+##
+## Settings / parameters:
+##     Files.exists(path) -> Truth; Files.is_folder(path) -> Truth;
+##     Files.list(path) -> Series of Phrase, the names in a folder sorted by
+##     code point (an empty Series when the folder is empty); Files.size(path)
+##     -> Whole, the bytes of a file. Files.lease(folder, wait_ms) -> Phrase,
+##     the checked folder path, once this program holds the folder's lease; it
+##     waits up to wait_ms milliseconds (0: try once) while another program
+##     holds it, retrying every 50 ms.
+##     Files.release(folder) -> Truth, true when a lease was held and is now
+##     given up.
+##     Files.holds(folder) -> Truth. Paths follow the storage path rules
+##     (relative, no drive, no .., not under .bcc-), except that "." names the
+##     current folder, so Files.list(".") lists it and Files.lease(".", 1000)
+##     leases it.
+##
+## Edge cases:
+##     An invalid path is a runtime error, as for `retrieve`. Files.list of
+##     something that is not a folder and Files.size of something that is not a
+##     file are runtime errors naming the path. A path that does not exist is
+##     not an error for exists and is_folder (they answer false).
+##     Files.list never shows a .bcc-lease file. Leasing something that is not a
+##     folder is a runtime error. A lease still held by another program when
+##     wait_ms runs out is the named failure StorageLeaseBusy, which `attempt`
+##     can recover; leasing a folder this program already holds is
+##     StorageLeaseHeld (leases do not nest). Windows releases a lease when the
+##     program ends for any reason (a runtime error, `leave`, a crash, or being
+##     ended from outside), because it is an open handle, and deletes the
+##     .bcc-lease file then; a lease is never left behind by a program that is
+##     gone. Release of a folder not held answers false. A folder this program
+##     may not write to is a runtime error naming the Windows error, not
+##     StorageLeaseBusy.
+##
+## Known limitations:
+##     A lease is advisory: it coordinates programs that ask for it, and does
+##     not stop a program (or a person) that writes to the folder without
+##     asking. It covers one folder, not its subfolders separately, and a
+##     program waiting for it is not queued (whichever retry comes first after a
+##     release wins). While leased, the folder itself cannot be deleted or
+##     moved, because the open .bcc-lease file is inside it. Leases on a network
+##     share depend on the server honouring sharing modes.
+##
+## Examples:
+##     call Files.exists("orders/7.bccv") as present
+##     call Files.list("orders") as names
+##     call Files.lease("orders", 5000) as orders
+##     save order to "orders/7.bccv"
+##     call Files.release("orders") as released
+
+raw mode
+
+library Files:
+    job resolve(path: Phrase):
+        # the checked path; the questions here (not save or delete) may also
+        # name the current folder itself as "."
+        provided path == ".":
+            give "."
+
+        give Runtime.storage_path(path)
+
+    job exists(path: Phrase):
+        name = Files.resolve(path)
+        give Runtime.attributes(name) >= 0
+
+    job is_folder(path: Phrase):
+        give Runtime.is_folder(Files.resolve(path))
+
+    job list(path: Phrase):
+        name = Files.resolve(path)
+
+        provided lacking Runtime.is_folder(name):
+            call Runtime.stop_with("not a folder: " + name)
+
+        names = []
+
+        walk entry through Runtime.folder_names(name):
+            provided entry != ".bcc-lease":
+                add entry to names
+
+        give in_order(names)
+
+    job size(path: Phrase):
+        name = Files.resolve(path)
+
+        provided Runtime.attributes(name) < 0 alternatively Runtime.is_folder(name):
+            call Runtime.stop_with("not a file: " + name)
+
+        found = Runtime.read_file(name)
+
+        provided found == -1:
+            call Runtime.stop_with("cannot read " + name)
+
+        give Memory.read(found)
+
+    job leases():
+        # the folders this program holds a lease on, each with its Windows
+        # handle (0 once released), kept for the whole run
+        found = Runtime.global_get(15)
+
+        provided found == absent:
+            call Runtime.global_set(15, {}) as stored
+            found = Runtime.global_get(15)
+
+        give Files.record_of(found)
+
+    job record_of(value: Card):
+        give value
+
+    job holds(folder: Phrase):
+        name = Files.resolve(folder)
+        held = Files.leases()
+        give keeps_key(held, name) also held[name] != 0
+
+    job lease(folder: Phrase, wait_ms: Whole):
+        call Runtime.ledger_note("lease", "take " + folder)
+        name = Files.resolve(folder)
+
+        provided lacking Runtime.is_folder(name):
+            call Runtime.stop_with("not a folder: " + name)
+
+        held = Files.leases()
+
+        provided keeps_key(held, name) also held[name] != 0:
+            fail StorageLeaseHeld
+
+        lock = Runtime.c_text(name + "/.bcc-lease")
+        call Windows.tick_count() as started
+
+        # GENERIC_WRITE | DELETE, no sharing, OPEN_ALWAYS, FILE_ATTRIBUTE_HIDDEN
+        # | FILE_FLAG_DELETE_ON_CLOSE
+        handle = Windows.create_file(lock, 1073807360, 0, 0, 4, 67108866, 0)
+
+        during handle == -1:
+            reason = Windows.last_error()
+
+            # 32: another program has it open. 5 (access denied) is only a
+            # holder's file still being deleted when the file is there; without
+            # it, the folder cannot be written, and waiting would only turn that
+            # into a misleading busy failure
+            busy = reason == 32 alternatively (reason == 5 also Runtime.attributes(name + "/.bcc-lease") >= 0)
+
+            provided lacking busy:
+                call Runtime.stop_with("cannot lease " + name + ": Windows error " + to_phrase(reason))
+
+            call Windows.tick_count() as now
+
+            provided now - started >= wait_ms:
+                fail StorageLeaseBusy
+
+            call Windows.sleep(50) as slept
+            handle = Windows.create_file(lock, 1073807360, 0, 0, 4, 67108866, 0)
+
+        call Runtime.record_assign(held, name, handle) as kept
+        give name
+
+    job release(folder: Phrase):
+        call Runtime.ledger_note("lease", "release " + folder)
+        name = Files.resolve(folder)
+        held = Files.leases()
+
+        provided lacking keeps_key(held, name) alternatively held[name] == 0:
+            give no
+
+        handle = to_whole(held[name])
+        call Windows.close(handle) as closed
+        call Runtime.record_assign(held, name, 0) as dropped
+        give yes

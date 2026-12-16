@@ -1,0 +1,200 @@
+## Purpose:
+##     Byte-level encoding for the Windows ARM64 compiler: little-endian
+##     integers of a fixed width, range-checked signed 32-bit fields, ASCII
+##     names, the UTF-8 bytes of text literals, zero padding, and in-place
+##     appending of byte lists. Every byte BCC writes into an executable is
+##     produced here.
+##
+## Communication / relationships:
+##     Used by compiler/arm64.bcc (instruction words), compiler/pe.bcc (headers,
+##     import tables, strings, the final image), and compiler/codegen.bcc
+##     (Bytes.extend to assemble statements and jobs). Bytes are Wholes 0..255
+##     in a Series; compiler/driver.bcc writes that Series to disk unchanged.
+##     Bytes.code_of asks Strings.code and Strings.from_code
+##     (runtime/library/strings.bcc, gates of ring 3) for a character's code
+##     point and checks it, since the compiler cannot read the bytes of a Phrase
+##     itself; compiler/pipeline.bcc asks Bytes.is_text of every literal before
+##     it builds, and tests/structure.bcc of every literal of BCC's sources.
+##
+## Settings / parameters:
+##     le(value, count) encodes `count` bytes; negative values are two's
+##     complement. ascii(name) -> the bytes of a name the executable format
+##     needs in ASCII (a library, an imported function, a section).
+##     utf8(value) -> the bytes of a text literal, which is how the runtime
+##     holds text; is_text(value) -> whether utf8 can write it; code_of(one
+##     character) -> its code point, or -1 when it is not one a literal may
+##     hold; utf8_of(code) -> the one to four bytes of a code point;
+##     shown(value) -> the value with every character a literal may not hold
+##     written as ?, for a message.
+##
+## Edge cases:
+##     Negative values are encoded from -(value + 1) with each byte inverted, so
+##     no intermediate exceeds the 64-bit range: the compiled compiler encodes
+##     -9223372036854775808 without overflowing. ascii() accepts printable
+##     ASCII, newline, carriage return, and tab only and fails with NonAsciiText
+##     otherwise. A text literal may hold any character of Unicode except a
+##     control character: C0 (below 32) other than tab, line feed, and carriage
+##     return, DEL (127), and C1 (128 to 159) are refused, so a literal can
+##     never carry an escape sequence to a terminal, and so are surrogates and
+##     bytes that are not UTF-8 (a character is checked by writing its code
+##     point back and comparing the bytes, and the characters must be the whole
+##     literal, since bytes before the first character belong to none); utf8()
+##     fails with BadTextLiteral on any of them, and is_text() lets callers
+##     refuse first, with shown() for the message.
+##
+## Known limitations:
+##     BCC has no bitwise operators or byte type yet, so encoding uses % and
+##     exact division; it is linear in `count`.
+##
+## Examples:
+##     Bytes.le(258, 2)  -> [2, 1]
+##     Bytes.le(-1, 4)   -> [255, 255, 255, 255]
+##     Bytes.utf8("caf" + Strings.from_code(233))  -> [99, 97, 102, 195, 169]
+##     Bytes.is_text("a" + Strings.from_code(27) + "[2J")  -> no (an escape)
+
+library Bytes:
+    job le(value: Whole, byte_count: Whole):
+        out = []
+
+        provided value < 0:
+            rest = 0 - (value + 1)
+
+            walk position through counting(0, byte_count):
+                low = rest % 256
+                add 255 - low to out
+                rest = quotient(rest - low, 256)
+
+            give out
+
+        rest = value
+
+        walk position through counting(0, byte_count):
+            low = rest % 256
+            add low to out
+            rest = quotient(rest - low, 256)
+
+        give out
+
+    job ascii(value: Phrase):
+        table = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+        out = []
+
+        walk character through value:
+            provided character == "\n":
+                add 10 to out
+            otherwise provided character == "\t":
+                add 9 to out
+            otherwise provided character == "\r":
+                add 13 to out
+            otherwise:
+                code = place_of(table, character)
+                require code >= 0 otherwise NonAsciiText
+                add code + 32 to out
+
+        give out
+
+    job code_of(character: Phrase):
+        # the code point of one character of a text literal, or -1 when it is
+        # not one a literal may hold: a control character other than tab (9),
+        # line feed (10), and carriage return (13), that is C0, DEL, and C1; a
+        # surrogate or a number beyond Unicode; or bytes that are not UTF-8,
+        # which is found by writing the code point back and comparing the bytes
+        code = Strings.code(character)
+
+        provided code < 0 alternatively code > 1114111:
+            give -1
+
+        provided code >= 55296 also code <= 57343:
+            give -1
+
+        provided code < 32 also code != 9 also code != 10 also code != 13:
+            give -1
+
+        provided code >= 127 also code <= 159:
+            give -1
+
+        provided Strings.from_code(code) != character:
+            give -1
+
+        give code
+
+    job is_text(value: Phrase):
+        # whether utf8() can write every character of a literal, and the
+        # characters are the whole of it: walking a Phrase skips bytes that come
+        # before its first character, so a literal that begins with them is
+        # refused rather than shortened
+        pieces = []
+
+        walk character through value:
+            provided Bytes.code_of(character) < 0:
+                give no
+
+            add character to pieces
+
+        give stitch(pieces, "") == value
+
+    job utf8_of(code: Whole):
+        # the UTF-8 bytes of one code point: one byte below 128, two below 2048,
+        # three below 65536, and four for the rest of Unicode
+        provided code < 128:
+            give [code]
+
+        provided code < 2048:
+            give [192 + quotient(code, 64), 128 + code % 64]
+
+        provided code < 65536:
+            give [224 + quotient(code, 4096), 128 + quotient(code, 64) % 64, 128 + code % 64]
+
+        give [240 + quotient(code, 262144), 128 + quotient(code, 4096) % 64,
+                128 + quotient(code, 64) % 64, 128 + code % 64]
+
+    job utf8(value: Phrase):
+        # the bytes of a text literal as UTF-8, which are the bytes the source
+        # holds: every character is checked (Bytes.is_text) and written from its
+        # code point, so plain ASCII gives the bytes ascii() gives
+        require Bytes.is_text(value) otherwise BadTextLiteral
+        out = []
+
+        walk character through value:
+            call Bytes.extend(out, Bytes.utf8_of(Bytes.code_of(character)))
+
+        give out
+
+    job shown(value: Phrase):
+        # a literal for a message: every character a literal may not hold is
+        # written as ?, so a message about a control character does not send
+        # that character to the console
+        out = []
+
+        walk character through value:
+            provided Bytes.code_of(character) < 0:
+                add "?" to out
+            otherwise:
+                add character to out
+
+        give stitch(out, "")
+
+    job extend(out: Series<Whole>, piece: Series):
+        # adds the bytes of `piece` to `out` in place and returns the new
+        # length; appending this way keeps building a large image linear in its
+        # size, where `out = out + piece` copies `out` every time
+        walk byte through piece:
+            add byte to out
+
+        give measure(out)
+
+    job zeros(byte_count: Whole):
+        out = []
+
+        walk position through counting(0, byte_count):
+            add 0 to out
+
+        give out
+
+    job align(value: Whole, boundary: Whole):
+        remainder = value % boundary
+
+        provided remainder == 0:
+            give value
+
+        give value + boundary - remainder
