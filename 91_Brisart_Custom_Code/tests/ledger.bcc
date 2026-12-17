@@ -1,0 +1,757 @@
+## Purpose:
+##     Tests, written in BCC, for the ledger BCC keeps of everything it does:
+##     the three jobs that make a line (Runtime.ledger_genesis,
+##     Runtime.ledger_body, Runtime.ledger_link of runtime/ledger.bcc) against
+##     hashes made by another program, the reading of a line and of a file
+##     (Ledger.split, Ledger.check, Ledger.seen_of, Ledger.time_text of
+##     tools/ledger.bcc), that a line changed, taken out, put in the wrong file,
+##     renumbered, or cut short is found where it happens, and that a real
+##     program started with BCC_LEDGER set leaves a ledger of its own that
+##     verifies, and no longer verifies when one of its lines is altered.
+##     It also holds the summary `bcc ledger summary` makes of a ledger
+##     (Ledger.tally, Ledger.summary_rows): each program, file, and folder
+##     listed once, a list that stops at its most and counts the rest, and the
+##     internet said to be none unless a line of a network is there, and the
+##     processes it counts, the people who ran them, the time they span, and how
+##     they ended. It holds that a line that cannot be written waits for a lock
+##     of a moment and not for a folder that is gone and says why when it ends
+##     (Runtime.ledger_transient, ledger_wait, ledger_cause, ledger_failure),
+##     that the open line says who ran the process, where, and which process
+##     started it, that the processes are shown under the ones that started
+##     them, and that a line is found by the word it is about.
+##     It also holds what `bcc ledger summary` says of the executables built,
+##     the most one process asked of the allocator, and what was refused or
+##     sealed; the alerts of `bcc ledger alerts` (Ledger.alert_rows), each with
+##     its level and its first example; the anchor (Ledger.anchor_text,
+##     Ledger.anchor_record, Ledger.anchor_problems), which finds a file whose
+##     end was cut off or whose last line changed; and how `bcc built` finds an
+##     executable by its SHA-256 (Ledger.built_matches).
+##
+## Communication / relationships:
+##     Built into a test executable by `bcc test tests\ledger.bcc
+##     build\ledger-tests.exe`; `bcc verify` does that for every tests\*.bcc
+##     file and runs the result from the BCC folder. It runs in ring 0, so it
+##     may call any job. Two tests build a fixture with the running compiler
+##     (support/fixture.bcc), set BCC_LEDGER for the one run of that program,
+##     and put it back: tests/fixtures/ledger_touch.bcc, whose ledger must
+##     verify, and tests/fixtures/ledger_gone.bcc, which removes its own ledger
+##     file while it runs and must be stopped at its next line with no file made
+##     again.
+##
+## Settings / parameters:
+##     None. The lines of the first tests are literals worked out with SHA-256
+##     by a program that is not BCC (Python's hashlib, over the text of the
+##     previous hash, a line break, and the body), not computed here.
+##
+## Edge cases:
+##     The test process may itself be watched (BCC_LEDGER is inherited from `bcc
+##     verify`), so the run of each fixture is given a folder of its own,
+##     build/ledger-run or build/ledger-gone-run, which is emptied first, and
+##     the variable is restored afterwards to what it was. A line that is
+##     changed is changed in the text of the file the test read back, never in
+##     the file.
+##
+## Known limitations:
+##     Checks that a program records what it does, with one file and one read
+##     and one write of it; it does not check that every primitive records, and
+##     it cannot check that the ledger of a process that was ended is whole,
+##     because a process that is ended leaves no line to say so.
+##
+## Examples:
+##     bcc.exe test tests\ledger.bcc build\ledger-tests.exe
+
+raw mode
+needs "../tools/ledger.bcc"
+needs "support/fixture.bcc"
+
+library LedgerTests:
+    job digest(letter: Phrase):
+        # a SHA-256 made of one letter, for the lines the trials write
+        give fill_front("", 64, letter)
+
+    job name():
+        give "L133123456789012345-00000042.led"
+
+    job line_one():
+        give "000001 133123456789012345 open exe=bcc.exe in=c:/bcc seen=0 cmd=bcc.exe ledger"
+
+    job line_two():
+        give "000002 133123456789012346 read runtime/process.bcc"
+
+    job line_three():
+        give "000003 133123456789012347 warden accepted tools/studio.bcc program modules=40 files=95"
+
+    job hash_one():
+        give "8139e86cb148ab63164bb3a9a714c5a83e5d5d88892eb9bd40547e5d50bf63de"
+
+    job hash_two():
+        give "55b5f8b5838d8fc0db88c7dbd51255f79cc331dbbee3fba1dad5aa8add1cd829"
+
+    job hash_three():
+        give "991c71583328758e2328d9f2ee56f8722577ac727711d02db909579c17a5bc92"
+
+    job whole():
+        # the three lines of a file, as the ledger writes them
+        give (LedgerTests.line_one() + " " + LedgerTests.hash_one() + "\n" + LedgerTests.line_two() + " "
+                + LedgerTests.hash_two() + "\n" + LedgerTests.line_three() + " " + LedgerTests.hash_three()
+                + "\n")
+
+test "a summary says what was run, made, and removed, each once, and whether a network was used":
+    rows = [{"kind": "start", "subject": "build/studio.exe"},
+            {"kind": "run", "subject": "build/a.exe --check"},
+            {"kind": "run", "subject": "build/a.exe --check"},
+            {"kind": "write", "subject": "build/a.txt 12"},
+            {"kind": "write", "subject": "build/a.txt 40"},
+            {"kind": "write", "subject": "notes/with space.txt 9"},
+            {"kind": "replace", "subject": "build/t.tmp build/final.txt"},
+            {"kind": "folder", "subject": "build/out"},
+            {"kind": "delete", "subject": "build/old.txt"},
+            {"kind": "warden",
+            "subject": "accepted tools/a.bcc program modules=3 files=9 rings=x asks=none reaches=none"},
+            {"kind": "warden",
+            "subject": "accepted lab/run.bcc program modules=1 files=8 rings=x asks=undeclared reaches=storage.read"},
+            {"kind": "warden",
+            "subject": "accepted lab/calc.bcc program modules=1 files=8 rings=x asks=undeclared reaches=none"},
+            {"kind": "warden", "subject": "refused lab/bad.bcc program: ring violation"}]
+
+    found = Ledger.tally(rows, 40)
+
+    claim (found.lines == 40
+            also found.runs == ["build/studio.exe", "build/a.exe --check"]
+            also found.added == ["build/a.txt", "notes/with space.txt", "build/final.txt"]
+            also found.folders == ["build/out"]
+            also found.removed == ["build/old.txt"]
+    ) as each_thing_is_listed_once_a_file_written_by_its_path_and_a_replaced_file_by_where_it_went
+
+    claim (found.accepted == 3
+            also found.refused == 1
+            also found.undeclared == ["lab/run.bcc"]
+            also found.network == 0
+    ) as the_warden_is_counted_and_only_a_program_that_reached_something_unsaid_is_undeclared
+
+    shown = Ledger.summary_rows(found)
+
+    claim (shown[0] == "LEDGER SUMMARY 40 line(s)"
+            also shown[1] == "RUNS 2 program(s) started"
+            also shown[2] == "  build/studio.exe"
+            also "FILES 3 file(s) made or changed" among shown
+            also "FOLDERS 1 folder(s) made" among shown
+            also "REMOVED 1 file(s) or folder(s) deleted" among shown
+            also "WARDEN 3 program(s) accepted, 1 refused" among shown
+    ) as the_summary_says_how_many_and_then_which
+
+    claim ("INTERNET none: BCC has no network, and the ledger holds no line of one" among shown
+    ) as and_says_that_no_network_was_used
+
+    net = Ledger.tally([{"kind": "network_connect", "subject": "example.org"}], 1)
+
+    claim ("INTERNET 1 line(s) of a network" among Ledger.summary_rows(net)
+            also Ledger.relevant("network_connect")
+    ) as a_line_of_a_network_would_be_counted_and_said
+
+    claim (Ledger.relevant("write")
+            also Ledger.relevant("warden")
+            also lacking Ledger.relevant("read")
+            also lacking Ledger.relevant("stat")
+    ) as only_the_kinds_that_make_run_or_remove_something_are_read
+
+test "a summary lists at most so many of a kind and counts the rest":
+    many = []
+    index = 0
+
+    during index < Ledger.most_listed() + 5:
+        add {"kind": "folder", "subject": "build/f" + to_phrase(index)} to many
+        index = index + 1
+
+    found = Ledger.tally(many, measure(many))
+
+    claim (measure(found.folders) == Ledger.most_listed()
+            also found.more_folders == 5) as the_list_stops_at_the_most_and_the_rest_is_counted
+
+    claim ("  and 5 more" among Ledger.summary_rows(found)
+            also "FOLDERS " + to_phrase(Ledger.most_listed() + 5) + " folder(s) made" among Ledger.summary_rows(found)
+    ) as and_the_summary_says_how_many_there_were_in_all
+
+test "the hash a file starts from, the text of a line, and the hash of a line are what SHA-256 of the same text gives elsewhere":
+    claim Runtime.ledger_genesis(LedgerTests.name()) == "cb24f67c4e452c409e215566ed76d130486005825e16ecc0c07c3f44c71b9d13" as the_genesis_holds_the_name_of_the_file
+
+    claim (Runtime.ledger_body(1, 133123456789012345, "open",
+            "exe=bcc.exe in=c:/bcc seen=0 cmd=bcc.exe ledger")
+            == LedgerTests.line_one()) as the_text_of_a_line_is_number_stamp_kind_and_subject
+
+    claim (Runtime.ledger_link(Runtime.ledger_genesis(LedgerTests.name()), LedgerTests.line_one())
+            == LedgerTests.hash_one()) as the_first_hash_follows_from_the_genesis
+
+    claim (Runtime.ledger_link(LedgerTests.hash_one(),
+            LedgerTests.line_two()) == LedgerTests.hash_two()
+            also Runtime.ledger_link(LedgerTests.hash_two(),
+                    LedgerTests.line_three()) == LedgerTests.hash_three()
+    ) as each_hash_follows_from_the_one_before_and_the_text
+
+    claim (Runtime.ledger_body(7, 133123456789012345, "read", "a\nb\tc")
+            == "000007 133123456789012345 read a?b?c") as a_control_character_cannot_start_a_second_line
+
+    claim (Runtime.ledger_body(2, 5, "read", "x") == "000002 000000000000000005 read x"
+    ) as the_number_and_the_stamp_are_fixed_width
+
+    claim (Runtime.ledger_digits("0123456789")
+            also lacking Runtime.ledger_digits("")
+            also lacking Runtime.ledger_digits("12a")
+            also lacking Runtime.ledger_digits("-1")) as digits_are_the_digits_and_only_them
+
+test "a line of the ledger is cut into its parts, and a text that is not one is told so":
+    parts = Ledger.split(LedgerTests.line_one() + " " + LedgerTests.hash_one())
+
+    claim (parts.ok
+            also parts.number == 1
+            also parts.stamp == "133123456789012345"
+            also parts.kind == "open"
+            also parts.subject == "exe=bcc.exe in=c:/bcc seen=0 cmd=bcc.exe ledger"
+            also parts.hash == LedgerTests.hash_one()
+            also parts.body == LedgerTests.line_one()
+    ) as a_line_is_cut_into_number_stamp_kind_subject_and_hash
+
+    claim (lacking Ledger.split("").ok
+            also lacking Ledger.split("not a line").ok
+            also lacking Ledger.split(LedgerTests.line_one()).ok
+            also lacking Ledger.split(LedgerTests.line_one() + "x" + LedgerTests.hash_one()).ok
+    ) as a_text_that_is_not_a_line_is_not_one
+
+    claim Ledger.seen_of(Ledger.split(LedgerTests.line_one() + " " + LedgerTests.hash_one()).subject) == 0 as the_open_line_says_how_many_files_were_older
+    claim Ledger.seen_of("exe=x in=y cmd=z") == 0 - 1 as and_a_line_that_says_nothing_says_minus_one
+    claim Ledger.time_text("134415504000000000") == "2026-12-12T12:00:00Z" as a_stamp_is_a_time
+    claim Ledger.time_text("12a") == "?" as and_a_text_that_is_not_a_stamp_is_a_question_mark
+
+test "a file that was written whole verifies, and the same file changed in any way does not":
+    whole = Ledger.check(LedgerTests.name(), LedgerTests.whole())
+
+    claim (whole.problems == []
+            also whole.entries == 3
+            also whole.seen == 0
+            also whole.first == "133123456789012345"
+            also whole.last == "133123456789012347") as three_lines_that_follow_one_another_verify
+
+    altered = Ledger.check(LedgerTests.name(),
+            substitute(LedgerTests.whole(), "runtime/process.bcc", "runtime/storage.bcc"))
+
+    claim (measure(altered.problems) == 1
+            also holds(altered.problems[0], "line 2 does not follow the line before it")
+    ) as a_changed_line_is_found_at_that_line
+
+    without = LedgerTests.line_one() + " " + LedgerTests.hash_one() + "\n" + LedgerTests.line_three() + " " + LedgerTests.hash_three() + "\n"
+    taken = Ledger.check(LedgerTests.name(), without)
+
+    claim (measure(taken.problems) == 1
+            also holds(taken.problems[0], "line 2 does not follow the line before it")
+    ) as a_line_taken_out_breaks_the_line_after_it
+
+    claim (holds(taken.problems[0], "(it says it is number 3, of kind warden;")
+            also holds(taken.problems[0], "the line before it was number 1, of kind open)")
+    ) as and_the_break_says_what_the_line_and_the_one_before_it_say_they_are
+
+    renamed = Ledger.check("L133123456789012345-00000043.led", LedgerTests.whole())
+
+    claim (measure(renamed.problems) == 1
+            also holds(renamed.problems[0], "line 1 does not follow")
+    ) as a_file_under_another_name_does_not_verify
+
+    cut = Ledger.check(LedgerTests.name(),
+            excerpt(LedgerTests.whole(), 0, measure(LedgerTests.whole()) - 1))
+
+    claim (cut.entries == 3
+            also measure(cut.problems) == 1
+            also holds(cut.problems[0], "does not end with a line break")
+    ) as a_last_line_that_was_cut_short_is_said_to_be
+
+    claim (Ledger.check(LedgerTests.name(), "").problems == []
+    ) as a_file_with_nothing_in_it_is_not_a_problem
+
+    first = Ledger.check(LedgerTests.name(),
+            "000001 133123456789012345 read runtime/process.bcc 8be2aa3050a406acd680fe64f82e166858826e2224595afab8bded3f3dc29d64\n")
+
+    claim (measure(first.problems) == 1
+            also holds(first.problems[0], "does not begin with an open line")
+    ) as a_file_that_does_not_begin_with_open_is_said_to
+
+    numbered = Ledger.check(LedgerTests.name(),
+            "000001 133123456789012345 open exe=bcc.exe in=c:/bcc seen=2 cmd=bcc.exe ledger 977eb4ec9d5ae88b80ee282ca5312d708aff12537c58f69969ff983fbc6d5270\n000005 133123456789012346 read runtime/process.bcc f566d6c1142d32208679d219952da52de9ed35f770f582f32b7b84225fdd2b9b\n")
+
+    claim (numbered.seen == 2
+            also measure(numbered.problems) == 1
+            also holds(numbered.problems[0], "is numbered 5 and the line before it was 1")
+    ) as a_line_out_of_number_is_found_even_when_its_hash_is_right
+
+    claim (measure(Ledger.check(LedgerTests.name(), "not a line\n").problems) == 1
+    ) as and_a_line_that_is_not_one_is_found
+
+test "a program started with BCC_LEDGER set leaves a ledger of its own that verifies, and that no longer does when a line is altered":
+    folder = "build/ledger-run"
+    call Runtime.remove_tree(folder) as cleaned
+    call Fixture.build("tests/fixtures/ledger_touch.bcc", "build/ledger_touch.exe") as built
+    claim built == 0 as the_fixture_builds
+    before = Runtime.ledger_folder()
+    call Runtime.set_env("BCC_LEDGER", folder) as pointed
+
+    code = Runtime.run_command(Runtime.quote_argument("build/ledger_touch.exe"), "",
+            "build/ledger_touch.out", "build/ledger_touch.err")
+
+    call Runtime.set_env("BCC_LEDGER", before) as restored
+    claim code == 0 as the_program_ran
+    call Fixture.read("build/ledger_touch.out") as touched
+    claim holds(touched, "kept") as and_read_back_what_it_wrote
+    call Ledger.files(folder) as names
+    claim measure(names) == 1 as it_made_one_file_of_its_own
+    call Fixture.read(folder + "/" + names[0]) as content
+    checked = Ledger.check(names[0], content)
+
+    claim (checked.problems == []
+            also checked.entries >= 3
+            also checked.seen == 0
+    ) as the_file_verifies_and_has_the_open_line_and_the_acts_of_the_program
+
+    claim (holds(content, " open exe=")
+            also holds(content, " stmt WRITE ")
+            also holds(content, " stmt READ ")
+            also holds(content, "ledger-touch/a.txt")
+    ) as it_says_which_program_ran_and_which_file_it_wrote_and_read
+
+    claim (holds(content, " parent=")
+            also holds(content, " user=")
+            also holds(content, " machine=")
+            also holds(content, " cmd=")
+    ) as and_the_open_line_says_who_ran_it_where_and_which_process_started_it
+
+    opened = Ledger.process_of(names[0], Ledger.split(by_lines(content)[0]))
+
+    claim (opened.name == names[0]
+            also opened.command != ""
+            also opened.who != "unknown") as and_it_is_read_back_as_a_process
+
+    forged = Ledger.check(names[0], substitute(content, " stmt WRITE ", " stmt READ "))
+    claim measure(forged.problems) == 1 as and_a_line_altered_after_the_fact_is_found
+
+test "a ledger file removed while its process runs stops the process and is not made again":
+    folder = "build/ledger-gone-run"
+    call Runtime.remove_tree(folder) as cleaned
+    call Runtime.remove_tree("build/ledger-gone") as cleaned_files
+    call Fixture.build("tests/fixtures/ledger_gone.bcc", "build/ledger_gone.exe") as built
+    claim built == 0 as the_fixture_builds
+    before = Runtime.ledger_folder()
+    call Runtime.set_env("BCC_LEDGER", folder) as pointed
+
+    code = Runtime.run_command(Runtime.quote_argument("build/ledger_gone.exe"), "",
+            "build/ledger_gone.out", "build/ledger_gone.err")
+
+    call Runtime.set_env("BCC_LEDGER", before) as restored
+    call Fixture.read("build/ledger_gone.err") as said
+    call Runtime.attributes("build/ledger-gone/first.txt") as first_there
+    call Runtime.attributes("build/ledger-gone/second.txt") as second_there
+    call Ledger.files(folder) as names
+    claim first_there >= 0 as it_wrote_the_first_file_while_its_ledger_was_there
+    claim code == 5 as the_process_stopped_at_its_next_line
+    claim second_there < 0 as and_did_not_do_what_it_could_not_record
+
+    claim (holds(said, "the ledger cannot be written")
+            also holds(said, "Windows error 2")
+            also holds(said, "removed it while BCC was writing it")
+    ) as and_said_that_the_file_was_removed
+
+    claim names == [] as and_no_file_was_made_again_to_begin_a_second_chain
+
+test "a line that cannot be written waits for a lock of a moment and not for what is gone, and says why when it ends":
+    claim (Runtime.ledger_transient(5)
+            also Runtime.ledger_transient(21)
+            also Runtime.ledger_transient(32)
+            also Runtime.ledger_transient(33)
+            also Runtime.ledger_transient(1224)
+    ) as a_file_another_program_holds_for_a_moment_is_waited_for
+
+    claim (lacking Runtime.ledger_transient(0)
+            also lacking Runtime.ledger_transient(2)
+            also lacking Runtime.ledger_transient(3)
+            also lacking Runtime.ledger_transient(112)
+            also lacking Runtime.ledger_transient(206)
+    ) as and_a_folder_that_is_not_there_a_full_disk_and_a_bad_name_are_not
+
+    claim (Runtime.ledger_wait(0) == 10
+            also Runtime.ledger_wait(1) == 20
+            also Runtime.ledger_wait(2) == 40
+            also Runtime.ledger_wait(3) == 80
+            also Runtime.ledger_wait(4) == 160
+            also Runtime.ledger_wait(5) == 250
+            also Runtime.ledger_wait(29) == 250
+    ) as the_wait_doubles_from_ten_milliseconds_and_stops_growing_at_250
+
+    waited = 0
+
+    walk attempt through counting(0, Runtime.ledger_attempts()):
+        waited = waited + Runtime.ledger_wait(attempt)
+
+    claim (Runtime.ledger_attempts() == 30
+            also waited == 6560) as and_all_the_tries_together_wait_for_about_six_and_a_half_seconds
+
+    claim (holds(Runtime.ledger_cause(3), "removed or renamed while BCC was running")
+            also holds(Runtime.ledger_cause(2), "removed it while BCC was writing it")
+            also holds(Runtime.ledger_cause(32), "a sync client or a virus scanner")
+            also holds(Runtime.ledger_cause(5), "Controlled folder access")
+            also holds(Runtime.ledger_cause(112), "the disk is full")
+            also holds(Runtime.ledger_cause(206), "too long")
+            also Runtime.ledger_cause(9999) == "Windows gave no reason that BCC knows"
+    ) as each_error_is_said_in_words_and_one_that_is_not_known_says_so
+
+    failure = Runtime.ledger_failure("written", "build/never-there-ledger/L1.led", 32, 30)
+
+    claim (begins_with(failure,
+            "the ledger cannot be written: build/never-there-ledger/L1.led: another program has the file open")
+            also holds(failure,
+                    "(Windows error 32, tried 30 time(s); the file is not there, the folder is not there)")
+            also holds(failure, "BCC does not run what it cannot record")
+    ) as the_last_words_of_a_process_that_cannot_record_say_where_why_how_often_and_what_was_there
+
+    started = Runtime.ledger_failure("started", "build/never-there-ledger/L1.led", 3, 1)
+
+    claim (begins_with(started, "the ledger cannot be started: ")
+            also holds(started, "removed or renamed while BCC was running")
+            also holds(started, "tried 1 time(s)")) as and_one_that_cannot_begin_says_so_too
+
+test "the first line of a file says which program, where, how many older files, which process started it, who ran it, and the command":
+    claim (Runtime.ledger_field("") == "none"
+            also Runtime.ledger_field("Ada Lovelace") == "Ada_Lovelace"
+            also Runtime.ledger_field("LAB-PC") == "LAB-PC"
+    ) as a_value_has_no_space_in_it_and_none_when_there_is_nothing
+
+    subject = Runtime.ledger_open_text("c:/bcc/bcc.exe", "c:/bcc", 2,
+            "L133123456789012345-00000001.led",
+            "Jason", "LAB PC", "bcc.exe verify")
+
+    claim subject == "exe=c:/bcc/bcc.exe in=c:/bcc seen=2 parent=L133123456789012345-00000001.led user=Jason machine=LAB_PC cmd=bcc.exe verify" as the_fields_come_in_a_fixed_order_and_the_command_is_last
+
+    claim (Runtime.ledger_open_text("a.exe", "c:/b", 0, "", "", "",
+            "a.exe") == "exe=a.exe in=c:/b seen=0 parent=none user=none machine=none cmd=a.exe"
+    ) as and_a_process_that_nobody_started_names_no_parent
+
+    claim (Ledger.seen_of(subject) == 2
+            also Ledger.field_of(subject, "seen") == "2"
+            also Ledger.field_of(subject, "parent") == "L133123456789012345-00000001.led"
+            also Ledger.field_of(subject, "user") == "Jason"
+            also Ledger.field_of(subject, "machine") == "LAB_PC"
+            also Ledger.field_of(subject, "nothing") == ""
+    ) as the_older_reading_of_the_line_still_finds_the_count_and_each_field_is_found
+
+    claim (Ledger.person_of(subject) == "Jason on LAB_PC"
+            also Ledger.person_of("exe=a in=b seen=0 cmd=a") == "unknown"
+    ) as who_ran_it_is_read_and_an_earlier_line_says_unknown
+
+test "the processes of a ledger are shown under the ones that started them":
+    first_name = "L133123456789000001-00000001.led"
+    second_name = "L133123456789000002-00000002.led"
+    third_name = "L133123456789000003-00000003.led"
+    lone_name = "L133123456789000004-00000004.led"
+
+    first = Ledger.process_of(first_name, {"stamp": "133123456789000001",
+            "subject": "exe=c:/bcc/seed/bcc.exe in=c:/bcc seen=0 parent=none user=Jason machine=LAB cmd=bcc.exe verify"})
+
+    second = Ledger.process_of(second_name, {"stamp": "133123456789000002",
+            "subject": "exe=c:/bcc/seed/bcc.exe in=c:/bcc seen=1 parent=" + first_name + " user=Jason machine=LAB cmd=bcc.exe test tests/a.bcc"})
+
+    third = Ledger.process_of(third_name, {"stamp": "133123456789000003",
+            "subject": "exe=c:/bcc/build/a.exe in=c:/bcc seen=2 parent=" + second_name + " user=Jason machine=LAB cmd=build/a.exe"})
+
+    lone = Ledger.process_of(lone_name, {"stamp": "133123456789000004",
+            "subject": "exe=c:/bcc/old.exe in=c:/bcc seen=3 cmd=old.exe"})
+
+    claim (first.program == "c:/bcc/seed/bcc.exe"
+            also first.command == "bcc.exe verify"
+            also first.parent == "none"
+            also first.who == "Jason on LAB"
+            also second.parent == first_name
+            also lone.parent == ""
+            also lone.who == "unknown") as a_process_is_read_from_its_open_line
+
+    shown = Ledger.tree_rows([first, second, third, lone])
+
+    claim (measure(shown) == 4
+            also lacking begins_with(shown[0], " ")
+            also begins_with(shown[1], "  ")
+            also lacking begins_with(shown[1], "   ")
+            also begins_with(shown[2], "    ")
+            also lacking begins_with(shown[2], "     ")
+            also lacking begins_with(shown[3], " ")
+    ) as each_process_is_two_spaces_in_from_the_one_that_started_it_and_one_with_no_known_parent_is_at_the_left
+
+    claim (holds(shown[0], "[00000001] bcc.exe verify  (Jason on LAB)")
+            also holds(shown[2], "[00000003] build/a.exe  (Jason on LAB)")
+            also holds(shown[3], "(unknown)")
+    ) as and_each_says_when_its_number_what_it_ran_and_who_ran_it
+
+    claim (Ledger.tree_rows([]) == []
+            also Ledger.shortened("short", 100) == "short"
+            also Ledger.shortened("abcdef", 3) == "abc..."
+    ) as no_process_is_no_row_and_a_long_command_is_cut
+
+test "a line of the ledger is found by the word it is about, in any case, and is printed as show prints it":
+    parts = {"stamp": "133123456789000001", "kind": "write", "subject": "build/Notes.txt 12"}
+
+    claim (Ledger.mentions(parts, "notes.txt")
+            also Ledger.mentions(parts, "BUILD/")
+            also Ledger.mentions(parts, "write")
+            also Ledger.mentions(parts, "WRITE")
+            also lacking Ledger.mentions(parts, "delete")
+            also lacking Ledger.mentions(parts, "other.txt")
+    ) as the_kind_or_a_part_of_what_it_concerns_is_found_in_any_case
+
+    text = Ledger.line_text("L133123456789000001-00000007.led", parts)
+
+    claim (holds(text, " [00000007] write build/Notes.txt 12")
+            also Ledger.time_text("133123456789000001") != "?"
+            also begins_with(text, Ledger.time_text("133123456789000001"))
+    ) as and_a_line_is_printed_with_its_time_the_number_of_its_process_its_kind_and_what_it_concerns
+
+    claim Ledger.most_found() == 500 as and_no_more_than_five_hundred_are_printed
+
+test "a summary says how many processes began, who ran them, over what time, how they ended, and what failed":
+    rows = [{"kind": "open", "stamp": "133123456789000005",
+                    "subject": "exe=a in=b seen=0 parent=none user=Jason machine=LAB cmd=bcc.exe verify"},
+            {"kind": "open", "stamp": "133123456789000001",
+                    "subject": "exe=a in=b seen=1 parent=none user=Ada machine=LAB2 cmd=x"},
+            {"kind": "open", "stamp": "133123456789000009",
+                    "subject": "exe=a in=b seen=2 parent=none user=Jason machine=LAB cmd=y"},
+            {"kind": "exit", "subject": "0 bcc"},
+            {"kind": "exit", "subject": "0 bcc"},
+            {"kind": "exit", "subject": "3 BCC REFUSED this bcc.exe is not of this folder"},
+            {"kind": "failure", "subject": "the ledger cannot be written"},
+            {"kind": "failure", "subject": "the ledger cannot be written"},
+            {"kind": "failure", "subject": "division by zero"}]
+
+    found = Ledger.tally(rows, 9)
+
+    claim (found.processes == 3
+            also found.people == ["Jason on LAB", "Ada on LAB2"]
+            also found.first == "133123456789000001"
+            also found.last == "133123456789000009"
+    ) as the_processes_are_counted_each_person_once_and_the_first_and_last_time_are_found
+
+    claim (found.ended_well == 2
+            also found.bad_exits == ["3 BCC REFUSED this bcc.exe is not of this folder"]
+            also found.failures == ["the ledger cannot be written", "division by zero"]
+    ) as an_exit_of_0_is_counted_any_other_is_listed_and_each_failure_is_listed_once
+
+    shown = Ledger.summary_rows(found)
+    everything = stitch(shown, "\n")
+
+    claim (shown[0] == "LEDGER SUMMARY 9 line(s)"
+            also "PROCESSES 3 began" among shown
+            also "PEOPLE 2 who ran them, and on which machine" among shown
+            also "  Jason on LAB" among shown
+            also "EXITS 2 ended well" among shown
+            also "FAILED EXITS 1 ended with a code that is not 0" among shown
+            also "FAILURES 2 ended or stopped with a failure" among shown
+            also holds(everything, "SPAN from ")) as the_summary_says_each_of_them
+
+    claim (Ledger.relevant("open")
+            also Ledger.relevant("exit")
+            also Ledger.relevant("failure")
+            also lacking Ledger.relevant("read")
+    ) as and_the_summary_reads_the_kinds_that_begin_and_end_a_process
+
+    bare = Ledger.tally([{"kind": "exit", "subject": "0 bcc"}], 1)
+
+    claim (bare.first == ""
+            also bare.last == ""
+            also lacking holds(stitch(Ledger.summary_rows(bare), "\n"), "SPAN from ")
+    ) as lines_with_no_time_say_no_span
+
+test "a summary also says how many executables were built, the most one process asked of the allocator, and what was refused or sealed":
+    refusal = "refused runtime runtime: the runtime file x.bcc is not what was sealed"
+    program = "refused lab/a.bcc program: ring violation"
+    sealed = "runtime sealed files=70 changed=2 ~ a.bcc,~ b.bcc"
+
+    rows = [{"kind": "budget", "subject": "heap_used=1000 heap_committed=67108864"},
+            {"kind": "budget", "subject": "heap_used=5000 heap_committed=67108864"},
+            {"kind": "budget", "subject": "heap_used=300 heap_committed=1"},
+            {"kind": "built",
+            "subject": "sha256=" + LedgerTests.digest("a") + " size=5 exe=build/a.exe"},
+            {"kind": "built",
+            "subject": "sha256=" + LedgerTests.digest("b") + " size=6 exe=build/b.exe"},
+            {"kind": "warden", "subject": refusal},
+            {"kind": "warden", "subject": program},
+            {"kind": "warden", "subject": sealed}]
+
+    found = Ledger.tally(rows, 8)
+
+    claim (found.peak == 5000
+            also found.built == 2
+            also found.runtime_refusals == [refusal]
+            also found.refusals == [program]
+            also found.seals == [sealed]
+            also found.refused == 2
+    ) as the_peak_is_the_most_one_budget_line_says_and_the_refusals_of_the_runtime_and_of_programs_are_kept_apart
+
+    shown = Ledger.summary_rows(found)
+
+    claim ("BUILT 2 executable(s), each a line `built` with its SHA-256" among shown
+            also "MEMORY the most one process asked of the allocator: 5000 bytes" among shown
+            also Ledger.relevant("budget")
+            also Ledger.relevant("built")
+    ) as the_summary_says_them_and_reads_the_kinds_that_carry_them
+
+    bare = Ledger.tally([{"kind": "exit", "subject": "0 bcc"}], 1)
+
+    claim (bare.peak == 0
+            also bare.built == 0
+            also lacking holds(stitch(Ledger.summary_rows(bare), "\n"), "MEMORY the most")
+    ) as no_budget_line_says_no_memory
+
+    odd = Ledger.tally([{"kind": "budget", "subject": "heap_used=abc"},
+            {"kind": "budget", "subject": "nothing"}], 2)
+
+    claim odd.peak == 0 as and_a_budget_line_that_is_not_a_number_counts_for_nothing
+
+test "what is to be looked at in a ledger is said as alerts, high, medium, and info, and only a high one is a failure":
+    refusal = "refused runtime runtime: the runtime file x.bcc is not what was sealed"
+    program = "refused lab/a.bcc program: ring violation"
+    sealed = "runtime sealed files=70 changed=2 ~ a.bcc,~ b.bcc"
+
+    found = Ledger.tally([{"kind": "warden", "subject": refusal},
+            {"kind": "warden", "subject": program},
+            {"kind": "warden", "subject": sealed},
+            {"kind": "built",
+            "subject": "sha256=" + LedgerTests.digest("a") + " size=5 exe=build/a.exe"},
+            {"kind": "built",
+            "subject": "sha256=" + LedgerTests.digest("b") + " size=6 exe=build/b.exe"}], 5)
+
+    said = Ledger.alert_rows(found, ["L1.led: line 4 does not follow the line before it"],
+            ["00000007"], 1500)
+
+    claim (said.rows[0] == "ALERT high chain: L1.led: line 4 does not follow the line before it"
+            also said.rows[1] == "ALERT high runtime: " + refusal
+            also said.rows[2] == "ALERT medium refused: 1 program(s) the warden refused, the first: " + program
+            also said.rows[3] == "ALERT info no end: 1 process(es) before the newest have no exit line (stopped, or still running), the first is 00000007"
+            also said.rows[4] == "ALERT info runtime: sealed 1 time(s), the last: " + sealed
+            also said.rows[5] == "ALERT info size: 1500 ledger files; nothing here removes a file, so move the folder aside when it is no longer needed"
+            also said.rows[6] == "ALERT info built: 2 executable(s) were built; bcc built FILE says whether one is recorded"
+            also measure(said.rows) == 7
+    ) as each_alert_says_its_level_what_it_is_and_the_first_example
+
+    claim said.high == 2 also said.medium == 1 also said.info == 4 as and_they_are_counted_by_level
+    quiet = Ledger.alert_rows(Ledger.tally([], 0), [], [], 3)
+
+    claim (quiet.rows == []
+            also quiet.high == 0
+            also quiet.medium == 0
+            also quiet.info == 0) as a_ledger_with_nothing_to_look_at_says_nothing
+
+    failing = Ledger.tally([{"kind": "failure", "subject": "division by zero"},
+            {"kind": "failure", "subject": "division by zero"},
+            {"kind": "exit", "subject": "3 BCC REFUSED this bcc.exe is not of this folder"},
+            {"kind": "warden",
+            "subject": "accepted lab/b.bcc program modules=1 files=8 rings=x asks=undeclared reaches=storage.read"}],
+            4)
+
+    medium = Ledger.alert_rows(failing, [], [], 2)
+
+    claim (medium.rows[0] == "ALERT medium undeclared: 1 program(s) reached something and did not say so (asks), the first: lab/b.bcc"
+            also medium.rows[1] == "ALERT medium failures: 1 kind(s) of failure ended a process, the first: division by zero"
+            also medium.rows[2] == "ALERT info exits: 1 kind(s) of exit that is not 0, the first: 3 BCC REFUSED this bcc.exe is not of this folder"
+            also medium.high == 0
+            also medium.medium == 2
+            also medium.info == 1
+    ) as an_undeclared_program_and_a_failure_are_medium_and_an_exit_that_is_not_0_is_info_and_none_of_them_is_high
+
+    many = []
+
+    walk number through counting(0, 22):
+        add "problem " + to_phrase(number) to many
+
+    crowded = Ledger.alert_rows(Ledger.tally([], 0), many, [], 3)
+
+    claim (measure(crowded.rows) == 21
+            also crowded.rows[0] == "ALERT high chain: problem 0"
+            also crowded.rows[19] == "ALERT high chain: problem 19"
+            also crowded.rows[20] == "ALERT high chain: and 2 more problems; bcc ledger lists every one"
+            also crowded.high == 21
+    ) as twenty_problems_are_listed_and_the_rest_are_counted_in_one_more
+
+    claim (Ledger.first_of([1, 2, 3], 2) == [1, 2]
+            also Ledger.first_of([1, 2], 5) == [1, 2]
+            also Ledger.first_of([], 3) == []
+    ) as and_the_first_of_a_Series_is_the_first_or_all_of_it
+
+test "an anchor keeps how long each file of the ledger was and the hash of its last line, and finds a file that was cut short or changed":
+    name = LedgerTests.name()
+    checked = Ledger.check(name, LedgerTests.whole())
+
+    claim (checked.entries == 3
+            also checked.hash == LedgerTests.hash_three()
+    ) as a_checked_file_gives_the_hash_of_its_last_line
+
+    entry = {"name": name, "lines": checked.entries, "hash": checked.hash}
+    text = Ledger.anchor_text([entry])
+
+    claim (begins_with(text, "bcc-ledger-anchor sealed ")
+            also holds(text, "\n" + name + " 3 " + LedgerTests.hash_three() + "\n")
+    ) as an_anchor_is_a_sealed_first_line_and_a_row_for_each_file
+
+    record = Ledger.anchor_record(text)
+
+    claim (record.ok
+            also measure(record.entries) == 1
+            also record.entries[0].name == name
+            also record.entries[0].lines == 3
+            also record.entries[0].hash == LedgerTests.hash_three()
+    ) as it_is_read_back_as_it_was_written
+
+    claim (lacking Ledger.anchor_record("").ok
+            also lacking Ledger.anchor_record("bcc-ledger-anchor sealed short\n").ok
+            also holds(Ledger.anchor_record(substitute(text, " 3 ", " 2 ")).why, "do not agree")
+            also holds(Ledger.anchor_record(text + name + " 4 " + LedgerTests.hash_one() + "\n").why,
+                    "do not agree")
+            also holds(Ledger.anchor_record("bcc-ledger-anchor sealed " + LedgerTests.hash_one() + "\nnot a row\n").why,
+                    "a row is not `FILE LINES HASH`")
+    ) as an_anchor_whose_rows_are_changed_or_added_or_that_is_not_one_is_refused
+
+    claim (Ledger.line_hash(LedgerTests.whole(), 2) == LedgerTests.hash_two()
+            also Ledger.line_hash(LedgerTests.whole(), 9) == ""
+            also Ledger.line_hash("", 1) == ""
+    ) as the_hash_of_a_numbered_line_is_found_and_a_line_that_is_not_there_has_none
+
+    claim (Ledger.anchor_problems(entry, LedgerTests.whole()) == ""
+    ) as a_file_as_anchored_has_no_problem
+
+    cut = LedgerTests.line_one() + " " + LedgerTests.hash_one() + "\n" + LedgerTests.line_two() + " " + LedgerTests.hash_two() + "\n"
+    short = Ledger.anchor_problems(entry, cut)
+
+    claim (holds(short,
+            name + ": it had 3 lines when it was anchored and has fewer now, so its end was cut off")
+    ) as a_file_whose_end_was_cut_off_is_found
+
+    changed = Ledger.anchor_problems(entry,
+            substitute(LedgerTests.whole(), LedgerTests.hash_three(), LedgerTests.hash_two()))
+
+    claim (holds(changed, name + ": line 3 is not the line that was anchored")
+    ) as and_a_file_whose_last_line_is_another_is_found
+
+    fourth = "000004 133123456789012348 exit 0 bcc " + LedgerTests.digest("f") + "\n"
+    longer = Ledger.anchor_problems(entry, LedgerTests.whole() + fourth)
+    claim longer == "" as and_a_file_that_grew_since_is_no_problem
+
+test "an executable is found in the ledger by its SHA-256, and the same path with another is a change":
+    wanted = LedgerTests.digest("c")
+    other = LedgerTests.digest("d")
+
+    rows = [{"name": "n1", "parts": {"subject": "sha256=" + wanted + " size=9 exe=build/a.exe"}},
+            {"name": "n2", "parts": {"subject": "sha256=" + other + " size=9 exe=build/a.exe"}},
+            {"name": "n3", "parts": {"subject": "sha256=" + other + " size=9 exe=build/b.exe"}}]
+
+    sorted_out = Ledger.built_matches(rows, wanted, "build/a.exe")
+
+    claim (measure(sorted_out.matched) == 1
+            also sorted_out.matched[0].name == "n1"
+            also measure(sorted_out.other) == 1
+            also sorted_out.other[0].name == "n2"
+    ) as the_line_with_the_digest_matches_and_the_same_path_with_another_digest_is_the_other
+
+    none = Ledger.built_matches(rows, LedgerTests.digest("e"), "build/zzz.exe")
+
+    claim (none.matched == []
+            also none.other == []) as a_digest_and_a_path_that_are_not_there_match_nothing

@@ -1,0 +1,4 @@
+job start():
+    name = "Ada"
+    show "Hello, " + name
+    give sucess

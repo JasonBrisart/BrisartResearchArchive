@@ -1,0 +1,276 @@
+"""
+File: gui/options_tab.py
+
+Purpose
+-------
+Build the scrollable Options tab: the output folder and size limits; the Included Output Sections,
+  grouped by what they add (Overview, Listings, File Contents, Export Files), each checkbox with a short
+  description beside it; the Expert Mode button; and the Advanced Filters it shows (included extensions,
+  excluded folders, files, and suffixes, and required completeness) with their Reset to Default Settings
+  button. Together with the Build and Extras tabs, every export setting has a control here or there,
+  which is what lets a custom profile hold all of them. CPU Cores and the Git history limit are on the
+  Extras tab.
+
+Communication / relationships
+-----------------------------
+Imports gui/state.py (GuiState, ADVANCED_FILTER_VARS, bind_visibility, expert_section,
+  advanced_filters_differ, reset_advanced_filters, depth_choices) and gui/widgets.py
+  (create_scrollable_area, create_text_field, wrapping_label, MUTED). Imported by gui/window.py. The
+  Expert Mode choice itself (state.expert_mode_var) is remembered by gui/state.py and
+  application/storage.py.
+
+Settings / parameters
+---------------------
+OUTPUT_GROUPS is the one table of the output-section checkboxes: (group title, (label, GuiState
+  variable name, description)). A new section is one row there plus its ScanSettings field. Overview:
+  Table of Contents, Export Settings, File Type Summary, Largest Files. Listings: Folder Tree, File
+  Index, Skipped File Details. File Contents: File Contents, Redact Secret Lines, SHA256 Hashes, Line
+  Counts, Scan Inside Archives. Export Files: ZIP Snapshot, Timestamp Export Folder, Open Export Folder
+  After Build. "Unpack Nested Archives Down To" is a read-only drop-down (archive_depth_var: 1 layer to
+  99 layers, or Unlimited, default 10 layers) under Scan Inside Archives; it is disabled while that box is
+  off, because the depth does nothing then.
+  The descriptions beside the checkboxes are the optional section options_help, which the View tab can
+  hide. Every description wraps to the width the window gives it (wrapping_label) and the page grows
+  taller instead of cutting text off. The Advanced Filters box is not a View section: it is shown while
+  Expert Mode is on (off by default) and hidden otherwise, and hiding never changes a setting. The
+  Expert Mode button toggles state.expert_mode_var and reads "Expert Mode: On" or "Expert Mode: Off";
+  beside it a note says what the button does, or, while it is off and the Advanced filters are not the
+  selected profile's defaults, that custom filters are active. The four lists are word-wrapped text
+  boxes bound to GuiState's extensions_var, exclude_dirs_var, exclude_files_var, and
+  exclude_suffixes_var; the text is parsed (and rejected if invalid) when a build or profile save
+  starts, by gui/state.py. Reset to Default Settings restores the five Advanced Filters settings
+  (those four and required completeness) to the defaults of the profile selected on the Build tab and
+  puts a line in the status bar; it asks first, and says so instead when they already are the defaults.
+
+Edge cases
+----------
+Typed size values and list contents are validated when a build starts, not while typing. Hiding the
+  descriptions removes them from the grid and restores them in the same row. The Reset button
+  changes nothing outside the Advanced Filters: sizes, output sections, the profile, CPU Cores, the
+  Git history limit, and Git State are left as they are. Because the defaults are the selected
+  profile's, resetting after picking standard gives the standard lists.
+
+Known limitations
+-----------------
+The output folder is checked for safety only when a build starts. The lists are shown as sorted
+  comma-separated text, so a hand-written order or layout is not preserved. Reset restores the
+  profile's defaults, not the values a custom profile or the last build held before they were edited,
+  and a reset cannot be undone. Expert Mode is a view choice, not a protection: it does not lock the
+  filters while off, and it never changes one. Wrapping is checked through a recording stand-in for
+  tkinter, not a real display.
+
+Examples
+--------
+Usage from the directory containing run.py:
+
+    import tkinter as tk
+    from gui.options_tab import create_options_tab
+    from gui.state import make_gui_state
+
+    window = tk.Tk()
+    frame = tk.Frame(window)
+    frame.pack(fill="both", expand=True)
+    create_options_tab(frame, make_gui_state())
+    window.mainloop()
+"""
+
+import tkinter as tk
+from tkinter import messagebox, ttk
+
+from gui.state import (
+    ADVANCED_FILTER_VARS,
+    GuiState,
+    advanced_filters_differ,
+    bind_visibility,
+    depth_choices,
+    expert_section,
+    reset_advanced_filters,
+)
+from gui.widgets import MUTED, create_scrollable_area, create_text_field, wrapping_label
+
+EXPERT_OFF_NOTE = (
+    "Shows the Advanced Filters: which extensions, folders, files, and suffixes are exported, "
+    "and how strict the completeness check is. The defaults suit most projects."
+)
+EXPERT_CUSTOM_NOTE = (
+    "Custom advanced filters are active and still apply to every build. Turn on Expert Mode to "
+    "review or reset them."
+)
+EXPERT_ON_NOTE = "The expert settings are shown below. Turning Expert Mode off only hides them; they keep applying."
+
+# (group title, ((checkbox label, GuiState variable name, description), ...)). One row per output section.
+OUTPUT_GROUPS: tuple[tuple[str, tuple[tuple[str, str, str], ...]], ...] = (
+    ("Overview", (
+        ("Include Table of Contents", "include_toc_var", "Adds a linked list of the sections at the top of PROJECT_CONTEXT.md."),
+        ("Include Export Settings", "include_settings_var", "Records every setting the export ran with, so the file describes itself."),
+        ("Include File Type Summary", "include_types_var", "Files, bytes, and lines for each file type, biggest first."),
+        ("Include Largest Files", "include_largest_var", "Lists the ten largest included files."),
+    )),
+    ("Listings", (
+        ("Include Folder Tree", "include_tree_var", "Adds a readable project tree to PROJECT_CONTEXT.md."),
+        ("Include File Index", "include_index_var", "Adds a file table with size, lines, and optional hashes."),
+        ("Include Skipped File Details", "include_skipped_details_var", "Adds a capped skipped-file detail table to PROJECT_CONTEXT.md."),
+    )),
+    ("File Contents", (
+        ("Include File Contents", "include_contents_var", "Embeds the actual file contents into PROJECT_CONTEXT.md."),
+        ("Redact Secret Lines", "redact_var", "Replaces likely password/token/API-key lines with a redaction placeholder."),
+        ("Include SHA256 Hashes", "include_hashes_var", "Adds file checksums for integrity and archival verification."),
+        ("Include Line Counts", "include_line_counts_var", "Counts lines for included text files."),
+        (
+            "Scan Inside Archives", "scan_archives_var",
+            "Off by default. Opens every ZIP, TAR, 7z, RAR, and other archive in the project and adds an Archive "
+            "Contents section at the bottom of PROJECT_CONTEXT.md with each archive's folder tree and the full "
+            "text of every file inside. Nothing is written to the project.",
+        ),
+    )),
+    ("Export Files", (
+        ("Create ZIP Snapshot", "include_zip_var", "Creates PROJECT_SNAPSHOT.zip with generated files and included source files."),
+        ("Timestamp Export Folder", "timestamped_folder_var", "Creates a new timestamped export folder each run."),
+        ("Open Export Folder After Build", "open_after_build_var", "Opens the completed export folder when the build finishes."),
+    )),
+)
+ARCHIVE_DEPTH_NOTE = "Used only when Scan Inside Archives is on: how many layers of archives inside archives are opened."
+
+
+def create_options_tab(
+    parent: tk.Frame,
+    state: GuiState,
+) -> None:
+    content = create_scrollable_area(parent)
+
+    settings_frame = tk.LabelFrame(content, text="Export Settings", padx=12, pady=12)
+    settings_frame.pack(fill="x", padx=16, pady=(16, 8))
+    tk.Label(settings_frame, text="Output Folder:").grid(row=0, column=0, sticky="w", pady=4)
+    tk.Entry(settings_frame, textvariable=state.output_dir_var, width=34).grid(row=0, column=1, sticky="w", pady=4)
+    tk.Label(settings_frame, text="Max File MB:").grid(row=1, column=0, sticky="w", pady=4)
+    tk.Entry(settings_frame, textvariable=state.max_file_mb_var, width=12).grid(row=1, column=1, sticky="w", pady=4)
+    tk.Label(settings_frame, text="Max Total MB:").grid(row=2, column=0, sticky="w", pady=4)
+    tk.Entry(settings_frame, textvariable=state.max_total_mb_var, width=12).grid(row=2, column=1, sticky="w", pady=4)
+    tk.Label(settings_frame, text="Skipped Details Limit:").grid(row=3, column=0, sticky="w", pady=4)
+    tk.Entry(settings_frame, textvariable=state.skipped_limit_var, width=12).grid(row=3, column=1, sticky="w", pady=4)
+
+    outputs = tk.LabelFrame(content, text="Included Output Sections", padx=8, pady=6)
+    outputs.pack(fill="x", padx=16, pady=(8, 8))
+    for title, options in OUTPUT_GROUPS:
+        group = create_output_group(outputs, state, title, options)
+        if title == "File Contents":
+            create_archive_depth_row(group, state, row=len(options))
+
+    create_expert_mode_controls(content, state)
+    create_advanced_section(expert_section(state, content, padx=16, pady=(0, 16)), state)
+
+
+def create_output_group(
+    parent: tk.Frame, state: GuiState, title: str, options: tuple[tuple[str, str, str], ...],
+) -> tk.LabelFrame:
+    """One labelled group of output-section checkboxes. The description column stretches and wraps."""
+    group = tk.LabelFrame(parent, text=title, padx=10, pady=6)
+    group.pack(fill="x", padx=6, pady=(4, 6))
+    group.columnconfigure(1, weight=1)
+    for row, (label, variable_name, help_text) in enumerate(options):
+        tk.Checkbutton(group, text=label, variable=getattr(state, variable_name)).grid(row=row, column=0, sticky="w", pady=2)
+        note = wrapping_label(group, text=help_text, fg=MUTED, anchor="w", justify="left")
+        bind_visibility(
+            state, "options_help",
+            lambda note=note, row=row: note.grid(row=row, column=1, sticky="ew", padx=(12, 0), pady=2), note.grid_remove,
+        )
+    return group
+
+
+def create_archive_depth_row(group: tk.LabelFrame, state: GuiState, row: int) -> None:
+    """The nesting-depth drop-down under Scan Inside Archives. It is disabled while the scan is off."""
+    tk.Label(group, text="Unpack Nested Archives Down To:").grid(row=row, column=0, sticky="w", padx=(24, 0), pady=2)
+    depth = ttk.Combobox(group, textvariable=state.archive_depth_var, values=depth_choices(), state="readonly", width=12)
+    depth.grid(row=row, column=1, sticky="w", padx=(12, 0), pady=2)
+    note = wrapping_label(group, text=ARCHIVE_DEPTH_NOTE, fg=MUTED, anchor="w", justify="left")
+    bind_visibility(
+        state, "options_help",
+        lambda: note.grid(row=row + 1, column=1, sticky="ew", padx=(12, 0), pady=(0, 2)), note.grid_remove,
+    )
+
+    def follow_scan(*_args) -> None:
+        depth.config(state="readonly" if state.scan_archives_var.get() else "disabled")
+
+    state.scan_archives_var.trace_add("write", follow_scan)
+    follow_scan()
+
+
+def expert_note(state: GuiState) -> str:
+    if state.expert_mode_var.get():
+        return EXPERT_ON_NOTE
+    return EXPERT_CUSTOM_NOTE if advanced_filters_differ(state) else EXPERT_OFF_NOTE
+
+
+def create_expert_mode_controls(parent: tk.Frame, state: GuiState) -> None:
+    """The Expert Mode button and a note beside it. The button's text and the note follow the settings, so a loaded profile updates them."""
+    row = tk.Frame(parent)
+    row.pack(fill="x", padx=16, pady=(0, 8))
+    button = tk.Button(row, width=18, command=lambda: state.expert_mode_var.set(not state.expert_mode_var.get()))
+    button.pack(side="left")
+    note = wrapping_label(row, fg=MUTED, anchor="w", justify="left")
+    note.pack(side="left", fill="x", expand=True, padx=(12, 0))
+
+    def refresh(*_args) -> None:
+        button.config(text="Expert Mode: On" if state.expert_mode_var.get() else "Expert Mode: Off")
+        note.config(text=expert_note(state))
+
+    state.expert_mode_var.trace_add("write", refresh)
+    state.profile_var.trace_add("write", refresh)
+    for name in ADVANCED_FILTER_VARS:
+        getattr(state, name).trace_add("write", refresh)
+    refresh()
+
+
+def create_advanced_section(parent: tk.Frame, state: GuiState) -> None:
+    """Every filter setting without an everyday control: what is included, what is left out, and the strictness."""
+    frame = tk.LabelFrame(parent, text="Advanced Filters", padx=12, pady=12)
+    frame.pack(fill="x")
+    frame.columnconfigure(1, weight=1)
+    wrapping_label(
+        frame, fg=MUTED, anchor="w", justify="left",
+        text=(
+            "Separate items with commas or new lines. Everything here is saved in custom profiles "
+            "and in your remembered settings. Reset to Default Settings restores just these; "
+            "picking standard or archive on the Build tab restores every setting."
+        ),
+    ).grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 8))
+    fields = (
+        ("Included extensions:", state.extensions_var, 4),
+        ("Excluded folders:", state.exclude_dirs_var, 3),
+        ("Excluded files:", state.exclude_files_var, 3),
+        ("Excluded suffixes:", state.exclude_suffixes_var, 3),
+    )
+    for row, (label, variable, height) in enumerate(fields, start=1):
+        tk.Label(frame, text=label).grid(row=row, column=0, sticky="nw", pady=4, padx=(0, 12))
+        create_text_field(frame, variable, height).grid(row=row, column=1, sticky="ew", pady=4)
+    tk.Checkbutton(
+        frame, text="Stop the export if an eligible file cannot be captured", variable=state.require_complete_var,
+    ).grid(row=len(fields) + 1, column=0, columnspan=2, sticky="w", pady=(8, 2))
+    wrapping_label(
+        frame, fg=MUTED, anchor="w", justify="left",
+        text=(
+            "Removing an entry from Excluded files or Excluded folders removes its protection: "
+            "clearing .env from the files list exports it."
+        ),
+    ).grid(row=len(fields) + 2, column=0, columnspan=2, sticky="ew", pady=(6, 0))
+
+    def reset() -> None:
+        profile = state.profile_var.get()
+        if not advanced_filters_differ(state):
+            messagebox.showinfo("Already Default", f"The Advanced Filters already match the defaults of the '{profile}' profile.")
+            return
+        if not messagebox.askyesno(
+            "Reset to Default Settings",
+            f"Restore the Advanced Filters to the defaults of the '{profile}' profile?\n\n"
+            "Your changes to them will be lost. No other setting is changed.",
+        ):
+            return
+        state.status_text.set(f"Advanced Filters reset to the '{reset_advanced_filters(state)}' defaults.")
+
+    reset_row = tk.Frame(frame)
+    reset_row.grid(row=len(fields) + 3, column=0, columnspan=2, sticky="ew", pady=(10, 0))
+    tk.Button(reset_row, text="Reset to Default Settings", command=reset).pack(side="left")
+    wrapping_label(
+        reset_row, fg=MUTED, anchor="w", justify="left",
+        text="Restores the settings in this section to the selected profile's defaults. Nothing else changes.",
+    ).pack(side="left", fill="x", expand=True, padx=(12, 0))
