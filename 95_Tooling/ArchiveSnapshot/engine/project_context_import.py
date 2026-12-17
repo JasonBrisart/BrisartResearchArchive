@@ -3,45 +3,54 @@ File: engine/project_context_import.py
 
 Purpose
 -------
-engine.project_context_import
-Project Context Helper bundle ingest support for ArchiveSnapshot.
+Attach an already-made Project Context Helper bundle to a snapshot. The bundle's known files are
+  copied from the SNAPSHOT_ACTIVE/PROJECT_CONTEXT_HELPER inbox inside the archived folder into
+  the snapshot, checked against their sources, and indexed in PROJECT_CONTEXT_INDEX.json. The
+  module also reads that index back to describe an attached bundle.
 
 Communication / relationships
 -----------------------------
-Direct module imports: __future__, datetime, hashlib, json, shutil, dataclasses, pathlib, typing, .app_info.
+Called by snapshot_builder.py (import_project_context_bundle), snapshot_index.py's callers and the
+  calendar tab (project_context_display_text, ensure_project_context_active_dir,
+  project_context_active_dir). Uses app_info.py names and files.py (sha256_file, is_link,
+  timestamp_now, write_text_atomic). It does not generate Project Context Helper exports and does
+  not import that tool.
 
 Settings / parameters
 ---------------------
-No uppercase module-level settings are declared; parameters remain defined in the code below.
+Only the files named in PROJECT_CONTEXT_KNOWN_FILES are imported, from exactly one folder:
+  <archived folder>/SNAPSHOT_ACTIVE/PROJECT_CONTEXT_HELPER. import_project_context_bundle takes
+  the source folder, the folder to copy into, and optionally the folder the snapshot will finally
+  live in (recorded in the index, because a snapshot is built in a hidden folder first).
 
 Edge cases
 ----------
-Additional edge-case guarantees are not established by this header; existing implementation and tests remain unchanged.
+No inbox or no known files returns None and the snapshot is made without a bundle. A known file
+  that is a symbolic link is refused with an error naming it, because following it would copy
+  something from outside the inbox. After each copy the copy is hashed and compared with its
+  source; a mismatch raises, which discards the half-built snapshot. Copies keep the source's
+  modification time but not its permissions, so a read-only source does not produce a
+  read-only copy.
 
 Known limitations
 -----------------
-This header update does not establish complete behavioral, platform, or security validation.
+The bundle is taken as it is: nothing checks that its files belong together or describe this
+  folder. The helper version, profile and creation time come from PROJECT_MANIFEST.json and are
+  empty when that file is missing or not valid JSON.
 
 Examples
 --------
-Inspect the definitions below and the project documentation for supported usage.
+    from engine.project_context_import import import_project_context_bundle
 
-Additional module documentation
--------------------------------
-engine.project_context_import
-Project Context Helper bundle ingest support for ArchiveSnapshot.
-
-This module does not generate Project Context Helper exports — Project
-Context Helper remains the exporter. ArchiveSnapshot only imports an
-already-created bundle from the active inbox folder and attaches it to
-a dated snapshot.
+    bundle = import_project_context_bundle(source_root=root, snapshot_dir=build_dir)
+    if bundle is not None:
+        print(bundle.file_count, "Project Context Helper files attached")
 """
 
 from __future__ import annotations
 
-import datetime
-import hashlib
 import json
+import os
 import shutil
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -53,7 +62,9 @@ from .app_info import (
     PROJECT_CONTEXT_DEST_DIRNAME,
     PROJECT_CONTEXT_INDEX_FILENAME,
     PROJECT_CONTEXT_KNOWN_FILES,
+    PROJECT_CONTEXT_MANIFEST_FILENAME,
 )
+from .files import is_link, sha256_file, timestamp_now, write_json_atomic
 
 
 @dataclass(slots=True)
@@ -87,14 +98,6 @@ class ProjectContextBundle:
     manifest_summary: dict[str, Any] | None = None
 
 
-def timestamp_now() -> str:
-    """
-    Return a local timezone-aware timestamp.
-    """
-
-    return datetime.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %z")
-
-
 def project_context_active_dir(source_root: Path) -> Path:
     """
     Return the active Project Context Helper inbox directory.
@@ -114,40 +117,18 @@ def project_context_snapshot_dir(snapshot_dir: Path) -> Path:
     return snapshot_dir / PROJECT_CONTEXT_DEST_DIRNAME
 
 
-def sha256_file(path: Path) -> str:
-    """
-    Return SHA256 checksum for a file.
-    """
-
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def safe_file_size(path: Path) -> int:
-    """
-    Return file size, or zero if unavailable.
-    """
-
-    try:
-        return path.stat().st_size
-    except OSError:
-        return 0
-
-
 def load_json_file(path: Path) -> dict[str, Any]:
     """
-    Load JSON safely.
+    Load a JSON object, returning an empty dict when the file is missing or not an object.
     """
 
     if not path.exists():
         return {}
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
         return {}
+    return data if isinstance(data, dict) else {}
 
 
 def has_project_context_bundle(source_root: Path) -> bool:
@@ -182,6 +163,7 @@ def discover_project_context_files(active_dir: Path) -> list[Path]:
 
     The design is intentionally strict so ArchiveSnapshot does not become
     a generic importer. It imports the known Project Context Helper bundle.
+    A known name that is a symbolic link raises OSError rather than being followed.
     """
 
     if not active_dir.exists() or not active_dir.is_dir():
@@ -190,6 +172,11 @@ def discover_project_context_files(active_dir: Path) -> list[Path]:
     found: list[Path] = []
     for filename in sorted(PROJECT_CONTEXT_KNOWN_FILES):
         path = active_dir / filename
+        if is_link(path):
+            raise OSError(
+                f"Refusing to import {path}: it is a symbolic link, and following it could "
+                "copy a file from outside the Project Context Helper inbox."
+            )
         if path.exists() and path.is_file():
             found.append(path)
 
@@ -200,6 +187,7 @@ def build_bundle_metadata(
     source_root: Path,
     snapshot_dir: Path,
     copied_files: list[ProjectContextFile],
+    recorded_snapshot_dir: Path | None = None,
 ) -> ProjectContextBundle:
     """
     Build Project Context Helper bundle metadata.
@@ -207,8 +195,9 @@ def build_bundle_metadata(
 
     active_dir = project_context_active_dir(source_root)
     destination_dir = project_context_snapshot_dir(snapshot_dir)
+    recorded_dir = project_context_snapshot_dir(recorded_snapshot_dir or snapshot_dir)
 
-    manifest_path = destination_dir / "PROJECT_MANIFEST.json"
+    manifest_path = destination_dir / PROJECT_CONTEXT_MANIFEST_FILENAME
     manifest = load_json_file(manifest_path)
 
     settings = manifest.get("settings", {}) if isinstance(manifest.get("settings"), dict) else {}
@@ -218,7 +207,7 @@ def build_bundle_metadata(
     return ProjectContextBundle(
         imported_at=timestamp_now(),
         source_active_dir=str(active_dir),
-        snapshot_project_context_dir=str(destination_dir),
+        snapshot_project_context_dir=str(recorded_dir),
         file_count=len(copied_files),
         total_bytes=total_bytes,
         files=copied_files,
@@ -234,11 +223,13 @@ def build_bundle_metadata(
 def import_project_context_bundle(
     source_root: Path,
     snapshot_dir: Path,
+    recorded_snapshot_dir: Path | None = None,
 ) -> ProjectContextBundle | None:
     """
     Import Project Context Helper files into a snapshot.
 
-    Returns None if no active bundle exists.
+    Returns None if no active bundle exists. Each copy is hashed and compared with its source;
+    a difference raises OSError.
     """
 
     active_dir = project_context_active_dir(source_root)
@@ -254,13 +245,25 @@ def import_project_context_bundle(
 
     for source_path in files:
         destination_path = destination_dir / source_path.name
-        shutil.copy2(source_path, destination_path)
+        source_digest, _source_size = sha256_file(source_path)
+        shutil.copyfile(source_path, destination_path)
+        try:
+            stat = source_path.stat()
+            os.utime(destination_path, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+        except OSError:
+            pass
+        digest, size = sha256_file(destination_path)
+        if digest != source_digest:
+            raise OSError(
+                f"{source_path.name} changed while it was being copied into the snapshot. "
+                "Finish writing the Project Context Helper export and try again."
+            )
 
         copied.append(
             ProjectContextFile(
                 relative_path=source_path.name,
-                size_bytes=safe_file_size(destination_path),
-                sha256=sha256_file(destination_path),
+                size_bytes=size,
+                sha256=digest,
             )
         )
 
@@ -268,13 +271,10 @@ def import_project_context_bundle(
         source_root=source_root,
         snapshot_dir=snapshot_dir,
         copied_files=copied,
+        recorded_snapshot_dir=recorded_snapshot_dir,
     )
 
-    index_path = destination_dir / PROJECT_CONTEXT_INDEX_FILENAME
-    index_path.write_text(
-        json.dumps(asdict(bundle), indent=2),
-        encoding="utf-8",
-    )
+    write_json_atomic(destination_dir / PROJECT_CONTEXT_INDEX_FILENAME, asdict(bundle))
 
     return bundle
 
@@ -285,13 +285,7 @@ def load_project_context_index(snapshot_dir: Path) -> dict[str, Any]:
     """
 
     index_path = project_context_snapshot_dir(snapshot_dir) / PROJECT_CONTEXT_INDEX_FILENAME
-    if not index_path.exists():
-        return {}
-
-    try:
-        return json.loads(index_path.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
+    return load_json_file(index_path)
 
 
 def project_context_display_text(snapshot_dir: Path) -> str:

@@ -3,34 +3,32 @@ File: ui/comparison_tab.py
 
 Purpose
 -------
-ui.comparison_tab
+The Compare tab: compare the two newest snapshots in the selected archive folder and show the
+  change report (added, removed, modified and possibly moved files) in a text box.
 
 Communication / relationships
 -----------------------------
-Direct module imports: __future__, tkinter, pathlib, tkinter, engine.change_report, engine.snapshot_index, .path_actions.
+Built by ui/app.py. Uses engine/snapshot_index.discover_snapshots to find the snapshots and
+  engine/change_report (compare_snapshot_dirs, build_diff_markdown) to compare them. Reads only
+  the two manifests, so it is quick and runs on the window's own thread.
 
 Settings / parameters
 ---------------------
-No uppercase module-level settings are declared; parameters remain defined in the code below.
+None; it always compares the second newest snapshot with the newest. To compare any two snapshots
+  use python run.py compare <folder> --old ... --new ....
 
 Edge cases
 ----------
-Additional edge-case guarantees are not established by this header; existing implementation and tests remain unchanged.
+Fewer than two snapshots shows a message instead. A manifest that cannot be read shows the reason
+  in a message. The text box is replaced on each comparison.
 
 Known limitations
 -----------------
-This header update does not establish complete behavioral, platform, or security validation.
+Only the two newest snapshots can be chosen in the window.
 
 Examples
 --------
-Inspect the definitions below and the project documentation for supported usage.
-
-Additional module documentation
--------------------------------
-ui.comparison_tab
-
-Compare tab: diff the two most recent snapshots in the selected archive
-folder.
+    Open the tab, pick the archive folder, press Compare Two Latest Snapshots.
 """
 
 from __future__ import annotations
@@ -110,6 +108,5 @@ class ComparisonTab:
             text = build_diff_markdown(diff)
             self.compare_text.delete("1.0", tk.END)
             self.compare_text.insert("1.0", text)
-        except Exception as exc:
+        except (OSError, ValueError) as exc:
             messagebox.showerror("Compare Failed", str(exc))
-

@@ -3,42 +3,49 @@ File: ui/snapshot_tab.py
 
 Purpose
 -------
-ui.snapshot_tab
+The Create Snapshot tab: the archive name and description, the snapshot options, the size limits,
+  and the button that makes a snapshot. The snapshot runs on a background thread, so the window
+  stays usable while a large folder is read.
 
 Communication / relationships
 -----------------------------
-Direct module imports: __future__, tkinter, tkinter, engine.settings, engine.snapshot_builder, engine.snapshot_writer, .path_actions.
+Built by ui/app.py. Calls engine/snapshot_builder.create_snapshot through app.run_background,
+  converts the typed megabyte limits with engine/settings.megabytes_to_bytes, saves the window's
+  settings through settings_tab.save_settings_from_gui, and refreshes the Calendar tab when a
+  snapshot finishes. The daily-mode check in settings_tab.py reuses start_snapshot.
 
 Settings / parameters
 ---------------------
-No uppercase module-level settings are declared; parameters remain defined in the code below.
+Max File MB and Max Total MB are decimal megabytes (1 MB = 1,000,000 bytes) and must be numbers above
+  zero. The checkboxes map to the include_* options of ArchiveSettings.
 
 Edge cases
 ----------
-Additional edge-case guarantees are not established by this header; existing implementation and tests remain unchanged.
+settings_from_gui raises ValueError naming the field for text that is not a number, NaN, infinity,
+  zero or a negative number; before 3.0.0 a negative limit was accepted and made every file look too
+  large. Pressing the button (or the Calendar tab's Create Snapshot Today) while a task is running
+  does nothing but say so in the status bar. A failure is shown in a message and the status bar;
+  the half-built snapshot is discarded by the engine. Warnings from the engine (a file that changed
+  while it was archived) are appended to the completion message.
 
 Known limitations
 -----------------
-This header update does not establish complete behavioral, platform, or security validation.
+No progress bar or cancel; the status bar shows the stage the engine reports.
 
 Examples
 --------
-Inspect the definitions below and the project documentation for supported usage.
-
-Additional module documentation
--------------------------------
-ui.snapshot_tab
-
-Create Snapshot tab: archive metadata, snapshot options, size limits,
-and snapshot creation.
+    tab = app.snapshot_tab
+    tab.start_snapshot("C:/Lab/Notebooks", tab.settings_from_gui(), announce=True)
 """
 
 from __future__ import annotations
 
 import tkinter as tk
+from collections.abc import Callable
 from tkinter import messagebox
+from typing import Any
 
-from engine.settings import ArchiveSettings
+from engine.settings import ArchiveSettings, SnapshotResult, megabytes_to_bytes
 from engine.snapshot_builder import create_snapshot
 from engine.snapshot_writer import human_bytes
 
@@ -54,6 +61,7 @@ class SnapshotTab:
         self.app = app
         self.frame = tk.Frame(notebook)
         notebook.add(self.frame, text="Create Snapshot")
+        self.create_button: tk.Button | None = None
 
         self.build()
 
@@ -118,29 +126,22 @@ class SnapshotTab:
             row=1, column=1, sticky="w", padx=8
         )
 
-        tk.Button(
+        self.create_button = tk.Button(
             self.frame,
             text="Create Archive Snapshot",
             command=self.create_snapshot_from_gui,
             height=2,
             width=32,
             font=("Segoe UI", 12, "bold"),
-        ).pack(pady=18)
+        )
+        self.create_button.pack(pady=18)
 
     def settings_from_gui(self) -> ArchiveSettings:
         """
         Build ArchiveSettings from the current GUI values.
+
+        Raises ValueError, naming the field, when a size limit is not a number above zero.
         """
-        try:
-            max_file_bytes = int(float(self.app.max_file_mb.get()) * 1_000_000)
-        except ValueError:
-            raise ValueError("Max File MB must be numeric.")
-
-        try:
-            max_total_bytes = int(float(self.app.max_total_mb.get()) * 1_000_000)
-        except ValueError:
-            raise ValueError("Max Total MB must be numeric.")
-
         return ArchiveSettings(
             archive_name=self.app.archive_name.get().strip(),
             archive_description=self.app.archive_description.get().strip(),
@@ -149,8 +150,56 @@ class SnapshotTab:
             include_folder_tree=self.app.include_tree.get(),
             include_diff_report=self.app.include_diff.get(),
             include_project_context_bundle=self.app.include_project_context.get(),
-            max_file_bytes=max_file_bytes,
-            max_total_bytes=max_total_bytes,
+            max_file_bytes=megabytes_to_bytes(self.app.max_file_mb.get(), "Max File MB"),
+            max_total_bytes=megabytes_to_bytes(self.app.max_total_mb.get(), "Max Total MB"),
+        )
+
+    def start_snapshot(
+        self,
+        folder: str,
+        settings: ArchiveSettings,
+        announce: bool = True,
+        on_finish: Callable[[SnapshotResult | None, BaseException | None], None] | None = None,
+    ) -> bool:
+        """
+        Make a snapshot on a background thread.
+
+        announce=True shows a message when it ends (manual use); daily mode passes False and
+        reports through the status bar only. on_finish(result, error) is called either way.
+        Returns False when other work is already running.
+        """
+
+        def work(progress: Callable[[str], None]) -> SnapshotResult:
+            return create_snapshot(folder, settings=settings, progress=progress)
+
+        def done(result: Any, error: BaseException | None) -> None:
+            if error is not None:
+                self.app.status.set(f"Snapshot failed: {error}")
+                if announce:
+                    messagebox.showerror("Snapshot Failed", str(error))
+            else:
+                self.app.status.set(
+                    f"Snapshot complete: {result.export_dir} "
+                    f"({result.included_count} files, "
+                    f"{human_bytes(result.total_included_bytes)})"
+                )
+                if announce:
+                    text = (
+                        f"Snapshot folder:\n{result.export_dir}\n\n"
+                        f"Included files: {result.included_count}\n"
+                        f"Skipped files: {result.skipped_count}\n"
+                        f"Included size: {human_bytes(result.total_included_bytes)}"
+                    )
+                    if result.warnings:
+                        text += "\n\nWarnings:\n" + "\n".join(f"- {w}" for w in result.warnings)
+                    messagebox.showinfo("Snapshot Complete", text)
+                self.app.calendar_tab.refresh()
+            if on_finish is not None:
+                on_finish(result if error is None else None, error)
+
+        buttons = [self.create_button] if self.create_button is not None else []
+        return self.app.run_background(
+            "Creating archive snapshot...", work, done, buttons=buttons, announce=announce
         )
 
     def create_snapshot_from_gui(self) -> None:
@@ -163,31 +212,15 @@ class SnapshotTab:
             messagebox.showerror("Missing Folder", "Select an archive folder first.")
             return
 
+        if self.app.busy:
+            self.app.status.set("Another task is still running; wait for it to finish.")
+            return
+
         try:
-            self.app.settings_tab.save_settings_from_gui(show_message=False)
-            self.app.status.set("Creating archive snapshot...")
-            self.app.window.update_idletasks()
+            settings = self.settings_from_gui()
+        except ValueError as exc:
+            messagebox.showerror("Invalid Setting", str(exc))
+            return
 
-            result = create_snapshot(folder, settings=self.settings_from_gui())
-
-            self.app.status.set(
-                f"Snapshot complete: {result.export_dir} "
-                f"({result.included_count} files, "
-                f"{human_bytes(result.total_included_bytes)})"
-            )
-
-            messagebox.showinfo(
-                "Snapshot Complete",
-                (
-                    f"Snapshot folder:\n{result.export_dir}\n\n"
-                    f"Included files: {result.included_count}\n"
-                    f"Skipped files: {result.skipped_count}\n"
-                    f"Included size: {human_bytes(result.total_included_bytes)}"
-                ),
-            )
-
-            self.app.calendar_tab.refresh()
-        except Exception as exc:
-            self.app.status.set(f"Snapshot failed: {exc}")
-            messagebox.showerror("Snapshot Failed", str(exc))
-
+        self.app.settings_tab.save_settings_from_gui(show_message=False)
+        self.start_snapshot(folder, settings, announce=True)

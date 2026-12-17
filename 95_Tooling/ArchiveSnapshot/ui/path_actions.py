@@ -3,46 +3,46 @@ File: ui/path_actions.py
 
 Purpose
 -------
-ui.path_actions
+Shared folder and file actions for the tabs: choosing the archive folder, opening a folder or file
+  in the system's file browser or default application, creating and opening the Project Context
+  Helper inbox, and the "Archive Folder" picker widget every tab starts with.
 
 Communication / relationships
 -----------------------------
-Direct module imports: __future__, os, tkinter, pathlib, tkinter, engine.project_context_import.
+Used by every tab in ui/ (build_folder_picker, open_path) and by ui/app.py (PathActions). Calls
+  engine/project_context_import.ensure_project_context_active_dir. Imports tkinter.
 
 Settings / parameters
 ---------------------
-No uppercase module-level settings are declared; parameters remain defined in the code below.
+open_path(path) takes a folder or file. build_folder_picker(parent, app) takes a tab frame and the
+  app object (it reads app.selected_folder and calls app.path_actions and app.calendar_tab).
 
 Edge cases
 ----------
-Additional edge-case guarantees are not established by this header; existing implementation and tests remain unchanged.
+open_path uses os.startfile on Windows, `open` on macOS and `xdg-open` elsewhere, started without a
+  shell so a path containing spaces or shell characters is passed as one argument. If no opener exists
+  (a minimal Linux install) the path is shown in a message instead; before 3.0.0 only Windows could
+  open anything and every other system only displayed the path. A failure to open is reported in a
+  message, not raised.
 
 Known limitations
 -----------------
-This header update does not establish complete behavioral, platform, or security validation.
+The default application chosen by the operating system decides what opening a .json or .md file
+  does; ArchiveSnapshot does not control it. The macOS and Linux openers could not be tested on those
+  systems when this was written.
 
 Examples
 --------
-Inspect the definitions below and the project documentation for supported usage.
+    from ui.path_actions import open_path
 
-Additional module documentation
--------------------------------
-ui.path_actions
-
-Shared filesystem and folder-picker actions used across ArchiveSnapshot's
-GUI tabs.
-
-This module contains no engine logic beyond calling into
-engine.project_context_import to locate the Project Context Helper
-inbox folder. It opens paths in the system file browser / default
-application and builds the reusable "Archive Folder" picker widget
-shared by the Calendar, Create Snapshot, Compare, Verify, and Settings
-tabs.
+    open_path(Path("C:/Lab/Notebooks/ARCHIVE_SNAPSHOT"))
 """
 
 from __future__ import annotations
 
 import os
+import subprocess
+import sys
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox
@@ -50,13 +50,34 @@ from tkinter import filedialog, messagebox
 from engine.project_context_import import ensure_project_context_active_dir
 
 
+def open_command(path: Path, platform: str = sys.platform) -> list[str] | None:
+    """
+    Return the argument list that opens a path on this platform, or None on Windows where
+    os.startfile is used instead.
+    """
+    if hasattr(os, "startfile"):
+        return None
+    if platform == "darwin":
+        return ["open", str(path)]
+    return ["xdg-open", str(path)]
+
+
 def open_path(path: Path) -> None:
     """
     Open a path in the system file browser / default application.
     """
     try:
-        os.startfile(path)
-    except AttributeError:
+        command = open_command(path)
+        if command is None:
+            os.startfile(str(path))  # type: ignore[attr-defined]
+        else:
+            subprocess.Popen(
+                command,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+    except FileNotFoundError:
         messagebox.showinfo("Path", str(path))
     except Exception as exc:
         messagebox.showerror("Open Failed", str(exc))
@@ -101,7 +122,11 @@ class PathActions:
             return
 
         root = Path(folder).expanduser().resolve()
-        inbox = ensure_project_context_active_dir(root)
+        try:
+            inbox = ensure_project_context_active_dir(root)
+        except OSError as exc:
+            messagebox.showerror("Inbox Failed", str(exc))
+            return
         open_path(inbox)
 
 
@@ -145,4 +170,3 @@ def build_folder_picker(parent: tk.Frame, app) -> tk.LabelFrame:
     ).pack(side="left", padx=(8, 0))
 
     return frame
-

@@ -3,34 +3,38 @@ File: ui/calendar_tab.py
 
 Purpose
 -------
-ui.calendar_tab
+The Calendar tab: a month grid that marks the days that have snapshots, a details panel for the
+  selected day's latest snapshot, and buttons that open that snapshot's folder and files (summary,
+  manifest, folder tree, change report and the attached Project Context Helper files).
 
 Communication / relationships
 -----------------------------
-Direct module imports: __future__, calendar, datetime, tkinter, pathlib, tkinter, engine.app_info, engine.project_context_import, engine.snapshot_writer, engine.snapshot_index, .path_actions.
+Built first by ui/app.py, because every tab's folder picker calls its refresh(). Reads snapshots through
+  engine/snapshot_index.snapshots_by_date, describes an attached bundle with
+  engine/project_context_import.project_context_display_text, formats sizes with
+  engine/snapshot_writer.human_bytes, and opens files with ui/path_actions.open_path. The Create
+  Snapshot Today button calls ui/snapshot_tab.py. It writes nothing.
 
 Settings / parameters
 ---------------------
-No uppercase module-level settings are declared; parameters remain defined in the code below.
+The shown month is app.current_year and app.current_month; Previous Month, Next Month and Today
+  change them. The week starts on Sunday. Green days have at least one snapshot and show how many.
 
 Edge cases
 ----------
-Additional edge-case guarantees are not established by this header; existing implementation and tests remain unchanged.
+A day with several snapshots shows the latest one and how many there were. A folder that cannot be read
+  shows an empty calendar rather than an error. Opening a file the snapshot does not have (no change
+  report for the first snapshot, no bundle) shows a message naming the missing file.
 
 Known limitations
 -----------------
-This header update does not establish complete behavioral, platform, or security validation.
+Only the latest snapshot of a day can be selected here; older ones from the same day are reachable
+  with python run.py list / verify / check by name. The grid is rebuilt on every refresh, which is
+  instant for a month but re-reads every manifest in the store.
 
 Examples
 --------
-Inspect the definitions below and the project documentation for supported usage.
-
-Additional module documentation
--------------------------------
-ui.calendar_tab
-
-Calendar tab: browse months, see which days have snapshots, inspect a
-selected date's snapshot details, and open a snapshot's generated files.
+    Pick the archive folder, click a green day, then Open Summary.
 """
 
 from __future__ import annotations

@@ -3,88 +3,53 @@ File: engine/change_report.py
 
 Purpose
 -------
-engine.change_report
-Compares two snapshot manifests and builds a Markdown change report
-describing added, removed, modified, and unchanged files.
+Compare two snapshots by their manifests and say what was added, removed, modified or moved, and
+  how sure the comparison is. It never touches the source folder or the archived files; it
+  reads two ARCHIVE_MANIFEST.json files.
 
 Communication / relationships
 -----------------------------
-Direct module imports: __future__, json, pathlib, .app_info.
+Called by snapshot_builder.py (the CHANGES_SINCE_PREVIOUS.md written with each snapshot), the CLI
+  (compare) and the Compare tab. Reads manifests through manifest.py. The report text is
+  Markdown built by build_diff_markdown.
 
 Settings / parameters
 ---------------------
-No uppercase module-level settings are declared; parameters remain defined in the code below.
+compare_manifests(old, new) takes two manifest dictionaries and returns a dictionary:
+  added, removed, modified (lists of paths), moved (list of {"from", "to"}), the matching
+  *_count values, unchanged_count, old_created, new_created and hash_comparison. A file is
+  modified when its SHA-256 differs, or its size differs, or - when either snapshot has no hash for
+  that file - when its size differs.
 
 Edge cases
 ----------
-Additional edge-case guarantees are not established by this header; existing implementation and tests remain unchanged.
+When either snapshot was made without hashes the comparison for that file falls back to size
+  alone and the report says so in a warning; before 3.0.0 a hashed snapshot compared with an
+  unhashed one listed every file as modified. Paths are compared with / as the separator so a
+  snapshot made on Windows and one made on Linux line up. moved lists a file that disappeared
+  from one path and appeared at another with the same non-empty content, only when exactly one
+  removed and one added file share that SHA-256; it is information, and the same files also
+  stay in added and removed.
 
 Known limitations
 -----------------
-This header update does not establish complete behavioral, platform, or security validation.
+A comparison by size alone can miss an edit that keeps the size. moved cannot be found without
+  hashes and does not detect a file that was moved and edited. Modification times are recorded
+  in the manifests but not compared.
 
 Examples
 --------
-Inspect the definitions below and the project documentation for supported usage.
+    from engine.change_report import build_diff_markdown, compare_snapshot_dirs
 
-Additional module documentation
--------------------------------
-engine.change_report
-Compares two snapshot manifests and builds a Markdown change report
-describing added, removed, modified, and unchanged files.
-
-The comparison also records whether both snapshots carried SHA256 hashes.
-When either snapshot was created with hashing disabled, the diff falls
-back to size-only detection, which can miss an edit that leaves a file's
-size unchanged. The report discloses this explicitly so it never
-overstates its own confidence.
+    diff = compare_snapshot_dirs(old_snapshot_dir, new_snapshot_dir)
+    print(build_diff_markdown(diff))
 """
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
-from .app_info import MANIFEST_FILENAME
-
-
-def load_manifest(snapshot_dir: Path) -> dict:
-    """
-    Load a snapshot manifest.
-    """
-    path = snapshot_dir / MANIFEST_FILENAME
-    if not path.exists():
-        raise FileNotFoundError(f"Manifest not found: {path}")
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def file_map(manifest: dict) -> dict[str, dict]:
-    """
-    Convert included files into a relative-path map.
-    """
-    return {
-        item.get("relative_path", ""): item
-        for item in manifest.get("included_files", [])
-        if item.get("relative_path")
-    }
-
-
-def manifest_has_hashes(manifest: dict) -> bool:
-    """
-    Return True if this snapshot can be compared by hash.
-
-    Prefers the recorded include_hashes setting, then falls back to
-    checking whether the included files actually carry sha256 values. An
-    empty snapshot is treated as hashed, since there is nothing whose
-    change could be silently missed.
-    """
-    settings = manifest.get("settings")
-    if isinstance(settings, dict) and "include_hashes" in settings:
-        return bool(settings["include_hashes"])
-    included = manifest.get("included_files", [])
-    if not included:
-        return True
-    return all(item.get("sha256") for item in included)
+from .manifest import file_map, load_manifest, manifest_has_hashes
 
 
 def compare_manifests(old_manifest: dict, new_manifest: dict) -> dict:
@@ -113,7 +78,14 @@ def compare_manifests(old_manifest: dict, new_manifest: dict) -> dict:
         old_size = old_item.get("size_bytes")
         new_size = new_item.get("size_bytes")
 
-        if old_hash != new_hash or old_size != new_size:
+        if old_size != new_size:
+            changed = True
+        elif old_hash and new_hash:
+            changed = old_hash != new_hash
+        else:
+            changed = False
+
+        if changed:
             modified.append(path)
         else:
             unchanged.append(path)
@@ -122,16 +94,34 @@ def compare_manifests(old_manifest: dict, new_manifest: dict) -> dict:
         manifest_has_hashes(old_manifest) and manifest_has_hashes(new_manifest)
     )
 
+    removed_by_hash: dict[str, list[str]] = {}
+    added_by_hash: dict[str, list[str]] = {}
+    for path in removed:
+        item = old_files[path]
+        if item.get("sha256") and item.get("size_bytes"):
+            removed_by_hash.setdefault(item["sha256"], []).append(path)
+    for path in added:
+        item = new_files[path]
+        if item.get("sha256") and item.get("size_bytes"):
+            added_by_hash.setdefault(item["sha256"], []).append(path)
+    moved = [
+        {"from": removed_by_hash[digest][0], "to": added_by_hash[digest][0]}
+        for digest in sorted(removed_by_hash)
+        if len(removed_by_hash[digest]) == 1 and len(added_by_hash.get(digest, [])) == 1
+    ]
+
     return {
         "old_created": old_manifest.get("created", ""),
         "new_created": new_manifest.get("created", ""),
         "added": added,
         "removed": removed,
         "modified": modified,
+        "moved": moved,
         "unchanged_count": len(unchanged),
         "added_count": len(added),
         "removed_count": len(removed),
         "modified_count": len(modified),
+        "moved_count": len(moved),
         "hash_comparison": hash_comparison,
     }
 
@@ -207,5 +197,16 @@ def build_diff_markdown(diff: dict) -> str:
     else:
         lines.append("- No modified files.")
 
-    return "\n".join(lines)
+    if diff.get("moved"):
+        lines.append("")
+        lines.append("## Possible Moves")
+        lines.append("")
+        lines.append(
+            "These files also appear above as removed and added; their content is "
+            "identical, so each is most likely one file that was moved or renamed."
+        )
+        lines.append("")
+        for move in diff["moved"]:
+            lines.append(f"- `{move['from']}` -> `{move['to']}`")
 
+    return "\n".join(lines)

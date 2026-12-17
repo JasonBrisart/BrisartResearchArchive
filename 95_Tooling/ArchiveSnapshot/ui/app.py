@@ -3,44 +3,50 @@ File: ui/app.py
 
 Purpose
 -------
-ui.app
+The main window of ArchiveSnapshot: it creates the Tk window, the shared state every tab reads
+  (the selected folder, the snapshot options, daily mode), builds the six tabs, and runs slow work
+  in the background so the window stays responsive.
 
 Communication / relationships
 -----------------------------
-Direct module imports: __future__, datetime, tkinter, tkinter, engine.app_info, engine.settings, .about_tab, .app_settings, .calendar_tab, .comparison_tab, .path_actions, .settings_tab, .snapshot_tab, .verification_tab.
+Started by cli.py (run_gui) when no command is given. Builds the tabs in ui/calendar_tab.py,
+  snapshot_tab.py, comparison_tab.py, verification_tab.py, settings_tab.py and about_tab.py, loads
+  the saved settings from ui/app_settings.py, and uses ui/background.py to run work on a thread.
+  Every tab reaches the others through the app object (app.calendar_tab, app.snapshot_tab, ...).
+  Imports tkinter; no other part of the program does except the tabs and path_actions.py.
 
 Settings / parameters
 ---------------------
-No uppercase module-level settings are declared; parameters remain defined in the code below.
+Window size 1040x760, minimum 920x680. The Tk variables (selected_folder, archive_name,
+  include_zip, ...) start from the saved AppSettings. app.busy is True while background work runs.
 
 Edge cases
 ----------
-Additional edge-case guarantees are not established by this header; existing implementation and tests remain unchanged.
+run_background refuses to start a second piece of work while one is running and says so in the
+  status bar. When the work ends, the buttons it disabled are enabled again even if it failed. The
+  calendar tab is built first because every other tab's folder picker refreshes it. The daily-mode
+  check loop starts a minute after the window opens.
 
 Known limitations
 -----------------
-This header update does not establish complete behavioral, platform, or security validation.
+There is no cancel for background work and closing the window does not wait for it. The window is
+  not resizable below its minimum size and has not been tested at high-DPI scaling beyond what Tk
+  provides.
 
 Examples
 --------
-Inspect the definitions below and the project documentation for supported usage.
+    from ui.app import run_gui
 
-Additional module documentation
--------------------------------
-ui.app
-
-Main ArchiveSnapshot GUI application: window setup, shared state, and
-tab coordination.
-
-All archival logic lives in the engine package. This module and its
-sibling tab modules contain only presentation logic.
+    run_gui()
 """
 
 from __future__ import annotations
 
 import datetime
 import tkinter as tk
+from collections.abc import Callable, Iterable
 from tkinter import ttk
+from typing import Any
 
 from engine.app_info import (
     APP_NAME,
@@ -53,6 +59,7 @@ from engine.settings import StoredSnapshot
 
 from .about_tab import AboutTab
 from .app_settings import load_app_settings
+from .background import run_in_background
 from .calendar_tab import CalendarTab
 from .comparison_tab import ComparisonTab
 from .path_actions import PathActions
@@ -95,6 +102,7 @@ class ArchiveSnapshotApp:
 
         self.status = tk.StringVar(value="Select an archive folder.")
         self.selected_snapshot: StoredSnapshot | None = None
+        self.busy = False
 
         today = datetime.datetime.now()
         self.current_year = today.year
@@ -150,6 +158,45 @@ class ArchiveSnapshotApp:
         )
         status_bar.pack(side="bottom", fill="x")
 
+    def run_background(
+        self,
+        label: str,
+        work: Callable[[Callable[[str], None]], Any],
+        on_done: Callable[[Any, BaseException | None], None],
+        buttons: Iterable[Any] = (),
+        announce: bool = True,
+    ) -> bool:
+        """
+        Run work(progress) on a thread and call on_done(result, error) on the window's thread.
+
+        Returns False, starting nothing, when other work is already running. While the work runs
+        the status bar shows label and then each progress sentence, and the given buttons are
+        disabled.
+        """
+        if self.busy:
+            if announce:
+                self.status.set("Another task is still running; wait for it to finish.")
+            return False
+        self.busy = True
+        held = list(buttons)
+        for button in held:
+            button.config(state="disabled")
+        self.status.set(label)
+
+        def finished(result: Any, error: BaseException | None) -> None:
+            self.busy = False
+            for button in held:
+                button.config(state="normal")
+            on_done(result, error)
+
+        run_in_background(
+            self.window,
+            work,
+            on_progress=lambda text: self.status.set(f"{label} {text}"),
+            on_done=finished,
+        )
+        return True
+
     def run(self) -> None:
         """
         Start the Tkinter main loop.
@@ -163,4 +210,3 @@ def run_gui() -> None:
     """
     app = ArchiveSnapshotApp()
     app.run()
-

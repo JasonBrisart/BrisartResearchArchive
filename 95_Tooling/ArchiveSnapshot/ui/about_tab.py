@@ -3,33 +3,31 @@ File: ui/about_tab.py
 
 Purpose
 -------
-ui.about_tab
+The About tab: what ArchiveSnapshot is for, how the program is organised, and how it differs from
+  Project Context Helper.
 
 Communication / relationships
 -----------------------------
-Direct module imports: __future__, tkinter, engine.app_info.
+Built by ui/app.py. Reads the name, version, author and repository from engine/app_info.py. It has
+  no behaviour and calls nothing else.
 
 Settings / parameters
 ---------------------
-No uppercase module-level settings are declared; parameters remain defined in the code below.
+None. The text wraps to the width of the window.
 
 Edge cases
 ----------
-Additional edge-case guarantees are not established by this header; existing implementation and tests remain unchanged.
+The wrapping width follows the tab: it is recomputed whenever the tab is resized, with a floor of
+  200 pixels, so no line is cut off in a narrow window. Before 3.0.0 the width was fixed at 820
+  pixels.
 
 Known limitations
 -----------------
-This header update does not establish complete behavioral, platform, or security validation.
+The text is plain; it does not link to the documentation.
 
 Examples
 --------
-Inspect the definitions below and the project documentation for supported usage.
-
-Additional module documentation
--------------------------------
-ui.about_tab
-
-About tab: application description and architecture overview.
+    Open the About tab from the window.
 """
 
 from __future__ import annotations
@@ -37,6 +35,14 @@ from __future__ import annotations
 import tkinter as tk
 
 from engine.app_info import APP_NAME, APP_VERSION, AUTHOR, REPOSITORY_NAME
+
+MIN_WRAP = 200
+WRAP_MARGIN = 44
+
+
+def wrap_width(widget_width: int) -> int:
+    """Return the label wrap length for a tab that is widget_width pixels wide."""
+    return max(MIN_WRAP, widget_width - WRAP_MARGIN)
 
 
 class AboutTab:
@@ -66,9 +72,10 @@ class AboutTab:
             "What changed over time?\n"
             "Can the preserved files be verified?\n\n"
             "Architecture:\n\n"
-            "engine/       \u2014 scanning, snapshot creation, timeline, diff, verify\n"
-            "automation/   \u2014 headless daily snapshot runner (no GUI required)\n"
-            "ui/           \u2014 this calendar interface\n\n"
+            "run.py, cli.py \u2014 start the program and the command line\n"
+            "engine/        \u2014 scanning, snapshot creation, index, diff, verify, check, retention\n"
+            "automation/    \u2014 headless daily snapshot runner (no GUI required)\n"
+            "ui/            \u2014 this calendar interface\n\n"
             "How this differs from Project Context Helper:\n\n"
             "Project Context Helper explains a software project.\n"
             "ArchiveSnapshot preserves a historical record.\n\n"
@@ -89,4 +96,7 @@ class AboutTab:
             wraplength=820,
         )
         label.pack(fill="both", expand=True, padx=22, pady=22)
-
+        label.bind(
+            "<Configure>",
+            lambda event: label.configure(wraplength=wrap_width(event.width)),
+        )

@@ -1,8 +1,8 @@
-# File: .github/workflows/test-aio-launcher-prerelease.yml
+# File: .github/workflows/test-95-archive-snapshot.yml
 #
 # Purpose
 # -------
-# Validate aio-launcher-prerelease source syntax and run its discovered regression tests.
+# Validate 95_Tooling/ArchiveSnapshot source syntax and run its discovered regression tests.
 #
 # Communication / relationships
 # -----------------------------
@@ -11,7 +11,8 @@
 #
 # Settings / parameters
 # ---------------------
-# Python 3.14 on Ubuntu; project-scoped working directory and PYTHONPATH.
+# Python 3.14 on Ubuntu; project-scoped working directory and PYTHONPATH (the project folder
+# holds run.py, cli.py and version.py, and engine/, automation/ and ui/ import from it).
 # Triggers on project changes, this workflow, or manual dispatch.
 #
 # Edge cases
@@ -23,28 +24,29 @@
 # -----------------
 # Installs pytest for CI only; application dependencies are not inferred.
 # Syntax checks are not behavioral tests. No coverage or security certification.
-# No interactive GUI, platform matrix, or executable-build validation.
+# The window is exercised on a stand-in for tkinter (tests/gui_scenario.py), not on a real
+# display. No platform matrix or executable-build validation.
 #
 # Examples
 # --------
-# Edit aio-launcher-prerelease/ or run this workflow manually from Actions.
+# Edit 95_Tooling/ArchiveSnapshot/ or run this workflow manually from Actions.
 #
 
-name: Launcher | AIO Prerelease | Headless Regression Tests
+name: 95 | Archive Snapshot | Python Tests
 
 'on':
   push:
     branches:
       - main
     paths:
-      - aio-launcher-prerelease/**
-      - .github/workflows/test-aio-launcher-prerelease.yml
+      - 95_Tooling/ArchiveSnapshot/**
+      - .github/workflows/test-95-archive-snapshot.yml
   pull_request:
     branches:
       - main
     paths:
-      - aio-launcher-prerelease/**
-      - .github/workflows/test-aio-launcher-prerelease.yml
+      - 95_Tooling/ArchiveSnapshot/**
+      - .github/workflows/test-95-archive-snapshot.yml
   workflow_dispatch: null
 
 permissions:
@@ -57,10 +59,10 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: aio-launcher-prerelease
+        working-directory: 95_Tooling/ArchiveSnapshot
     env:
       PYTHONUNBUFFERED: '1'
-      PROJECT_LABEL: Launcher | AIO Prerelease | Headless Regression Tests
+      PROJECT_LABEL: 95 | Archive Snapshot | Python Tests
     steps:
 
       - name: Check out repository
@@ -73,7 +75,7 @@ jobs:
 
       - name: Prepare reports and show Python environment
         run: |
-          REPORT_DIR="$RUNNER_TEMP/aio-launcher-prerelease-reports"
+          REPORT_DIR="$RUNNER_TEMP/95-archive-snapshot-reports"
           printf 'REPORT_DIR=%s\n' "$REPORT_DIR" >> "$GITHUB_ENV"
           mkdir -p "$REPORT_DIR"
           python --version
@@ -160,7 +162,7 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: aio-launcher-prerelease-test-reports
+          name: 95-archive-snapshot-test-reports
           path: ${{ env.REPORT_DIR }}
           if-no-files-found: warn
           retention-days: 7
