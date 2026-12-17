@@ -34,4 +34,4 @@ From the directory containing run.py:
     print(f"ArchiveSnapshot {__version__}")
 """
 
-__version__ = "3.0.2"
+__version__ = "3.0.3"

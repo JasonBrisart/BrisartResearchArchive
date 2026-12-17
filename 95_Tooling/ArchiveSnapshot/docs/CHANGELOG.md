@@ -2,6 +2,20 @@
 
 All notable changes to **ArchiveSnapshot** are documented in this file.
 
+## [3.0.3] - 2026-12-16 - Removes a test that checked the folder layout instead of the program
+
+3.0.3 removes one test, `test_the_old_entry_point_is_gone` in `tests/test_cli.py`, which failed the 95 | Archive Snapshot check on GitHub after 3.0.0 to 3.0.2 were copied into the repository. The test asserted that no file named `main.py` exists beside `run.py`. That is a statement about what is left in a folder, not about what the program does: copying a release over an existing folder adds and replaces files but never deletes the ones the release removed, so a `main.py` left over from 2.1.2 made the check fail even though every line of the new code was correct. In the run that failed, 214 of the 215 tests passed on Python 3.14, and the one failure was this test. No program code, documentation of behaviour, or other test changed.
+
+The removal follows the standing rule that tests verify behaviour and compatibility rather than arbitrary file structure. It does not mean the stale file is harmless: a leftover `main.py` still sits in the project root, which is meant to hold only `run.py`, `cli.py` and `version.py`, and it was written for the 2.1.2 layout, so it should be deleted from the repository, along with the `__init__.py` files in `engine/`, `automation/` and `ui/`, the `README.md` and `CHANGELOG.md` beside `run.py` (they now live in `docs/`), and `.github/workflows/test-98-archive-snapshot.yml`. The release itself does not need them, and nothing the tests exercise reads them. What still guards the entry point is behaviour: `test_importing_run_and_cli_loads_no_tkinter_and_starts_nothing` and the process-level tests in `tests/test_cli.py` start `run.py` itself.
+
+Verification for this release, stated by what was and was not executed. Executed, on Python 3.12.16 on Linux: the full suite after the removal, 214 tests, all passing. The failing GitHub run was read from the log supplied, not re-run: it shows the 95 workflow installing Python 3.14 and running 215 tests with the single failure named above, which is the first evidence that the suite also passes on 3.14 and on a GitHub-hosted Linux runner. Not executed: the workflow again after this change, Windows and macOS, and the window on a real display. The one annotated warning on that run was not part of the text supplied and has not been looked at.
+
+### Removed
+- `tests/test_cli.py`: `test_the_old_entry_point_is_gone`, and its mention in the file header. The suite is 214 tests; `tests/test_cli.py` holds 16.
+
+### Changed
+- `version.py`: `3.0.3`.
+
 ## [3.0.2] - 2026-12-16 - Parent project name written as one word
 
 3.0.2 corrects the name introduced in 3.0.1: the parent project is written as one word, BrisartResearchArchive, which is also how the repository is named, and not as three words. Only the value of `REPOSITORY_NAME` in `engine/app_info.py` changes, together with the two documentation lines and the tests that quote it. The behaviour of the program, the snapshot layout, the file names, the ZIP contents, the command line and the window are unchanged.

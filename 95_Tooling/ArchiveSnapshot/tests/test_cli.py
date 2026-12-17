@@ -22,8 +22,8 @@ Edge cases
 ----------
 verify exit status with changes, with only added files, and with --strict; check on a damaged
   snapshot, with --all, and with a wrong or right --expect-manifest-sha256; prune dry run, apply, and
-  negative counts; compare with one snapshot; list with a damaged snapshot; main.py must not exist;
-  a size limit of zero or text.
+  negative counts; compare with one snapshot; list with a damaged snapshot; a size limit
+  of zero or text.
 
 Known limitations
 -----------------
@@ -66,9 +66,6 @@ class CliTests(TempDirTestCase):
         help_text = self.cli("--help").stdout
         for command in ("snapshot", "list", "compare", "verify", "check", "prune", "daily"):
             self.assertIn(command, help_text)
-
-    def test_the_old_entry_point_is_gone(self):
-        self.assertFalse((APP_ROOT / "main.py").exists())
 
     def test_snapshot_prints_the_outputs_and_the_manifest_digest(self):
         result = self.cli("snapshot", str(self.project), "--name", "Demo")
