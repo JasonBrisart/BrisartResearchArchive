@@ -7,9 +7,8 @@ Exercise external API discovery and import origin.
 
 Protected scenarios: TestNativePath verifies prefers official in named archive folder;
 TestNativePath verifies supports flat archive folder when official incomplete;
-TestNativePath verifies supports previous archive spelling; TestNativePath verifies
-offline startup does not require web only helpers; TestNativePath verifies override
-wins.
+TestNativePath verifies offline startup does not require web only helpers;
+TestNativePath verifies override wins.
 
 Protected scenarios: TestNativePath verifies invalid override does not fall back;
 TestNativePath verifies local copy cannot satisfy dependency; TestNativePath verifies
@@ -35,10 +34,9 @@ settings.
 
 Edge cases
 ----------
-Incomplete and in-project overrides and supported historical folder spellings.
+Incomplete and in-project overrides.
 
-Regression coverage includes TestNativePath.test_supports_previous_archive_spelling,
-TestNativePath.test_offline_startup_does_not_require_web_only_helpers,
+Regression coverage includes TestNativePath.test_offline_startup_does_not_require_web_only_helpers,
 TestNativePath.test_override_wins,
 TestNativePath.test_invalid_override_does_not_fall_back,
 TestNativePath.test_local_copy_cannot_satisfy_dependency,
@@ -82,13 +80,12 @@ class TestNativePath(unittest.TestCase):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         self.archive = Path(scratch.name).resolve() / 'Archive'
-        self.project = self.archive / '98_Tooling' / 'Offline_AI'
+        self.project = self.archive / '95_Tooling' / 'Offline_AI'
         self.project.mkdir(parents=True)
-        self.api = self.archive / "94_Native_API's"
+        self.api = self.archive / '90_Native_APIs'
 
     def test_prefers_official_in_named_archive_folder(self):
         make_stack(self.api)
-        make_stack(self.archive / "94_native apis" / "Official")
         official = make_stack(self.api / 'Official')
         self.assertEqual(native_path.find_native_dir(self.project, {}), official)
 
@@ -96,10 +93,6 @@ class TestNativePath(unittest.TestCase):
         make_stack(self.api / 'Official', skip='brisart_url.py')
         flat = make_stack(self.api)
         self.assertEqual(native_path.find_native_dir(self.project, {}), flat)
-
-    def test_supports_previous_archive_spelling(self):
-        other = make_stack(self.archive / '94_Native_API' / 'Official')
-        self.assertEqual(native_path.find_native_dir(self.project, {}), other)
 
     def test_offline_startup_does_not_require_web_only_helpers(self):
         helpers = {"brisart_hash.py", "brisart_inflate.py", "brisart_json.py",
@@ -122,7 +115,7 @@ class TestNativePath(unittest.TestCase):
 
     def test_local_copy_cannot_satisfy_dependency(self):
         local = make_stack(self.project / 'brisart_ai' / 'native')
-        with self.assertRaisesRegex(ImportError, "94_Native_API's"):
+        with self.assertRaisesRegex(ImportError, '90_Native_APIs'):
             native_path.find_native_dir(self.project, {})
         with self.assertRaisesRegex(ImportError, 'outside Offline_AI'):
             native_path.find_native_dir(self.project, {native_path.ENV_VAR: str(local)})

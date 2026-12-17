@@ -18,7 +18,7 @@ BrisartAI indexes local files and research notes, then answers questions using s
 
 ## Start here
 
-Keep `Offline_AI` under `98_Tooling` in the Archive, or point `BRISART_NATIVE_API` at an external folder holding `brisart_hash.py`, `brisart_inflate.py`, `brisart_json.py`, `brisart_markup.py` and `brisart_url.py`. In the Archive layout the loader prefers `94_Native_API's/Official`. It does not download or bundle the helpers. A full existing Official installation remains usable.
+Keep `Offline_AI` under `95_Tooling` in the Archive, or point `BRISART_NATIVE_API` at an external folder holding `brisart_hash.py`, `brisart_inflate.py`, `brisart_json.py`, `brisart_markup.py` and `brisart_url.py`. In the Archive layout the loader prefers `90_Native_APIs/Official`. It does not download or bundle the helpers. A full existing Official installation remains usable.
 
 From `Offline_AI`, run `python run.py` for the desktop (requires Tk) or use the CLI:
 
@@ -28,6 +28,7 @@ python cli.py ask "What is the permit fee?"
 python cli.py note "Experiment 14" "Check the readings against the baseline."
 python cli.py notes --limit 10
 python cli.py counts
+```
 
 ## Recovering existing encrypted archives
 

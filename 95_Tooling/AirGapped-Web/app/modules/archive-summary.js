@@ -1,3 +1,30 @@
+/*
+ * File: app/modules/archive-summary.js
+ *
+ * Purpose
+ * -------
+ * Renders the home-page summary: archive name, version, record counts, and the catalog validation result.
+ *
+ * Communication / relationships
+ * -----------------------------
+ * Reads `archive` metadata and records through `AGW.core.getData()` and runs `AGW.core.validateData()`. Rendered by `index.html` via `AGW.renderArchiveSummary(targetId)`.
+ *
+ * Settings / parameters
+ * ---------------------
+ * Version and description come from `archive/catalog/archive-data.js`.
+ *
+ * Edge cases
+ * ----------
+ * Errors and warnings are listed in a Catalog Validation panel; a clean catalog shows no panel.
+ *
+ * Known limitations
+ * -----------------
+ * Validation runs on every page load and is not cached.
+ *
+ * Examples
+ * --------
+ * AGW.renderArchiveSummary("archive-summary");
+ */
 (function () {
     "use strict";
     window.AGW = window.AGW || {};

@@ -4,6 +4,37 @@ All notable changes to BrisartAI are documented here, newest release first.
 
 ---
 
+## [1.6.1] - 2026-12-16 - Native API discovery follows the renumbered Archive
+
+A corrective release that brings BrisartAI's discovery of the external Brisart Native API stack in line with the renumbered Archive layout. The Native APIs folder is now `90_Native_APIs` and this application lives under `95_Tooling`, but `brisart_ai/native_path.py` still searched only for the retired `94_` spellings. Because `run.py`, `cli.py` and `scripts/run_tests.py` all call `native_path.install()` before importing any application code, every one of them stopped at an `ImportError` that listed only `94_` candidates, and no suite could be collected. The discovery rule now looks for the folder that exists, and the continuous-integration workflow that exercises this application now points at the folder this application actually occupies.
+
+Nothing about behavior beyond discovery changed. The five required modules (`brisart_hash.py`, `brisart_inflate.py`, `brisart_json.py`, `brisart_markup.py`, `brisart_url.py`) are the same, the `Official` subfolder is still preferred over a flat folder that holds the same modules, `BRISART_NATIVE_API` still overrides discovery and still fails without falling back when it is incomplete or points inside the project, and the check is still a presence check rather than a version or API compatibility check. The index schema, saved state, CLI commands, desktop interface, retrieval and answer behavior are untouched, and no reindexing or migration is needed. No feature is introduced.
+
+The one compatibility limit is deliberate: the old folder names are no longer searched. A checkout whose Native APIs folder is still called `94_Native_API's` must be renamed to `90_Native_APIs` or pointed at through `BRISART_NATIVE_API`.
+
+Verification covered discovery and version reporting only. `scripts/run_tests.py` was run on Linux with Python 3.12 against a copy of the `90_Native_APIs`, `95_Tooling/Offline_AI` and `97_Encryption` folders, on `brisart_ai/tests/test_native_path.py` and `brisart_ai/tests/test_version_info.py`: 10 tests passed with 5 subtests. Before the change the same runner failed at startup with the `ImportError` described above. The full suite was not run on Windows, the supported platform, or on Python 3.14 for this release, and the revised GitHub Actions workflow has not yet been executed.
+
+### Changed
+
+- `brisart_ai/native_path.py`: the four-entry `ARCHIVE_DIRNAMES` tuple is replaced by the single constant `ARCHIVE_DIRNAME = "90_Native_APIs"`. `_archive_candidates` now yields `<ancestor>/90_Native_APIs/Official` and then `<ancestor>/90_Native_APIs` for each ancestor of the project folder, in the same order as before. The other three spellings named folders that no longer exist, so keeping them only multiplied the paths probed per ancestor and padded the list printed in the error message. The error now lists only real candidates. The file header documents the single name and the override.
+- `brisart_ai/tests/test_native_path.py`: the fixture places the project at `95_Tooling/Offline_AI` and the Native APIs at `90_Native_APIs`, and `test_local_copy_cannot_satisfy_dependency` expects `90_Native_APIs` in the error text. The header no longer lists the removed scenario.
+- `.github/workflows/test-95-offline-ai.yml`, renamed from `test-98-brisart-ai.yml`: the working directory and trigger paths were `98_Tooling/BrisartAI`, a folder that no longer exists, so the workflow could not find the project. They now use `95_Tooling/Offline_AI` and also trigger on `90_Native_APIs/Official/**`, the linked dependency. Collection and the test run now go through `python scripts/run_tests.py` instead of bare `python -m pytest` with `PYTHONPATH`, because only the runner installs the Native API path before collection; direct pytest collection without the external helpers is recorded in `docs/TESTING.md` as failing. The workflow name, report folder and artifact name use `95` and `Offline_AI`.
+- `README.md` and `docs/README.md`: the launch folder is `95_Tooling/Offline_AI` and the preferred Native API folder is `90_Native_APIs/Official`.
+- `version.py`: `1.6.0` to `1.6.1`, including the example in its header. `brisart_ai/tests/test_version_info.py` reads the value through `brisart_ai/version_info.py` and needed no change.
+
+### Fixed
+
+- `run.py`, `cli.py` and `scripts/run_tests.py` no longer fail at startup with `Could not find the Brisart native stack` when the Archive uses the `90_Native_APIs` layout.
+- `README.md` said the application loads seven native modules. `REQUIRED_MODULES` and the imports in the source contain five, and the sentence now says five.
+- `docs/README.md` opened a `text` code fence in the Start here section and never closed it, so the headings and paragraphs from Recovering existing encrypted archives onward rendered as code. The fence is closed.
+
+### Removed
+
+- Discovery of the `94_Native_API's`, `94_native apis`, `94_Native_APIs` and `94_Native_API` folder spellings.
+- `test_supports_previous_archive_spelling` and the lowercase-spelling distractor inside `test_prefers_official_in_named_archive_folder`, which existed only for those spellings. `test_native_path.py` goes from 8 tests to 7.
+
+---
+
 ## [1.6.0] - 2026-11-26
 
 ### Workspace tab selection and library capacity

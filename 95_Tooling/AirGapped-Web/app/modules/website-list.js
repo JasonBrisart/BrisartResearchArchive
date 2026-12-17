@@ -1,3 +1,30 @@
+/*
+ * File: app/modules/website-list.js
+ *
+ * Purpose
+ * -------
+ * Renders the Websites page: one card per website with counts and tags, marking browser-stored sites with a "crawled" badge.
+ *
+ * Communication / relationships
+ * -----------------------------
+ * Reads through `AGW.core`. Rendered by `app/pages/websites.html` via `AGW.renderAllWebsites(targetId)`; `AGW.renderWebsiteList(targetId, websites)` renders any list.
+ *
+ * Settings / parameters
+ * ---------------------
+ * None.
+ *
+ * Edge cases
+ * ----------
+ * An empty list points the user at the Archiver.
+ *
+ * Known limitations
+ * -----------------
+ * Not paginated or sortable.
+ *
+ * Examples
+ * --------
+ * AGW.renderAllWebsites("websites");
+ */
 (function () {
     "use strict";
     window.AGW = window.AGW || {};

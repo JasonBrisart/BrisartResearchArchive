@@ -1,3 +1,30 @@
+/*
+ * File: app/modules/sitemap.js
+ *
+ * Purpose
+ * -------
+ * Renders a flat index of the core pages, every website, and every page.
+ *
+ * Communication / relationships
+ * -----------------------------
+ * Reads through `AGW.core`. Rendered by `app/pages/sitemap.html` via `AGW.renderSitemap(targetId)`.
+ *
+ * Settings / parameters
+ * ---------------------
+ * None.
+ *
+ * Edge cases
+ * ----------
+ * Empty catalogs show "No websites recorded." and "No pages recorded.".
+ *
+ * Known limitations
+ * -----------------
+ * Lists are not paginated.
+ *
+ * Examples
+ * --------
+ * AGW.renderSitemap("sitemap");
+ */
 (function () {
     "use strict";
     window.AGW = window.AGW || {};

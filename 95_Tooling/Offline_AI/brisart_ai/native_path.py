@@ -22,11 +22,12 @@ ordinary domain import.
 
 Settings / parameters
 ---------------------
-BRISART_NATIVE_API overrides ancestor discovery of the Official or flat API folder.
+BRISART_NATIVE_API overrides ancestor discovery of the Official or flat folder inside
+`90_Native_APIs`.
 
-Module configuration and named constants: ENV_VAR='BRISART_NATIVE_API', ARCHIVE_DIRNAMES
-(tuple, 4 entries), ARCHIVE_SUBDIR='Official', PROJECT_ROOT, REQUIRED_MODULES (tuple, 5
-entries).
+Module configuration and named constants: ENV_VAR='BRISART_NATIVE_API',
+ARCHIVE_DIRNAME='90_Native_APIs', ARCHIVE_SUBDIR='Official', PROJECT_ROOT, REQUIRED_MODULES
+(tuple, 5 entries).
 
 Call signatures: find_native_dir(project_root=PROJECT_ROOT, environ=None);
 install(project_root=PROJECT_ROOT, environ=None).
@@ -63,7 +64,7 @@ from pathlib import Path
 from typing import List, Mapping, Optional
 
 ENV_VAR = "BRISART_NATIVE_API"
-ARCHIVE_DIRNAMES = ("94_Native_API's", "94_native apis", "94_Native_APIs", "94_Native_API")
+ARCHIVE_DIRNAME = "90_Native_APIs"
 ARCHIVE_SUBDIR = "Official"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_MODULES = (
@@ -91,8 +92,7 @@ def _archive_candidates(project_root: Path) -> List[Path]:
     return [
         directory
         for parent in project_root.parents
-        for name in ARCHIVE_DIRNAMES
-        for directory in (parent / name / ARCHIVE_SUBDIR, parent / name)
+        for directory in (parent / ARCHIVE_DIRNAME / ARCHIVE_SUBDIR, parent / ARCHIVE_DIRNAME)
     ]
 
 

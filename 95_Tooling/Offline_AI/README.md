@@ -4,7 +4,7 @@ BrisartAI is a local-only, source-grounded research assistant. It imports files,
 
 ## Start
 
-From `98_Tooling/Offline_AI`:
+From `95_Tooling/Offline_AI`:
 
 ```text
 python run.py
@@ -25,7 +25,7 @@ The CLI has no `research` command or `--web` option.
 
 ## Dependencies and data
 
-The application loads seven native modules from the Archive's external `94_Native_API's/Official` folder. A detached checkout can point `BRISART_NATIVE_API` at the external directory containing those modules. No API implementation is bundled with Offline_AI.
+The application loads five native modules from the Archive's external `90_Native_APIs/Official` folder. A detached checkout can point `BRISART_NATIVE_API` at the external directory containing those modules. No API implementation is bundled with Offline_AI.
 
 On Windows, the SQLite index and settings live under `%APPDATA%\Brisart Research Archive\BrisartAI`. The `BRISARTAI_STATE_DIR` override selects another location. Eligible old state is migrated on startup without overwriting existing populated data.
 

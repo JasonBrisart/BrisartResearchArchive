@@ -1,3 +1,30 @@
+/*
+ * File: app/modules/website-detail.js
+ *
+ * Purpose
+ * -------
+ * Renders one website: description, tags, snapshots, pages, and imports, plus Export and Delete actions for crawled (browser-stored) sites.
+ *
+ * Communication / relationships
+ * -----------------------------
+ * Reads through `AGW.core`; exports through `AGW.siteExport.exportWebsite`. Rendered by `app/pages/website.html` via `AGW.renderWebsiteDetail(targetId)`; the site is chosen by `?id=`.
+ *
+ * Settings / parameters
+ * ---------------------
+ * `?id=<website id>`. Export and Delete are shown only when `AGW.core.isArchivedWebsite(id)` is true.
+ *
+ * Edge cases
+ * ----------
+ * Unknown id renders a not-found panel. Export reports success or the reason it failed in a status line instead of failing silently. Delete asks for confirmation.
+ *
+ * Known limitations
+ * -----------------
+ * Hand-authored catalog sites cannot be deleted or exported here; they are edited as files.
+ *
+ * Examples
+ * --------
+ * website.html?id=website-example
+ */
 (function () {
     "use strict";
     window.AGW = window.AGW || {};
@@ -54,7 +81,8 @@
         return `<p>
             <button class="button" id="agw-export-site" type="button">Export to Files (.zip)</button>
             <button class="button" id="agw-del-site" type="button">Delete This Crawled Site</button>
-        </p>`;
+        </p>
+        <p class="empty" id="agw-site-status" role="status" aria-live="polite"></p>`;
     }
     function renderWebsiteDetail(targetId){
         const target = document.getElementById(targetId); if (!target) return;
@@ -96,8 +124,10 @@
             }
         });
         const exportBtn = document.getElementById("agw-export-site");
-        if (exportBtn && AGW.exportArchivedWebsite) exportBtn.addEventListener("click", () => {
-            AGW.exportArchivedWebsite(website);
+        if (exportBtn) exportBtn.addEventListener("click", () => {
+            const status = document.getElementById("agw-site-status");
+            const result = AGW.siteExport.exportWebsite(website);
+            if (status) status.textContent = result.message;
         });
     }
     AGW.renderWebsiteDetail = renderWebsiteDetail;

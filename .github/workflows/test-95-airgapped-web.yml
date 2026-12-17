@@ -1,0 +1,137 @@
+# File: .github/workflows/test-95-airgapped-web.yml
+#
+# Purpose
+# -------
+# Validate 95_Tooling/AirGapped-Web: every JavaScript module parses, and the
+# Node regression suite in tests/ passes.
+#
+# Communication / relationships
+# -----------------------------
+# Independent GitHub Actions workflow; reports results to commits and PRs.
+# Saves the test log and JUnit report as a seven-day workflow artifact.
+#
+# Settings / parameters
+# ---------------------
+# Node 22 on Ubuntu; working directory 95_Tooling/AirGapped-Web. Uses only
+# Node's built-in test runner (`node --test`); nothing is installed.
+# Triggers on project changes, this workflow, or manual dispatch.
+#
+# Edge cases
+# ----------
+# A syntax error, a failing test, a run that executes zero tests, and a run in
+# which every test is skipped all fail the job.
+#
+# Known limitations
+# -----------------
+# Logic is tested in Node with an in-memory localStorage; DOM parsing, asset
+# inlining, rendering, and downloads are not exercised here and are checked
+# manually in a browser (see docs/architecture.md, section 9). No browser or
+# platform matrix.
+#
+# Examples
+# --------
+# Edit 95_Tooling/AirGapped-Web/ or run this workflow manually from Actions.
+#
+
+name: 95 | AirGapped-Web | Node Tests
+
+'on':
+  push:
+    branches:
+      - main
+    paths:
+      - 95_Tooling/AirGapped-Web/**
+      - .github/workflows/test-95-airgapped-web.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 95_Tooling/AirGapped-Web/**
+      - .github/workflows/test-95-airgapped-web.yml
+  workflow_dispatch: null
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node 22 | Syntax and regression tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: 95_Tooling/AirGapped-Web
+    env:
+      PROJECT_LABEL: 95 | AirGapped-Web | Node Tests
+    steps:
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Prepare reports and show Node version
+        run: |
+          REPORT_DIR="$RUNNER_TEMP/95-airgapped-web-reports"
+          printf 'REPORT_DIR=%s\n' "$REPORT_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$REPORT_DIR"
+          node --version
+
+      - name: Check JavaScript syntax (does not execute application code)
+        run: |
+          shopt -s nullglob
+          files=(app/modules/*.js archive/catalog/*.js tests/*.js tests/helpers/*.js)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No JavaScript files found in the configured project." >&2
+            exit 1
+          fi
+          for f in "${files[@]}"; do
+            node --check "$f"
+          done
+          echo "Checked ${#files[@]} JavaScript files."
+
+      - name: Run all tests with names and timings
+        run: |
+          set -o pipefail
+          node --test \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=junit --test-reporter-destination="$REPORT_DIR/junit.xml" \
+            tests/*.test.js 2>&1 | tee "$REPORT_DIR/tests.log"
+
+      - name: Publish result counts and reject empty or all-skipped suites
+        if: ${{ always() }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          path = Path(os.environ['REPORT_DIR']) / 'junit.xml'
+          if not path.exists():
+              raise SystemExit('Test report missing; inspect the test step log.')
+          root = ET.parse(path).getroot()
+          cases = list(root.iter('testcase'))
+          counts = {'tests': len(cases)}
+          for tag in ('failure', 'error', 'skipped'):
+              counts[tag] = sum(case.find(tag) is not None for case in cases)
+          counts['passed'] = counts['tests'] - counts['failure'] - counts['error'] - counts['skipped']
+          lines = ['## ' + os.environ['PROJECT_LABEL'], '',
+                   '| Result | Count |', '| --- | ---: |']
+          lines += [f'| {key} | {value} |' for key, value in counts.items()]
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as handle:
+              handle.write('\n'.join(lines) + '\n')
+          if not cases or counts['tests'] == counts['skipped']:
+              raise SystemExit('No non-skipped tests reported: refusing to report success.')
+          PY
+
+      - name: Save test logs and reports (including failures)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: 95-airgapped-web-test-reports
+          path: ${{ env.REPORT_DIR }}
+          if-no-files-found: warn
+          retention-days: 7

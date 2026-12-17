@@ -1,3 +1,30 @@
+/*
+ * File: app/modules/page-detail.js
+ *
+ * Purpose
+ * -------
+ * Renders one archived page: its metadata, tags, searchable text, and either the captured copy in a sandboxed frame or a link to the preserved file. Offers a download of the captured HTML.
+ *
+ * Communication / relationships
+ * -----------------------------
+ * Reads records through `AGW.core`; downloads through `AGW.core.downloadFile`. Rendered by `app/pages/page.html` via `AGW.renderPageDetail(targetId)`; the page is chosen by the `?id=` query parameter.
+ *
+ * Settings / parameters
+ * ---------------------
+ * `?id=<page id>`. Captured HTML renders in an iframe with `sandbox="allow-popups"` (no scripts, no same-origin access).
+ *
+ * Edge cases
+ * ----------
+ * Unknown id renders a not-found panel. A page with neither captured HTML nor a safe local path shows an explanatory message instead of a link.
+ *
+ * Known limitations
+ * -----------------
+ * Links inside a captured page point at the original addresses, so they do not work offline. The download button appears only for pages with captured HTML.
+ *
+ * Examples
+ * --------
+ * page.html?id=page-example-home
+ */
 (function () {
     "use strict";
     window.AGW = window.AGW || {};
@@ -7,7 +34,8 @@
             const safe = core.escapeHtml(page.inline_html);
             return `
                 <h3>Captured Page (offline)</h3>
-                <iframe srcdoc="${safe}" title="Captured page" style="width:100%;height:600px;border:1px solid var(--border);border-radius:8px;background:white;" sandbox="allow-popups"></iframe>`;
+                <iframe class="viewer-frame viewer-frame-short" srcdoc="${safe}" title="Captured page" sandbox="allow-popups"></iframe>
+                <p><button class="button" id="agw-download-page" type="button">Download captured HTML</button></p>`;
         }
         const localHref = core.localArchiveLink(page.local_path);
         if (!localHref) return '<p class="empty">This page has no captured content and no valid local path.</p>';
@@ -42,6 +70,11 @@
                 <h2>Searchable Text</h2>
                 <p>${core.escapeHtml(page.text || "No searchable text recorded.")}</p>
             </section>`;
+        const downloadBtn = document.getElementById("agw-download-page");
+        if (downloadBtn) downloadBtn.addEventListener("click", () => {
+            const name = core.normalizeLocalPath(page.local_path).split("/").pop() || "page.html";
+            core.downloadFile(name, page.inline_html, "text/html");
+        });
     }
     AGW.renderPageDetail = renderPageDetail;
 })();

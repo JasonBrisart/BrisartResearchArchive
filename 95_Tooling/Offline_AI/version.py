@@ -45,7 +45,7 @@ or speculative extension point has been added as part of this pass.
 
 Examples
 --------
-__version__ = "1.6.0"
+__version__ = "1.6.1"
 
 For a concrete entry point, inspect the constants and module-level declarations; invoke it
 through the existing application entry point or its documented caller. The example above is
@@ -53,5 +53,5 @@ illustrative of this file's present interface; do not treat it as an instruction
 additional state or call private functions directly.
 """
 
-__version__ = "1.6.0"
+__version__ = "1.6.1"
 

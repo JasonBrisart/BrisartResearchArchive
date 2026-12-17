@@ -1,14 +1,50 @@
+/*
+ * File: archive/catalog/archive-data.js
+ *
+ * Purpose
+ * -------
+ * Hand-authored, file-backed catalog: archive metadata plus the website,
+ * snapshot, page, and import records for content stored under
+ * `archive/records/`. Defines `window.AGW_DATA`.
+ *
+ * Communication / relationships
+ * -----------------------------
+ * Loaded first on every page, before `app/modules/core.js`, which merges it
+ * with the browser-stored crawl database. `archive.version` is shown on the
+ * home page, written into backup files, and must equal the newest entry in
+ * `docs/CHANGELOG.md` (checked by `tests/wiring.test.js`).
+ *
+ * Settings / parameters
+ * ---------------------
+ * Record fields are listed in `docs/import-workflow.md`. Paths are
+ * archive-relative and begin with `records/`.
+ *
+ * Edge cases
+ * ----------
+ * Ids must be unique across this file and the crawl database. A malformed
+ * record is reported by the Catalog Validation panel on the home page, not
+ * hidden.
+ *
+ * Known limitations
+ * -----------------
+ * Edited by hand (or by pasting an exported `catalog-snippet.js`); there is no
+ * tool that rewrites this file.
+ *
+ * Examples
+ * --------
+ * pages: [{ id: "page-example-home", website_id: "website-example", ... }]
+ */
 window.AGW_DATA = {
     archive: {
         id: "airgapped-web",
         name: "AirGapped-Web",
-        version: "0.5.0",
+        version: "0.6.0",
         mode: "offline-website-records",
         description:
             "A portable offline website record system that stores websites, " +
             "pages, snapshots, import records, and searchable metadata using local files only, " +
             "can crawl live sites into an offline database, and can back that database up to " +
-            "a single portable JSON file for restore on any machine.",
+            "a single checksummed JSON file for restore on any machine.",
         created: "2026-07-16",
         maintainer: "Jason Brisart"
     },

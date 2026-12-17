@@ -1,3 +1,30 @@
+/*
+ * File: app/modules/snapshot-viewer.js
+ *
+ * Purpose
+ * -------
+ * Renders one snapshot: its details, a viewer frame, and the list of registered pages.
+ *
+ * Communication / relationships
+ * -----------------------------
+ * Reads through `AGW.core`. Rendered by `app/pages/snapshot.html` via `AGW.renderSnapshotViewer(targetId)`; the snapshot is chosen by `?id=`.
+ *
+ * Settings / parameters
+ * ---------------------
+ * `?id=<snapshot id>`. Crawled snapshots render the first captured page with `<iframe srcdoc>` and `sandbox="allow-popups"`. File-backed snapshots load the preferred local page with `sandbox="allow-same-origin allow-forms allow-popups"` (no scripts).
+ *
+ * Edge cases
+ * ----------
+ * Unknown id renders a not-found panel. A snapshot with no safe local page shows a message instead of a frame.
+ *
+ * Known limitations
+ * -----------------
+ * The frame shows one page; use the page list to open the others. Links inside captured pages point at the original addresses.
+ *
+ * Examples
+ * --------
+ * snapshot.html?id=snapshot-example-2026-07-16
+ */
 (function () {
     "use strict";
     window.AGW = window.AGW || {};
@@ -25,7 +52,7 @@
             <section class="panel">
                 <h2>Website Viewer</h2>
                 <p><strong>Viewing:</strong> ${core.escapeHtml(page.title || page.original_url || "Captured page")}</p>
-                <iframe srcdoc="${safe}" title="Captured website snapshot" style="width:100%;height:700px;border:1px solid var(--border);border-radius:8px;background:white;" sandbox="allow-popups"></iframe>
+                <iframe srcdoc="${safe}" title="Captured website snapshot" class="viewer-frame" sandbox="allow-popups"></iframe>
             </section>`;
     }
     function renderFileFrame(defaultPath){
@@ -41,7 +68,7 @@
             <section class="panel">
                 <h2>Website Viewer</h2>
                 <p>${core.renderLink(defaultPath, "Open Snapshot in Full Page", "button")}</p>
-                <iframe src="${safe}" title="Preserved website snapshot" style="width:100%;height:700px;border:1px solid var(--border);border-radius:8px;background:white;" sandbox="allow-same-origin allow-forms allow-popups"></iframe>
+                <iframe src="${safe}" title="Preserved website snapshot" class="viewer-frame" sandbox="allow-same-origin allow-forms allow-popups"></iframe>
             </section>`;
     }
     function renderSnapshotViewer(targetId){

@@ -13,6 +13,17 @@ The runner configures external imports before collecting co-located tests. Pass 
 
 The measurements below are preserved 1.4.0 release evidence, not reruns from this documentation pass.
 
+## 1.6.1 Native API discovery (2026-12-16)
+
+After the Archive folders were renumbered, `brisart_ai/native_path.py` searched only for the retired `94_` spellings, so `scripts/run_tests.py` stopped at an `ImportError` before collecting any test. Discovery now looks for `90_Native_APIs`.
+
+| Execution | Observed outcome | Interpretation |
+|---|---|---|
+| `python scripts/run_tests.py` before the change, Linux, Python 3.12, copy of `90_Native_APIs`, `95_Tooling/Offline_AI` and `97_Encryption` | `ImportError: Could not find the Brisart native stack`, listing only `94_` candidates | Reproduces the startup failure; no test ran. |
+| `brisart_ai/tests/test_native_path.py` and `brisart_ai/tests/test_version_info.py` after the change, same environment | **10 passed, 5 subtests passed** | Discovery, override and version reporting behave as documented. |
+
+Not run for this release: the full suite on Windows or Python 3.14, and the revised `.github/workflows/test-95-offline-ai.yml` on GitHub Actions.
+
 ## 1.6.0 benchmark (2026-11-26)
 
 This is a **new execution on the packaged 1.6.0 source**, not a copy of the 1.4.0 results below. The environment was Linux with temporary SQLite indexes and local standard-library substitutes for the unavailable first-party Brisart hash, JSON, URL and inflate modules. Those substitutes were injected only into the test process and are **not included in the release**. The official Native API integration and live Windows desktop remain unverified.

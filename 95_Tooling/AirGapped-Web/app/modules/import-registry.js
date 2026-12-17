@@ -1,3 +1,30 @@
+/*
+ * File: app/modules/import-registry.js
+ *
+ * Purpose
+ * -------
+ * Renders the Imports page: how websites entered the archive, with a short explanation of the two import paths.
+ *
+ * Communication / relationships
+ * -----------------------------
+ * Reads through `AGW.core`. Rendered by `app/pages/imports.html` via `AGW.renderImports(targetId)`.
+ *
+ * Settings / parameters
+ * ---------------------
+ * None.
+ *
+ * Edge cases
+ * ----------
+ * Imports whose website or snapshot is missing render with "Unknown" labels; the home-page validation panel reports the underlying error.
+ *
+ * Known limitations
+ * -----------------
+ * Read-only: imports are created by the Archiver or by editing `archive/catalog/archive-data.js`.
+ *
+ * Examples
+ * --------
+ * AGW.renderImports("imports");
+ */
 (function () {
     "use strict";
     window.AGW = window.AGW || {};
