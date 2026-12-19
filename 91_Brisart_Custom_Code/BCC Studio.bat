@@ -103,6 +103,19 @@ REM   files of the Registry library, which release 1.206.0 took out of BCC
 REM   (runtime\library\registry.bcc and tests\registrykeys.bcc), are taken out before anything is
 REM   built, since an update adds and replaces files and never deletes one.
 REM   After Studio starts, the window stays open until a key is pressed.
+REM   Line endings. Every line of this file ends with CR LF, because cmd.exe finds a label and comes
+REM   back from a call by byte position, and in a file whose lines end with a bare line feed (one
+REM   that Git, an editor, or a copy rewrote) it loses its place: steps are skipped, a failure
+REM   returns to an earlier line, and a value that a skipped step would have read is empty. Before
+REM   it does anything else this file reads itself, and when it finds a line that does not end
+REM   with CR LF it rewrites itself with Windows line endings, says so, and stops, all in one
+REM   block that cmd.exe has already read, so no run goes on in a file it cannot follow. The next
+REM   double-click is the first run of the repaired file.
+REM   Guides. Right after step 3, every .docx in docs\ (such as the beginner's guide) has each
+REM   1.X.Y release number in its text brought to the release of the source tree, so a guide never
+REM   names an older release than the one it ships with. The guide is changed in a copy and put in
+REM   place only when the copy was written whole; the file as it was goes to the run folder, and a
+REM   guide that cannot be changed is said so and the run goes on.
 REM
 REM Known limitations:
 REM   The .sha256 finds a damaged or swapped zip and not a forged pair: whoever can write
@@ -118,6 +131,10 @@ REM   build\output\ledgers and the run folders are never deleted, so they grow w
 REM   until a person removes them. `bcc verify` builds a new test executable in build\ for
 REM   every tests\*.bcc file, so with Controlled folder access on, tests that write files fail
 REM   until the BCC folder is out of a protected folder (Documents) or the protection is off.
+REM   The guide update reads each release number inside one run of text, so a number that an edit
+REM   in Word split across two runs is left as it was, and a guide that is open in Word cannot be
+REM   replaced and is left as it was. Whether the file read by the line-ending check is the one
+REM   being run is not checked when the launcher is started through a link to it.
 REM
 REM Examples:
 REM   Double-click BCC Studio.bat
@@ -129,13 +146,46 @@ cd /d "%~dp0"
 title BCC Studio
 
 REM ================================================================
+REM Line endings
+REM ================================================================
+REM cmd.exe finds a label, and comes back from a call, by byte position in this file. In a file
+REM whose lines end with a bare line feed it loses its place, so this file reads itself before it
+REM does anything else. A line that does not end with CR LF is put right in one block, which
+REM cmd.exe has already read whole, and the run stops: it must not go on in a file it cannot
+REM follow. Nothing before this block calls a label or jumps to one.
+
+set "LAUNCHER_FILE=%~f0"
+set "LAUNCHER_LF=0"
+
+powershell.exe -NoProfile -Command "if ([IO.File]::ReadAllText($env:LAUNCHER_FILE) -match '(?<!\r)\n') { exit 7 } else { exit 0 }" >nul 2>&1
+
+set "LAUNCHER_LF=%ERRORLEVEL%"
+
+if "%LAUNCHER_LF%"=="7" (
+    echo.
+    echo [FAILED] BCC Studio.bat has lines that end with a bare line feed, and cmd.exe cannot
+    echo          follow such a file: it skips steps and returns to the wrong line.
+    echo          This is what Git, an editor, or a copy does when it rewrites line endings.
+    echo.
+    echo [..] Rewriting BCC Studio.bat with Windows line endings.
+    powershell.exe -NoProfile -Command "$p=$env:LAUNCHER_FILE; $t=[IO.File]::ReadAllText($p); $t=$t -replace '\r?\n',[Environment]::NewLine; [IO.File]::WriteAllText($p,$t,(New-Object Text.UTF8Encoding $false))" >nul 2>&1
+    echo [OK] Done. Nothing else was run. Start BCC Studio.bat again.
+    echo.
+    echo      To keep Git from changing it back, put this line in the .gitattributes at the top
+    echo      of the repository: BCC?Studio.bat text eol=crlf
+    echo.
+    pause
+    exit /b 1
+)
+
+REM ================================================================
 REM Configuration
 REM ================================================================
 
 set "SEED=seed\bcc.exe"
 set "SEAL=seed\bcc.exe.seal"
 set "SEED_HISTORY=build\cache\seed-history.txt"
-set "LAUNCHER_RELEASE=1.215.0"
+set "LAUNCHER_RELEASE=1.216.0"
 set "STUDIO_SOURCE=tools\studio.bcc"
 set "STUDIO_DIRECTORY=build\cache"
 set "STUDIO_EXE=build\cache\studio.exe"
@@ -353,6 +403,8 @@ if "%VERSION_SMALLER%"=="1" (
 )
 
 call :NOTE "launcher release %LAUNCHER_RELEASE%, source release %WANTED%"
+
+call :SYNC_GUIDE
 
 REM ================================================================
 REM Step 4: Find or recover a bootstrap compiler
@@ -1075,6 +1127,33 @@ if exist "%~1" findstr /b /i /c:"%ACTUAL% " "%~1" >nul 2>&1 && exit /b 0
 >> "%~1" echo %ACTUAL% %~2 %DATE% %TIME%
 
 call :NOTE "seed sha256 %ACTUAL% recorded in a seed record: %~2"
+
+exit /b 0
+
+:SYNC_GUIDE
+
+REM Brings each .docx in docs\ to the release of this source tree (see Guides in the header). A
+REM failure here is said and does not stop the run: a guide is not part of what BCC builds.
+
+if not exist "docs\*.docx" exit /b 0
+
+set "BCC_REL=%WANTED%"
+set "BCC_WORK=%CD%\build\cache"
+set "BCC_BACK=%CD%\%RUN_OUTPUT%"
+
+echo [..] Checking that the guides in docs name release %WANTED%...
+echo.
+
+call :NOTE "step 3 of 13: the guides in docs\ are brought to release %WANTED%"
+
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; $rel=$env:BCC_REL; $rx='(?<=<w:t(?: [^>]*)?>[^<]*)(?<![0-9.])1\.[0-9]{1,4}\.[0-9]{1,3}(?![0-9.])'; $part='^word/(document|header[0-9]*|footer[0-9]*|footnotes|endnotes)\.xml$'; $enc=New-Object System.Text.UTF8Encoding($false); foreach($f in @(Get-ChildItem -Path 'docs' -Filter '*.docx' -File)){ $z=$null; $tmp=Join-Path $env:BCC_WORK ($f.Name+'.new'); try{ Copy-Item -LiteralPath $f.FullName -Destination $tmp -Force; $z=[System.IO.Compression.ZipFile]::Open($tmp,'Update'); $changed=0; foreach($e in @($z.Entries)){ if($e.FullName -match $part){ $s=New-Object System.IO.StreamReader($e.Open(),$enc); $x=$s.ReadToEnd(); $s.Close(); $y=[regex]::Replace($x,$rx,$rel); if($y -cne $x){ $name=$e.FullName; $e.Delete(); $n=$z.CreateEntry($name); $w=New-Object System.IO.StreamWriter($n.Open(),$enc); $w.Write($y); $w.Close(); $changed++ } } } $z.Dispose(); $z=$null; if($changed -gt 0){ Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $env:BCC_BACK ('guide-before-'+$f.Name)) -Force; Move-Item -LiteralPath $tmp -Destination $f.FullName -Force; Write-Host ('[OK] '+$f.Name+' now names release '+$rel+'.') } else { Remove-Item -LiteralPath $tmp -Force; Write-Host ('[OK] '+$f.Name+' already names release '+$rel+'.') } } catch { if($z){ $z.Dispose() }; if(Test-Path -LiteralPath $tmp){ Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }; Write-Host ('[..] '+$f.Name+' could not be brought to release '+$rel+': '+$_.Exception.Message) } } exit 0"
+
+if errorlevel 1 (
+    echo [..] The guides in docs could not be checked. This does not stop BCC.
+    call :NOTE "the guides in docs\ could not be checked for release %WANTED%"
+)
+
+echo.
 
 exit /b 0
 

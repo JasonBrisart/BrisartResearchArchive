@@ -68,6 +68,12 @@
 ##     so that a launcher that was not copied with an update is found by this
 ##     test and, at the start of the run, by the launcher itself
 ##     (Structure.launcher_release); an update zip cannot carry the launcher.
+##     And that the launcher reads its own line endings before any call or jump
+##     and, when a line does not end with CR LF, rewrites itself with Windows
+##     line endings and stops, since cmd.exe cannot keep its place in such a
+##     file, and that it brings the release numbers of the guides in docs/ to
+##     the release of version.bcc after reading it, without ever stopping the
+##     run.
 ##
 ## Communication / relationships:
 ##     Built into a test executable by `bcc test tests\structure.bcc
@@ -362,6 +368,60 @@ test "the release a launcher says it was written for is read from its LAUNCHER_R
             also Structure.launcher_release("set \"LAUNCHER_RELEASE=1.2.3\" and more\r\n") == ""
             also Structure.launcher_release("set \"LAUNCHER_RELEASE=\"\r\n") == ""
     ) as a_launcher_with_no_such_row_a_comment_about_it_a_row_that_says_more_or_an_empty_one_gives_none
+
+test "the launcher reads its own line endings before it calls or jumps to anything, and repairs bare line feeds":
+    retrieve "BCC Studio.bat" as launcher
+    reading = excerpt(launcher, place_of(launcher, "REM Line endings"), place_of(launcher,
+            "call :"))
+
+    claim (holds(reading, "set \"LAUNCHER_FILE=%~f0\"")
+            also holds(reading, "[IO.File]::ReadAllText($env:LAUNCHER_FILE)")
+            also holds(reading, "(?<!\\r)\\n")
+            also holds(reading, "exit 7")
+            also holds(reading, "set \"LAUNCHER_LF=%ERRORLEVEL%\"")
+    ) as the_launcher_reads_itself_for_a_line_feed_with_no_carriage_return_before_it
+
+    claim (place_of(launcher, "REM Line endings") < place_of(launcher, "call :")
+            also place_of(launcher, "REM Line endings") < place_of(launcher, "goto ")
+            also place_of(launcher, "REM Line endings") < place_of(launcher,
+                    "[1/13] Checking the BCC folder")
+    ) as and_it_does_so_before_any_call_any_jump_and_any_step
+
+    repair = excerpt(launcher, place_of(launcher, "if \"%LAUNCHER_LF%\"==\"7\" ("),
+            place_of(launcher, "REM Configuration"))
+
+    claim (holds(repair, "[Environment]::NewLine")
+            also holds(repair, "BCC?Studio.bat text eol=crlf")
+            also holds(repair, "pause")
+            also holds(repair, "exit /b 1")
+            also lacking holds(repair, "call :")
+            also lacking holds(repair, "goto ")
+    ) as and_a_launcher_with_bare_line_feeds_is_rewritten_and_stops_in_one_block_with_no_call
+
+test "the launcher brings the guides in docs/ to the release of the source tree after it has read the release, and never stops for them":
+    retrieve "BCC Studio.bat" as launcher
+    syncing = excerpt(launcher, place_of(launcher, "REM Brings each .docx"), place_of(launcher,
+            "REM One line to the run record"))
+
+    checked = place_of(launcher, "call :VERSION_ORDER \"%LAUNCHER_RELEASE%\"")
+
+    claim (holds(launcher, "call :SYNC_GUIDE")
+            also checked < place_of(launcher, "call :SYNC_GUIDE")
+            also place_of(launcher, "call :SYNC_GUIDE") < place_of(launcher,
+                    "[4/13] Finding a bootstrap")
+    ) as the_guides_are_brought_to_the_release_after_it_is_read_and_before_step_4
+
+    claim (holds(syncing, "docs\\*.docx")
+            also holds(syncing, "word/(document|header[0-9]*|footer[0-9]*|footnotes|endnotes)")
+            also holds(syncing, "guide-before-")
+            also holds(syncing, "Move-Item")
+    ) as and_it_reads_the_five_parts_of_a_docx_that_hold_text_and_keeps_the_guide_it_replaces
+
+    claim (lacking holds(syncing, "goto ")
+            also lacking holds(syncing, "exit /b 1")
+            also lacking holds(syncing, "call :FAIL")
+            also holds(syncing, "This does not stop BCC.")
+    ) as and_a_guide_that_cannot_be_changed_never_stops_the_run
 
 test "the release documents name this release":
     retrieve "docs/README.bccdoc" as readme

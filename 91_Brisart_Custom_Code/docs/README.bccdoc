@@ -1,4 +1,4 @@
-title Brisart Custom Code 1.215.0
+title Brisart Custom Code 1.216.0
 
 note BCC is a programming language and its toolchain, written in BCC. Its
     compiler writes Windows ARM64 executables (PE32+, Machine 0xAA64) that call
@@ -130,7 +130,7 @@ note This needs a Windows on ARM computer. From a console in the folder that
 
 code seed\bcc.exe version
 
-note It prints the version of the source the seed was built from: 1.215.0 once
+note It prints the version of the source the seed was built from: 1.216.0 once
     `bcc reseal` has made the seed from this tree. If Windows or security
     software stops it instead, nothing of BCC has run: see the last note of this
     part.
@@ -1127,7 +1127,14 @@ item The launcher :: BCC Studio.bat applies and checks updates, so an update zip
     a later release it stops at step 3, in a second, naming both releases and
     what to copy. A test holds the release it names equal to version.bcc's, so
     one that was not copied is found by bcc verify as well, though only after
-    its twenty minutes. A launcher newer than the source is not refused.
+    its twenty minutes. A launcher newer than the source is not refused. Its
+    lines must end with CR LF, because cmd.exe loses its place in a file whose
+    lines end with a bare line feed (skipped steps, a release that is never
+    read); it reads itself first, and one found that way is rewritten with
+    Windows line endings and stops once, saying so. Right after step 3 it also
+    brings the release numbers in every Word guide in docs to the release of the
+    source tree, in a copy that replaces the guide only when it was written
+    whole, so a guide never names an older release than the tree it ships with.
 
 item The runtime :: every program is compiled with the runtime, so a changed
     runtime file changes every program. `bcc reseal` writes seed/runtime.seal,

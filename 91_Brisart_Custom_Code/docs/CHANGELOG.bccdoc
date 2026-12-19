@@ -13,6 +13,98 @@ note A finding in an entry is named by what it concerns, in words: placement (a
     1.173.0 to 1.27.0, were taken out of this file in 1.201.0 and are not in
     this folder.
 
+release 1.216.0 BCC Studio.bat is written with Windows line endings and repairs
+    them itself, and every Word guide in docs/ is brought to the release of the
+    source tree on each run
+
+note This release changes the launcher, its test, and the documents that
+    describe them, and nothing else of BCC. The compiler, the warden, the rings,
+    the runtime, Studio, the document formats, the layout of the BCC folder, and
+    every command are as they were, no file format or API changes, and nothing
+    needs to be migrated. What it fixes is a launcher whose lines end with a
+    bare line feed instead of CR LF: cmd.exe finds a label and comes back from a
+    call by byte position, so in such a file it skipped steps 2 and 3, never
+    read the release from version.bcc, returned from a stop to an earlier line,
+    and ended step 8 with the words Expected release "" after the reseal itself
+    had passed.
+
+note The launcher now reads itself before it does anything else, and a file that
+    holds a line without its CR is rewritten with Windows line endings and stops
+    once, saying so; the next double-click is the first run of the repaired
+    file. Right after step 3 it also brings every 1.X.Y release number in the
+    text of each .docx in docs/ to the release in version.bcc, so the beginner's
+    guide no longer names an older release than the tree it ships with. This
+    release introduces no check of what a guide says apart from those numbers,
+    no file at the root, no folder, and no change to a document that is not a
+    .docx. Nothing of this release has been run: the launcher has not been
+    started on ARM64, and the first full run of 1.216.0 is the first time its
+    two new tests are checked.
+
+part Added
+
+item The line-ending check :: A block of `BCC Studio.bat` after
+    `title BCC Studio` reads the file with `[IO.File]::ReadAllText` and ends
+    PowerShell with exit code 7 when a line feed is not preceded by a carriage
+    return, which the launcher keeps in `LAUNCHER_LF`. On 7, one parenthesised
+    block, which cmd.exe has already read whole, rewrites the file with
+    `[Environment]::NewLine` and UTF-8 without a byte order mark, prints what
+    happened and the `.gitattributes` line `BCC?Studio.bat text eol=crlf` that
+    keeps Git from changing it back, waits for a key, and ends with `exit /b 1`.
+    A file with CR LF line endings passes with no output and no change, and a
+    PowerShell that cannot be started does not stop the run.
+
+item The guide update :: A subroutine `:SYNC_GUIDE` in `BCC Studio.bat`, called
+    right after `:VERSION_ORDER` has accepted the release, takes each
+    `docs\*.docx`, copies it to `build\cache`, replaces every 1.X.Y number
+    inside the text of `word/document.xml`, the headers, the footers, the
+    footnotes, and the endnotes with the release of `version.bcc`, and puts the
+    copy in place only when it was written whole. The guide as it was is kept in
+    the run folder as `guide-before-NAME`, each guide is said to name the
+    release or to have been brought to it, a guide that cannot be changed (one
+    open in Word) is said so and left as it was, and the run record gets a line
+    for the step. Nothing in it can stop the run.
+
+item The tests :: `tests/structure.bcc` gains two tests of six claims. The first
+    holds that the launcher reads its own line endings before any `call :` or
+    `goto`, that it ends with exit code 7 and repairs with
+    `[Environment]::NewLine`, and that the repair stops the run with `exit /b 1`
+    before any step; the second holds that `:SYNC_GUIDE` is called after the
+    release check and before step 4, names the five parts of a .docx it reads,
+    keeps the guide it replaces, and has neither `goto FAIL` nor `exit /b 1`.
+
+part Changed
+
+item Release :: `LAUNCHER_RELEASE` in `BCC Studio.bat`, `Version.current` in
+    `version.bcc`, the title and the note on `bcc version` in
+    `docs/README.bccdoc`, and this entry name 1.216.0. A launcher with CR LF
+    line endings runs exactly as the 1.215.0 launcher did, step for step, apart
+    from the new check and the guide update.
+
+item Documents :: The header of `BCC Studio.bat` gains Line endings and Guides
+    paragraphs and two known limitations, the note on the launcher in
+    `docs/README.bccdoc` says what a launcher with other line endings does and
+    that the guides follow the release, and the header of `tests/structure.bcc`
+    names the two new tests.
+
+part Fixed
+
+item Steps skipped on a launcher with bare line feeds :: On such a file the run
+    showed step 1, then step 4, with no step 2 and no step 3, and step 8 stopped
+    with `Expected release ""` because `WANTED` was read in the skipped step 3.
+    The same file is now repaired at its first line and the run that finds it
+    stops before any step, so no step runs in a file cmd.exe cannot follow. What
+    was not fixed is the cause of the line endings: a repository that rewrites
+    them will do so again until its `.gitattributes` holds the line the launcher
+    prints.
+
+item A guide that named an older release :: The beginner's guide in `docs/`
+    named release 1.213.0 in its cover line, in the part on how to read the
+    guide, in its row for the ledger folder, and in the line on what
+    `seed\bcc.exe version` prints. Each run now brings those numbers to the
+    release of the source tree, so the guide cannot fall behind again. Sentences
+    of the guide that describe an older release in words, such as the one that
+    keeps the guide outside the BCC folder, are not rewritten by it.
+
 release 1.215.0 A ledger file removed under a running process stops it instead
     of beginning a second chain in a new file of the same name, and docs/ may
     hold documents of any kind
