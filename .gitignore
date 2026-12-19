@@ -81,7 +81,7 @@ pip-wheel-metadata/
 # Authored C/C++/assembly source remains trackable.
 # Deliberately archived binary fixtures require explicit exceptions.
 # ---------------------------------------------------------------------------
-*.exe
+# *.exe
 *.dll
 *.so
 *.so.*
@@ -546,12 +546,13 @@ tfl_autosave_*.csv
 #
 # Intentionally no blanket exclusions for:
 #
-#   03_WIP/
-#   04_Documentation/
-#   05_Framework_Development/
+
+#   04_Framework_Development/
+#   05_Documentation/
 #   06_Curriculum/
 #   07_Podcast/
-#   99_Admin/
+#   98_Admin/
+#   99_WIP/
 #   audio/
 #   docs/
 #   tests/
@@ -573,12 +574,3 @@ tfl_autosave_*.csv
 # are defined. Do not hide authored curriculum or evidence by guessing.
 #
 # ==================================================
-# 12. CANONSYNC MANAGED BLOCK
-#
-# CanonSync's managed content belongs between its actual markers.
-# Review any injected rules against the preservation boundaries above.
-# Later matching patterns can change earlier ignore decisions.
-# ==================================================
-
-# >>> CANONICAL (managed by CanonSync) - DO NOT EDIT >>>
-# <<< CANONICAL <<<
