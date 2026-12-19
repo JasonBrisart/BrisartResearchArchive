@@ -4,6 +4,226 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.10.7] - 2026-12-19 - Official Desktop Launcher Fix
+
+A one-file correction to 1.10.6. In 1.10.6 the root `app.py`, the desktop shell,
+was replaced by a copy of `vault/app.py`, the Vault command line. Running
+`python app.py` therefore printed the Vault usage text and stopped with
+`the following arguments are required: command` instead of opening the
+window, and `python cli.py gui` reached the same parser. This release restores
+the desktop shell exactly as it shipped before 1.10.6. The restored shell's header also named the archive folder `98_Tooling`;
+it now says `95_Tooling`, matching the fix 1.10.6 made everywhere else.
+
+Nothing else changes. The 1.10.6 fixes, stored formats, cryptographic primitives,
+dependencies, commands, and options are as 1.10.6 left them, and no data needs to
+be migrated. `vault/app.py` itself was always correct.
+
+### Fixed
+
+- **`app.py`** is the desktop shell again: it defines `App` and `main()` and
+  opens the Vault, Biometrics, and Packages tabs. The `1.10.6` copy of the Vault
+  command line is gone from the root.
+
+### Added
+
+- **`tests/test_entry_points.py`** (3 tests). Reads `app.py` and
+  `vault/app.py` with `ast` and checks that the root file defines `App` and
+  `main()`, imports `tkinter`, does not import `argparse`, and differs from
+  `vault/app.py`. These run without tkinter or a display; the existing gui test
+  in `tests/test_cli_dispatcher.py` is skipped when tkinter is missing, which
+  is how the 1.10.6 defect passed the suite.
+
+---
+
+## [1.10.6] - 2026-12-19 - Official Correctness and Security Update
+
+A correctness and security release. It closes the four open defects in
+`docs/KNOWN_ISSUES.md`: KI-005 (renaming a vault record made it unreadable),
+KI-007 (the desktop attachment list hid real attachments), KI-011 (deleted or
+replaced Vault bundles left their chunk records behind), and KI-012 (replaced
+Biometrics bundles left stale chunks behind). It adds two security fixes:
+atomic writes now create their temporary file owner-only and exclusively, so a
+vault or keyring is never on disk under wider permissions and a planted link is
+never written through, and bulk bundles are built and restored in memory
+instead of through a plaintext ZIP in the system temporary folder.
+
+Forward-ported from LTS-2028 1.3.15 and 1.4.6 with the same code and tests;
+Official stays backward compatible with the LTS lines and adds nothing of its
+own in this release. The desktop delete for Vault bundles that KI-011 called
+for is a new feature and is not in this release; it is recorded as KI-014.
+
+No stored format, cryptographic primitive, or dependency changes, and nothing
+needs to be migrated: vault files, keyrings, identity records, and bundles
+written by 1.10.5 open unchanged, and files written by this release open in
+1.10.5. Two behaviours change on purpose: `vault delete` on a bundle manifest
+now asks for the passphrase, because the chunk ids it must delete are sealed in
+the manifest, and a JSON update over a file record no longer keeps the file's
+plaintext name, size, and SHA-256. The new functions listed under Added exist
+to carry the fixes; this release adds no command, option, or desktop action.
+Limitations that need real-device data (KI-001, KI-013) or a redesign (KI-003,
+KI-004) stay open, and four new issues are recorded.
+
+### Added
+
+- **`VaultService.delete_records(record_ids)`** in
+  `vault/store/vault_service.py`. Deletes the listed records in one write of
+  the vault file and returns the ids it deleted, skipping ids that are not
+  present. `BulkFileService` uses it so that a bundle of many chunks is not
+  rewritten once per chunk.
+- **`BulkFileService.delete_bundle(manifest_record_id)`** in
+  `vault/store/bulk_file_service.py`. Deletes a bundle's chunk records, then
+  its manifest, and returns `{"manifest_deleted": bool, "chunks_deleted":
+  int}`. It refuses a record that is not a `bundle-manifest`, and it deletes
+  only records of kind `bundle-chunk` that the manifest lists.
+- **`bundle_chunk_names(record, name)` and
+  `visible_attachment_names(filenames)`** in
+  `biometrics/engine/bulk_attachments.py`. The first lists every attachment
+  named exactly `<name>.chunkN`; the second gives the names an attachment list
+  shows. The desktop list calls the second, so the rule is tested without a
+  display.
+- **`_create_exclusive(path, file_mode)`** in `common/atomic_io.py`, the
+  exclusive, mode-first creation used by every atomic write.
+- **Tests.** 24 regression tests in four new files:
+  `vault/tests/test_record_updates.py` (5),
+  `vault/tests/test_bundle_cleanup.py` (7),
+  `biometrics/tests/test_attachment_cleanup.py` (7), and
+  `common/tests/test_atomic_io_permissions.py` (5, POSIX only; skipped on
+  Windows). Run against the unfixed LTS-2028 1.3.14 and Official 1.10.5 code,
+  21 of the 24 fail; the other three hold behaviour that was already right (an
+  update keeps `created_at`, a finished owner-only file is `0o600`, and a write
+  without a mode keeps the umask default). `python tests/run_tests.py --fast`
+  ran 561 tests, OK, 43 skipped (537 before this release, with
+  `test_archive_root_is_the_folder_holding_98_tooling` failing), on Linux with
+  Python 3.12 and no display, so the GUI tests skip.
+  `test_archive_root_is_the_folder_holding_95_tooling` was corrected (see
+  Fixed). Not run on Windows or macOS; the slow suite (production-cost key
+  derivation) was not run for this release.
+- **Four known issues in `docs/KNOWN_ISSUES.md`**, found while making these
+  fixes, worded the same in all three lines; none is fixed here. KI-014,
+  Desktop interface cannot delete a Vault bundle (Low): a delete on the Files
+  sub-tab would be a new feature, so it belongs in Official only. KI-015, Vault
+  chunk records left by earlier releases are not found automatically (Medium):
+  the fix for KI-011 follows the current manifest, and a manifest replaced or
+  deleted earlier no longer names its chunks. KI-016, Decrypted output files
+  are written with default permissions (Medium): `vault decrypt-file`,
+  `biometrics extract-attachment`, and bundle restores write `0o644` files
+  under a umask of `022`, and not atomically. KI-017, Restoring a bundle
+  replaces existing files without asking (Medium): `zipfile.extractall()`
+  overwrites a file of the same name in the output folder and reports success.
+
+### Changed
+
+- **Atomic writes create their temporary file exclusively and with the
+  requested mode** (`LTS-2028-1.3-SEC-7`). `atomic_write_text()` in
+  `common/atomic_io.py` opened its temporary file with the umask default and
+  tightened it only after `os.replace()`, so for the whole write a vault file
+  or keyring holding the wrapped master key was readable by other local users
+  (`0o644` under a umask of `022`), and an `open()` of a temporary name that
+  another user had created as a link wrote through the link. The file is now
+  opened with `O_CREAT | O_EXCL` (and `O_NOFOLLOW` where the platform has it),
+  created with the requested mode, and set to exactly that mode through the
+  descriptor before any byte is written; the mode is applied again after the
+  rename, as before. A write that finds anything at its temporary name now
+  fails with `AtomicWriteError`. Writes without a mode keep the umask default
+  exactly as before. On Windows POSIX modes do not apply, so there the change
+  is the exclusive creation only.
+- **Identity records are written owner-only** (`LTS-2028-1.3-SEC-7`).
+  `IdentityStore.save()` in `biometrics/identity/identity_store.py` now passes
+  `SENSITIVE_FILE_MODE`. Records hold sealed templates and attachments and, in
+  the clear, attachment names, sizes, and SHA-256 digests; the vault file and
+  keyrings were already owner-only. A record written by an earlier release
+  keeps its permissions until it is next saved.
+- **Bulk bundles never pass through a plaintext ZIP on disk**
+  (`LTS-2028-1.3-SEC-8`). `BulkFileService.upsert_paths()` and
+  `restore_paths()` in `vault/store/bulk_file_service.py`, and `attach_paths()`
+  and `restore_paths()` in `biometrics/engine/bulk_attachments.py`, built the
+  archive as a file in the system temporary folder and read it back, and wrote
+  the decrypted archive there as `restore.zip` before extracting it. A crash, a
+  kill, or a full disk between the two steps left the user's files unencrypted
+  in `%TEMP%`, and even a clean run left their bytes on the disk, because
+  deleting a file is not erasing it. Both directions now work on an
+  `io.BytesIO` buffer. The whole archive was already held in memory; taking it
+  out of the buffer holds a second copy for a moment. The archive bytes are
+  unchanged, so bundles written before and after this release restore the same
+  way.
+- **Headers and documentation.** The Known limitations of
+  `vault/store/vault_service.py`, `vault/store/bulk_file_service.py`,
+  `biometrics/engine/bulk_attachments.py`, `gui/tabs/tab_biometrics.py`,
+  `common/atomic_io.py`, and `biometrics/identity/identity_store.py`, and the
+  public interfaces and test lists of the touched modules, describe the code as
+  it now is. `docs/BSR2_INTEGRATION.md`, `docs/FILE_AND_BUNDLE_ENCRYPTION.md`
+  (with a new "Replacing and deleting bundles" part), `common/README.md`,
+  `vault/README.md`, and `gui/README.md` no longer describe the defects as
+  current. `vault/records/record_model.replace_payload()` is kept for callers
+  outside this tree; nothing here calls it any more.
+- **`version.py`.** `__version__` is `1.10.6`.
+
+### Fixed
+
+- **Renaming a record made it unreadable (KI-005)** (`LTS-2028-1.3-COR-17`).
+  `VaultService.upsert()`, `batch_upsert()`, and `upsert_file_bytes()` sealed
+  the payload under a context built from the supplied label and kind but kept
+  the record's stored ones, so a changed label or kind made every later `get`
+  fail authentication. A new `VaultService._stored()` builds the stored record
+  from exactly the label, kind, and payload that were sealed together, keeps
+  `created_at` and any other field, and, for a JSON update over a file record,
+  drops `original_filename`, `file_size_bytes`, and `file_sha256`, which no
+  longer describe the payload. Unchanged: an update that keeps the label and
+  kind behaves as before. Not repaired: a record that an earlier release left
+  in this state, whose payload is sealed under values that were never stored;
+  encryption migration still reports such a record and leaves it as it is.
+- **The desktop attachment list hid real attachments (KI-007)**
+  (`LTS-2028-1.3-COR-18`). `_refresh_attachment_list()` in
+  `gui/tabs/tab_biometrics.py` skipped every name containing `.chunk`, so
+  `notes.chunked.txt` was stored and never shown. It now shows what
+  `visible_attachment_names()` gives: a bundle once, by its name, and every
+  plain attachment, hiding `<bundle>.chunkN` only when `<bundle>.manifest`
+  exists. The list itself was not clicked through on a display; the rule it
+  calls is tested.
+- **Deleted or replaced Vault bundles left their chunks behind (KI-011)**
+  (`LTS-2028-1.3-COR-19`). `upsert_large_bytes()` with an existing `record_id`
+  now reads the old manifest first and, once the new manifest is stored,
+  deletes the old chunk records the new one does not use, so an interruption
+  can leave old chunks but never loses the bundle. `command_delete()` in
+  `vault/app.py` sends a `bundle-manifest` to `delete_bundle()` after asking
+  for the passphrase; any other record is deleted as before, without it.
+  Reproduced before the fix: a three-chunk bundle replaced by a one-chunk
+  bundle left five records, and deleting the manifest left the chunks. Now two
+  records, then none. Not covered: chunks an earlier release already left
+  behind (KI-015), and a desktop delete for bundles (KI-014).
+- **Replaced Biometrics bundles left stale chunks behind (KI-012)**
+  (`LTS-2028-1.3-COR-20`). `attach_large_bytes()` now removes every
+  `<name>.chunkN` the new manifest does not list once the new bundle is
+  attached, and `remove_bulk_attachment()` removes every `<name>.chunkN` as
+  well as the chunks the manifest lists and the manifest, whether or not the
+  manifest opens. This also removes chunks an earlier release left behind. Only
+  that exact pattern is matched, so `doc.chunked.txt`, `doc.chunk1.txt`, and
+  the chunks of a bundle called `doc.chunked` are untouched; a plain attachment
+  a person named exactly `doc.chunk3` is removed with the bundle `doc`, because
+  the two cannot be told apart.
+- **Messages and a test named the archive folder `98_Tooling`**
+  (`LTS-2028-1.4-COR-21`). The archive keeps Identity Tools in `95_Tooling`.
+  `crypto/encryption.py`'s "keep together" message and header, its link test
+  `test_archive_root_is_the_folder_holding_95_tooling` in
+  `crypto/tests/test_encryption_link.py`, `app.py`, `docs/README.md`, and
+  `docs/BSR2_INTEGRATION.md` said `98_Tooling`, and the test failed on the real
+  archive. The link itself counts folders and never depended on the name, so
+  encryption was found either way. LTS-2028 1.3.x vendors its encryption and is
+  not affected.
+- **`docs/KNOWN_ISSUES.md` had lost its template and Resolved list.** The file
+  ended after "Use this template for new entries:", although it and earlier
+  entries refer to both. The template is back, and the Resolved list is rebuilt
+  from this changelog: KI-005, KI-007, KI-011, and KI-012 (this release) and
+  KI-006, with a note that KI-008 to KI-010 do not apply to this line.
+
+### Removed
+
+- **The temporary plaintext archive of bulk bundles** (see Changed). The
+  `tempfile` and `time` imports of `vault/store/bulk_file_service.py` and
+  `biometrics/engine/bulk_attachments.py` went with it.
+
+---
+
 ## [1.10.5] - 2026-11-26 — Official Biometric Recognition Update
 
 Voice, fingerprint, and video verification now compare what distinguishes one

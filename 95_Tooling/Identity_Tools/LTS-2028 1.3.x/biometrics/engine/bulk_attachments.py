@@ -29,6 +29,10 @@ Public interface:
 - restore_paths(record, name, master_key, output_dir) -- Reassemble an
   attach_paths() bundle and unzip it back into a real directory tree at
   `output_dir`.
+- bundle_chunk_names(record, name) -- Every attachment named
+  ``<name>.chunkN``.
+- visible_attachment_names(filenames) -- The names an attachment list shows:
+  each bundle once by its name, plain attachments as themselves.
 - remove_bulk_attachment(record, name, master_key) -- Remove every chunk + the
   manifest for a bundle named `name`. Needs the real master_key to decrypt the
   manifest and discover which chunk attachment names belong to this bundle
@@ -63,12 +67,12 @@ Communication / relationships
 Depends on (project modules):
 - common.hashing (common/hashing.py)
 - biometrics.engine.attachments (biometrics/engine/attachments.py)
-Standard library: json, pathlib, tempfile, time, zipfile.
+Standard library: io, json, pathlib, re, zipfile.
 Imported by:
 - biometrics/app.py
 - gui/tabs/tab_biometrics.py
-Covered by tests: biometrics/tests/test_bulk_attachments.py,
-gui/tests/test_tab_biometrics.py.
+Covered by tests: biometrics/tests/test_attachment_cleanup.py,
+biometrics/tests/test_bulk_attachments.py, gui/tests/test_tab_biometrics.py.
 
 Settings / parameters
 ---------------------
@@ -120,10 +124,17 @@ Known limitations
   BulkAttachmentError (KI-006, fixed in 1.3.13 as LTS-2028-COR-10). The upper
   bound is not checked: a chunk_bytes above the envelope payload limit fails
   with an envelope error when a chunk that large is sealed.
-- attach_large_bytes() does not remove the previous bundle's chunks. Attaching
-  under an existing name with fewer chunks leaves stale <name>.chunkN
-  attachments, and remove_bulk_attachment() removes only the chunks the
-  current manifest lists (KI-012).
+- Attaching a bundle under an existing name removes every <name>.chunkN the
+  new manifest does not list, and remove_bulk_attachment() removes every
+  <name>.chunkN as well as the manifest (KI-012, fixed in 1.3.15, 1.4.6, and
+  1.10.6 as LTS-2028-1.3-COR-20). A plain attachment that a person named
+  exactly <name>.chunkN is removed with the bundle <name>, because the two
+  cannot be told apart.
+- The archive for attach_paths() is built in memory and restore_paths() reads
+  it from memory (LTS-2028-1.3-SEC-8); no plaintext ZIP is written to the
+  system temporary folder. The whole archive was already held in memory;
+  building it there adds a second copy for a moment while it is taken out of
+  the buffer.
 - Tracked in docs/KNOWN_ISSUES.md: KI-003: Bulk processing is constrained by
   throughput, memory, and temporary storage
 
@@ -144,9 +155,9 @@ stand for values the caller supplies.
     attach_paths(record, name, paths, master_key)
 """
 
+import io
 import json
-import tempfile
-import time
+import re
 import zipfile
 from pathlib import Path
 
@@ -157,6 +168,44 @@ from biometrics.engine.attachments import (
 
 DEFAULT_CHUNK_BYTES = 8 * 1024 * 1024
 _MANIFEST_SUFFIX = ".manifest"
+_CHUNK_NAME = re.compile(r"\.chunk[0-9]+")
+
+
+def bundle_chunk_names(record: dict, name: str) -> list:
+    """Every attachment of ``record`` named ``<name>.chunkN``: the chunk
+    names a bundle called ``name`` uses, including any left over from an
+    earlier, larger bundle of that name. Only this exact pattern counts, so
+    ``notes.chunked.txt`` or another bundle's chunks never match."""
+    prefix = f"{name}.chunk"
+    found = []
+    for filename in record.get("attachments", {}):
+        if filename.startswith(prefix) and _CHUNK_NAME.fullmatch(filename[len(name):]):
+            found.append(filename)
+    return sorted(found)
+
+
+def visible_attachment_names(filenames) -> list:
+    """The attachment names a list for people should show, in the given
+    order: a bundle as its name (``doc.manifest`` shows as ``doc``), every
+    plain attachment as itself, and no internal ``<bundle>.chunkN`` entry of a
+    bundle that has a manifest.
+
+    Fix (2026-12-19, LTS-2028-1.3-COR-18, KI-007): the desktop list hid every
+    name containing ``.chunk``, so a file such as ``notes.chunked.txt`` was
+    stored but never shown. A name is hidden now only when it is
+    ``<bundle>.chunkN`` and ``<bundle>.manifest`` exists."""
+    names = list(filenames)
+    bundles = {n[: -len(_MANIFEST_SUFFIX)] for n in names if n.endswith(_MANIFEST_SUFFIX)}
+    shown = []
+    for filename in names:
+        index = filename.rfind(".chunk")
+        if index > 0 and filename[:index] in bundles and _CHUNK_NAME.fullmatch(filename[index:]):
+            continue
+        if filename.endswith(_MANIFEST_SUFFIX):
+            shown.append(filename[: -len(_MANIFEST_SUFFIX)])
+        else:
+            shown.append(filename)
+    return shown
 
 
 class BulkAttachmentError(ValueError):
@@ -211,7 +260,7 @@ def _unique_arcname(candidate: str, used_names: set) -> str:
         counter += 1
 
 
-def _build_zip_from_paths(paths, zip_path) -> dict:
+def _build_zip_from_paths(paths, zip_target) -> dict:
     """Zip every file under every given path into `zip_path`, preserving
     relative structure. Duplicated (not imported) from
     vault.store.bulk_file_service so biometrics/ has no import dependency on
@@ -226,7 +275,7 @@ def _build_zip_from_paths(paths, zip_path) -> dict:
     file_count = 0
     skipped = []
     used_names: set = set()
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, allowZip64=True) as archive:
+    with zipfile.ZipFile(zip_target, "w", compression=zipfile.ZIP_DEFLATED, allowZip64=True) as archive:
         for root_path in resolved_paths:
             if root_path.is_file():
                 arcname = _unique_arcname(root_path.name, used_names)
@@ -281,6 +330,14 @@ def attach_large_bytes(record: dict, name: str, data: bytes, master_key: bytes,
     }
     manifest_bytes = json.dumps(manifest, sort_keys=True).encode("utf-8")
     record = attach_bytes(record, f"{name}{_MANIFEST_SUFFIX}", manifest_bytes, master_key)
+    # Fix (2026-12-19, LTS-2028-1.3-COR-20, KI-012): attaching a smaller bundle
+    # under an existing name overwrote only the chunk names the new bundle
+    # used, so the rest of the old bundle stayed in the record, sealed, after
+    # the user had replaced it. Every <name>.chunkN the new manifest does not
+    # list is removed once the new bundle is attached.
+    for stale in bundle_chunk_names(record, name):
+        if stale not in chunk_names:
+            record = remove_identity_attachment(record, stale)
     return record
 
 
@@ -331,12 +388,15 @@ def attach_paths(record: dict, name: str, paths, master_key: bytes,
     if not paths:
         raise BulkAttachmentError("at least one path is required.")
     _validate_chunk_bytes(chunk_bytes)
-    with tempfile.TemporaryDirectory() as tmp_dir:
-        zip_path = Path(tmp_dir) / f"bundle_{int(time.time())}.zip"
-        zip_report = _build_zip_from_paths(paths, zip_path)
-        if zip_report["file_count"] == 0:
-            raise BulkAttachmentError("no readable files were found under the given path(s).")
-        zip_bytes = zip_path.read_bytes()
+    # Fix (2026-12-19, LTS-2028-1.3-SEC-8): built in memory instead of as a
+    # plaintext ZIP file in the system temporary folder; see the same fix in
+    # vault.store.bulk_file_service.upsert_paths().
+    buffer = io.BytesIO()
+    zip_report = _build_zip_from_paths(paths, buffer)
+    if zip_report["file_count"] == 0:
+        raise BulkAttachmentError("no readable files were found under the given path(s).")
+    zip_bytes = buffer.getvalue()
+    buffer.close()
     updated = attach_large_bytes(record, name, zip_bytes, master_key, chunk_bytes=chunk_bytes)
     report = {"files_bundled": zip_report["file_count"], "files_skipped": zip_report["skipped"],
              "total_size_bytes": len(zip_bytes)}
@@ -349,12 +409,11 @@ def restore_paths(record: dict, name: str, master_key: bytes, output_dir) -> dic
     zip_bytes = restore_large_bytes(record, name, master_key)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp_dir:
-        zip_path = Path(tmp_dir) / "restore.zip"
-        zip_path.write_bytes(zip_bytes)
-        with zipfile.ZipFile(zip_path, "r") as archive:
-            archive.extractall(output_dir)
-            extracted_names = archive.namelist()
+    # Fix (2026-12-19, LTS-2028-1.3-SEC-8): read from memory, not from a
+    # decrypted restore.zip in the system temporary folder.
+    with zipfile.ZipFile(io.BytesIO(zip_bytes), "r") as archive:
+        archive.extractall(output_dir)
+        extracted_names = archive.namelist()
     return {"output_dir": str(output_dir), "files_restored": len(extracted_names)}
 
 
@@ -369,6 +428,12 @@ def remove_bulk_attachment(record: dict, name: str, master_key: bytes) -> dict:
     automatically identified, rather than silently doing nothing or
     raising and blocking the caller from cleaning up at all.
     """
+    # Fix (2026-12-19, LTS-2028-1.3-COR-20, KI-012): only the chunks the
+    # current manifest listed were removed, so chunks left by an earlier,
+    # larger bundle of the same name stayed in the record. Every
+    # <name>.chunkN is removed as well, whether or not the manifest opens.
+    for chunk_name in bundle_chunk_names(record, name):
+        record = remove_identity_attachment(record, chunk_name)
     try:
         manifest_bytes = extract_attachment_bytes(record, f"{name}{_MANIFEST_SUFFIX}", master_key)
         manifest = json.loads(manifest_bytes.decode("utf-8"))

@@ -112,9 +112,10 @@ accessibility, hardware, or end-to-end GUI validation.
 See [known issues](../docs/KNOWN_ISSUES.md) and
 [file and bundle encryption](../docs/FILE_AND_BUNDLE_ENCRYPTION.md).
 
-### Attachment-list limitation
+### Attachment list
 
-The Biometrics attachment list hides every name containing `.chunk`. A real
-attachment using that substring can therefore be hidden from the list. This
-is a display-filter defect, not evidence that the attachment was deleted.
-See KI-007.
+The Biometrics attachment list shows each bundle once, by its name, and hides
+only the internal `<bundle>.chunkN` entries of a bundle that has a manifest.
+Before 1.3.15, 1.4.6, and 1.10.6 it hid every name containing `.chunk`, so an
+attachment such as `notes.chunked.txt` was stored but not listed (KI-007, now
+resolved).

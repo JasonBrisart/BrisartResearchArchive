@@ -130,15 +130,20 @@ processes. If two run at once, the last write wins.
 *What you can do:* use one program at a time on any given vault, keyring, or
 package.
 
-**Bundles pass through plaintext on disk.** Bundling files, folders, or
-drives (`encrypt-paths`, `attach-paths`) first writes an unencrypted ZIP to a
-temporary directory, and the whole bundle is held in memory. Restoring writes
-the rebuilt ZIP to a temporary directory again before extracting it. The
-temporary directory is deleted afterwards, but deletion is not secure erasure,
-and an interrupted restore can leave partial output. See KI-003.
+**Bundles are held whole in memory, and restored files are plaintext.**
+Bundling files, folders, or drives (`encrypt-paths`, `attach-paths`) builds the
+archive in memory and holds the whole bundle there; restoring does the same.
+No unencrypted ZIP is written to a temporary directory: releases before 1.3.15,
+1.4.6, and 1.10.6 wrote one on both paths and deleted it afterwards, which is
+not secure erasure. Restored files are ordinary files with the folder's
+default permissions (KI-016), they replace files of the same name without
+asking (KI-017), and an interrupted restore can leave partial output. See
+KI-003.
 
-*What you can do:* make sure the temporary directory is on storage you trust,
-and check restored output if a restore was interrupted.
+*What you can do:* restore into an empty folder on storage you trust, and
+check restored output if a restore was interrupted. If you used `encrypt-paths`
+or `attach-paths` with an earlier release, its temporary ZIPs were deleted but
+not erased.
 
 ### Biometrics
 
@@ -376,8 +381,9 @@ durability.
 
 Chunking bypasses the per-envelope size limit, not resource limits.
 
-Path bundles are materialized as plaintext temporary ZIP files and read
-completely into memory. Restore also reassembles complete content.
+Path bundles are built as ZIP archives in memory and held there completely;
+no plaintext archive is written to temporary storage. Restore also reassembles
+complete content in memory.
 
 Bulk workflows are not bounded-memory streaming, sector-level disk imaging,
 consistent live-filesystem snapshots, or secure-erasure mechanisms.

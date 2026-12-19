@@ -30,7 +30,8 @@ Public interface:
   encrypt-paths back into a real directory tree at the given output directory.
 - command_get(args)
 - command_list(args)
-- command_delete(args)
+- command_delete(args) -- Delete one record; a bundle manifest is deleted with
+  its chunk records after the passphrase is asked for (LTS-2028-1.3-COR-19).
 - build_parser()
 - main(argv=None)
 
@@ -44,7 +45,8 @@ Depends on (project modules):
 Standard library: argparse, getpass, json, pathlib, sys.
 Imported by:
 - cli.py
-Covered by tests: tests/test_cli_dispatcher.py.
+Covered by tests: tests/test_cli_dispatcher.py, vault/tests/test_bundle_cleanup.py
+(command_delete).
 
 Settings / parameters
 ---------------------
@@ -153,7 +155,9 @@ from pathlib import Path
 from vault.config import settings
 from vault.store.vault_file import VaultFileError, vault_exists
 from vault.store.vault_service import VaultService, VaultServiceError
-from vault.store.bulk_file_service import BulkFileService, BulkFileServiceError
+from vault.store.bulk_file_service import (
+    BUNDLE_MANIFEST_KIND, BulkFileService, BulkFileServiceError,
+)
 
 
 # The largest --chunk-mb the bulk path will accept. A single BSR2 envelope
@@ -344,6 +348,22 @@ def command_list(args) -> int:
 
 def command_delete(args) -> int:
     service = _open_service(args)
+    # Fix (2026-12-19, LTS-2028-1.3-COR-19, KI-011): deleting a bundle's
+    # manifest left its chunk records behind. A bundle manifest is now deleted
+    # with its chunks, which needs the passphrase to read the manifest; any
+    # other record is deleted as before, without it.
+    try:
+        summary = service.get_summary(args.record_id)
+    except ValueError:
+        summary = None
+    if summary is not None and summary["kind"] == BUNDLE_MANIFEST_KIND:
+        _unlock(service)
+        try:
+            result = BulkFileService(service).delete_bundle(args.record_id)
+        except (BulkFileServiceError, VaultServiceError) as exc:
+            raise AppError(str(exc)) from exc
+        print(f"deleted bundle {args.record_id!r} and {result['chunks_deleted']} chunk record(s).")
+        return 0
     if service.delete(args.record_id):
         print(f"deleted {args.record_id!r}.")
         return 0

@@ -36,13 +36,17 @@ and audit files are written through these helpers.
 
 ## File modes
 
-An optional `file_mode` requests a POSIX permission change after replacement.
+An optional `file_mode` sets POSIX permissions on the temporary file when it
+is created, before any byte is written, and again after replacement.
 
 `SENSITIVE_FILE_MODE` is `0o600`.
 
-Permission changes are best effort; failures are swallowed. The temporary file
-initially uses the process's normal creation permissions, and tightening occurs
-after replacement.
+The temporary file is created exclusively: an existing file, or a symbolic
+link, at its name makes the write fail instead of being written through. Before
+1.3.15 and 1.4.6 the temporary file used the process's normal creation
+permissions and was tightened only after replacement (`LTS-2028-1.3-SEC-7`).
+Vault files, keyrings, and identity records are written with
+`SENSITIVE_FILE_MODE`.
 
 Windows POSIX-mode checks do not enforce Windows ACLs.
 

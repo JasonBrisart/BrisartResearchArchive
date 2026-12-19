@@ -173,6 +173,10 @@ def validate_record(record: dict) -> dict:
 
 
 def replace_payload(record: dict, new_payload_envelope: dict, timestamps: dict) -> dict:
+    # Kept for callers outside this tree. VaultService no longer uses it: an
+    # update replaces the payload, label, and kind together
+    # (LTS-2028-1.3-COR-17, KI-005), and this function changes the payload
+    # only.
     if not is_envelope(new_payload_envelope):
         raise VaultRecordError("payload must be a BSR2 envelope.")
     updated = dict(record)

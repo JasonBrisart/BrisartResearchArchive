@@ -23,11 +23,11 @@ shows only what is still outstanding.
 | [KI-001](#ki-001-video-liveness-threshold-is-uncalibrated-against-real-camera-hardware) | Video liveness threshold is uncalibrated against real camera hardware | Medium | Open: needs real-camera samples |
 | [KI-003](#ki-003-bulk-processing-is-constrained-by-throughput-memory-and-temporary-storage) | Bulk processing is constrained by throughput, memory, and temporary storage | Low | Documented limitation |
 | [KI-004](#ki-004-integrity-checkpoints-have-observation-gaps-and-unkeyed-history-limitations) | Integrity checkpoints have observation gaps and unkeyed-history limitations | Low | Documented limitation |
-| [KI-005](#ki-005-existing-record-metadata-changes-can-break-payload-authentication) | Existing-record metadata changes can break payload authentication | Medium | Open |
-| [KI-007](#ki-007-biometrics-gui-can-hide-legitimate-attachment-names) | Biometrics GUI can hide legitimate attachment names | Medium | Open |
-| [KI-011](#ki-011-deleting-or-replacing-a-vault-bulk-bundle-leaves-its-old-chunk-records-behind) | Deleting or replacing a Vault bulk bundle leaves its old chunk records behind | Medium | Open |
-| [KI-012](#ki-012-replacing-a-biometrics-bulk-attachment-with-a-smaller-one-leaves-stale-chunks-behind) | Replacing a Biometrics bulk attachment with a smaller one leaves stale chunks behind | Medium | Open |
 | [KI-013](#ki-013-biometric-match-thresholds-are-calibrated-on-synthetic-data-only) | Biometric match thresholds are calibrated on synthetic data only | Medium | Open: needs real-device captures |
+| [KI-014](#ki-014-desktop-interface-cannot-delete-a-vault-bundle) | Desktop interface cannot delete a Vault bundle | Low | Open: Official-only feature |
+| [KI-015](#ki-015-vault-chunk-records-left-by-earlier-releases-are-not-found-automatically) | Vault chunk records left by earlier releases are not found automatically | Medium | Open |
+| [KI-016](#ki-016-decrypted-output-files-are-written-with-default-permissions) | Decrypted output files are written with default permissions | Medium | Open |
+| [KI-017](#ki-017-restoring-a-bundle-replaces-existing-files-without-asking) | Restoring a bundle replaces existing files without asking | Medium | Open |
 
 Resolved issues are listed at the end of this file.
 
@@ -90,9 +90,10 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Expected behavior:** Chunking stores large content as several sealed
   records plus a manifest. It does not promise unlimited-size or
   bounded-memory processing.
-- **Actual behavior:** Path bundles are materialized as plaintext temporary
-  ZIP files and read completely into memory. Restore reassembles complete
-  content before extraction. Earlier development documentation reports small
+- **Actual behavior:** Path bundles are built as ZIP archives in memory and held
+  there completely; from 1.10.6 no plaintext archive is written to temporary
+  storage (earlier releases wrote one, `LTS-2028-1.3-SEC-8`). Restore
+  reassembles complete content in memory before extraction. Earlier development documentation reports small
   sample rates around 1.4 KB/s, but those measurements are not guaranteed
   sustained throughput on another machine. Large operations can exhaust
   memory or disk space, and unreadable source files can be skipped.
@@ -142,150 +143,6 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 
 ---
 
-## KI-005: Existing-record metadata changes can break payload authentication
-
-- **Reported date:** 2026-11-08
-- **Severity:** Medium (correctness)
-- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all
-  platforms.
-- **Component:** `vault/store/vault_service.py`
-- **Steps to Reproduce:**
-  1. Create a record with `vault upsert`.
-  2. Run `vault upsert` again with `--record-id` set to that record's id and a
-     different label or `--kind`.
-  3. Read the record with `vault get`.
-- **Expected behavior:** The update stores the new payload, label, and kind
-  together, and the record reads back.
-- **Actual behavior:** The payload is sealed under a context built from the
-  new label and kind, but the record keeps its old label and kind. Reading it
-  rebuilds the context from the stored, old values, so the payload fails
-  authentication.
-- **Tried / Ruled out:** Reproduced with a temporary vault and an injected test
-  key; no real user data was used.
-- **Next step:** Fix the update path in a code change. Until then, keep a
-  record's label and kind unchanged when reusing its id. Encryption migration
-  leaves a record in this state as it is and reports it.
-
----
-
-## KI-007: Biometrics GUI can hide legitimate attachment names
-
-- **Reported date:** 2026-11-08
-- **Severity:** Medium (correctness)
-- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all
-  platforms. Desktop interface only; `biometrics inspect` lists every
-  attachment entry.
-- **Component:** `gui/tabs/tab_biometrics.py`
-- **Steps to Reproduce:**
-  1. Attach a file whose name contains `.chunk`, for example
-     `notes.chunked.txt`.
-  2. Refresh the attachment list in the Biometrics tab.
-- **Expected behavior:** Only the internal `<name>.chunkN` entries of bulk
-  attachments are hidden.
-- **Actual behavior:** The list hides every name containing `.chunk`, so the
-  attachment is missing from the list. It is still stored.
-- **Tried / Ruled out:** Confirmed by reading the filename filter; not
-  reproduced by clicking through a real display.
-- **Next step:** Match only the internal chunk-name pattern in a code change.
-  Until then, avoid `.chunk` in attachment names.
-
----
-
-## KI-011: Deleting or replacing a Vault bulk bundle leaves its old chunk records behind
-
-- **Reported date:** 2026-11-23
-- **Severity:** Medium (correctness; data retention)
-- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all
-  platforms. Vault bulk bundles (`encrypt-paths`, the desktop Files tab, and
-  `BulkFileService`).
-- **Component:** `vault/store/bulk_file_service.py`,
-  `vault/store/vault_service.py`, `vault/app.py`, `gui/tabs/tab_vault.py`
-- **Steps to Reproduce:**
-  1. Create a bulk bundle, for example `BulkFileService(service,
-     chunk_bytes=256).upsert_large_bytes("big", <768 random bytes>)`. The
-     vault now holds 4 records: one `bundle-manifest` and three
-     `bundle-chunk`.
-  2. Store a new bundle under the same record id:
-     `upsert_large_bytes("big", b"tiny", record_id=<manifest id>)`. The vault
-     now holds 5 records: the three old chunks are still there.
-  3. Delete the manifest with `VaultService.delete()`, which is what
-     `python cli.py vault delete <id>` calls. The vault still holds 4
-     records, all `bundle-chunk`.
-- **Expected behavior:** Replacing a bundle replaces its chunk records, and
-  deleting a bundle's manifest deletes the chunk records that belong to it.
-- **Actual behavior:** Chunk records are never deleted by either operation.
-  They stay in `vault.json`, still sealed under the master key and still
-  decryptable by anyone who unlocks the vault, after the user has deleted or
-  replaced the bundle. The vault file grows with each replacement.
-  `python cli.py vault list` shows the leftovers as `[bundle-chunk]`. The
-  desktop interface cannot delete a bundle at all: its Delete button works on
-  the Records sub-tab, which does not list file, bundle-manifest, or
-  bundle-chunk records, and the Files sub-tab has no delete action.
-- **Tried / Ruled out:** Reproduced on all three lines through the service
-  API with 256-byte chunks. Restoring the replacement bundle returns the new
-  content, so this is a retention fault and not a data-corruption one.
-  `command_delete()` in `vault/app.py` and the Files and Records sub-tabs in
-  `gui/tabs/tab_vault.py` were read, not run end to end;
-  `VaultService.delete()` removes only the one record it is given.
-- **Next step:** Add a bundle-aware delete to `BulkFileService` that reads the
-  manifest and removes its chunk records, route `vault delete` for a
-  `bundle-manifest` through it, and have `upsert_large_bytes()` remove the
-  previous bundle's chunks after the replacement is stored. A delete action on
-  the desktop Files sub-tab would be a new feature, so it belongs in Official
-  only; LTS-2028 takes no new features. Until then,
-  before deleting a bundle run `python cli.py vault get <manifest id>`, delete
-  each id in its `chunk_record_ids` first, and then delete the manifest.
-  Chunks left by an earlier delete appear in `python cli.py vault list` as
-  `[bundle-chunk]` records labelled `<bundle label> (part N)`; delete them by
-  id.
-
----
-
-## KI-012: Replacing a Biometrics bulk attachment with a smaller one leaves stale chunks behind
-
-- **Reported date:** 2026-11-23
-- **Severity:** Medium (correctness; data retention)
-- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all
-  platforms. Biometrics bulk attachments (`attach-paths`, the desktop
-  Attachments panel, and `attach_large_bytes()`).
-- **Component:** `biometrics/engine/bulk_attachments.py`,
-  `biometrics/app.py`, `gui/tabs/tab_biometrics.py`
-- **Steps to Reproduce:**
-  1. Attach a bundle that needs four chunks, for example
-     `attach_large_bytes(record, "doc", <1,024 random bytes>, master_key,
-     chunk_bytes=256)`. The record holds `doc.chunk0` to `doc.chunk3` and
-     `doc.manifest`.
-  2. Attach `b"tiny"` under the same name `"doc"`. The record still holds
-     `doc.chunk0` to `doc.chunk3` and `doc.manifest`; `doc.chunk1` to
-     `doc.chunk3` are left over from step 1. Restoring `"doc"` returns the
-     new content.
-  3. Call `remove_bulk_attachment(record, "doc", master_key)`, which is what
-     `biometrics remove-attachment` and the desktop Remove button use. The
-     record still holds `doc.chunk1` to `doc.chunk3`.
-- **Expected behavior:** Replacing a bundle leaves only the new bundle's
-  chunks, and removing a bundle leaves none of its attachments in the record.
-- **Actual behavior:** The new manifest lists only the new chunks, and
-  removal deletes only the chunks the current manifest lists, so the older
-  `<name>.chunkN` attachments are never deleted. They stay in the identity
-  record, sealed under the master key, after the user has replaced and then
-  removed the bundle. The desktop interface hides every attachment whose name
-  contains `.chunk` (KI-007), so they cannot be seen there; `biometrics inspect`
-  lists them.
-- **Tried / Ruled out:** Reproduced on all three lines through the attachment
-  API with 256-byte chunks. Replacing with a bundle of the same size or larger
-  leaves nothing behind, because every old chunk name is overwritten. The
-  `attach-paths` command and the desktop panel call the same functions; they
-  were read and not run end to end.
-- **Next step:** Have `attach_large_bytes()` remove the previous bundle's chunk
-  attachments, taken from the old manifest, once the new bundle has been
-  attached. Until then, run `python cli.py biometrics remove-attachment
-  <identity id> <name>` before attaching a new bundle under the same name.
-  Stale chunks left by an earlier replacement can be removed one at a time
-  with `python cli.py biometrics remove-attachment <identity id>
-  <name>.chunkN`, which removes a single named attachment.
-
----
-
 ## KI-013: Biometric match thresholds are calibrated on synthetic data only
 
 - **Reported date:** 2026-11-26
@@ -329,6 +186,149 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 
 ---
 
+## KI-014: Desktop interface cannot delete a Vault bundle
+
+- **Reported date:** 2026-12-19
+- **Severity:** Low (usability; data retention depends on the user finding the
+  command line)
+- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all
+  platforms. Desktop interface only.
+- **Component:** `gui/tabs/tab_vault.py`
+- **Steps to Reproduce:**
+  1. Encrypt a file or folder from the Files sub-tab of the Vault tab.
+  2. Look for a way to delete the bundle from the desktop interface.
+- **Expected behavior:** A bundle stored from the desktop interface can be
+  deleted from it, with its chunk records.
+- **Actual behavior:** The Files sub-tab has no delete action, and the Delete
+  button of the Records sub-tab works only on the records that sub-tab lists,
+  which do not include file, bundle-manifest, or bundle-chunk records.
+- **Tried / Ruled out:** Read from `gui/tabs/tab_vault.py`; not clicked
+  through on a real display. Split out of KI-011, whose retention fault is
+  fixed in LTS-2028 1.3.15, LTS-2028 1.4.6, and Official 1.10.6.
+- **Next step:** A delete action on the Files sub-tab is a new feature, so it
+  belongs in Official only; LTS-2028 takes no new features. Until then run
+  `python cli.py vault delete <manifest id>`, which deletes the bundle and its
+  chunk records.
+
+---
+
+## KI-015: Vault chunk records left by earlier releases are not found automatically
+
+- **Reported date:** 2026-12-19
+- **Severity:** Medium (data retention)
+- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all
+  platforms. Vaults in which a bundle was replaced or deleted
+  by a release before LTS-2028 1.3.15, LTS-2028 1.4.6, and Official 1.10.6.
+- **Component:** `vault/store/bulk_file_service.py`
+- **Steps to Reproduce:**
+  1. With an earlier release, replace a bundle with a smaller one, or delete a
+     bundle's manifest with `vault delete`.
+  2. Update to this release and run `python cli.py vault list`.
+- **Expected behavior:** Chunk records that no manifest lists are found and
+  can be removed in one step.
+- **Actual behavior:** They are still listed as `[bundle-chunk]` records.
+  `delete_bundle()` and a replacement remove only the chunks the current
+  manifest lists, and a manifest that was replaced or deleted no longer lists
+  the old ones. Each is still sealed under the master key.
+- **Tried / Ruled out:** Follows from the fix for KI-011, which uses the
+  manifest as the only record of which chunks belong to a bundle; not
+  reproduced on a real vault. Finding orphans needs every manifest in the vault
+  opened, which needs the passphrase.
+- **Next step:** A sweep that opens every manifest and lists the chunk records
+  none of them names. Until then delete them by id: each is labelled
+  `<bundle label> (part N)`.
+
+---
+
+## KI-016: Decrypted output files are written with default permissions
+
+- **Reported date:** 2026-12-19
+- **Severity:** Medium (confidentiality on a shared machine)
+- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all
+  platforms. Permissions matter on POSIX; on Windows the
+  folder's ACLs apply.
+- **Component:** `vault/store/vault_service.py` (`get_file`),
+  `biometrics/engine/attachments.py` (`extract_attachment_to_file`),
+  `biometrics/app.py` (`command_extract_attachment`),
+  `vault/store/bulk_file_service.py` and `biometrics/engine/bulk_attachments.py`
+  (`restore_paths`)
+- **Steps to Reproduce:**
+  1. With a umask of 022, store a file in the vault and run
+     `python cli.py vault decrypt-file <id> out.txt`.
+  2. Check the mode of `out.txt`.
+- **Expected behavior:** A decrypted file is no more readable than the vault
+  it came from (owner-only), or the documentation says it is not.
+- **Actual behavior:** `out.txt` is `0o644`: readable by every local user.
+  Restored bundle files are the same. The write is also not atomic, so an
+  interruption can leave a partial file. Reproduced through
+  `VaultService.get_file()` and `restore_paths()` on Official.
+- **Tried / Ruled out:** Not a regression: decrypted output has always been
+  written this way. The vault file, the keyrings, and (from this release) the
+  identity records are owner-only.
+- **Next step:** Decide whether decrypted output should be owner-only by
+  default. Until then restore into a folder only you can read.
+
+---
+
+## KI-017: Restoring a bundle replaces existing files without asking
+
+- **Reported date:** 2026-12-19
+- **Severity:** Medium (data loss)
+- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all
+  platforms. `vault restore-paths`, Biometrics bundle
+  restore, and the desktop restore actions.
+- **Component:** `vault/store/bulk_file_service.py`,
+  `biometrics/engine/bulk_attachments.py` (`restore_paths`)
+- **Steps to Reproduce:**
+  1. Bundle a folder `src` holding `a.txt`.
+  2. In the output folder, create `src/a.txt` with different content.
+  3. Restore the bundle into that output folder.
+- **Expected behavior:** An existing file is not replaced without the user
+  agreeing, or the restore refuses a folder that is not empty.
+- **Actual behavior:** `zipfile.extractall()` replaces `src/a.txt` with the
+  bundled copy and reports success. Reproduced through `restore_paths()` on
+  Official.
+- **Tried / Ruled out:** Entry names that climb out of the output folder are
+  already neutralised by `zipfile`; this is about files inside it.
+- **Next step:** Refuse, or rename, a name that already exists. Until then
+  restore into an empty folder.
+
+---
+
 ## Template
 
 Use this template for new entries:
+
+```markdown
+## KI-NNN: Short title
+
+- **Reported date:** YYYY-MM-DD
+- **Severity:** Low | Medium | High | Critical
+- **Environment:** Line(s) and platform(s); paste `python tools/envinfo.py`.
+- **Component:** `path/to/module.py`
+- **Steps to Reproduce:**
+  1. ...
+- **Expected behavior:** ...
+- **Actual behavior:** ...
+- **Tried / Ruled out:** ...
+- **Next step:** ...
+```
+
+---
+
+## Resolved
+
+Entries that were fixed. Each names the release and the changelog identifier;
+the full report is in [CHANGELOG.md](CHANGELOG.md). Until 1.10.6 this file ended
+after "Use this template for new entries:", with neither the template nor
+this section, although both were referred to; the list below is rebuilt from
+the changelog.
+
+| ID | Issue | Resolution |
+| --- | --- | --- |
+| KI-005 | Existing-record metadata changes can break payload authentication | Fixed in 1.10.6 (`LTS-2028-1.3-COR-17`). An update stores the supplied label and kind with the new payload; a JSON update over a file record also drops the file's plaintext name, size, and SHA-256. A record an earlier release left unreadable is not repaired. |
+| KI-006 | Bulk chunk size was never validated | Fixed in 1.10.3 (`LTS-2028-COR-10`). |
+| KI-007 | Biometrics GUI can hide legitimate attachment names | Fixed in 1.10.6 (`LTS-2028-1.3-COR-18`). The list hides `<bundle>.chunkN` only when `<bundle>.manifest` exists (`visible_attachment_names()` in `biometrics/engine/bulk_attachments.py`). |
+| KI-011 | Deleting or replacing a Vault bulk bundle leaves its old chunk records behind | Fixed in 1.10.6 (`LTS-2028-1.3-COR-19`). A replacement removes the previous bundle's chunks after the new bundle is stored, and `vault delete <manifest id>` deletes the chunks and then the manifest. Chunks left by earlier releases: KI-015. No desktop delete: KI-014. |
+| KI-012 | Replacing a Biometrics bulk attachment with a smaller one leaves stale chunks behind | Fixed in 1.10.6 (`LTS-2028-1.3-COR-20`). Attaching under an existing name removes every `<name>.chunkN` the new manifest does not list, and removing a bundle removes every `<name>.chunkN`, including those left by earlier releases. |
+| KI-008 to KI-010 | Keyring KDF not memory-hard; v2 envelope not nonce-misuse resistant; randomness without BSR2 Alpha 4 hardening | Not present since 1.10.0, which takes its encryption from BSR2 Alpha 4 (`LTS-2028-SEC-4` to `LTS-2028-SEC-6`); they remain open in LTS-2028 1.3.x. |

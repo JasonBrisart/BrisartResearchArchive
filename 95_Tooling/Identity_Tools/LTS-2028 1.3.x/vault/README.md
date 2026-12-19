@@ -175,10 +175,11 @@ these application helpers.
 See [What these tools do not protect against](../docs/BSR2_INTEGRATION.md#what-these-tools-do-not-protect-against)
 and the rest of [BSR2 integration and threat model](../docs/BSR2_INTEGRATION.md).
 
-### Existing-record update limitation
+### Updating an existing record
 
-When reusing a record id, keep its existing label and kind unchanged. The
-current update paths seal using the supplied context but retain the previous
-metadata; changing that context can make the record fail authentication on
-read. This is an unresolved correctness defect, not a supported rename
-operation. Keep a backup before updating records. See KI-005.
+Reusing a record id with a different label or kind stores the new label and
+kind with the new payload, and the record reads back. Releases before 1.3.15,
+1.4.6, and 1.10.6 kept the old label and kind, so the record failed
+authentication on every later read (KI-005, now resolved). A record that an
+earlier release left in that state is not repaired by this one. A JSON update
+over a file record also drops the file's stored name, size, and SHA-256.

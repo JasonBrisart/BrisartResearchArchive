@@ -47,10 +47,10 @@ Edge cases
 ----------
 LinkedEncryptionTests:
 - The link is available and located at 97_Encryption/v4.
-- ARCHIVE_ROOT is the folder holding 98_Tooling/Identity_Tools/<line> and
-  97_Encryption (regression guard for the move into 98_Tooling).
+- ARCHIVE_ROOT is the folder holding 95_Tooling/Identity_Tools/<line> and
+  97_Encryption (regression guard for the move into 95_Tooling).
 - The status line names 97_Encryption/v4 relative to the archive and
-  never this machine's absolute path; 98_Tooling (holding Identity_Tools)
+  never this machine's absolute path; 95_Tooling (holding Identity_Tools)
   and 97_Encryption share one archive folder.
 - Every linked module comes from the linked directory.
 - Every brisart_security_* module 97_Encryption/v4 ships is linked.
@@ -163,12 +163,12 @@ class LinkedEncryptionTests(unittest.TestCase):
             encryption.ENCRYPTION_DIR.parent.parent, _APP_ROOT.parents[2]
         )
 
-    def test_archive_root_is_the_folder_holding_98_tooling(self):
-        # Identity Tools lives at <archive>/98_Tooling/Identity_Tools/<line>;
-        # ARCHIVE_ROOT must be <archive>, not 98_Tooling.
+    def test_archive_root_is_the_folder_holding_95_tooling(self):
+        # Identity Tools lives at <archive>/95_Tooling/Identity_Tools/<line>;
+        # ARCHIVE_ROOT must be <archive>, not 95_Tooling.
         self.assertEqual(
             _APP_ROOT.relative_to(encryption.ARCHIVE_ROOT).parts[:2],
-            ("98_Tooling", "Identity_Tools"),
+            ("95_Tooling", "Identity_Tools"),
         )
         self.assertTrue((encryption.ARCHIVE_ROOT / "97_Encryption").is_dir())
 
@@ -265,7 +265,7 @@ class EncryptionNotFoundTests(unittest.TestCase):
 
     def test_cli_without_brisart_encryption_reports_encryption_not_found(self):
         with tempfile.TemporaryDirectory() as temporary:
-            app_root = Path(temporary) / "98_Tooling" / "Identity_Tools" / _APP_ROOT.name
+            app_root = Path(temporary) / "95_Tooling" / "Identity_Tools" / _APP_ROOT.name
             shutil.copytree(
                 _APP_ROOT,
                 app_root,

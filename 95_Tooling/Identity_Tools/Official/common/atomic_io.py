@@ -44,7 +44,8 @@ Imported by:
 - packages/main.py
 - vault/reports/audit_log.py
 - vault/store/vault_file.py
-Covered by tests: common/tests/test_common_utils.py.
+Covered by tests: common/tests/test_atomic_io_permissions.py,
+common/tests/test_common_utils.py.
 
 Settings / parameters
 ---------------------
@@ -55,6 +56,9 @@ Edge cases
 - atomic_write_text() raises AtomicWriteError: "unable to write file: {...}"
 - atomic_write_json() raises AtomicWriteError: "data to write must be a JSON
   object."
+- _create_exclusive(): raises OSError (FileExistsError) when anything is
+  already at the temporary name, which atomic_write_text() reports as
+  AtomicWriteError; it ignores OSError from fchmod.
 - _apply_file_mode(): ignores OSError from chmod. warn_if_permissive() ignores
   OSError from stat, but failures while printing its warning can propagate.
 - _flush_directory(): ignores OSError from opening or fsyncing the directory;
@@ -70,9 +74,13 @@ Known limitations
 - Parent-directory creation occurs before the write try/except, so its
   OSError can escape without AtomicWriteError. JSON serialization can raise
   TypeError or ValueError before the atomic write begins.
-- Temporary-file permissions follow the process umask; requested POSIX mode
-  is tightened only after replacement. This is not secure temporary-file
-  creation, a multi-file transaction, or a universal durability guarantee.
+- Requested POSIX permissions apply from the moment the temporary file is
+  created, which is opened exclusively (O_EXCL, and O_NOFOLLOW where the
+  platform has it), so the bytes are never readable under wider permissions
+  and an existing file or link at the temporary name is never written through
+  (LTS-2028-1.3-SEC-7). Without a requested mode the file keeps the umask
+  default, as before. This is not a multi-file transaction or a universal
+  durability guarantee.
 - A reader sees either the old file or the fully-written new one, never a half-
   written file: bytes land in a uniquely-named temp file that is os.replace-d
   into position only after being flushed and fsync-ed.
@@ -154,6 +162,26 @@ def _apply_file_mode(path: Path, file_mode: Optional[int]) -> None:
         pass
 
 
+def _create_exclusive(path: Path, file_mode: Optional[int]) -> int:
+    """Create ``path`` for writing, failing if anything is already there.
+
+    O_EXCL refuses an existing file; O_NOFOLLOW, where the platform has it,
+    refuses a symbolic link. On POSIX the file is created with ``file_mode``
+    (still reduced by the umask, which can only remove bits) and then set to
+    exactly that mode through the descriptor, so it is never wider. On
+    Windows the mode is not meaningful and the default is used.
+    """
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+    mode = 0o666 if file_mode is None or os.name == "nt" else file_mode
+    descriptor = os.open(str(path), flags, mode)
+    if file_mode is not None and os.name != "nt" and hasattr(os, "fchmod"):
+        try:
+            os.fchmod(descriptor, file_mode)
+        except OSError:
+            pass
+    return descriptor
+
+
 def atomic_write_text(
     path: Union[str, Path],
     text: str,
@@ -165,19 +193,31 @@ def atomic_write_text(
     """Write text to path atomically via a temp file and os.replace.
 
     file_mode: optional. When given (e.g. SENSITIVE_FILE_MODE), the
-    requested mode is applied after the atomic rename on POSIX only
-    (see _apply_file_mode). chmod is best effort: failure is ignored, so
-    the requested mode is not guaranteed. Defaults to None, which
-    preserves this function's pre-existing behavior exactly: no permission
-    change is made and the file keeps whatever mode the process umask
-    produced when the temp file was created.
+    temporary file is created with that mode on POSIX, so the data is never
+    on disk under wider permissions, and the mode is applied once more after
+    the rename (see _apply_file_mode, best effort). Defaults to None: no
+    permission change is made and the file keeps whatever mode the process
+    umask gives a new file.
+
+    The temporary file is always opened exclusively: an existing file, or a
+    link planted at its name, makes the write fail instead of being written
+    through.
     """
     target = Path(path)
     if make_parents:
         target.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = target.parent / f".{target.name}.{secrets.token_hex(8)}.tmp"
     try:
-        with temporary_path.open("w", encoding="utf-8", newline="\n") as handle:
+        # Fix (2026-12-19, LTS-2028-1.3-SEC-7): the temporary file was opened
+        # with the umask default and tightened only after os.replace(), so a
+        # vault or keyring holding a wrapped master key sat readable by other
+        # local users (0o644 under a common umask) from its first byte until
+        # the rename, and an open() of a name another user had planted as a
+        # link wrote through it. It is now created exclusively, with the
+        # requested mode, before any byte is written.
+        handle = os.fdopen(_create_exclusive(temporary_path, file_mode),
+                           "w", encoding="utf-8", newline="\n")
+        with handle:
             handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())

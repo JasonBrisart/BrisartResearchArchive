@@ -28,10 +28,15 @@ and audit files are written through these helpers.
 
 `SENSITIVE_FILE_MODE` is `0o600`.
 
-An optional `file_mode` requests a POSIX permission change after replacement.
-Permission-setting failures are swallowed.
+An optional `file_mode` sets POSIX permissions on the temporary file when it
+is created, before any byte is written, and again after replacement.
+Permission-setting failures after creation are swallowed.
 
-The temporary file initially uses normal process creation permissions.
+The temporary file is created exclusively: an existing file, or a symbolic
+link, at its name makes the write fail instead of being written through. Before
+1.10.6 the temporary file used normal process creation permissions and was
+tightened only after replacement (`LTS-2028-1.3-SEC-7`). Vault files,
+keyrings, and identity records are written with `SENSITIVE_FILE_MODE`.
 Windows POSIX-mode checks do not enforce Windows ACLs.
 
 `warn_if_permissive()` is advisory, not access-control enforcement.

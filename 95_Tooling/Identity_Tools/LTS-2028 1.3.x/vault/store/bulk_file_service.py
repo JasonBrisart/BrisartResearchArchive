@@ -10,7 +10,7 @@ Public interface:
   operation cannot proceed.
 - class BulkFileService -- Wraps an already-unlocked VaultService with chunked
   bulk operations. Public methods: upsert_large_bytes, restore_bytes,
-  upsert_paths, restore_paths.
+  upsert_paths, restore_paths, delete_bundle.
 
 Design notes:
 
@@ -26,14 +26,13 @@ out. This module is that splitting/reassembly layer, built once here so both
 Vault and Biometrics attachments can share it.
 
 A bundle (whether one big file or a zip of many files/folders) is first fully
-materialized as a real zip file on local disk via the stdlib `zipfile` module,
-then read back and chunked. The practical ceiling for "encrypt my whole drive"
-is therefore bounded by available local disk space for that temporary zip and
-by how long walking + compressing that many files takes -- not by anything in
-this module's own logic, which has no size ceiling of its own beyond chunk
-count (i.e. none). Encrypting a full, multi-hundred-GB drive is technically
-supported but will take a genuinely long time and require that much free disk
-space for the intermediate zip.
+built as a zip archive in memory via the stdlib `zipfile` module, then chunked;
+restore reads the reassembled archive from memory. No plaintext archive is
+written to the system temporary folder (LTS-2028-1.3-SEC-8; before 1.3.15,
+1.4.6, and 1.10.6 it was). The practical ceiling for "encrypt my whole drive"
+is therefore available memory for the archive and how long walking +
+compressing that many files takes -- not anything in this module's own logic,
+which has no size ceiling of its own beyond chunk count (i.e. none).
 
 MANIFEST + CHUNK MODEL: a bulk encryption produces exactly one small manifest
 record (an ordinary vault JSON record, kind BUNDLE_MANIFEST_KIND) naming how
@@ -50,11 +49,12 @@ Communication / relationships
 -----------------------------
 Depends on (project modules):
 - common.hashing (common/hashing.py)
-Standard library: pathlib, tempfile, time, zipfile.
+Standard library: io, pathlib, zipfile.
 Imported by:
 - gui/tabs/tab_vault.py
 - vault/app.py
-Covered by tests: vault/tests/test_bulk_file_service.py.
+Covered by tests: vault/tests/test_bulk_file_service.py,
+vault/tests/test_bundle_cleanup.py.
 
 Settings / parameters
 ---------------------
@@ -99,9 +99,13 @@ Known limitations
   BulkFileServiceError (KI-006, fixed in 1.3.13 as LTS-2028-COR-10). The upper
   bound is not checked: a chunk_bytes above the envelope payload limit fails
   with an envelope error when a chunk that large is sealed.
-- Chunk records are never deleted by this module. Replacing a bundle under an
-  existing record_id, or deleting its manifest with VaultService.delete(),
-  leaves the old chunk records in the vault (KI-011).
+- Replacing a bundle under an existing record_id removes the previous
+  bundle's chunk records once the new bundle is stored, and delete_bundle()
+  removes a bundle's chunk records and then its manifest (KI-011, fixed in
+  1.3.15, 1.4.6, and 1.10.6 as LTS-2028-1.3-COR-19). VaultService.delete() on
+  its own still removes only the record it is given. Chunk records that an
+  earlier release left behind are not found by either; they are listed as
+  [bundle-chunk] records and can be deleted by id (KI-015).
 - WHAT THIS MODULE DOES NOT DO: it does not stream-encrypt on the fly.
 - Tracked in docs/KNOWN_ISSUES.md: KI-003: Bulk processing is constrained by
   throughput, memory, and temporary storage
@@ -118,8 +122,7 @@ values the caller supplies.
     obj.upsert_large_bytes(label, data)
 """
 
-import tempfile
-import time
+import io
 import zipfile
 from pathlib import Path
 
@@ -187,7 +190,7 @@ def _unique_arcname(candidate: str, used_names: set) -> str:
         counter += 1
 
 
-def _build_zip_from_paths(paths, zip_path) -> dict:
+def _build_zip_from_paths(paths, zip_target) -> dict:
     """Zip every file under every given path (a path may be an individual
     file, a folder, or a drive root -- rglob treats all three identically,
     since a drive root is simply a folder with no parent) into a single
@@ -209,7 +212,7 @@ def _build_zip_from_paths(paths, zip_path) -> dict:
     file_count = 0
     skipped = []
     used_names: set = set()
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, allowZip64=True) as archive:
+    with zipfile.ZipFile(zip_target, "w", compression=zipfile.ZIP_DEFLATED, allowZip64=True) as archive:
         for root_path in resolved_paths:
             if root_path.is_file():
                 arcname = _unique_arcname(root_path.name, used_names)
@@ -252,6 +255,70 @@ class BulkFileService:
         if not self.vault_service.is_unlocked:
             raise BulkFileServiceError("vault is locked; unlock it before this operation.")
 
+    def _previous_chunk_ids(self, record_id) -> list:
+        """The chunk record ids of the bundle stored under ``record_id``, or
+        an empty list when there is no such record, it is not a bundle
+        manifest, or its manifest cannot be read. Read before a replacement
+        so the old chunks can be removed once the new bundle is stored."""
+        if record_id is None:
+            return []
+        try:
+            summary = self.vault_service.get_summary(record_id)
+            if summary["kind"] != BUNDLE_MANIFEST_KIND:
+                return []
+            manifest = self.vault_service.get(record_id)
+        except Exception:
+            return []
+        chunk_ids = manifest.get("chunk_record_ids") if isinstance(manifest, dict) else None
+        if not isinstance(chunk_ids, list):
+            return []
+        return [chunk_id for chunk_id in chunk_ids if isinstance(chunk_id, str)]
+
+    def _delete_chunks(self, chunk_ids, keep=()) -> list:
+        """Delete the listed records that are bundle chunks, except those in
+        ``keep``. A listed id that is not a bundle chunk is never deleted."""
+        keep = set(keep)
+        doomed = []
+        for chunk_id in chunk_ids:
+            if chunk_id in keep:
+                continue
+            try:
+                summary = self.vault_service.get_summary(chunk_id)
+            except Exception:
+                continue
+            if summary["kind"] == BUNDLE_CHUNK_KIND:
+                doomed.append(chunk_id)
+        return self.vault_service.delete_records(doomed)
+
+    def delete_bundle(self, manifest_record_id: str) -> dict:
+        """Delete a bundle: its chunk records first, then its manifest.
+
+        Fix (2026-12-19, LTS-2028-1.3-COR-19, KI-011): deleting a bundle removed
+        only its manifest, so every chunk stayed in the vault, still sealed and
+        still readable by anyone who unlocked it, after the user had deleted
+        the bundle. Chunks go first so that an interruption leaves a manifest
+        that can be deleted again, never chunks with no manifest to find them.
+        Only records of kind bundle-chunk listed in the manifest are removed.
+        Returns {"manifest_deleted": bool, "chunks_deleted": int}.
+        """
+        self._require_unlocked()
+        summary = self.vault_service.get_summary(manifest_record_id)
+        if summary["kind"] != BUNDLE_MANIFEST_KIND:
+            raise BulkFileServiceError(
+                f"record {manifest_record_id!r} is not a bundle manifest."
+            )
+        manifest = self.vault_service.get(manifest_record_id)
+        chunk_ids = manifest.get("chunk_record_ids", [])
+        if not isinstance(chunk_ids, list):
+            raise BulkFileServiceError(
+                f"record {manifest_record_id!r} is not a valid bulk-encryption manifest."
+            )
+        deleted = self._delete_chunks([c for c in chunk_ids if isinstance(c, str)])
+        return {
+            "manifest_deleted": self.vault_service.delete(manifest_record_id),
+            "chunks_deleted": len(deleted),
+        }
+
     def upsert_large_bytes(self, label: str, data: bytes, original_filename: str = "",
                            record_id: str = None) -> dict:
         """Seal arbitrary bytes of ANY size, transparently chunking if the
@@ -269,6 +336,7 @@ class BulkFileService:
         if not isinstance(data, (bytes, bytearray)):
             raise BulkFileServiceError("data must be bytes.")
         data = bytes(data)
+        previous_chunk_ids = self._previous_chunk_ids(record_id)
         whole_sha256 = sha256_bytes(data)
         chunk_summaries = []
         chunk_index = 0
@@ -297,6 +365,11 @@ class BulkFileService:
         manifest_summary = self.vault_service.upsert(
             label, BUNDLE_MANIFEST_KIND, manifest_payload, record_id=record_id,
         )
+        # Fix (2026-12-19, LTS-2028-1.3-COR-19, KI-011): a replacement left the
+        # previous bundle's chunks in the vault. They are removed only after
+        # the new manifest is stored, so an interruption never loses the
+        # bundle; at worst the old chunks remain.
+        self._delete_chunks(previous_chunk_ids, keep=manifest_payload["chunk_record_ids"])
         return {
             **manifest_summary,
             "chunk_count": len(chunk_summaries),
@@ -342,7 +415,7 @@ class BulkFileService:
         """THE entry point for 'encrypt any combination of files, folders,
         and drives, all at once': zips every real file found under every
         given path (files added directly; folders and drive roots walked
-        recursively, preserving relative structure) into one temporary
+        recursively, preserving relative structure) into one in-memory
         archive, then seals that archive's bytes via upsert_large_bytes,
         transparently chunking if the resulting zip exceeds 16 MiB. `paths`
         may freely mix individual files, folders, and drive roots in a single
@@ -352,14 +425,22 @@ class BulkFileService:
         self._require_unlocked()
         if not paths:
             raise BulkFileServiceError("at least one path is required.")
-        with tempfile.TemporaryDirectory() as tmp_dir:
-            zip_path = Path(tmp_dir) / f"bundle_{int(time.time())}.zip"
-            zip_report = _build_zip_from_paths(paths, zip_path)
-            if zip_report["file_count"] == 0:
-                raise BulkFileServiceError(
-                    "no readable files were found under the given path(s)."
-                )
-            zip_bytes = zip_path.read_bytes()
+        # Fix (2026-12-19, LTS-2028-1.3-SEC-8): the archive was built as a
+        # plaintext ZIP file in the system temporary folder and then read
+        # back, so a crash, a full disk, or a kill between the two left the
+        # user's files unencrypted in %TEMP%, and even a clean run left their
+        # bytes on the disk after the temporary folder was deleted. It is now
+        # built in memory. The whole archive was already read into memory
+        # before sealing (KI-003); taking it out of the buffer holds a second
+        # copy for a moment.
+        buffer = io.BytesIO()
+        zip_report = _build_zip_from_paths(paths, buffer)
+        if zip_report["file_count"] == 0:
+            raise BulkFileServiceError(
+                "no readable files were found under the given path(s)."
+            )
+        zip_bytes = buffer.getvalue()
+        buffer.close()
         summary = self.upsert_large_bytes(
             label, zip_bytes, original_filename=f"{label}.zip", record_id=record_id,
         )
@@ -376,12 +457,13 @@ class BulkFileService:
         zip_bytes = self.restore_bytes(manifest_record_id)
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory() as tmp_dir:
-            zip_path = Path(tmp_dir) / "restore.zip"
-            zip_path.write_bytes(zip_bytes)
-            with zipfile.ZipFile(zip_path, "r") as archive:
-                archive.extractall(output_dir)
-                extracted_names = archive.namelist()
+        # Fix (2026-12-19, LTS-2028-1.3-SEC-8): the decrypted archive was
+        # written to the system temporary folder as restore.zip before it was
+        # extracted. It is now read from memory, so the only plaintext written
+        # is the files the user asked for, in the folder they chose.
+        with zipfile.ZipFile(io.BytesIO(zip_bytes), "r") as archive:
+            archive.extractall(output_dir)
+            extracted_names = archive.namelist()
         return {"output_dir": str(output_dir), "files_restored": len(extracted_names)}
 
 

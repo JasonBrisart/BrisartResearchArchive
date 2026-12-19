@@ -19,7 +19,7 @@ application areas:
 The application code uses Python's standard library and does not require a
 cloud service. All encryption comes from BSR2
 (`97_Encryption/Official`). The only requirement is that the
-`98_Tooling` folder (which holds `Identity_Tools`) and the `97_Encryption`
+`95_Tooling` folder (which holds `Identity_Tools`) and the `97_Encryption`
 folder sit together in the same archive folder; where that folder is (a
 desktop folder, a drive, OneDrive) does not matter. Kept apart, the tools start and report `Encryption not found`, nothing
 can be sealed or opened, and the desktop interface shows a warning pop-up at

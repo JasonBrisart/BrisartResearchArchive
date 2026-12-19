@@ -57,7 +57,7 @@ Covered by tests: tests/test_cli_dispatcher.py.
 Settings / parameters
 ---------------------
 - ENCRYPTION_WARNING -- text of the start-up pop-up shown when BSR2 is not linked; {problem} is the link's reason, which already says
-  to keep 98_Tooling and 97_Encryption together in the same archive folder.
+  to keep 95_Tooling and 97_Encryption together in the same archive folder.
 
 Edge cases
 ----------

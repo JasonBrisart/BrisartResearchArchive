@@ -37,21 +37,39 @@ The current implementation is not a bounded-memory streaming archive system.
 
 For path bundles:
 
-1. A plaintext ZIP is created in a temporary directory.
-2. The complete ZIP is read into memory.
-3. Its bytes are divided into chunks for sealing.
+1. A ZIP archive is built in memory.
+2. Its bytes are divided into chunks for sealing.
 
-Restore reassembles the complete bundle in memory and writes a temporary ZIP
-before extraction.
+Restore reassembles the complete bundle in memory and extracts it from there.
+Neither step writes the archive to a temporary directory; releases before
+1.3.15, 1.4.6, and 1.10.6 did, and deleted it afterwards without erasing it
+(`LTS-2028-1.3-SEC-8`).
 
 Consequences:
 
-- Large bundles can exhaust memory.
-- Temporary disk space is required.
+- Large bundles can exhaust memory; for a moment while the archive is taken
+  out of its buffer, two copies of it are held.
 - The stored JSON representation adds overhead.
-- Plaintext exists in temporary storage during bundling and restore.
-- Temporary-file cleanup is not secure erasure.
+- Restored files are written as ordinary plaintext files and replace files of
+  the same name in the output folder without asking (KI-016, KI-017).
 - Chunking does not establish an unlimited-size guarantee.
+
+## Replacing and deleting bundles
+
+From 1.3.15, 1.4.6, and 1.10.6, replacing a Vault bundle under the same record
+id removes the previous bundle's chunk records once the new bundle is stored,
+and `python cli.py vault delete <manifest id>` deletes the bundle's chunk
+records and then its manifest. Deleting a bundle asks for the passphrase,
+because the chunk ids are sealed inside the manifest; deleting any other record
+does not. Attaching a Biometrics bundle under an existing name removes every
+`<name>.chunkN` the new bundle does not use, and `biometrics remove-attachment`
+removes every `<name>.chunkN` of the bundle (`LTS-2028-1.3-COR-19`,
+`LTS-2028-1.3-COR-20`).
+
+Vault chunk records that an earlier release left behind are not found
+automatically (KI-015); they are listed as `[bundle-chunk]` records labelled
+`<bundle label> (part N)` and can be deleted by id. The desktop interface has
+no delete for Vault bundles (KI-014).
 
 ## Files, folders, and drive roots
 

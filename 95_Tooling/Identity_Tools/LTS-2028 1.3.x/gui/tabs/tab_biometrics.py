@@ -75,9 +75,10 @@ Edge cases
 
 Known limitations
 -----------------
-- Attachment-list filtering hides any filename containing '.chunk', not
-  just internal chunk entries. A legitimate attachment with that substring
-  may be absent from the GUI list even though it remains stored (KI-007).
+- The attachment list hides only the internal <bundle>.chunkN entries of a
+  bundle that has a manifest (KI-007, fixed in 1.3.15, 1.4.6, and 1.10.6 as
+  LTS-2028-1.3-COR-18). A plain attachment and a bundle that share a display
+  name (for example ``doc`` and ``doc.manifest``) are both listed as ``doc``.
 - The 0o600 mode and the permissions warning are POSIX-only; on Windows both
   are no-ops, exactly as in common/atomic_io.py.
 - warn_if_permissive() prints its advisory to stderr, which is not visible when
@@ -481,17 +482,19 @@ class BiometricsTab(ttk.Frame):
         except IdentityStoreError:
             return
         summary = bio_public_summary(record)
-        for attachment in summary.get("attachments", []):
-            # A chunked bundle surfaces as "{name}.manifest" plus several
-            # "{name}.chunkN" entries in the raw record; only the manifest
-            # (or a plain, non-chunked attachment) is shown here as one row,
-            # so a large bundle doesn't clutter the list with its internal
-            # chunk entries.
+        attachments = summary.get("attachments", [])
+        # A chunked bundle surfaces as "{name}.manifest" plus several
+        # "{name}.chunkN" entries in the raw record; it is shown as one row,
+        # and a plain attachment whose name merely contains ".chunk" is shown
+        # too (LTS-2028-1.3-COR-18, KI-007).
+        shown = bio_bulk_attachments.visible_attachment_names(a["filename"] for a in attachments)
+        sizes = {}
+        for attachment in attachments:
             filename = attachment["filename"]
-            if ".chunk" in filename:
-                continue
-            display_name = filename[: -len(".manifest")] if filename.endswith(".manifest") else filename
-            self.attachment_tree.insert("", "end", values=(display_name, attachment["size_bytes"]))
+            display = filename[: -len(".manifest")] if filename.endswith(".manifest") else filename
+            sizes.setdefault(display, attachment["size_bytes"])
+        for display_name in shown:
+            self.attachment_tree.insert("", "end", values=(display_name, sizes[display_name]))
 
     def _selected_attachment_name(self):
         selection = self.attachment_tree.selection()

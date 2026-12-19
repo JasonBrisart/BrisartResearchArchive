@@ -90,10 +90,10 @@ Covered by tests: crypto/tests/test_encryption_link.py.
 Settings / parameters
 ---------------------
 - ARCHIVE_ROOT = Path(__file__).resolve().parents[4] -- the archive folder
-  that holds 98_Tooling/Identity_Tools, wherever it is (a desktop folder, a
+  that holds 95_Tooling/Identity_Tools, wherever it is (a desktop folder, a
   drive, OneDrive).
 - ENCRYPTION_DIR = ARCHIVE_ROOT / "97_Encryption" / "v4". The only
-  requirement is that 98_Tooling (holding Identity_Tools) and 97_Encryption
+  requirement is that 95_Tooling (holding Identity_Tools) and 97_Encryption
   are together in the same archive folder; there is no override and no
   absolute path.
 - REQUIRED_MODULES -- attribute name on the require() namespace -> BSR2 module name, for all fourteen library modules.
@@ -109,7 +109,7 @@ Settings / parameters
 Edge cases
 ----------
 - ENCRYPTION_DIR missing: status().available is False, and the problem says
-  to keep 98_Tooling and 97_Encryption together in the same archive folder.
+  to keep 95_Tooling and 97_Encryption together in the same archive folder.
 - Every message shows paths relative to ARCHIVE_ROOT; a copy loaded from
   outside the archive is named by file name only.
 - A required module file missing: unavailable, problem names the file.
@@ -125,8 +125,8 @@ Edge cases
 Known limitations
 -----------------
 - The location is fixed relative to this file: a line folder moved out of
-  98_Tooling/Identity_Tools, or an archive without 97_Encryption beside
-  98_Tooling (for example a standalone copy of this application folder),
+  95_Tooling/Identity_Tools, or an archive without 97_Encryption beside
+  95_Tooling (for example a standalone copy of this application folder),
   always reports Encryption not found.
 - Formats are checked, release is not pinned: any BSR2 release
   that still provides the formats above links.
@@ -154,12 +154,15 @@ from typing import Optional
 
 from crypto.errors import EncryptionNotFoundError
 
-# The archive folder: crypto/ -> <line>/ -> Identity_Tools/ -> 98_Tooling/
+# Fix (2026-12-19, LTS-2028-1.4-COR-21): the messages below named
+# 98_Tooling, where Identity Tools lived before the archive moved it to
+# 95_Tooling; the link itself counts folders and never used the name.
+# The archive folder: crypto/ -> <line>/ -> Identity_Tools/ -> 95_Tooling/
 # -> here. 97_Encryption must sit in this same folder, wherever it is.
 ARCHIVE_ROOT = Path(__file__).resolve().parents[4]
 ENCRYPTION_DIR = ARCHIVE_ROOT / "97_Encryption" / "v4"
 _KEEP_TOGETHER = (
-    "Keep the 98_Tooling and 97_Encryption folders together in the same "
+    "Keep the 95_Tooling and 97_Encryption folders together in the same "
     "archive folder."
 )
 

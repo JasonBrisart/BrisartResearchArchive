@@ -34,7 +34,8 @@ Standard library: json, pathlib.
 Imported by:
 - biometrics/app.py
 - gui/tabs/tab_biometrics.py
-Covered by tests: biometrics/tests/test_enrollment_overwrite.py,
+Covered by tests: common/tests/test_atomic_io_permissions.py,
+biometrics/tests/test_enrollment_overwrite.py,
 biometrics/tests/test_identity_id_validation.py,
 biometrics/tests/test_sealed_biometrics_flow.py,
 gui/tests/test_tab_biometrics.py.
@@ -65,6 +66,10 @@ Edge cases
 Known limitations
 -----------------
 - This module owns file I/O and directory listing only.
+- Records are written owner-only (common.atomic_io.SENSITIVE_FILE_MODE) on
+  POSIX from release 1.3.15, 1.4.6, and 1.10.6; a record written by an earlier
+  release keeps its permissions until it is next saved. On Windows the mode is
+  not applied.
 
 Examples
 --------
@@ -82,7 +87,7 @@ import json
 from pathlib import Path
 
 from biometrics.identity.identity_record import validate_record
-from common.atomic_io import atomic_write_json
+from common.atomic_io import SENSITIVE_FILE_MODE, atomic_write_json
 from common.timestamps import utc_now_iso
 
 RECORD_SUFFIX = ".json"
@@ -129,7 +134,11 @@ class IdentityStore:
             "record": validated,
             "saved_at": utc_now_iso(),
         }
-        atomic_write_json(path, envelope)
+        # Fix (2026-12-19, LTS-2028-1.3-SEC-7): identity records were written
+        # with the umask default. They hold sealed templates and attachments
+        # and, in the clear, attachment names, sizes, and SHA-256 digests, so
+        # they are now owner-only, like the vault file and the keyring.
+        atomic_write_json(path, envelope, file_mode=SENSITIVE_FILE_MODE)
 
     def load(self, identity_id: str) -> dict:
         """Load and validate a record by id.

@@ -12,7 +12,8 @@ Public interface:
 - class VaultService. Public methods: create, unlock,
   unlock_with_recovery_code, migrate_encryption, lock, is_unlocked, upsert,
   batch_upsert, upsert_file_bytes, upsert_file, get_file_bytes, get_file,
-  delete, get, get_summary, list_records, find_by_label, change_passphrase,
+  delete, delete_records, get, get_summary, list_records, find_by_label,
+  change_passphrase,
   rotate_recovery_code.
 
 Design notes:
@@ -58,6 +59,7 @@ Imported by:
 - vault/app.py
 Covered by tests: gui/tests/test_tab_vault.py,
 vault/tests/test_batch_upsert.py, vault/tests/test_bulk_file_service.py,
+vault/tests/test_bundle_cleanup.py, vault/tests/test_record_updates.py,
 vault/tests/test_file_records.py, vault/tests/test_label_normalization.py,
 vault/tests/test_public_summary_file_metadata.py,
 vault/tests/test_sealed_vault.py, vault/tests/test_unlock_throttle.py.
@@ -108,10 +110,10 @@ Edge cases
 Known limitations
 -----------------
 - Updating an existing record through upsert(), batch_upsert(), or
-  upsert_file_bytes() retains its stored label/kind while sealing with the
-  supplied label/kind. Changing either context value can make later reads
-  fail authentication. Keep both values unchanged for an existing record id
-  until this defect is corrected (KI-005).
+  upsert_file_bytes() stores the supplied label and kind with the new payload
+  (KI-005, fixed in 1.3.15, 1.4.6, and 1.10.6 as LTS-2028-1.3-COR-17). A record
+  that an earlier release left unreadable this way stays unreadable: its
+  payload is sealed under a label and kind that were never stored.
 - migrate_encryption() replaces a legacy recovery code with a new one (see
   crypto/keyring.py) and re-encrypts in place; no backup of the previous file
   is written. A migrated vault cannot be opened by any LTS-2028 1.3.x
@@ -136,6 +138,10 @@ caller supplies.
 
 from pathlib import Path
 
+# Plaintext metadata that only a record written by upsert_file_bytes()
+# carries; a JSON payload written over such a record must not keep it.
+_FILE_ONLY_FIELDS = ("original_filename", "file_size_bytes", "file_sha256")
+
 from common.hashing import sha256_bytes
 from crypto import attempt_store
 from crypto.context import record_context
@@ -146,7 +152,7 @@ from crypto.throttle import AttemptLockedOut
 from vault.core.ids import new_record_id, validate_record_id
 from vault.core.time_tools import stamp_new_record, stamp_updated
 from vault.records.record_model import (
-    new_record, normalize_label, public_summary, replace_payload, validate_record,
+    new_record, normalize_label, public_summary, validate_record,
 )
 from vault.reports import audit_log
 from vault.store.vault_file import (
@@ -307,6 +313,31 @@ class VaultService:
             raise VaultServiceError("vault is locked; unlock it before this operation.")
         return self._master_key
 
+    @staticmethod
+    def _stored(record_id, existing, label, kind, envelope, keep_file_fields):
+        """The record to store for ``envelope``: a new one, or ``existing``
+        with the new payload, label, and kind together.
+
+        Fix (2026-12-19, LTS-2028-1.3-COR-17, KI-005): an update kept the stored
+        label and kind while the payload was sealed under a context built from
+        the supplied ones, so a changed label or kind made the record fail to
+        authenticate on every later read. The record now stores exactly the
+        values its payload was sealed under. A JSON update over a file record
+        also drops the file's plaintext name, size, and SHA-256, which no longer
+        describe the payload.
+        """
+        if existing is None:
+            return new_record(record_id, label, kind, envelope, stamp_new_record()), "created"
+        existing = validate_record(existing)
+        timestamps = stamp_updated(existing["created_at"])
+        record = new_record(record_id, label, kind, envelope, timestamps)
+        for field, value in existing.items():
+            if field in record or (field in _FILE_ONLY_FIELDS and not keep_file_fields):
+                continue
+            record[field] = value
+        record["created_at"] = existing["created_at"]
+        return record, "updated"
+
     def upsert(self, label: str, kind: str, payload: dict, record_id: str = None) -> dict:
         master_key = self._require_unlocked()
         normalized_label = normalize_label(label)
@@ -320,14 +351,9 @@ class VaultService:
         context = record_context(record_id, kind, normalized_label)
         rng = new_generator("vault-upsert")
         envelope = seal_json(master_key, payload, context, rng)
-        existing = records.get(record_id)
-        if existing is not None:
-            existing = validate_record(existing)
-            record = replace_payload(existing, envelope, stamp_updated(existing["created_at"]))
-            action = "updated"
-        else:
-            record = new_record(record_id, normalized_label, kind, envelope, stamp_new_record())
-            action = "created"
+        record, action = self._stored(
+            record_id, records.get(record_id), normalized_label, kind, envelope, False,
+        )
         records[record_id] = record
         save_records(self.path, records)
         self._audit(action, record_id, normalized_label, kind)
@@ -352,14 +378,9 @@ class VaultService:
             context = record_context(record_id, item["kind"], normalized_label)
             rng = new_generator("vault-batch-upsert")
             envelope = seal_json(master_key, item["payload"], context, rng)
-            existing = records.get(record_id)
-            if existing is not None:
-                existing = validate_record(existing)
-                record = replace_payload(existing, envelope, stamp_updated(existing["created_at"]))
-                action = "updated"
-            else:
-                record = new_record(record_id, normalized_label, item["kind"], envelope, stamp_new_record())
-                action = "created"
+            record, action = self._stored(
+                record_id, records.get(record_id), normalized_label, item["kind"], envelope, False,
+            )
             records[record_id] = record
             summaries.append(public_summary(record))
             events.append((action, record_id, normalized_label, item["kind"]))
@@ -412,14 +433,9 @@ class VaultService:
         context = record_context(record_id, kind, normalized_label)
         rng = new_generator("vault-upsert-file")
         envelope = seal_bytes(master_key, bytes(file_bytes), context, rng)
-        existing = records.get(record_id)
-        if existing is not None:
-            existing = validate_record(existing)
-            record = replace_payload(existing, envelope, stamp_updated(existing["created_at"]))
-            action = "updated"
-        else:
-            record = new_record(record_id, normalized_label, kind, envelope, stamp_new_record())
-            action = "created"
+        record, action = self._stored(
+            record_id, records.get(record_id), normalized_label, kind, envelope, True,
+        )
         record["original_filename"] = original_filename
         record["file_size_bytes"] = len(file_bytes)
         record["file_sha256"] = sha256_bytes(bytes(file_bytes))
@@ -491,6 +507,27 @@ class VaultService:
         save_records(self.path, records)
         self._audit("deleted", record_id, record.get("label", ""), record.get("kind", ""))
         return True
+
+    def delete_records(self, record_ids) -> list:
+        """Delete every listed record that exists, in one write of the vault
+        file, and return the ids that were deleted. An id that is not in the
+        vault is skipped. Used by BulkFileService to remove a bundle's chunk
+        records together (LTS-2028-1.3-COR-19, KI-011): one write instead of one
+        per chunk, so a large bundle does not rewrite the whole vault file once
+        for each of its chunks.
+        """
+        records = load_records(self.path)
+        removed = []
+        for record_id in record_ids:
+            record = records.pop(record_id, None)
+            if record is not None:
+                removed.append((record_id, record))
+        if not removed:
+            return []
+        save_records(self.path, records)
+        for record_id, record in removed:
+            self._audit("deleted", record_id, record.get("label", ""), record.get("kind", ""))
+        return [record_id for record_id, _record in removed]
 
     def get(self, record_id: str) -> dict:
         master_key = self._require_unlocked()
