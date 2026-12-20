@@ -87,6 +87,20 @@ class CliTests(ProjectCase):
         self.assertTrue(done.stdout.startswith("# The Brisart README Standard\n"))
         self.assertIn("| 9 | How It Works |", done.stdout)
 
+    def test_preview_order_and_wording_options(self):
+        self.write({"run.py": "import argparse\nif __name__ == '__main__':\n    argparse.ArgumentParser().parse_args()\n"})
+        done = self.run_tool(str(self.root), "--preview", "--wording", "10", "--section-order", "Usage, Overview")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("### Words used in this README", done.stdout)
+        self.assertLess(done.stdout.index("## Usage"), done.stdout.index("## Overview"))
+        self.assertIn("Would write (nothing was written):", done.stderr)
+        self.assertFalse((self.root / "README_DRAFT.md").exists())
+        bad_order = self.run_tool(str(self.root), "--section-order", "Usage,Nonsense")
+        self.assertEqual(bad_order.returncode, 1)
+        self.assertIn("Error: Section order must be unique names", bad_order.stderr)
+        self.assertEqual(self.run_tool(str(self.root), "--wording", "201").returncode, 2)
+        self.assertEqual(self.run_tool(str(self.root), "--detail", "lots").returncode, 2)
+
     def test_version_and_unknown_options(self):
         version = self.run_tool("--version")
         self.assertEqual((version.returncode, version.stdout.strip()), (0, f"ReadmeBuilder v{APP_VERSION}"))

@@ -19,7 +19,8 @@ Communication / relationships
 -----------------------------
 Imports tests/support.py (APP_ROOT, ProjectCase), project/scan.py (readable_name,
   scan_project), documents/build.py (create_drafts, create_readme_draft), documents/readme.py
-  (brief), documents/standard.py (PROJECT_SECTIONS, README_SECTIONS, render_standard), and
+  (brief), documents/standard.py (PROJECT_SECTIONS, README_SECTIONS, render_standard),
+  documents/preferences.py (ReadmeOptions, arrange), and
   version.py (APP_VERSION, REPOSITORY_NAME, REPOSITORY_URL). Run by unittest discovery, or by
   pytest when it is installed.
 
@@ -144,7 +145,7 @@ class DocumentTests(ProjectCase):
         self.sample()
         self.write({"version.py": "APP_VERSION = '3.0.0'\n", "docs/guide.md": "# Guide\n", "README.md": (
             "# Booklet\n\nMakes booklets.\n\n## Usage\n\nRun `run.py`, `gone.py`, `docs/guide.md`, `docs/missing.md`, "
-            "[link](old/file.py), `../outside.py`, `os.path`, `--flag`, and `<file>.py`. Since v1.9.0 and version 3.0.0.\n\n"
+            "[link](old/file.py), `../outside.py`, `os.path`, `--flag`, `run(path: Path \\| None)`, and `<file>.py`. Since v1.9.0 and version 3.0.0.\n\n"
             "```bash\npython created_later.py\n```\n\n> **To do:** finish.\n")})
         text = self.draft()
         self.assertIn("# Booklet\n", text)
@@ -319,6 +320,39 @@ class CustomizationTests(ProjectCase):
         self.assertNotIn("### Testing", text)
 
 
+    def test_sections_follow_the_chosen_order(self):
+        from documents.preferences import ReadmeOptions, arrange
+        self.write({"run.py": APP})
+        order = arrange(["Usage", "License", "Overview"])
+        paths = create_readme_draft(self.root, options=ReadmeOptions(tuple(t for t in order if t != "Testing"), 100, 40, order))
+        text = paths[0].read_text(encoding="utf-8")
+        headings = [line[3:] for line in text.splitlines() if line.startswith("## ")]
+        self.assertEqual(headings[:4], ["Usage", "License", "Overview", "Quick Start"])
+        self.assertNotIn("Testing", headings)
+        self.assertIn("**Contents:** [Usage](#usage) · [License](#license) · [Overview](#overview)", text)
+        self.assertIn("### Words used in this README", text.split("## Overview", 1)[1].split("\n## ", 1)[0])
+        draft = json.loads(paths[2].read_text(encoding="utf-8"))["readme_draft"]
+        self.assertEqual((draft["order"][:3], draft["wording"], draft["selected"][0]), (["Usage", "License", "Overview"], 40, "Usage"))
+        self.assertEqual(draft["sections"][0], "Overview", "the standard itself keeps its order")
+        self.assertIn("Settings: detail 100, wording 40; sections, in order: Usage, License, Overview",
+                      paths[1].read_text(encoding="utf-8"))
+        with self.assertRaises(ValueError):
+            ReadmeOptions(order=("Usage",))
+        with self.assertRaises(ValueError):
+            arrange(["Usage", "Usage"])
+
+    def test_preview_writes_nothing_and_matches_the_build(self):
+        from documents.build import plan_drafts, target_folder
+        self.write({"run.py": APP, "helpers.py": "def tidy():\n    pass\n", "lib/core.py": ""})
+        plan = plan_drafts([self.root], folders=True)
+        self.assertEqual(sorted(path.name for path in self.root.rglob("*")), ["core.py", "helpers.py", "lib", "run.py"])
+        self.assertEqual(target_folder([self.root]), self.root.resolve())
+        written = create_drafts([self.root], folders=True)
+        self.assertEqual([path for path, _text in plan], list(written))
+        draft = written[0].read_text(encoding="utf-8").split("\n", 1)[1]
+        self.assertEqual(plan[0][1].split("\n", 1)[1], draft, "same text, apart from the timestamp line")
+
+
 class StandardTests(ProjectCase):
     def test_the_standard_document_is_the_programs_own(self):
         self.assertEqual((APP_ROOT / "docs" / "README_STANDARD.md").read_text(encoding="utf-8"), render_standard(),
@@ -372,8 +406,25 @@ class StandardTests(ProjectCase):
 
     def test_no_license_is_stated_not_left_to_do(self):
         self.write({"run.py": APP})
-        text = self.draft() if hasattr(self, "draft") else create_readme_draft(self.root)[0].read_text(encoding="utf-8")
+        text = create_readme_draft(self.root)[0].read_text(encoding="utf-8")
         self.assertIn("## License\n\nNo license file is included with this project.\n", text)
+
+    def test_a_project_inside_a_repository_uses_its_license(self):
+        self.write({"run.py": APP})
+        repository = self.base / "archive"
+        project = repository / "tools" / "notes"
+        project.mkdir(parents=True)
+        (repository / ".git").mkdir()
+        (repository / "LICENSE.md").write_text("terms", encoding="utf-8")
+        (project / "run.py").write_text(APP, encoding="utf-8")
+        paths = create_readme_draft(project)
+        text = paths[0].read_text(encoding="utf-8")
+        self.assertIn("## License\n\nSee `../../LICENSE.md`, the license of the repository this project is part of.", text)
+        traits = json.loads(paths[2].read_text(encoding="utf-8"))["traits"]
+        self.assertEqual((traits["license_file"], traits["license_inherited"]), ("../../LICENSE.md", True))
+        self.assertIn("(from the repository root)", paths[1].read_text(encoding="utf-8"))
+        (project / "LICENSE").write_text("own", encoding="utf-8")
+        self.assertIn("See `LICENSE`.", create_readme_draft(project)[0].read_text(encoding="utf-8"), "the project's own wins")
 
 
 class CollectionTests(ProjectCase):

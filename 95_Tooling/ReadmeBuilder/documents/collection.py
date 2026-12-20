@@ -14,16 +14,17 @@ Communication / relationships
 Imports version.py (identity), project/scan.py (ProjectScan, readable_name), project/files.py
   (visible), project/python_code.py (first_sentence), documents/readme.py (build_readme, command,
   DraftReadme), documents/check.py (ReadmeCheck), documents/analysis.py (build_analysis),
-  documents/manifest.py (build_manifest), documents/standard.py (slug), and documents/markdown.py
-  (code, table). Imported by documents/build.py (build_collection); tests/test_documents.py reads
-  what it writes.
+  documents/manifest.py (build_manifest), documents/standard.py (slug), documents/preferences.py
+  (ReadmeOptions), and documents/markdown.py (code, table). Imported by documents/build.py
+  (build_collection); tests/test_documents.py reads what it writes.
 
 Settings / parameters
 ---------------------
 ProjectPart(scan, draft, checks, folder_drafts) is one project's share of a collection.
-  build_collection(parts, title, created, root) returns (readme, analysis, manifest): two Markdown
-  texts and a dict. title is the collection's heading, created the time shown in the opening
-  comment, and root the folder the projects share (None when they share none). demote(text) moves
+  build_collection(parts, title, created, root, options=None) returns (readme, analysis,
+  manifest): two Markdown texts and a dict. title is the collection's heading, created the time
+  shown in the opening comment, root the folder the projects share (None when they share none),
+  and options the ReadmeOptions each project's analysis and manifest record. demote(text) moves
   every heading outside a code fence one level down and drops the project draft's opening comment
   and contents line, so a project README can sit under the collection's own headings.
   collection_title(common_folder) is the readable name of the folder the projects share.
@@ -122,7 +123,7 @@ def build_collection(parts: list[ProjectPart], title: str, created: str, root: s
                 "it is not meant to be published.", ""]
     for part in parts:
         readme += [demote(part.draft.text), ""]
-        project_analysis = build_analysis(part.scan, part.draft, part.checks, part.folder_drafts)
+        project_analysis = build_analysis(part.scan, part.draft, part.checks, part.folder_drafts, options)
         analysis += [f"## {part.scan.name}", "", f"Project folder: {code(visible(str(part.scan.root)))}", "",
                      demote(project_analysis.split("\n", 1)[1] if project_analysis.startswith("# ") else project_analysis), ""]
     manifest = {

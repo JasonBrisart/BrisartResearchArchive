@@ -37,7 +37,8 @@ Edge cases
 ----------
 Text inside fenced code blocks is not checked for references (examples often name files that
   are created later), but version mentions are. URLs, anchors, options (-x), placeholders (<...>,
-  {...}, $VAR), wildcards, and paths that would leave the project are ignored. A README written
+  {...}, $VAR), wildcards, pipes (including a table's escaped \\|, as in a signature written
+  Path \\| None), and paths that would leave the project are ignored. A README written
   by ReadmeBuilder and published unedited is recognised by its first-line comment.
 
 Known limitations
@@ -110,14 +111,14 @@ def _outside_fences(text: str) -> str:
 def _candidates(text: str) -> list[str]:
     found = []
     for span in re.findall(r"(`+)(.+?)\1", text):
-        found.extend(span[1].split())
+        found.extend(span[1].replace("\\|", " ").split())      # an escaped table pipe is not a path
     found.extend(target for target in re.findall(r"\]\(([^)\s]+)\)", text))
     out = []
     for raw in found:
         token = raw.strip("'\"(),;:")
         token = token.split("#")[0]
         lowered = token.lower()
-        if (not token or "://" in token or token.startswith(("-", "mailto:", "#", "~")) or any(char in token for char in "<>{}$*?%=")
+        if (not token or "://" in token or token.startswith(("-", "mailto:", "#", "~")) or any(char in token for char in "<>{}$*?%=|")
                 or not ("/" in token or "\\" in token or lowered.endswith(FILE_SUFFIXES))):
             continue
         out.append(token.replace("\\", "/"))

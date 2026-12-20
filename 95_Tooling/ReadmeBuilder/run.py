@@ -9,7 +9,7 @@ ReadmeBuilder writes a finished-looking README for a Python project from the pro
   the files already say, and lays them out in the Brisart README Standard: the same fourteen
   sections every time, from Overview and Quick Start to How It Works and License. Several
   projects can be described in one collection README. It also checks the README files a project
-  already has and can draft one for every folder. This file starts it: with project folders it
+  already has and can draft one for every folder. Start it with run.py: with project folders it
   runs from the command line, and without them it opens the desktop window.
 
 Communication / relationships

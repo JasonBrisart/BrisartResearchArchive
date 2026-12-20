@@ -8,13 +8,15 @@ Name what a file is from its name and extension alone, so README tables can desc
 
 Communication / relationships
 -----------------------------
-Standard library only (pathlib). Imported by documents/folders.py (file_summary), documents/purpose.py
-  (project-purpose signals), and tests/test_kinds.py.
+Standard library only (pathlib). Imported by documents/folders.py (file_summary, for files with
+  no header or title), documents/guide.py (the role of files in the code guide), and
+  tests/test_kinds.py.
 
 Settings / parameters
 ---------------------
-EXACT_NAMES maps lower-case file names to roles and is checked first; NAME_PREFIXES matches the start
-  of a name; EXTENSION_ROLES maps lower-case suffixes. file_role(path) returns "" when nothing matches.
+EXACT_NAMES maps lower-case file names to roles and is checked first; NAME_PREFIXES matches the
+  start of a name; EXTENSION_ROLES maps lower-case suffixes. file_role(path) returns "" when
+  nothing matches.
 
 Edge cases
 ----------

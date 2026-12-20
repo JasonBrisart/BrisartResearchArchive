@@ -12,7 +12,8 @@ Communication / relationships
 -----------------------------
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
   project/python_code.py (is_test_path, first_sentence), project/metadata.py (readme_lead,
-  read_text), and documents/markdown.py. Imported by documents/build.py (folder_readmes) and
+  read_text), project/kinds.py (file_role, for files with no header or title), and
+  documents/markdown.py. Imported by documents/build.py (folder_readmes) and
   documents/readme.py (file_summary and folder_summary for Project Structure and Features,
   module_links for How It Works).
 

@@ -43,10 +43,12 @@ read_metadata(root, files, python) returns ProjectMetadata. Sources, first found
     is the first paragraph after the title that is not a heading, quote, image, badge, HTML
     comment, list, table, or the standard layout's byline (BYLINE: "Version" and one word, such as
     "Version 1.4.0" or a link to version.py, alone or followed by " · " and the author).
+    When that lead is the same as the lead of a README.md in one of the project's folders, the
+    root README is a copy of a folder README, not a description of the project: the lead is
+    dropped and sources["readme_lead"] names the folder README it matched.
 read_text(path), readme_title(text), readme_lead(text), changelog_entries(text, limit), and
-  changelog_latest(text) are the
-  single-file readers behind these rules; read_text returns "" for a file it will not read.
-  MAX_READ_BYTES (1,000,000) caps every file read here.
+  changelog_latest(text) are the single-file readers behind these rules; read_text returns "" for
+  a file it will not read. MAX_READ_BYTES (1,000,000) caps every file read here.
 
 Edge cases
 ----------
@@ -149,7 +151,7 @@ def _package_json(root: Path) -> dict:
 
 
 def readme_lead(text: str) -> str:
-    """The first ordinary paragraph after a README's title, past a byline such as 'Version 1.4.0 · Jane Doe'."""
+    """The first ordinary paragraph after a README's title, past the standard byline (version, author, affiliation)."""
     body = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     in_fence = False
     lines = []
@@ -265,6 +267,12 @@ def read_metadata(root: Path, files: tuple[PurePosixPath, ...], python: PythonSu
     scripts = package.get("scripts")
     entries = changelog_entries(read_text(root.joinpath(*PurePosixPath(changelog).parts))) if changelog else ()
     readme = read_text(root / root_names["readme.md"]) if "readme.md" in root_names else ""
+    lead = readme_lead(readme) if readme else ""
+    copied = next((path.as_posix() for path in files if len(path.parts) > 1 and path.name.lower() == "readme.md"
+                   and lead and readme_lead(read_text(root.joinpath(*path.parts))) == lead), "")
+    if copied:
+        lead = ""      # the root README repeats a folder README; it does not describe the project
+        sources["readme_lead"] = f"ignored: same opening paragraph as {copied}"
     if "name" not in found and readme_title(readme):
         found["name"], sources["name"] = readme_title(readme), "README.md"
     return ProjectMetadata(
@@ -275,7 +283,7 @@ def read_metadata(root: Path, files: tuple[PurePosixPath, ...], python: PythonSu
         test_command=command,
         changelog=changelog,
         changelog_latest=entries[0] if entries else "", changelog_recent=entries,
-        readme_lead=readme_lead(readme) if readme else "",
+        readme_lead=lead,
         npm_scripts=tuple(sorted(key for key in scripts if isinstance(key, str))) if isinstance(scripts, dict) else (),
         sources=sources,
     )

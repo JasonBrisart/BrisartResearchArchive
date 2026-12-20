@@ -2,7 +2,7 @@
 #
 # Purpose
 # -------
-# Validate 98_Tooling/ReadmeBuilder source syntax and run its discovered regression tests.
+# Validate 95_Tooling/ReadmeBuilder source syntax and run its discovered regression tests.
 #
 # Communication / relationships
 # -----------------------------
@@ -27,7 +27,7 @@
 #
 # Examples
 # --------
-# Edit 98_Tooling/ReadmeBuilder/ or run this workflow manually from Actions.
+# Edit 95_Tooling/ReadmeBuilder/ or run this workflow manually from Actions.
 #
 
 name: 98 | README Builder | Python Tests
@@ -37,13 +37,13 @@ name: 98 | README Builder | Python Tests
     branches:
       - main
     paths:
-      - 98_Tooling/ReadmeBuilder/**
+      - 95_Tooling/ReadmeBuilder/**
       - .github/workflows/test-98-readme-builder.yml
   pull_request:
     branches:
       - main
     paths:
-      - 98_Tooling/ReadmeBuilder/**
+      - 95_Tooling/ReadmeBuilder/**
       - .github/workflows/test-98-readme-builder.yml
   workflow_dispatch: null
 
@@ -57,7 +57,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: 98_Tooling/ReadmeBuilder
+        working-directory: 95_Tooling/ReadmeBuilder
     env:
       PYTHONUNBUFFERED: '1'
       PROJECT_LABEL: 98 | README Builder | Python Tests
@@ -164,4 +164,5 @@ jobs:
           path: ${{ env.REPORT_DIR }}
           if-no-files-found: warn
           retention-days: 7
+
 

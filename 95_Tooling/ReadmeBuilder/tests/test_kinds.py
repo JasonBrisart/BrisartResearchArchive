@@ -9,7 +9,8 @@ Verify project/kinds.py names every file type it lists: each exact name, each na
 
 Communication / relationships
 -----------------------------
-Imports project/kinds.py. Run by `python -m unittest discover -s tests`.
+Imports tests/support.py (for sys.path) and project/kinds.py. Run by
+  `python -m unittest discover -s tests`.
 
 Settings / parameters
 ---------------------

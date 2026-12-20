@@ -32,7 +32,7 @@ Examples
 import unittest
 
 from support import ProjectCase
-from documents.guide import BAND, MAX_LEVEL, VOICES, findings, reading_guide
+from documents.guide import BAND, MAX_LEVEL, VOICES, describe_level, findings, reading_guide
 from project.scan import scan_project
 
 
@@ -86,6 +86,13 @@ class GuideTests(ProjectCase):
         scan = scan_project(self.root)
         self.assertEqual(reading_guide(scan, 5), reading_guide(scan, 6))
         self.assertIn("Tiny.", reading_guide(scan, 200))
+
+    def test_describe_level_names_the_voice_and_knobs(self):
+        self.assertEqual(describe_level(0), "0: broadest README; no code guide.")
+        self.assertTrue(describe_level(1).startswith("1: Tour.") and describe_level(1).endswith("Up to 1 finding."))
+        self.assertIn("with file roles, line numbers, docstrings.", describe_level(200))
+        with self.assertRaises(ValueError):
+            describe_level(201)
 
     def test_out_of_range(self):
         scan = self.big_project()

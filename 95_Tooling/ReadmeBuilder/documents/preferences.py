@@ -3,49 +3,101 @@ File: documents/preferences.py
 
 Purpose
 -------
-Hold the user-selected README sections and evidence detail setting, without changing the
-  shared Brisart README Standard.
+Hold the choices a person makes for one draft: which standard sections it contains, the order
+  they appear in, how much code detail the guide shows (0-200), and how technical the wording is
+  (0-200). The Brisart README Standard itself (documents/standard.py) never changes; these choices
+  shape only the draft being written.
 
 Communication / relationships
 -----------------------------
-Imports documents/standard.py. Used by the README writer, build orchestration, CLI, and GUI.
+Imports documents/standard.py (PROJECT_SECTIONS). Imported by documents/readme.py (the draft),
+  documents/build.py and documents/collection.py (passed through to every project),
+  documents/manifest.py (recorded in readme_draft), cli.py (--detail, --wording,
+  --exclude-section, --section-order), gui/window.py (the Sections and Detail & Wording tabs),
+  and tests/test_documents.py.
 
 Settings / parameters
 ---------------------
-ReadmeOptions.sections is None for all sections; otherwise it lists selected section titles.
-  detail ranges from 0 (broad) to 200 (specific), in integer steps.
+ReadmeOptions(sections=None, detail=100, wording=100, order=None):
+  - sections: None for every section, else the titles to include.
+  - detail: 0 (broad) to 200 (specific); see documents/guide.py.
+  - wording: 0 (plain terms) to 200 (technical terms); see documents/wording.py.
+  - order: None for the standard order, else all fourteen titles, each once, in the order the
+    draft should use.
+  ordered is every title in the chosen order; selected is the included ones in that order.
+TITLES is the fourteen standard titles in standard order. arrange(names) returns a full order
+  with the given titles first, in the order given, and every other title after them in standard
+  order, so a command line can name only the sections it wants to move.
+DEFAULT_LEVEL (100) is the default for both sliders.
 
 Edge cases
 ----------
-Unknown section titles and out-of-range detail values raise ValueError. Overview is optional.
+Unknown or repeated titles, an order that is not all fourteen titles, and a level outside 0-200
+  or not an int (a bool or a float is refused too) raise ValueError. Every section, Overview
+  included, may be left out.
 
 Known limitations
 -----------------
-A detail step cannot reveal evidence that is absent from the scanned project.
+A level cannot reveal detail or terms the scanned project does not contain; see the plateau notes
+  in documents/guide.py and documents/wording.py.
 
 Examples
 --------
-    from documents.preferences import ReadmeOptions
-    print(ReadmeOptions(detail=150))
+From the folder containing run.py:
+    from documents.preferences import ReadmeOptions, arrange
+    options = ReadmeOptions(detail=150, wording=40, order=arrange(["Usage", "Overview"]))
+    print(options.selected[:3])
 """
+
 from __future__ import annotations
+
 from dataclasses import dataclass
+
 from documents.standard import PROJECT_SECTIONS
 
-TITLES = tuple(s.title for s in PROJECT_SECTIONS)
+TITLES = tuple(section.title for section in PROJECT_SECTIONS)
+MAX_LEVEL = 200
+DEFAULT_LEVEL = 100
+
+
+def _check_level(name: str, value) -> None:
+    if type(value) is not int or not 0 <= value <= MAX_LEVEL:
+        raise ValueError(f"{name} must be an integer from 0 to {MAX_LEVEL}")
+
+
+def _check_titles(names, what: str) -> None:
+    if len(names) != len(set(names)) or any(name not in TITLES for name in names):
+        raise ValueError(f"{what} must be unique names from the Brisart README Standard: {', '.join(TITLES)}")
+
+
+def arrange(names) -> tuple[str, ...]:
+    """A full section order: the given titles first, as given, then the rest in standard order."""
+    names = tuple(names)
+    _check_titles(names, "Section order")
+    return names + tuple(title for title in TITLES if title not in names)
+
 
 @dataclass(frozen=True)
 class ReadmeOptions:
     sections: tuple[str, ...] | None = None
-    detail: int = 100
+    detail: int = DEFAULT_LEVEL
+    wording: int = DEFAULT_LEVEL
+    order: tuple[str, ...] | None = None
 
     def __post_init__(self):
-        if type(self.detail) is not int or not 0 <= self.detail <= 200:
-            raise ValueError("Detail must be an integer from 0 to 200")
+        _check_level("Detail", self.detail)
+        _check_level("Wording", self.wording)
         if self.sections is not None:
-            if len(self.sections) != len(set(self.sections)) or any(s not in TITLES for s in self.sections):
-                raise ValueError("Sections must be unique names from the Brisart README Standard")
+            _check_titles(tuple(self.sections), "Sections")
+        if self.order is not None:
+            _check_titles(tuple(self.order), "Section order")
+            if len(self.order) != len(TITLES):
+                raise ValueError("Section order must list all fourteen sections once each")
+
+    @property
+    def ordered(self) -> tuple[str, ...]:
+        return tuple(self.order) if self.order is not None else TITLES
 
     @property
     def selected(self) -> tuple[str, ...]:
-        return tuple(s for s in TITLES if self.sections is None or s in self.sections)
+        return tuple(title for title in self.ordered if self.sections is None or title in self.sections)

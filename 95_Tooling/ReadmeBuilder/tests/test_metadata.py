@@ -90,6 +90,15 @@ class MetadataTests(ProjectCase):
         self.assertEqual(readme_lead("# T\n\nVersion 1.4.0 · Ada Byron\n\nVersion 3 of the parser.\n"), "Version 3 of the parser.")
         self.assertEqual(readme_lead("# T\n\nVersion [`version.py`](version.py) · Ada Byron\n\nSorts notes.\n"), "Sorts notes.")
 
+    def test_a_root_readme_copied_from_a_folder_readme_is_not_the_overview(self):
+        self.write({"README.md": "# Tool\n\nThe automated test suite.\n",
+                    "tests/README.md": "# tests/\n\nThe automated test suite.\n",
+                    "run.py": '"""\nPurpose\n-------\nSort lab notes into dated folders for a small team.\n"""\n'})
+        scan = scan_project(self.root)
+        self.assertEqual(scan.metadata.readme_lead, "")
+        self.assertIn("tests/README.md", scan.metadata.sources["readme_lead"])
+        self.assertEqual(scan.description_and_source, ("Sort lab notes into dated folders for a small team.", "run.py"))
+
     def test_python_version_and_tests(self):
         self.write({"run.py": "import sys\nif sys.version_info < (3, 9):\n    pass\n",
                     "tests/test_a.py": "import unittest\nclass A(unittest.TestCase):\n    def test_x(self): pass\n    def test_y(self): pass\n"})

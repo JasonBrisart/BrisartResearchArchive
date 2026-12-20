@@ -6,15 +6,15 @@ The desktop window. It is a folder of its own so that tkinter is imported only w
 
 | Path | What it is |
 |---|---|
-| `window.py` | `run_gui`: build a list of project folders (one for a project README, several for a collection), choose an output folder, a collection title, and folder drafts, build on a background thread so the window stays responsive, and open the output folder afterwards. |
+| `window.py` | `run_gui`: three tabs (Projects, Sections, Detail & Wording), a menu bar (File, Build, Settings, Help), Preview before anything is written, a confirmation before a build and a message when it finishes, and scans on a background thread so the window stays responsive. Also the widget-free helpers `moved`, `section_rows`, `confirm_text`, and `finished_text`. |
+
+The **Projects** tab holds the folder list (one folder for a project README, several for a collection), an optional output folder and collection title, the folder-drafts box, and the **Preview**, **Build README Draft**, and **Open Output Folder** buttons. The **Sections** tab lists the fourteen standard sections with `[x]` for included; double-click to include or leave one out, and move it with Move Up, Move Down, To Top, To Bottom, or the **Position** slider (1 to 14). The **Detail & Wording** tab has two 0–200 sliders with a line under each naming the current voice: Detail runs from broad to specific (the code guide), Wording from basic terms to technical terms. The **Settings** menu turns the confirmation and the finished message on or off and has presets for both sliders. None of this changes the Brisart README Standard itself, only the draft being written.
 
 ## How It Connects
 
-- Uses: `documents/build.py` (the same `create_drafts` the command line calls), `project/files.py` (`subfolders`, for Add Every Folder Inside), `version.py` (title and attribution)
+- Uses: `documents/build.py` (`plan_drafts` for Preview, `create_drafts` for Build, `target_folder` for the confirmation), `documents/preferences.py` (`ReadmeOptions`), `documents/guide.py` and `documents/wording.py` (the lines under the sliders), `documents/standard.py` (Help), `project/files.py` (`subfolders`, for Add Every Folder Inside), `version.py` (title and attribution)
 - Used by: `cli.py`
 
 ## Tests
 
-The window is not covered by automated tests. `tests/test_cli.py` checks that a command-line run does not load tkinter and that a Python without tkinter gets a clear message. Check the window by eye after changing it.
-
-The **README Settings** tab has a checkbox for each of the fourteen sections, a 0–200 detail slider (left general, right specific; tick labels every 20) with a live line naming the current voice and what it adds, and **Restore defaults**. It changes only the generated draft, not the shared standard.
+`tests/test_window.py` checks the helpers above with a stand-in tkinter, so it runs without a display. The window itself is not covered by automated tests; `tests/test_cli.py` checks that a command-line run does not load tkinter and that a Python without tkinter gets a clear message. Check the window by eye after changing it.

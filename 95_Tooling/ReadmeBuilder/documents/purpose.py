@@ -11,8 +11,8 @@ Infer what kind of project a scan describes (desktop app, command-line tool, web
 Communication / relationships
 -----------------------------
 Imports project/scan.py (ProjectScan) and project/python_code.py (is_test_path). Imported by
-  documents/readme.py (at-a-glance "Project type" row, Features, the reading guide) and
-  tests/test_purpose.py.
+  documents/readme.py (the at-a-glance "Project type" row), documents/wording.py (the project-type
+  evidence note), and tests/test_purpose.py.
 
 Settings / parameters
 ---------------------
@@ -23,7 +23,8 @@ RULES is an ordered tuple of (label, modules, name words, suffixes). A rule matc
 
 Edge cases
 ----------
-Test files never count as evidence, so a project that only tests an HTTP client is not a web service.
+Test files never count as evidence, so a project that only tests an HTTP client is not a web
+  service.
   A project with Python modules but no entry point is reported as a library. No match returns ().
 
 Known limitations

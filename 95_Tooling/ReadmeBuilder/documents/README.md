@@ -6,12 +6,13 @@ The writing half of ReadmeBuilder. Each module turns the `ProjectScan` from `pro
 
 | Path | What it is |
 |---|---|
-| `preferences.py` | `ReadmeOptions`: the sections chosen for a draft and the 0-200 detail level, validated once for the window and the command line. |
-| `guide.py` | The "Where to look in the code" guide: five voices (Tour, Orientation, Task map, Walkthrough, Reference) across the 200 levels, with file roles, line numbers, and docstrings switching on inside each band. |
+| `preferences.py` | `ReadmeOptions`: the sections chosen for a draft, their order, the 0-200 detail level, and the 0-200 wording level, validated once for the window and the command line; `arrange` builds a full order from a partial one. |
+| `guide.py` | The "Where to look in the code" guide: five voices (Tour, Orientation, Task map, Walkthrough, Reference) across the 200 detail levels, with file roles, line numbers, and docstrings switching on inside each band. |
+| `wording.py` | The wording slider: five voices (Plain, Everyday, Balanced, Technical, Specialist) for the draft's fixed sentences, a "Words used in this README" list below 100 that grows as the slider moves left, and technical notes above 100 that grow as it moves right. 100 is the standard wording. |
 | `purpose.py` | Detects the project type (desktop app, command-line tool, web, data analysis, compiler, archiver, security, database, game or simulation, documentation, low-level, library, test-heavy) with the evidence for each. |
 | `standard.py` | The Brisart README Standard: the fourteen project sections with what belongs in each, the folder and collection layouts, and the `version.py` identity block. The writer, the check, and `docs/README_STANDARD.md` all come from it. |
-| `build.py` | `create_drafts`: checks the folders, scans each project once, builds every document, and writes each file atomically. One folder gives a project README; several give a collection. The one entry point for the command line and the window. |
-| `readme.py` | Writes one project's README in the standard, filling every section from the scan and marking To do only what the files cannot answer. |
+| `build.py` | `plan_drafts` scans each project once and builds every document without writing (the preview); `create_drafts` writes that plan atomically. One folder gives a project README; several give a collection. The one entry point for the command line and the window. |
+| `readme.py` | Writes one project's README in the standard, in the chosen section order, detail, and wording, filling every section from the scan and marking To do only what the files cannot answer. |
 | `collection.py` | Joins several projects into one README: an overview table, then each project's README one heading level down. Combines the analysis and the manifest the same way. |
 | `folders.py` | Writes one draft per folder (Contents, How It Connects, Tests) and provides the file and folder summaries (falling back to `project/kinds.py` roles) and import links the project README uses. |
 | `check.py` | Checks every existing README.md for missing standard sections, paths that no longer exist, other version numbers, and leftover To do markers. |

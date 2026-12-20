@@ -3,35 +3,35 @@ File: documents/build.py
 
 Purpose
 -------
-Produce a run's files in one call, the way both the command line and the window do: check the
-  folders, scan each project once, check its existing READMEs, build README_DRAFT.md,
-  README_ANALYSIS.md, README_BUILDER_MANIFEST.json, and (when asked) one README_DRAFT.md per
-  folder, and write each file atomically. One folder gives one project's files; several folders
-  give one collection describing them all.
+Produce a run's files the way both the command line and the window do: check the folders, scan
+  each project once, check its existing READMEs, build README_DRAFT.md, README_ANALYSIS.md,
+  README_BUILDER_MANIFEST.json, and (when asked) one README_DRAFT.md per folder, then either hand
+  them back unwritten for a preview or write each file atomically. One folder gives one project's
+  files; several folders give one collection describing them all.
 
 Communication / relationships
 -----------------------------
 Imports version.py (output names), project/files.py (TEMPORARY_PREFIX), project/scan.py
   (validate_root, scan_project), and documents/readme.py, documents/folders.py,
-  documents/check.py, documents/analysis.py, documents/manifest.py, and documents/collection.py.
-  Imported by cli.py and gui/window.py (create_drafts), and by tests/test_documents.py.
+  documents/check.py, documents/analysis.py, documents/manifest.py, documents/collection.py, and
+  documents/preferences.py (ReadmeOptions). Imported by cli.py (create_drafts, plan_drafts for
+  --preview), gui/window.py (create_drafts, plan_drafts, target_folder), and tests.
 
 Settings / parameters
 ---------------------
-create_drafts(roots, output_dir=None, folders=False, title=None) is the one entry point: with one
-  folder it calls create_readme_draft, with several create_collection_draft. Folders given twice
-  count once.
-create_readme_draft(root, output_dir=None, folders=False) writes into output_dir, or into the
-  project folder when it is None, and returns every path written: README_DRAFT.md,
-  README_ANALYSIS.md, and README_BUILDER_MANIFEST.json first, then the folder drafts in folder
-  order. With folders=True each folder's draft is README_DRAFT.md inside that folder; with an
-  output folder as well, the project's folder layout is recreated under it, so the project itself
-  is not touched.
-create_collection_draft(roots, output_dir=None, folders=False, title=None) writes the three files
-  for the whole collection into output_dir, or into the folder the projects share (their common
-  parent) when it is None. title defaults to the readable name of that shared folder. With
-  folders=True each project's folder drafts go into the project itself, or under
-  output_dir/<project folder name>/ when an output folder is given (a repeated name gets -2, -3).
+plan_drafts(roots, output_dir=None, folders=False, title=None, options=None) scans and builds
+  everything and returns [(path, text), ...] without writing: the three main files first, then the
+  folder drafts in folder order. create_drafts(...) with the same arguments writes that plan and
+  returns the paths written. Folders given twice count once.
+create_readme_draft(root, output_dir=None, folders=False, options=None) and
+  create_collection_draft(roots, output_dir=None, folders=False, title=None, options=None) write
+  one project's files or one collection's. A project's files go into output_dir, or into the
+  project folder when it is None; with folders=True each folder's draft is README_DRAFT.md inside
+  that folder, or the project's layout is recreated under output_dir. A collection's files go
+  into output_dir, or into the folder the projects share; its folder drafts go into each project,
+  or under output_dir/<project folder name>/ (a repeated name gets -2, -3).
+target_folder(roots, output_dir=None) is the folder the three main files will be written to,
+  worked out without scanning, so the window can ask before a build starts.
 atomic_write(path, text) writes one file: UTF-8 with \\n line endings, first to a hidden
   .readmebuilder-*.tmp file in the same folder, then moved into place with os.replace, so a reader
   never sees half a file; a failed write removes its temporary file and re-raises.
@@ -42,22 +42,24 @@ A missing project folder raises FileNotFoundError, a file given as the folder No
   and an output path that is not an existing folder FileNotFoundError, all before anything is
   scanned or written. Folders with no shared parent (on different Windows drives) and no output
   folder raise ValueError. Everything is built before the first file is written, so a scan that
-  fails writes nothing. A project's own README.md files are never touched. README_DRAFT.md and the
-  other outputs are excluded from scans at every depth (project/files.py), so running twice
-  describes the same files.
+  fails writes nothing, and a preview never writes. A project's own README.md files are never
+  touched. README_DRAFT.md and the other outputs are excluded from scans at every depth
+  (project/files.py), so running twice describes the same files.
 
 Known limitations
 -----------------
 The files are replaced one after another, not together: if a later write fails, the earlier ones
-  are already the new version. When one chosen folder is inside another, the outer project's scan
-  includes the inner one's files.
+  are already the new version. A build after a preview scans again, so files changed in between
+  appear in the build but not in the preview. When one chosen folder is inside another, the outer
+  project's scan includes the inner one's files.
 
 Examples
 --------
 From the folder containing run.py:
-
     from pathlib import Path
-    from documents.build import create_drafts
+    from documents.build import create_drafts, plan_drafts
+    for path, text in plan_drafts([Path("/path/to/project")]):
+        print(path, len(text))
     for path in create_drafts([Path("/path/to/project")], folders=True):
         print(path)
 """
@@ -115,7 +117,10 @@ def _json(data: dict) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
-def create_readme_draft(root: Path, output_dir: Path | None = None, folders: bool = False, options: ReadmeOptions | None = None) -> tuple[Path, ...]:
+Plan = list[tuple[Path, str]]
+
+
+def _project_plan(root: Path, output_dir: Path | None, folders: bool, options: ReadmeOptions | None) -> Plan:
     root = validate_root(root)
     target = _output_folder(output_dir) or root
     scan = scan_project(root)
@@ -125,11 +130,15 @@ def create_readme_draft(root: Path, output_dir: Path | None = None, folders: boo
     folder_paths = tuple(f"{folder}/{README_FILENAME}" for folder in folder_texts)
     documents = [
         (target / README_FILENAME, draft.text),
-        (target / ANALYSIS_FILENAME, build_analysis(scan, draft, checks, folder_paths)),
+        (target / ANALYSIS_FILENAME, build_analysis(scan, draft, checks, folder_paths, options)),
         (target / MANIFEST_FILENAME, _json(build_manifest(scan, draft, checks, folder_paths, options))),
     ]
     documents += [(target.joinpath(*PurePosixPath(folder).parts, README_FILENAME), text) for folder, text in folder_texts.items()]
-    return _write_all(documents)
+    return documents
+
+
+def create_readme_draft(root: Path, output_dir: Path | None = None, folders: bool = False, options: ReadmeOptions | None = None) -> tuple[Path, ...]:
+    return _write_all(_project_plan(root, output_dir, folders, options))
 
 
 def _unique_roots(roots) -> list[Path]:
@@ -139,14 +148,17 @@ def _unique_roots(roots) -> list[Path]:
     return list(seen)
 
 
-def create_collection_draft(roots, output_dir: Path | None = None, folders: bool = False,
-                            title: str | None = None, options: ReadmeOptions | None = None) -> tuple[Path, ...]:
+def _common(roots: list[Path]) -> Path | None:
+    try:
+        return Path(os.path.commonpath([str(root) for root in roots]))
+    except ValueError:
+        return None
+
+
+def _collection_plan(roots, output_dir: Path | None, folders: bool, title: str | None, options: ReadmeOptions | None) -> Plan:
     roots = _unique_roots(roots)
     target = _output_folder(output_dir)
-    try:
-        common = Path(os.path.commonpath([str(root) for root in roots]))
-    except ValueError:
-        common = None
+    common = _common(roots)
     if target is None:
         if common is None:
             raise ValueError("The folders share no parent folder; choose an output folder for the collection.")
@@ -168,15 +180,41 @@ def create_collection_draft(roots, output_dir: Path | None = None, folders: bool
         parts.append(ProjectPart(scan, build_readme(scan, options), check_readmes(scan), folder_paths))
     heading = title.strip() if title and title.strip() else collection_title(common.name if common else "")
     readme, analysis, manifest = build_collection(parts, heading, parts[0].scan.created, str(common) if common else None, options)
-    documents = [(target / README_FILENAME, readme), (target / ANALYSIS_FILENAME, analysis),
-                 (target / MANIFEST_FILENAME, _json(manifest))] + folder_documents
-    return _write_all(documents)
+    return [(target / README_FILENAME, readme), (target / ANALYSIS_FILENAME, analysis),
+            (target / MANIFEST_FILENAME, _json(manifest))] + folder_documents
 
 
-def create_drafts(roots, output_dir: Path | None = None, folders: bool = False, title: str | None = None, options: ReadmeOptions | None = None) -> tuple[Path, ...]:
+def create_collection_draft(roots, output_dir: Path | None = None, folders: bool = False,
+                            title: str | None = None, options: ReadmeOptions | None = None) -> tuple[Path, ...]:
+    return _write_all(_collection_plan(roots, output_dir, folders, title, options))
+
+
+def plan_drafts(roots, output_dir: Path | None = None, folders: bool = False, title: str | None = None,
+                options: ReadmeOptions | None = None) -> Plan:
     roots = _unique_roots(roots)
     if not roots:
         raise FileNotFoundError("No project folder was given.")
     if len(roots) == 1:
-        return create_readme_draft(roots[0], output_dir, folders, options)
-    return create_collection_draft(roots, output_dir, folders, title, options)
+        return _project_plan(roots[0], output_dir, folders, options)
+    return _collection_plan(roots, output_dir, folders, title, options)
+
+
+def create_drafts(roots, output_dir: Path | None = None, folders: bool = False, title: str | None = None,
+                  options: ReadmeOptions | None = None) -> tuple[Path, ...]:
+    return _write_all(plan_drafts(roots, output_dir, folders, title, options))
+
+
+def target_folder(roots, output_dir: Path | None = None) -> Path:
+    """Where the three main files will go, without scanning; raises as a build would."""
+    roots = _unique_roots(roots)
+    if not roots:
+        raise FileNotFoundError("No project folder was given.")
+    target = _output_folder(output_dir)
+    if target is not None:
+        return target
+    if len(roots) == 1:
+        return roots[0]
+    common = _common(roots)
+    if common is None:
+        raise ValueError("The folders share no parent folder; choose an output folder for the collection.")
+    return common

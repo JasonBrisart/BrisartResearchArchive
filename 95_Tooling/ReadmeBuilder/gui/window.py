@@ -3,51 +3,62 @@ File: gui/window.py
 
 Purpose
 -------
-The desktop window: use the Projects and README Settings tabs to build a list of project folders (one, or several for a collection README),
-  choose an output folder and a collection title if wanted, choose whether every folder also gets
-  a draft, write the drafts on a background thread so the window never freezes, and open the
-  folder the files went to. README Settings has a checkbox for every standard section and a
-  201-position evidence-detail slider; Restore defaults selects all sections and level 100.
+The desktop window. Three tabs and a menu bar: Projects (the folders to describe, an output
+  folder, a collection title, and whether every folder gets a draft), Sections (which of the
+  fourteen standard sections the draft includes and the order they appear in), and Detail &
+  Wording (two 0-200 sliders: how specific the code guide is, and how plain or technical the
+  wording is). Preview shows exactly what would be written before anything is written; Build asks
+  for confirmation first and says when it has finished. Scans run on a background thread, so the
+  window never freezes.
 
 Communication / relationships
 -----------------------------
-Imports version.py (title and attribution), documents/build.py (create_drafts, the same call the
-  command line makes), and project/files.py (subfolders). Imported only by cli.py, and only when
-  no project folder is given. run_gui() builds the window and blocks until it closes;
-  open_folder(folder) opens a folder in the system file manager (Explorer on Windows, open on
-  macOS, xdg-open elsewhere).
+Imports version.py (title and attribution), documents/build.py (plan_drafts for Preview,
+  create_drafts for Build, target_folder for the confirmation), documents/preferences.py
+  (ReadmeOptions, TITLES, DEFAULT_LEVEL, MAX_LEVEL), documents/guide.py and documents/wording.py
+  (describe_level, the lines under the sliders), documents/standard.py (render_standard, for Help),
+  and project/files.py (subfolders). Imported only by cli.py, and only when no project folder is
+  given; tests/test_window.py imports it with a stand-in tkinter to check the helpers below.
 
 Settings / parameters
 ---------------------
-The window opens at 820x710 (at least 660x580) and every label wraps to the window's width.
-  Project folders: Add Folder adds one folder; Add Every Folder Inside adds each folder directly
-  inside the chosen one (hidden and excluded folders left out), which suits a folder of tools;
-  Remove drops the selected rows; Clear empties the list. A folder already listed is not added
-  twice. With one folder the build writes that project's README; with several it writes one
-  collection README. Output folder: empty means the project folder, or for a collection the
-  folder the projects share; Browse picks one. Collection title: empty means the shared folder's
-  name. The folder-drafts box is the command line's --folders. Build README Draft is disabled
-  while a build runs; the worker's result is collected every POLL_MS (100 ms) on the Tk thread,
-  which is the only thread that touches a widget.
+run_gui() builds the window and blocks until it closes. open_folder(folder) opens a folder in the
+  system file manager (Explorer on Windows, open on macOS, xdg-open elsewhere). The helpers the
+  window is built on, kept free of widgets so they can be tested:
+  - moved(order, index, position): the order with the section at index moved to a 1-based position.
+  - section_rows(order, included): the Sections list lines, such as "[x]  1. Overview".
+  - confirm_text(target, folders, options, existing): the question asked before a build.
+  - finished_text(paths): the message shown after one.
+  Menus: File (Add Folder, Add Every Folder Inside, Choose Output Folder, Quit), Build (Preview,
+  Build README Draft, Open Output Folder), Settings (Ask before building, Tell me when finished,
+  Also write a draft for every folder, Detail and Wording presets, Restore defaults), and Help
+  (The README Standard, About). Sections tab: double-click or Include / Leave Out toggles the
+  selected section; Move Up, Move Down, To Top, and To Bottom move it; the Position slider moves
+  it straight to a place from 1 to 14; Standard Order resets the order. The window opens at
+  880x780 (at least 700x620). POLL_MS (100 ms) is how often the Tk thread, the only thread that
+  touches a widget, collects a worker's result.
 
 Edge cases
 ----------
-An empty folder list shows a warning instead of building. The status line names the three main
-  files and counts the folder drafts rather than listing them. Errors from the build appear in a
-  dialog and the status line; the window stays usable. Open Output Folder opens only an existing
-  folder, never a file, and is disabled until a build succeeds.
+An empty folder list shows a warning instead of building. A folder already listed is not added
+  twice. Preview and Build are refused while a scan is running. Turning off Ask before building
+  skips the question; turning off Tell me when finished skips the closing message, and the status
+  line still names what was written. Leaving every section out is allowed: the draft then has a
+  title, byline, and nothing else. Errors from a scan or a write appear in a dialog and the status
+  line, and the window stays usable. Open Output Folder opens only an existing folder.
 
 Known limitations
 -----------------
-Not covered by automated tests (the tests run the same create_drafts the window calls); check it
-  by eye after changing it. Closing the window during a build ends the program; files already
-  moved into place stay, and an unfinished one is left as a .readmebuilder-*.tmp file that later
-  scans ignore.
+The window itself is not covered by automated tests; tests/test_window.py checks its helpers with
+  a stand-in tkinter, and the files it writes come from the same create_drafts the command line
+  tests cover. Check the window by eye after changing it. Settings are not saved between runs. A
+  build after a preview scans again, so a file changed in between shows up only in the build.
+  Closing the window during a build ends the program; files already moved into place stay, and an
+  unfinished one is left as a .readmebuilder-*.tmp file that later scans ignore.
 
 Examples
 --------
 From the folder containing run.py:
-
     python run.py
 """
 
@@ -61,14 +72,54 @@ import sys
 import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
-from documents.preferences import ReadmeOptions, TITLES
-from documents.guide import BAND, VOICES
 
-from documents.build import create_drafts
+from documents.build import create_drafts, plan_drafts, target_folder
+from documents.guide import describe_level as detail_line
+from documents.preferences import DEFAULT_LEVEL, MAX_LEVEL, ReadmeOptions, TITLES
+from documents.standard import render_standard
+from documents.wording import describe_level as wording_line
 from project.files import subfolders
-from version import AFFILIATION, APP_NAME, APP_VERSION, AUTHOR
+from version import AFFILIATION, ANALYSIS_FILENAME, APP_NAME, APP_VERSION, AUTHOR, MANIFEST_FILENAME, \
+    README_FILENAME, REPOSITORY_URL
 
 POLL_MS = 100
+DETAIL_PRESETS = (("Broad (20)", 20), ("Standard (100)", 100), ("Full reference (200)", 200))
+WORDING_PRESETS = (("Plain (20)", 20), ("Balanced (100)", 100), ("Technical (180)", 180))
+
+
+def moved(order, index: int, position: int) -> tuple[str, ...]:
+    """order with the item at index moved to position (1-based, clamped to the list)."""
+    items = list(order)
+    if not 0 <= index < len(items):
+        return tuple(items)
+    item = items.pop(index)
+    items.insert(max(0, min(len(items), position - 1)), item)
+    return tuple(items)
+
+
+def section_rows(order, included) -> list[str]:
+    return [f"[{'x' if title in included else ' '}] {number:2}. {title}" for number, title in enumerate(order, 1)]
+
+
+def confirm_text(target: Path, folders: bool, options: ReadmeOptions, existing: list[str]) -> str:
+    lines = [f"Write these files into {target}?", "", f"  {README_FILENAME}", f"  {ANALYSIS_FILENAME}", f"  {MANIFEST_FILENAME}"]
+    if folders:
+        lines.append(f"  and a {README_FILENAME} in every folder")
+    if existing:
+        lines += ["", "These already exist and will be replaced: " + ", ".join(existing)]
+    left_out = len(TITLES) - len(options.selected)
+    lines += ["", f"{len(options.selected)} sections" + (f" ({left_out} left out)" if left_out else "")
+              + f", detail {options.detail}, wording {options.wording}.",
+              "Existing README.md files are never changed."]
+    return "\n".join(lines)
+
+
+def finished_text(paths) -> str:
+    paths = list(paths)
+    folder = paths[0].parent if paths else ""
+    extra = len(paths) - 3
+    return (f"Wrote {len(paths)} file{'s' if len(paths) != 1 else ''} into {folder}"
+            + (f", including {extra} folder draft{'s' if extra != 1 else ''}" if extra > 0 else "") + ".")
 
 
 def open_folder(folder: Path) -> None:
@@ -83,48 +134,68 @@ def open_folder(folder: Path) -> None:
         subprocess.Popen(["xdg-open", str(folder)])
 
 
-def detail_text(level: int) -> str:
-    """The line under the slider: which voice the level uses and what it adds."""
-    if level <= 0:
-        return "0: broadest README; no code guide."
-    band, step = min((level - 1) // BAND, len(VOICES) - 1), (level - 1) % BAND
-    name, intent = VOICES[band]
-    extras = [label for threshold, label in ((10, "file roles"), (20, "line numbers"), (30, "docstrings")) if step >= threshold]
-    return f"{level}: {name}. {intent} Up to {level} finding" + ("s" if level != 1 else "") + (f", with {', '.join(extras)}." if extras else ".")
+def _text_window(parent, title: str, pages: list[tuple[str, str]], buttons=()) -> tk.Toplevel:
+    """A read-only window with one tab per (name, text) page and optional (label, action) buttons."""
+    top = tk.Toplevel(parent)
+    top.title(title)
+    top.geometry("900x700")
+    book = ttk.Notebook(top)
+    book.pack(fill="both", expand=True, padx=8, pady=8)
+    for name, text in pages:
+        frame = ttk.Frame(book)
+        view = tk.Text(frame, wrap="word", font=("Consolas", 10))
+        bar = tk.Scrollbar(frame, command=view.yview)
+        view.config(yscrollcommand=bar.set)
+        view.insert("1.0", text)
+        view.config(state="disabled")
+        bar.pack(side="right", fill="y")
+        view.pack(side="left", fill="both", expand=True)
+        book.add(frame, text=name)
+    row = tk.Frame(top)
+    row.pack(pady=(0, 10))
+    for label, action in tuple(buttons) + (("Close", top.destroy),):
+        tk.Button(row, text=label, command=action, width=22).pack(side="left", padx=4)
+    return top
 
 
 def run_gui() -> None:
     window = tk.Tk()
     window.title(f"{APP_NAME} v{APP_VERSION}")
-    window.geometry("820x710")
-    window.minsize(660, 580)
+    window.geometry("880x780")
+    window.minsize(700, 620)
 
     output_var = tk.StringVar(value="")
     title_var = tk.StringVar(value="")
     folders_var = tk.BooleanVar(value=False)
-    status_var = tk.StringVar(value="Add one project folder for its README, or several for one collection README.")
+    ask_var = tk.BooleanVar(value=True)
+    tell_var = tk.BooleanVar(value=True)
+    detail_var = tk.IntVar(value=DEFAULT_LEVEL)
+    wording_var = tk.IntVar(value=DEFAULT_LEVEL)
+    status_var = tk.StringVar(value="Add one project folder for its README, or several for one collection README. "
+                                    "Preview shows the result before anything is written.")
     results: queue.Queue = queue.Queue()
     last_output: list[Path] = []
+    busy = [False]
+    state = {"order": TITLES, "included": set(TITLES)}
 
-    tk.Label(window, text=APP_NAME, font=("Segoe UI", 16, "bold")).pack(pady=(14, 2))
+    tk.Label(window, text=APP_NAME, font=("Segoe UI", 16, "bold")).pack(pady=(12, 2))
     tk.Label(window, text=f"v{APP_VERSION} · {AUTHOR} · {AFFILIATION}", fg="gray").pack()
-    info = tk.Label(
-        window, justify="center",
-        text="Writes README_DRAFT.md in the Brisart README Standard, README_ANALYSIS.md (where each part came from), "
-             "and README_BUILDER_MANIFEST.json. One folder gives that project's README; several give one README "
-             "covering them all. An existing README.md is never changed.",
-    )
-    info.pack(fill="x", padx=24, pady=8)
-
     notebook = ttk.Notebook(window)
     notebook.pack(fill="both", expand=True, padx=12, pady=8)
-    projects_tab = ttk.Frame(notebook)
-    settings_tab = ttk.Frame(notebook)
+    projects_tab, sections_tab, levels_tab = ttk.Frame(notebook), ttk.Frame(notebook), ttk.Frame(notebook)
     notebook.add(projects_tab, text="Projects")
-    notebook.add(settings_tab, text="README Settings")
-    tk.Label(projects_tab, text="Project folders", anchor="w").pack(fill="x", padx=24)
+    notebook.add(sections_tab, text="Sections")
+    notebook.add(levels_tab, text="Detail & Wording")
+
+    # Projects tab ---------------------------------------------------------------------------
+    info = tk.Label(projects_tab, justify="left", anchor="w",
+                    text="Writes README_DRAFT.md in the Brisart README Standard, README_ANALYSIS.md (where each part "
+                         "came from), and README_BUILDER_MANIFEST.json. One folder gives that project's README; several "
+                         "give one README covering them all. An existing README.md is never changed.")
+    info.pack(fill="x", padx=20, pady=(10, 6))
+    tk.Label(projects_tab, text="Project folders", anchor="w").pack(fill="x", padx=20)
     listing = tk.Frame(projects_tab)
-    listing.pack(fill="both", expand=True, padx=24)
+    listing.pack(fill="both", expand=True, padx=20)
     folder_list = tk.Listbox(listing, selectmode="extended", height=8)
     scroll = tk.Scrollbar(listing, command=folder_list.yview)
     folder_list.config(yscrollcommand=scroll.set)
@@ -155,77 +226,213 @@ def run_gui() -> None:
         for index in reversed(folder_list.curselection()):
             folder_list.delete(index)
 
-    controls = tk.Frame(projects_tab)
-    controls.pack(fill="x", padx=24, pady=(6, 4))
-    for text, action in (("Add Folder", add_folder), ("Add Every Folder Inside", add_inside), ("Remove", remove),
-                         ("Clear", lambda: folder_list.delete(0, "end"))):
-        tk.Button(controls, text=text, command=action).pack(side="left", padx=(0, 6))
-
-    options = tk.Frame(projects_tab)
-    options.pack(fill="x", padx=24, pady=6)
-    tk.Label(options, text="Output folder (optional)").grid(row=0, column=0, sticky="w")
-    tk.Entry(options, textvariable=output_var).grid(row=0, column=1, sticky="ew", padx=6)
-
     def browse_output() -> None:
         chosen = filedialog.askdirectory(title="Write the files here")
         if chosen:
             output_var.set(chosen)
 
-    tk.Button(options, text="Browse", command=browse_output).grid(row=0, column=2)
-    tk.Label(options, text="Collection title (optional)").grid(row=1, column=0, sticky="w", pady=(6, 0))
-    tk.Entry(options, textvariable=title_var).grid(row=1, column=1, columnspan=2, sticky="ew", padx=6, pady=(6, 0))
-    options.columnconfigure(1, weight=1)
-    tk.Checkbutton(projects_tab, text="Also write a README draft for every folder", variable=folders_var).pack(anchor="w", padx=24)
+    controls = tk.Frame(projects_tab)
+    controls.pack(fill="x", padx=20, pady=(6, 4))
+    for text, action in (("Add Folder", add_folder), ("Add Every Folder Inside", add_inside), ("Remove", remove),
+                         ("Clear", lambda: folder_list.delete(0, "end"))):
+        tk.Button(controls, text=text, command=action).pack(side="left", padx=(0, 6))
+    fields = tk.Frame(projects_tab)
+    fields.pack(fill="x", padx=20, pady=6)
+    tk.Label(fields, text="Output folder (optional)").grid(row=0, column=0, sticky="w")
+    tk.Entry(fields, textvariable=output_var).grid(row=0, column=1, sticky="ew", padx=6)
+    tk.Button(fields, text="Browse", command=browse_output).grid(row=0, column=2)
+    tk.Label(fields, text="Collection title (optional)").grid(row=1, column=0, sticky="w", pady=(6, 0))
+    tk.Entry(fields, textvariable=title_var).grid(row=1, column=1, columnspan=2, sticky="ew", padx=6, pady=(6, 0))
+    fields.columnconfigure(1, weight=1)
+    tk.Checkbutton(projects_tab, text="Also write a README draft for every folder", variable=folders_var).pack(anchor="w", padx=20)
 
-    tk.Label(settings_tab, text="Customize the standard README", font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=20, pady=(14, 4))
-    tk.Label(settings_tab, text="All sections are enabled by default. Uncheck any section you don't need. "
-             "The shared standard remains unchanged; only this draft is customized.",
-             wraplength=660, justify="left").pack(anchor="w", padx=20)
-    choices = {title: tk.BooleanVar(value=True) for title in TITLES}
-    section_grid = tk.Frame(settings_tab)
-    section_grid.pack(fill="x", padx=20, pady=12)
-    for index, title in enumerate(TITLES):
-        tk.Checkbutton(section_grid, text=title, variable=choices[title], anchor="w").grid(
-            row=index // 2, column=index % 2, sticky="w", padx=10, pady=2)
-    detail_var = tk.IntVar(value=100)
-    tk.Label(settings_tab, text="Detail: broad / generalized                                      narrow / specific").pack(
-        anchor="w", padx=20, pady=(14, 0))
-    scale = tk.Scale(settings_tab, from_=0, to=200, resolution=1, orient="horizontal", variable=detail_var,
-                     tickinterval=20, length=600, showvalue=True)
-    scale.pack(fill="x", padx=20)
-    voice_var = tk.StringVar()
-
-    def describe(*_args) -> None:
-        voice_var.set(detail_text(detail_var.get()))
-
-    detail_var.trace_add("write", describe)
-    describe()
-    tk.Label(settings_tab, textvariable=voice_var, wraplength=660, justify="left").pack(anchor="w", padx=20)
-
-    def reset_defaults() -> None:
-        for value in choices.values():
-            value.set(True)
-        detail_var.set(100)
-
-    tk.Button(settings_tab, text="Restore defaults", command=reset_defaults).pack(anchor="w", padx=20, pady=16)
-
-    buttons = tk.Frame(projects_tab)
-    buttons.pack(pady=8)
-    build_button = tk.Button(buttons, text="Build README Draft", width=24, height=2)
-    build_button.pack(side="left")
-    open_button = tk.Button(buttons, text="Open Output Folder", state="disabled",
+    actions = tk.Frame(projects_tab)
+    actions.pack(pady=8)
+    preview_button = tk.Button(actions, text="Preview", width=16, height=2)
+    preview_button.pack(side="left")
+    build_button = tk.Button(actions, text="Build README Draft", width=22, height=2)
+    build_button.pack(side="left", padx=8)
+    open_button = tk.Button(actions, text="Open Output Folder", state="disabled",
                             command=lambda: open_folder(last_output[0]) if last_output else None)
-    open_button.pack(side="left", padx=(8, 0))
-
+    open_button.pack(side="left")
     status = tk.Label(projects_tab, textvariable=status_var, justify="left", anchor="w")
-    status.pack(fill="x", padx=24, pady=(4, 12))
+    status.pack(fill="x", padx=20, pady=(4, 10))
 
+    # Sections tab ---------------------------------------------------------------------------
+    tk.Label(sections_tab, text="Choose the sections and their order", font=("Segoe UI", 12, "bold")).pack(
+        anchor="w", padx=20, pady=(12, 2))
+    tk.Label(sections_tab, justify="left", wraplength=780,
+             text="[x] means the section is included. Double-click a section to include or leave it out, and use the "
+                  "buttons or the Position slider to move it. This changes only this draft; the Brisart README "
+                  "Standard and the README check keep the standard order.").pack(anchor="w", padx=20)
+    body = tk.Frame(sections_tab)
+    body.pack(fill="both", expand=True, padx=20, pady=10)
+    section_list = tk.Listbox(body, height=len(TITLES), exportselection=False, font=("Consolas", 11), activestyle="none")
+    section_list.pack(side="left", fill="both", expand=True)
+    side = tk.Frame(body)
+    side.pack(side="left", fill="y", padx=(12, 0))
+    position_var = tk.IntVar(value=1)
+    syncing = [False]
+
+    def selected_index() -> int | None:
+        chosen = section_list.curselection()
+        return chosen[0] if chosen else None
+
+    def refresh(select: int | None = None) -> None:
+        section_list.delete(0, "end")
+        for row in section_rows(state["order"], state["included"]):
+            section_list.insert("end", row)
+        if select is not None:
+            section_list.selection_set(select)
+            section_list.see(select)
+            syncing[0] = True
+            position_var.set(select + 1)
+            syncing[0] = False
+
+    def move_to(position: int) -> None:
+        index = selected_index()
+        if index is None:
+            return
+        state["order"] = moved(state["order"], index, position)
+        refresh(max(0, min(len(TITLES) - 1, position - 1)))
+
+    def toggle(_event=None) -> None:
+        index = selected_index()
+        if index is None:
+            return
+        title = state["order"][index]
+        state["included"].symmetric_difference_update({title})
+        refresh(index)
+
+    def on_select(_event=None) -> None:
+        index = selected_index()
+        if index is not None:
+            syncing[0] = True
+            position_var.set(index + 1)
+            syncing[0] = False
+
+    def on_position(_value=None) -> None:
+        if not syncing[0]:
+            move_to(position_var.get())
+
+    def standard_order() -> None:
+        state["order"] = TITLES
+        refresh()
+
+    section_list.bind("<<ListboxSelect>>", on_select)
+    section_list.bind("<Double-Button-1>", toggle)
+    for text, action in (("Include / Leave Out", toggle),
+                         ("Move Up", lambda: move_to((selected_index() or 0))),
+                         ("Move Down", lambda: move_to((selected_index() or 0) + 2)),
+                         ("To Top", lambda: move_to(1)), ("To Bottom", lambda: move_to(len(TITLES))),
+                         ("Include All", lambda: (state["included"].update(TITLES), refresh(selected_index()))),
+                         ("Standard Order", standard_order)):
+        tk.Button(side, text=text, width=18, command=action).pack(pady=2)
+    tk.Label(side, text="Position").pack(pady=(10, 0))
+    tk.Scale(side, from_=1, to=len(TITLES), orient="horizontal", resolution=1, variable=position_var,
+             command=on_position, length=160).pack()
+    refresh()
+
+    # Detail & Wording tab -------------------------------------------------------------------
+    def slider(title: str, left: str, right: str, variable: tk.IntVar, describe) -> None:
+        tk.Label(levels_tab, text=title, font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=20, pady=(14, 0))
+        ends = tk.Frame(levels_tab)
+        ends.pack(fill="x", padx=20)
+        tk.Label(ends, text=left).pack(side="left")
+        tk.Label(ends, text=right).pack(side="right")
+        tk.Scale(levels_tab, from_=0, to=MAX_LEVEL, resolution=1, orient="horizontal", variable=variable,
+                 tickinterval=20, length=600, showvalue=True).pack(fill="x", padx=20)
+        line = tk.StringVar()
+        variable.trace_add("write", lambda *_args: line.set(describe(variable.get())))
+        line.set(describe(variable.get()))
+        tk.Label(levels_tab, textvariable=line, wraplength=780, justify="left").pack(anchor="w", padx=20)
+
+    slider("Detail", "broad / general", "narrow / specific", detail_var, detail_line)
+    slider("Wording", "basic terms", "technical terms", wording_var, wording_line)
+
+    def restore_defaults() -> None:
+        state["order"], state["included"] = TITLES, set(TITLES)
+        refresh()
+        detail_var.set(DEFAULT_LEVEL)
+        wording_var.set(DEFAULT_LEVEL)
+
+    tk.Button(levels_tab, text="Restore defaults", command=restore_defaults).pack(anchor="w", padx=20, pady=16)
+
+    # Running ---------------------------------------------------------------------------------
     def wrap(_event=None) -> None:
-        width = max(200, window.winfo_width() - 60)
+        width = max(200, window.winfo_width() - 80)
         info.config(wraplength=width)
         status.config(wraplength=width)
 
     window.bind("<Configure>", wrap)
+
+    def current() -> tuple[list[Path], Path | None, str | None, bool, ReadmeOptions] | None:
+        roots = [Path(text) for text in folder_list.get(0, "end")]
+        if not roots:
+            notebook.select(projects_tab)
+            messagebox.showwarning("No Folder", "Add at least one project folder first.")
+            return None
+        output = output_var.get().strip()
+        options = ReadmeOptions(tuple(title for title in TITLES if title in state["included"]),
+                                detail_var.get(), wording_var.get(), tuple(state["order"]))
+        return roots, Path(output) if output else None, title_var.get().strip() or None, folders_var.get(), options
+
+    def start(kind: str, work) -> None:
+        busy[0] = True
+        preview_button.config(state="disabled")
+        build_button.config(state="disabled")
+
+        def run() -> None:
+            try:
+                results.put((kind, work()))
+            except Exception as exc:  # reported in the window; the worker must never die silently
+                results.put(("error", exc))
+        threading.Thread(target=run, daemon=True).start()
+        window.after(POLL_MS, collect)
+
+    def preview() -> None:
+        if busy[0]:
+            return
+        chosen = current()
+        if chosen:
+            roots, output, title, folders, options = chosen
+            status_var.set(f"Preparing a preview of {len(roots)} project{'s' if len(roots) != 1 else ''}; nothing is written...")
+            start("preview", lambda: plan_drafts(roots, output, folders, title, options))
+
+    def build() -> None:
+        if busy[0]:
+            return
+        chosen = current()
+        if not chosen:
+            return
+        roots, output, title, folders, options = chosen
+        if ask_var.get():
+            try:
+                target = target_folder(roots, output)
+            except (OSError, ValueError) as exc:
+                messagebox.showerror("Could Not Build", str(exc))
+                return
+            existing = [name for name in (README_FILENAME, ANALYSIS_FILENAME, MANIFEST_FILENAME) if (target / name).exists()]
+            if not messagebox.askyesno("Build README Drafts?", confirm_text(target, folders, options, existing)):
+                status_var.set("Cancelled; nothing was written.")
+                return
+        status_var.set(f"Scanning {len(roots)} project{'s' if len(roots) != 1 else ''}...")
+        start("done", lambda: create_drafts(roots, output, folders, title, options))
+
+    def show_preview(plan) -> None:
+        main, folder_pages = plan[:3], plan[3:]
+        pages = [(path.name, text) for path, text in main]
+        if folder_pages:
+            joined = "\n\n".join(f"===== {path} =====\n\n{text}" for path, text in folder_pages)
+            pages.append((f"Folder drafts ({len(folder_pages)})", joined))
+
+        top = None
+
+        def build_from_preview() -> None:
+            top.destroy()
+            build()
+        top = _text_window(window, f"Preview: nothing written yet ({len(plan)} files into {main[0][0].parent})",
+                           pages, (("Build These Files...", build_from_preview),))
 
     def collect() -> None:
         try:
@@ -233,39 +440,64 @@ def run_gui() -> None:
         except queue.Empty:
             window.after(POLL_MS, collect)
             return
+        busy[0] = False
+        preview_button.config(state="normal")
         build_button.config(state="normal")
-        if kind == "done":
+        if kind == "preview":
+            status_var.set(f"Preview ready: {len(payload)} files would be written. Nothing has been written.")
+            show_preview(payload)
+        elif kind == "done":
             last_output[:] = [payload[0].parent]
             open_button.config(state="normal")
-            lines = [str(path) for path in payload[:3]]
-            if len(payload) > 3:
-                lines.append(f"and {len(payload) - 3} folder drafts")
-            status_var.set("Created:\n" + "\n".join(lines))
+            status_var.set("Created:\n" + "\n".join(str(path) for path in payload[:3])
+                           + (f"\nand {len(payload) - 3} folder drafts" if len(payload) > 3 else ""))
+            if tell_var.get() and messagebox.askyesno("Finished", finished_text(payload) + "\n\nOpen the folder now?"):
+                open_folder(last_output[0])
         else:
             status_var.set(f"Error: {payload}")
             messagebox.showerror("Could Not Build", str(payload))
 
-    def build() -> None:
-        roots = [Path(text) for text in folder_list.get(0, "end")]
-        if not roots:
-            messagebox.showwarning("No Folder", "Add at least one project folder first.")
-            return
-        output = output_var.get().strip()
-        title = title_var.get().strip() or None
-        folders = folders_var.get()
-        build_button.config(state="disabled")
-        status_var.set(f"Scanning {len(roots)} project{'s' if len(roots) != 1 else ''}...")
-
-        selected_options = ReadmeOptions(tuple(title for title in TITLES if choices[title].get()), detail_var.get())
-
-        def work() -> None:
-            try:
-                results.put(("done", create_drafts(roots, Path(output) if output else None, folders, title, selected_options)))
-            except Exception as exc:  # reported in the window; the worker must never die silently
-                results.put(("error", exc))
-
-        threading.Thread(target=work, daemon=True).start()
-        window.after(POLL_MS, collect)
-
+    preview_button.config(command=preview)
     build_button.config(command=build)
+
+    # Menus ------------------------------------------------------------------------------------
+    def choose_output() -> None:
+        notebook.select(projects_tab)
+        browse_output()
+
+    menubar = tk.Menu(window)
+    file_menu = tk.Menu(menubar, tearoff=False)
+    file_menu.add_command(label="Add Folder...", command=add_folder)
+    file_menu.add_command(label="Add Every Folder Inside...", command=add_inside)
+    file_menu.add_command(label="Choose Output Folder...", command=choose_output)
+    file_menu.add_separator()
+    file_menu.add_command(label="Quit", command=window.destroy)
+    menubar.add_cascade(label="File", menu=file_menu)
+    build_menu = tk.Menu(menubar, tearoff=False)
+    build_menu.add_command(label="Preview...", command=preview)
+    build_menu.add_command(label="Build README Draft...", command=build)
+    build_menu.add_command(label="Open Output Folder", command=lambda: open_folder(last_output[0]) if last_output else None)
+    menubar.add_cascade(label="Build", menu=build_menu)
+    settings_menu = tk.Menu(menubar, tearoff=False)
+    settings_menu.add_checkbutton(label="Ask before building", variable=ask_var)
+    settings_menu.add_checkbutton(label="Tell me when finished", variable=tell_var)
+    settings_menu.add_checkbutton(label="Also write a draft for every folder", variable=folders_var)
+    settings_menu.add_separator()
+    for label, presets, variable in (("Detail", DETAIL_PRESETS, detail_var), ("Wording", WORDING_PRESETS, wording_var)):
+        sub = tk.Menu(settings_menu, tearoff=False)
+        for name, value in presets:
+            sub.add_command(label=name, command=lambda variable=variable, value=value: variable.set(value))
+        settings_menu.add_cascade(label=label, menu=sub)
+    settings_menu.add_separator()
+    settings_menu.add_command(label="Restore defaults", command=restore_defaults)
+    menubar.add_cascade(label="Settings", menu=settings_menu)
+    help_menu = tk.Menu(menubar, tearoff=False)
+    help_menu.add_command(label="The README Standard", command=lambda: _text_window(
+        window, "The Brisart README Standard", [("README_STANDARD.md", render_standard())]))
+    help_menu.add_command(label=f"About {APP_NAME}", command=lambda: messagebox.showinfo(
+        f"About {APP_NAME}", f"{APP_NAME} v{APP_VERSION}\n{AUTHOR} · {AFFILIATION}\n{REPOSITORY_URL}\n\n"
+        "Works offline and never runs the code it describes."))
+    menubar.add_cascade(label="Help", menu=help_menu)
+    window.config(menu=menubar)
+
     window.mainloop()

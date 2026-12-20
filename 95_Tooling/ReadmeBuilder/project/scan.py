@@ -27,6 +27,10 @@ scan_project(root) returns ProjectScan; validate_root resolves the folder and re
   that already has capitals keeps them (ReadmeBuilder stays ReadmeBuilder), known short words take
   their usual form (API, CLI, GUI, JSON, CSV, AI, UI, URL, PDF, ID), and other words are
   capitalized. LICENSE_NAMES and VERSION_NAMES are the root files looked for, case-insensitively.
+  When the project folder has no license file and sits inside a repository (repository_root: the
+  nearest folder at or above it holding .git, at most MAX_PARENT_LEVELS up), the repository
+  root's license is used instead: license_file is then a relative path such as ../../LICENSE.md
+  and license_inherited is true.
   Components group the files by top-level folder (root files as "(root files)"), largest first;
   EXAMPLES_PER_COMPONENT (5) caps the example files listed for each.
 
@@ -64,6 +68,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 import datetime
+import os
 import re
 
 from project.files import ProjectFiles, list_project
@@ -75,6 +80,7 @@ VERSION_NAMES = ("version.py", "version.txt", "version", "pyproject.toml", "pack
 KNOWN_WORDS = {"api": "API", "cli": "CLI", "gui": "GUI", "json": "JSON", "csv": "CSV", "ai": "AI", "ui": "UI",
                "url": "URL", "pdf": "PDF", "id": "ID"}
 EXAMPLES_PER_COMPONENT = 5
+MAX_PARENT_LEVELS = 64
 
 
 @dataclass(frozen=True)
@@ -98,6 +104,7 @@ class ProjectScan:
     root_files: frozenset[str]          # lower-case names of files directly in the root
     license_file: str = ""
     version_file: str = ""
+    license_inherited: bool = False     # license_file is the repository root's, written relative to root
 
     @property
     def has_window(self) -> bool:
@@ -191,12 +198,40 @@ def _components(files: tuple[PurePosixPath, ...]) -> tuple[Component, ...]:
     return tuple(sorted(components, key=lambda component: (-component.file_count, component.name.lower())))
 
 
+def repository_root(root: Path) -> Path | None:
+    """The nearest folder at or above root that holds .git (a folder, or a file for a worktree), or None."""
+    folder = Path(root)
+    for _ in range(MAX_PARENT_LEVELS):
+        if (folder / ".git").exists():
+            return folder
+        if folder.parent == folder:
+            return None
+        folder = folder.parent
+    return None
+
+
+def _root_license(root: Path) -> str:
+    """A license file in the repository root above root, as a relative path with forward slashes, or ""."""
+    repository = repository_root(root)
+    if repository is None or repository == root:
+        return ""
+    try:
+        with os.scandir(repository) as iterator:
+            names = {entry.name.lower(): entry.name for entry in iterator if entry.is_file(follow_symlinks=False)}
+    except OSError:
+        return ""
+    found = next((names[name] for name in LICENSE_NAMES if name in names), "")
+    return PurePosixPath(*Path(os.path.relpath(repository / found, root)).parts).as_posix() if found else ""
+
+
 def scan_project(root: Path) -> ProjectScan:
     listing = list_project(root)
     python = analyze_python(root, listing.files)
     metadata = read_metadata(root, listing.files, python)
     root_files = frozenset(path.name.lower() for path in listing.files if len(path.parts) == 1)
     original = {path.name.lower(): path.name for path in listing.files if len(path.parts) == 1}
+    own_license = next((original[name] for name in LICENSE_NAMES if name in root_files), "")
+    inherited = "" if own_license else _root_license(root)
     return ProjectScan(
         root=root,
         name=metadata.name or readable_name(root.name),
@@ -207,6 +242,7 @@ def scan_project(root: Path) -> ProjectScan:
         extension_counts=dict(sorted(Counter(path.suffix.lower() or "(no extension)" for path in listing.files).items())),
         components=_components(listing.files),
         root_files=root_files,
-        license_file=next((original[name] for name in LICENSE_NAMES if name in root_files), ""),
+        license_file=own_license or inherited,
         version_file=next((original[name] for name in VERSION_NAMES if name in root_files), ""),
+        license_inherited=bool(inherited and not own_license),
     )

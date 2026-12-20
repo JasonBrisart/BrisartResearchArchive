@@ -13,21 +13,25 @@ Communication / relationships
 -----------------------------
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
   project/python_code.py (ENTRY_FILENAMES), documents/readme.py (DraftReadme),
+  documents/preferences.py (ReadmeOptions),
   documents/check.py (ReadmeCheck), and documents/markdown.py (code, table). Imported by
   documents/build.py and documents/collection.py (build_analysis); tests/test_documents.py reads
   what it writes.
 
 Settings / parameters
 ---------------------
-build_analysis(scan, draft, checks, folder_drafts) returns the page as text; documents/build.py
-  writes it. Sections, in order: Scan, Project Facts, Detected, README Draft, README Check, File
-  Types, Components, Entry Points, Command-Line Options, Modules, Imports, and Not Analyzed (only
-  when something was skipped). Project Facts names the source of each fact (a file, or "not found"),
-  including affiliation and repository. README Draft also names the sections written from the scan,
-  for the author to read before publishing. README Check has one subsection per README.md, or says
-  that none exists. Names go through code() and visible(), so a backtick or control character in a
-  file name cannot break the page. The page ends with one attribution line: name, version, author,
-  and affiliation from version.py.
+build_analysis(scan, draft, checks, folder_drafts, options=None) returns the page as text;
+  documents/build.py writes it. Sections, in order: Scan, Project Facts, Detected, README Draft,
+  README Check, File Types, Components, Entry Points, Command-Line Options, Modules, Imports, and
+  Not Analyzed (only when something was skipped). Project Facts names the source of each fact (a
+  file, or "not found"), including affiliation, repository, and a license inherited from the
+  repository root, and says when a root README's opening was ignored as a copy of a folder
+  README. README Draft names the sections still marked To do, the sections written from the scan
+  (for the author to read before publishing), and, when options are given, the detail and
+  wording levels and the sections in the order written. README Check has one subsection per
+  README.md, or says that none exists. Names go through code() and visible(), so a backtick or
+  control character in a file name cannot break the page. The page ends with one attribution
+  line: name, version, author, and affiliation from version.py.
 
 Edge cases
 ----------
@@ -52,6 +56,7 @@ from __future__ import annotations
 
 from documents.check import ReadmeCheck
 from documents.markdown import code, table
+from documents.preferences import ReadmeOptions
 from documents.readme import DraftReadme
 from project.files import visible
 from project.python_code import ENTRY_FILENAMES
@@ -74,7 +79,8 @@ def _fact(value: str, source: str) -> str:
     return f"{code(value)} (from {source if source in PLAIN_SOURCES else code(source)})"
 
 
-def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCheck, ...], folder_drafts: tuple[str, ...]) -> str:
+def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCheck, ...], folder_drafts: tuple[str, ...],
+                   options: ReadmeOptions | None = None) -> str:
     python = scan.python
     meta = scan.metadata
     description, description_source = scan.description_and_source
@@ -98,7 +104,9 @@ def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCh
             f"- Changelog: {code(meta.changelog) if meta.changelog else 'not found'}"
             + (f", latest entry {code(meta.changelog_latest)}" if meta.changelog_latest else ""),
             f"- Existing README.md: {'yes' if scan.has_readme else 'no'}",
-            f"- License file: {code(scan.license_file) if scan.license_file else 'none'}", ""]
+            f"- License file: {code(scan.license_file) if scan.license_file else 'none'}"
+            + (" (from the repository root)" if scan.license_inherited else ""),
+            ] + ([f"- Overview source: {meta.sources['readme_lead']}"] if "readme_lead" in meta.sources else []) + [""]
     out += ["## Detected", "",
             f"- Kind of project: {scan.project_type}",
             f"- Desktop window: {'yes (a non-test module imports tkinter)' if scan.has_window else 'no'}",
@@ -107,6 +115,9 @@ def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCh
             f"- Environment variables read: {_names(python.env_vars)}", ""]
     out += ["## README Draft", "",
             "Sections still marked To do: " + (", ".join(draft.todo) if draft.todo else "none") + "."]
+    if options is not None:
+        out += ["", f"Settings: detail {options.detail}, wording {options.wording}; sections, in order: "
+                + ", ".join(options.selected) + "."]
     if draft.derived:
         out += ["", "Written from the scan rather than from the project's own words, so read them before publishing: "
                 + ", ".join(draft.derived) + "."]

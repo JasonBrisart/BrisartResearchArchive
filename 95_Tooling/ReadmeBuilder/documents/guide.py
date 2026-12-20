@@ -10,9 +10,10 @@ Write the README's "Where to look in the code" guide at one of 200 detail levels
 
 Communication / relationships
 -----------------------------
-Imports ast, project/scan.py (ProjectScan), project/files.py (visible), project/kinds.py (file_role),
-  project/metadata.py (read_text), project/python_code.py (first_sentence, is_test_path), and
-  documents/markdown.py (code, table). Imported by documents/readme.py (How It Works) and
+Imports ast, project/scan.py (ProjectScan), project/files.py (visible), project/kinds.py
+  (file_role), project/metadata.py (read_text), project/python_code.py (first_sentence,
+  is_test_path), and documents/markdown.py (code, table). Imported by documents/readme.py (How It
+  Works), gui/window.py (describe_level, the line under the detail slider), and
   tests/test_guide.py.
 
 Settings / parameters
@@ -23,7 +24,8 @@ reading_guide(scan, level): level 0 returns "" (broadest README, no guide); 1-20
   index). step = (level - 1) % 40 adds, cumulatively: roles for non-Python files (step >= 10), line
   numbers (>= 20), and first docstring sentences (>= 30). The guide shows the first `level` findings
   in a fixed order: entry point, other modules, their public classes, functions, and methods, then
-  other files. Parsing stops at MAX_PARSE_BYTES per file.
+  other files. Parsing stops at MAX_PARSE_BYTES per file. describe_level(level) is the line the
+  window shows under the detail slider.
 
 Edge cases
 ----------
@@ -175,3 +177,16 @@ def reading_guide(scan: ProjectScan, level: int) -> str:
              code(i.signature) if i.signature else "", i.doc if docs or i.kind in ("Module", "File") else "")
             for i in items]
     return head + table(("File", "Line", "Kind", "Signature", "Description"), rows)
+
+
+def describe_level(level: int) -> str:
+    """The line under the detail slider: which voice the level uses and what it adds."""
+    if not 0 <= level <= MAX_LEVEL:
+        raise ValueError("level must be 0-200")
+    if level == 0:
+        return "0: broadest README; no code guide."
+    band, step = min((level - 1) // BAND, len(VOICES) - 1), (level - 1) % BAND
+    name, intent = VOICES[band]
+    extras = [label for threshold, label in ((10, "file roles"), (20, "line numbers"), (30, "docstrings")) if step >= threshold]
+    return (f"{level}: {name}. {intent} Up to {level} finding" + ("s" if level != 1 else "")
+            + (f", with {', '.join(extras)}." if extras else "."))

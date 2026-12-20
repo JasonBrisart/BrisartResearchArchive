@@ -14,9 +14,11 @@ Imports nothing. Imported by cli.py (--version and the help description), projec
   (OUTPUT_FILENAMES, so they are never scanned), documents/build.py (the three output names),
   documents/readme.py and documents/folders.py (the name and version in each draft's first-line
   comment), documents/analysis.py (attribution), documents/manifest.py and documents/collection.py
-  (identity, repository, and output names), gui/window.py (title and attribution), tests/test_cli.py
+  (identity, repository, and output names), documents/wording.py (the closing technical note),
+  gui/window.py (title, attribution, repository, and output names), tests/test_cli.py
   (APP_VERSION, compared with --version), and tests/test_documents.py (APP_VERSION, REPOSITORY_NAME,
-  and REPOSITORY_URL, compared with the manifest). README.md links here for the version.
+  and REPOSITORY_URL, compared with the manifest). README.md, written by ReadmeBuilder itself,
+  gives the version it reads here.
 
 Settings / parameters
 ---------------------
@@ -56,7 +58,7 @@ From the folder containing run.py:
 """
 
 APP_NAME = "ReadmeBuilder"
-APP_VERSION = "2.4.0"
+APP_VERSION = "2.5.0"
 AUTHOR = "Jason Brisart"
 AFFILIATION = "Brisart Research Archive"
 REPOSITORY_NAME = "github.com/JasonBrisart/BrisartResearchArchive"

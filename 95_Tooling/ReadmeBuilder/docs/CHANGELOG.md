@@ -1,5 +1,42 @@
 # ReadmeBuilder Changelog
 
+## [2.5.0] - 2026-12-20 - Wording slider, section order, preview, and confirmations
+
+ReadmeBuilder 2.5.0 adds more ways to shape a draft and lets you see it before anything is written. A second 0–200 slider sets the wording, from basic terms to technical terms. It is built like the detail slider: five 40-position voices (Plain, Everyday, Balanced, Technical, Specialist) for ReadmeBuilder's own sentences. Below 100 the draft also gets a "Words used in this README" list, which grows as the slider moves left and only explains words the draft actually uses. Above 100 it gets technical notes on how each fact was found, which grow as the slider moves right. The fourteen sections can now be put in any order as well as left out. Preview builds every file in memory and shows it without writing, and the window asks before a build and says when it has finished.
+
+At the default settings (detail 100, wording 100, every section, standard order) a draft has the same content as in 2.4.0. The Brisart README Standard, the README check, output file names, and existing command-line options are unchanged, and manifest keys are only added. Two behaviours change for existing users: a `--detail` value outside 0–200 or not a whole number now exits with code 2 from argparse instead of 1; and a project with no license of its own inside a Git repository now names the repository root's license instead of saying there is none. Code that imported `detail_text` from `gui/window.py` must use `describe_level` from `documents/guide.py`.
+
+This release adds no dependency, no network access, and no saved settings file: the window's choices last until it is closed. Wording changes only ReadmeBuilder's own sentences; text quoted from a project's files is shown as written.
+
+### Added
+- `documents/wording.py`: `VOICES`, `BAND`, `band_of`, `PHRASES` (13 fixed sentences in five voices; each Balanced text is the 2.4.0 wording), `say`, `TERMS` (45 terms, one per rank from 10 to 98), `glossary`, `technical_notes` (21 notes at positions 101, 105, 110, … 200, each written only when the project gives it something to say), `NOTE_THRESHOLDS`, and `describe_level`.
+- `documents/preferences.py`: `ReadmeOptions.wording` and `ReadmeOptions.order`, the `ordered` property, `arrange(names)` (the given sections first, the rest in standard order), `MAX_LEVEL`, and `DEFAULT_LEVEL`. `selected` now follows the chosen order.
+- `documents/build.py`: `plan_drafts`, which builds every file a run would write and returns `[(path, text), ...]` without writing, and `target_folder`, which says where the main files will go without scanning. `create_drafts` now writes the result of `plan_drafts`.
+- `documents/guide.py`: `describe_level`, the line under the detail slider (moved from `gui/window.py`).
+- `cli.py`: `--wording 0..200`, `--section-order "A,B,..."`, and `--preview`, which prints the README draft to standard output and the paths it would write to standard error.
+- `gui/window.py`: a menu bar (File, Build, Settings, Help); a Sections tab with the section list, Include / Leave Out, Move Up, Move Down, To Top, To Bottom, Include All, Standard Order, and a Position slider; a Detail & Wording tab with both sliders and the line under each; a Preview button and window with one tab per file and **Build These Files…**; a confirmation before a build listing the files and any that will be replaced; a finished message offering to open the folder; Settings options to turn both prompts off and presets for both sliders; Help windows for the README Standard and About. New helpers: `moved`, `section_rows`, `confirm_text`, and `finished_text`.
+- `project/scan.py`: `repository_root`, `MAX_PARENT_LEVELS`, and `ProjectScan.license_inherited`. A project with no license file in its own folder uses `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, or `COPYING.txt` from the nearest folder above it that holds `.git`, written as a relative path such as `../../LICENSE.md`.
+- Manifest keys: `readme_draft.wording`, `readme_draft.order`, and `traits.license_inherited`. `README_ANALYSIS.md` names the detail and wording levels and the section order, marks an inherited license, and says when the root README's opening was ignored.
+- Tests: `tests/test_wording.py` (6) and `tests/test_window.py` (4, using a stand-in tkinter); `tests/test_documents.py` gains section order, preview, and inherited-license tests (26, up from 23); `tests/test_cli.py` gains a test of `--preview`, `--wording`, and `--section-order` (8, up from 7); `tests/test_metadata.py` gains the copied-README test (7, up from 6); `tests/test_guide.py` gains a `describe_level` test (8, up from 7). The suite has 89 tests, up from 73.
+
+### Changed
+- `documents/readme.py`: `build_readme` writes the included sections in `options.selected` order, and the contents line follows it. The fixed sentences in Quick Start, Features, Installation, Usage, Project Structure, Testing, License, and the Network row come from `say`. The word list goes at the end of Overview, or before the first section when Overview is left out. The technical notes go at the end of How It Works.
+- `documents/analysis.py`: `build_analysis` takes `options`; `documents/collection.py` passes them to every project's analysis.
+- `cli.py`: `--detail` is checked by argparse (exit code 2 for a bad value).
+- `gui/window.py`: the window opens at 880x780 (at least 700x620); the former README Settings tab is now the Sections and Detail & Wording tabs.
+- `run.py`: its Purpose says "Start it with run.py" instead of "This file starts it", because that paragraph becomes the README's Overview.
+- Documentation: the root `README.md` is regenerated; `documents/README.md`, `gui/README.md`, `project/README.md`, and `tests/README.md` describe the new files, options, and test counts; the headers of every changed module are updated. `version.py` says 2.5.0.
+
+### Fixed
+- `project/metadata.py`: a root `README.md` whose opening paragraph is the same as a folder README's was taken as the project's overview. That is how ReadmeBuilder's own README came to open with the test suite's description. Such an opening is now ignored, `sources["readme_lead"]` names the folder README it matched, and the overview falls back to the package description or the entry point's Purpose.
+- `README.md`: it opened with `tests/README.md`'s paragraph, kept the draft comment on its first line, and described itself as "tests/" under Project Structure, so `test_readmebuilder_describes_itself` failed. It is regenerated from the fixed scan.
+- `documents/check.py`: in a table, a code span such as `` `Path \| None` `` (a type hint in the code guide, from detail 121 up) was split at the escaped pipe and reported as the missing path `/|`. Escaped pipes are no longer read as paths, and a token containing `|` is never a path. `project/metadata.py`: `readme_lead`'s docstring no longer uses a sample version number, which the check reported as an outdated version once the code guide quoted it.
+- Module headers that had drifted: `documents/folders.py` and `documents/guide.py` now name `project/kinds.py`; `project/kinds.py` names its real importers (`documents/folders.py` and `documents/guide.py`, not `documents/purpose.py`); `documents/purpose.py` says only the at-a-glance table and the technical notes use it; `documents/collection.py` names `documents/preferences.py`; and lines over 100 characters are rewrapped.
+
+### Removed
+- `gui/window.py`: `detail_text`, replaced by `documents/guide.py`'s `describe_level`.
+- `README_ANALYSIS.md` and `README_BUILDER_MANIFEST.json` from the project root: output of an earlier run on this folder, describing 2.4.0.
+
 ## [2.4.0] - 2026-12-20 - Detail slider changes how the code guide is written
 
 The detail slider now changes how the code guide is written, as well as how much it shows. Positions 1–200 fall into five 40-position bands. Each band uses its own voice: Tour, Orientation, Task map, Walkthrough, or Reference. Within each band, file roles, line numbers, and docstring summaries are added at fixed positions. The guide shows up to as many findings as the position number. On a project with at least 200 findings, every one of the 201 positions gives a different guide. ReadmeBuilder also identifies file types and the project's purpose more accurately.
