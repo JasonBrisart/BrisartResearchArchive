@@ -12,7 +12,8 @@ Communication / relationships
 -----------------------------
 Imports project/python_code.py (PythonSummary, is_test_path, paragraphs). Imported by
   project/scan.py (read_metadata, ProjectMetadata), which stores the result on ProjectScan for
-  every document, and documents/folders.py and documents/check.py (read_text, readme_lead).
+  every document; documents/folders.py and documents/check.py (read_text, readme_lead); and
+  tests/test_metadata.py (readme_lead, changelog_latest).
 
 Settings / parameters
 ---------------------
@@ -22,7 +23,8 @@ Sources, first found wins, each recorded in ProjectMetadata.sources:
     other non-test module; then pyproject.toml ([project] name, version, authors); then
     package.json (name, version, author); and, for the name only, the title of README.md.
   - description: pyproject.toml or package.json "description". (The README's overview prefers the
-    existing README.md and the entry point's Purpose; see documents/readme.py.)
+    existing README.md's lead paragraph; see ProjectScan.description_and_source in
+    project/scan.py.)
   - Python version: the highest sys.version_info comparison in non-test code, else
     requires-python in pyproject.toml.
   - install: requirements.txt, then pyproject.toml, then package.json, else none.
@@ -33,8 +35,11 @@ Sources, first found wins, each recorded in ProjectMetadata.sources:
     the root, then in docs/ or doc/. Its latest entry is the first level-2 heading.
   - existing README: README.md in the root; its title is the first level-1 heading, and its lead
     is the first paragraph after the title that is not a heading, quote, image, badge, HTML
-    comment, list, or table.
-MAX_READ_BYTES (1,000,000) caps every file read here.
+    comment, list, table, or the standard layout's byline (BYLINE: "Version" and one word, such as
+    "Version 1.4.0" or a link to version.py, alone or followed by " · " and the author).
+read_text(path), readme_title(text), readme_lead(text), and changelog_latest(text) are the
+  single-file readers behind these rules; read_text returns "" for a file it will not read.
+  MAX_READ_BYTES (1,000,000) caps every file read here.
 
 Edge cases
 ----------
@@ -48,7 +53,9 @@ Known limitations
 -----------------
 setup.py and setup.cfg are not read. A version written as anything other than a plain string
   constant (computed, imported, read from a file) is not found. The changelog's latest entry is
-  assumed to be its first level-2 heading, which is true for newest-first changelogs.
+  assumed to be its first level-2 heading, which is true for newest-first changelogs. A byline
+  that gives only the author, with no version, cannot be told from an opening sentence and is
+  taken as the lead.
 
 Examples
 --------
@@ -78,6 +85,7 @@ DOC_FOLDERS = ("docs", "doc")
 NAME_KEYS = ("APP_NAME", "__title__")
 VERSION_KEYS = ("APP_VERSION", "__version__", "VERSION")
 AUTHOR_KEYS = ("AUTHOR", "__author__")
+BYLINE = re.compile(r"Version \S+( · .+)?$")      # the line under the title in the standard layout
 
 
 @dataclass(frozen=True)
@@ -128,7 +136,7 @@ def _package_json(root: Path) -> dict:
 
 
 def readme_lead(text: str) -> str:
-    """The first ordinary paragraph after a README's title."""
+    """The first ordinary paragraph after a README's title, past a byline such as 'Version 1.4.0 · Jane Doe'."""
     body = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     in_fence = False
     lines = []
@@ -140,7 +148,8 @@ def readme_lead(text: str) -> str:
             continue
         lines.append("" if in_fence else line)
     for paragraph in paragraphs("\n".join(lines)):
-        if not paragraph.startswith(("#", ">", "!", "[!", "<", "-", "*", "|", "=")) and not re.match(r"\d+\. ", paragraph):
+        if (not paragraph.startswith(("#", ">", "!", "[!", "<", "-", "*", "|", "=")) and not re.match(r"\d+\. ", paragraph)
+                and not BYLINE.match(paragraph)):
             return paragraph
     return ""
 

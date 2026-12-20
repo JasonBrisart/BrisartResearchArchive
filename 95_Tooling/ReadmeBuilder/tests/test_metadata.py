@@ -5,15 +5,16 @@ Purpose
 -------
 Verify what project/metadata.py finds a project saying about itself: identity constants, with a
   root version.py first; pyproject.toml and package.json fields, including an author given as an
-  object; the existing README's title and lead paragraph, past comments, badges, and code; the
-  required Python version; the install file; the test command for pytest and unittest suites; the
-  changelog in the root or docs/ and its latest entry; and malformed files ignored.
+  object; the existing README's title and lead paragraph, past comments, badges, code, and the
+  standard layout's byline, with a version number or a link to version.py; the required Python
+  version; the install file; the test command for pytest and unittest suites; the changelog in
+  the root or docs/ and its latest entry; and malformed files ignored.
 
 Communication / relationships
 -----------------------------
-Imports tests/support.py (ProjectCase) and project/scan.py (scan_project, which calls
-  read_metadata) and project/metadata.py (readme_lead, changelog_latest). Run by pytest or
-  unittest discovery.
+Imports tests/support.py (ProjectCase), project/scan.py (scan_project, which calls
+  read_metadata), and project/metadata.py (readme_lead, changelog_latest). Run by unittest
+  discovery, or by pytest when it is installed.
 
 Settings / parameters
 ---------------------
@@ -29,7 +30,9 @@ setup.py and setup.cfg are not read, so they are not tested.
 
 Examples
 --------
-    python -m pytest tests/test_metadata.py -v
+From the folder containing run.py:
+
+    python -m unittest discover -s tests -p test_metadata.py -v
 """
 
 import sys
@@ -78,6 +81,8 @@ class MetadataTests(ProjectCase):
         self.assertEqual((meta.name, meta.sources["name"]), ("Notes Tool", "README.md"))
         self.assertEqual(meta.readme_lead, "Sorts notes into folders.")
         self.assertEqual(readme_lead("# T\n\n- a list\n\n1. step\n\n| a |\n"), "")
+        self.assertEqual(readme_lead("# T\n\nVersion 1.4.0 · Ada Byron\n\nVersion 3 of the parser.\n"), "Version 3 of the parser.")
+        self.assertEqual(readme_lead("# T\n\nVersion [`version.py`](version.py) · Ada Byron\n\nSorts notes.\n"), "Sorts notes.")
 
     def test_python_version_and_tests(self):
         self.write({"run.py": "import sys\nif sys.version_info < (3, 9):\n    pass\n",

@@ -11,7 +11,8 @@ Verify which files a scan describes and how the tree is drawn (project/files.py)
 
 Communication / relationships
 -----------------------------
-Imports tests/support.py and project/files.py. Run by pytest or unittest discovery.
+Imports tests/support.py and project/files.py. Run by unittest discovery, or by pytest when it
+  is installed.
 
 Settings / parameters
 ---------------------
@@ -29,7 +30,9 @@ The symbolic-link and unreadable-folder tests skip where links cannot be created
 
 Examples
 --------
-    python -m pytest tests/test_files.py -v
+From the folder containing run.py:
+
+    python -m unittest discover -s tests -p test_files.py -v
 """
 
 from pathlib import PurePosixPath

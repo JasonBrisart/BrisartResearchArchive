@@ -4,14 +4,15 @@ File: tests/test_cli.py
 Purpose
 -------
 Verify the command line end to end by running run.py as a separate process: it writes the three
-  files and prints their paths, --output-dir works, --folders writes a draft in every folder, a missing project or output folder prints
-  "Error: ..." and exits 1 without a traceback, --version prints the version, an unknown option
-  exits 2, no folder on a Python without tkinter explains itself
-  instead of crashing, and a command-line run never loads tkinter or a network module.
+  files and prints their paths, --output-dir works, --folders writes a draft in every folder, a
+  missing project or output folder prints "Error: ..." and exits 1 without a traceback, --version
+  prints the version, an unknown option exits 2, no folder on a Python without tkinter explains
+  itself instead of crashing, and a command-line run never loads tkinter or a network module.
 
 Communication / relationships
 -----------------------------
-Imports tests/support.py (APP_ROOT, ProjectCase). Starts run.py with the same Python.
+Imports tests/support.py (APP_ROOT, ProjectCase) and version.py (APP_VERSION). Starts run.py
+  with the same Python, so it exercises run.py, cli.py, and everything they call.
 
 Settings / parameters
 ---------------------
@@ -27,7 +28,9 @@ The window itself is not opened.
 
 Examples
 --------
-    python -m pytest tests/test_cli.py -v
+From the folder containing run.py:
+
+    python -m unittest discover -s tests -p test_cli.py -v
 """
 
 import subprocess
@@ -35,6 +38,8 @@ import sys
 import unittest
 
 from support import APP_ROOT, ProjectCase
+
+from version import APP_VERSION
 
 
 class CliTests(ProjectCase):
@@ -67,7 +72,7 @@ class CliTests(ProjectCase):
 
     def test_version_and_unknown_options(self):
         version = self.run_tool("--version")
-        self.assertEqual((version.returncode, version.stdout.strip()), (0, "ReadmeBuilder v2.1.0"))
+        self.assertEqual((version.returncode, version.stdout.strip()), (0, f"ReadmeBuilder v{APP_VERSION}"))
         self.assertEqual(self.run_tool("--colour").returncode, 2)
 
     def test_command_line_runs_load_no_window_or_network_code(self):

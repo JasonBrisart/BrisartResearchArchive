@@ -11,10 +11,9 @@ Write a README draft for each folder of a project, describing only that folder: 
 Communication / relationships
 -----------------------------
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
-  project/python_code.py
-  (is_test_path, first_sentence), project/metadata.py (readme_lead, read_text), and
-  documents/markdown.py. Imported by documents/build.py (folder_readmes) and documents/readme.py
-  (file_summary and folder_summary, for the Project Structure table).
+  project/python_code.py (is_test_path, first_sentence), project/metadata.py (readme_lead,
+  read_text), and documents/markdown.py. Imported by documents/build.py (folder_readmes) and
+  documents/readme.py (file_summary and folder_summary, for the Project Structure table).
 
 Settings / parameters
 ---------------------
@@ -23,11 +22,12 @@ folder_readmes(scan) returns {folder: text} for every folder that holds at least
   title (the folder's path), an overview, and the sections Contents, How It Connects, and (when
   any exist) Tests.
   - Overview: the lead paragraph of the folder's own README.md; else a To do.
-  - Contents: one row per subfolder (its folder_summary) and per file (file_summary: a Python
-    module's summary, a Markdown file's title).
-  - How It Connects (only when the folder holds Python or is imported): Uses lists the project's modules outside the folder that code in the folder
-    imports; Used by lists modules outside the folder that import code in it. Both come from
-    import statements, matched to the project's own .py files by dotted name.
+  - Contents: one row per subfolder (its folder_summary) and per file other than the folder's
+    own README.md (file_summary: a Python module's summary, a Markdown file's title).
+  - How It Connects (only when the folder holds Python or is imported): Uses lists the project's
+    modules outside the folder that code in the folder imports; Used by lists modules outside the
+    folder that import code in it. Both come from import statements, matched to the project's own
+    .py files by dotted name.
   - Tests: test files outside the folder that import code in it.
 folder_summary(scan, folder) is the first sentence of the folder's README.md lead, else the
   number of files and up to MAX_NAMED (4) of their names.
@@ -51,7 +51,8 @@ From the folder containing run.py:
     from pathlib import Path
     from documents.folders import folder_readmes
     from project.scan import scan_project, validate_root
-    for folder, text in folder_readmes(scan_project(validate_root(Path("/path/to/project")))).items():
+    scan = scan_project(validate_root(Path("/path/to/project")))
+    for folder, text in folder_readmes(scan).items():
         print(folder, len(text))
 """
 

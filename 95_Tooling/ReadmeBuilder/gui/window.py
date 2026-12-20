@@ -10,7 +10,9 @@ The desktop window: choose a project folder, choose whether every folder also ge
 Communication / relationships
 -----------------------------
 Imports version.py (title and attribution) and documents/build.py (create_readme_draft).
-  Imported only by cli.py, and only when no project folder is given.
+  Imported only by cli.py, and only when no project folder is given. run_gui() builds the window
+  and blocks until it closes; open_folder(folder) opens a folder in the system file manager
+  (Explorer on Windows, open on macOS, xdg-open elsewhere).
 
 Settings / parameters
 ---------------------

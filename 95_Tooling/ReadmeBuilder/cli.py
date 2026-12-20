@@ -9,25 +9,27 @@ Run ReadmeBuilder from the command line: read the arguments, write the README dr
 
 Communication / relationships
 -----------------------------
-Imports version.py (--version) and documents/build.py (create_readme_draft). gui/window.py is
-  imported only when the window opens, so a command-line run never loads tkinter. Imported by
-  run.py (main).
+Imports version.py (APP_NAME, APP_VERSION) and documents/build.py (create_readme_draft).
+  gui/window.py is imported only when the window opens, so a command-line run never loads
+  tkinter. Imported by run.py (main); tests/test_cli.py exercises it through run.py.
 
 Settings / parameters
 ---------------------
 root: the project folder (optional; without it the window opens). --output-dir DIR: write the
-  files there instead of into the project folder; the folder must exist, and folder drafts are
-  placed in the same layout below it. --folders: also write README_DRAFT.md in every folder,
-  describing only that folder. --version: print the name and version. main(argv=None) reads sys.argv when argv is None and returns the exit
-  code.
+  files there instead of into the project folder; the folder must already exist, and folder
+  drafts are placed in the same layout below it. --folders: also write README_DRAFT.md in every
+  folder, describing only that folder. --version: print the name and version, then exit.
+build_parser() returns the argparse parser; main(argv=None) reads sys.argv when argv is None and
+  returns the exit code.
 
 Edge cases
 ----------
-A missing project or output folder, a file given as a folder, or a file that cannot be written
-  prints "Error: ..." to stderr and returns 1. Nothing is written when the folders are wrong or the
-  scan fails; when a write fails, files already written in that run stay (see documents/build.py).
-  With no folder on a Python that has no tkinter, it says so and returns 1 instead of a
-  traceback. Unknown arguments return 2 (argparse).
+A missing project folder, a file given as the project folder, an output path that is not an
+  existing folder, or a file that cannot be written prints "Error: ..." to stderr and returns 1.
+  Nothing is written when the folders are wrong or the scan fails; when a write fails, files
+  already written in that run stay (see documents/build.py). With no folder on a Python that has
+  no tkinter, it says so and returns 1 instead of a traceback. Unknown arguments return 2
+  (argparse).
 
 Known limitations
 -----------------

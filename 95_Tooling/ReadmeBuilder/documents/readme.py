@@ -11,9 +11,11 @@ Write README_DRAFT.md for the whole project in the standard README layout: the s
 Communication / relationships
 -----------------------------
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
-  project/python_code.py (statements, is_test_path), documents/folders.py (file_summary, folder_summary), and
-  documents/markdown.py. Imported by documents/build.py (build_readme) and documents/check.py
-  (README_SECTIONS, to judge an existing README against the same layout).
+  project/python_code.py (statements, is_test_path), documents/folders.py (file_summary,
+  folder_summary), and documents/markdown.py. Imported by documents/build.py (build_readme),
+  documents/check.py (README_SECTIONS, to judge an existing README against the same layout),
+  documents/manifest.py (README_SECTIONS, DraftReadme), documents/analysis.py (DraftReadme), and
+  tests/test_documents.py.
 
 Settings / parameters
 ---------------------
@@ -33,9 +35,10 @@ Where each section's content comes from:
   - Installation: the install command for requirements.txt, pyproject.toml, or package.json;
     that nothing beyond Python is needed when the code imports only the standard library; else a
     To do, since an import name does not say which package provides it.
-  - Usage: the run command for the main entry point, whether it opens a window, the command-line
-    options declared with argparse (with their help text), the Examples sections of the entry
-    point and of the module that declares the options, and npm scripts.
+  - Usage: the run command for the main entry point (quoted when its path has a space), whether
+    it opens a window, the command-line options declared with argparse (with their help text),
+    one Examples section (the entry point's, else that of the first non-test module that declares
+    options), and npm scripts.
   - Configuration: environment variables the code reads and configuration files in the root.
   - Project Structure: a table of the root files and top-level folders with what each is, then
     the folder tree.

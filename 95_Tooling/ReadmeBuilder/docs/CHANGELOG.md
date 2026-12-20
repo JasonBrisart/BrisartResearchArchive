@@ -1,5 +1,50 @@
 # ReadmeBuilder Changelog
 
+## [2.1.1] - 2026-12-20 - Documentation pass, a README for every folder, one source for the version, and the byline no longer read as the overview
+
+ReadmeBuilder 2.1.1 is a documentation release with one correction. Every Python file's six-section header was checked against the code beneath it and corrected where it had drifted: import and imported-by lists now match the real imports, constants and functions the headers left out are named, a test-counting rule that described the wrong behaviour is restated, and history that belonged in this changelog is gone from the headers. Every test file's example now runs the suite with the standard library's unittest, which needs nothing installed. ReadmeBuilder now has its own README.md in the standard layout, and docs/, documents/, gui/, project/, and tests/ each have a README.md that describes only that folder.
+
+`version.py` is now the only place the version is written. Code and tests import `APP_VERSION`, and README.md links to `version.py` in its byline and under Version History instead of repeating the number. The identity block of `version.py` (`APP_NAME`, `APP_VERSION`, `AUTHOR`, `AFFILIATION`, `REPOSITORY_NAME`, `REPOSITORY_URL`) is the Brisart Research Archive baseline, documented in `docs/README_STANDARD.md`, and the repository constants now name the archive's repository, github.com/JasonBrisart/BrisartResearchArchive.
+
+Writing the root README in the standard layout exposed a defect: the line under the title that the standard layout prescribes, such as `Version 1.4.0 · Jane Doe`, was read as the README's opening paragraph. A README that followed ReadmeBuilder's own layout therefore had its byline taken as the project's overview in the next draft. The byline is now skipped.
+
+Output file names, command-line options, manifest keys, and the draft's layout are unchanged. Two manifest values change: `repository_name` is now `github.com/JasonBrisart/BrisartResearchArchive` instead of `BrisartDevTools`, and `repository_url` is now `https://github.com/JasonBrisart/BrisartResearchArchive`. A tool that compares those values with the old repository must be updated; nothing else needs to be migrated. Python 3.10 remains the minimum, and this release adds no dependency, no configuration file, and no network access.
+
+### Added
+
+- `README.md` in the project root, in the twelve-section standard layout: what ReadmeBuilder does, its requirements, every command-line option, the project structure, how to run the tests, and its known limitations.
+- `README.md` in `docs/`, `documents/`, `gui/`, `project/`, and `tests/`, each in the folder layout from `docs/README_STANDARD.md`: what the folder holds and why, one row per file, what it uses and what uses it, and the tests that exercise it.
+- `tests/test_documents.py`: the self-description test now also requires every README.md ReadmeBuilder ships to mention no path that does not exist, no version other than the current one, and no To do marker, so the folder READMEs cannot go stale unnoticed.
+- `docs/README_STANDARD.md`: a section on the identity file, listing the six constants every Brisart Research Archive `version.py` starts with, in order, and the values of `AFFILIATION`, `REPOSITORY_NAME`, and `REPOSITORY_URL`. The byline description now allows a link to the version file in place of the number.
+- `tests/test_metadata.py`: `test_readme_title_and_lead` checks that a standard byline is skipped, whether it gives a version number or links to `version.py`, and that an opening sentence beginning with the word Version is not. Still 45 tests; no test was added or removed.
+
+### Changed
+
+- Module headers. `project/files.py`, `project/scan.py`, `project/metadata.py`, `project/python_code.py`, `documents/readme.py`, `documents/folders.py`, `documents/build.py`, `documents/markdown.py`, `documents/check.py`, `documents/analysis.py`, `cli.py`, `gui/window.py`, and `version.py` list their real importers, including `documents/manifest.py` for the exclusion lists and the test files. The headers now name `is_excluded_file`, `read_text`, `readme_title`, `changelog_latest`, `cell`, `atomic_write`, `build_parser`, `run_gui`, and `open_folder`. `project/scan.py` lists the five modules in `documents/` that use `ProjectScan` instead of saying every module there does (`documents/markdown.py` does not), and says a missing description becomes a To do. `documents/readme.py` says Usage shows one Examples section, the entry point's or else that of the first module declaring options. `documents/folders.py` says a folder's own README.md is left out of its Contents. `project/metadata.py` points to `ProjectScan.description_and_source` in `project/scan.py` for the overview's sources. `project/files.py` gives the tree limit as 500 entries below the root line.
+- `run.py`: its Windows example shows single backslashes, as a reader would type them, and the header states that an old Python stops with a message before anything else is imported.
+- `documents/manifest.py`: Edge cases states the compatibility rule (keys are only added, a key keeps its meaning, a value not found is null) instead of listing which release added which key; this changelog keeps that history.
+- `tests/test_python_code.py`: its Purpose describes the strings-are-not-signals rule without the history of the defect behind it.
+- Test file examples use `python -m unittest discover -s tests -p <file> -v`, and each header says the file runs under unittest, or under pytest when it is installed. `tests/support.py` shows how a test uses `ProjectCase`.
+- `tests/test_cli.py` and `tests/test_documents.py` compare the reported version with `version.APP_VERSION` instead of a written-out version number, so a release changes the version in one place. `tests/test_documents.py` compares the manifest's `repository_name` and `repository_url` with `version.py` the same way. Sample version numbers in test data and in the `project/metadata.py` header no longer use ReadmeBuilder's own version.
+- `README.md`: the byline is ``Version [`version.py`](version.py) · Jason Brisart``, Version History names `APP_VERSION` in `version.py` and `python run.py --version`, and Author names the repository constants. The `version.py` row of Project Structure says it is the only place the identity is written.
+- `documents/manifest.py`: the header says `repository_name` and `repository_url` come from `version.py` and name the archive's repository.
+- Header lines are wrapped to 100 characters.
+- `version.py`: `APP_VERSION` is `2.1.1`. `REPOSITORY_NAME` is `github.com/JasonBrisart/BrisartResearchArchive` (was `BrisartDevTools`) and `REPOSITORY_URL` is `https://github.com/JasonBrisart/BrisartResearchArchive` (was `https://github.com/JasonBrisart/BrisartDevTools`). The header describes the archive-wide identity block, names every importer, and explains why each value must stay a plain string literal.
+
+### Fixed
+
+- `project/metadata.py`: `readme_lead()` skipped headings, quotes, badges, lists, and tables, but not the byline the standard layout puts under the title, so an existing README in that layout gave its byline as the overview. A new `BYLINE` pattern (`Version` and one word, alone or followed by ` · ` and more) is skipped. `documents/check.py` uses the same function, so a root README whose only text before the first section is a byline is now reported as missing its Overview. A byline that gives only the author, with no version, still cannot be told from an opening sentence; this is recorded under the module's Known limitations.
+- `tests/support.py`: the example in its header wrote `\n` inside an ordinary docstring, so the example showed a line break in the middle of a string literal. It now shows `\n` as written.
+- `project/python_code.py`: the header said tests are functions named `test_*` at the top level or in a class. The code counts every function whose name starts with `test`, at any depth and async included, and only in test files (`is_test_path`). The header now says so; the behaviour is unchanged.
+
+### Removed
+
+- `README_DRAFT.md`, `README_ANALYSIS.md`, and `README_BUILDER_MANIFEST.json` from the project root. They were output of an earlier run of ReadmeBuilder on itself, described version 2.1.0, and are written again by `python run.py . --output-dir <folder>`.
+
+### Verification
+
+Run on Linux with Python 3.12: `python -m unittest discover -s tests` ran 45 tests, OK, and `python -m pytest` passed the same 45. Every Examples section in a non-test header that is Python code was run against a copy of this folder and completed. A run of ReadmeBuilder on itself with `--folders` reported no problems in any of the six README.md files, took the overview from README.md past the linked byline, reported the repository constants above in its manifest, and left only Features and License marked To do in its draft. No `.py` or README.md file other than `version.py` contains `2.1.1`. Not run: Windows, macOS, Python 3.10 and 3.11, and the desktop window, which has no automated test and was not opened.
+
 ## [2.1.0] - 2026-12-20 - Standard README layout, folder drafts, and README checks
 
 ReadmeBuilder 2.1.0 turns the draft into a standard README. Every project draft now has the same twelve sections in the same order: Overview, Features, Requirements, Installation, Usage, Configuration, Project Structure, Testing, Known Limitations, Version History, Author, and License. Each section is filled from what the project's files already say: the name, version, and author constants; the module headers' Purpose, Examples, and Known limitations sections; the argparse options and their help text; the environment variables read; the required Python version; the test suite; and the changelog. A section the scan cannot fill is marked `> **To do:**` with a note on what belongs there. A fact that is genuinely absent, such as having no tests, is stated instead of marked.

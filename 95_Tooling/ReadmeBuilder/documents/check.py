@@ -10,10 +10,11 @@ Check every README.md already in the project against the project as it is now, s
 
 Communication / relationships
 -----------------------------
-Imports project/scan.py (ProjectScan), project/metadata.py (read_text, readme_lead), documents/readme.py
-  (README_SECTIONS), and documents/markdown.py (TODO_MARKER). Imported by documents/build.py
-  (check_readmes); the results appear in README_ANALYSIS.md (documents/analysis.py) and the
-  manifest (documents/manifest.py).
+Imports project/scan.py (ProjectScan), project/metadata.py (read_text, readme_lead),
+  documents/readme.py (README_SECTIONS), and documents/markdown.py (TODO_MARKER). Imported by
+  documents/build.py (check_readmes); the results appear in README_ANALYSIS.md
+  (documents/analysis.py) and the manifest (documents/manifest.py). tests/test_documents.py
+  exercises it through create_readme_draft, including against ReadmeBuilder's own README.md files.
 
 Settings / parameters
 ---------------------

@@ -13,8 +13,8 @@ Communication / relationships
 -----------------------------
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
   project/python_code.py (ENTRY_FILENAMES), documents/readme.py (DraftReadme),
-  documents/check.py (ReadmeCheck), and documents/markdown.py. Imported by documents/build.py
-  (build_analysis).
+  documents/check.py (ReadmeCheck), and documents/markdown.py (code, table). Imported by
+  documents/build.py (build_analysis); tests/test_documents.py reads what it writes.
 
 Settings / parameters
 ---------------------

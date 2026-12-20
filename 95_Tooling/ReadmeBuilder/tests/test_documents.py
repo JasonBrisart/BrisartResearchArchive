@@ -10,12 +10,15 @@ Verify the files a run writes (documents/) from the scan (project/scan.py): read
   tests, layout recreated under --output-dir, the project untouched); the check of existing
   READMEs (missing sections, stale paths, other versions, leftover To do markers, code blocks and
   outside paths ignored); the analysis and manifest; repeat runs; failure handling; and
-  ReadmeBuilder describing itself.
+  ReadmeBuilder describing itself, including that its own README.md files mention no missing
+  path and no version other than its current one.
 
 Communication / relationships
 -----------------------------
-Imports tests/support.py (APP_ROOT, ProjectCase), project/scan.py, documents/build.py, and
-  documents/readme.py (README_SECTIONS). Run by pytest or unittest discovery.
+Imports tests/support.py (APP_ROOT, ProjectCase), project/scan.py (readable_name,
+  scan_project), documents/build.py, documents/readme.py (README_SECTIONS), and version.py
+  (APP_VERSION, REPOSITORY_NAME, REPOSITORY_URL). Run by unittest discovery, or by pytest when it
+  is installed.
 
 Settings / parameters
 ---------------------
@@ -32,7 +35,9 @@ The window (gui/window.py) is not exercised; it calls the same create_readme_dra
 
 Examples
 --------
-    python -m pytest tests/test_documents.py -v
+From the folder containing run.py:
+
+    python -m unittest discover -s tests -p test_documents.py -v
 """
 
 from unittest import mock
@@ -46,6 +51,7 @@ from documents import build
 from documents.build import create_readme_draft
 from documents.readme import README_SECTIONS
 from project.scan import readable_name, scan_project
+from version import APP_VERSION, REPOSITORY_NAME, REPOSITORY_URL
 
 APP = '''"""
 Purpose
@@ -85,7 +91,7 @@ class DocumentTests(ProjectCase):
             text = self.draft()
             headings = [line[3:] for line in text.splitlines() if line.startswith("## ")]
             self.assertEqual(headings, [title for title, _others in README_SECTIONS])
-            self.assertTrue(text.startswith("<!-- Draft written by ReadmeBuilder v2.1.0 on "))
+            self.assertTrue(text.startswith(f"<!-- Draft written by ReadmeBuilder v{APP_VERSION} on "))
 
     def test_readme_draft_content(self):
         self.sample()
@@ -128,9 +134,9 @@ class DocumentTests(ProjectCase):
 
     def test_existing_readme_supplies_the_overview_and_is_checked(self):
         self.sample()
-        self.write({"version.py": "APP_VERSION = '2.0.0'\n", "docs/guide.md": "# Guide\n", "README.md": (
+        self.write({"version.py": "APP_VERSION = '3.0.0'\n", "docs/guide.md": "# Guide\n", "README.md": (
             "# Booklet\n\nMakes booklets.\n\n## Usage\n\nRun `run.py`, `gone.py`, `docs/guide.md`, `docs/missing.md`, "
-            "[link](old/file.py), `../outside.py`, `os.path`, `--flag`, and `<file>.py`. Since v1.9.0 and version 2.0.0.\n\n"
+            "[link](old/file.py), `../outside.py`, `os.path`, `--flag`, and `<file>.py`. Since v1.9.0 and version 3.0.0.\n\n"
             "```bash\npython created_later.py\n```\n\n> **To do:** finish.\n")})
         text = self.draft()
         self.assertIn("# Booklet\n", text)
@@ -138,7 +144,7 @@ class DocumentTests(ProjectCase):
         analysis = (self.root / "README_ANALYSIS.md").read_text(encoding="utf-8")
         self.assertIn("Mentions paths that do not exist: `gone.py`, `docs/missing.md`, `old/file.py`", analysis)
         self.assertNotIn("created_later", analysis)
-        self.assertIn("Mentions versions other than the current `2.0.0`: `1.9.0`", analysis)
+        self.assertIn("Mentions versions other than the current `3.0.0`: `1.9.0`", analysis)
         self.assertIn("To do markers left: 1", analysis)
         manifest = json.loads((self.root / "README_BUILDER_MANIFEST.json").read_text(encoding="utf-8"))
         check = manifest["readme_check"][0]
@@ -195,10 +201,10 @@ class DocumentTests(ProjectCase):
         self.assertIn("Sections still marked To do: Features, Installation, Known Limitations, Author.", analysis)
         self.assertIn("The project has no README.md yet.", analysis)
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        self.assertEqual((manifest["version"], manifest["entry_point"], manifest["files_scanned"]), ("2.1.0", "run.py", 6))
+        self.assertEqual((manifest["version"], manifest["entry_point"], manifest["files_scanned"]), (APP_VERSION, "run.py", 6))
         self.assertEqual(manifest["python_analysis"]["possible_external_imports"], ["requests"])
         self.assertEqual(manifest["traits"]["license_file"], "LICENSE")
-        self.assertEqual(manifest["repository_url"], "https://github.com/JasonBrisart/BrisartDevTools")
+        self.assertEqual((manifest["repository_name"], manifest["repository_url"]), (REPOSITORY_NAME, REPOSITORY_URL))
         self.assertEqual(manifest["description"], "Turn a folder of notes into one printable booklet, in order.")
         self.assertEqual(manifest["readme_draft"]["sections"][0], "Overview")
         self.assertEqual((manifest["readme_check"], manifest["folder_drafts"]), ([], []))
@@ -244,7 +250,7 @@ class DocumentTests(ProjectCase):
         paths = create_readme_draft(APP_ROOT, out, folders=True)
         manifest = json.loads(paths[2].read_text(encoding="utf-8"))
         self.assertEqual((manifest["entry_point"], manifest["metadata"]["name"], manifest["metadata"]["version"]),
-                         ("run.py", "ReadmeBuilder", "2.1.0"))
+                         ("run.py", "ReadmeBuilder", APP_VERSION))
         self.assertTrue(manifest["traits"]["has_window"] and manifest["traits"]["has_command_line"])
         self.assertEqual(manifest["python_analysis"]["possible_external_imports"], [])
         self.assertEqual(manifest["readme_draft"]["todo"], ["Features", "License"])
@@ -252,6 +258,10 @@ class DocumentTests(ProjectCase):
         self.assertIn("```bash\npython run.py\n```", text)
         self.assertIn("| `--folders` |", text)
         self.assertIn("- Python 3.10 or newer", text)
+        checked = {check["path"]: check for check in manifest["readme_check"]}
+        self.assertIn("README.md", checked)
+        for path, check in checked.items():
+            self.assertEqual((check["missing_references"], check["other_versions"], check["todo_markers"]), ([], [], 0), path)
 
 
 class ScanTests(ProjectCase):

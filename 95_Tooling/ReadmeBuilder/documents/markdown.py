@@ -10,18 +10,19 @@ Write text taken from a scanned project into Markdown safely and consistently: c
 
 Communication / relationships
 -----------------------------
-Imports nothing from the application. Imported by documents/readme.py, documents/folders.py,
-  documents/analysis.py, and documents/check.py (TODO_MARKER).
+Imports nothing from the application. Imported by documents/readme.py (code, fenced,
+  section_blocks, table, todo), documents/folders.py (code, table, todo), documents/analysis.py
+  (code, table), and documents/check.py (TODO_MARKER).
 
 Settings / parameters
 ---------------------
-code(text) wraps text in one more backtick than its longest run of backticks, padded with a
-  space when it starts or ends with one. fenced(text, language) uses a fence of at least three
-  backticks and one more than the longest run inside. table(header, rows) writes a pipe table;
-  cells have pipes escaped and line breaks turned into spaces. TODO_MARKER is "> **To do:**";
-  todo(text) writes one. section_blocks(text) keeps unindented lines as paragraphs and turns
-  every run of lines indented by four or more spaces into a fenced block, labelled bash when every
-  line starts with a command (python, py, pip, npm, node, cd, or ./), else python.
+code(text) wraps text in one more backtick than its longest run of backticks, padded with a space
+  when it starts or ends with one. cell(text) is one table cell. fenced(text, language) uses a
+  fence of at least three backticks and one more than the longest run inside. table(header, rows)
+  writes a pipe table; cells have pipes escaped and line breaks turned into spaces. TODO_MARKER is
+  "> **To do:**"; todo(text) writes one. section_blocks(text) keeps unindented lines as paragraphs
+  and turns every run of lines indented by four or more spaces into a fenced block, labelled bash
+  when every line starts with a command (python, py, pip, npm, node, cd, or ./), else python.
 
 Edge cases
 ----------

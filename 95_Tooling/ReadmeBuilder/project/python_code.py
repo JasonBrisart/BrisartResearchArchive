@@ -16,7 +16,7 @@ Communication / relationships
 Imports nothing from the application. Imported by project/scan.py (analyze_python,
   PythonSummary, ModuleInfo), project/metadata.py (PythonSummary, is_test_path, paragraphs),
   documents/readme.py (is_test_path, statements), documents/folders.py (first_sentence,
-  is_test_path), and documents/analysis.py (ENTRY_FILENAMES).
+  is_test_path), documents/analysis.py (ENTRY_FILENAMES), and tests/test_python_code.py.
 
 Settings / parameters
 ---------------------
@@ -30,17 +30,21 @@ MAX_SOURCE_BYTES (2,000,000) is the largest file parsed; MAX_MODULES (400) the m
 A header section is a line of text over a line of at least three dashes, as in the six-section
   headers (Purpose; Communication / relationships; Settings / parameters; Edge cases; Known
   limitations; Examples). ModuleInfo.sections keeps every such section with its line breaks and
-  indentation as written, so an Examples section can be shown as code (lines indented four or
-  more spaces) and a list of limitations as separate statements (lines starting at the margin). A module's purpose is its
-  Purpose section; when that is shorter than MIN_PURPOSE_WORDS (5) words, such as a bare project
-  name, it is the first paragraph of at least five words outside the other standard sections, and
-  a docstring without sections uses its first paragraph. The summary is the first sentence.
+  indentation as written, so an Examples section can be shown as code (lines indented four or more
+  spaces) and a list of limitations as separate statements (lines starting at the margin). A
+  module's purpose is its Purpose section; when that is shorter than MIN_PURPOSE_WORDS (5) words,
+  such as a bare project name, it is the first paragraph of at least five words outside the other
+  standard sections, and a docstring without sections uses its first paragraph. The summary is the
+  first sentence.
 
 Command-line options are the literal arguments of every <parser>.add_argument(...) call, with
   the help= text when it is a plain string. Environment variables are the literal names in
   os.environ[...], os.environ.get(...), and os.getenv(...). The required Python version comes from
-  a comparison of sys.version_info with a literal tuple, such as sys.version_info < (3, 10).
-  Tests are functions named test_* at the top level or inside a class.
+  a comparison of sys.version_info with a literal tuple, such as sys.version_info < (3, 10); the
+  highest tuple in a module wins, and across the project the highest among non-test modules.
+  is_test_path(path) is true for a file under a tests or test folder, or named test_*.py or
+  *_test.py. In such a file, every function whose name starts with "test", at any depth and async
+  included, counts as a test; other files report no tests.
 
 Edge cases
 ----------

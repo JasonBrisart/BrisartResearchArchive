@@ -15,7 +15,7 @@ Communication / relationships
 -----------------------------
 Imports cli.py (main) only, so starting the program loads nothing else until it is needed. The
   work is done by project/ (scanning and reading the project) and documents/ (writing the
-  drafts); gui/ holds the window.
+  drafts); gui/ holds the window. tests/test_cli.py starts this file as a separate process.
 
 Settings / parameters
 ---------------------
@@ -25,7 +25,8 @@ Every argument is passed to cli.main; python run.py --help lists them. The proje
 
 Edge cases
 ----------
-The exit code is cli.main's: 0 after writing the files or closing the window, 1 when a folder is
+On Python older than 3.10 it stops with a one-line message before importing anything else. The
+  exit code is cli.main's: 0 after writing the files or closing the window, 1 when a folder is
   missing or a file cannot be written, 2 for an unknown argument.
 
 Known limitations

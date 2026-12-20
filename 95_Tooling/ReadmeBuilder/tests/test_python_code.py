@@ -4,8 +4,8 @@ File: tests/test_python_code.py
 Purpose
 -------
 Verify the Python analysis (project/python_code.py): signals come from the syntax tree, so the
-  words "sys.argv", "tkinter", and "__main__" in strings do not count (the version 1.0.0 defect
-  that made analysis.py the reported entry point); a main block is found with either operand
+  words "sys.argv", "tkinter", and "__main__" in strings do not count, so a module that only
+  mentions them is never reported as the entry point; a main block is found with either operand
   order; only top-level classes and functions, async included, are listed; relative imports are
   internal; imports are sorted into standard library, internal, and possibly third-party; entry
   points leave out tests and rank by main block, name, and depth; purposes come from six-section
@@ -17,7 +17,8 @@ Verify the Python analysis (project/python_code.py): signals come from the synta
 
 Communication / relationships
 -----------------------------
-Imports tests/support.py and project/python_code.py. Run by pytest or unittest discovery.
+Imports tests/support.py and project/python_code.py. Run by unittest discovery, or by pytest
+  when it is installed.
 
 Settings / parameters
 ---------------------
@@ -34,7 +35,9 @@ The standard-library check uses this Python's sys.stdlib_module_names, so the ex
 
 Examples
 --------
-    python -m pytest tests/test_python_code.py -v
+From the folder containing run.py:
+
+    python -m unittest discover -s tests -p test_python_code.py -v
 """
 
 from pathlib import PurePosixPath

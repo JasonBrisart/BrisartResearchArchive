@@ -33,13 +33,14 @@ Top-level keys: created, app_name, version, author, affiliation, repository_name
     classes, functions, has_main_block, uses_argparse, uses_sys_argv, uses_tkinter, test_count,
     error).
   Lists are sorted where order carries no meaning. Paths use forward slashes. repository_name
-  and repository_url identify where ReadmeBuilder itself is kept, not the scanned project.
+  and repository_url come from version.py and identify the Brisart Research Archive repository
+  that holds ReadmeBuilder, not the scanned project.
 
 Edge cases
 ----------
-Every key from version 2.0.0 is still written with the same meaning; 2.1.0 only adds keys
-  (description_source, metadata, readme_draft, readme_check, folder_drafts, and in
-  python_analysis options, env_vars, and each module's test_count).
+Keys are only ever added, never renamed or removed, and a key keeps its meaning. A value that
+  was not found is null (or an empty list), never left out, so every manifest has the same keys.
+  The changelog (docs/CHANGELOG.md) records which release added each key.
 
 Known limitations
 -----------------

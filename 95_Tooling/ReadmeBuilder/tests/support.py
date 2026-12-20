@@ -3,12 +3,14 @@ File: tests/support.py
 
 Purpose
 -------
-Setup the test files share: put the application folder on sys.path so tests import project/,
-  documents/, cli.py, and version.py the way run.py does, and build small throwaway projects.
+Hold the setup the test files share: put the application folder on sys.path so tests import
+  project/, documents/, cli.py, and version.py the way run.py does, and build small throwaway
+  projects.
 
 Communication / relationships
 -----------------------------
-Imports nothing from the application. Imported by every tests/test_*.py file.
+Imports nothing from the application. Imported by every tests/test_*.py file, which finds it
+  because test discovery puts the tests folder on sys.path.
 
 Settings / parameters
 ---------------------
@@ -28,7 +30,16 @@ Examples
 --------
 From the folder containing run.py:
 
-    python -m pytest -v
+    python -m unittest discover -s tests
+
+Inside a test file:
+
+    from support import ProjectCase
+
+    class ExampleTests(ProjectCase):
+        def test_reads_a_file(self):
+            self.write({"run.py": "print('hi')\\n"})
+            self.assertTrue((self.root / "run.py").is_file())
 """
 
 from pathlib import Path

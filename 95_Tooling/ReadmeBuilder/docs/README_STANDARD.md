@@ -4,7 +4,7 @@ ReadmeBuilder writes every README draft in this layout, and checks existing READ
 
 ## Project README
 
-Below the title, a single line gives the version and author when they are known, for example `Version 2.1.0 · Jason Brisart`. The twelve sections follow, in this order.
+Below the title, a single line gives the version and author when they are known, for example `Version 1.4.0 · Jane Doe`. A project that writes its version in one file can link to that file instead of repeating the number, as in ``Version [`version.py`](version.py) · Jane Doe``; ReadmeBuilder recognises both forms as the byline. The twelve sections follow, in this order.
 
 | Section | What belongs in it | Where ReadmeBuilder gets it |
 |---|---|---|
@@ -28,6 +28,21 @@ A folder README begins with the folder's path as its title, such as `# documents
 - **Contents** has one row per subfolder and per file, each saying what it is.
 - **How It Connects** lists the project modules outside the folder that its code uses, and the modules outside it that use it.
 - **Tests** lists the test files that import its code. This section appears only when such tests exist.
+
+## The identity file
+
+Every Brisart Research Archive project keeps its identity in a root `version.py`, the one place its version is written. Code imports these constants, and documents link to the file instead of repeating the values. The identity block is the same in every project, in this order:
+
+| Constant | What it holds |
+|---|---|
+| `APP_NAME` | The program's name as shown to its user. |
+| `APP_VERSION` | The release, as MAJOR.MINOR.PATCH. |
+| `AUTHOR` | The author or maintainer. |
+| `AFFILIATION` | `Brisart Research Archive`. |
+| `REPOSITORY_NAME` | `github.com/JasonBrisart/BrisartResearchArchive`. |
+| `REPOSITORY_URL` | `https://github.com/JasonBrisart/BrisartResearchArchive`. |
+
+Constants that belong to one project, such as ReadmeBuilder's output file names, follow the identity block. Every value is a plain string, so it can be read without running the code. ReadmeBuilder reads `APP_NAME`, `APP_VERSION`, and `AUTHOR` from a root `version.py` before any other source.
 
 ## To do markers
 

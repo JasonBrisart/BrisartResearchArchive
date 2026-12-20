@@ -10,30 +10,32 @@ Decide which files of a project ReadmeBuilder looks at, and draw the project's f
 Communication / relationships
 -----------------------------
 Imports version.py (OUTPUT_FILENAMES, so the tool's own drafts are never scanned). Imported by
-  project/scan.py (list_project, ProjectFiles), documents/build.py (TEMPORARY_PREFIX), and
-  documents/analysis.py, documents/readme.py, and documents/folders.py (visible, for names written
-  into Markdown).
+  project/scan.py (list_project, ProjectFiles), documents/build.py (TEMPORARY_PREFIX),
+  documents/manifest.py (EXCLUDED_DIRS, EXCLUDED_FILES, EXCLUDED_SUFFIXES, recorded in the
+  manifest), documents/analysis.py, documents/readme.py, and documents/folders.py (visible, for
+  names written into Markdown), and tests/test_files.py.
 
 Settings / parameters
 ---------------------
 EXCLUDED_DIRS: version-control, virtual-environment, cache, editor, build-output, and
-  dependency folders, plus PROJECT_CONTEXT_EXPORTS (Project Context Helper's exports). They are
-  matched by exact name at any depth. EXCLUDED_FILES: ReadmeBuilder's outputs (matched at any depth, so
-  folder drafts are never scanned either) and files that hold
-  secrets by convention (.env variants, credential stores, SSH private keys). EXCLUDED_SUFFIXES:
-  key and certificate files and compiled Python. TEMPORARY_PREFIX (.readmebuilder-) marks the
-  temporary files documents/build.py writes before moving them into place; one left by a crash is
-  never described. MAX_TREE_ENTRIES (500) caps the drawn tree; the
-  file list itself is never capped. Entries are sorted folders first, then case-insensitively.
+  dependency folders, plus updates and PROJECT_CONTEXT_EXPORTS (Project Context Helper's
+  exports). They are matched by exact name at any depth. EXCLUDED_FILES: ReadmeBuilder's outputs
+  (matched at any depth, so folder drafts are never scanned either) and files that hold secrets
+  by convention (.env variants, credential stores, SSH private keys). EXCLUDED_SUFFIXES: key and
+  certificate files and compiled Python. TEMPORARY_PREFIX (.readmebuilder-) marks the temporary
+  files documents/build.py writes before moving them into place; one left by a crash is never
+  described. is_excluded_file(name) applies the file rules. MAX_TREE_ENTRIES (500) caps the
+  entries drawn below the tree's root line; the file list itself is never capped. Entries are
+  sorted folders first, then case-insensitively.
 
 Edge cases
 ----------
 The walk keeps its own stack instead of recursing, so folder depth is limited by the file
   system, not by Python's recursion limit. A folder that cannot be read is drawn with
-  "(unreadable)" and the walk goes on. A symbolic link (to a file or a folder) is counted in
-  skipped_links and neither listed nor followed, so a link cannot pull files from outside the
-  project. visible() writes control and bidirectional characters in a name as \\uXXXX, so a crafted
-  file name cannot break a Markdown line or disguise its extension.
+  "(unreadable)", counted in unreadable_folders, and the walk goes on. A symbolic link (to a file
+  or a folder) is counted in skipped_links and neither listed nor followed, so a link cannot pull
+  files from outside the project. visible() writes control and bidirectional characters in a name
+  as \\uXXXX, so a crafted file name cannot break a Markdown line or disguise its extension.
 
 Known limitations
 -----------------

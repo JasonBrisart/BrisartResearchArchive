@@ -3,48 +3,64 @@ File: version.py
 
 Purpose
 -------
-Hold ReadmeBuilder's identity (name, version, author, and affiliation within Brisart Research
-  Archive) and the names of the files it writes, in one leaf module, because the scanner must recognize
-  those files so a second run never describes the first run's output.
+Be the one place where ReadmeBuilder's identity and version are written: its name, version,
+  author, affiliation, and the repository that holds it, followed by the names of the files it
+  writes. Every other module, test, and document reads or links to these constants instead of
+  repeating them, so a release changes the version here and nowhere else.
 
 Communication / relationships
 -----------------------------
-Imports nothing. Imported by cli.py (--version), project/files.py (OUTPUT_FILENAMES, so they are
-  never scanned), documents/build.py (the output names), documents/readme.py,
-  documents/folders.py, documents/analysis.py, and documents/manifest.py (attribution), and gui/window.py (title and
-  attribution).
+Imports nothing. Imported by cli.py (--version and the help description), project/files.py
+  (OUTPUT_FILENAMES, so they are never scanned), documents/build.py (the three output names),
+  documents/readme.py and documents/folders.py (the name and version in each draft's first-line
+  comment), documents/analysis.py (attribution), documents/manifest.py (identity, repository,
+  and output names), gui/window.py (title and attribution), tests/test_cli.py (APP_VERSION,
+  compared with --version), and tests/test_documents.py (APP_VERSION, REPOSITORY_NAME, and
+  REPOSITORY_URL, compared with the manifest). README.md links here for the version.
 
 Settings / parameters
 ---------------------
-APP_VERSION is 2.1.0. REPOSITORY_NAME and REPOSITORY_URL record where ReadmeBuilder itself is kept;
-  they appear only in the manifest and never in a draft. README_FILENAME (README_DRAFT.md), ANALYSIS_FILENAME (README_ANALYSIS.md),
-  and MANIFEST_FILENAME (README_BUILDER_MANIFEST.json) are the outputs; OUTPUT_FILENAMES is the
-  three together.
+The identity block follows the Brisart Research Archive baseline for version.py, the same six
+  constants in the same order in every project of the archive:
+  - APP_NAME: the program's name as shown to its user.
+  - APP_VERSION: the release, as MAJOR.MINOR.PATCH; the only place the version is written.
+  - AUTHOR: the author or maintainer.
+  - AFFILIATION: Brisart Research Archive.
+  - REPOSITORY_NAME: github.com/JasonBrisart/BrisartResearchArchive, the repository that holds
+    every project of the archive.
+  - REPOSITORY_URL: the same repository as an https address.
+Project-specific constants follow the identity block. Here they are the outputs:
+  README_FILENAME (README_DRAFT.md), ANALYSIS_FILENAME (README_ANALYSIS.md), and
+  MANIFEST_FILENAME (README_BUILDER_MANIFEST.json); OUTPUT_FILENAMES is the three together.
 
 Edge cases
 ----------
-The output names are fixed so a project's existing README.md is never overwritten: every draft,
-  for the project or for a folder, is README_DRAFT.md beside it.
+Every value is a plain string literal, because ReadmeBuilder, scanning a project, reads identity
+  constants from the syntax tree without running the code; a computed or imported value would not
+  be found. The output names are fixed so a project's existing README.md is never overwritten:
+  every draft, for the project or for a folder, is README_DRAFT.md beside it.
 
 Known limitations
 -----------------
 Renaming an output here also changes which files later scans skip; drafts written under an old
-  name would then be scanned like project files.
+  name would then be scanned like project files. The release history in docs/CHANGELOG.md names
+  each version in its headings by necessity; those headings record past releases and are not a
+  second source of the current version.
 
 Examples
 --------
 From the folder containing run.py:
 
-    from version import APP_NAME, APP_VERSION
-    print(f"{APP_NAME} v{APP_VERSION}")
+    from version import APP_NAME, APP_VERSION, REPOSITORY_URL
+    print(f"{APP_NAME} v{APP_VERSION} ({REPOSITORY_URL})")
 """
 
 APP_NAME = "ReadmeBuilder"
-APP_VERSION = "2.1.0"
+APP_VERSION = "2.1.1"
 AUTHOR = "Jason Brisart"
 AFFILIATION = "Brisart Research Archive"
-REPOSITORY_NAME = "BrisartDevTools"
-REPOSITORY_URL = "https://github.com/JasonBrisart/BrisartDevTools"
+REPOSITORY_NAME = "github.com/JasonBrisart/BrisartResearchArchive"
+REPOSITORY_URL = "https://github.com/JasonBrisart/BrisartResearchArchive"
 
 README_FILENAME = "README_DRAFT.md"
 ANALYSIS_FILENAME = "README_ANALYSIS.md"

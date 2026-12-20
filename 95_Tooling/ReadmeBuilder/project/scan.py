@@ -13,22 +13,25 @@ Communication / relationships
 -----------------------------
 Imports project/files.py (list_project), project/python_code.py (analyze_python), and
   project/metadata.py (read_metadata). Imported by documents/build.py (scan_project,
-  validate_root) and by every module in documents/ (ProjectScan).
+  validate_root); by documents/readme.py, documents/folders.py, documents/check.py,
+  documents/analysis.py, and documents/manifest.py (ProjectScan); and by tests/test_documents.py
+  and tests/test_metadata.py.
 
 Settings / parameters
 ---------------------
 validate_root resolves the folder and refuses one that is missing or is a file. The project's name
   is its own APP_NAME or __title__ constant, pyproject.toml or package.json name, the title
-  of its existing README.md, else readable_name(folder): separators (_ - .) become spaces, a word that already has capitals keeps
-  them (ReadmeBuilder stays ReadmeBuilder), known short words take their usual form (API, CLI, GUI,
-  JSON, CSV, AI, UI, URL, PDF, ID), and other words are capitalized. LICENSE_NAMES and
-  VERSION_NAMES are the root files looked for, case-insensitively. EXAMPLES_PER_COMPONENT (5) caps
-  the example files listed per top-level folder.
+  of its existing README.md, else readable_name(folder): separators (_ - .) become spaces, a word
+  that already has capitals keeps them (ReadmeBuilder stays ReadmeBuilder), known short words take
+  their usual form (API, CLI, GUI, JSON, CSV, AI, UI, URL, PDF, ID), and other words are
+  capitalized. LICENSE_NAMES and VERSION_NAMES are the root files looked for, case-insensitively.
+  Components group the files by top-level folder (root files as "(root files)"), largest first;
+  EXAMPLES_PER_COMPONENT (5) caps the example files listed for each.
 
 The description, first found wins, with its source in description_source: the lead paragraph of
   the existing README.md ("README.md"), the pyproject.toml or package.json description, the
   Purpose of the main entry point, the Purpose of the first module that has one; else empty, and
-  the README writes a placeholder.
+  the README writes a To do.
 
 Edge cases
 ----------

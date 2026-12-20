@@ -13,7 +13,7 @@ Communication / relationships
 Imports version.py (output names), project/files.py (TEMPORARY_PREFIX), project/scan.py
   (validate_root, scan_project), and documents/readme.py, documents/folders.py,
   documents/check.py, documents/analysis.py, and documents/manifest.py. Imported by cli.py and
-  gui/window.py (create_readme_draft).
+  gui/window.py (create_readme_draft), and by tests/test_documents.py.
 
 Settings / parameters
 ---------------------
@@ -22,16 +22,16 @@ create_readme_draft(root, output_dir=None, folders=False) writes into output_dir
   README_ANALYSIS.md, and README_BUILDER_MANIFEST.json first, then the folder drafts in folder
   order. With folders=True each folder's draft is README_DRAFT.md inside that folder; with an
   output folder as well, the project's folder layout is recreated under it, so the project itself
-  is not touched. Files are UTF-8 with \\n line endings. Each is written to a hidden
-  .readmebuilder-*.tmp file in its own folder and moved into place with os.replace, so a reader
-  never sees half a file; a failed write removes its temporary file.
+  is not touched. atomic_write(path, text) writes one file: UTF-8 with \\n line endings, first to
+  a hidden .readmebuilder-*.tmp file in the same folder, then moved into place with os.replace, so
+  a reader never sees half a file; a failed write removes its temporary file and re-raises.
 
 Edge cases
 ----------
 A missing project folder raises FileNotFoundError, a file given as the folder NotADirectoryError,
-  and an output folder that does not exist FileNotFoundError, all before anything is scanned or
-  written. Everything is built before the first file is written, so a scan that fails writes
-  nothing. A project's own README.md files are never touched. README_DRAFT.md and the other
+  and an output path that is not an existing folder FileNotFoundError, all before anything is
+  scanned or written. Everything is built before the first file is written, so a scan that fails
+  writes nothing. A project's own README.md files are never touched. README_DRAFT.md and the other
   outputs are excluded from scans at every depth (project/files.py), so running twice describes
   the same files.
 
