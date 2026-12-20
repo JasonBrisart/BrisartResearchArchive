@@ -1,5 +1,16 @@
 # ReadmeBuilder Changelog
 
+## [2.7.0] - 2026-12-20 - Read-only README checks for CI
+ReadmeBuilder 2.7.0 adds a command-line check mode for existing project and folder READMEs. It reuses the established README validator, reports problems by path, and returns a failing exit status for missing root documentation or detected stale content. Generation, preview, GUI behavior, output filenames, and manifest structure are unchanged. No new dependencies or network access are introduced.
+
+### Added
+- `cli.py`: `--check` scans each selected project once, checks existing `README.md` files, and writes no output. Exit 0 means all checked READMEs passed; exit 1 means a missing root README, stale README, or scanning error; exit 2 means incompatible `--check --preview` or no project folder.
+- `tests/test_cli.py`: subprocess coverage of missing, stale, and clean READMEs, no-write behavior, and invalid flag combinations. The suite now has 93 tests.
+
+### Changed
+- `version.py`: `APP_VERSION` is 2.7.0.
+- `README.md`, `tests/README.md`, and `cli.py` documentation explain CI check mode.
+
 ## [2.6.0] - 2026-12-20 - Audience setting for the two sliders
 
 ReadmeBuilder 2.6.0 ties the detail and wording sliders together. Choosing an audience sets both at once: Newcomer (20/20), User (60/60), Standard (100/100), Contributor (140/140), or Maintainer (200/200). Each pair is a combination that reads well together, so a beginner's word list never sits above a full symbol table unless someone asks for it. The sliders stay available behind an Advanced switch in the window and as explicit `--detail` and `--wording` values on the command line. Any pair that is not one of the five is reported as Custom.

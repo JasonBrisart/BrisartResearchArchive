@@ -70,6 +70,8 @@ import argparse
 import sys
 
 from documents.build import create_drafts, plan_drafts
+from documents.check import check_readmes
+from project.scan import scan_project, validate_root
 from documents.preferences import AUDIENCES, MAX_LEVEL, ReadmeOptions, TITLES, arrange, audience_levels
 from documents.standard import render_standard
 from version import APP_NAME, APP_VERSION
@@ -109,6 +111,8 @@ def build_parser() -> argparse.ArgumentParser:
                         metavar="SECTION", help="Omit a standard section (repeatable).")
     parser.add_argument("--section-order", metavar="A,B,...",
                         help="Comma-separated sections to put first, in this order; the rest follow in standard order.")
+    parser.add_argument("--check", action="store_true",
+                        help="Check existing README.md files without writing; exit 1 if missing or stale.")
     parser.add_argument("--preview", action="store_true",
                         help="Print the README draft and the paths it would write, and write nothing.")
     parser.add_argument("--standard", action="store_true", help="Print the Brisart README Standard and exit.")
@@ -121,6 +125,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.standard:
         sys.stdout.write(render_standard())
         return 0
+    if args.check and args.preview:
+        print("Error: --check and --preview cannot be combined.", file=sys.stderr)
+        return 2
+    if args.check and not args.folders:
+        print("Error: --check requires at least one project folder.", file=sys.stderr)
+        return 2
     if not args.folders:
         try:
             from gui.window import run_gui
@@ -138,6 +148,34 @@ def main(argv: list[str] | None = None) -> int:
         options = ReadmeOptions(tuple(s for s in TITLES if s not in args.exclude_section), detail, wording, order)
         folders = [Path(folder) for folder in args.folders]
         output = Path(args.output_dir) if args.output_dir else None
+        if args.check:
+            failed = False
+            seen = set()
+            for folder in folders:
+                root = validate_root(folder)
+                if root in seen:
+                    continue
+                seen.add(root)
+                scan = scan_project(root)
+                checks = check_readmes(scan)
+                if not any(check.path.lower() == "readme.md" for check in checks):
+                    print(f"STALE {root / 'README.md'}: missing root README")
+                    failed = True
+                for check in checks:
+                    if check.clean:
+                        print(f"OK {root / check.path}")
+                        continue
+                    failed = True
+                    print(f"STALE {root / check.path}:")
+                    if check.missing_sections:
+                        print("  Missing sections: " + ", ".join(check.missing_sections))
+                    if check.missing_references:
+                        print("  Missing paths: " + ", ".join(check.missing_references))
+                    if check.other_versions:
+                        print("  Outdated versions: " + ", ".join(check.other_versions))
+                    if check.todo_markers:
+                        print(f"  To do markers: {check.todo_markers}")
+            return 1 if failed else 0
         if args.preview:
             plan = plan_drafts(folders, output, args.folder_drafts, args.title, options)
             sys.stdout.write(plan[0][1] + "\n")

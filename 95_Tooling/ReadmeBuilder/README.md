@@ -1,6 +1,6 @@
 # ReadmeBuilder
 
-Version 2.6.0 · Jason Brisart · Brisart Research Archive
+Version 2.7.0 · Jason Brisart · Brisart Research Archive
 
 **Contents:** [Overview](#overview) · [Quick Start](#quick-start) · [Features](#features) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Configuration](#configuration) · [Project Structure](#project-structure) · [How It Works](#how-it-works) · [Testing](#testing) · [Known Limitations](#known-limitations) · [Version History](#version-history) · [Author](#author) · [License](#license)
 
@@ -10,13 +10,13 @@ ReadmeBuilder writes a finished-looking README for a Python project from the pro
 
 | At a glance |  |
 |---|---|
-| Version | 2.6.0 |
+| Version | 2.7.0 |
 | Python | 3.10 or newer |
 | Dependencies | standard library only |
 | Project type | Desktop application, Command-line tool, Documentation generator |
 | Interface | desktop window and command line |
 | Network | none: no network module is imported |
-| Tests | 92 tests in 10 files |
+| Tests | 93 tests in 10 files |
 | License | ../../LICENSE.md |
 
 ## Quick Start
@@ -30,13 +30,13 @@ ReadmeBuilder writes a finished-looking README for a Python project from the pro
 ## Features
 
 - A desktop window (tkinter)
-- A command line with 12 options
+- A command line with 13 options
 - Written in Python with the standard library only; nothing to install
 - Works offline: none of its code imports a network module
 - **documents/**: The writing half of ReadmeBuilder.
 - **gui/**: The desktop window.
 - **project/**: The scanning half of ReadmeBuilder.
-- Automated tests: 92 tests in 10 files
+- Automated tests: 93 tests in 10 files
 
 ## Requirements
 
@@ -56,6 +56,8 @@ python run.py
 
 Opens the window when run without arguments.
 
+For CI, run `python run.py . --check`. It checks existing READMEs without creating drafts and returns 1 if a root README is missing or any README is stale.
+
 Command-line options:
 
 | Option | What it does |
@@ -69,6 +71,7 @@ Command-line options:
 | `--wording` | How technical the wording is, 0 plain to 200 technical; overrides --audience. |
 | `--exclude-section` | Omit a standard section (repeatable). |
 | `--section-order` | Comma-separated sections to put first, in this order; the rest follow in standard order. |
+| `--check` | Check existing READMEs without writing; exit 1 if missing or stale. |
 | `--preview` | Print the README draft and the paths it would write, and write nothing. |
 | `--standard` | Print the Brisart README Standard and exit. |
 | `--version` | Print the name and version, then exit. |
@@ -342,7 +345,7 @@ Standard-library modules used: `argparse`, `ast`, `collections`, `dataclasses`, 
 python -m unittest discover -s tests
 ```
 
-Runs 92 tests in 10 test files.
+Runs 93 tests in 10 test files.
 
 | Test file | Tests |
 |---|---|
@@ -366,9 +369,10 @@ Runs 92 tests in 10 test files.
 
 ## Version History
 
-Current version: `2.6.0`. Changes are recorded in `docs/CHANGELOG.md`, newest first.
+Current version: `2.7.0`. Changes are recorded in `docs/CHANGELOG.md`, newest first.
 
 Recent releases:
+- [2.7.0] - 2026-12-20 - Read-only README checks for CI
 
 - [2.6.0] - 2026-12-20 - Audience setting for the two sliders
 - [2.5.0] - 2026-12-20 - Wording slider, section order, preview, and confirmations

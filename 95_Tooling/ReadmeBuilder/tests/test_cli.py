@@ -116,6 +116,25 @@ class CliTests(ProjectCase):
             self.assertEqual((draft["detail"], draft["wording"], draft["audience"]), wanted, args)
         self.assertEqual(self.run_tool(str(self.root), "--audience", "everyone").returncode, 2)
 
+    def test_check_mode_is_read_only_and_ci_compatible(self):
+        self.write({"run.py": "print(1)\n"})
+        missing = self.run_tool(str(self.root), "--check")
+        self.assertEqual(missing.returncode, 1)
+        self.assertIn("missing root README", missing.stdout)
+        self.assertFalse((self.root / "README_DRAFT.md").exists())
+        self.write({"README.md": "# Tool\n\nOverview.\n\n## Usage\n\n`gone.py`\n"})
+        stale = self.run_tool(str(self.root), "--check")
+        self.assertEqual(stale.returncode, 1)
+        self.assertIn("Missing paths: gone.py", stale.stdout)
+        self.assertEqual(self.run_tool(str(self.root), "--check", "--preview").returncode, 2)
+        self.assertEqual(self.run_tool("--check").returncode, 2)
+        from documents.standard import README_SECTIONS
+        self.write({"README.md": "# Tool\n\nOverview.\n\n" + "\n".join("## " + name for name, _ in README_SECTIONS) + "\n"})
+        clean = self.run_tool(str(self.root), "--check")
+        self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+        self.assertIn("OK ", clean.stdout)
+        self.assertFalse((self.root / "README_DRAFT.md").exists())
+
     def test_version_and_unknown_options(self):
         version = self.run_tool("--version")
         self.assertEqual((version.returncode, version.stdout.strip()), (0, f"ReadmeBuilder v{APP_VERSION}"))
