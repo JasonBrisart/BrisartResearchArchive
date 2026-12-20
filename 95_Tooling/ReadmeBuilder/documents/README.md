@@ -6,7 +6,7 @@ The writing half of ReadmeBuilder. Each module turns the `ProjectScan` from `pro
 
 | Path | What it is |
 |---|---|
-| `preferences.py` | `ReadmeOptions`: the sections chosen for a draft, their order, the 0-200 detail level, and the 0-200 wording level, validated once for the window and the command line; `arrange` builds a full order from a partial one. |
+| `preferences.py` | `ReadmeOptions`: the sections chosen for a draft, their order, the 0-200 detail level, and the 0-200 wording level, validated once for the window and the command line; `arrange` builds a full order from a partial one. `AUDIENCES` pairs the two levels for a reader (Newcomer 20/20, User 60/60, Standard 100/100, Contributor 140/140, Maintainer 200/200). |
 | `guide.py` | The "Where to look in the code" guide: five voices (Tour, Orientation, Task map, Walkthrough, Reference) across the 200 detail levels, with file roles, line numbers, and docstrings switching on inside each band. |
 | `wording.py` | The wording slider: five voices (Plain, Everyday, Balanced, Technical, Specialist) for the draft's fixed sentences, a "Words used in this README" list below 100 that grows as the slider moves left, and technical notes above 100 that grow as it moves right. 100 is the standard wording. |
 | `purpose.py` | Detects the project type (desktop app, command-line tool, web, data analysis, compiler, archiver, security, database, game or simulation, documentation, low-level, library, test-heavy) with the evidence for each. |

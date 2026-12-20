@@ -25,13 +25,13 @@ build_analysis(scan, draft, checks, folder_drafts, options=None) returns the pag
   README Check, File Types, Components, Entry Points, Command-Line Options, Modules, Imports, and
   Not Analyzed (only when something was skipped). Project Facts names the source of each fact (a
   file, or "not found"), including affiliation, repository, and a license inherited from the
-  repository root, and says when a root README's opening was ignored as a copy of a folder
-  README. README Draft names the sections still marked To do, the sections written from the scan
-  (for the author to read before publishing), and, when options are given, the detail and
-  wording levels and the sections in the order written. README Check has one subsection per
+  repository root, and says when a root README's opening was ignored as a copy of a folder README.
+  README Draft names the sections still marked To do, the sections written from the scan (for the
+  author to read before publishing), and, when options are given, the audience, the detail and
+  wording levels, and the sections in the order written. README Check has one subsection per
   README.md, or says that none exists. Names go through code() and visible(), so a backtick or
-  control character in a file name cannot break the page. The page ends with one attribution
-  line: name, version, author, and affiliation from version.py.
+  control character in a file name cannot break the page. The page ends with one attribution line:
+  name, version, author, and affiliation from version.py.
 
 Edge cases
 ----------
@@ -116,7 +116,7 @@ def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCh
     out += ["## README Draft", "",
             "Sections still marked To do: " + (", ".join(draft.todo) if draft.todo else "none") + "."]
     if options is not None:
-        out += ["", f"Settings: detail {options.detail}, wording {options.wording}; sections, in order: "
+        out += ["", f"Settings: {options.audience} audience (detail {options.detail}, wording {options.wording}); sections, in order: "
                 + ", ".join(options.selected) + "."]
     if draft.derived:
         out += ["", "Written from the scan rather than from the project's own words, so read them before publishing: "

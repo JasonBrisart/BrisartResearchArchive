@@ -334,12 +334,29 @@ class CustomizationTests(ProjectCase):
         draft = json.loads(paths[2].read_text(encoding="utf-8"))["readme_draft"]
         self.assertEqual((draft["order"][:3], draft["wording"], draft["selected"][0]), (["Usage", "License", "Overview"], 40, "Usage"))
         self.assertEqual(draft["sections"][0], "Overview", "the standard itself keeps its order")
-        self.assertIn("Settings: detail 100, wording 40; sections, in order: Usage, License, Overview",
+        self.assertIn("Settings: Custom audience (detail 100, wording 40); sections, in order: Usage, License, Overview",
                       paths[1].read_text(encoding="utf-8"))
         with self.assertRaises(ValueError):
             ReadmeOptions(order=("Usage",))
         with self.assertRaises(ValueError):
             arrange(["Usage", "Usage"])
+
+    def test_audiences_pair_the_sliders(self):
+        from documents.preferences import AUDIENCES, CUSTOM, ReadmeOptions, audience_levels, audience_of
+        self.assertEqual([name for name, *_rest in AUDIENCES], ["Newcomer", "User", "Standard", "Contributor", "Maintainer"])
+        self.assertEqual(audience_levels("standard"), (100, 100), "the default README is the Standard audience")
+        self.assertEqual(ReadmeOptions().audience, "Standard")
+        for name, detail, wording, _who in AUDIENCES:
+            self.assertEqual(audience_of(detail, wording), name)
+        self.assertEqual(audience_of(200, 0), CUSTOM)
+        with self.assertRaises(ValueError):
+            audience_levels("Everyone")
+        self.write({"run.py": APP})
+        detail, wording = audience_levels("Newcomer")
+        paths = create_readme_draft(self.root, options=ReadmeOptions(detail=detail, wording=wording))
+        self.assertEqual(json.loads(paths[2].read_text(encoding="utf-8"))["readme_draft"]["audience"], "Newcomer")
+        self.assertIn("Settings: Newcomer audience (detail 20, wording 20)", paths[1].read_text(encoding="utf-8"))
+        self.assertIn("### Words used in this README", paths[0].read_text(encoding="utf-8"))
 
     def test_preview_writes_nothing_and_matches_the_build(self):
         from documents.build import plan_drafts, target_folder

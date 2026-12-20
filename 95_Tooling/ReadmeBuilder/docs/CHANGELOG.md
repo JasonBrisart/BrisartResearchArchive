@@ -1,5 +1,29 @@
 # ReadmeBuilder Changelog
 
+## [2.6.0] - 2026-12-20 - Audience setting for the two sliders
+
+ReadmeBuilder 2.6.0 ties the detail and wording sliders together. Choosing an audience sets both at once: Newcomer (20/20), User (60/60), Standard (100/100), Contributor (140/140), or Maintainer (200/200). Each pair is a combination that reads well together, so a beginner's word list never sits above a full symbol table unless someone asks for it. The sliders stay available behind an Advanced switch in the window and as explicit `--detail` and `--wording` values on the command line. Any pair that is not one of the five is reported as Custom.
+
+Drafts, file names, the Brisart README Standard, and the README check are unchanged, and the default audience, Standard, writes the same draft as 2.5.0 did at 100/100. Existing commands behave as before: `--detail` and `--wording` given alone still set those levels, and the other one stays at 100. Manifest keys are only added. One wording change: the Settings line in `README_ANALYSIS.md` now names the audience, as in `Settings: Standard audience (detail 100, wording 100); ...`.
+
+This release adds no dependency, no network access, and no saved settings; the window's audience resets to Standard when it is closed.
+
+### Added
+- `documents/preferences.py`: `AUDIENCES` (name, detail, wording, and who it is for), `CUSTOM`, `audience_levels(name)` (case-insensitive; an unknown name raises `ValueError`), `audience_of(detail, wording)`, and the `ReadmeOptions.audience` property.
+- `cli.py`: `--audience {newcomer,user,standard,contributor,maintainer}`. An explicit `--detail` or `--wording` overrides that half of the audience, which is how the unusual combinations are reached.
+- `gui/window.py`: an Audience row of five buttons at the top of the Detail & Wording tab, an **Advanced: set Detail and Wording separately** switch, and a line naming the current audience or Custom. Until Advanced is ticked the sliders are greyed out and follow the audience; unticking it from a Custom pair goes back to Standard. The Settings menu has an Audience submenu and an Advanced sliders switch. New helper: `audience_text`.
+- Manifest key `readme_draft.audience`.
+- Tests: `tests/test_documents.py` gains a test of the five audiences, their levels, and the recorded audience (27, up from 26); `tests/test_cli.py` gains a test of `--audience` and the levels that override it (9, up from 8); `tests/test_window.py` gains a test of the audience line (5, up from 4). The suite has 92 tests, up from 89.
+
+### Changed
+- `documents/analysis.py`: the Settings line names the audience before the two levels.
+- `gui/window.py`: the confirmation before a build names the audience; the sliders start greyed out.
+- `cli.py`: `--detail` and `--wording` have no default of their own; when they are left out, the levels come from `--audience`, or from Standard (100/100).
+- Documentation: `gui/README.md`, `documents/README.md`, and `tests/README.md` describe the audience setting and the new test counts; the headers of `cli.py`, `gui/window.py`, `documents/preferences.py`, `documents/analysis.py`, and `documents/manifest.py` are updated. `version.py` says 2.6.0.
+
+### Removed
+- `gui/window.py`: `DETAIL_PRESETS`, `WORDING_PRESETS`, and the separate Detail and Wording preset menus, replaced by the Audience submenu.
+
 ## [2.5.0] - 2026-12-20 - Wording slider, section order, preview, and confirmations
 
 ReadmeBuilder 2.5.0 adds more ways to shape a draft and lets you see it before anything is written. A second 0–200 slider sets the wording, from basic terms to technical terms. It is built like the detail slider: five 40-position voices (Plain, Everyday, Balanced, Technical, Specialist) for ReadmeBuilder's own sentences. Below 100 the draft also gets a "Words used in this README" list, which grows as the slider moves left and only explains words the draft actually uses. Above 100 it gets technical notes on how each fact was found, which grow as the slider moves right. The fourteen sections can now be put in any order as well as left out. Preview builds every file in memory and shows it without writing, and the window asks before a build and says when it has finished.

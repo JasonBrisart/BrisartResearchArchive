@@ -37,6 +37,7 @@ From the folder containing run.py:
     python -m unittest discover -s tests -p test_cli.py -v
 """
 
+import json
 import subprocess
 import sys
 import unittest
@@ -100,6 +101,20 @@ class CliTests(ProjectCase):
         self.assertIn("Error: Section order must be unique names", bad_order.stderr)
         self.assertEqual(self.run_tool(str(self.root), "--wording", "201").returncode, 2)
         self.assertEqual(self.run_tool(str(self.root), "--detail", "lots").returncode, 2)
+
+    def test_audience_sets_both_levels_and_explicit_levels_override_it(self):
+        self.write({"run.py": "if __name__ == '__main__':\n    pass\n"})
+        out = self.base / "out"
+        out.mkdir()
+        manifest = out / "README_BUILDER_MANIFEST.json"
+        for args, wanted in ((("--audience", "Maintainer"), (200, 200, "Maintainer")),
+                             (("--audience", "newcomer", "--wording", "200"), (20, 200, "Custom")),
+                             ((), (100, 100, "Standard"))):
+            done = self.run_tool(str(self.root), "--output-dir", str(out), *args)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            draft = json.loads(manifest.read_text(encoding="utf-8"))["readme_draft"]
+            self.assertEqual((draft["detail"], draft["wording"], draft["audience"]), wanted, args)
+        self.assertEqual(self.run_tool(str(self.root), "--audience", "everyone").returncode, 2)
 
     def test_version_and_unknown_options(self):
         version = self.run_tool("--version")

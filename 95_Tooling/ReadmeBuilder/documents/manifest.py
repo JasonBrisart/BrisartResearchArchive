@@ -31,8 +31,8 @@ build_manifest(scan, draft, checks, folder_drafts, options=None) returns a dict;
     changelog_recent, npm_scripts, and sources (the file each fact came from).
   - readme_draft: sections (the standard layout, in order), todo (those left with a To do),
     derived (those written from the scan, for the author to review), selected (the sections
-    included, in the order written), order (all fourteen in the chosen order), detail, and
-    wording (the two 0-200 levels).
+    included, in the order written), order (all fourteen in the chosen order), detail and
+    wording (the two 0-200 levels), and audience (the matching preset name, or "Custom").
   - readme_check: one object per README.md with path, missing_sections, missing_references,
     other_versions, todo_markers, and written_by_readmebuilder.
   - folder_drafts: the folder drafts written, relative to the output folder; empty unless asked.
@@ -127,7 +127,7 @@ def build_manifest(scan: ProjectScan, draft: DraftReadme, checks, folder_drafts,
         },
         "readme_draft": {"sections": [title for title, _others in README_SECTIONS], "todo": list(draft.todo),
                          "derived": list(draft.derived), "selected": list(chosen.selected),
-                         "detail": chosen.detail, "wording": chosen.wording, "order": list(chosen.ordered)},
+                         "detail": chosen.detail, "wording": chosen.wording, "audience": chosen.audience, "order": list(chosen.ordered)},
         "readme_check": [
             {"path": check.path, "missing_sections": list(check.missing_sections),
              "missing_references": list(check.missing_references), "other_versions": list(check.other_versions),

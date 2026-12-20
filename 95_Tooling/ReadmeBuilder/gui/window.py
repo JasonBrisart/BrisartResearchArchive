@@ -5,17 +5,18 @@ Purpose
 -------
 The desktop window. Three tabs and a menu bar: Projects (the folders to describe, an output
   folder, a collection title, and whether every folder gets a draft), Sections (which of the
-  fourteen standard sections the draft includes and the order they appear in), and Detail &
-  Wording (two 0-200 sliders: how specific the code guide is, and how plain or technical the
-  wording is). Preview shows exactly what would be written before anything is written; Build asks
-  for confirmation first and says when it has finished. Scans run on a background thread, so the
-  window never freezes.
+  fourteen standard sections the draft includes and the order they appear in), and Detail & Wording
+  (an Audience choice that sets both 0-200 sliders at once, with Advanced to move them separately:
+  how specific the code guide is, and how plain or technical the wording is). Preview shows exactly
+  what would be written before anything is written; Build asks for confirmation first and says when
+  it has finished. Scans run on a background thread, so the window never freezes.
 
 Communication / relationships
 -----------------------------
 Imports version.py (title and attribution), documents/build.py (plan_drafts for Preview,
   create_drafts for Build, target_folder for the confirmation), documents/preferences.py
-  (ReadmeOptions, TITLES, DEFAULT_LEVEL, MAX_LEVEL), documents/guide.py and documents/wording.py
+  (AUDIENCES, CUSTOM, ReadmeOptions, TITLES, DEFAULT_LEVEL, MAX_LEVEL, audience_levels,
+  audience_of), documents/guide.py and documents/wording.py
   (describe_level, the lines under the sliders), documents/standard.py (render_standard, for Help),
   and project/files.py (subfolders). Imported only by cli.py, and only when no project folder is
   given; tests/test_window.py imports it with a stand-in tkinter to check the helpers below.
@@ -29,12 +30,16 @@ run_gui() builds the window and blocks until it closes. open_folder(folder) open
   - section_rows(order, included): the Sections list lines, such as "[x]  1. Overview".
   - confirm_text(target, folders, options, existing): the question asked before a build.
   - finished_text(paths): the message shown after one.
+  - audience_text(detail, wording): the line above the sliders, naming the audience or Custom.
   Menus: File (Add Folder, Add Every Folder Inside, Choose Output Folder, Quit), Build (Preview,
   Build README Draft, Open Output Folder), Settings (Ask before building, Tell me when finished,
-  Also write a draft for every folder, Detail and Wording presets, Restore defaults), and Help
+  Also write a draft for every folder, Audience, Advanced sliders, Restore defaults), and Help
   (The README Standard, About). Sections tab: double-click or Include / Leave Out toggles the
   selected section; Move Up, Move Down, To Top, and To Bottom move it; the Position slider moves
-  it straight to a place from 1 to 14; Standard Order resets the order. The window opens at
+  it straight to a place from 1 to 14; Standard Order resets the order. Detail & Wording tab: the
+  five AUDIENCES (documents/preferences.py) as buttons; the sliders are greyed out and follow the
+  audience until Advanced is ticked; a combination that matches no audience shows as Custom, and
+  unticking Advanced from Custom goes back to Standard. The window opens at
   880x780 (at least 700x620). POLL_MS (100 ms) is how often the Tk thread, the only thread that
   touches a widget, collects a worker's result.
 
@@ -75,7 +80,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from documents.build import create_drafts, plan_drafts, target_folder
 from documents.guide import describe_level as detail_line
-from documents.preferences import DEFAULT_LEVEL, MAX_LEVEL, ReadmeOptions, TITLES
+from documents.preferences import AUDIENCES, CUSTOM, DEFAULT_LEVEL, MAX_LEVEL, ReadmeOptions, TITLES, audience_levels, audience_of
 from documents.standard import render_standard
 from documents.wording import describe_level as wording_line
 from project.files import subfolders
@@ -83,8 +88,6 @@ from version import AFFILIATION, ANALYSIS_FILENAME, APP_NAME, APP_VERSION, AUTHO
     README_FILENAME, REPOSITORY_URL
 
 POLL_MS = 100
-DETAIL_PRESETS = (("Broad (20)", 20), ("Standard (100)", 100), ("Full reference (200)", 200))
-WORDING_PRESETS = (("Plain (20)", 20), ("Balanced (100)", 100), ("Technical (180)", 180))
 
 
 def moved(order, index: int, position: int) -> tuple[str, ...]:
@@ -109,9 +112,16 @@ def confirm_text(target: Path, folders: bool, options: ReadmeOptions, existing: 
         lines += ["", "These already exist and will be replaced: " + ", ".join(existing)]
     left_out = len(TITLES) - len(options.selected)
     lines += ["", f"{len(options.selected)} sections" + (f" ({left_out} left out)" if left_out else "")
-              + f", detail {options.detail}, wording {options.wording}.",
+              + f", {options.audience} audience (detail {options.detail}, wording {options.wording}).",
               "Existing README.md files are never changed."]
     return "\n".join(lines)
+
+
+def audience_text(detail: int, wording: int) -> str:
+    """The line above the sliders: the audience the two levels make, or Custom."""
+    name = audience_of(detail, wording)
+    who = next((who for audience, _d, _w, who in AUDIENCES if audience == name), "a combination set by hand.")
+    return f"{name} (detail {detail}, wording {wording}): {who}"
 
 
 def finished_text(paths) -> str:
@@ -171,6 +181,8 @@ def run_gui() -> None:
     tell_var = tk.BooleanVar(value=True)
     detail_var = tk.IntVar(value=DEFAULT_LEVEL)
     wording_var = tk.IntVar(value=DEFAULT_LEVEL)
+    audience_var = tk.StringVar(value="Standard")
+    advanced_var = tk.BooleanVar(value=False)
     status_var = tk.StringVar(value="Add one project folder for its README, or several for one collection README. "
                                     "Preview shows the result before anything is written.")
     results: queue.Queue = queue.Queue()
@@ -334,16 +346,53 @@ def run_gui() -> None:
     refresh()
 
     # Detail & Wording tab -------------------------------------------------------------------
+    tk.Label(levels_tab, text="Audience", font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=20, pady=(12, 0))
+    tk.Label(levels_tab, wraplength=780, justify="left",
+             text="Pick who the README is for; it sets both sliders below. Tick Advanced to move the sliders "
+                  "separately for any combination.").pack(anchor="w", padx=20)
+    audience_row = tk.Frame(levels_tab)
+    audience_row.pack(fill="x", padx=20, pady=(4, 0))
+    audience_line = tk.StringVar(value=audience_text(DEFAULT_LEVEL, DEFAULT_LEVEL))
+    scales: list = []
+
+    def choose_audience() -> None:
+        if audience_var.get() == CUSTOM:
+            audience_var.set("Standard")
+        detail, wording = audience_levels(audience_var.get())
+        detail_var.set(detail)
+        wording_var.set(wording)
+
+    def set_advanced() -> None:
+        for scale in scales:
+            scale.config(state="normal" if advanced_var.get() else "disabled")
+        if not advanced_var.get():
+            choose_audience()       # leaving Advanced snaps back to the chosen audience
+
+    for name, _detail, _wording, _who in AUDIENCES:
+        tk.Radiobutton(audience_row, text=name, value=name, variable=audience_var,
+                       command=choose_audience).pack(side="left", padx=(0, 10))
+    tk.Checkbutton(levels_tab, text="Advanced: set Detail and Wording separately", variable=advanced_var,
+                   command=set_advanced).pack(anchor="w", padx=20, pady=(4, 0))
+    tk.Label(levels_tab, textvariable=audience_line, wraplength=780, justify="left").pack(anchor="w", padx=20)
+
+    def follow_levels(*_args) -> None:
+        detail, wording = detail_var.get(), wording_var.get()
+        audience_line.set(audience_text(detail, wording))
+        audience_var.set(audience_of(detail, wording))      # Custom selects no audience button
+
     def slider(title: str, left: str, right: str, variable: tk.IntVar, describe) -> None:
         tk.Label(levels_tab, text=title, font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=20, pady=(14, 0))
         ends = tk.Frame(levels_tab)
         ends.pack(fill="x", padx=20)
         tk.Label(ends, text=left).pack(side="left")
         tk.Label(ends, text=right).pack(side="right")
-        tk.Scale(levels_tab, from_=0, to=MAX_LEVEL, resolution=1, orient="horizontal", variable=variable,
-                 tickinterval=20, length=600, showvalue=True).pack(fill="x", padx=20)
+        scale = tk.Scale(levels_tab, from_=0, to=MAX_LEVEL, resolution=1, orient="horizontal", variable=variable,
+                         tickinterval=20, length=600, showvalue=True, state="disabled")
+        scale.pack(fill="x", padx=20)
+        scales.append(scale)
         line = tk.StringVar()
         variable.trace_add("write", lambda *_args: line.set(describe(variable.get())))
+        variable.trace_add("write", follow_levels)
         line.set(describe(variable.get()))
         tk.Label(levels_tab, textvariable=line, wraplength=780, justify="left").pack(anchor="w", padx=20)
 
@@ -353,8 +402,9 @@ def run_gui() -> None:
     def restore_defaults() -> None:
         state["order"], state["included"] = TITLES, set(TITLES)
         refresh()
-        detail_var.set(DEFAULT_LEVEL)
-        wording_var.set(DEFAULT_LEVEL)
+        advanced_var.set(False)
+        audience_var.set("Standard")
+        set_advanced()
 
     tk.Button(levels_tab, text="Restore defaults", command=restore_defaults).pack(anchor="w", padx=20, pady=16)
 
@@ -483,11 +533,12 @@ def run_gui() -> None:
     settings_menu.add_checkbutton(label="Tell me when finished", variable=tell_var)
     settings_menu.add_checkbutton(label="Also write a draft for every folder", variable=folders_var)
     settings_menu.add_separator()
-    for label, presets, variable in (("Detail", DETAIL_PRESETS, detail_var), ("Wording", WORDING_PRESETS, wording_var)):
-        sub = tk.Menu(settings_menu, tearoff=False)
-        for name, value in presets:
-            sub.add_command(label=name, command=lambda variable=variable, value=value: variable.set(value))
-        settings_menu.add_cascade(label=label, menu=sub)
+    audience_menu = tk.Menu(settings_menu, tearoff=False)
+    for name, detail, wording, _who in AUDIENCES:
+        audience_menu.add_radiobutton(label=f"{name} ({detail}/{wording})", value=name, variable=audience_var,
+                                      command=choose_audience)
+    settings_menu.add_cascade(label="Audience", menu=audience_menu)
+    settings_menu.add_checkbutton(label="Advanced sliders", variable=advanced_var, command=set_advanced)
     settings_menu.add_separator()
     settings_menu.add_command(label="Restore defaults", command=restore_defaults)
     menubar.add_cascade(label="Settings", menu=settings_menu)

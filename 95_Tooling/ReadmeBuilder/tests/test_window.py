@@ -41,7 +41,7 @@ from documents.preferences import ReadmeOptions, TITLES
 _STAND_IN = {name: mock.MagicMock() for name in ("tkinter", "tkinter.ttk", "tkinter.filedialog", "tkinter.messagebox")}
 with mock.patch.dict(sys.modules, _STAND_IN):
     sys.modules.pop("gui.window", None)
-    from gui.window import confirm_text, finished_text, moved, section_rows
+    from gui.window import audience_text, confirm_text, finished_text, moved, section_rows
 
 
 class WindowHelperTests(unittest.TestCase):
@@ -61,9 +61,13 @@ class WindowHelperTests(unittest.TestCase):
         options = ReadmeOptions(TITLES[:-1], detail=40, wording=180)
         text = confirm_text(Path("/out"), True, options, ["README_DRAFT.md"])
         for expected in ("README_ANALYSIS.md", "in every folder", "already exist and will be replaced: README_DRAFT.md",
-                         "13 sections (1 left out), detail 40, wording 180", "never changed"):
+                         "13 sections (1 left out), Custom audience (detail 40, wording 180)", "never changed"):
             self.assertIn(expected, text)
         self.assertNotIn("replaced", confirm_text(Path("/out"), False, ReadmeOptions(), []))
+
+    def test_audience_line_names_the_preset_or_custom(self):
+        self.assertTrue(audience_text(20, 20).startswith("Newcomer (detail 20, wording 20): Someone who has never"))
+        self.assertEqual(audience_text(200, 0), "Custom (detail 200, wording 0): a combination set by hand.")
 
     def test_finished_message_counts_folder_drafts(self):
         paths = [Path("/out/README_DRAFT.md"), Path("/out/a.md"), Path("/out/b.json"), Path("/out/x/README_DRAFT.md")]
