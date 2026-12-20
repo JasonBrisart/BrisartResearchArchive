@@ -1,0 +1,139 @@
+"""
+File: tests/test_python_code.py
+
+Purpose
+-------
+Verify the Python analysis (project/python_code.py): signals come from the syntax tree, so the
+  words "sys.argv", "tkinter", and "__main__" in strings do not count (the version 1.0.0 defect
+  that made analysis.py the reported entry point); a main block is found with either operand
+  order; only top-level classes and functions, async included, are listed; relative imports are
+  internal; imports are sorted into standard library, internal, and possibly third-party; entry
+  points leave out tests and rank by main block, name, and depth; purposes come from six-section
+  headers, with a short Purpose falling back to a real paragraph; and unparsable, oversized,
+  undecodable, and too-deeply-nested files are reported, not fatal.
+
+Communication / relationships
+-----------------------------
+Imports tests/support.py and project/python_code.py. Run by pytest or unittest discovery.
+
+Settings / parameters
+---------------------
+Every test works in its own temporary project (support.ProjectCase).
+
+Edge cases
+----------
+The oversized-file test lowers MAX_SOURCE_BYTES instead of writing megabytes.
+
+Known limitations
+-----------------
+The standard-library check uses this Python's sys.stdlib_module_names, so the exact list follows
+  the interpreter running the tests.
+
+Examples
+--------
+    python -m pytest tests/test_python_code.py -v
+"""
+
+from pathlib import PurePosixPath
+from unittest import mock
+import unittest
+
+from support import ProjectCase
+
+from project import python_code
+from project.python_code import analyze_module, analyze_python, describe_docstring, is_test_path
+
+HEADER = '''"""
+File: tool.py
+
+Purpose
+-------
+Turn a folder of notes into one printable booklet, in order.
+
+Communication / relationships
+-----------------------------
+Imports nothing from the application at all.
+"""
+'''
+
+
+class ModuleTests(ProjectCase):
+    def module(self, source, name="mod.py"):
+        self.write({name: source})
+        return analyze_module(self.root, PurePosixPath(name))
+
+    def test_words_in_strings_are_not_signals(self):
+        info = self.module('TEXT = "sys.argv tkinter if __name__ == \'__main__\':"\n# import argparse\n')
+        self.assertFalse(info.has_main_block or info.uses_sys_argv or info.uses_tkinter or info.uses_argparse)
+
+    def test_real_signals_are_found(self):
+        info = self.module("import sys\nimport argparse\nfrom tkinter import ttk\nprint(sys.argv)\n"
+                           "if '__main__' == __name__:\n    pass\n")
+        self.assertTrue(info.has_main_block and info.uses_sys_argv and info.uses_tkinter and info.uses_argparse)
+
+    def test_only_top_level_definitions_are_listed(self):
+        info = self.module("class A:\n    def method(self):\n        def inner():\n            pass\n"
+                           "def f():\n    def g():\n        pass\nasync def h():\n    pass\n")
+        self.assertEqual((info.classes, info.functions), (("A",), ("f", "h")))
+
+    def test_errors_are_reported_not_fatal(self):
+        self.assertIn("does not parse (line 1)", self.module("def broken(:\n").error)
+        self.assertEqual(self.module(b"\xef\xbb\xbfx = '\xff'\n", "bom.py").error, "", "a BOM and a bad byte still parse")
+        with mock.patch.object(python_code, "MAX_SOURCE_BYTES", 10):
+            self.assertIn("not read", self.module("x = 1234567890\n", "big.py").error)
+
+    def test_six_section_header_gives_the_purpose(self):
+        summary, purpose = describe_docstring(HEADER.strip('"\n'))
+        self.assertEqual(purpose, "Turn a folder of notes into one printable booklet, in order.")
+        self.assertEqual(summary, purpose)
+
+    def test_a_bare_purpose_falls_back_to_a_real_paragraph(self):
+        doc = ("File: x.py\n\nPurpose\n-------\nReadmeBuilder\n\nCommunication / relationships\n"
+               "-----------------------------\nDirect module imports: sys, pathlib, filesystem, generators.\n\n"
+               "Additional module documentation\n-------------------------------\nReadmeBuilder\n\n"
+               "A tiny no-dependency utility that scans a project folder.\n")
+        self.assertEqual(describe_docstring(doc)[1], "A tiny no-dependency utility that scans a project folder.")
+        self.assertEqual(describe_docstring("Short.\n\nMore text here.")[1], "Short.", "no sections: the first paragraph")
+
+
+class SummaryTests(ProjectCase):
+    def test_imports_are_sorted_and_relative_ones_are_internal(self):
+        self.write({"app.py": "import os, json\nimport requests\nfrom helpers import x\nfrom . import sibling\nimport pkg.sub\n",
+                    "helpers.py": "", "pkg/sub.py": ""})
+        summary = analyze_python(self.root, [PurePosixPath("app.py"), PurePosixPath("helpers.py"), PurePosixPath("pkg/sub.py")])
+        self.assertEqual(summary.stdlib_imports, ("json", "os"))
+        self.assertEqual(summary.internal_imports, ("helpers", "pkg"))
+        self.assertEqual(summary.external_imports, ("requests",))
+
+    def test_entry_points_leave_out_tests_and_rank(self):
+        main = "if __name__ == '__main__':\n    pass\n"
+        self.write({"tests/test_app.py": main, "tools/deep.py": main, "cli.py": "", "run.py": main, "analysis.py": "x = 'sys.argv'\n"})
+        files = [PurePosixPath(name) for name in ("tests/test_app.py", "tools/deep.py", "cli.py", "run.py", "analysis.py")]
+        summary = analyze_python(self.root, files)
+        self.assertEqual(summary.entry_points, ("run.py", "tools/deep.py", "cli.py"))
+        self.assertFalse(summary.uses_command_line)
+
+    def test_test_paths(self):
+        for path, wanted in (("tests/a.py", True), ("test/a.py", True), ("test_x.py", True), ("x_test.py", True),
+                             ("contest.py", False), ("latest/run.py", False)):
+            self.assertEqual(is_test_path(path), wanted, path)
+
+    def test_modules_past_the_limit_are_counted(self):
+        self.write({f"m{index}.py": "" for index in range(5)})
+        with mock.patch.object(python_code, "MAX_MODULES", 3):
+            summary = analyze_python(self.root, [PurePosixPath(f"m{index}.py") for index in range(5)])
+        self.assertEqual((len(summary.modules), summary.not_analyzed), (3, 2))
+
+
+class DeepNestingTests(ProjectCase):
+    def test_source_too_deep_for_the_parser_is_reported_not_fatal(self):
+        self.write({"deep.py": "x = " + "-" * 200_000 + "1\n", "chain.py": "x = a" + " + a" * 300_000 + "\n", "ok.py": ""})
+        result = analyze_python(self.root, [PurePosixPath("chain.py"), PurePosixPath("deep.py"), PurePosixPath("ok.py")])
+        errors = {module.path: module.error for module in result.modules}
+        self.assertEqual(errors["deep.py"], "nested too deeply to analyze")
+        self.assertEqual(errors["chain.py"], "nested too deeply to analyze")
+        self.assertEqual(errors["ok.py"], "")
+
+
+if __name__ == "__main__":
+    unittest.main()

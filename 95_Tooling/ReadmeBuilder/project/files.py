@@ -1,0 +1,160 @@
+"""
+File: project/files.py
+
+Purpose
+-------
+Decide which files of a project ReadmeBuilder looks at, and draw the project's folder tree, in
+  one walk of the folder: excluded folders are never entered, secret and generated files are
+  never listed, and symbolic links are never followed.
+
+Communication / relationships
+-----------------------------
+Imports version.py (OUTPUT_FILENAMES, so the tool's own drafts are never scanned). Imported by
+  project/scan.py (list_project, ProjectFiles) and documents/analysis.py and documents/readme.py
+  (visible, for names written into Markdown).
+
+Settings / parameters
+---------------------
+EXCLUDED_DIRS: version-control, virtual-environment, cache, editor, build-output, and
+  dependency folders, plus PROJECT_CONTEXT_EXPORTS (Project Context Helper's exports). They are
+  matched by exact name at any depth. EXCLUDED_FILES: the three outputs and files that hold
+  secrets by convention (.env variants, credential stores, SSH private keys). EXCLUDED_SUFFIXES:
+  key and certificate files and compiled Python. TEMPORARY_PREFIX (.readmebuilder-) marks the
+  temporary files documents/build.py writes before moving them into place; one left by a crash is
+  never described. MAX_TREE_ENTRIES (500) caps the drawn tree; the
+  file list itself is never capped. Entries are sorted folders first, then case-insensitively.
+
+Edge cases
+----------
+The walk keeps its own stack instead of recursing, so folder depth is limited by the file
+  system, not by Python's recursion limit. A folder that cannot be read is drawn with
+  "(unreadable)" and the walk goes on. A symbolic link (to a file or a folder) is counted in
+  skipped_links and neither listed nor followed, so a link cannot pull files from outside the
+  project. visible() writes control and bidirectional characters in a name as \\uXXXX, so a crafted
+  file name cannot break a Markdown line or disguise its extension.
+
+Known limitations
+-----------------
+Exclusions are fixed; there is no setting to change them. A folder named like an excluded folder
+  (a source folder called build, for example) is skipped too. .gitignore is not read.
+
+Examples
+--------
+From the folder containing run.py:
+
+    from pathlib import Path
+    from project.files import list_project
+
+    listing = list_project(Path("/path/to/project"))
+    print(len(listing.files))
+    print("\\n".join(listing.tree))
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path, PurePosixPath
+import os
+import unicodedata
+
+from version import OUTPUT_FILENAMES
+
+EXCLUDED_DIRS = frozenset({
+    ".git", ".hg", ".svn", ".venv", "venv", "env", "__pycache__", ".mypy_cache", ".pytest_cache",
+    ".ruff_cache", ".tox", "node_modules", "build", "dist", ".idea", ".vscode", "updates",
+    "PROJECT_CONTEXT_EXPORTS",
+})
+EXCLUDED_FILES = frozenset({
+    *OUTPUT_FILENAMES,
+    ".env", ".env.local", ".env.development", ".env.production", ".env.test",
+    ".netrc", "_netrc", ".npmrc", ".pypirc", ".pgpass", ".git-credentials", ".htpasswd",
+    "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519", "credentials.json", "client_secret.json", "secrets.json",
+})
+EXCLUDED_SUFFIXES = frozenset({".pem", ".key", ".crt", ".pfx", ".p12", ".ppk", ".kdbx", ".pyc", ".pyo"})
+MAX_TREE_ENTRIES = 500
+
+
+@dataclass(frozen=True)
+class ProjectFiles:
+    files: tuple[PurePosixPath, ...]   # every listed file, relative to the root, in tree order
+    tree: tuple[str, ...]              # the drawn tree, root line first
+    tree_truncated: bool
+    skipped_links: int
+    unreadable_folders: int
+
+
+def visible(name: str) -> str:
+    """name with control and bidirectional characters written as \\uXXXX."""
+    if name.isascii() and name.isprintable():
+        return name
+    return "".join(
+        char if char.isprintable() and unicodedata.category(char) not in ("Cf", "Zl", "Zp") else f"\\u{ord(char):04x}"
+        for char in name
+    )
+
+
+TEMPORARY_PREFIX = ".readmebuilder-"
+
+
+def is_excluded_file(name: str) -> bool:
+    lowered = name.lower()
+    return (name in EXCLUDED_FILES or lowered.startswith(TEMPORARY_PREFIX)
+            or any(lowered.endswith(suffix) for suffix in EXCLUDED_SUFFIXES))
+
+
+def list_project(root: Path) -> ProjectFiles:
+    """Walk root once: the files to describe, and the tree to draw."""
+    files: list[PurePosixPath] = []
+    tree = [f"{visible(root.name) or str(root)}/"]
+    truncated = False
+    counts = {"links": 0, "unreadable": 0}
+
+    def children(folder: str) -> list[os.DirEntry] | None:
+        try:
+            with os.scandir(folder) as iterator:
+                entries = list(iterator)
+        except OSError:
+            counts["unreadable"] += 1
+            return None
+        folders, plain = [], []
+        for entry in entries:
+            try:
+                if entry.is_symlink():
+                    counts["links"] += 1
+                elif entry.is_dir(follow_symlinks=False):
+                    if entry.name not in EXCLUDED_DIRS:
+                        folders.append(entry)
+                elif entry.is_file(follow_symlinks=False) and not is_excluded_file(entry.name):
+                    plain.append(entry)
+            except OSError:
+                continue
+        order = lambda entry: (entry.name.lower(), entry.name)
+        return sorted(folders, key=order) + sorted(plain, key=order)
+
+    top = children(str(root))
+    stack: list[tuple[list[os.DirEntry], int, str, PurePosixPath]] = [(top or [], 0, "", PurePosixPath())]
+    while stack:
+        entries, index, prefix, relative = stack[-1]
+        if index >= len(entries):
+            stack.pop()
+            continue
+        stack[-1] = (entries, index + 1, prefix, relative)
+        entry = entries[index]
+        last = index == len(entries) - 1
+        is_folder = entry.is_dir(follow_symlinks=False)
+        path = relative / entry.name
+        nested = None
+        if is_folder:
+            nested = children(entry.path)
+        if len(tree) <= MAX_TREE_ENTRIES:
+            label = visible(entry.name) + ("/" if is_folder else "") + (" (unreadable)" if is_folder and nested is None else "")
+            tree.append(prefix + ("└── " if last else "├── ") + label)
+        else:
+            truncated = True
+        if is_folder:
+            stack.append((nested or [], 0, prefix + ("    " if last else "│   "), path))
+        else:
+            files.append(path)
+    if truncated:
+        tree.append(f"... (tree stops at {MAX_TREE_ENTRIES} entries; every file is still described)")
+    return ProjectFiles(tuple(files), tuple(tree), truncated, counts["links"], counts["unreadable"])
