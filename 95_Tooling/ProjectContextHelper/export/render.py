@@ -44,15 +44,17 @@ Sections follow the ScanSettings toggles, in this order: Table of Contents, Expo
   (per entry: path, kind, bytes, status, note, and the hash and line count when those settings
   are on) and the summary an Archive Contents count. The headings are written so that a reader
   splitting the file on "### `" still finds only the project's own files. With it off, none of
-  those appear and the outputs are unchanged. File contents come from
+  those appear and the outputs are unchanged. A binary file (FileRecord.binary) is written under
+  Included File Contents as one binary_note line, never as text. File contents come from
   ScanResult.captured_paths when present (always, under the pipeline), otherwise from the
   original files. The manifest keeps settings.workers as requested and adds
   summary.capture_workers, the count actually used; the Markdown and summary show both, for
   example "8 (auto)" or "4 (requested 16, limited to available CPU cores)"; when the memory limit
   cut the count below what the cores allow, the reason says so instead ("2 (auto, limited by the
   memory limit)"). Given the export's MemoryGuard (memory), the manifest gains a memory block
-  (limit_percent, limit_bytes, total_bytes, peak_bytes_so_far, throttled) and the summary a Memory
-  line; the Export Settings table lists the memory limit as a percentage. Redaction replaces
+  (limit_percent or limit_mb, whichever was set, the other null; limit_bytes; total_bytes;
+  usage_measured; peak_bytes_so_far; throttled) and the summary a Memory line; the Export Settings
+  table lists the memory limit as a percentage or in MB. Redaction replaces
   any line where password, passwd, pwd, secret, secret_key, token, api_key, access_key, private_key,
   client_secret, or authorization is followed by : or = (with an optional closing quote between, so JSON
   and YAML keys such as "password": match; before v4.7.0 they did not). Text that came from a Git
@@ -109,7 +111,7 @@ import re
 from application.identity import AFFILIATION, APP_NAME, APP_VERSION, AUTHOR, CONTEXT_STEM, CONTEXT_SUFFIX, MANIFEST_FILENAME
 from export.archives import ArchiveReport, archive_tree
 from export.git_state import GitState
-from export.scan import SOURCE_COMPLETENESS_FAILURE_REASONS, ScanResult, build_tree, visible_name
+from export.scan import SOURCE_COMPLETENESS_FAILURE_REASONS, FileRecord, ScanResult, build_tree, visible_name
 from export.settings import AUTO_WORKERS, UNLIMITED_DEPTH, ScanSettings, resolve_workers
 
 # A key name, then (optionally) the quote that closes it, then : or =. The closing quote is what lets
@@ -334,7 +336,9 @@ def build_manifest(root: Path, scan: ScanResult, settings: ScanSettings, created
         "skipped_files": [asdict(r) for r in scan.skipped_records],
     }
     if memory is not None:
-        manifest["memory"] = {"limit_percent": memory.percent, "limit_bytes": memory.budget, "total_bytes": memory.total,
+        manifest["memory"] = {"limit_percent": None if memory.megabytes else memory.percent,
+                              "limit_mb": memory.megabytes or None, "limit_bytes": memory.budget, "total_bytes": memory.total,
+                              "usage_measured": memory.measured,
                               "peak_bytes_so_far": memory.peak, "throttled": memory.throttled}
     if context_files is not None:
         manifest["context_files"] = context_files_report(context_files)
@@ -555,7 +559,7 @@ def append_export_settings_markdown(chunks: list[str], settings: ScanSettings) -
         ("Git state", f"{yes(settings.include_git_state)} (history limit {settings.git_state_commit_limit})"),
         ("Scan inside archives", f"{yes(settings.scan_archives)} (depth {depth_text(settings)})"),
         ("CPU cores requested", f"`{settings.workers}`"),
-        ("Memory limit", f"{settings.max_memory_percent}% of physical memory"),
+        ("Memory limit", f"{settings.max_memory_mb} MB" if settings.max_memory_mb else f"{settings.max_memory_percent}% of physical memory"),
     ]
     chunks.append("## Export Settings")
     chunks.append("")
@@ -732,14 +736,25 @@ def write_context_markdown(handle: TextIO, root: Path, scan: ScanResult, setting
     write_chunks(handle, chunks)
     if settings.include_file_contents:
         sources = scan.captured_paths or scan.included_paths
-        for path, source in zip(scan.included_paths, sources):
+        for path, source, record in zip(scan.included_paths, sources, scan.included_records):
             rel = path.relative_to(root)
-            text = safe_read(source, redact_sensitive_lines=settings.redact_sensitive_lines)
-            fence = source_fence(text)
             handle.write("\n")
             boundary(handle)
-            handle.write("\n".join((f"### `{escape_table_cell(str(rel))}`", "", f"{fence}{language_hint(path)}", text, fence, "")))
+            heading = f"### `{escape_table_cell(str(rel))}`"
+            if record.binary:
+                handle.write("\n".join((heading, "", binary_note(record, settings), "")))
+                continue
+            text = safe_read(source, redact_sensitive_lines=settings.redact_sensitive_lines)
+            fence = source_fence(text)
+            handle.write("\n".join((heading, "", f"{fence}{language_hint(path)}", text, fence, "")))
     write_archives_markdown(handle, archives, settings)
+
+
+def binary_note(record: FileRecord, settings: ScanSettings) -> str:
+    """What Included File Contents says in place of a binary file's bytes (an .exe, an image)."""
+    where = " Its exact bytes are in PROJECT_SNAPSHOT.zip." if settings.include_snapshot_zip else ""
+    digest = f" SHA256 `{record.sha256}`." if record.sha256 else ""
+    return f"_Binary file, {record.size_bytes} bytes; its contents are not shown.{digest}{where}_"
 
 
 def write_chunks(handle: TextIO, chunks: list[str]) -> None:

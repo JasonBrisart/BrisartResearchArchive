@@ -31,7 +31,10 @@ Reads the extension and exclusion sets, both byte limits, the hash and line-coun
   and they are listed in captured_paths; without one, they are discarded.
   Discovery and the folder tree use os.scandir with the exclusion sets lowercased once per
   scan (Exclusions); line counts use count_lines, which skips decoding unless the bytes
-  contain a line break other than \\n.
+  contain a line break other than \\n. Each captured file is checked with is_binary (a NUL byte,
+  or more than a tenth undecodable UTF-8, in its first BINARY_SAMPLE_BYTES, 8192): a binary file
+  (an .exe, an image under an included extension) is marked FileRecord.binary and gets no line
+  count; its bytes and hash are kept like any other file's.
 
 Folders are matched against the excluded folders list only; the file and suffix lists apply to
   files (before v4.8.0 a folder named like an excluded file or suffix, such as cache.db, was
@@ -145,6 +148,9 @@ class FileRecord:
     extension: str
     sha256: str | None = None
     line_count: int | None = None
+    # A NUL byte or mostly undecodable bytes in the first BINARY_SAMPLE_BYTES (a program, an image): the
+    # context file lists it without contents and with no line count; the ZIP and hash keep its exact bytes.
+    binary: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -457,6 +463,19 @@ def _size_or_none(entry: os.DirEntry) -> int | None:
 _EXTRA_LINE_BREAKS = (b"\r", b"\x0b", b"\x0c", b"\x1c", b"\x1d", b"\x1e", b"\xc2\x85", b"\xe2\x80\xa8", b"\xe2\x80\xa9")
 
 
+BINARY_SAMPLE_BYTES = 8192
+
+
+def is_binary(sample: bytes) -> bool:
+    """True for a NUL byte, or for more than a tenth undecodable UTF-8, in sample (the first 8192 bytes of a file)."""
+    if b"\x00" in sample:
+        return True
+    if not sample:
+        return False
+    text = sample.decode("utf-8", errors="replace")
+    return text.count("\ufffd") > max(2, len(text) // 10)
+
+
 def count_lines(data: bytes) -> int:
     """
     Exactly len(data.decode("utf-8", "replace").splitlines()), without decoding when
@@ -534,11 +553,13 @@ def capture_file(
             os.utime(spool_path, ns=(info.st_atime_ns, info.st_mtime_ns))
         except OSError:
             pass
+    binary = is_binary(data[:BINARY_SAMPLE_BYTES])
     record = FileRecord(
         relative_path=meta.relative_path, size_bytes=len(data),
         extension=meta.suffix or meta.name_lower,
         sha256=(hashlib.sha256(data).hexdigest() if settings.include_hashes else None),
-        line_count=(count_lines(data) if settings.include_line_counts else None),
+        line_count=(count_lines(data) if settings.include_line_counts and not binary else None),
+        binary=binary,
     )
     return record, None
 

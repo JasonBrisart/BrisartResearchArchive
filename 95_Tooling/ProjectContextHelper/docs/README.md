@@ -24,7 +24,7 @@ python run.py "/path/to/project" --no-zip       # export without the ZIP
 python run.py "/path/to/project" --workers 4 --progress
 python run.py "/path/to/project" --max-context-chars 500000   # split the context file
 python run.py "/path/to/project" --every-hours 6              # export again every 6 hours until Ctrl+C
-python run.py --show-log 20                                   # the last 20 activity log lines
+python run.py --show-log 20                                   # the last 20 activity log lines, newest first
 python run.py --help
 ```
 
@@ -62,6 +62,8 @@ In this order, each only when its switch is on:
 | Included File Contents | File Contents / `--no-contents` | off | on |
 | Archive Contents | File Contents → Scan Inside Archives / `--scan-archives` | off | off |
 
+Under Scan Inside Archives, **Unpack Nested Archives Down To** takes a number of layers (1 to 99, default 10) or, with **Unlimited** ticked, opens every layer (`--archive-depth N|unlimited`). The number is greyed out while Unlimited is ticked and keeps its value for when you untick it; both are greyed out while Scan Inside Archives is off.
+
 `PROJECT_MANIFEST.json` and `PROJECT_SUMMARY.txt` can be turned off under More Output Sections (`--no-manifest`, `--no-summary-file`); the settings file is always written. Hiding the Source Completeness Check section does not turn the check off: with **Stop the export if an eligible file cannot be captured** on, a missing file still stops the export.
 
 ### Character limit
@@ -70,9 +72,9 @@ In this order, each only when its switch is on:
 
 ### Memory limit
 
-An export plans to stay within a share of the computer's physical memory: **Memory Limit** (Options → Export Settings, 5% to 60%, default 60%) or `--max-memory-percent N`. 60% is the ceiling; no setting, saved file, or flag can raise it. Before it starts, the export cuts capture threads until their file buffers fit and caps the ZIP writer's buffered data (8 MB to 256 MB). During the export it checks its own use; if it goes over, it frees memory and slows to one thread, and only if it is still over does it stop with **Memory limit reached** and publish nothing. The highest use seen is in the Build Complete message, the summary (`Memory:`), the manifest (`memory`), the command line's `Memory Peak` line, and the activity log.
+An export plans to stay within a memory limit you type under **Options → Export Settings → Memory Limit**: a number with **% of memory** (1 to 100, default 60) or **MB** (at least 64; 1 MB = 1,000,000 bytes) selected. Switching between the two shows the same limit in the other unit (50% of a 32,000 MB computer becomes 16000 MB). On the command line use `--max-memory-percent N` or `--max-memory-mb MB` (not both); a percent flag clears an MB limit from remembered settings or a profile. An MB limit is never more than the computer has. Before it starts, the export cuts capture threads until their file buffers fit and caps the ZIP writer's buffered data (8 MB to 256 MB). During the export it checks its own use; if it goes over, it frees memory and slows to one thread, and only if it is still over does it stop with **Memory limit reached** and publish nothing. The highest use seen is in the Build Complete message, the summary, and the command line (each a `Memory:` line, for example `peak 41 MB of a 20333 MB limit (60% of 33889 MB)`), the manifest (`memory`), and the activity log.
 
-A typical export uses well under 100 MB: 70 MB peak was measured for a 5,000-file, 34 MB project. The most an export can plan for is about four buffers of Max File MB per thread plus the ZIP buffer, so 32 threads at 2 MB come to roughly 500 MB before the limit cuts the thread count. Python cannot hard-cap its own memory, so between two checks an export can briefly go over by one batch of files or one ZIP block. When the computer's memory size cannot be read, the limit is not applied and the export says so.
+A typical export uses well under 100 MB: 70 MB peak was measured for a 5,000-file, 34 MB project. The most an export can plan for is about four buffers of Max File MB per thread plus the ZIP buffer, so 32 threads at 2 MB come to roughly 500 MB before the limit cuts the thread count. Python cannot hard-cap its own memory, so between two checks an export can briefly go over by one batch of files or one ZIP block. When the computer's memory size cannot be read, a percent limit is not applied (an MB limit still is), and the export says so. When this process's own use cannot be read, the export sizes its threads and ZIP buffer but cannot check during the run, and says *could not be measured* rather than showing a peak of 0 MB.
 
 ## Automatic exports and the activity log
 
@@ -87,7 +89,7 @@ python run.py "/path/to/project" --every-hours 1 --max-runs 24   # stop after 24
 
 A run that stops or fails is printed and logged, and the loop goes on. Automatic exports never delete older exports; remove those you no longer need yourself.
 
-The **activity log** (`pch_activity.log` beside the remembered settings) has one line per export started, finished, stopped, cancelled, or failed, from the window, an automatic export, or the command line, with the file count, bytes, parts, seconds, and memory peak, plus a line for each change to automatic exports. Read it under **Extras → Activity Log** or with `python run.py --show-log [N]`. At 1 MB it is renamed to `pch_activity.log.1` and a new one starts. It holds folder paths of this computer, never file contents.
+The **activity log** (`pch_activity.log` beside the remembered settings) has one line per export started, finished, stopped, cancelled, or failed, from the window, an automatic export, or the command line, with the file count, bytes, parts, seconds, and memory peak, plus a line for each change to automatic exports. Each line starts with the local time, AM or PM, and the time zone's letters, for example `2026-12-19 10:53:34 PM EST  EXPORT_DONE  ...`. Windows names zones in words, so their initials are used (Eastern Standard Time is EST, Central Daylight Time CDT). Read it under **Extras → Activity Log** or with `python run.py --show-log [N]`; both show the newest line first. The file itself is written oldest first, one line appended at a time, and lines written by v4.8.0 keep their `-0500`-style offset. At 1 MB it is renamed to `pch_activity.log.1` and a new one starts. It holds folder paths of this computer, never file contents.
 
 ## Profiles
 
@@ -102,8 +104,11 @@ The **activity log** (`pch_activity.log` beside the remembered settings) has one
 | Brisart Custom Code language files (`.bcc`, `.bccdoc`, `.bccv`, `.bccpkg`) | on | on |
 | BCC recorded files (`.args`, `.exit`, `.expected`, `.input`, `.seal`, `.sha256`) | off | on |
 | BCC test results (`.out`, `.err`, read from `build/` in a BCC repository) | off | on |
+| Windows programs (`.exe`) | off | on |
 
-Command-line limits are bytes. The window uses decimal MB (1 MB = 1000000 bytes). Intentional exclusions, other extensions, and symlinks (never followed) do not fail completeness.
+Command-line limits are bytes. The window uses decimal MB (1 MB = 1000000 bytes).
+
+A binary file (a NUL byte, or mostly bytes that are not UTF-8, in its first 8 KB), such as an `.exe`, is exported byte for byte in the ZIP with its hash and size in the manifest (`"binary": true`, no line count), and `PROJECT_CONTEXT.md` lists it under Included File Contents as *Binary file, N bytes; its contents are not shown*, never as garbled text. Like any file, a program larger than Max File MB is skipped as too large, which stops an archive-profile export; raise Max File MB, or remove `.exe` from Included extensions (Expert Mode) if you do not want programs in the export. Intentional exclusions, other extensions, and symlinks (never followed) do not fail completeness.
 
 ### CPU cores
 
@@ -115,7 +120,7 @@ Both profiles export a BCC repository's language files. The archive profile also
 
 The archive profile also exports what `bcc verify` wrote, so a failed run can be read from the export: in a BCC repository root (a `cli.bcc` and a `seed` folder), the `.out`, `.err`, `.txt`, and `.bccdoc` files directly in `build/` (each test's `NAME-tests.out`, `command.out` and `command.err`, `studio-launch.txt`, crash reports) and in the newest `build/output/runs/<run>/` folder that `BCC Studio.bat` keeps. They are listed under the folder tree as BCC results.
 
-Never exported: `seed/bcc.exe` and every other `.exe` (the recorded hash and seal stand for it), the rest of `build/` (executables, `build/cache`, older runs), compiled `.bccbin` files, and the folders `bcc` generates beside a repository (`.bcc-runlog`, `.bcc-revisions`, `.bcc-lease`, `.bcc-tmp`). BCC signing keys are `.key` files in a keyring outside the repository and `.key` is an excluded suffix. Settings saved by v4.3.0 or earlier (last-used settings and custom profiles) are upgraded automatically the first time v4.4.0 starts: the Brisart Custom Code names are added once, nothing is removed, and a line on stderr says so. Names you remove afterwards stay removed. v4.5.0 does the same once more for `.out` and `.err`, in archive entries only.
+Since v4.9.0 the archive profile also exports `seed/bcc.exe` (as a binary file: its bytes in the ZIP, a listing in the context file), so check that it fits in Max File MB. Never exported: the rest of `build/` (executables, `build/cache`, older runs), compiled `.bccbin` files, and the folders `bcc` generates beside a repository (`.bcc-runlog`, `.bcc-revisions`, `.bcc-lease`, `.bcc-tmp`). BCC signing keys are `.key` files in a keyring outside the repository and `.key` is an excluded suffix. Settings saved by v4.3.0 or earlier (last-used settings and custom profiles) are upgraded automatically the first time v4.4.0 starts: the Brisart Custom Code names are added once, nothing is removed, and a line on stderr says so. Names you remove afterwards stay removed. v4.5.0 does the same once more for `.out` and `.err`, in archive entries only. v4.9.0 adds `.exe` to archive entries' included extensions and removes `.exe` from every entry's excluded suffixes, once; the one time an upgrade removes a name, because an excluded `.exe` would cancel the new extension.
 
 ## Desktop window
 
@@ -148,6 +153,8 @@ python run.py --list-profiles
 python run.py --delete-profile "Review"
 python run.py "/path/to/repository" --git-state
 python run.py "/path/to/project" --max-memory-percent 40
+python run.py "/path/to/project" --max-memory-mb 4000
+python run.py "/path/to/project" --scan-archives --archive-depth unlimited
 python run.py "/path/to/project" --no-manifest --no-summary-file --no-export-summary
 ```
 
@@ -169,12 +176,12 @@ python -m unittest discover -s tests -v
 
 | File | Covers |
 |---|---|
-| `test_export.py` | The engine end to end (outputs, hash agreement, a whole BCC repository exported by each profile, thread-count parity, worker resolution, cleanup, output safety, redaction including value-recognised tokens and private key blocks, Git including hardened `HEAD`, refs, objects, and tree walks), the character limit and context parts, the expert output switches, the parallel ZIP writer (including forced ZIP64 records), deep folders, settings rules, and that `export/` loads without storage, the GUI, tkinter, or `urllib.request` |
+| `test_export.py` | The engine end to end (outputs, hash agreement, a whole BCC repository exported by each profile, thread-count parity, worker resolution, cleanup, output safety, redaction including value-recognised tokens and private key blocks, Git including hardened `HEAD`, refs, objects, and tree walks), the character limit and context parts, binary files (`.exe` and binary content under a text extension) listed but not embedded, the expert output switches, the parallel ZIP writer (including forced ZIP64 records), deep folders, settings rules, and that `export/` loads without storage, the GUI, tkinter, or `urllib.request` |
 | `test_archives.py` | Archive scanning: every supported format, nesting depth, budgets, damaged members, secret files withheld inside archives, the entry limit, pipes and devices, and the `bsdtar` lookup never using the current folder |
-| `test_automation.py` | The memory limit (thread sizing, ZIP buffer bounds, slow then stop, unknown memory size, the 60% ceiling, a stopped export publishing nothing, threads cut by memory reported as such, the manifest and summary), the activity log (events, history, one-line values, rotation, an unwritable log), and the automatic export schedule (interval bounds, damaged files, when the next export is due) |
-| `test_storage.py` | Concurrent saves, corruption protection, preferences parsing, stale locks, history (including mistyped entries and removing one), the window half of custom profiles, the per-user folder on each platform, the one-time move from beside `run.py` (including four processes racing), the one-time upgrades of saved settings, and that `application/storage.py` does not load the scanner, renderer, or pipeline |
-| `test_cli.py` | Real `run.py` runs (which hand off to `cli.py`), including history recording, `--workers` handling, the character limit and expert output flags, `--max-memory-percent`, `--every-hours` with `--max-runs`, `--show-log`, the first-run move and upgrades of saved settings from an older release, a window-saved profile loading from the command line, and that the command line loads no GUI or network module |
-| `test_gui.py` | The real window modules against a recording tkinter stand-in (`fake_tk.py`), including the CPU Cores selector on 1-, 4-, and 64-core machines, which tab owns each section, the View tab hiding and restoring sections, every setting having a control, the Expert Mode button, More Output Sections, and its note, Export Settings (character limit, memory limit, completeness), the Exports tab, Automatic Exports and the Activity Log, Reset to Default Settings, profiles saving and restoring the whole window, layout reflow, scrollbars that exist only when needed, the mouse wheel scrolling the tab under the pointer, the Extras tab disappearing when empty, random settings surviving the window and a saved profile, plus the background job runner |
+| `test_automation.py` | The memory limit (thread sizing, ZIP buffer bounds, slow then stop, unknown memory size, 1% to 100% and limits in MB, use that cannot be measured, a stopped export publishing nothing, threads cut by memory reported as such, the manifest and summary), the activity log (events, history, one-line values, rotation, an unwritable log), and the automatic export schedule (interval bounds, damaged files, when the next export is due) |
+| `test_storage.py` | Concurrent saves, corruption protection, preferences parsing, stale locks, history (including mistyped entries and removing one), the window half of custom profiles, the per-user folder on each platform, the one-time move from beside `run.py` (including four processes racing), the one-time upgrades of saved settings (including v4.9.0's `.exe` change), a v4.8.0 memory percent kept, and that `application/storage.py` does not load the scanner, renderer, or pipeline |
+| `test_cli.py` | Real `run.py` runs (which hand off to `cli.py`), including history recording, `--workers` handling, the character limit and expert output flags, `--max-memory-percent` and `--max-memory-mb`, `--every-hours` with `--max-runs`, `--show-log`, the first-run move and upgrades of saved settings from an older release, a window-saved profile loading from the command line, and that the command line loads no GUI or network module |
+| `test_gui.py` | The real window modules against a recording tkinter stand-in (`fake_tk.py`), including the CPU Cores selector on 1-, 4-, and 64-core machines, which tab owns each section, the View tab hiding and restoring sections, every setting having a control, the Expert Mode button, More Output Sections, and its note, Export Settings (character limit, the memory limit in % or MB with unit conversion, completeness), the typed nested-archive depth and its Unlimited checkbox, the Activity Log newest first, the Exports tab, Automatic Exports and the Activity Log, Reset to Default Settings, profiles saving and restoring the whole window, layout reflow, scrollbars that exist only when needed, the mouse wheel scrolling the tab under the pointer, the Extras tab disappearing when empty, random settings surviving the window and a saved profile, plus the background job runner |
 
 `support.py` holds the setup the test files share. The GUI tests do not draw a window, so check the interface by eye on your platform.
 
@@ -196,7 +203,9 @@ python -m unittest discover -s tests -v
 | CPU Cores shows "4 cores" after upgrading | Settings saved by v4.0.x store 4; pick Auto once |
 | A `.pch-build-*` folder remains | A process was killed mid-export; delete it when no export is running |
 | "Settings folder is busy" | Another copy is saving; retry |
-| "MEMORY LIMIT REACHED" | Lower Max File MB, turn off the ZIP or Scan Inside Archives, or raise the Memory Limit (at most 60%) |
+| "MEMORY LIMIT REACHED" | Lower Max File MB, turn off the ZIP or Scan Inside Archives, or raise the Memory Limit |
+| Archive export stops on an `.exe` "file_too_large" | Raise Max File MB above the program's size, or remove `.exe` from Included extensions |
+| Unpack Nested Archives Down To is greyed out | Tick Scan Inside Archives; the number is also greyed out while Unlimited is ticked |
 | Capture workers say "limited by the memory limit" | The threads' file buffers did not fit in the memory limit; lower Max File MB or raise the limit for more threads |
 | Automatic exports did not run | The window (or the `--every-hours` command) must be running; check Extras → Activity Log and that the folder still exists |
 | Many `PROJECT_CONTEXT_n.md` files | Max Characters per Context File is set; raise it or set 0 for one file |

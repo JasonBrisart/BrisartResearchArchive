@@ -26,6 +26,10 @@ Verify remembered state (application/storage.py): the window half of a custom pr
   keys from a newer release are ignored, that one entry can be removed, that settings saved at lists
   version 3 gain the credential names once (a name removed afterwards stays removed), and that
   settings saved before v4.8.0 load with no character limit and every expert output on.
+  Since v4.9.0 it also verifies that settings saved at lists version 4 become today's archive lists
+  (.exe included and no longer an excluded suffix) while standard entries only lose the excluded
+  .exe, once, with .exe excluded again afterwards staying excluded; and that a v4.8.0 memory percent
+  loads unchanged with no MB limit.
 
 Communication / relationships
 -----------------------------
@@ -150,7 +154,7 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
         before = json.loads((self.state_dir / "last_export_settings.json").read_text(encoding="utf-8"))
         self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings", "1 custom profile"])
         last = json.loads((self.state_dir / "last_export_settings.json").read_text(encoding="utf-8"))
-        self.assertEqual(last["lists_version"], 4)
+        self.assertEqual(last["lists_version"], 5)
         self.assertEqual(set(last["include_extensions"]), ARCHIVE_EXTENSIONS | {".zzz"})
         self.assertEqual(set(last["exclude_dirs"]), set(before["exclude_dirs"]) | BCC_GENERATED_DIRS)
         self.assertEqual({k: v for k, v in last.items() if k not in ("include_extensions", "exclude_dirs", "lists_version")},
@@ -231,7 +235,7 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
             self.assertNotIn(".exit", loaded.include_extensions)
             self.assertNotIn(".bcc-tmp", loaded.exclude_dirs)
         raw = json.loads((self.state_dir / "custom_profiles.json").read_text(encoding="utf-8"))["profiles"]["Lab"]
-        self.assertEqual(raw["lists_version"], 4)
+        self.assertEqual(raw["lists_version"], 5)
         self.assertNotIn("lists_version", settings_for_profile("archive").to_jsonable(), "the exported settings file has no marker")
 
     def test_upgrade_skips_what_it_cannot_read_and_never_raises_on_bad_shapes(self):
@@ -242,7 +246,7 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
         self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings"])
         self.assertEqual((self.state_dir / "custom_profiles.json").read_text(encoding="utf-8"), "{not json", "a corrupted file is not rewritten")
         odd = {"Text": {**self.v430_entry("archive"), "include_extensions": ".py"}, "Number": 7,
-               "Mixed": {**self.v430_entry("archive"), "exclude_dirs": ["a", 3]}, "Marked": {**self.v430_entry("archive"), "lists_version": 4},
+               "Mixed": {**self.v430_entry("archive"), "exclude_dirs": ["a", 3]}, "Marked": {**self.v430_entry("archive"), "lists_version": 5},
                "Boolean": {**self.v430_entry("archive"), "lists_version": True}}
         (self.state_dir / "custom_profiles.json").write_text(json.dumps({"profiles": odd}), encoding="utf-8")
         self.assertEqual(storage.upgrade_saved_lists_once(), ["3 custom profiles"])
@@ -583,6 +587,31 @@ class StorageV480Tests(IsolatedStateMixin, unittest.TestCase):
         storage.save_last_settings(loaded)
         self.assertEqual(storage.upgrade_saved_lists_once(), [])
         self.assertNotIn("secrets.json", storage.load_last_settings().exclude_files, "a name removed afterwards stays removed")
+
+    def test_settings_saved_at_version_4_include_programs_once(self):
+        archive = {**settings_for_profile("archive").to_jsonable(), "lists_version": 4}
+        archive["include_extensions"] = sorted(set(archive["include_extensions"]) - {".exe"})
+        archive["exclude_suffixes"] = sorted(set(archive["exclude_suffixes"]) | {".exe"})
+        standard = {**settings_for_profile("standard").to_jsonable(), "lists_version": 4}
+        standard["exclude_suffixes"] = sorted(set(standard["exclude_suffixes"]) | {".exe"})
+        (self.state_dir / "last_export_settings.json").write_text(json.dumps(archive), encoding="utf-8")
+        (self.state_dir / "custom_profiles.json").write_text(json.dumps({"profiles": {"Quick": standard}}), encoding="utf-8")
+        self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings", "1 custom profile"])
+        last = storage.load_last_settings()
+        self.assertEqual(last, settings_for_profile("archive"), "a v4.8.0 archive entry becomes today's archive lists")
+        quick = storage.load_profile("Quick")
+        self.assertNotIn(".exe", quick.exclude_suffixes)
+        self.assertNotIn(".exe", quick.include_extensions, "standard entries do not gain programs")
+        last.exclude_suffixes.add(".exe")
+        storage.save_last_settings(last)
+        self.assertEqual(storage.upgrade_saved_lists_once(), [])
+        self.assertIn(".exe", storage.load_last_settings().exclude_suffixes, ".exe excluded again afterwards stays excluded")
+
+    def test_settings_saved_before_v490_keep_their_memory_percent(self):
+        old = {**settings_for_profile("archive").to_jsonable(), "max_memory_percent": 35}
+        old.pop("max_memory_mb")
+        loaded = ScanSettings.from_jsonable(old)
+        self.assertEqual((loaded.max_memory_percent, loaded.max_memory_mb), (35, 0))
 
     def test_settings_saved_before_v480_load_with_no_limit_and_every_output_on(self):
         old = settings_for_profile("archive").to_jsonable()

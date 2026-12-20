@@ -39,7 +39,8 @@ create_context(root, settings=None, cancel=None, progress=None). Omitted setting
   those files (their BuildResult paths are None, and the ZIP leaves them out); the settings file
   is always written. The Git state is told the output folder, so only what this tool wrote there
   is left out of the working-tree comparison (before v4.8.0, every folder anywhere that had the
-  output folder's name was). One MemoryGuard (settings.max_memory_percent of physical memory) is
+  output folder's name was). One MemoryGuard (settings.max_memory_mb, or when that is 0
+  settings.max_memory_percent of physical memory) is
   created per export and handed to capture, the archive scan, and the ZIP writer, and checked between
   rendering steps; BuildResult.memory_budget, memory_peak, and memory_percent report it, the manifest
   gains a memory block, and the summary a Memory line. An export over its limit even after slowing
@@ -134,6 +135,8 @@ class BuildResult:
     memory_budget: int | None = None
     memory_peak: int = 0
     memory_percent: int = 60
+    # guard.describe(): the one wording of the peak and limit, shown by the summary, the window, the CLI, and the log.
+    memory_report: str = ""
 
 
 def timestamp_now() -> str:
@@ -252,7 +255,7 @@ def create_context(
             commit_limit=settings.git_state_commit_limit, output_dir=base_export_dir,
         )
 
-    guard = MemoryGuard(settings.max_memory_percent)
+    guard = MemoryGuard(settings.max_memory_percent, settings.max_memory_mb)
     base_export_dir.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=STAGING_PREFIX, dir=base_export_dir))
     published = False
@@ -334,5 +337,5 @@ def create_context(
         git_commit_short=(git_state.head_commit_short if git_state else None),
         git_is_dirty=(git_state.is_dirty if git_state else None),
         context_paths=context_paths,
-        memory_budget=guard.budget, memory_peak=guard.peak, memory_percent=guard.percent,
+        memory_budget=guard.budget, memory_peak=guard.peak, memory_percent=guard.percent, memory_report=guard.describe(),
     )

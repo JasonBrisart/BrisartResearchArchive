@@ -16,9 +16,10 @@ Build the scrollable Options tab: Export Settings (the output folder, size limit
 Communication / relationships
 -----------------------------
 Imports gui/state.py (GuiState, ADVANCED_FILTER_VARS, EXPERT_OUTPUT_VARS, bind_visibility,
-  expert_section, advanced_filters_differ, expert_outputs_differ, reset_advanced_filters, depth_choices) and gui/widgets.py
-  (create_scrollable_area, create_text_field, wrapping_label, MUTED), and export/memory.py
-  (MAX_MEMORY_PERCENT and total_memory_bytes for the note). Imported by gui/window.py. The
+  expert_section, advanced_filters_differ, expert_outputs_differ, reset_advanced_filters, MEMORY_PERCENT_UNIT,
+  MEMORY_MB_UNIT, convert_memory_text), gui/widgets.py (create_scrollable_area, create_text_field,
+  wrapping_label, MUTED), export/settings.py (MAX_ARCHIVE_DEPTH), and export/memory.py
+  (the memory ranges and total_memory_bytes for the note and the unit conversion). Imported by gui/window.py. The
   Expert Mode choice itself (state.expert_mode_var) is remembered by gui/state.py and
   application/storage.py.
 
@@ -29,11 +30,15 @@ OUTPUT_GROUPS is the one table of the output-section checkboxes: (group title, (
   Table of Contents, Export Settings, File Type Summary, Largest Files. Listings: Folder Tree, File
   Index, Skipped File Details. File Contents: File Contents, Redact Secret Lines, SHA256 Hashes, Line
   Counts, Scan Inside Archives. Export Files: ZIP Snapshot, Timestamp Export Folder, Open Export Folder
-  After Build. "Unpack Nested Archives Down To" is a read-only drop-down (archive_depth_var: 1 layer to
-  99 layers, or Unlimited, default 10 layers) under Scan Inside Archives; it is disabled while that box is
-  off, because the depth does nothing then. Memory Limit (memory_percent_var) is a read-only
-  drop-down of 5% to 60% of this computer's memory, with a note (memory_note_text) giving the
-  computer's size, or saying the limit cannot be applied when the size cannot be read. Max Characters
+  After Build. "Unpack Nested Archives Down To" (create_archive_depth_row) is a typed number of layers
+  (archive_depth_var, 1 to 99, default 10) with an Unlimited checkbox (archive_unlimited_var) beside it,
+  under Scan Inside Archives; both are disabled while that box is off, because the depth does nothing
+  then, and the number is disabled while Unlimited is ticked (it keeps its value for when Unlimited is
+  unticked). Memory Limit is a typed number (memory_value_var) with two radio buttons, "% of memory"
+  and "MB" (memory_unit_var): 1 to 100 percent, or at least 64 MB. Switching the unit converts the
+  number to the same limit in the other unit (convert_memory_text, using this computer's size), and
+  a note (memory_note_text) gives the computer's size, or says only an MB limit can be applied when
+  the size cannot be read. Since v4.9.0 the Options tab has no drop-downs. Max Characters
   per Context File (max_chars_var) and the completeness checkbox sit in Export Settings with a note each (CONTEXT_CHARS_NOTE,
   REQUIRE_COMPLETE_NOTE); the completeness checkbox moved there from the Advanced Filters in v4.8.0,
   because it decides whether an export is published at all and belongs beside the limits it
@@ -87,7 +92,7 @@ Usage from the directory containing run.py:
 """
 
 import tkinter as tk
-from tkinter import messagebox, ttk
+from tkinter import messagebox
 
 from gui.state import (
     ADVANCED_FILTER_VARS,
@@ -95,13 +100,15 @@ from gui.state import (
     GuiState,
     advanced_filters_differ,
     bind_visibility,
-    depth_choices,
+    MEMORY_MB_UNIT,
+    MEMORY_PERCENT_UNIT,
+    convert_memory_text,
     expert_outputs_differ,
     expert_section,
-    memory_choices,
     reset_advanced_filters,
 )
-from export.memory import MAX_MEMORY_PERCENT, total_memory_bytes
+from export.memory import MAX_MEMORY_PERCENT, MIN_MEMORY_MB, MIN_MEMORY_PERCENT, total_memory_bytes
+from export.settings import MAX_ARCHIVE_DEPTH
 from gui.widgets import MUTED, create_scrollable_area, create_text_field, wrapping_label
 
 EXPERT_OFF_NOTE = (
@@ -146,7 +153,10 @@ OUTPUT_GROUPS: tuple[tuple[str, tuple[tuple[str, str, str], ...]], ...] = (
         ("Open Export Folder After Build", "open_after_build_var", "Opens the completed export folder when the build finishes."),
     )),
 )
-ARCHIVE_DEPTH_NOTE = "Used only when Scan Inside Archives is on: how many layers of archives inside archives are opened."
+ARCHIVE_DEPTH_NOTE = (
+    f"Used only when Scan Inside Archives is on: how many layers of archives inside archives are opened, "
+    f"1 to {MAX_ARCHIVE_DEPTH}, or tick Unlimited to open every layer."
+)
 
 # Output switches shown only in Expert Mode. Same shape as one OUTPUT_GROUPS group; the variables are
 # gui/state.py's EXPERT_OUTPUT_VARS, in the same order.
@@ -172,12 +182,17 @@ REQUIRE_COMPLETE_NOTE = (
 )
 
 
-def memory_note_text() -> str:
-    total = total_memory_bytes()
-    size = f"This computer has {total / 1e9:.1f} GB. " if total else "This computer's memory size could not be read, so the limit cannot be applied. "
+def memory_note_text(total: int | None = None) -> str:
+    total = total if total is not None else total_memory_bytes()
+    size = (
+        f"This computer has {total / 1e6:,.0f} MB. " if total
+        else "This computer's memory size could not be read, so only a limit in MB can be applied. "
+    )
     return (
-        f"{size}An export plans its threads and ZIP buffers to stay under this share of it, slows to one thread if it "
-        f"goes over, and stops (publishing nothing) only if that is not enough. {MAX_MEMORY_PERCENT}% is the most it allows."
+        f"{size}Type {MIN_MEMORY_PERCENT} to {MAX_MEMORY_PERCENT} with % selected, or at least {MIN_MEMORY_MB} with MB "
+        "selected; switching keeps the same limit in the other unit. An export plans its threads and ZIP buffers to "
+        "stay under the limit, slows to one thread if it goes over, and stops (publishing nothing) only if that is not "
+        "enough. The default is 60%."
     )
 
 
@@ -205,11 +220,26 @@ def create_options_tab(
         state, "options_help",
         lambda: chars_note.grid(row=5, column=0, columnspan=3, sticky="ew", pady=(0, 4)), chars_note.grid_remove,
     )
-    tk.Label(settings_frame, text="Memory Limit (share of RAM):").grid(row=6, column=0, sticky="w", pady=4)
-    ttk.Combobox(
-        settings_frame, textvariable=state.memory_percent_var, values=memory_choices(), state="readonly", width=10,
-    ).grid(row=6, column=1, sticky="w", pady=4)
-    memory_note = wrapping_label(settings_frame, text=memory_note_text(), fg=MUTED, anchor="w", justify="left")
+    total = total_memory_bytes()
+    tk.Label(settings_frame, text="Memory Limit:").grid(row=6, column=0, sticky="w", pady=4)
+    memory_row = tk.Frame(settings_frame)
+    memory_row.grid(row=6, column=1, columnspan=2, sticky="w", pady=4)
+    tk.Entry(memory_row, textvariable=state.memory_value_var, width=10).pack(side="left")
+
+    for text, unit in (("% of memory", MEMORY_PERCENT_UNIT), ("MB", MEMORY_MB_UNIT)):
+        tk.Radiobutton(memory_row, text=text, value=unit, variable=state.memory_unit_var).pack(side="left", padx=(8, 0))
+    shown = {"unit": state.memory_unit_var.get()}
+
+    def switch_unit(*_args) -> None:
+        # A new unit shows the same limit converted (50% <-> 16000 MB on a 32000 MB computer). When settings
+        # are applied, the unit is set before the value, so the value set next replaces this conversion.
+        unit = state.memory_unit_var.get()
+        if unit != shown["unit"]:
+            state.memory_value_var.set(convert_memory_text(state.memory_value_var.get(), unit, total))
+            shown["unit"] = unit
+
+    state.memory_unit_var.trace_add("write", switch_unit)
+    memory_note = wrapping_label(settings_frame, text=memory_note_text(total), fg=MUTED, anchor="w", justify="left")
     bind_visibility(
         state, "options_help",
         lambda: memory_note.grid(row=7, column=0, columnspan=3, sticky="ew", pady=(0, 4)), memory_note.grid_remove,
@@ -254,21 +284,32 @@ def create_output_group(
 
 
 def create_archive_depth_row(group: tk.LabelFrame, state: GuiState, row: int) -> None:
-    """The nesting-depth drop-down under Scan Inside Archives. It is disabled while the scan is off."""
+    """
+    The nesting depth under Scan Inside Archives: a number of layers and an Unlimited checkbox. The number is
+    disabled while Unlimited is ticked, and both are disabled while the scan is off, because they do nothing then.
+    """
     tk.Label(group, text="Unpack Nested Archives Down To:").grid(row=row, column=0, sticky="w", padx=(24, 0), pady=2)
-    depth = ttk.Combobox(group, textvariable=state.archive_depth_var, values=depth_choices(), state="readonly", width=12)
-    depth.grid(row=row, column=1, sticky="w", padx=(12, 0), pady=2)
+    controls = tk.Frame(group)
+    controls.grid(row=row, column=1, sticky="w", padx=(12, 0), pady=2)
+    depth = tk.Entry(controls, textvariable=state.archive_depth_var, width=6)
+    depth.pack(side="left")
+    tk.Label(controls, text="layers").pack(side="left", padx=(4, 0))
+    unlimited = tk.Checkbutton(controls, text="Unlimited", variable=state.archive_unlimited_var)
+    unlimited.pack(side="left", padx=(12, 0))
     note = wrapping_label(group, text=ARCHIVE_DEPTH_NOTE, fg=MUTED, anchor="w", justify="left")
     bind_visibility(
         state, "options_help",
         lambda: note.grid(row=row + 1, column=1, sticky="ew", padx=(12, 0), pady=(0, 2)), note.grid_remove,
     )
 
-    def follow_scan(*_args) -> None:
-        depth.config(state="readonly" if state.scan_archives_var.get() else "disabled")
+    def follow(*_args) -> None:
+        scanning = state.scan_archives_var.get()
+        unlimited.config(state="normal" if scanning else "disabled")
+        depth.config(state="normal" if scanning and not state.archive_unlimited_var.get() else "disabled")
 
-    state.scan_archives_var.trace_add("write", follow_scan)
-    follow_scan()
+    state.scan_archives_var.trace_add("write", follow)
+    state.archive_unlimited_var.trace_add("write", follow)
+    follow()
 
 
 def expert_note(state: GuiState) -> str:

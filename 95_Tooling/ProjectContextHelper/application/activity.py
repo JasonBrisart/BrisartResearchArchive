@@ -19,8 +19,11 @@ Imports application/identity.py (the log's file name), application/storage.py (a
 Settings / parameters
 ---------------------
 The log lives beside the other state files (storage.application_dir(), or PCH_STATE_DIR). Each line
-  is "<local time with offset>  <EVENT>  key=value ...", values with spaces quoted and line breaks
-  removed. Events: EXPORT_STARTED, EXPORT_DONE (files, skipped, bytes, parts, seconds, memory peak
+  is "<local time>  <EVENT>  key=value ...", values with spaces quoted and line breaks removed.
+  Since v4.9.0 the time is local with AM/PM and the zone as letters (local_stamp,
+  zone_abbreviation: 2026-12-19 10:53:34 PM EST); lines written by v4.8.0 keep their -0500 offset.
+  The file is written oldest first (one append per line, so two processes never rewrite each
+  other's lines); read_log returns it newest first, which is how the window and --show-log show it. Events: EXPORT_STARTED, EXPORT_DONE (files, skipped, bytes, parts, seconds, memory peak
   and limit, folder), EXPORT_STOPPED (a completeness or memory stop), EXPORT_CANCELLED, EXPORT_FAILED,
   and AUTO_SCHEDULE. source says who started it: window, automatic, or command-line. At MAX_LOG_BYTES
   (1 MB) the log is renamed to pch_activity.log.1 (replacing an older one) and a new one starts.
@@ -30,7 +33,9 @@ Edge cases
 Logging never fails an export: a log that cannot be written is skipped silently. run_export records
   history and the log for a finished export even when a later step fails, and re-raises every
   export error after logging it, so callers keep their own messages. read_log returns the last lines,
-  or nothing when there is no log yet.
+  newest first, or nothing when there is no log yet or lines is 0 or less. Windows names zones in
+  words, so their initials are used: "W. Europe Standard Time" becomes WEST, which is not the usual
+  abbreviation for that zone.
 
 Known limitations
 -----------------
@@ -78,9 +83,34 @@ def _value(value: object) -> str:
     return f'"{text}"' if (" " in text or not text) else text
 
 
+def zone_abbreviation(moment: datetime.datetime) -> str:
+    """
+    The local time zone as letters: EST, CST, PDT, ... Linux and macOS already name it that way; Windows
+    names it in words ("Eastern Standard Time"), so a name with spaces becomes its initials. A zone with
+    no name, or one named by its offset (some zones are just "+0530"), is written UTC+5:30.
+    """
+    name = (moment.tzname() or "").strip()
+    if " " in name:
+        return "".join(word[0] for word in name.replace(".", " ").split() if word[0].isalpha()).upper()
+    if name and name[0].isalpha():
+        return name
+    offset = moment.utcoffset() or datetime.timedelta(0)
+    minutes = int(offset.total_seconds() // 60)
+    sign = "+" if minutes >= 0 else "-"
+    hours, rest = divmod(abs(minutes), 60)
+    return f"UTC{sign}{hours}" + (f":{rest:02d}" if rest else "")
+
+
+def local_stamp(moment: datetime.datetime | None = None) -> str:
+    """Local time with AM/PM and the zone's letters, for example 2026-12-19 10:53:34 PM EST."""
+    if moment is None or moment.tzinfo is None:
+        moment = (moment or datetime.datetime.now()).astimezone()
+    return f"{moment:%Y-%m-%d %I:%M:%S %p} {zone_abbreviation(moment)}"
+
+
 def log(event: str, app_dir: Path | None = None, **fields: object) -> None:
     """Append one line to the activity log. Never raises."""
-    stamp = datetime.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %z")
+    stamp = local_stamp()
     line = f"{stamp}  {event}" + "".join(f"  {key}={_value(value)}" for key, value in fields.items()) + "\n"
     try:
         with _LOCK:
@@ -98,10 +128,12 @@ def log(event: str, app_dir: Path | None = None, **fields: object) -> None:
 
 
 def read_log(lines: int = 50, app_dir: Path | None = None) -> list[str]:
-    """The last lines of the activity log, oldest first."""
+    """The last lines of the activity log, newest first."""
+    if lines <= 0:
+        return []
     try:
         with open(log_path(app_dir), encoding="utf-8", errors="replace") as handle:
-            return [line.rstrip("\n") for line in handle.readlines()[-max(0, lines):]]
+            return [line.rstrip("\n") for line in reversed(handle.readlines()[-lines:])]
     except OSError:
         return []
 

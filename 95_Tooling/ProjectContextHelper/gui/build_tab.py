@@ -10,8 +10,8 @@ Build the Build tab and run builds from the window: project folder selection, th
   settings, records history, and writes the activity log; the outcome becomes status bar text and
   dialogs, including the Build Complete message
   (show_build_complete, with its Git line from format_git_line, a Context Files line naming
-  the last part when a character limit split the context, and the memory peak against the limit
-  from format_memory_line).
+  the last part when a character limit split the context, and the memory line the export wrote
+  (BuildResult.memory_report)).
 
 Communication / relationships
 -----------------------------
@@ -274,13 +274,6 @@ def format_git_line(result: BuildResult) -> str:
     return f"Git: {branch_display} @ {commit_display} ({dirty_display})\n\n"
 
 
-def format_memory_line(result: BuildResult) -> str:
-    peak = f"{result.memory_peak / 1e6:.0f} MB"
-    if result.memory_budget is None:
-        return f"\nMemory peak: {peak} (the {result.memory_percent}% limit could not be applied)"
-    return f"\nMemory peak: {peak} of a {result.memory_budget / 1e6:.0f} MB limit ({result.memory_percent}%)"
-
-
 def show_build_complete(result: BuildResult) -> None:
     snapshot_line = f"\n- {result.snapshot_path}" if result.snapshot_path else ""
     parts = len(result.context_paths)
@@ -293,7 +286,7 @@ def show_build_complete(result: BuildResult) -> None:
             f"Included Files: {result.included_count}\n"
             f"Skipped Files: {result.skipped_count}"
             f"{parts_line}"
-            f"{format_memory_line(result)}"
+            f"\nMemory: {result.memory_report}"
             f"{snapshot_line}"
         ),
     )

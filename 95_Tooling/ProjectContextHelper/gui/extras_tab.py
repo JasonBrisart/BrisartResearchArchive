@@ -29,7 +29,8 @@ Section visibility keys: extras_git, extras_performance, extras_profiles, extras
   (automatic_exports.json) and Run Automatic Export Now starts one at once. The window checks
   FIRST_CHECK_MS (5 s) after opening and then every CHECK_EVERY_MS (60 s); an export is due when
   application/schedule.next_due says so, and uses the export settings the window shows at that
-  moment. The Activity Log box shows the last LOG_LINES lines, refreshed after every build.
+  moment. The Activity Log box shows the last LOG_LINES lines, newest at the top, in local time with
+  AM/PM and the time zone's letters (EST, CST, ...), refreshed after every build.
   The Git History Limit entry (git_limit_var) sits under Include Git State and is a plain
   non-negative whole number; it is validated when a build or profile save starts, like every size
   field, and it is part of a saved profile. The CPU Cores selector is read-only and lists Auto plus
@@ -229,6 +230,7 @@ def create_automatic_section(parent: tk.Frame, state: GuiState) -> None:
 
     log_frame = tk.LabelFrame(parent, text="Activity Log", padx=12, pady=12)
     log_frame.pack(fill="x", pady=(8, 0))
+    tk.Label(log_frame, text="Newest first, in this computer's local time.", fg=MUTED, anchor="w").pack(fill="x", pady=(0, 4))
     log_var = tk.StringVar(value="")
     wrapping_label(log_frame, textvariable=log_var, anchor="w", justify="left", font=("Consolas", 9)).pack(fill="x")
 

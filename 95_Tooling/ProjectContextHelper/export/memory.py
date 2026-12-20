@@ -14,29 +14,34 @@ Communication / relationships
 -----------------------------
 Imports nothing from the application. Imported by export/settings.py (the percent limits),
   export/scan.py (MemoryGuard), export/pipeline.py (creates the guard and reports its peak),
-  gui/state.py and gui/options_tab.py (the drop-down's range and the computer's size), and cli.py
-  (the --max-memory-percent help). export/snapshot.py, export/archives.py, and export/render.py
+  gui/state.py and gui/options_tab.py (the field's ranges and the computer's size), and cli.py
+  (the --max-memory-percent and --max-memory-mb help). export/snapshot.py, export/archives.py, and export/render.py
   receive the guard object from the pipeline without importing this module: the ZIP writer asks it
   for its in-flight bytes, the archive scanner checks it per member, and the manifest and summary
   record its limit and peak.
 
 Settings / parameters
 ---------------------
-MAX_MEMORY_PERCENT (60) is the hard ceiling: no setting lets an export plan for more than 60% of the
-  computer's physical memory. MIN_MEMORY_PERCENT (5) is the floor, DEFAULT_MEMORY_PERCENT (60) the
-  default in both profiles. The budget covers this whole process, so the window, Python itself, and
+The limit is a percent of physical memory, MIN_MEMORY_PERCENT (1) to MAX_MEMORY_PERCENT (100),
+  default DEFAULT_MEMORY_PERCENT (60) in both profiles (v4.8.0 allowed only 5 to 60), or, when
+  ScanSettings.max_memory_mb is set (megabytes, at least MIN_MEMORY_MB, 64), that many MB (1 MB =
+  1,000,000 bytes), never more than the computer has. An MB limit applies even when the computer's
+  size cannot be read. limit_text and describe give the one wording every interface shows. The budget covers this whole process, so the window, Python itself, and
   everything the export holds count. Sizing: each capture thread holds up to four file buffers of
   max_file_bytes + 1, so the thread count is cut until those buffers fit in half of what the budget
   leaves above the process's current use; the ZIP writer's in-flight compression is capped at a
   quarter of it (never above its old fixed 256 MB, never below 8 MB). Physical memory comes from
   GlobalMemoryStatusEx on Windows, sysconf on Linux and most Unix systems, and sysctl hw.memsize on
-  macOS; process use from GetProcessMemoryInfo on Windows, /proc/self/statm on Linux, and
-  ru_maxrss (the peak, not the current figure) elsewhere.
+  macOS; process use from K32GetProcessMemoryInfo on Windows (_windows_working_set, with argument and
+  return types declared so the 64-bit process handle is passed whole; v4.8.0 did not declare them, so
+  the call failed, the peak read 0 MB, and the limit was never checked there), /proc/self/statm on
+  Linux, and ru_maxrss (the peak, not the current figure) elsewhere. When use cannot be read at all,
+  measured stays False and describe says so instead of reporting a 0 MB peak.
 
 Edge cases
 ----------
-When the total cannot be read the guard has no budget (budget is None): nothing is capped or
-  stopped, and the export says the limit could not be applied. A check that finds the process over
+When the total cannot be read and the limit is a percent, the guard has no budget (budget is None):
+  nothing is capped or stopped, and the export says the limit could not be applied. A check that finds the process over
   budget first runs the garbage collector; if it is still over, it sets throttled, which drops
   capture to one thread for the rest of the export; a second check still over after throttling
   raises MemoryLimitExceeded, a ValueError, so both interfaces report it as Build Stopped and
@@ -69,9 +74,13 @@ import gc
 import os
 import sys
 
-MAX_MEMORY_PERCENT = 60
-MIN_MEMORY_PERCENT = 5
+MAX_MEMORY_PERCENT = 100
+MIN_MEMORY_PERCENT = 1
 DEFAULT_MEMORY_PERCENT = 60
+# A limit in MB (decimal, 1 MB = 1,000,000 bytes, like every size in the window) instead of a percent.
+NO_MEMORY_MB = 0
+MIN_MEMORY_MB = 64
+MB = 1_000_000
 ZIP_IN_FLIGHT_MAX = 256_000_000
 ZIP_IN_FLIGHT_MIN = 8_000_000
 BUFFERS_PER_THREAD = 4
@@ -113,18 +122,7 @@ def process_memory_bytes() -> int | None:
     """This process's resident memory in bytes (on systems without /proc or Windows, its peak), or None."""
     try:
         if sys.platform == "win32":
-            class _Counters(ctypes.Structure):
-                _fields_ = [("cb", ctypes.c_ulong), ("PageFaultCount", ctypes.c_ulong),
-                            ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
-                            ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
-                            ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t), ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
-                            ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
-            counters = _Counters()
-            counters.cb = ctypes.sizeof(_Counters)
-            process = ctypes.windll.kernel32.GetCurrentProcess()
-            if ctypes.windll.psapi.GetProcessMemoryInfo(process, ctypes.byref(counters), counters.cb):
-                return int(counters.WorkingSetSize)
-            return None
+            return _windows_working_set()
         try:
             with open("/proc/self/statm", "rb") as handle:
                 return int(handle.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
@@ -136,14 +134,65 @@ def process_memory_bytes() -> int | None:
         return None
 
 
+def _windows_working_set() -> int | None:
+    """
+    The working set from K32GetProcessMemoryInfo (psapi's GetProcessMemoryInfo on older Windows).
+    The argument and return types are declared on private library objects: without them ctypes
+    passes GetCurrentProcess's 64-bit pseudo-handle as a 32-bit int, the call fails, and v4.8.0
+    reported a peak of 0 MB on 64-bit Windows and never enforced the limit.
+    """
+    from ctypes import wintypes
+
+    class _Counters(ctypes.Structure):
+        _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+                    ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
+                    ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t), ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                    ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
+
+    kernel32 = ctypes.WinDLL("kernel32")
+    kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+    kernel32.GetCurrentProcess.argtypes = []
+    try:
+        query = kernel32.K32GetProcessMemoryInfo
+    except AttributeError:
+        query = ctypes.WinDLL("psapi").GetProcessMemoryInfo
+    query.argtypes = [wintypes.HANDLE, ctypes.POINTER(_Counters), wintypes.DWORD]
+    query.restype = wintypes.BOOL
+    counters = _Counters()
+    counters.cb = ctypes.sizeof(_Counters)
+    if query(kernel32.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+        return int(counters.WorkingSetSize) or None
+    return None
+
+
 class MemoryGuard:
-    def __init__(self, percent: int = DEFAULT_MEMORY_PERCENT, total: int | None = None, usage=process_memory_bytes) -> None:
+    def __init__(
+        self, percent: int = DEFAULT_MEMORY_PERCENT, megabytes: int = NO_MEMORY_MB,
+        total: int | None = None, usage=process_memory_bytes,
+    ) -> None:
         self.percent = max(MIN_MEMORY_PERCENT, min(MAX_MEMORY_PERCENT, int(percent)))
+        self.megabytes = max(0, int(megabytes))
         self.total = total if total is not None else total_memory_bytes()
-        self.budget = self.total * self.percent // 100 if self.total else None
+        if self.megabytes:
+            # A limit in MB applies even when the computer's size is unknown; it is never above the computer.
+            budget = self.megabytes * MB
+            self.budget = min(budget, self.total) if self.total else budget
+        else:
+            self.budget = self.total * self.percent // 100 if self.total else None
         self.usage = usage
-        self.peak = usage() or 0
+        first = usage()
+        self.measured = first is not None
+        self.peak = first or 0
         self.throttled = False
+
+    def limit_text(self) -> str:
+        """The limit as it was set: "4000 MB" or "60% of 33889 MB"."""
+        if self.megabytes:
+            return f"{self.megabytes} MB"
+        if self.total:
+            return f"{self.percent}% of {self.total / MB:.0f} MB"
+        return f"{self.percent}%"
 
     def headroom(self) -> int | None:
         """Bytes the budget leaves above what the process uses now, or None without a budget."""
@@ -172,6 +221,7 @@ class MemoryGuard:
         used = self.usage()
         if used is None:
             return
+        self.measured = True
         self.peak = max(self.peak, used)
         if self.budget is None or used <= self.budget:
             return
@@ -183,13 +233,15 @@ class MemoryGuard:
             self.throttled = True
             return
         raise MemoryLimitExceeded(
-            f"MEMORY LIMIT REACHED\n\nThe export was using {used / 1e6:.0f} MB while {phase or 'working'}, more than its limit of "
-            f"{self.budget / 1e6:.0f} MB ({self.percent}% of {self.total / 1e6:.0f} MB), even after slowing to one thread. "
-            "Nothing was published. Lower Max File MB, turn off the ZIP or archive scanning, or raise the memory limit "
-            f"(at most {MAX_MEMORY_PERCENT}%)."
+            f"MEMORY LIMIT REACHED\n\nThe export was using {used / MB:.0f} MB while {phase or 'working'}, more than its limit of "
+            f"{self.budget / MB:.0f} MB ({self.limit_text()}), even after slowing to one thread. "
+            "Nothing was published. Lower Max File MB, turn off the ZIP or archive scanning, or raise the memory limit."
         )
 
     def describe(self) -> str:
+        """One line for the summary, the Build Complete message, the command line, and the activity log."""
         if self.budget is None:
-            return f"{self.percent}% limit could not be applied (physical memory unknown)"
-        return f"peak {self.peak / 1e6:.0f} MB of a {self.budget / 1e6:.0f} MB limit ({self.percent}% of {self.total / 1e6:.0f} MB)"
+            return f"the {self.limit_text()} limit could not be applied (this computer's memory size could not be read)"
+        if not self.measured:
+            return f"limit {self.budget / MB:.0f} MB ({self.limit_text()}); this process's use could not be measured, so only thread and ZIP sizing applied"
+        return f"peak {self.peak / MB:.0f} MB of a {self.budget / MB:.0f} MB limit ({self.limit_text()})"

@@ -39,9 +39,11 @@ Settings / parameters
   every detected CPU core) or 1-32. Byte limits must be positive; negative detail and Git
   history limits count as 0. --progress writes phases to stderr so stdout stays parseable.
   The result lists every context part file, and omits the manifest and summary lines when
-  those files were turned off. --max-memory-percent N (5 to 60, default 60) is the share of the
-  computer's physical memory the export may plan for (export/memory.py); the result's Memory Peak
-  line gives the highest use seen against that limit. --every-hours H (0.25 to 720) exports now and
+  those files were turned off. --max-memory-percent N (1 to 100, default 60) is the share of the
+  computer's physical memory the export may plan for (export/memory.py); --max-memory-mb MB (at
+  least 64) sets the limit in MB instead, and the two cannot be combined. A percent flag clears an
+  MB limit from remembered settings or a profile. The result's Memory line is the export's own
+  (BuildResult.memory_report): the peak against the limit. --show-log lists the newest line first. --every-hours H (0.25 to 720) exports now and
   again every H hours in the foreground until Ctrl+C, each run a new timestamped folder; a run that
   stops or fails is printed and logged and the next run still happens. --max-runs N ends the loop
   after N exports. --show-log [N] prints the last N (default 50) activity log lines and exits. Every successful export is added to history; --remember-settings and --save-profile NAME
@@ -82,6 +84,7 @@ From the directory containing run.py (or with its full path from anywhere):
     python run.py "/path/to/project" --workers 4 --progress
     python run.py "/path/to/project" --max-context-chars 500000 --no-summary-file
     python run.py "/path/to/project" --max-memory-percent 40
+    python run.py "/path/to/project" --max-memory-mb 4000
     python run.py "/path/to/project" --every-hours 6
     python run.py --show-log 20
     python run.py "/path/to/project" --save-profile "Review"
@@ -108,7 +111,7 @@ from export.settings import (
     settings_for_profile,
 )
 from application import activity, schedule, storage
-from export.memory import MAX_MEMORY_PERCENT, MIN_MEMORY_PERCENT
+from export.memory import DEFAULT_MEMORY_PERCENT, MAX_MEMORY_PERCENT, MIN_MEMORY_MB, MIN_MEMORY_PERCENT
 import time
 
 
@@ -175,9 +178,14 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Capture threads: 'auto' (default, every detected CPU core) or 1-{MAX_WORKERS}.",
     )
     parser.add_argument("--progress", action="store_true", help="Print build phases to stderr.")
-    parser.add_argument(
+    memory = parser.add_mutually_exclusive_group()
+    memory.add_argument(
         "--max-memory-percent", type=int, default=None, metavar="N",
-        help=f"Most of this computer's memory an export may use, in percent ({MIN_MEMORY_PERCENT}-{MAX_MEMORY_PERCENT}, default {MAX_MEMORY_PERCENT}).",
+        help=f"Most of this computer's memory an export may use, in percent ({MIN_MEMORY_PERCENT}-{MAX_MEMORY_PERCENT}, default {DEFAULT_MEMORY_PERCENT}).",
+    )
+    memory.add_argument(
+        "--max-memory-mb", type=int, default=None, metavar="MB",
+        help=f"The same limit in MB (1 MB = 1,000,000 bytes, at least {MIN_MEMORY_MB}) instead of a percent.",
     )
     parser.add_argument(
         "--every-hours", default=None, metavar="H",
@@ -237,6 +245,9 @@ def settings_from_args(args):
         settings.skipped_details_limit = max(0, args.skipped_details_limit)
     if args.max_memory_percent is not None:
         settings.max_memory_percent = args.max_memory_percent
+        settings.max_memory_mb = 0  # a percent on the command line replaces an MB limit from a profile
+    if args.max_memory_mb is not None:
+        settings.max_memory_mb = args.max_memory_mb
     if args.max_context_chars is not None:
         settings.max_context_chars = args.max_context_chars
     for dest, field in OPTIONAL_OUTPUT_FIELDS.items():
@@ -412,13 +423,7 @@ def main() -> None:
     print(f"Skipped Files : {result.skipped_count}")
     print(f"Included Bytes: {result.total_included_bytes}")
     print(f"Capture Workers: {result.capture_workers}")
-    print(f"Memory Peak   : {describe_memory(result)}")
-
-
-def describe_memory(result) -> str:
-    if result.memory_budget is None:
-        return f"{result.memory_peak / 1e6:.0f} MB (limit of {result.memory_percent}% not applied: physical memory unknown)"
-    return f"{result.memory_peak / 1e6:.0f} MB of a {result.memory_budget / 1e6:.0f} MB limit ({result.memory_percent}%)"
+    print(f"Memory        : {result.memory_report}")
 
 
 def run_repeatedly(args, settings, every_hours: float, progress) -> None:

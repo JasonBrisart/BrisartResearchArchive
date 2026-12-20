@@ -42,7 +42,10 @@ Verify the desktop window's behavior without a display: every control exists, Bu
   Exports tab filters, sizes, describes a folder's parts and ZIP, copies a path, reuses a project
   folder, opens only the export's own context file, opens the folder on double-click, removes one
   entry without deleting its folder, and treats its placeholder rows as no selection; that the
-  Memory Limit drop-down sits in Export Settings, offers 5% to 60% only, and clamps anything else;
+  Memory Limit is typed in Export Settings in % (1 to 100) or MB (at least 64), converts when the
+  unit is switched, refuses anything else, keeps the loaded percent with an MB limit, and survives a
+  saved profile; that the nested-archive depth is typed (1 to 99) with an Unlimited checkbox that
+  disables it; that the Activity Log shows the newest line first;
   and that Automatic Exports refuses a bad interval or an empty folder, saves a valid plan, runs an
   export when due without any dialog, does not run again before the interval, runs at once on Run
   Automatic Export Now, and shows both exports in the Activity Log. The random settings also cover
@@ -162,7 +165,7 @@ class GuiTests(unittest.TestCase):
             assert build_button.options.get('state') == 'normal'
             assert 'Build Complete' in [m[1] for m in fake_tk.MESSAGES], fake_tk.MESSAGES
             done = [m for m in fake_tk.MESSAGES if m[1] == 'Build Complete'][-1]
-            assert 'Memory peak: ' in done[2] and '(60%)' in done[2] or 'could not be applied' in done[2], done
+            assert 'Memory: peak ' in done[2] and '(60% of ' in done[2], done
             assert state.last_export_dir is not None and state.last_export_dir.is_dir()
             tree = [w for w in fake_tk.REGISTRY if w.kind == 'Treeview'][0]
             rows = [tree.items[i] for i in tree.get_children()]
@@ -380,18 +383,19 @@ class GuiTests(unittest.TestCase):
             box = labelled('Checkbutton', 'Scan Inside Archives')[0]
             assert inside(box, options_frame) and box.options['variable'] is state.scan_archives_var
             assert state.scan_archives_var.get() is False and build_settings_from_state(state).scan_archives is False
-            combo = [w for w in fake_tk.REGISTRY if w.kind == 'Combobox' and w.options.get('textvariable') is state.archive_depth_var][0]
-            assert inside(combo, options_frame) and combo.options['state'] == 'disabled', 'the depth does nothing while the scan is off'
-            values = list(combo.options['values'])
-            assert values[0] == '1 layer' and values[1] == '2 layers' and values[98] == '99 layers' and values[-1] == 'Unlimited' and len(values) == 100, values[:3]
+            entry = [w for w in fake_tk.REGISTRY if w.kind == 'Entry' and w.options.get('textvariable') is state.archive_depth_var][0]
+            unlimited = [w for w in fake_tk.REGISTRY if w.kind == 'Checkbutton' and w.options.get('variable') is state.archive_unlimited_var][0]
+            assert inside(entry, options_frame) and entry.master is unlimited.master
+            assert not [w for w in fake_tk.REGISTRY if w.kind == 'Combobox' and inside(w, options_frame)], 'no drop-downs left on Options'
+            assert entry.options['state'] == 'disabled' and unlimited.options['state'] == 'disabled', 'the depth does nothing while the scan is off'
             assert [w for w in fake_tk.REGISTRY if w.kind == 'Label' and w.options.get('text') == 'Unpack Nested Archives Down To:']
-            assert state.archive_depth_var.get() == '10 layers' and build_settings_from_state(state).archive_depth == 10
+            assert state.archive_depth_var.get() == '10' and state.archive_unlimited_var.get() is False
+            assert build_settings_from_state(state).archive_depth == 10
             state.scan_archives_var.set(True)
-            assert combo.options['state'] == 'readonly'
-            state.scan_archives_var.set(False)
-            assert combo.options['state'] == 'disabled'
-            state.scan_archives_var.set(True)
-            state.archive_depth_var.set('Unlimited')
+            assert entry.options['state'] == 'normal' and unlimited.options['state'] == 'normal'
+            state.archive_unlimited_var.set(True)
+            assert entry.options['state'] == 'disabled', 'the number is greyed out while Unlimited is ticked'
+            assert state.archive_depth_var.get() == '10', 'the number stays for when Unlimited is unticked'
             built = build_settings_from_state(state)
             assert built.scan_archives is True and built.archive_depth == 'unlimited'
             state.custom_profile_var.set('Lister')
@@ -399,13 +403,22 @@ class GuiTests(unittest.TestCase):
             saved = storage.load_profile('Lister')
             assert saved.scan_archives is True and saved.archive_depth == 'unlimited'
             state.profile_var.set('standard')
-            assert state.scan_archives_var.get() is False and state.archive_depth_var.get() == '10 layers', 'a built-in profile restores the defaults'
+            assert state.scan_archives_var.get() is False and state.archive_depth_var.get() == '10' and not state.archive_unlimited_var.get(), 'a built-in profile restores the defaults'
             fake_tk.buttons('Load Selected')[0].invoke()
-            assert state.scan_archives_var.get() is True and state.archive_depth_var.get() == 'Unlimited'
-            state.archive_depth_var.set('1 layer')
-            assert build_settings_from_state(state).archive_depth == 1
-            state.archive_depth_var.set('37 layers')
-            assert build_settings_from_state(state).archive_depth == 37
+            assert state.scan_archives_var.get() is True and state.archive_unlimited_var.get() is True
+            state.archive_unlimited_var.set(False)
+            assert entry.options['state'] == 'normal'
+            for text, wanted in (('1', 1), (' 37 ', 37), ('99', 99), ('250', None), ('0', None), ('', None), ('ten', None)):
+                state.archive_depth_var.set(text)
+                if wanted is None:
+                    try:
+                        build_settings_from_state(state)
+                    except ValueError as exc:
+                        assert 'Unpack Nested Archives Down To must be a whole number from 1 to 99' in str(exc), exc
+                    else:
+                        raise AssertionError(text)
+                else:
+                    assert build_settings_from_state(state).archive_depth == wanted, text
         ''')
 
     def test_cpu_selector_lists_only_this_machines_cores(self):
@@ -938,8 +951,8 @@ class GuiTests(unittest.TestCase):
                 assert shown == labels, (title, shown)
             assert [w.options['text'] for w in outputs.children if w.kind == 'LabelFrame'] == list(expected)
             assert not [w for w in outputs.children if w.kind == 'Checkbutton'], 'every checkbox is inside a group'
-            depth = [w for w in fake_tk.REGISTRY if w.kind == 'Combobox' and w.options.get('textvariable') is state.archive_depth_var][0]
-            assert depth.master is labelled('LabelFrame', 'File Contents')[0], 'the depth control sits with its checkbox'
+            depth = [w for w in fake_tk.REGISTRY if w.kind == 'Entry' and w.options.get('textvariable') is state.archive_depth_var][0]
+            assert depth.master.master is labelled('LabelFrame', 'File Contents')[0], 'the depth control sits with its checkbox'
             names = {'Include Table of Contents': 'include_table_of_contents', 'Include Export Settings': 'include_export_settings',
                      'Include File Type Summary': 'include_type_summary', 'Include Largest Files': 'include_largest_files'}
             archive = settings_for_profile('archive')
@@ -1090,7 +1103,8 @@ class GuiTests(unittest.TestCase):
                 s.archive_depth = rng.choice([1, 2, 10, 99, 'unlimited'])
                 s.output_dir_name = rng.choice(['PROJECT_CONTEXT_EXPORTS', 'my exports', 'out/deep'])
                 s.max_context_chars = rng.choice([0, 10000, 123456, 10 ** 9])
-                s.max_memory_percent = rng.choice([5, 30, 45, 60])
+                s.max_memory_percent = rng.choice([1, 30, 60, 100])
+                s.max_memory_mb = rng.choice([0, 0, 64, 4000])
                 for name in ScanSettings.__dataclass_fields__:
                     if isinstance(getattr(s, name), bool):
                         setattr(s, name, rng.random() < 0.5)
@@ -1135,16 +1149,53 @@ class GuiTests(unittest.TestCase):
             assert state.require_complete_var.get() is True
         ''')
 
-    def test_memory_limit_sits_in_export_settings_and_reaches_the_settings(self):
+    def test_memory_limit_is_typed_in_percent_or_mb(self):
         self.run_scenario('''
-            boxes = [w for w in fake_tk.REGISTRY if w.kind == 'Combobox' and w.options.get('textvariable') is state.memory_percent_var]
-            assert len(boxes) == 1 and boxes[0].master.options.get('text') == 'Export Settings'
-            values = list(boxes[0].options['values'])
-            assert values[0] == '5%' and values[-1] == '60%' and '65%' not in values, values
-            assert state.memory_percent_var.get() == '60%' and build_settings_from_state(state).max_memory_percent == 60
-            for label, wanted in (('25%', 25), ('95%', 60), ('2%', 5), ('nonsense', 60)):
-                state.memory_percent_var.set(label)
-                assert build_settings_from_state(state).max_memory_percent == wanted, label
+            import gui.options_tab
+            entry = [w for w in fake_tk.REGISTRY if w.kind == 'Entry' and w.options.get('textvariable') is state.memory_value_var][0]
+            radios = [w for w in fake_tk.REGISTRY if w.kind == 'Radiobutton' and w.options.get('variable') is state.memory_unit_var]
+            assert [r.options['text'] for r in radios] == ['% of memory', 'MB']
+            assert entry.master.master.options.get('text') == 'Export Settings' and all(r.master is entry.master for r in radios)
+            assert (state.memory_value_var.get(), state.memory_unit_var.get()) == ('60', '%')
+            built = build_settings_from_state(state)
+            assert (built.max_memory_percent, built.max_memory_mb) == (60, 0)
+            for text, wanted in (('1', 1), ('100', 100), (' 75% ', 75)):
+                state.memory_value_var.set(text)
+                assert build_settings_from_state(state).max_memory_percent == wanted, text
+            for text in ('0', '101', '', 'lots', '50.5'):
+                state.memory_value_var.set(text)
+                try:
+                    build_settings_from_state(state)
+                except ValueError as exc:
+                    assert 'Memory Limit in % must be a whole number from 1 to 100' in str(exc), exc
+                else:
+                    raise AssertionError(text)
+            state.memory_value_var.set('40')
+            radios[1].invoke()
+            total = gui.options_tab.total_memory_bytes()
+            assert state.memory_unit_var.get() == 'MB'
+            assert state.memory_value_var.get() == str(max(64, round(total / 1e6 * 40 / 100))), 'switching shows the same limit in MB'
+            state.memory_value_var.set('2,000')
+            built = build_settings_from_state(state)
+            assert (built.max_memory_percent, built.max_memory_mb) == (60, 2000), 'an MB limit keeps the loaded percent'
+            radios[0].invoke()
+            assert state.memory_value_var.get() == str(max(1, min(100, round(2000 * 100 / (total / 1e6)))))
+            radios[1].invoke()
+            state.memory_value_var.set('63')
+            try:
+                build_settings_from_state(state)
+            except ValueError as exc:
+                assert 'Memory Limit in MB must be a whole number of at least 64' in str(exc), exc
+            else:
+                raise AssertionError('63 MB')
+            state.memory_value_var.set('3000')
+            state.custom_profile_var.set('Small')
+            fake_tk.buttons('Save Current As')[0].invoke()
+            assert storage.load_profile('Small').max_memory_mb == 3000
+            state.profile_var.set('standard')
+            assert (state.memory_value_var.get(), state.memory_unit_var.get()) == ('60', '%'), 'a built-in profile restores 60%'
+            fake_tk.buttons('Load Selected')[0].invoke()
+            assert (state.memory_value_var.get(), state.memory_unit_var.get()) == ('3000', 'MB'), 'loading sets the unit, then the value'
         ''')
 
     def test_automatic_exports_save_run_and_log(self):
@@ -1153,7 +1204,7 @@ class GuiTests(unittest.TestCase):
             frame = labelled('LabelFrame', 'Automatic Exports')[0]
             hours, folder = [w for w in fake_tk.REGISTRY if w.kind == 'Entry' and inside(w, frame)]
             enabled = [w for w in fake_tk.REGISTRY if w.kind == 'Checkbutton' and inside(w, frame)][0]
-            log_label = [w for w in fake_tk.REGISTRY if w.kind == 'Label' and inside(w, labelled('LabelFrame', 'Activity Log')[0])][0]
+            log_label = [w for w in fake_tk.REGISTRY if w.kind == 'Label' and 'textvariable' in w.options and inside(w, labelled('LabelFrame', 'Activity Log')[0])][0]
             assert 'Nothing logged yet' in log_label.options['textvariable'].get()
             enabled.options['variable'].set(True)
             hours.options['textvariable'].set('0.1')
@@ -1183,6 +1234,7 @@ class GuiTests(unittest.TestCase):
             assert len(list((project / 'PROJECT_CONTEXT_EXPORTS').iterdir())) == 2
             text = log_label.options['textvariable'].get()
             assert text.count('EXPORT_DONE') == 2 and 'source=automatic' in text and 'AUTO_SCHEDULE' in text, text
+            assert text.splitlines()[0].split('  ')[1] == 'EXPORT_DONE', 'the newest line is at the top'
             assert storage.load_history()[0].export_dir == str(state.last_export_dir)
         ''')
 

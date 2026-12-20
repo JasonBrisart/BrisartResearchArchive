@@ -30,9 +30,11 @@ Presets differ only in extensions, size limits, which detail sections are on, th
   required. Archive (the default): 2000000 per file, 100000000 total, everything on,
   completeness required. Both enable ZIP and redaction, disable Git State, and use
   workers='auto'. max_memory_percent (v4.8.0) is the share of physical memory an export may plan for:
-  a whole number from MIN_MEMORY_PERCENT (5) to MAX_MEMORY_PERCENT (60), default 60 in both presets;
-  validate_settings refuses anything outside that range, so no saved file or flag can raise it above
-  60. Settings saved before v4.8.0 have no key and load with 60.
+  a whole number from MIN_MEMORY_PERCENT (1) to MAX_MEMORY_PERCENT (100), default 60 in both presets
+  (v4.8.0 allowed 5 to 60). max_memory_mb (v4.9.0) sets the limit in MB (1 MB = 1,000,000 bytes)
+  instead: 0 (NO_MEMORY_MB, the default) uses the percent, any other value must be at least
+  MIN_MEMORY_MB (64) and replaces it. Settings saved before v4.9.0 have no max_memory_mb and load
+  with 0, so their percent still applies; settings saved before v4.8.0 load with 60%.
 
 workers is 'auto' or a whole number 1-MAX_WORKERS (32). 'auto' runs one thread per logical
   core the OS reports for this process; an explicit count is clamped to that, so a profile
@@ -49,14 +51,16 @@ Brisart Custom Code (BCC) is supported by both presets. BCC_LANGUAGE_EXTENSIONS 
   because those names also turn up in projects that are not BCC. build/ stays excluded, but in
   a BCC repository root export/scan.py reads its results: the files directly in build/ and in
   the newest build/output/runs/<run>/ whose extension is in BCC_RESULT_FILE_EXTENSIONS and is
-  included. The seed's bcc.exe itself is
-  never exported (.exe is an excluded suffix); seed/bcc.exe.sha256 and bcc.exe.seal record it.
+  included. Since v4.9.0 the archive profile includes .exe (PROGRAM_EXTENSIONS) and .exe is no longer
+  an excluded suffix, so the seed's bcc.exe is exported: its exact bytes and hash go into the ZIP and
+  the manifest, and PROJECT_CONTEXT.md lists it as a binary file without its contents. Like any file
+  it must fit in max_file_bytes, or the archive profile's completeness check stops the export.
   BCC_GENERATED_DIRS (.bcc-runlog, .bcc-revisions, .bcc-lease, .bcc-tmp) are what bcc writes
   beside a repository (the run log, revision history, leases, and scratch files) and are in
   DEFAULT_EXCLUDE_DIRS, so run log and revision history files are exported only after those two
   names are removed from Excluded folders (Expert Mode); the .bcc-ledger-<version> folders are not
-  excluded, so the archive profile exports the ledger. A compiled .bccbin and every .exe are binary,
-  so they are not included extensions. The BCC signing keys
+  excluded, so the archive profile exports the ledger. A compiled .bccbin is not an included
+  extension. The BCC signing keys
   live outside a repository (BCC_KEYRING, else %USERPROFILE%\\.bcc-keys) as .key files, and
   .key is an excluded suffix, so an export of a repository holds no key.
 
@@ -96,7 +100,8 @@ validate_settings returns a validated deep copy and raises ValueError for an uns
   output folder name, an empty extension list, an
   extension or suffix without a leading dot (or a lone "."), a folder or file exclusion containing a
   path separator, and a max_context_chars other than 0 or a whole number of at least
-  MIN_CONTEXT_CHARS (True and "20000" included). Those last three would otherwise be accepted and silently do nothing. Core
+  MIN_CONTEXT_CHARS (True and "20000" included), a max_memory_percent outside 1-100, and a
+  max_memory_mb other than 0 or at least MIN_MEMORY_MB. Those last three would otherwise be accepted and silently do nothing. Core
   detection never returns less than 1.
 
 Known limitations
@@ -105,7 +110,8 @@ Settings saved before v4.4.0 (last-used settings, custom profiles) hold their ow
   the first start of v4.4.0 application/storage.py's upgrade_saved_lists_once adds the BCC names
   to them once (upgrade_saved_lists here does the adding, and SAVED_LISTS_KEY marks an entry as
   done; v4.5.0 raised it to 2 so archive entries also get .out and .err, v4.7.0 to 3 for .led, .chain, .code, and .history,
-  and v4.8.0 to 4, which adds CREDENTIAL_FILES and CREDENTIAL_SUFFIXES to the exclusions of every entry). It only adds: archive
+  v4.8.0 to 4, which adds CREDENTIAL_FILES and CREDENTIAL_SUFFIXES to the exclusions of every entry, and v4.9.0
+  to 5, which adds .exe to archive entries' extensions and removes it from every entry's excluded suffixes). Apart from that one removal it only adds: archive
   entries get the language, recorded, and result extensions, standard entries only the
   language ones, every entry the generated folders; a name removed afterwards stays removed. A .bccpkg or other BCC file is read as UTF-8 text for PROJECT_CONTEXT.md (invalid bytes become replacement
   characters); the ZIP and the hashes always hold the exact bytes.
@@ -139,7 +145,7 @@ from typing import Any
 import os
 
 from application.identity import EXPORTS_DIRNAME, OUTPUT_FILENAMES, STATE_FILENAMES
-from export.memory import DEFAULT_MEMORY_PERCENT, MAX_MEMORY_PERCENT, MIN_MEMORY_PERCENT
+from export.memory import DEFAULT_MEMORY_PERCENT, MAX_MEMORY_PERCENT, MIN_MEMORY_MB, MIN_MEMORY_PERCENT, NO_MEMORY_MB
 
 UNLIMITED_DEPTH = "unlimited"
 MAX_ARCHIVE_DEPTH = 99
@@ -188,7 +194,7 @@ BCC_GENERATED_DIRS = frozenset({".bcc-runlog", ".bcc-revisions", ".bcc-lease", "
 # they were saved with. Entries without it were saved before the BCC lists existed; upgrade_saved_lists
 # adds the BCC entries to them once.
 SAVED_LISTS_KEY = "lists_version"
-SAVED_LISTS_VERSION = 4
+SAVED_LISTS_VERSION = 5
 # Files that hold credentials by convention: package-registry and Git credential stores, SSH private keys, and
 # the JSON and YAML key files cloud SDKs and frameworks write. Several of them end in an included extension
 # (.json, .yml, .yaml), so without these names an archive export would embed them. Excluded in both presets and,
@@ -210,7 +216,9 @@ STANDARD_EXTENSIONS = frozenset({
     ".yaml", ".yml", ".html", ".css", ".js", ".ts", ".tsx", ".jsx",
     ".sql", ".xml", ".bat", ".ps1", ".sh", ".gitignore", ".dockerignore",
 }) | BCC_LANGUAGE_EXTENSIONS
-ARCHIVE_EXTENSIONS = STANDARD_EXTENSIONS | BCC_RECORDED_EXTENSIONS | BCC_RESULT_EXTENSIONS | BCC_RECORD_EXTENSIONS | {
+# Windows programs, kept byte for byte in the ZIP; the context file lists them without their contents.
+PROGRAM_EXTENSIONS = frozenset({".exe"})
+ARCHIVE_EXTENSIONS = STANDARD_EXTENSIONS | BCC_RECORDED_EXTENSIONS | BCC_RESULT_EXTENSIONS | BCC_RECORD_EXTENSIONS | PROGRAM_EXTENSIONS | {
     ".rst", ".log", ".env.example", ".sample", ".template", ".lock",
     ".java", ".c", ".cpp", ".h", ".hpp", ".cs", ".go", ".rs", ".rb",
     ".php", ".swift", ".kt", ".kts", ".r", ".m", ".mm", ".pl", ".lua",
@@ -226,7 +234,7 @@ DEFAULT_EXCLUDE_FILES = frozenset({
     *CREDENTIAL_FILES,
 })
 DEFAULT_EXCLUDE_SUFFIXES = frozenset({
-    ".pem", ".key", ".crt", ".pfx", ".p12", ".sqlite", ".db", ".exe",
+    ".pem", ".key", ".crt", ".pfx", ".p12", ".sqlite", ".db",
     ".dll", ".so", ".dylib", ".png", ".jpg", ".jpeg", ".gif", ".webp",
     ".ico", ".pdf", ".zip", ".7z", ".rar", *CREDENTIAL_SUFFIXES,
 })
@@ -247,7 +255,7 @@ _PRESETS: dict[str, dict[str, Any]] = {
 }
 
 _SET_FIELDS = ("include_extensions", "exclude_dirs", "exclude_files", "exclude_suffixes")
-_INT_FIELDS = ("max_file_bytes", "max_total_bytes", "skipped_details_limit", "git_state_commit_limit", "max_context_chars", "max_memory_percent")
+_INT_FIELDS = ("max_file_bytes", "max_total_bytes", "skipped_details_limit", "git_state_commit_limit", "max_context_chars", "max_memory_percent", "max_memory_mb")
 _BOOL_FIELDS = (
     "include_snapshot_zip", "redact_sensitive_lines", "include_hashes", "include_line_counts",
     "include_folder_tree", "include_file_index", "include_file_contents", "include_skipped_details",
@@ -296,6 +304,7 @@ class ScanSettings:
     workers: int | str = AUTO_WORKERS
     max_context_chars: int = NO_CONTEXT_LIMIT
     max_memory_percent: int = DEFAULT_MEMORY_PERCENT
+    max_memory_mb: int = NO_MEMORY_MB
 
     def to_jsonable(self) -> dict[str, Any]:
         data = asdict(self)
@@ -331,9 +340,11 @@ def upgrade_saved_lists(raw: Any) -> bool:
     extensions when the entry was saved from the archive profile; version 2 adds the BCC
     result extensions (.out, .err) to archive entries; version 3 adds the BCC record extensions (.led,
     .chain, .code, .history) to archive entries; version 4 adds CREDENTIAL_FILES to the excluded files
-    and CREDENTIAL_SUFFIXES to the excluded suffixes of every entry. Entries only ever gain names, never
-    lose one, and an entry already marked with SAVED_LISTS_VERSION is left alone, so a name
-    removed afterwards stays removed. A list that is missing or is not a list of text is left
+    and CREDENTIAL_SUFFIXES to the excluded suffixes of every entry; version 5 adds .exe to the included
+    extensions of archive entries and removes .exe from the excluded suffixes of every entry (the only
+    name an upgrade has ever removed, because an excluded .exe would cancel the new extension). An
+    entry already marked with SAVED_LISTS_VERSION is left alone, so a name added or removed afterwards
+    stays that way. A list that is missing or is not a list of text is left
     as it is.
     """
     if not isinstance(raw, dict):
@@ -352,14 +363,19 @@ def upgrade_saved_lists(raw: Any) -> bool:
         extensions = extensions | BCC_RESULT_EXTENSIONS
     if saved < 3 and archive:
         extensions = extensions | BCC_RECORD_EXTENSIONS
+    if saved < 5 and archive:
+        extensions = extensions | PROGRAM_EXTENSIONS
     files: frozenset[str] = CREDENTIAL_FILES if saved < 4 else frozenset()
     suffixes: frozenset[str] = CREDENTIAL_SUFFIXES if saved < 4 else frozenset()
-    for name, additions in (
-        ("include_extensions", extensions), ("exclude_dirs", folders), ("exclude_files", files), ("exclude_suffixes", suffixes),
+    # Version 5 is the one removal: .exe stops being an excluded suffix, or the extension added above would do nothing.
+    removed_suffixes: frozenset[str] = PROGRAM_EXTENSIONS if saved < 5 else frozenset()
+    for name, additions, removals in (
+        ("include_extensions", extensions, frozenset()), ("exclude_dirs", folders, frozenset()),
+        ("exclude_files", files, frozenset()), ("exclude_suffixes", suffixes, removed_suffixes),
     ):
         current = raw.get(name)
         if isinstance(current, list) and all(isinstance(item, str) for item in current):
-            raw[name] = sorted(set(current) | additions)
+            raw[name] = sorted((set(current) | additions) - removals)
     raw[SAVED_LISTS_KEY] = SAVED_LISTS_VERSION
     return True
 
@@ -440,8 +456,12 @@ def validate_settings(settings: ScanSettings) -> ScanSettings:
     memory = settings.max_memory_percent
     if type(memory) is not int or not MIN_MEMORY_PERCENT <= memory <= MAX_MEMORY_PERCENT:
         raise ValueError(
-            f"max_memory_percent must be a whole number from {MIN_MEMORY_PERCENT} to {MAX_MEMORY_PERCENT} (got {memory!r}); "
-            f"an export never plans for more than {MAX_MEMORY_PERCENT}% of the computer's memory."
+            f"max_memory_percent must be a whole number from {MIN_MEMORY_PERCENT} to {MAX_MEMORY_PERCENT} (got {memory!r})."
+        )
+    megabytes = settings.max_memory_mb
+    if type(megabytes) is not int or (megabytes != NO_MEMORY_MB and megabytes < MIN_MEMORY_MB):
+        raise ValueError(
+            f"max_memory_mb must be 0 (use max_memory_percent) or a whole number of at least {MIN_MEMORY_MB} (got {megabytes!r})."
         )
     depth = settings.archive_depth
     if depth != UNLIMITED_DEPTH and (type(depth) is not int or not 1 <= depth <= MAX_ARCHIVE_DEPTH):

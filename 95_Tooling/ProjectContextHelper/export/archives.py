@@ -13,7 +13,7 @@ Open every archive and compressed folder in a project, read every file inside it
 Communication / relationships
 -----------------------------
 Imports application/identity.py (INTERNAL_NAME_PREFIX, is_export_output_name), export/events.py
-  (checkpoint), export/scan.py (Exclusions, visible_name), and export/settings.py (ScanSettings,
+  (checkpoint), export/scan.py (Exclusions, is_binary, visible_name), and export/settings.py (ScanSettings,
   SECRET_SUFFIXES, UNLIMITED_DEPTH). Imported by export/pipeline.py
   (scan_archives, only when scan_archives is on) and export/render.py (ArchiveReport,
   ArchiveEntry, archive_tree, display_size). ZIP, TAR, gzip, bzip2, and xz are read with the
@@ -56,7 +56,8 @@ An archive that cannot be read (damaged, password-protected, or a format with no
   both a file and a folder inside one archive (docs and docs/readme.txt) is drawn as the folder, with
   the file's size beside it. Whether
   a file is text is decided from its content (a NUL byte in the first 8192 bytes, or mostly
-  undecodable bytes, makes it binary), not from its extension. Archives are recognised by file
+  undecodable bytes, makes it binary; export/scan.py's is_binary, the same rule the project's own
+  files follow), not from its extension. Archives are recognised by file
   extension only, so a .docx or .xlsx (which are ZIP files) is one file, not an archive. Links
   inside archives are listed and never followed, and a link that an extraction leaves in the
   scratch folder is skipped. Entry names with backslashes are shown with forward slashes. A
@@ -114,7 +115,7 @@ import zlib
 
 from application.identity import INTERNAL_NAME_PREFIX, is_export_output_name
 from export.events import Progress, checkpoint
-from export.scan import Exclusions, visible_name
+from export.scan import Exclusions, is_binary, visible_name
 from export.settings import SECRET_SUFFIXES, UNLIMITED_DEPTH, ScanSettings
 
 # Longest suffix first, so .tar.gz is a TAR and not a gzip file.
@@ -413,15 +414,6 @@ _READERS = {"zip": _zip_members, "tar": _tar_members, "stream": _stream_members,
 
 # --- scanning ----------------------------------------------------------------------------------
 
-def _is_binary(sample: bytes) -> bool:
-    if b"\x00" in sample:
-        return True
-    if not sample:
-        return False
-    text = sample.decode("utf-8", errors="replace")
-    return text.count("\ufffd") > max(2, len(text) // 10)
-
-
 def _copy_limited(source: BinaryIO, target: BinaryIO, scanner: _Scanner) -> bool:
     """Copy a nested archive out, counting every byte against the budget. False when the budget ran out."""
     while True:
@@ -482,7 +474,7 @@ def _scan_member(scanner: _Scanner, report: ArchiveReport, prefix: str, member: 
         allowed = min(settings.max_file_bytes, scanner.budget.left)
         with member.opener() as handle:  # type: ignore[misc]
             sample = handle.read(min(SAMPLE_BYTES, allowed + 1))
-            if _is_binary(sample):
+            if is_binary(sample):
                 entry.status, entry.note = "binary", "Binary file; its contents are not shown."
                 return
             data = sample + handle.read(allowed + 1 - len(sample))

@@ -14,8 +14,8 @@ Hold the window's shared state (GuiState: the Tk variables behind every control,
   optional_section, expert_section, has_visible_sections), owns the four Advanced Filters'
   comparison with, and reset to, the selected profile's defaults (advanced_filters_differ,
   reset_advanced_filters) and the expert output switches' comparison (EXPERT_OUTPUT_VARS,
-  expert_outputs_differ), converts the Memory Limit drop-down (memory_choices, memory_to_label,
-  label_to_memory), restores the preferences and last-used settings at startup, and autosaves the
+  expert_outputs_differ), reads and writes the Memory Limit and nested-archive depth fields
+  (memory_fields, parse_memory_limit, convert_memory_text, depth_text, parse_depth_fields), restores the preferences and last-used settings at startup, and autosaves the
   preferences. Also holds the hooks tabs register for each other: history_refresh,
   activity_refresh, start_automatic, and automatic_tick.
 
@@ -49,9 +49,14 @@ Size fields are decimal MB (1 MB = 1000000 bytes) and convert with rounding, so 
   ScanSettings fields (export summary, completeness section, skip summary, manifest, summary
   file); they are on in both profiles. max_chars_var is Max Characters per Context File:
   parse_context_chars reads blank or 0 as no limit, accepts thousands separators (25,000 and
-  25_000), and refuses anything else below MIN_CONTEXT_CHARS. memory_percent_var is the Memory Limit
-  drop-down: "5%" to "60%" in steps of 5; label_to_memory clamps any other number to 5-60 and
-  reads text that is not a number as the default (60), so no value in the window can exceed 60%.
+  25_000), and refuses anything else below MIN_CONTEXT_CHARS. The Memory Limit is memory_value_var
+  (typed) and memory_unit_var ("%" or "MB"): parse_memory_limit accepts 1 to 100 in %, or at least
+  MIN_MEMORY_MB (64) in MB, thousands separators and a trailing % or MB included, and refuses
+  anything else with a ValueError naming the field. An MB limit leaves max_memory_percent at
+  memory_percent_kept, the percent of the settings last applied, so a profile saved with MB keeps
+  its percent. The nested-archive depth is archive_depth_var (typed, 1 to MAX_ARCHIVE_DEPTH) and
+  archive_unlimited_var; parse_depth_fields refuses a number outside that range unless Unlimited is
+  ticked, and depth_text keeps the number shown when unlimited settings are applied.
   SECTIONS includes extras_automatic (Automatic Exports and Activity Log) on the Extras tab. The Git history limit (git_limit_var)
   is not one of them: it sits under Include Git State on the Extras tab, and picking a profile
   or loading one sets it with the other export settings. The four overview output sections
@@ -123,7 +128,7 @@ from export.settings import (
     settings_for_profile,
     worker_limit,
 )
-from export.memory import DEFAULT_MEMORY_PERCENT, MAX_MEMORY_PERCENT, MIN_MEMORY_PERCENT
+from export.memory import MAX_MEMORY_PERCENT, MIN_MEMORY_MB, MIN_MEMORY_PERCENT, NO_MEMORY_MB
 from gui.jobs import JobRunner
 from application import storage
 
@@ -136,7 +141,8 @@ class GuiState:
     max_file_mb_var: tk.StringVar
     max_total_mb_var: tk.StringVar
     max_chars_var: tk.StringVar
-    memory_percent_var: tk.StringVar
+    memory_value_var: tk.StringVar
+    memory_unit_var: tk.StringVar
     skipped_limit_var: tk.StringVar
     workers_var: tk.StringVar
     include_zip_var: tk.BooleanVar
@@ -158,6 +164,7 @@ class GuiState:
     write_summary_var: tk.BooleanVar
     scan_archives_var: tk.BooleanVar
     archive_depth_var: tk.StringVar
+    archive_unlimited_var: tk.BooleanVar
     include_git_state_var: tk.BooleanVar
     timestamped_folder_var: tk.BooleanVar
     open_after_build_var: tk.BooleanVar
@@ -178,6 +185,8 @@ class GuiState:
     start_automatic: Callable[[Path, ScanSettings], bool] | None = None
     automatic_tick: Callable[[], None] | None = None
     closing: bool = False
+    # The percent an MB memory limit leaves in the settings, so a profile saved with MB keeps its percent.
+    memory_percent_kept: int = 60
     cpu_cores: int = 1
     section_vars: dict[str, tk.BooleanVar] = field(default_factory=dict)
 
@@ -363,41 +372,75 @@ def label_to_workers(label: str) -> int | str:
     return int(label.split()[0])
 
 
-def memory_choices() -> list[str]:
-    """5% to 60% in steps of 5: the memory limit drop-down. 60% is the most any export may plan for."""
-    return [memory_to_label(percent) for percent in range(MIN_MEMORY_PERCENT, MAX_MEMORY_PERCENT + 1, 5)]
+MEMORY_PERCENT_UNIT = "%"
+MEMORY_MB_UNIT = "MB"
 
 
-def memory_to_label(percent: int) -> str:
-    return f"{percent}%"
+def memory_fields(settings: ScanSettings) -> tuple[str, str]:
+    """The Memory Limit entry and unit for settings: ("4000", "MB") when a limit in MB is set, else ("60", "%")."""
+    if settings.max_memory_mb:
+        return str(settings.max_memory_mb), MEMORY_MB_UNIT
+    return str(settings.max_memory_percent), MEMORY_PERCENT_UNIT
 
 
-def label_to_memory(label: str) -> int:
-    try:
-        percent = int(label.strip().rstrip("%"))
-    except ValueError:
-        return DEFAULT_MEMORY_PERCENT
-    return max(MIN_MEMORY_PERCENT, min(MAX_MEMORY_PERCENT, percent))
+def _whole_number(text: str) -> int | None:
+    cleaned = text.strip().replace(",", "").replace("_", "").rstrip("%").strip()
+    if cleaned.upper().endswith("MB"):
+        cleaned = cleaned[:-2].strip()
+    return int(cleaned) if cleaned.isdigit() else None
 
 
-def depth_choices() -> list[str]:
-    return [depth_to_label(depth) for depth in range(1, MAX_ARCHIVE_DEPTH + 1)] + [depth_to_label(UNLIMITED_DEPTH)]
+def parse_memory_limit(text: str, unit: str, kept_percent: int) -> tuple[int, int]:
+    """
+    The Memory Limit entry as (max_memory_percent, max_memory_mb). In %, a whole number from 1 to 100
+    (MB 0); in MB, a whole number of at least MIN_MEMORY_MB, and the percent is the one kept from the
+    loaded settings. Anything else raises a ValueError naming the field.
+    """
+    number = _whole_number(text)
+    if unit == MEMORY_MB_UNIT:
+        if number is None or number < MIN_MEMORY_MB:
+            raise ValueError(f"Memory Limit in MB must be a whole number of at least {MIN_MEMORY_MB} (got {text.strip()!r}).")
+        return kept_percent, number
+    if number is None or not MIN_MEMORY_PERCENT <= number <= MAX_MEMORY_PERCENT:
+        raise ValueError(
+            f"Memory Limit in % must be a whole number from {MIN_MEMORY_PERCENT} to {MAX_MEMORY_PERCENT} (got {text.strip()!r})."
+        )
+    return number, NO_MEMORY_MB
 
 
-def depth_to_label(value: int | str) -> str:
+def convert_memory_text(text: str, to_unit: str, total_bytes: int | None) -> str:
+    """
+    The entry's value in the other unit, so switching between % and MB keeps the same limit: 50% of a
+    32000 MB computer becomes 16000 MB and back. Text that is not a number, or an unknown computer size,
+    is left as it is.
+    """
+    number = _whole_number(text)
+    if number is None or not total_bytes:
+        return text
+    total_mb = total_bytes / 1_000_000
+    if to_unit == MEMORY_MB_UNIT:
+        return str(max(MIN_MEMORY_MB, round(total_mb * min(number, MAX_MEMORY_PERCENT) / 100)))
+    return str(max(MIN_MEMORY_PERCENT, min(MAX_MEMORY_PERCENT, round(number * 100 / total_mb))))
+
+
+def depth_text(value: int | str, current: str = "") -> str:
+    """The depth entry for a setting: the number, or for unlimited the number already shown (else the default)."""
     if value == UNLIMITED_DEPTH:
-        return "Unlimited"
-    return f"{value} layer" if value == 1 else f"{value} layers"
+        return current if _whole_number(current) is not None else str(DEFAULT_ARCHIVE_DEPTH)
+    return str(value)
 
 
-def label_to_depth(label: str) -> int | str:
-    text = label.strip().lower()
-    if text.startswith("unlimited"):
+def parse_depth_fields(text: str, unlimited: bool) -> int | str:
+    """Unpack Nested Archives Down To: Unlimited ticked, or a whole number from 1 to MAX_ARCHIVE_DEPTH layers."""
+    if unlimited:
         return UNLIMITED_DEPTH
-    try:
-        return int(text.split()[0])
-    except (ValueError, IndexError):
-        return DEFAULT_ARCHIVE_DEPTH
+    number = _whole_number(text)
+    if number is None or not 1 <= number <= MAX_ARCHIVE_DEPTH:
+        raise ValueError(
+            f"Unpack Nested Archives Down To must be a whole number from 1 to {MAX_ARCHIVE_DEPTH} layers, "
+            f"or tick Unlimited (got {text.strip()!r})."
+        )
+    return number
 
 
 def make_gui_state() -> GuiState:
@@ -413,7 +456,8 @@ def make_gui_state() -> GuiState:
         max_file_mb_var=tk.StringVar(value=bytes_to_mb_text(active_settings.max_file_bytes)),
         max_total_mb_var=tk.StringVar(value=bytes_to_mb_text(active_settings.max_total_bytes)),
         max_chars_var=tk.StringVar(value=str(active_settings.max_context_chars)),
-        memory_percent_var=tk.StringVar(value=memory_to_label(active_settings.max_memory_percent)),
+        memory_value_var=tk.StringVar(value=memory_fields(active_settings)[0]),
+        memory_unit_var=tk.StringVar(value=memory_fields(active_settings)[1]),
         skipped_limit_var=tk.StringVar(value=str(active_settings.skipped_details_limit)),
         workers_var=tk.StringVar(value=workers_to_label(active_settings.workers, cpu_cores)),
         include_zip_var=make_bool_var(active_settings.include_snapshot_zip),
@@ -434,7 +478,8 @@ def make_gui_state() -> GuiState:
         write_manifest_var=make_bool_var(active_settings.write_manifest),
         write_summary_var=make_bool_var(active_settings.write_summary_file),
         scan_archives_var=make_bool_var(active_settings.scan_archives),
-        archive_depth_var=tk.StringVar(value=depth_to_label(active_settings.archive_depth)),
+        archive_depth_var=tk.StringVar(value=depth_text(active_settings.archive_depth)),
+        archive_unlimited_var=make_bool_var(active_settings.archive_depth == UNLIMITED_DEPTH),
         include_git_state_var=make_bool_var(active_settings.include_git_state),
         timestamped_folder_var=make_bool_var(active_settings.timestamped_export_folder),
         open_after_build_var=tk.BooleanVar(value=preferences.open_after_build),
@@ -454,6 +499,7 @@ def make_gui_state() -> GuiState:
             for key, _tab, _label in SECTIONS
         },
     )
+    state.memory_percent_kept = active_settings.max_memory_percent
     state.jobs = JobRunner()
     wire_preference_autosave(state)
     return state
@@ -464,7 +510,10 @@ def apply_settings_to_state(state: GuiState, settings: ScanSettings) -> None:
     state.max_file_mb_var.set(bytes_to_mb_text(settings.max_file_bytes))
     state.max_total_mb_var.set(bytes_to_mb_text(settings.max_total_bytes))
     state.max_chars_var.set(str(settings.max_context_chars))
-    state.memory_percent_var.set(memory_to_label(settings.max_memory_percent))
+    state.memory_percent_kept = settings.max_memory_percent
+    value, unit = memory_fields(settings)
+    state.memory_unit_var.set(unit)
+    state.memory_value_var.set(value)
     state.skipped_limit_var.set(str(settings.skipped_details_limit))
     state.workers_var.set(workers_to_label(settings.workers, state.cpu_cores))
     state.include_zip_var.set(settings.include_snapshot_zip)
@@ -484,7 +533,8 @@ def apply_settings_to_state(state: GuiState, settings: ScanSettings) -> None:
     state.require_complete_var.set(settings.require_complete_source)
     state.git_limit_var.set(str(settings.git_state_commit_limit))
     state.scan_archives_var.set(settings.scan_archives)
-    state.archive_depth_var.set(depth_to_label(settings.archive_depth))
+    state.archive_depth_var.set(depth_text(settings.archive_depth, state.archive_depth_var.get()))
+    state.archive_unlimited_var.set(settings.archive_depth == UNLIMITED_DEPTH)
     state.include_git_state_var.set(settings.include_git_state)
     state.timestamped_folder_var.set(settings.timestamped_export_folder)
     apply_advanced_filters(state, settings)
@@ -589,6 +639,9 @@ def build_settings_from_state(state: GuiState) -> ScanSettings:
     extensions = parse_names(state.extensions_var.get(), "Included extensions", "extension")
     if not extensions:
         raise ValueError("Included extensions cannot be empty: nothing would be exported.")
+    memory_percent, memory_mb = parse_memory_limit(
+        state.memory_value_var.get(), state.memory_unit_var.get(), state.memory_percent_kept,
+    )
     return ScanSettings(
         profile=state.profile_var.get(),
         output_dir_name=state.output_dir_var.get().strip() or EXPORTS_DIRNAME,
@@ -615,12 +668,13 @@ def build_settings_from_state(state: GuiState) -> ScanSettings:
         skipped_details_limit=parse_nonnegative_int(state.skipped_limit_var.get(), "Skipped Details Limit"),
         require_complete_source=state.require_complete_var.get(),
         scan_archives=state.scan_archives_var.get(),
-        archive_depth=label_to_depth(state.archive_depth_var.get()),
+        archive_depth=parse_depth_fields(state.archive_depth_var.get(), state.archive_unlimited_var.get()),
         include_git_state=state.include_git_state_var.get(),
         git_state_commit_limit=parse_nonnegative_int(state.git_limit_var.get(), "Git History Limit"),
         workers=label_to_workers(state.workers_var.get()),
         max_context_chars=parse_context_chars(state.max_chars_var.get()),
-        max_memory_percent=label_to_memory(state.memory_percent_var.get()),
+        max_memory_percent=memory_percent,
+        max_memory_mb=memory_mb,
     )
 
 

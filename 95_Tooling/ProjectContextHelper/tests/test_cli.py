@@ -19,10 +19,12 @@ Verify the command line through real run.py processes: an export works with --wo
   Since v4.7.0 it also verifies the --toc, --export-settings, --type-summary, and --largest-files
   flags and their --no- forms against the headings of a real export.
   Since v4.8.0 it also verifies --max-context-chars (parts written and printed, a value below
-  10000 refused) and the --no- forms of the expert output switches; --max-memory-percent (a Memory
-  Peak line against the chosen limit, 70 refused); --every-hours with --max-runs 1 (one export, then
+  10000 refused) and the --no- forms of the expert output switches; --max-memory-percent and
+  --max-memory-mb (a Memory line naming each limit, the manifest recording an MB limit, a percent
+  flag replacing a remembered MB limit, 101 % and 10 MB refused, the two flags not combinable); --every-hours with --max-runs 1 (one export, then
   the loop ends, with AUTO_SCHEDULE, EXPORT_STARTED, and EXPORT_DONE in the activity log, and 0.1,
-  721, and text refused); and --show-log with nothing logged.
+  721, and text refused, and --show-log listing the newest line first); and --show-log with nothing
+  logged.
 
 Communication / relationships
 -----------------------------
@@ -261,13 +263,28 @@ class CliTests(IsolatedStateMixin, unittest.TestCase):
         self.assertEqual(refused.returncode, 1)
         self.assertIn("max_context_chars must be 0 (no limit) or a whole number of at least 10000", refused.stdout)
 
-    def test_memory_limit_flag(self):
-        result = self.run_cli(str(self.project), "--max-memory-percent", "30", "--no-zip")
+    def test_memory_limit_flags(self):
+        result = self.run_cli(str(self.project), "--max-memory-percent", "80", "--no-zip")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertRegex(result.stdout, r"Memory Peak   : \d+ MB (of a \d+ MB limit \(30%\)|\(limit of 30% not applied)")
-        refused = self.run_cli(str(self.project), "--max-memory-percent", "70")
-        self.assertEqual(refused.returncode, 1)
-        self.assertIn("max_memory_percent must be a whole number from 5 to 60", refused.stdout)
+        self.assertRegex(result.stdout, r"Memory        : peak \d+ MB of a \d+ MB limit \(80% of \d+ MB\)")
+        in_mb = self.run_cli(str(self.project), "--max-memory-mb", "900", "--no-zip", "--remember-settings")
+        self.assertEqual(in_mb.returncode, 0, in_mb.stdout + in_mb.stderr)
+        self.assertRegex(in_mb.stdout, r"Memory        : peak \d+ MB of a \d+ MB limit \(900 MB\)")
+        newest = sorted(self.project.glob("PROJECT_CONTEXT_EXPORTS/*/PROJECT_MANIFEST.json"))[-1]
+        memory = json.loads(newest.read_text(encoding="utf-8"))["memory"]
+        self.assertEqual((memory["limit_mb"], memory["limit_percent"], memory["limit_bytes"] <= 900_000_000), (900, None, True))
+        back = self.run_cli(str(self.project), "--use-last-settings", "--max-memory-percent", "50", "--no-zip")
+        self.assertRegex(back.stdout, r"\(50% of \d+ MB\)", "a percent flag replaces a remembered MB limit")
+        for args, message in (
+            (("--max-memory-percent", "101"), "max_memory_percent must be a whole number from 1 to 100"),
+            (("--max-memory-mb", "10"), "max_memory_mb must be 0 (use max_memory_percent) or a whole number of at least 64"),
+        ):
+            with self.subTest(args=args):
+                refused = self.run_cli(str(self.project), *args)
+                self.assertEqual(refused.returncode, 1)
+                self.assertIn(message, refused.stdout)
+        both = self.run_cli(str(self.project), "--max-memory-percent", "50", "--max-memory-mb", "900")
+        self.assertEqual(both.returncode, 2, "the two memory flags cannot be combined")
 
     def test_every_hours_runs_logs_and_stops_after_max_runs(self):
         result = self.run_cli(str(self.project), "--every-hours", "0.25", "--max-runs", "1", "--no-zip")
@@ -277,8 +294,8 @@ class CliTests(IsolatedStateMixin, unittest.TestCase):
         self.assertEqual(len(list((self.project / "PROJECT_CONTEXT_EXPORTS").iterdir())), 1)
         shown = self.run_cli("--show-log", "5")
         self.assertEqual(shown.returncode, 0, shown.stderr)
-        events = [line.split()[3] for line in shown.stdout.splitlines() if line[:2] == "20"]
-        self.assertEqual(events, ["AUTO_SCHEDULE", "EXPORT_STARTED", "EXPORT_DONE"], shown.stdout)
+        events = [line.split("  ")[1] for line in shown.stdout.splitlines() if line[:2] == "20"]
+        self.assertEqual(events, ["EXPORT_DONE", "EXPORT_STARTED", "AUTO_SCHEDULE"], "newest first: " + shown.stdout)
         for bad in ("0.1", "721", "soon"):
             with self.subTest(bad=bad):
                 refused = self.run_cli(str(self.project), "--every-hours", bad)

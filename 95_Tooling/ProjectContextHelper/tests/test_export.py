@@ -11,8 +11,9 @@ Verify the export engine end to end and the settings rules it depends on: output
   staged being reported instead of aborting, Brisart Custom Code (.bcc) sources exported by both
   profiles with a bcc fence hint while compiled .bccbin artifacts stay out, a whole BCC
   repository (language files by both profiles; the recorded .args, .exit, .expected, .input,
-  .seal, and .sha256 files by archive only; seed/bcc.exe, build/, and the generated .bcc-
-  folders never), the BCC test results archive reads from build/ (build/ itself and the
+  .seal, and .sha256 files by archive only; seed/bcc.exe by archive only, as a binary file kept
+  byte for byte in the ZIP and listed without contents; build/ and the generated .bcc- folders
+  never), the BCC test results archive reads from build/ (build/ itself and the
   newest run only, only in a BCC repository, never twice), the fast line
   count and redaction matching their
   reference rules exactly, Git State pruning excluded folders, identical results with 1 or 8 threads, auto and
@@ -41,6 +42,9 @@ Verify the export engine end to end and the settings rules it depends on: output
   O_NOFOLLOW; PEM blocks, token formats, and URL passwords redacted while placeholders stay; and the
   Git reader comparing links as links, hashing in chunks, refusing an object that inflates past its
   cap and a HEAD that is a pipe or too large, and walking a self-containing or very wide tree safely.
+  Since v4.9.0 it also verifies that a binary file under a text extension is marked binary with no
+  line count and listed, not embedded, while UTF-8 text beside it is embedded, and that the
+  standard profile leaves .exe out by extension.
 
 Communication / relationships
 -----------------------------
@@ -105,6 +109,10 @@ from export.settings import (
     validate_settings,
     worker_limit,
 )
+
+
+# A tiny stand-in for a Windows program: the MZ header and a NUL, so it is binary.
+SEED_EXE = b"MZ\x90\x00\x03\x00\x00\x00bcc!"
 
 
 class EngineTests(IsolatedStateMixin, unittest.TestCase):
@@ -287,6 +295,7 @@ class EngineTests(IsolatedStateMixin, unittest.TestCase):
             path = self.project / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
+        (self.project / "seed/bcc.exe").write_bytes(SEED_EXE)
 
     def test_bcc_language_and_recorded_files_are_exported_by_archive(self):
         self.bcc_repository()
@@ -298,9 +307,10 @@ class EngineTests(IsolatedStateMixin, unittest.TestCase):
             {name for name in included if name != "sample.py"},
             {"cli.bcc", "version.bcc", "docs/README.bccdoc", "data/list.bccv", "examples/values.bccpkg", "tests/commands/hello.bcc",
              "tests/commands/hello.args", "tests/commands/hello.exit", "tests/commands/hello.expected", "tests/commands/hello.input",
-             "tests/commands/Hello2.EXPECTED", "seed/bcc.exe.sha256", "seed/bcc.exe.seal"},
+             "tests/commands/Hello2.EXPECTED", "seed/bcc.exe.sha256", "seed/bcc.exe.seal", "seed/bcc.exe"},
         )
-        self.assertEqual(skipped["seed/bcc.exe"], "excluded_suffix:.exe")
+        seed = next(r for r in manifest["included_files"] if Path(r["relative_path"]).as_posix() == "seed/bcc.exe")
+        self.assertEqual((seed["binary"], seed["line_count"], seed["sha256"]), (True, None, hashlib.sha256(SEED_EXE).hexdigest()))
         self.assertEqual(skipped["app.bccbin"], "extension_not_included")
         for folder in (".bcc-runlog", ".bcc-revisions", ".bcc-lease", ".bcc-tmp"):
             self.assertEqual(skipped[folder], f"excluded_directory:{folder}")
@@ -315,7 +325,11 @@ class EngineTests(IsolatedStateMixin, unittest.TestCase):
             self.assertNotIn(generated, text)
         with zipfile.ZipFile(result.snapshot_path) as archive:
             self.assertEqual(archive.read("project_files/tests/commands/hello.expected"), b"2\n")
-            self.assertNotIn("project_files/seed/bcc.exe", archive.namelist())
+            self.assertEqual(archive.read("project_files/seed/bcc.exe"), SEED_EXE, "the program is kept byte for byte")
+        heading = "### `" + str(Path("seed/bcc.exe")) + "`"
+        listed = text.split(heading)[1].split("###")[0]
+        self.assertIn("_Binary file, 12 bytes; its contents are not shown.", listed)
+        self.assertNotIn("```", listed, "no program bytes are written into the context file")
 
     def test_standard_exports_the_bcc_language_but_not_the_recorded_files(self):
         self.bcc_repository()
@@ -369,7 +383,8 @@ class EngineTests(IsolatedStateMixin, unittest.TestCase):
         with zipfile.ZipFile(result.snapshot_path) as archive:
             names = archive.namelist()
             self.assertEqual(archive.read("project_files/build/lists-tests.out"), b"CHECK FAIL sorted\n")
-            self.assertFalse([name for name in names if name.endswith(".exe")])
+            self.assertFalse([name for name in names if name.startswith("project_files/build/") and name.endswith(".exe")],
+                             "build/ is read for results only, never for programs")
 
     def test_bcc_results_are_read_only_from_a_bcc_repository_and_only_by_archive(self):
         self.bcc_results()
@@ -799,13 +814,29 @@ class EngineTests(IsolatedStateMixin, unittest.TestCase):
         included = {Path(r["relative_path"]).as_posix() for r in manifest["included_files"]}
         self.assertEqual(included - {"sample.py"}, {".bcc-runlog/events.chain", ".bcc-runlog/detail/000001.code", ".bcc-revisions/cli.bcc.history"})
 
-    def test_compiled_and_binary_bcc_files_stay_out(self):
+    def test_compiled_bcc_files_stay_out_and_programs_are_archive_only(self):
         (self.project / "app.bccbin").write_bytes(b"\x00\x01compiled")
-        (self.project / "seed.exe").write_bytes(b"MZ")
+        (self.project / "seed.exe").write_bytes(SEED_EXE)
         manifest = json.loads(self.build().manifest_path.read_text(encoding="utf-8"))
         skipped = {r["relative_path"]: r["reason"] for r in manifest["skipped_files"]}
         self.assertEqual(skipped["app.bccbin"], "extension_not_included")
-        self.assertEqual(skipped["seed.exe"], "excluded_suffix:.exe")
+        self.assertIn("seed.exe", {r["relative_path"] for r in manifest["included_files"]})
+        self.settings = settings_for_profile("standard")
+        manifest = json.loads(self.build().manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual({r["relative_path"]: r["reason"] for r in manifest["skipped_files"]}["seed.exe"], "extension_not_included")
+        self.assertNotIn(".exe", settings_for_profile("standard").exclude_suffixes)
+
+    def test_a_binary_file_with_a_text_extension_is_listed_not_embedded(self):
+        (self.project / "data.txt").write_bytes(b"\x00\x01\x02" + bytes(range(256)) * 4)
+        (self.project / "plain.txt").write_text("caf\u00e9 text\n", encoding="utf-8")
+        result = self.build()
+        records = {r["relative_path"]: r for r in json.loads(result.manifest_path.read_text(encoding="utf-8"))["included_files"]}
+        self.assertEqual((records["data.txt"]["binary"], records["data.txt"]["line_count"]), (True, None))
+        self.assertEqual((records["plain.txt"]["binary"], records["plain.txt"]["line_count"]), (False, 1))
+        text = result.context_path.read_text(encoding="utf-8")
+        self.assertIn("### `data.txt`\n\n_Binary file, 1027 bytes; its contents are not shown. SHA256 `", text)
+        self.assertIn("```text\ncaf\u00e9 text", text)
+        self.assertNotIn("\x00", text)
 
     # --- Git State: text from the repository cannot put anything into the export --------------------------
 

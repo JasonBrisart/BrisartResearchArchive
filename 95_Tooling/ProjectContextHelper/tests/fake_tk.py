@@ -28,6 +28,7 @@ REGISTRY holds every widget, MESSAGES every (kind, title, text) dialog, ASK_ANSW
   winfo_containing() reports POINTER[0], the widget a test says is under the pointer, and
   winfo_class() reports the stand-in's class name (Text, Treeview, Label, ...). Text keeps its
   content, tracks the modified flag, and Text.user_edit(text) plays a person typing.
+  Radiobutton.invoke() sets its variable to its value and then runs its command, as a click does.
   Layout model: Widget.requested_height() stacks the heights and pady of a frame's placed
   children (Widget.children, Widget.visible) and is what winfo_reqheight() reports unless a test
   sets dimensions['reqheight']. It copies one real Tk rule: a frame whose last placed child is
@@ -315,6 +316,17 @@ class Text(Widget):
 
 for _name in ('Frame', 'Label', 'Button', 'Entry', 'LabelFrame', 'Scrollbar', 'Canvas', 'Checkbutton', 'Spinbox'):
     globals()[_name] = type(_name, (Widget,), {})
+
+
+class Radiobutton(Widget):
+    """Selecting sets its variable to its value, then runs its command, as a click on a real one does."""
+
+    def invoke(self):
+        if self.options.get('state') == 'disabled':
+            return None
+        self.options['variable'].set(self.options['value'])
+        command = self.options.get('command')
+        return command() if command else None
 
 ttk = types.ModuleType('tkinter.ttk')
 for _name in ('Notebook', 'Combobox', 'Treeview', 'Frame', 'Label', 'Button', 'Scrollbar', 'Progressbar'):
