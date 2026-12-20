@@ -11,15 +11,18 @@ Hold the window's shared state (GuiState: the Tk variables behind every control,
   restores everything. Also converts the window half of a custom profile (open-after-build,
   View choices, Expert Mode, project folder) in both directions, owns the list of hideable
   sections (SECTIONS) and the helpers tabs use to show and hide them (bind_visibility,
-  optional_section, expert_section, has_visible_sections), owns the five Advanced filters
-  settings' comparison with, and reset to, the selected profile's defaults
-  (advanced_filters_differ, reset_advanced_filters), restores the preferences and last-used
-  settings at startup, and autosaves the preferences.
+  optional_section, expert_section, has_visible_sections), owns the four Advanced Filters'
+  comparison with, and reset to, the selected profile's defaults (advanced_filters_differ,
+  reset_advanced_filters) and the expert output switches' comparison (EXPERT_OUTPUT_VARS,
+  expert_outputs_differ), converts the Memory Limit drop-down (memory_choices, memory_to_label,
+  label_to_memory), restores the preferences and last-used settings at startup, and autosaves the
+  preferences. Also holds the hooks tabs register for each other: history_refresh,
+  activity_refresh, start_automatic, and automatic_tick.
 
 Communication / relationships
 -----------------------------
 Imports application/identity.py (EXPORTS_DIRNAME), export/settings.py (presets, ScanSettings,
-  normalize_extension, core detection), gui/jobs.py (JobRunner), and application/storage.py
+  normalize_extension, core detection), export/memory.py (the memory limit's range), gui/jobs.py (JobRunner), and application/storage.py
   (preferences, last-used settings, ProfileWindow). Imported by gui/build_tab.py,
   gui/options_tab.py, gui/extras_tab.py (GuiState, the conversions each needs, the profile
   window helpers, and the visibility helpers), gui/view_tab.py (SECTIONS), and gui/window.py
@@ -37,10 +40,19 @@ Size fields are decimal MB (1 MB = 1000000 bytes) and convert with rounding, so 
   checkbox autosave to app_settings.json on every change. optional_section and expert_section
   put a section in a permanent holder frame so it returns to its original place when shown
   again, and keep a 1-pixel placeholder in the holder while the section is hidden, because Tk
-  does not shrink a frame whose last child was removed. The Advanced filters are the five
+  does not shrink a frame whose last child was removed. The Advanced Filters are the four
   settings in ADVANCED_FILTER_VARS (included extensions, excluded folders, files, and
-  suffixes, and required completeness); the box that holds them is shown only while Expert
-  Mode is on, and is not one of the View tab's SECTIONS. The Git history limit (git_limit_var)
+  suffixes); the box that holds them is shown only while Expert Mode is on, and is not one of
+  the View tab's SECTIONS. Required completeness (require_complete_var) was a fifth until
+  v4.8.0 and is now an everyday control in Export Settings, so Reset to Default Settings
+  leaves it alone. EXPERT_OUTPUT_VARS pairs the five expert-only output switches with their
+  ScanSettings fields (export summary, completeness section, skip summary, manifest, summary
+  file); they are on in both profiles. max_chars_var is Max Characters per Context File:
+  parse_context_chars reads blank or 0 as no limit, accepts thousands separators (25,000 and
+  25_000), and refuses anything else below MIN_CONTEXT_CHARS. memory_percent_var is the Memory Limit
+  drop-down: "5%" to "60%" in steps of 5; label_to_memory clamps any other number to 5-60 and
+  reads text that is not a number as the default (60), so no value in the window can exceed 60%.
+  SECTIONS includes extras_automatic (Automatic Exports and Activity Log) on the Extras tab. The Git history limit (git_limit_var)
   is not one of them: it sits under Include Git State on the Extras tab, and picking a profile
   or loading one sets it with the other export settings. The four overview output sections
   (include_toc_var, include_settings_var, include_types_var, include_largest_var) are ordinary
@@ -102,6 +114,8 @@ from export.settings import (
     DEFAULT_ARCHIVE_DEPTH,
     DEFAULT_PROFILE,
     MAX_ARCHIVE_DEPTH,
+    MIN_CONTEXT_CHARS,
+    NO_CONTEXT_LIMIT,
     ScanSettings,
     UNLIMITED_DEPTH,
     detect_cpu_cores,
@@ -109,6 +123,7 @@ from export.settings import (
     settings_for_profile,
     worker_limit,
 )
+from export.memory import DEFAULT_MEMORY_PERCENT, MAX_MEMORY_PERCENT, MIN_MEMORY_PERCENT
 from gui.jobs import JobRunner
 from application import storage
 
@@ -120,6 +135,8 @@ class GuiState:
     output_dir_var: tk.StringVar
     max_file_mb_var: tk.StringVar
     max_total_mb_var: tk.StringVar
+    max_chars_var: tk.StringVar
+    memory_percent_var: tk.StringVar
     skipped_limit_var: tk.StringVar
     workers_var: tk.StringVar
     include_zip_var: tk.BooleanVar
@@ -134,6 +151,11 @@ class GuiState:
     include_settings_var: tk.BooleanVar
     include_types_var: tk.BooleanVar
     include_largest_var: tk.BooleanVar
+    include_export_summary_var: tk.BooleanVar
+    include_completeness_var: tk.BooleanVar
+    include_skip_summary_var: tk.BooleanVar
+    write_manifest_var: tk.BooleanVar
+    write_summary_var: tk.BooleanVar
     scan_archives_var: tk.BooleanVar
     archive_depth_var: tk.StringVar
     include_git_state_var: tk.BooleanVar
@@ -152,17 +174,30 @@ class GuiState:
     last_export_dir: Path | None = None
     jobs: JobRunner | None = None
     history_refresh: Callable[[], None] | None = None
+    activity_refresh: Callable[[], None] | None = None
+    start_automatic: Callable[[Path, ScanSettings], bool] | None = None
+    automatic_tick: Callable[[], None] | None = None
     closing: bool = False
     cpu_cores: int = 1
     section_vars: dict[str, tk.BooleanVar] = field(default_factory=dict)
 
 
-# The variables behind the five Advanced filters settings, which the Options tab shows only
-# while Expert Mode is on. Every one of them is a ScanSettings field with a default per profile.
-# (The Git history limit lives on the Extras tab, under Include Git State.)
+# The variables behind the four Advanced Filters, which the Options tab shows only while Expert
+# Mode is on. Every one of them is a ScanSettings field with a default per profile. (The Git history
+# limit lives on the Extras tab, under Include Git State; since v4.8.0 the completeness switch is in
+# Export Settings, beside the limits it enforces.)
 ADVANCED_FILTER_VARS: tuple[str, ...] = (
     "extensions_var", "exclude_dirs_var", "exclude_files_var", "exclude_suffixes_var",
-    "require_complete_var",
+)
+
+# The output switches shown only in Expert Mode (Options tab, More Output Sections): (GuiState variable,
+# ScanSettings field). All are on in both profiles.
+EXPERT_OUTPUT_VARS: tuple[tuple[str, str], ...] = (
+    ("include_export_summary_var", "include_export_summary"),
+    ("include_completeness_var", "include_completeness_check"),
+    ("include_skip_summary_var", "include_skip_summary"),
+    ("write_manifest_var", "write_manifest"),
+    ("write_summary_var", "write_summary_file"),
 )
 
 # Optional parts of the window the View tab can hide: (key, tab, label). Hiding changes
@@ -174,6 +209,7 @@ SECTIONS: tuple[tuple[str, str, str], ...] = (
     ("extras_git", "Extras", "Git State"),
     ("extras_performance", "Extras", "Performance (CPU cores)"),
     ("extras_profiles", "Extras", "Custom Profiles"),
+    ("extras_automatic", "Extras", "Automatic Exports and Activity Log"),
     ("exports_history", "Exports", "Recent Exports"),
 )
 
@@ -327,6 +363,23 @@ def label_to_workers(label: str) -> int | str:
     return int(label.split()[0])
 
 
+def memory_choices() -> list[str]:
+    """5% to 60% in steps of 5: the memory limit drop-down. 60% is the most any export may plan for."""
+    return [memory_to_label(percent) for percent in range(MIN_MEMORY_PERCENT, MAX_MEMORY_PERCENT + 1, 5)]
+
+
+def memory_to_label(percent: int) -> str:
+    return f"{percent}%"
+
+
+def label_to_memory(label: str) -> int:
+    try:
+        percent = int(label.strip().rstrip("%"))
+    except ValueError:
+        return DEFAULT_MEMORY_PERCENT
+    return max(MIN_MEMORY_PERCENT, min(MAX_MEMORY_PERCENT, percent))
+
+
 def depth_choices() -> list[str]:
     return [depth_to_label(depth) for depth in range(1, MAX_ARCHIVE_DEPTH + 1)] + [depth_to_label(UNLIMITED_DEPTH)]
 
@@ -359,6 +412,8 @@ def make_gui_state() -> GuiState:
         output_dir_var=tk.StringVar(value=active_settings.output_dir_name or EXPORTS_DIRNAME),
         max_file_mb_var=tk.StringVar(value=bytes_to_mb_text(active_settings.max_file_bytes)),
         max_total_mb_var=tk.StringVar(value=bytes_to_mb_text(active_settings.max_total_bytes)),
+        max_chars_var=tk.StringVar(value=str(active_settings.max_context_chars)),
+        memory_percent_var=tk.StringVar(value=memory_to_label(active_settings.max_memory_percent)),
         skipped_limit_var=tk.StringVar(value=str(active_settings.skipped_details_limit)),
         workers_var=tk.StringVar(value=workers_to_label(active_settings.workers, cpu_cores)),
         include_zip_var=make_bool_var(active_settings.include_snapshot_zip),
@@ -373,6 +428,11 @@ def make_gui_state() -> GuiState:
         include_settings_var=make_bool_var(active_settings.include_export_settings),
         include_types_var=make_bool_var(active_settings.include_type_summary),
         include_largest_var=make_bool_var(active_settings.include_largest_files),
+        include_export_summary_var=make_bool_var(active_settings.include_export_summary),
+        include_completeness_var=make_bool_var(active_settings.include_completeness_check),
+        include_skip_summary_var=make_bool_var(active_settings.include_skip_summary),
+        write_manifest_var=make_bool_var(active_settings.write_manifest),
+        write_summary_var=make_bool_var(active_settings.write_summary_file),
         scan_archives_var=make_bool_var(active_settings.scan_archives),
         archive_depth_var=tk.StringVar(value=depth_to_label(active_settings.archive_depth)),
         include_git_state_var=make_bool_var(active_settings.include_git_state),
@@ -403,6 +463,8 @@ def apply_settings_to_state(state: GuiState, settings: ScanSettings) -> None:
     state.output_dir_var.set(settings.output_dir_name or EXPORTS_DIRNAME)
     state.max_file_mb_var.set(bytes_to_mb_text(settings.max_file_bytes))
     state.max_total_mb_var.set(bytes_to_mb_text(settings.max_total_bytes))
+    state.max_chars_var.set(str(settings.max_context_chars))
+    state.memory_percent_var.set(memory_to_label(settings.max_memory_percent))
     state.skipped_limit_var.set(str(settings.skipped_details_limit))
     state.workers_var.set(workers_to_label(settings.workers, state.cpu_cores))
     state.include_zip_var.set(settings.include_snapshot_zip)
@@ -417,6 +479,9 @@ def apply_settings_to_state(state: GuiState, settings: ScanSettings) -> None:
     state.include_settings_var.set(settings.include_export_settings)
     state.include_types_var.set(settings.include_type_summary)
     state.include_largest_var.set(settings.include_largest_files)
+    for variable, name in EXPERT_OUTPUT_VARS:
+        getattr(state, variable).set(getattr(settings, name))
+    state.require_complete_var.set(settings.require_complete_source)
     state.git_limit_var.set(str(settings.git_state_commit_limit))
     state.scan_archives_var.set(settings.scan_archives)
     state.archive_depth_var.set(depth_to_label(settings.archive_depth))
@@ -426,17 +491,25 @@ def apply_settings_to_state(state: GuiState, settings: ScanSettings) -> None:
 
 
 def apply_advanced_filters(state: GuiState, settings: ScanSettings) -> None:
-    """Show the five Advanced filters settings of settings in their controls, and nothing else."""
+    """Show the four Advanced Filters of settings in their controls, and nothing else."""
     state.extensions_var.set(names_to_text(settings.include_extensions))
     state.exclude_dirs_var.set(names_to_text(settings.exclude_dirs))
     state.exclude_files_var.set(names_to_text(settings.exclude_files))
     state.exclude_suffixes_var.set(names_to_text(settings.exclude_suffixes))
-    state.require_complete_var.set(settings.require_complete_source)
+
+
+def expert_outputs_differ(state: GuiState) -> bool:
+    """True when an expert-only output switch is not the selected profile's default (all of them are on by default)."""
+    try:
+        defaults = settings_for_profile(state.profile_var.get())
+    except ValueError:
+        return True
+    return any(getattr(state, variable).get() != getattr(defaults, name) for variable, name in EXPERT_OUTPUT_VARS)
 
 
 def advanced_filters_differ(state: GuiState) -> bool:
     """
-    True when the five Advanced filters settings are not the defaults of the selected profile.
+    True when the four Advanced Filters are not the defaults of the selected profile.
     Text that cannot be read as filters (a path in a folder name) counts as different, because
     it is not the default.
     """
@@ -447,18 +520,14 @@ def advanced_filters_differ(state: GuiState) -> bool:
             parse_names(state.exclude_dirs_var.get(), "Excluded folders", "name"),
             parse_names(state.exclude_files_var.get(), "Excluded files", "name"),
             parse_names(state.exclude_suffixes_var.get(), "Excluded suffixes", "extension"),
-            state.require_complete_var.get(),
         )
     except ValueError:
         return True
-    return shown != (
-        defaults.include_extensions, defaults.exclude_dirs, defaults.exclude_files, defaults.exclude_suffixes,
-        defaults.require_complete_source,
-    )
+    return shown != (defaults.include_extensions, defaults.exclude_dirs, defaults.exclude_files, defaults.exclude_suffixes)
 
 
 def reset_advanced_filters(state: GuiState) -> str:
-    """Put the five Advanced filters back to the selected profile's defaults, change nothing else, and return the profile's name."""
+    """Put the four Advanced Filters back to the selected profile's defaults, change nothing else, and return the profile's name."""
     profile = state.profile_var.get()
     apply_advanced_filters(state, settings_for_profile(profile))
     return profile
@@ -489,6 +558,20 @@ def parse_mb_to_bytes(value: str, label: str) -> int:
     if result <= 0:
         raise ValueError(f"{label} must be greater than zero.")
     return result
+
+
+def parse_context_chars(value: str) -> int:
+    """The Max Characters field: blank or 0 means no limit; anything else must be a whole number of at least MIN_CONTEXT_CHARS."""
+    text = value.strip().replace(",", "").replace("_", "")
+    if not text:
+        return NO_CONTEXT_LIMIT
+    try:
+        number = int(text)
+    except ValueError:
+        raise ValueError("Max Characters per Context File must be a whole number (0 for no limit).") from None
+    if number != NO_CONTEXT_LIMIT and number < MIN_CONTEXT_CHARS:
+        raise ValueError(f"Max Characters per Context File must be 0 (no limit) or at least {MIN_CONTEXT_CHARS:,} (got {number:,}).")
+    return number
 
 
 def parse_nonnegative_int(value: str, label: str) -> int:
@@ -527,6 +610,7 @@ def build_settings_from_state(state: GuiState) -> ScanSettings:
         include_export_settings=state.include_settings_var.get(),
         include_type_summary=state.include_types_var.get(),
         include_largest_files=state.include_largest_var.get(),
+        **{name: getattr(state, variable).get() for variable, name in EXPERT_OUTPUT_VARS},
         timestamped_export_folder=state.timestamped_folder_var.get(),
         skipped_details_limit=parse_nonnegative_int(state.skipped_limit_var.get(), "Skipped Details Limit"),
         require_complete_source=state.require_complete_var.get(),
@@ -535,6 +619,8 @@ def build_settings_from_state(state: GuiState) -> ScanSettings:
         include_git_state=state.include_git_state_var.get(),
         git_state_commit_limit=parse_nonnegative_int(state.git_limit_var.get(), "Git History Limit"),
         workers=label_to_workers(state.workers_var.get()),
+        max_context_chars=parse_context_chars(state.max_chars_var.get()),
+        max_memory_percent=label_to_memory(state.memory_percent_var.get()),
     )
 
 

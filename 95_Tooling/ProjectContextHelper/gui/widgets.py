@@ -7,15 +7,16 @@ Hold the generic Tk building blocks the tabs share: labels whose text wraps to w
     window gives them (wrapping_label, fit_wraplength), a vertically scrollable content area whose
   scrollbar appears only when the content is taller than the window and which the mouse wheel
   scrolls wherever the pointer is inside it, a text box synced to a StringVar, the muted text
-  color, and opening a folder in the system file manager. Messages that belong to one tab live
+  color, opening a folder in the system file manager (open_folder), and opening one of an export's
+  own text files in the program the system uses for it (open_output_file). Messages that belong to one tab live
   in that tab (the Build Complete message is gui/build_tab.py's).
 
 Communication / relationships
 -----------------------------
-Imports only tkinter. Imported by gui/build_tab.py (open_folder, MUTED, wrapping_label),
+Imports tkinter and application/identity.py (the output file names open_output_file accepts). Imported by gui/build_tab.py (open_folder, MUTED, wrapping_label),
   gui/options_tab.py (create_scrollable_area, create_text_field, MUTED, wrapping_label),
   gui/extras_tab.py and gui/exports_tab.py (create_scrollable_area, MUTED, open_folder,
-  wrapping_label), and gui/view_tab.py, gui/about_tab.py, and gui/window.py (MUTED, wrapping_label).
+  open_output_file, wrapping_label), and gui/view_tab.py, gui/about_tab.py, and gui/window.py (MUTED, wrapping_label).
 
 Settings / parameters
 ---------------------
@@ -49,7 +50,10 @@ The pointer is almost always over the content's labels and frames, not the canva
   scrollbar narrows the area by its own width, which cannot change the content's height
   because the labels use fixed wrap widths, so the layout settles in one step.
   open_folder uses os.startfile; where that does not exist (macOS, Linux) it shows the path in
-  a message instead, and any other failure shows an error.
+  a message instead, and any other failure shows an error. open_output_file hands os.startfile
+  only a regular file (not a link) named PROJECT_CONTEXT.md, PROJECT_CONTEXT_<n>.md,
+  PROJECT_MANIFEST.json, PROJECT_SUMMARY.txt, or PROJECT_CONTEXT_SETTINGS.json, because the path
+  comes from the editable history file; anything else, the ZIP included, is refused with an error.
 
 Known limitations
 -----------------
@@ -78,8 +82,15 @@ Usage from the directory containing run.py:
 from pathlib import Path
 from typing import Callable
 import os
+import stat
 import tkinter as tk
 from tkinter import messagebox
+
+from application.identity import (
+    CONTEXT_FILENAME, MANIFEST_FILENAME, SETTINGS_FILENAME, SUMMARY_FILENAME, is_context_part_filename,
+)
+
+TEXT_OUTPUT_FILENAMES = frozenset({CONTEXT_FILENAME, MANIFEST_FILENAME, SUMMARY_FILENAME, SETTINGS_FILENAME})
 
 MUTED = "#666666"
 
@@ -260,6 +271,32 @@ def create_text_field(parent: tk.Widget, variable: tk.StringVar, height: int = 3
     show()
     box.edit_modified(False)
     return box
+
+
+def open_output_file(path: Path) -> None:
+    """
+    Open one of an export's own text files (PROJECT_CONTEXT.md and its parts, PROJECT_SUMMARY.txt,
+    PROJECT_MANIFEST.json, PROJECT_CONTEXT_SETTINGS.json) in the program the system uses for its type. Like
+    open_folder, it refuses anything else: the path comes from the editable history file, so only a regular
+    file (not a link) with one of those names is ever handed to os.startfile.
+    """
+    path = Path(path)
+    allowed = path.name in TEXT_OUTPUT_FILENAMES or is_context_part_filename(path.name)
+    try:
+        regular = stat.S_ISREG(os.lstat(path).st_mode)
+    except OSError:
+        regular = False
+    if not allowed or not regular:
+        messagebox.showerror("Open File Failed", f"This is not one of the export's files, so it was not opened:\n{path}")
+        return
+    startfile = getattr(os, "startfile", None)
+    if startfile is None:
+        messagebox.showinfo("Open File", f"Export file:\n{path}")
+        return
+    try:
+        startfile(path)
+    except Exception as exc:
+        messagebox.showerror("Open File Failed", str(exc))
 
 
 def open_folder(path: Path) -> None:

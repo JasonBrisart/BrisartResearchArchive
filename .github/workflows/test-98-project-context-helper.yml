@@ -2,7 +2,7 @@
 #
 # Purpose
 # -------
-# Validate 98_Tooling/ProjectContextHelper source syntax and run its discovered regression tests.
+# Validate 95_Tooling/ProjectContextHelper source syntax and run its discovered regression tests.
 #
 # Communication / relationships
 # -----------------------------
@@ -27,7 +27,7 @@
 #
 # Examples
 # --------
-# Edit 98_Tooling/ProjectContextHelper/ or run this workflow manually from Actions.
+# Edit 95_Tooling/ProjectContextHelper/ or run this workflow manually from Actions.
 #
 
 name: 98 | Project Context Helper | Python Tests
@@ -37,13 +37,13 @@ name: 98 | Project Context Helper | Python Tests
     branches:
       - main
     paths:
-      - 98_Tooling/ProjectContextHelper/**
+      - 95_Tooling/ProjectContextHelper/**
       - .github/workflows/test-98-project-context-helper.yml
   pull_request:
     branches:
       - main
     paths:
-      - 98_Tooling/ProjectContextHelper/**
+      - 95_Tooling/ProjectContextHelper/**
       - .github/workflows/test-98-project-context-helper.yml
   workflow_dispatch: null
 
@@ -57,7 +57,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: 98_Tooling/ProjectContextHelper
+        working-directory: 95_Tooling/ProjectContextHelper
     env:
       PYTHONUNBUFFERED: '1'
       PROJECT_LABEL: 98 | Project Context Helper | Python Tests

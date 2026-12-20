@@ -22,6 +22,9 @@ python run.py                                   # open the desktop window
 python run.py "/path/to/project"                # export with the archive profile
 python run.py "/path/to/project" --no-zip       # export without the ZIP
 python run.py "/path/to/project" --workers 4 --progress
+python run.py "/path/to/project" --max-context-chars 500000   # split the context file
+python run.py "/path/to/project" --every-hours 6              # export again every 6 hours until Ctrl+C
+python run.py --show-log 20                                   # the last 20 activity log lines
 python run.py --help
 ```
 
@@ -30,13 +33,61 @@ python run.py --help
 ```text
 <project>/PROJECT_CONTEXT_EXPORTS/project_context_YYYYMMDD_HHMMSS/
 |-- PROJECT_CONTEXT.md            readable context, optionally with file contents
-|-- PROJECT_MANIFEST.json         settings, every included and skipped file, completeness, Git
+|-- PROJECT_CONTEXT_2.md ...      only with a character limit: the rest of the context, in order
+|-- PROJECT_MANIFEST.json         settings, every included and skipped file, completeness, Git, memory
 |-- PROJECT_SUMMARY.txt           short overview
 |-- PROJECT_CONTEXT_SETTINGS.json the settings used
 `-- PROJECT_SNAPSHOT.zip          optional: the four files above plus project_files/... (each file keeps its original modification time)
 ```
 
-Each export is assembled in a hidden `.pch-build-*` folder and moved into place only when finished, so a failed or cancelled export leaves nothing half-written. A second export in the same second gets a `_2` suffix. `--flat-output` writes straight into the output folder, overwriting the previous files. The output folder must be inside the project, and it is always left out of later exports.
+Each export is assembled in a hidden `.pch-build-*` folder and moved into place only when finished, so a failed or cancelled export leaves nothing half-written. A second export in the same second gets a `_2` suffix. `--flat-output` writes straight into the output folder, overwriting the previous files. The output folder must be inside the project, and what the tool wrote there is always left out of later exports (project files you keep in a folder of the same name are exported).
+
+### Sections of PROJECT_CONTEXT.md
+
+In this order, each only when its switch is on:
+
+| Section | Switch (window / command line) | standard | archive |
+|---|---|---|---|
+| Table of Contents | Overview / `--toc` | off | on |
+| Export Summary | More Output Sections (Expert Mode) / `--export-summary` | on | on |
+| Export Settings | Overview / `--export-settings` | off | on |
+| Git State | Extras → Include Git State / `--git-state` | off | off |
+| Source Completeness Check | More Output Sections / `--completeness-check` | on | on |
+| Skip Reason Summary | More Output Sections / `--skip-summary` | on | on |
+| Skipped File Details | Listings / `--no-skipped-details` | off | on |
+| File Type Summary | Overview / `--type-summary` | on | on |
+| Largest Files | Overview / `--largest-files` | off | on |
+| Folder Tree | Listings / `--no-tree` | on | on |
+| File Index | Listings / `--no-index` | on | on |
+| Included File Contents | File Contents / `--no-contents` | off | on |
+| Archive Contents | File Contents → Scan Inside Archives / `--scan-archives` | off | off |
+
+`PROJECT_MANIFEST.json` and `PROJECT_SUMMARY.txt` can be turned off under More Output Sections (`--no-manifest`, `--no-summary-file`); the settings file is always written. Hiding the Source Completeness Check section does not turn the check off: with **Stop the export if an eligible file cannot be captured** on, a missing file still stops the export.
+
+### Character limit
+
+**Max Characters per Context File** (Options → Export Settings, `--max-context-chars N`) caps each context file. 0 (the default) writes one file. Any other value must be at least 10,000: when a file reaches the limit, the context continues in `PROJECT_CONTEXT_2.md`, then `_3.md`, and so on. Files are split only between sections, embedded files, and archive entries, or at a line break inside one file that is longer than the limit, so no line is cut in half. Characters are counted as they are on disk (a Windows line break counts as two). Every part goes into the ZIP, the manifest lists each part with its character count, and the summary and Build Complete message name them.
+
+### Memory limit
+
+An export plans to stay within a share of the computer's physical memory: **Memory Limit** (Options → Export Settings, 5% to 60%, default 60%) or `--max-memory-percent N`. 60% is the ceiling; no setting, saved file, or flag can raise it. Before it starts, the export cuts capture threads until their file buffers fit and caps the ZIP writer's buffered data (8 MB to 256 MB). During the export it checks its own use; if it goes over, it frees memory and slows to one thread, and only if it is still over does it stop with **Memory limit reached** and publish nothing. The highest use seen is in the Build Complete message, the summary (`Memory:`), the manifest (`memory`), the command line's `Memory Peak` line, and the activity log.
+
+A typical export uses well under 100 MB: 70 MB peak was measured for a 5,000-file, 34 MB project. The most an export can plan for is about four buffers of Max File MB per thread plus the ZIP buffer, so 32 threads at 2 MB come to roughly 500 MB before the limit cuts the thread count. Python cannot hard-cap its own memory, so between two checks an export can briefly go over by one batch of files or one ZIP block. When the computer's memory size cannot be read, the limit is not applied and the export says so.
+
+## Automatic exports and the activity log
+
+**Extras → Automatic Exports** exports one project folder again every few hours while the window is open: tick **Export Automatically**, enter **Every (hours)** (0.25 to 720, decimals allowed, so 0.5 is every half hour and 24 is daily), choose the folder (a full path; **Use Build Tab Folder** copies the Build tab's), and click **Save Automatic Exports**. The first export runs within a minute; **Run Automatic Export Now** starts one at once. Each export uses the settings the window shows when it starts, is a new timestamped folder, appears under Exports, and reports in the status bar only (no dialogs). An export due while another is running waits for the next check.
+
+For exports with the window closed, run the command line in a terminal you leave open, or from the operating system's scheduler (Task Scheduler on Windows, cron or a systemd timer elsewhere):
+
+```bash
+python run.py "/path/to/project" --every-hours 6                 # until Ctrl+C
+python run.py "/path/to/project" --every-hours 1 --max-runs 24   # stop after 24 exports
+```
+
+A run that stops or fails is printed and logged, and the loop goes on. Automatic exports never delete older exports; remove those you no longer need yourself.
+
+The **activity log** (`pch_activity.log` beside the remembered settings) has one line per export started, finished, stopped, cancelled, or failed, from the window, an automatic export, or the command line, with the file count, bytes, parts, seconds, and memory peak, plus a line for each change to automatic exports. Read it under **Extras → Activity Log** or with `python run.py --show-log [N]`. At 1 MB it is renamed to `pch_activity.log.1` and a new one starts. It holds folder paths of this computer, never file contents.
 
 ## Profiles
 
@@ -69,9 +120,10 @@ Never exported: `seed/bcc.exe` and every other `.exe` (the recorded hash and sea
 ## Desktop window
 
 - **Build:** choose the project and profile, build, and open the last export. Builds run in the background with progress in the status bar. Closing the window during a build cancels it after asking first.
-- **Options:** output folder, size limits, output sections, opening the folder after a build, and an **Expert Mode** button. Expert Mode is off by default; clicking it shows the **Advanced Filters**: included extensions, excluded folders, files, and suffixes (comma- or line-separated), whether to stop when an eligible file cannot be captured, and the Git history limit. **Reset to Default Settings** in that box puts those six settings back to the defaults of the profile selected on the Build tab (after asking) and changes nothing else. Turning Expert Mode off only hides the filters: they keep applying to builds, and a note beside the button says when they are not the defaults. Every export setting has a control, on Build, Options, or Extras.
-- **Extras:** opt-in Git State, **Performance** (a CPU Cores selector listing Auto plus only the counts this computer can run, with a core meter and a readout such as *Using 3 of 8 cores*), named custom profiles, and Recent Exports.
-- **View:** *What do you want to see?* Unselect any optional section (profile description, list of generated files, option descriptions, or any Extras section; the Advanced Filters have their own Expert Mode button on the Options tab) to remove it: everything below it moves up to fill the space, and a tab only shows a scrollbar while its content is taller than the window. The mouse wheel scrolls a tab wherever the pointer is inside it; a text box that has more lines than it shows scrolls itself first. If you hide all four Extras sections, the Extras tab itself disappears; it returns between Options and View as soon as you show one. Selecting a section again puts it back in place. Hiding never changes a setting, and the choice is remembered. The window keeps the size you gave it.
+- **Exports:** the last 50 exports with their project, profile, file count, size, and Git commit. Type in **Filter** to narrow the list. Selecting an export shows its folder, its counts, and which files it holds (every context part, the manifest, the summary, the ZIP). **Open Selected Export Folder** (or a double-click), **Open Context File**, **Copy Folder Path**, **Use This Project Folder** (sets the Build tab's project), **Remove From List** (the folder itself is kept), **Refresh**, and **Clear History**.
+- **Options:** **Export Settings** (output folder, size limits, Max Characters per Context File, Memory Limit, and *Stop the export if an eligible file cannot be captured*), the **Included Output Sections** in four groups, and an **Expert Mode** button. Expert Mode is off by default; clicking it shows **More Output Sections** (Export Summary, Source Completeness Check section, Skip Reason Summary, PROJECT_MANIFEST.json, PROJECT_SUMMARY.txt) and the **Advanced Filters**: included extensions and excluded folders, files, and suffixes (comma- or line-separated). **Reset to Default Settings** in that box puts the four lists back to the defaults of the profile selected on the Build tab (after asking) and changes nothing else. Turning Expert Mode off only hides these: they keep applying to builds, and a note beside the button says when they are not the defaults. Every export setting has a control, on Build, Options, or Extras.
+- **Extras:** opt-in Git State with its history limit, **Performance** (a CPU Cores selector listing Auto plus only the counts this computer can run, with a core meter and a readout such as *Using 3 of 8 cores*), named custom profiles, and **Automatic Exports** with the **Activity Log**.
+- **View:** *What do you want to see?* Unselect any optional section (profile description, list of generated files, option descriptions, Recent Exports, or any Extras section; the Advanced Filters have their own Expert Mode button on the Options tab) to remove it: everything below it moves up to fill the space, and a tab only shows a scrollbar while its content is taller than the window. The mouse wheel scrolls a tab wherever the pointer is inside it; a text box that has more lines than it shows scrolls itself first. If you hide all four Extras sections, the Extras tab itself disappears, and the Exports tab does the same when Recent Exports is hidden; each returns as soon as you show one of its sections. Hiding never changes a setting (a hidden Automatic Exports section keeps running), and the choice is remembered. The window keeps the size you gave it, and every note wraps to the width it is given.
 - **About:** attribution.
 
 The window remembers the settings from your last successful build. Picking `standard` or `archive` resets every export setting to that preset, including the Advanced Filters lists and CPU Cores (back to Auto). To restore only the Advanced Filters, use Options → Expert Mode → Reset to Default Settings.
@@ -95,13 +147,15 @@ python run.py "/path/to/project" --load-profile "Review"
 python run.py --list-profiles
 python run.py --delete-profile "Review"
 python run.py "/path/to/repository" --git-state
+python run.py "/path/to/project" --max-memory-percent 40
+python run.py "/path/to/project" --no-manifest --no-summary-file --no-export-summary
 ```
 
-Later sources win: preset, then last-used, then named profile, then explicit flags. The command line never loads remembered settings unless asked to. Every successful export, from either interface, is added to Recent Exports.
+Later sources win: preset, then last-used, then named profile, then explicit flags. The command line never loads remembered settings unless asked to. Every successful export, from either interface or an automatic export, is added to Recent Exports and the activity log.
 
 ## Remembered state
 
-`app_settings.json`, `last_export_settings.json`, `custom_profiles.json`, and `build_history.json` live in a per-user folder shared with other Brisart Research Archive tools: `%APPDATA%\Brisart Research Archive\Project Context Helper` on Windows, `~/Library/Application Support/Brisart Research Archive/Project Context Helper` on macOS, and `~/.config/Brisart Research Archive/Project Context Helper` (or under `$XDG_CONFIG_HOME`) elsewhere. Set `PCH_STATE_DIR` to use any other folder, for example one beside the program on a USB drive. Releases up to v4.2.0 kept these files beside `run.py`; the first run of a newer release moves them (see below). Writes are atomic and locked, so several windows or processes can save at once. A lock left by a crashed process clears after 30 seconds. An unreadable `custom_profiles.json` is reported and left untouched. Clearing history never deletes export folders.
+`app_settings.json`, `last_export_settings.json`, `custom_profiles.json`, `build_history.json`, `automatic_exports.json`, and `pch_activity.log` live in a per-user folder shared with other Brisart Research Archive tools: `%APPDATA%\Brisart Research Archive\Project Context Helper` on Windows, `~/Library/Application Support/Brisart Research Archive/Project Context Helper` on macOS, and `~/.config/Brisart Research Archive/Project Context Helper` (or under `$XDG_CONFIG_HOME`) elsewhere. Set `PCH_STATE_DIR` to use any other folder, for example one beside the program on a USB drive. Releases up to v4.2.0 kept these files beside `run.py`; the first run of a newer release moves them (see below). Writes are atomic and locked, so several windows or processes can save at once. A lock left by a crashed process clears after 30 seconds. An unreadable `custom_profiles.json` is reported and left untouched. Clearing history never deletes export folders. Settings saved by v4.7.0 or earlier gain the credential file names and key-store suffixes added to the default exclusions in v4.8.0 once, the first time v4.8.0 starts; names you remove afterwards stay removed. They load with no character limit, every expert output on, and a 60% memory limit.
 
 ## Updates
 
@@ -115,10 +169,12 @@ python -m unittest discover -s tests -v
 
 | File | Covers |
 |---|---|
-| `test_export.py` | The engine end to end (outputs, hash agreement, a whole BCC repository exported by each profile, thread-count parity, worker resolution, cleanup, output safety, redaction, Git), the parallel ZIP writer (including forced ZIP64 records), the fast line count and redaction against their reference rules, settings rules, and that `export/` loads without storage, the GUI, tkinter, or `urllib.request` |
-| `test_storage.py` | Concurrent saves, corruption protection, preferences parsing, stale locks, history, the window half of custom profiles, the per-user folder on each platform, the one-time move from beside `run.py` (including four processes racing), the one-time upgrade of saved settings to the Brisart Custom Code lists, and that `application/storage.py` does not load the scanner, renderer, or pipeline |
-| `test_cli.py` | Real `run.py` runs (which hand off to `cli.py`), including history recording, `--workers` handling, the first-run move and BCC upgrade of saved settings from an older release, a window-saved profile loading from the command line, and that the command line loads no GUI or network module |
-| `test_gui.py` | The real window modules against a recording tkinter stand-in (`fake_tk.py`), including the CPU Cores selector on 1-, 4-, and 64-core machines, which tab owns each section, the View tab hiding and restoring sections, every setting having a control (Advanced Filters), the Expert Mode button and its note, Reset to Default Settings, profiles saving and restoring the whole window, layout reflow, scrollbars that exist only when needed, the mouse wheel scrolling the tab under the pointer, the Extras tab disappearing when empty, plus the background job runner |
+| `test_export.py` | The engine end to end (outputs, hash agreement, a whole BCC repository exported by each profile, thread-count parity, worker resolution, cleanup, output safety, redaction including value-recognised tokens and private key blocks, Git including hardened `HEAD`, refs, objects, and tree walks), the character limit and context parts, the expert output switches, the parallel ZIP writer (including forced ZIP64 records), deep folders, settings rules, and that `export/` loads without storage, the GUI, tkinter, or `urllib.request` |
+| `test_archives.py` | Archive scanning: every supported format, nesting depth, budgets, damaged members, secret files withheld inside archives, the entry limit, pipes and devices, and the `bsdtar` lookup never using the current folder |
+| `test_automation.py` | The memory limit (thread sizing, ZIP buffer bounds, slow then stop, unknown memory size, the 60% ceiling, a stopped export publishing nothing, threads cut by memory reported as such, the manifest and summary), the activity log (events, history, one-line values, rotation, an unwritable log), and the automatic export schedule (interval bounds, damaged files, when the next export is due) |
+| `test_storage.py` | Concurrent saves, corruption protection, preferences parsing, stale locks, history (including mistyped entries and removing one), the window half of custom profiles, the per-user folder on each platform, the one-time move from beside `run.py` (including four processes racing), the one-time upgrades of saved settings, and that `application/storage.py` does not load the scanner, renderer, or pipeline |
+| `test_cli.py` | Real `run.py` runs (which hand off to `cli.py`), including history recording, `--workers` handling, the character limit and expert output flags, `--max-memory-percent`, `--every-hours` with `--max-runs`, `--show-log`, the first-run move and upgrades of saved settings from an older release, a window-saved profile loading from the command line, and that the command line loads no GUI or network module |
+| `test_gui.py` | The real window modules against a recording tkinter stand-in (`fake_tk.py`), including the CPU Cores selector on 1-, 4-, and 64-core machines, which tab owns each section, the View tab hiding and restoring sections, every setting having a control, the Expert Mode button, More Output Sections, and its note, Export Settings (character limit, memory limit, completeness), the Exports tab, Automatic Exports and the Activity Log, Reset to Default Settings, profiles saving and restoring the whole window, layout reflow, scrollbars that exist only when needed, the mouse wheel scrolling the tab under the pointer, the Extras tab disappearing when empty, random settings surviving the window and a saved profile, plus the background job runner |
 
 `support.py` holds the setup the test files share. The GUI tests do not draw a window, so check the interface by eye on your platform.
 
@@ -136,6 +192,12 @@ python -m unittest discover -s tests -v
 | Settings reset | Picking a built-in profile resets everything; last-used settings save only after a successful build |
 | Advanced Filters changed by mistake | Options → Expert Mode → Reset to Default Settings restores them to the selected profile's defaults |
 | Advanced Filters not on the Options tab | Click Expert Mode; they are hidden while it is off, and still apply |
+| Where did "Stop the export if an eligible file cannot be captured" go? | Options → Export Settings, visible without Expert Mode (it was in the Advanced Filters before v4.8.0) |
 | CPU Cores shows "4 cores" after upgrading | Settings saved by v4.0.x store 4; pick Auto once |
 | A `.pch-build-*` folder remains | A process was killed mid-export; delete it when no export is running |
 | "Settings folder is busy" | Another copy is saving; retry |
+| "MEMORY LIMIT REACHED" | Lower Max File MB, turn off the ZIP or Scan Inside Archives, or raise the Memory Limit (at most 60%) |
+| Capture workers say "limited by the memory limit" | The threads' file buffers did not fit in the memory limit; lower Max File MB or raise the limit for more threads |
+| Automatic exports did not run | The window (or the `--every-hours` command) must be running; check Extras → Activity Log and that the folder still exists |
+| Many `PROJECT_CONTEXT_n.md` files | Max Characters per Context File is set; raise it or set 0 for one file |
+| A `credentials.json`, `.netrc`, or `.kdbx` file is missing | v4.8.0 excludes credential files by default; remove the name from Excluded files or suffixes (Expert Mode) to export it |

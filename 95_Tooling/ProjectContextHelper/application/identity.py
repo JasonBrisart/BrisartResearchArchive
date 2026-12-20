@@ -16,16 +16,24 @@ Imports nothing, from the application or the standard library. Imported by cli.p
   banner), export/settings.py (default exclusions), export/render.py (attribution and
   output names), export/pipeline.py (output names), export/scan.py (internal prefix),
   application/storage.py (state file names), gui/state.py (default output folder), and
-  gui/window.py and gui/about_tab.py (attribution). It is a leaf so the engine can import
+  gui/window.py and gui/about_tab.py (attribution), export/context_parts.py (part names),
+  gui/exports_tab.py (which output files an export folder holds), and application/activity.py and
+  application/schedule.py (ACTIVITY_LOG_FILENAME, SCHEDULE_FILENAME). It is a leaf so the engine can import
   it without loading application/storage.py.
 
 Settings / parameters
 ---------------------
-APP_VERSION is 4.7.0. STATE_VENDOR_DIRNAME and STATE_APP_DIRNAME name the per-user folder
+APP_VERSION is 4.8.0. STATE_VENDOR_DIRNAME and STATE_APP_DIRNAME name the per-user folder
   where the state files live (for example %APPDATA%\\Brisart Research Archive\\Project Context Helper); the vendor
   folder is shared with other Brisart Research Archive tools. AUTHOR and AFFILIATION are written into every export and shown in the
-  GUI. EXPORTS_DIRNAME is the default output folder inside the selected project. Any file or
-  folder whose name starts with INTERNAL_NAME_PREFIX is skipped by the scanner.
+  GUI. EXPORTS_DIRNAME is the default output folder inside the selected project, and each
+  timestamped export inside it is named EXPORT_FOLDER_PREFIX plus the time. Any file or
+  folder whose name starts with INTERNAL_NAME_PREFIX is skipped by the scanner. With a
+  character limit the context is written as PROJECT_CONTEXT.md, PROJECT_CONTEXT_2.md,
+  PROJECT_CONTEXT_3.md, ... (context_part_filename); is_context_part_filename recognises
+  the continuation names so the scanner and flat-output publishing can tell them apart.
+  SCHEDULE_FILENAME (automatic_exports.json) and ACTIVITY_LOG_FILENAME (pch_activity.log) are state
+  files like the others, so they are in STATE_FILENAMES and therefore excluded from every export.
 
 Edge cases
 ----------
@@ -38,18 +46,21 @@ Renaming an output or state file, or either state folder name, here changes wher
 Known limitations
 -----------------
 INTERNAL_NAME_PREFIX is a naming convention, not a security boundary: a project file that
-  happens to start with .pch- is never exported.
+  happens to start with .pch- is never exported. The same holds for the continuation names
+  of a split context (is_context_part_filename): while PROJECT_CONTEXT.md is an excluded file,
+  a project file named PROJECT_CONTEXT_2.md is excluded with it.
 
 Examples
 --------
 Usage from the directory containing run.py:
 
-    from application.identity import APP_NAME, APP_VERSION, CONTEXT_FILENAME
+    from application.identity import APP_NAME, APP_VERSION, CONTEXT_FILENAME, context_part_filename
     print(f"{APP_NAME} v{APP_VERSION} writes {CONTEXT_FILENAME}")
+    assert context_part_filename(2) == "PROJECT_CONTEXT_2.md"
 """
 
 APP_NAME = "Project Context Helper"
-APP_VERSION = "4.7.0"
+APP_VERSION = "4.8.0"
 AUTHOR = "Jason Brisart"
 AFFILIATION = "Brisart Research Archive"
 
@@ -61,6 +72,36 @@ SUMMARY_FILENAME = "PROJECT_SUMMARY.txt"
 SETTINGS_FILENAME = "PROJECT_CONTEXT_SETTINGS.json"
 SNAPSHOT_FILENAME = "PROJECT_SNAPSHOT.zip"
 OUTPUT_FILENAMES = (CONTEXT_FILENAME, MANIFEST_FILENAME, SUMMARY_FILENAME, SETTINGS_FILENAME, SNAPSHOT_FILENAME)
+# With a character limit, PROJECT_CONTEXT.md continues in PROJECT_CONTEXT_2.md, PROJECT_CONTEXT_3.md, ...
+CONTEXT_STEM, CONTEXT_SUFFIX = CONTEXT_FILENAME.rsplit(".", 1)[0], "." + CONTEXT_FILENAME.rsplit(".", 1)[1]
+# Export folders the pipeline creates inside the output folder are named <EXPORT_FOLDER_PREFIX><timestamp>.
+EXPORT_FOLDER_PREFIX = "project_context_"
+
+
+def context_part_filename(number: int) -> str:
+    """The file that holds part number of the context: 1 is PROJECT_CONTEXT.md, 2 is PROJECT_CONTEXT_2.md, and so on."""
+    return CONTEXT_FILENAME if number <= 1 else f"{CONTEXT_STEM}_{number}{CONTEXT_SUFFIX}"
+
+
+def is_export_output_name(name: str) -> bool:
+    """
+    True for what this tool writes directly inside an output folder: export folders (project_context_*),
+    the output files and context parts of a flat export, and .pch- staging entries. Only entries of the
+    output folder itself are checked against this; anything else there is a project file like any other.
+    """
+    return (
+        name.startswith(INTERNAL_NAME_PREFIX) or name.startswith(EXPORT_FOLDER_PREFIX)
+        or name in OUTPUT_FILENAMES or is_context_part_filename(name)
+    )
+
+
+def is_context_part_filename(name: str) -> bool:
+    """True for PROJECT_CONTEXT_<n>.md with n of 2 or more (any case), the continuation files of a split context."""
+    lowered, stem, suffix = name.lower(), CONTEXT_STEM.lower() + "_", CONTEXT_SUFFIX.lower()
+    if not (lowered.startswith(stem) and lowered.endswith(suffix)):
+        return False
+    number = lowered[len(stem):-len(suffix)]
+    return number.isascii() and number.isdigit() and not number.startswith("0") and int(number) >= 2
 
 # Persisted state, written beside run.py (or the executable, or PCH_STATE_DIR).
 # Per-user folder for the state files: <config root>/<vendor>/<app>. The vendor folder is
@@ -71,7 +112,12 @@ APP_SETTINGS_FILENAME = "app_settings.json"
 LAST_SETTINGS_FILENAME = "last_export_settings.json"
 CUSTOM_PROFILES_FILENAME = "custom_profiles.json"
 BUILD_HISTORY_FILENAME = "build_history.json"
-STATE_FILENAMES = (APP_SETTINGS_FILENAME, LAST_SETTINGS_FILENAME, CUSTOM_PROFILES_FILENAME, BUILD_HISTORY_FILENAME)
+SCHEDULE_FILENAME = "automatic_exports.json"
+ACTIVITY_LOG_FILENAME = "pch_activity.log"
+STATE_FILENAMES = (
+    APP_SETTINGS_FILENAME, LAST_SETTINGS_FILENAME, CUSTOM_PROFILES_FILENAME, BUILD_HISTORY_FILENAME,
+    SCHEDULE_FILENAME, ACTIVITY_LOG_FILENAME,
+)
 
 # Prefix for this tool's staging folders, temp files, and lock file.
 INTERNAL_NAME_PREFIX = ".pch-"

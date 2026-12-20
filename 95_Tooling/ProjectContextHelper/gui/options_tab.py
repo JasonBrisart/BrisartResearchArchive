@@ -3,19 +3,22 @@ File: gui/options_tab.py
 
 Purpose
 -------
-Build the scrollable Options tab: the output folder and size limits; the Included Output Sections,
-  grouped by what they add (Overview, Listings, File Contents, Export Files), each checkbox with a short
-  description beside it; the Expert Mode button; and the Advanced Filters it shows (included extensions,
-  excluded folders, files, and suffixes, and required completeness) with their Reset to Default Settings
-  button. Together with the Build and Extras tabs, every export setting has a control here or there,
+Build the scrollable Options tab: Export Settings (the output folder, size limits, the most
+  characters one context file may hold, the Memory Limit, and Stop the Export If an Eligible File
+  Cannot Be Captured);
+  the Included Output Sections, grouped by what they add (Overview, Listings, File Contents, Export
+  Files), each checkbox with a short description beside it; the Expert Mode button; and what it shows:
+  More Output Sections (five switches most exports never change) and the Advanced Filters (included
+  extensions, excluded folders, files, and suffixes) with their Reset to Default Settings button. Together with the Build and Extras tabs, every export setting has a control here or there,
   which is what lets a custom profile hold all of them. CPU Cores and the Git history limit are on the
   Extras tab.
 
 Communication / relationships
 -----------------------------
-Imports gui/state.py (GuiState, ADVANCED_FILTER_VARS, bind_visibility, expert_section,
-  advanced_filters_differ, reset_advanced_filters, depth_choices) and gui/widgets.py
-  (create_scrollable_area, create_text_field, wrapping_label, MUTED). Imported by gui/window.py. The
+Imports gui/state.py (GuiState, ADVANCED_FILTER_VARS, EXPERT_OUTPUT_VARS, bind_visibility,
+  expert_section, advanced_filters_differ, expert_outputs_differ, reset_advanced_filters, depth_choices) and gui/widgets.py
+  (create_scrollable_area, create_text_field, wrapping_label, MUTED), and export/memory.py
+  (MAX_MEMORY_PERCENT and total_memory_bytes for the note). Imported by gui/window.py. The
   Expert Mode choice itself (state.expert_mode_var) is remembered by gui/state.py and
   application/storage.py.
 
@@ -28,26 +31,35 @@ OUTPUT_GROUPS is the one table of the output-section checkboxes: (group title, (
   Counts, Scan Inside Archives. Export Files: ZIP Snapshot, Timestamp Export Folder, Open Export Folder
   After Build. "Unpack Nested Archives Down To" is a read-only drop-down (archive_depth_var: 1 layer to
   99 layers, or Unlimited, default 10 layers) under Scan Inside Archives; it is disabled while that box is
-  off, because the depth does nothing then.
+  off, because the depth does nothing then. Memory Limit (memory_percent_var) is a read-only
+  drop-down of 5% to 60% of this computer's memory, with a note (memory_note_text) giving the
+  computer's size, or saying the limit cannot be applied when the size cannot be read. Max Characters
+  per Context File (max_chars_var) and the completeness checkbox sit in Export Settings with a note each (CONTEXT_CHARS_NOTE,
+  REQUIRE_COMPLETE_NOTE); the completeness checkbox moved there from the Advanced Filters in v4.8.0,
+  because it decides whether an export is published at all and belongs beside the limits it
+  enforces, visible without Expert Mode. EXPERT_OUTPUTS is the table of the More Output Sections
+  checkboxes, drawn with the same create_output_group as OUTPUT_GROUPS.
   The descriptions beside the checkboxes are the optional section options_help, which the View tab can
   hide. Every description wraps to the width the window gives it (wrapping_label) and the page grows
   taller instead of cutting text off. The Advanced Filters box is not a View section: it is shown while
   Expert Mode is on (off by default) and hidden otherwise, and hiding never changes a setting. The
   Expert Mode button toggles state.expert_mode_var and reads "Expert Mode: On" or "Expert Mode: Off";
-  beside it a note says what the button does, or, while it is off and the Advanced filters are not the
-  selected profile's defaults, that custom filters are active. The four lists are word-wrapped text
+  beside it a note says what the button does, or, while it is off and the Advanced Filters or the
+  expert output switches are not the selected profile's defaults, that custom expert settings are
+  active. The four lists are word-wrapped text
   boxes bound to GuiState's extensions_var, exclude_dirs_var, exclude_files_var, and
   exclude_suffixes_var; the text is parsed (and rejected if invalid) when a build or profile save
-  starts, by gui/state.py. Reset to Default Settings restores the five Advanced Filters settings
-  (those four and required completeness) to the defaults of the profile selected on the Build tab and
+  starts, by gui/state.py. Reset to Default Settings restores the four Advanced Filters to the
+  defaults of the profile selected on the Build tab and
   puts a line in the status bar; it asks first, and says so instead when they already are the defaults.
 
 Edge cases
 ----------
 Typed size values and list contents are validated when a build starts, not while typing. Hiding the
   descriptions removes them from the grid and restores them in the same row. The Reset button
-  changes nothing outside the Advanced Filters: sizes, output sections, the profile, CPU Cores, the
-  Git history limit, and Git State are left as they are. Because the defaults are the selected
+  changes nothing outside the Advanced Filters: sizes, output sections (the expert ones included),
+  required completeness, the profile, CPU Cores, the Git history limit, and Git State are left as
+  they are. Because the defaults are the selected
   profile's, resetting after picking standard gives the standard lists.
 
 Known limitations
@@ -79,21 +91,26 @@ from tkinter import messagebox, ttk
 
 from gui.state import (
     ADVANCED_FILTER_VARS,
+    EXPERT_OUTPUT_VARS,
     GuiState,
     advanced_filters_differ,
     bind_visibility,
     depth_choices,
+    expert_outputs_differ,
     expert_section,
+    memory_choices,
     reset_advanced_filters,
 )
+from export.memory import MAX_MEMORY_PERCENT, total_memory_bytes
 from gui.widgets import MUTED, create_scrollable_area, create_text_field, wrapping_label
 
 EXPERT_OFF_NOTE = (
-    "Shows the Advanced Filters: which extensions, folders, files, and suffixes are exported, "
-    "and how strict the completeness check is. The defaults suit most projects."
+    "Shows More Output Sections (the export summary, completeness check, skip reasons, manifest, and "
+    "summary file) and the Advanced Filters (which extensions, folders, files, and suffixes are "
+    "exported). The defaults suit most projects."
 )
 EXPERT_CUSTOM_NOTE = (
-    "Custom advanced filters are active and still apply to every build. Turn on Expert Mode to "
+    "Custom expert settings are active and still apply to every build. Turn on Expert Mode to "
     "review or reset them."
 )
 EXPERT_ON_NOTE = "The expert settings are shown below. Turning Expert Mode off only hides them; they keep applying."
@@ -131,6 +148,38 @@ OUTPUT_GROUPS: tuple[tuple[str, tuple[tuple[str, str, str], ...]], ...] = (
 )
 ARCHIVE_DEPTH_NOTE = "Used only when Scan Inside Archives is on: how many layers of archives inside archives are opened."
 
+# Output switches shown only in Expert Mode. Same shape as one OUTPUT_GROUPS group; the variables are
+# gui/state.py's EXPERT_OUTPUT_VARS, in the same order.
+EXPERT_OUTPUTS: tuple[tuple[str, str, str], ...] = (
+    ("Include Export Summary", "include_export_summary_var", "The counts and limits near the top of PROJECT_CONTEXT.md."),
+    ("Include Source Completeness Check", "include_completeness_var",
+     "The PASS or FAIL section listing eligible files that were not captured. Turning it off hides the section only; "
+     "Stop the Export If an Eligible File Cannot Be Captured still applies."),
+    ("Include Skip Reason Summary", "include_skip_summary_var", "How many files were skipped for each reason."),
+    ("Write PROJECT_MANIFEST.json", "write_manifest_var",
+     "The machine-readable record of every included and skipped file. Off: no manifest is written or zipped."),
+    ("Write PROJECT_SUMMARY.txt", "write_summary_var", "The short plain-text summary. Off: no summary is written or zipped."),
+)
+CONTEXT_CHARS_NOTE = (
+    "0 writes one PROJECT_CONTEXT.md of any length. Any other number (at least 10,000) is the most characters "
+    "one file may hold: the rest continues in PROJECT_CONTEXT_2.md, PROJECT_CONTEXT_3.md, and so on, split "
+    "between sections and files where possible. Joined in order, the parts are the whole file."
+)
+REQUIRE_COMPLETE_NOTE = (
+    "If any file that matches the filters is too large, over the total limit, unreadable, or changes while it "
+    "is read, nothing is published and the files are listed. Off: the export is published and the "
+    "Source Completeness Check says FAIL."
+)
+
+
+def memory_note_text() -> str:
+    total = total_memory_bytes()
+    size = f"This computer has {total / 1e9:.1f} GB. " if total else "This computer's memory size could not be read, so the limit cannot be applied. "
+    return (
+        f"{size}An export plans its threads and ZIP buffers to stay under this share of it, slows to one thread if it "
+        f"goes over, and stops (publishing nothing) only if that is not enough. {MAX_MEMORY_PERCENT}% is the most it allows."
+    )
+
 
 def create_options_tab(
     parent: tk.Frame,
@@ -148,6 +197,31 @@ def create_options_tab(
     tk.Entry(settings_frame, textvariable=state.max_total_mb_var, width=12).grid(row=2, column=1, sticky="w", pady=4)
     tk.Label(settings_frame, text="Skipped Details Limit:").grid(row=3, column=0, sticky="w", pady=4)
     tk.Entry(settings_frame, textvariable=state.skipped_limit_var, width=12).grid(row=3, column=1, sticky="w", pady=4)
+    settings_frame.columnconfigure(2, weight=1)
+    tk.Label(settings_frame, text="Max Characters per Context File:").grid(row=4, column=0, sticky="w", pady=4)
+    tk.Entry(settings_frame, textvariable=state.max_chars_var, width=12).grid(row=4, column=1, sticky="w", pady=4)
+    chars_note = wrapping_label(settings_frame, text=CONTEXT_CHARS_NOTE, fg=MUTED, anchor="w", justify="left")
+    bind_visibility(
+        state, "options_help",
+        lambda: chars_note.grid(row=5, column=0, columnspan=3, sticky="ew", pady=(0, 4)), chars_note.grid_remove,
+    )
+    tk.Label(settings_frame, text="Memory Limit (share of RAM):").grid(row=6, column=0, sticky="w", pady=4)
+    ttk.Combobox(
+        settings_frame, textvariable=state.memory_percent_var, values=memory_choices(), state="readonly", width=10,
+    ).grid(row=6, column=1, sticky="w", pady=4)
+    memory_note = wrapping_label(settings_frame, text=memory_note_text(), fg=MUTED, anchor="w", justify="left")
+    bind_visibility(
+        state, "options_help",
+        lambda: memory_note.grid(row=7, column=0, columnspan=3, sticky="ew", pady=(0, 4)), memory_note.grid_remove,
+    )
+    tk.Checkbutton(
+        settings_frame, text="Stop the Export If an Eligible File Cannot Be Captured", variable=state.require_complete_var,
+    ).grid(row=8, column=0, columnspan=3, sticky="w", pady=(6, 2))
+    complete_note = wrapping_label(settings_frame, text=REQUIRE_COMPLETE_NOTE, fg=MUTED, anchor="w", justify="left")
+    bind_visibility(
+        state, "options_help",
+        lambda: complete_note.grid(row=9, column=0, columnspan=3, sticky="ew", pady=(0, 4)), complete_note.grid_remove,
+    )
 
     outputs = tk.LabelFrame(content, text="Included Output Sections", padx=8, pady=6)
     outputs.pack(fill="x", padx=16, pady=(8, 8))
@@ -157,7 +231,9 @@ def create_options_tab(
             create_archive_depth_row(group, state, row=len(options))
 
     create_expert_mode_controls(content, state)
-    create_advanced_section(expert_section(state, content, padx=16, pady=(0, 16)), state)
+    expert = expert_section(state, content, padx=16, pady=(0, 16))
+    create_expert_outputs_section(expert, state)
+    create_advanced_section(expert, state)
 
 
 def create_output_group(
@@ -198,7 +274,18 @@ def create_archive_depth_row(group: tk.LabelFrame, state: GuiState, row: int) ->
 def expert_note(state: GuiState) -> str:
     if state.expert_mode_var.get():
         return EXPERT_ON_NOTE
-    return EXPERT_CUSTOM_NOTE if advanced_filters_differ(state) else EXPERT_OFF_NOTE
+    return EXPERT_CUSTOM_NOTE if advanced_filters_differ(state) or expert_outputs_differ(state) else EXPERT_OFF_NOTE
+
+
+def create_expert_outputs_section(parent: tk.Frame, state: GuiState) -> None:
+    """More Output Sections: output switches that most exports never need to change, shown only in Expert Mode."""
+    frame = tk.LabelFrame(parent, text="More Output Sections", padx=8, pady=6)
+    frame.pack(fill="x", pady=(0, 8))
+    wrapping_label(
+        frame, fg=MUTED, anchor="w", justify="left",
+        text="On by default in both profiles. Picking standard or archive on the Build tab turns them all back on.",
+    ).pack(fill="x", padx=6, pady=(0, 4))
+    create_output_group(frame, state, "Report Sections and Files", EXPERT_OUTPUTS)
 
 
 def create_expert_mode_controls(parent: tk.Frame, state: GuiState) -> None:
@@ -216,7 +303,7 @@ def create_expert_mode_controls(parent: tk.Frame, state: GuiState) -> None:
 
     state.expert_mode_var.trace_add("write", refresh)
     state.profile_var.trace_add("write", refresh)
-    for name in ADVANCED_FILTER_VARS:
+    for name in (*ADVANCED_FILTER_VARS, *(variable for variable, _field in EXPERT_OUTPUT_VARS)):
         getattr(state, name).trace_add("write", refresh)
     refresh()
 
@@ -243,16 +330,13 @@ def create_advanced_section(parent: tk.Frame, state: GuiState) -> None:
     for row, (label, variable, height) in enumerate(fields, start=1):
         tk.Label(frame, text=label).grid(row=row, column=0, sticky="nw", pady=4, padx=(0, 12))
         create_text_field(frame, variable, height).grid(row=row, column=1, sticky="ew", pady=4)
-    tk.Checkbutton(
-        frame, text="Stop the export if an eligible file cannot be captured", variable=state.require_complete_var,
-    ).grid(row=len(fields) + 1, column=0, columnspan=2, sticky="w", pady=(8, 2))
     wrapping_label(
         frame, fg=MUTED, anchor="w", justify="left",
         text=(
             "Removing an entry from Excluded files or Excluded folders removes its protection: "
             "clearing .env from the files list exports it."
         ),
-    ).grid(row=len(fields) + 2, column=0, columnspan=2, sticky="ew", pady=(6, 0))
+    ).grid(row=len(fields) + 1, column=0, columnspan=2, sticky="ew", pady=(6, 0))
 
     def reset() -> None:
         profile = state.profile_var.get()
@@ -268,7 +352,7 @@ def create_advanced_section(parent: tk.Frame, state: GuiState) -> None:
         state.status_text.set(f"Advanced Filters reset to the '{reset_advanced_filters(state)}' defaults.")
 
     reset_row = tk.Frame(frame)
-    reset_row.grid(row=len(fields) + 3, column=0, columnspan=2, sticky="ew", pady=(10, 0))
+    reset_row.grid(row=len(fields) + 2, column=0, columnspan=2, sticky="ew", pady=(10, 0))
     tk.Button(reset_row, text="Reset to Default Settings", command=reset).pack(side="left")
     wrapping_label(
         reset_row, fg=MUTED, anchor="w", justify="left",

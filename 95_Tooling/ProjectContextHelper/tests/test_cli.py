@@ -18,6 +18,11 @@ Verify the command line through real run.py processes: an export works with --wo
   no network module, which keeps command-line use safe for air-gapped machines.
   Since v4.7.0 it also verifies the --toc, --export-settings, --type-summary, and --largest-files
   flags and their --no- forms against the headings of a real export.
+  Since v4.8.0 it also verifies --max-context-chars (parts written and printed, a value below
+  10000 refused) and the --no- forms of the expert output switches; --max-memory-percent (a Memory
+  Peak line against the chosen limit, 70 refused); --every-hours with --max-runs 1 (one export, then
+  the loop ends, with AUTO_SCHEDULE, EXPORT_STARTED, and EXPORT_DONE in the activity log, and 0.1,
+  721, and text refused); and --show-log with nothing logged.
 
 Communication / relationships
 -----------------------------
@@ -236,6 +241,54 @@ class CliTests(IsolatedStateMixin, unittest.TestCase):
         self.assertIn("--workers must be 'auto'", bad.stdout)
         self.assertEqual(self.run_cli(str(self.project), "--output-dir", "../escape").returncode, 1)
         self.assertFalse((self.base / "escape").exists())
+
+    def test_character_limit_and_expert_output_flags(self):
+        for index in range(30):
+            (self.project / f"m{index}.py").write_text("v = 1\n" * 600, encoding="utf-8")
+        result = self.run_cli(str(self.project), "--max-context-chars", "10000", "--no-manifest", "--no-summary-file", "--no-zip",
+                              "--no-export-summary", "--no-skip-summary", "--no-completeness-check")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Context Part : ", result.stdout)
+        self.assertNotIn("Manifest File", result.stdout)
+        export = next((self.project / "PROJECT_CONTEXT_EXPORTS").iterdir())
+        names = sorted(p.name for p in export.iterdir())
+        self.assertIn("PROJECT_CONTEXT_2.md", names)
+        self.assertFalse({"PROJECT_MANIFEST.json", "PROJECT_SUMMARY.txt"} & set(names))
+        text = (export / "PROJECT_CONTEXT.md").read_text(encoding="utf-8")
+        self.assertNotIn("## Export Summary", text)
+        self.assertNotIn("## Source Completeness Check", text)
+        refused = self.run_cli(str(self.project), "--max-context-chars", "500")
+        self.assertEqual(refused.returncode, 1)
+        self.assertIn("max_context_chars must be 0 (no limit) or a whole number of at least 10000", refused.stdout)
+
+    def test_memory_limit_flag(self):
+        result = self.run_cli(str(self.project), "--max-memory-percent", "30", "--no-zip")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertRegex(result.stdout, r"Memory Peak   : \d+ MB (of a \d+ MB limit \(30%\)|\(limit of 30% not applied)")
+        refused = self.run_cli(str(self.project), "--max-memory-percent", "70")
+        self.assertEqual(refused.returncode, 1)
+        self.assertIn("max_memory_percent must be a whole number from 5 to 60", refused.stdout)
+
+    def test_every_hours_runs_logs_and_stops_after_max_runs(self):
+        result = self.run_cli(str(self.project), "--every-hours", "0.25", "--max-runs", "1", "--no-zip")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("every 0.25 hours", result.stdout)
+        self.assertIn("Export written:", result.stdout)
+        self.assertEqual(len(list((self.project / "PROJECT_CONTEXT_EXPORTS").iterdir())), 1)
+        shown = self.run_cli("--show-log", "5")
+        self.assertEqual(shown.returncode, 0, shown.stderr)
+        events = [line.split()[3] for line in shown.stdout.splitlines() if line[:2] == "20"]
+        self.assertEqual(events, ["AUTO_SCHEDULE", "EXPORT_STARTED", "EXPORT_DONE"], shown.stdout)
+        for bad in ("0.1", "721", "soon"):
+            with self.subTest(bad=bad):
+                refused = self.run_cli(str(self.project), "--every-hours", bad)
+                self.assertEqual(refused.returncode, 1)
+                self.assertIn("Every ... hours must be", refused.stdout)
+
+    def test_show_log_with_nothing_logged(self):
+        shown = self.run_cli("--show-log")
+        self.assertEqual(shown.returncode, 0, shown.stderr)
+        self.assertIn("No activity logged yet", shown.stdout)
 
 
 if __name__ == "__main__":

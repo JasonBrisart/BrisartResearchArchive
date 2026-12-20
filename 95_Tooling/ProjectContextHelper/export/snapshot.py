@@ -13,7 +13,7 @@ Write PROJECT_SNAPSHOT.zip: the four generated files first, then every captured 
 Communication / relationships
 -----------------------------
 Imports export/scan.py (ScanResult). Imported only by export/pipeline.py, which passes the
-  thread count the scan used. The archives it writes are read back by zipfile in
+  thread count the scan used and the export's MemoryGuard. The archives it writes are read back by zipfile in
   tests/test_export.py.
 
 Settings / parameters
@@ -22,7 +22,9 @@ Members use DEFLATE at level 6 (zipfile's default). BLOCK_BYTES (1 MiB) is the u
   parallel work; each block is primed with the previous 32 KiB (DICTIONARY_BYTES) so
   matches can reach back across block edges, and ends with a sync flush, which keeps the
   archive within about 0.1% of zipfile's size. Blocks are queued while the raw bytes in
-  flight stay under IN_FLIGHT_BYTES (256 MB), so memory stays bounded for any file size.
+  flight stay under in_flight_limit: IN_FLIGHT_BYTES (256 MB) without a guard, otherwise
+  guard.zip_in_flight() (a quarter of what the memory limit leaves, 8 MB to 256 MB), so memory stays
+  bounded for any file size; the guard is checked as blocks are queued.
   ZIP64 records are written when any size, offset, or the member count passes the classic
   limits (ZIP64_LIMIT, ZIP64_COUNT_LIMIT); a member is given a ZIP64 local header when its
   size is within 5% of the limit, as zipfile does.
@@ -187,8 +189,12 @@ class _Writer:
         ))
 
 
-def write_zip(zip_path: Path, members: list[tuple[Path, str]], workers: int) -> None:
-    """Deflate every block on `workers` threads (zlib releases the GIL) and write in order."""
+def write_zip(zip_path: Path, members: list[tuple[Path, str]], workers: int, in_flight_limit: int = IN_FLIGHT_BYTES, guard=None) -> None:
+    """
+    Deflate every block on `workers` threads (zlib releases the GIL) and write in order. At most
+    in_flight_limit uncompressed bytes wait in the queue; guard (export/memory.MemoryGuard) is checked
+    before each member.
+    """
     with open(zip_path, "wb") as handle, ThreadPoolExecutor(max_workers=max(1, workers), thread_name_prefix="pch-zip") as pool:
         writer = _Writer(handle)
         queue: deque[tuple[_Member, bool, Future, int]] = deque()
@@ -203,6 +209,8 @@ def write_zip(zip_path: Path, members: list[tuple[Path, str]], workers: int) -> 
             in_flight -= raw
 
         for source, name in members:
+            if guard is not None:
+                guard.check("writing the ZIP")
             info = os.stat(source)
             dos_time, dos_date = _dos_time(info.st_mtime)
             member = _Member(
@@ -216,7 +224,7 @@ def write_zip(zip_path: Path, members: list[tuple[Path, str]], workers: int) -> 
                     following = reader.read(BLOCK_BYTES) if block else b""
                     member.crc = zlib.crc32(block, member.crc)
                     member.size += len(block)
-                    while queue and in_flight + len(block) > IN_FLIGHT_BYTES:
+                    while queue and in_flight + len(block) > in_flight_limit:
                         write_oldest()
                     queue.append((member, first, pool.submit(deflate_block, block, dictionary, not following), len(block)))
                     in_flight += len(block)
@@ -228,9 +236,10 @@ def write_zip(zip_path: Path, members: list[tuple[Path, str]], workers: int) -> 
         writer.close()
 
 
-def create_snapshot_zip(zip_path: Path, generated: list[Path], scan: ScanResult, root: Path, workers: int) -> None:
+def create_snapshot_zip(zip_path: Path, generated: list[Path], scan: ScanResult, root: Path, workers: int, guard=None) -> None:
     members = [(path, path.name) for path in generated]
     sources = scan.captured_paths or scan.included_paths
     for path, source in zip(scan.included_paths, sources):
         members.append((source, f"project_files/{path.relative_to(root).as_posix()}"))
-    write_zip(zip_path, members, workers)
+    in_flight = guard.zip_in_flight() if guard is not None else IN_FLIGHT_BYTES
+    write_zip(zip_path, members, workers, in_flight, guard)

@@ -8,16 +8,18 @@ Own everything Project Context Helper remembers between runs: the window prefere
   hidden, and whether Expert Mode is on), last-used export settings (last_export_settings.json), named
   custom profiles (custom_profiles.json), and export history (build_history.json), including
   recording each finished export. All four files share one folder, one atomic writer, and one
-  lock.
+  lock; atomic_write and state_lock are public so application/schedule.py writes the automatic
+  export plan the same way, and the activity log (application/activity.py) lives in the same folder.
 
 Communication / relationships
 -----------------------------
 Imports application/identity.py (state file names, .pch- prefix) and export/settings.py (ScanSettings,
   VALID_PROFILES for reserved names, upgrade_saved_lists and its version marker). BuildResult from export/pipeline.py is imported for type
   annotations only, so loading storage never loads the scanner, renderer, or pipeline. Imported by cli.py
-  (profiles, last settings, record_export), gui/state.py (preferences, last settings),
-  gui/build_tab.py (last settings, record_export), and gui/extras_tab.py (profiles and
-  history).
+  (profiles, last settings, upgrades), application/activity.py (record_export, save_last_settings,
+  application_dir), application/schedule.py (application_dir, state_lock, atomic_write),
+  gui/state.py (preferences, last settings), gui/extras_tab.py (profiles), and gui/exports_tab.py
+  (history, remove_history_entry, clear_history).
 
 Settings / parameters
 ---------------------
@@ -28,7 +30,8 @@ Files live in application_dir(): the PCH_STATE_DIR environment variable when set
   app_dir. v4.2.0 and earlier kept the files beside run.py (legacy_state_dir());
   migrate_legacy_state() moves them once, at startup, from cli.main. upgrade_saved_lists_once()
   runs right after it and adds the Brisart Custom Code file types and generated folders to
-  settings saved by v4.3.0 or earlier. History keeps the newest MAX_HISTORY_ENTRIES (50). state_lock waits up to
+  settings saved by v4.3.0 or earlier, and from v4.8.0 the credential file names and key-store
+  suffixes to settings saved at lists version 3 or earlier. History keeps the newest MAX_HISTORY_ENTRIES (50). state_lock waits up to
   LOCK_TIMEOUT_SECONDS (5) and clears a lock older than STALE_LOCK_SECONDS (30).
 
 Edge cases
@@ -43,7 +46,11 @@ Migration never overwrites: if a file already exists in the new folder, the olde
   existed loads with it off. Profile and history writes raise (ValueError, OSError, or
   TimeoutError when the folder is busy), and a corrupted custom_profiles.json is reported and
   left untouched. Profile names are trimmed and case-sensitive; standard and archive are
-  reserved in any case. History items with the wrong shape are skipped, and an entry of
+  reserved in any case. History items with the wrong shape are skipped: since v4.8.0 every field
+  must have its own type (_history_entry_from_json; a count that is text or true, or a folder that
+  is a list, used to load and fail later in the Exports tab), and keys a newer release adds are
+  ignored instead of discarding the entry. remove_history_entry removes one entry and never
+  touches its folder, and an entry of
   custom_profiles.json that is not a JSON object is not listed (it could never be loaded).
 
 Known limitations
@@ -80,7 +87,7 @@ Usage from the directory containing run.py:
 
 from __future__ import annotations
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 from typing import TYPE_CHECKING, Iterator
 import json
@@ -153,7 +160,7 @@ def legacy_state_dir() -> Path:
 
 
 def _atomic_copy(source: Path, destination: Path) -> None:
-    """Copy bytes through a .pch-*.tmp sibling, fsync, then os.replace, like _atomic_write."""
+    """Copy bytes through a .pch-*.tmp sibling, fsync, then os.replace, like atomic_write."""
     destination.parent.mkdir(parents=True, exist_ok=True)
     fd, temp_name = tempfile.mkstemp(prefix=f"{INTERNAL_NAME_PREFIX}{destination.name}.", suffix=".tmp", dir=destination.parent)
     temp_path = Path(temp_name)
@@ -226,7 +233,7 @@ def upgrade_saved_lists_once(app_dir: Path | None = None) -> list[str]:
             except Exception:
                 raw = None
             if upgrade_saved_lists(raw):
-                _atomic_write(last_path, json.dumps(raw, indent=2))
+                atomic_write(last_path, json.dumps(raw, indent=2))
                 upgraded.append("last-used settings")
         if profiles_file.is_file():
             try:
@@ -281,7 +288,7 @@ def state_lock(app_dir: Path | None = None) -> Iterator[None]:
                 pass
 
 
-def _atomic_write(path: Path, text: str) -> None:
+def atomic_write(path: Path, text: str) -> None:
     """
     Write through a unique .pch-*.tmp sibling, fsync, then os.replace, so a reader
     never sees a half-written file and a failed write leaves no temp file behind.
@@ -353,7 +360,7 @@ def load_preferences(app_dir: Path | None = None) -> AppPreferences:
 def save_preferences(preferences: AppPreferences, app_dir: Path | None = None) -> None:
     path = app_settings_path(app_dir)
     try:
-        _atomic_write(path, json.dumps(_preferences_to_json(preferences), indent=2))
+        atomic_write(path, json.dumps(_preferences_to_json(preferences), indent=2))
     except Exception:
         pass
 
@@ -366,7 +373,7 @@ def last_settings_path(app_dir: Path | None = None) -> Path:
 def save_last_settings(settings: ScanSettings, app_dir: Path | None = None) -> None:
     try:
         path = last_settings_path(app_dir)
-        _atomic_write(path, json.dumps({**settings.to_jsonable(), SAVED_LISTS_KEY: SAVED_LISTS_VERSION}, indent=2))
+        atomic_write(path, json.dumps({**settings.to_jsonable(), SAVED_LISTS_KEY: SAVED_LISTS_VERSION}, indent=2))
     except Exception:
         pass
 
@@ -419,7 +426,7 @@ def _load_all_profiles(app_dir: Path | None = None, strict: bool = False) -> dic
 
 def _save_all_profiles(profiles: dict[str, dict], app_dir: Path | None = None) -> None:
     path = profiles_path(app_dir)
-    _atomic_write(path, json.dumps({"profiles": profiles}, indent=2))
+    atomic_write(path, json.dumps({"profiles": profiles}, indent=2))
 
 
 def list_profiles(app_dir: Path | None = None) -> list[str]:
@@ -530,18 +537,41 @@ def load_history(app_dir: Path | None = None) -> list[HistoryEntry]:
         return []
     entries: list[HistoryEntry] = []
     for item in raw:
-        if not isinstance(item, dict):
-            continue
-        try:
-            entries.append(HistoryEntry(**item))
-        except TypeError:
-            continue
+        entry = _history_entry_from_json(item)
+        if entry is not None:
+            entries.append(entry)
     return entries
+
+
+_HISTORY_TYPES = {"created": str, "root": str, "profile": str, "export_dir": str, "included_count": int,
+                  "skipped_count": int, "total_included_bytes": int, "git_branch": str, "git_commit_short": str}
+
+
+def _history_entry_from_json(item: object) -> HistoryEntry | None:
+    """
+    One history item, or None when it cannot be one. Every field must have its own type (a count that is a
+    string or true, a folder that is a list, would otherwise reach the Exports tab and fail there), the
+    required fields must be present, and keys a newer release added are ignored, so its entries still load.
+    """
+    if not isinstance(item, dict):
+        return None
+    kept = {}
+    for spec in fields(HistoryEntry):
+        if spec.name not in item:
+            continue
+        value, wanted = item[spec.name], _HISTORY_TYPES[spec.name]
+        if not isinstance(value, wanted) or (wanted is int and isinstance(value, bool)):
+            return None
+        kept[spec.name] = value
+    try:
+        return HistoryEntry(**kept)
+    except TypeError:
+        return None
 
 
 def save_history(entries: list[HistoryEntry], app_dir: Path | None = None) -> None:
     path = history_path(app_dir)
-    _atomic_write(path, json.dumps([asdict(e) for e in entries], indent=2))
+    atomic_write(path, json.dumps([asdict(e) for e in entries], indent=2))
 
 
 def append_history_entry(entry: HistoryEntry, app_dir: Path | None = None) -> list[HistoryEntry]:
@@ -555,6 +585,17 @@ def append_history_entry(entry: HistoryEntry, app_dir: Path | None = None) -> li
 
 def recent_entries(limit: int = 10, app_dir: Path | None = None) -> list[HistoryEntry]:
     return load_history(app_dir)[:limit]
+
+
+def remove_history_entry(entry: HistoryEntry, app_dir: Path | None = None) -> bool:
+    """Remove the first entry equal to entry from the list. Returns whether one was removed. Never touches export folders."""
+    with state_lock(app_dir):
+        entries = load_history(app_dir)
+        if entry not in entries:
+            return False
+        entries.remove(entry)
+        save_history(entries, app_dir)
+    return True
 
 
 def clear_history(app_dir: Path | None = None) -> None:

@@ -9,15 +9,22 @@ Read optional Git context for an export (branch, HEAD commit, clean or dirty wor
 
 Communication / relationships
 -----------------------------
-Imports nothing from the application. Imported by export/pipeline.py (build_git_state) and
-  export/render.py (GitState). The working-tree walk uses os.walk and prunes .git and
+Imports application/identity.py (is_export_output_name, for the output folder). Imported by
+  export/pipeline.py (build_git_state) and export/render.py (GitState). The working-tree walk uses os.walk and prunes .git and
   excluded folders, so a large node_modules is never entered.
 
 Settings / parameters
 ---------------------
 build_git_state takes the project root, the export's directory and file exclusions (so the
   output folder and excluded folders are not reported as untracked), and a commit limit
-  (default 5). Working files are compared to HEAD by Git blob SHA-1.
+  (default 5), and the output folder, inside which only what this tool wrote is left out. Working
+  files are compared to HEAD by Git blob SHA-1 (hash_working_file): a link by its target text, as
+  Git stores it, without ever opening what it points to, and a regular file in HASH_CHUNK (1 MiB)
+  pieces, never whole in memory. Every file read from .git goes through read_small: it must be a
+  regular file within MAX_REF_BYTES (64 KiB) for HEAD, refs, and a .git pointer file,
+  MAX_PACKED_REFS_BYTES (32 MiB) for packed-refs, and MAX_OBJECT_BYTES (64 MiB) for a loose
+  object, which also caps how far one object is inflated. walk_tree keeps its own stack, skips a
+  tree found among its own ancestors, and stops after MAX_TREE_ENTRIES (1,000,000) entries.
 
 Edge cases
 ----------
@@ -25,13 +32,18 @@ Supports a .git folder or a gitdir: pointer file at the selected root. A detache
   branch. Missing or packed objects add warnings, and dirty status becomes None (unverified)
   when no tree data is readable. A repeated commit in the parent chain stops the history walk
   with a warning. Unexpected parser errors return a GitState carrying the error as a warning,
-  never an exception. Excluded tracked files are reported as deleted.
+  never an exception. Excluded tracked files are reported as deleted. A HEAD or ref that is a
+  named pipe, a device, or larger than its limit counts as unreadable instead of blocking or
+  filling memory; an object that inflates past MAX_OBJECT_BYTES counts as missing. A tree that
+  names itself (directly or further down) adds a warning and is walked once; the same subtree
+  under two names (identical folders) is walked under both.
 
 Known limitations
 -----------------
 Does not search parent folders, read packfiles, apply .gitignore, compare the index, or
   support linked-worktree common directories or SHA-256 repositories. Raw-byte comparison
-  ignores Git filters, file modes, and symlink semantics. Treat the result as supplementary
+  ignores Git filters and file modes; links compare by target text, which matches Git on POSIX
+  but not where Git stores links as plain files (core.symlinks=false on Windows). Treat the result as supplementary
   context, not Git verification.
 
 Examples
@@ -51,13 +63,44 @@ from dataclasses import dataclass, field
 from pathlib import Path
 import hashlib
 import os
+import stat
 import zlib
+
+from application.identity import is_export_output_name
 
 GIT_DIRNAME = ".git"
 HEAD_FILENAME = "HEAD"
 PACKED_REFS_FILENAME = "packed-refs"
 TREE_DIR_MODES = ("40000", "040000")
 TREE_SUBMODULE_MODE = "160000"
+TREE_SYMLINK_MODE = "120000"
+# Every file read from .git is size-checked first and must be a regular file: a HEAD that is a named pipe would
+# block the export forever, and one that is a link to a device (/dev/zero) would never end.
+MAX_REF_BYTES = 64 * 1024                 # HEAD, a loose ref, a .git file
+MAX_PACKED_REFS_BYTES = 32 * 1024 * 1024  # packed-refs
+MAX_OBJECT_BYTES = 64 * 1024 * 1024       # one loose object, compressed and decompressed
+# A tree may name a tree above it (a cycle) or name one subtree many times at each level (2**40 paths from 40
+# small objects). The walk stops at a cycle and after MAX_TREE_ENTRIES entries, with a warning either way.
+MAX_TREE_ENTRIES = 1_000_000
+HASH_CHUNK = 1 << 20
+
+
+def read_small(path: Path, limit: int) -> bytes | None:
+    """The bytes of a regular file of at most limit bytes, or None (missing, not a regular file, too large, unreadable)."""
+    try:
+        info = os.stat(path)
+        if not stat.S_ISREG(info.st_mode) or info.st_size > limit:
+            return None
+        with open(path, "rb") as handle:
+            data = handle.read(limit + 1)
+    except OSError:
+        return None
+    return data if len(data) <= limit else None
+
+
+def read_small_text(path: Path, limit: int = MAX_REF_BYTES) -> str | None:
+    data = read_small(path, limit)
+    return None if data is None else data.decode("utf-8", errors="replace")
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,10 +123,7 @@ def find_git_dir(root: Path) -> Path | None:
     if candidate.is_dir():
         return candidate
     if candidate.is_file():
-        try:
-            text = candidate.read_text(encoding="utf-8", errors="replace").strip()
-        except Exception:
-            return None
+        text = (read_small_text(candidate) or "").strip()
         if text.startswith("gitdir:"):
             linked = text.split(":", 1)[1].strip()
             linked_path = (root / linked).resolve()
@@ -121,11 +161,10 @@ def read_head_ref(git_dir: Path) -> tuple[str | None, str | None]:
     detached value that is not a hex object id). Only the first line is read. The refs/heads/ prefix is
     stripped rather than split on '/', so feature/login keeps its full name and still resolves to its ref file.
     """
-    head_path = git_dir / HEAD_FILENAME
-    try:
-        lines = head_path.read_text(encoding="utf-8", errors="replace").strip().splitlines()
-    except Exception:
+    head_text = read_small_text(git_dir / HEAD_FILENAME)
+    if head_text is None:
         return None, None
+    lines = head_text.strip().splitlines()
     text = lines[0].strip() if lines else ""
     if text.startswith("ref:"):
         ref_path = text.split(":", 1)[1].strip()
@@ -155,19 +194,14 @@ def is_valid_sha(value: str) -> bool:
 
 
 def resolve_branch_sha(git_dir: Path, branch: str) -> str | None:
-    loose_ref = git_dir / "refs" / "heads" / branch
-    if loose_ref.is_file():
-        try:
-            sha = loose_ref.read_text(encoding="utf-8", errors="replace").strip()
-            if sha and is_valid_sha(sha):
-                return sha
-        except Exception:
-            pass
-    packed = git_dir / PACKED_REFS_FILENAME
-    if packed.is_file():
+    sha = (read_small_text(git_dir / "refs" / "heads" / branch) or "").strip()
+    if sha and is_valid_sha(sha):
+        return sha
+    packed = read_small_text(git_dir / PACKED_REFS_FILENAME, MAX_PACKED_REFS_BYTES)
+    if packed is not None:
         try:
             target_ref = f"refs/heads/{branch}"
-            for line in packed.read_text(encoding="utf-8", errors="replace").splitlines():
+            for line in packed.splitlines():
                 line = line.strip()
                 if not line or line.startswith("#") or line.startswith("^"):
                     continue
@@ -184,12 +218,16 @@ def resolve_branch_sha(git_dir: Path, branch: str) -> str | None:
 def read_loose_object(git_dir: Path, sha: str) -> tuple[str, bytes] | None:
     if not is_valid_sha(sha) or len(sha) < 3:
         return None
-    object_path = git_dir / "objects" / sha[:2] / sha[2:]
-    if not object_path.is_file():
+    compressed = read_small(git_dir / "objects" / sha[:2] / sha[2:], MAX_OBJECT_BYTES)
+    if compressed is None:
         return None
     try:
-        raw = zlib.decompress(object_path.read_bytes())
-    except Exception:
+        # Bounded: a crafted object of a few kilobytes can inflate to gigabytes.
+        inflater = zlib.decompressobj()
+        raw = inflater.decompress(compressed, MAX_OBJECT_BYTES)
+    except zlib.error:
+        return None
+    if inflater.unconsumed_tail:
         return None
     header, _, content = raw.partition(b"\x00")
     try:
@@ -245,38 +283,82 @@ def git_blob_sha1(data: bytes) -> str:
 
 
 def walk_tree(git_dir: Path, tree_sha: str, prefix: str = "") -> tuple[dict[str, str], list[str]]:
+    """
+    Every blob under a tree as {path: sha}, plus warnings. Uses its own stack, so depth costs no recursion; a
+    tree that appears among its own ancestors is a cycle and is not entered again, and the walk stops after
+    MAX_TREE_ENTRIES entries. The same subtree under two names (identical folders) is walked under both.
+    """
     blob_paths: dict[str, str] = {}
     warnings: list[str] = []
-    object_result = read_loose_object(git_dir, tree_sha)
-    if object_result is None:
-        warnings.append(
-            f"tree object {tree_sha[:12]} at '{prefix or '.'}' is not "
-            "stored as a loose object (likely packed); its contents "
-            "were skipped for the dirty-tree comparison."
-        )
-        return blob_paths, warnings
-    _, content = object_result
-    for mode, name, sha_hex in parse_tree_object(content):
-        relative_name = f"{prefix}{name}"
-        if mode in TREE_DIR_MODES:
-            sub_paths, sub_warnings = walk_tree(git_dir, sha_hex, prefix=f"{relative_name}/")
-            blob_paths.update(sub_paths)
-            warnings.extend(sub_warnings)
-        elif mode == TREE_SUBMODULE_MODE:
-            warnings.append(f"'{relative_name}' is a submodule (gitlink); excluded from the dirty-tree comparison.")
-        else:
-            blob_paths[relative_name] = sha_hex
+    stack: list[tuple[str, str, frozenset[str]]] = [(tree_sha, prefix, frozenset())]
+    seen_entries = 0
+    while stack:
+        sha, folder, ancestors = stack.pop()
+        if sha in ancestors:
+            warnings.append(f"tree object {sha[:12]} at '{folder or '.'}' contains itself; the repeated tree was not walked again.")
+            continue
+        object_result = read_loose_object(git_dir, sha)
+        if object_result is None:
+            warnings.append(
+                f"tree object {sha[:12]} at '{folder or '.'}' is not "
+                "stored as a loose object (likely packed); its contents "
+                "were skipped for the dirty-tree comparison."
+            )
+            continue
+        _, content = object_result
+        inner = ancestors | {sha}
+        for mode, name, sha_hex in reversed(parse_tree_object(content)):
+            seen_entries += 1
+            if seen_entries > MAX_TREE_ENTRIES:
+                warnings.append(f"HEAD's tree has more than {MAX_TREE_ENTRIES} entries; the comparison stopped there.")
+                return blob_paths, warnings
+            relative_name = f"{folder}{name}"
+            if mode in TREE_DIR_MODES:
+                stack.append((sha_hex, f"{relative_name}/", inner))
+            elif mode == TREE_SUBMODULE_MODE:
+                warnings.append(f"'{relative_name}' is a submodule (gitlink); excluded from the dirty-tree comparison.")
+            else:
+                blob_paths[relative_name] = sha_hex
     return blob_paths, warnings
 
 
+def hash_working_file(path: str) -> str | None:
+    """
+    Git's blob id for what is at path without following a link: a link's id is that of its target text, as Git
+    stores it; a regular file is hashed in HASH_CHUNK pieces, never read whole. None for anything else, or when
+    the file cannot be read or changes size while it is read.
+    """
+    info = os.lstat(path)
+    if stat.S_ISLNK(info.st_mode):
+        return git_blob_sha1(os.fsencode(os.readlink(path)))
+    if not stat.S_ISREG(info.st_mode):
+        return None
+    digest = hashlib.sha1(f"blob {info.st_size}\0".encode("ascii"))
+    remaining = info.st_size
+    with open(path, "rb") as handle:
+        while remaining > 0:
+            chunk = handle.read(min(HASH_CHUNK, remaining))
+            if not chunk:
+                return None
+            digest.update(chunk)
+            remaining -= len(chunk)
+        if handle.read(1):
+            return None
+    return digest.hexdigest()
+
+
 def compute_working_tree_status(
-    root: Path, git_dir: Path, tree_sha: str, exclude_dirs: set[str], exclude_files: set[str]
+    root: Path, git_dir: Path, tree_sha: str, exclude_dirs: set[str], exclude_files: set[str],
+    output_dir: Path | None = None,
 ) -> tuple[bool | None, str, list[str], list[str], list[str]]:
     """
     Compare the working tree against HEAD's tree. Excluded folders and .git are pruned
     from the walk, never entered. Exclusions are case-insensitive, matching
-    export/scan.py, so a Node_Modules folder is not listed as untracked.
+    export/scan.py, so a Node_Modules folder is not listed as untracked. Links are compared
+    as links (hash_working_file) and never followed, so a link out of the project is never
+    read; inside the output folder, what this tool wrote is left out.
     """
+    output_key = os.path.normcase(os.path.realpath(output_dir)) if output_dir is not None else None
     tracked_blobs, warnings = walk_tree(git_dir, tree_sha)
     if not tracked_blobs and warnings:
         return None, "could not be verified (repository objects are packed)", [], [], warnings
@@ -284,16 +366,26 @@ def compute_working_tree_status(
     seen_relative_paths: set[str] = set()
     exclude_dirs_lower = {d.lower() for d in exclude_dirs}
     exclude_files_lower = {f.lower() for f in exclude_files}
-    for directory, dirnames, filenames in os.walk(root):
+    for directory, dirnames, filenames in os.walk(root, followlinks=False):
+        in_output = output_key is not None and os.path.normcase(os.path.realpath(directory)) == output_key
+        # A link to a folder is listed among the folders but is a link, which Git tracks as a file.
+        links = [d for d in dirnames if os.path.islink(os.path.join(directory, d))]
         # Prune .git and excluded folders instead of walking every file beneath them.
-        dirnames[:] = sorted(d for d in dirnames if d != GIT_DIRNAME and d.lower() not in exclude_dirs_lower)
+        dirnames[:] = sorted(
+            d for d in dirnames
+            if d not in links and d != GIT_DIRNAME and d.lower() not in exclude_dirs_lower
+            and not (in_output and is_export_output_name(d))
+        )
         relative_dir = os.path.relpath(directory, root)
         prefix = "" if relative_dir == os.curdir else relative_dir.replace(os.sep, "/") + "/"
-        for name in sorted(filenames):
-            if name == GIT_DIRNAME or name.lower() in exclude_files_lower:
+        for name in sorted(filenames + links):
+            if name == GIT_DIRNAME or name.lower() in exclude_files_lower or (in_output and is_export_output_name(name)):
                 continue
             full = os.path.join(directory, name)
-            if not os.path.isfile(full):
+            try:
+                if not (os.path.islink(full) or stat.S_ISREG(os.lstat(full).st_mode)):
+                    continue
+            except OSError:
                 continue
             relative_posix = prefix + name
             seen_relative_paths.add(relative_posix)
@@ -301,9 +393,10 @@ def compute_working_tree_status(
             if expected_sha is None:
                 continue
             try:
-                with open(full, "rb") as handle:
-                    actual_sha = git_blob_sha1(handle.read())
-            except Exception:
+                actual_sha = hash_working_file(full)
+            except OSError:
+                actual_sha = None
+            if actual_sha is None:
                 warnings.append(f"could not read '{relative_posix}' to verify against HEAD.")
                 continue
             if actual_sha != expected_sha:
@@ -353,6 +446,7 @@ def build_git_state(
     exclude_dirs: set[str] | None = None,
     exclude_files: set[str] | None = None,
     commit_limit: int = 5,
+    output_dir: Path | None = None,
 ) -> GitState:
     warnings: list[str] = []
     try:
@@ -378,7 +472,7 @@ def build_git_state(
             tree_sha = parsed_head.get("tree")
             if tree_sha:
                 (is_dirty, dirty_status, modified_list, untracked_list, dirty_warnings) = compute_working_tree_status(
-                    root, git_dir, tree_sha, exclude_dirs or set(), exclude_files or set()
+                    root, git_dir, tree_sha, exclude_dirs or set(), exclude_files or set(), output_dir,
                 )
                 modified_files = tuple(modified_list)
                 untracked_files = tuple(untracked_list)

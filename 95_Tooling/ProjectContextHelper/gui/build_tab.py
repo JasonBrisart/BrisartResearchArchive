@@ -6,24 +6,31 @@ Purpose
 Build the Build tab and run builds from the window: project folder selection, the built-in
   profile dropdown with its description, the Build Project Context button, and Open Last
   Export Folder. prepare_build validates on the Tk thread; execute_build runs the export on
-  the background worker, then saves last-used settings and records history; the outcome
-  becomes status bar text and dialogs, including the Build Complete message
-  (show_build_complete, with its Git line from format_git_line).
+  the background worker through application/activity.run_export, which also saves last-used
+  settings, records history, and writes the activity log; the outcome becomes status bar text and
+  dialogs, including the Build Complete message
+  (show_build_complete, with its Git line from format_git_line, a Context Files line naming
+  the last part when a character limit split the context, and the memory peak against the limit
+  from format_memory_line).
 
 Communication / relationships
 -----------------------------
-Imports export/pipeline.py (create_context, BuildResult), export/settings.py (profile names,
-  ScanSettings), gui/state.py (GuiState, apply_profile_defaults, build_settings_from_state),
-  gui/widgets.py (open_folder, MUTED, wrapping_label), and application/storage.py (save_last_settings,
-  record_export). Imported by gui/window.py. Calls state.history_refresh, registered by
-  gui/exports_tab.py, after each successful build. The profile description and the list of
+Imports export/pipeline.py (BuildResult), export/settings.py (profile names, ScanSettings),
+  gui/state.py (GuiState, apply_profile_defaults, build_settings_from_state), gui/widgets.py
+  (open_folder, MUTED, wrapping_label), and application/activity.py (run_export). Imported by
+  gui/window.py. Calls state.history_refresh, registered by gui/exports_tab.py, after each successful
+  build, and state.activity_refresh, registered by gui/extras_tab.py, after every build. Registers
+  start_automatic as state.start_automatic, which gui/extras_tab.py calls when an automatic export is
+  due, so this tab stays the only place a build starts. The profile description and the list of
   generated files are optional sections (build_profile_help, build_outputs) the View tab
   can hide.
 
 Settings / parameters
 ---------------------
 Changing the profile applies that preset to every control. The worker queue is polled every
-  80 ms. Open Export Folder After Build is read when the build starts.
+  80 ms. An automatic export (start_automatic) uses the settings it is given, is logged with
+  source=automatic, and reports only in the status bar: it never opens a dialog or the export folder,
+  because nobody started it by hand. Open Export Folder After Build is read when the build starts.
 
 Edge cases
 ----------
@@ -34,6 +41,8 @@ Validation errors (no folder, bad sizes) appear before any thread starts. During
   closing. A failed build keeps the previous last-export folder and saves nothing. The Build
   Complete message omits the Git line when there is no branch or commit and the ZIP line when
   no ZIP was made, and shows an unknown dirty state as "unverified", never "clean".
+  start_automatic returns False and starts nothing while another build is running; the schedule
+  tries again at its next check.
 
 Known limitations
 -----------------
@@ -58,15 +67,16 @@ Usage from the directory containing run.py:
 
 from pathlib import Path
 from threading import Event
+import time
 from typing import Callable
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from export.pipeline import BuildResult, create_context
+from export.pipeline import BuildResult
 from export.settings import PROFILE_ARCHIVE, PROFILE_STANDARD, VALID_PROFILES, ScanSettings
 from gui.state import GuiState, apply_profile_defaults, bind_visibility, build_settings_from_state, optional_section
 from gui.widgets import MUTED, open_folder, wrapping_label
-from application import storage
+from application import activity
 
 
 def profile_description(profile: str) -> str:
@@ -99,11 +109,10 @@ def execute_build(
     settings: ScanSettings,
     cancel: Event | None = None,
     progress: Callable | None = None,
+    source: str = "window",
 ) -> BuildResult:
-    result = create_context(folder, settings=settings, cancel=cancel, progress=progress)
-    storage.save_last_settings(settings)
-    storage.record_export(result, settings)
-    return result
+    # Records history and the activity log, and remembers the settings, exactly as the command line does.
+    return activity.run_export(folder, settings, source=source, cancel=cancel, progress=progress, remember=True)
 
 
 def create_build_tab(
@@ -150,7 +159,7 @@ def create_build_tab(
         outputs, justify="left", anchor="w", font=("Segoe UI", 10),
         text=(
             "Generated outputs:\n"
-            "\u2022 PROJECT_CONTEXT.md\n"
+            "\u2022 PROJECT_CONTEXT.md (and PROJECT_CONTEXT_2.md, ... with a character limit)\n"
             "\u2022 PROJECT_MANIFEST.json\n"
             "\u2022 PROJECT_SUMMARY.txt\n"
             "\u2022 PROJECT_CONTEXT_SETTINGS.json\n"
@@ -163,9 +172,23 @@ def create_build_tab(
     )
     build_button.pack(pady=18)
 
-    def finish(kind: str, payload: object, open_after: bool) -> None:
+    def finish(kind: str, payload: object, open_after: bool, automatic: bool = False) -> None:
         build_button.config(state="normal")
         if state.closing:
+            return
+        if state.activity_refresh is not None:
+            state.activity_refresh()
+        if automatic:
+            # No dialog for an export nobody started by hand: the status bar and the activity log say what happened.
+            when = time.strftime("%H:%M")
+            if kind == "done":
+                state.last_export_dir = payload.export_dir
+                state.status_text.set(f"Automatic export finished at {when}: {payload.included_count} files.")
+                if state.history_refresh is not None:
+                    state.history_refresh()
+            else:
+                reason = str(payload).splitlines()[0] if str(payload) else kind
+                state.status_text.set(f"Automatic export at {when} did not finish: {reason}")
             return
         if kind == "done":
             result = payload
@@ -185,15 +208,28 @@ def create_build_tab(
             state.status_text.set("Build failed.")
             messagebox.showerror("Build Failed", str(payload))
 
-    def poll(open_after: bool) -> None:
+    def poll(open_after: bool, automatic: bool = False) -> None:
         for kind, payload in state.jobs.drain():
             if kind == "progress":
                 count = f" {payload.completed}/{payload.total}" if payload.total else ""
-                state.status_text.set(f"Building project context... {payload.phase}{count}")
+                label = "Automatic export" if automatic else "Building project context"
+                state.status_text.set(f"{label}... {payload.phase}{count}")
             else:
-                finish(kind, payload, open_after)
+                finish(kind, payload, open_after, automatic)
                 return
-        window.after(80, lambda: poll(open_after))
+        window.after(80, lambda: poll(open_after, automatic))
+
+    def start_automatic(folder: Path, settings: ScanSettings) -> bool:
+        """Start an automatic export with the given settings; False when a build is already running."""
+        if state.jobs.busy:
+            return False
+        state.status_text.set("Automatic export starting...")
+        build_button.config(state="disabled")
+        state.jobs.start(lambda cancel, emit: execute_build(folder, settings, cancel, emit, source="automatic"))
+        window.after(80, lambda: poll(False, True))
+        return True
+
+    state.start_automatic = start_automatic
 
     def build() -> None:
         if state.jobs.busy:
@@ -238,8 +274,17 @@ def format_git_line(result: BuildResult) -> str:
     return f"Git: {branch_display} @ {commit_display} ({dirty_display})\n\n"
 
 
+def format_memory_line(result: BuildResult) -> str:
+    peak = f"{result.memory_peak / 1e6:.0f} MB"
+    if result.memory_budget is None:
+        return f"\nMemory peak: {peak} (the {result.memory_percent}% limit could not be applied)"
+    return f"\nMemory peak: {peak} of a {result.memory_budget / 1e6:.0f} MB limit ({result.memory_percent}%)"
+
+
 def show_build_complete(result: BuildResult) -> None:
     snapshot_line = f"\n- {result.snapshot_path}" if result.snapshot_path else ""
+    parts = len(result.context_paths)
+    parts_line = f"\nContext Files: {parts} (PROJECT_CONTEXT.md to {result.context_paths[-1].name})" if parts > 1 else ""
     messagebox.showinfo(
         "Build Complete",
         (
@@ -247,6 +292,8 @@ def show_build_complete(result: BuildResult) -> None:
             f"{format_git_line(result)}"
             f"Included Files: {result.included_count}\n"
             f"Skipped Files: {result.skipped_count}"
+            f"{parts_line}"
+            f"{format_memory_line(result)}"
             f"{snapshot_line}"
         ),
     )

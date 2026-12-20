@@ -11,22 +11,39 @@ Decide which project files go into an export and read each of them exactly once:
 
 Communication / relationships
 -----------------------------
-Imports application/identity.py (INTERNAL_NAME_PREFIX), export/events.py (Progress, checkpoint), and
-  export/settings.py (ScanSettings, resolve_workers, and the BCC result constants). Imported by export/pipeline.py
-  (collect_included_files, ScanResult), export/render.py (records, build_tree,
-  SOURCE_COMPLETENESS_FAILURE_REASONS), and export/snapshot.py (ScanResult).
+Imports application/identity.py (INTERNAL_NAME_PREFIX, CONTEXT_FILENAME, is_context_part_filename,
+  is_export_output_name), export/events.py (Progress, checkpoint), and
+  export/settings.py (ScanSettings, resolve_workers, and the BCC result constants), and
+  export/memory.py (MemoryGuard, for type annotations and capture sizing). Imported by export/pipeline.py
+  (collect_included_files, ScanResult), export/render.py (records, build_tree, visible_name,
+  SOURCE_COMPLETENESS_FAILURE_REASONS), export/archives.py (Exclusions, visible_name), and
+  export/snapshot.py (ScanResult).
 
 Settings / parameters
 ---------------------
 Reads the extension and exclusion sets, both byte limits, the hash and line-count toggles,
   require_complete_source, and workers from ScanSettings. The thread count is
-  resolve_workers(settings.workers) and is returned as ScanResult.workers_used. Files are
-  captured in batches of four times that count. With a spool_dir, each capture thread
+  resolve_workers(settings.workers), cut further by guard.capture_threads when a MemoryGuard is
+  passed and the threads' file buffers would not fit in the memory limit, and is returned as
+  ScanResult.workers_used. Files are captured in batches of four times that count; the guard is
+  checked before each batch, and once it has throttled, batches are one file. With a spool_dir, each capture thread
   writes its bytes to spool_dir/<relative path> itself (so disk writes run in parallel)
   and they are listed in captured_paths; without one, they are discarded.
   Discovery and the folder tree use os.scandir with the exclusion sets lowercased once per
   scan (Exclusions); line counts use count_lines, which skips decoding unless the bytes
-  contain a line break other than \n.
+  contain a line break other than \\n.
+
+Folders are matched against the excluded folders list only; the file and suffix lists apply to
+  files (before v4.8.0 a folder named like an excluded file or suffix, such as cache.db, was
+  dropped whole without failing completeness). While PROJECT_CONTEXT.md is an excluded file, its
+  continuation names (PROJECT_CONTEXT_2.md, ...) are too. The output folder is entered like any
+  folder; inside it, what this tool wrote (is_export_output_name) is skipped as
+  export_output_directory, one record per entry, so project files kept there are exported.
+  Discovery, the folder tree, and make_folders keep their own lists instead of recursing, so
+  folder depth is limited by the file system, not by Python's recursion limit. build_tree lists a
+  symlinked folder as "name/ (symlink, not followed)" and never enters it. visible_name writes
+  every control and bidirectional character in a name as \\uXXXX (line breaks as \\n and \\r),
+  and the renderer and archive tree pass names through it.
 
 Six skip reasons fail completeness: file_too_large, total_size_limit, size_unavailable,
   read_unavailable, source_changed, directory_unavailable. Intentional skips do not:
@@ -46,7 +63,10 @@ Edge cases
 Budgets apply in sorted path order, so the worker count never changes which files are
   included. A file exactly at the limit fits. After the total budget is hit, smaller files
   later in order can still fit. A file whose size changed between discovery and capture is
-  skipped as source_changed. A file that cannot be copied into the staging folder (for
+  skipped as source_changed, and so is a name that is no longer a regular file when it is
+  captured, or whose opened file is not the one an lstat just before saw (_same_file compares
+  device and file id). O_NOFOLLOW already refuses a link at open on POSIX; the identity check
+  is what refuses one on Windows, where os.open follows links. A file that cannot be copied into the staging folder (for
   example a path too long for Windows once the staging prefix is added) is skipped as
   read_unavailable, so archive mode names it instead of aborting with a bare OS error. Each
   staged copy gets the original file's modification time, which the ZIP then records.
@@ -93,8 +113,9 @@ import hashlib
 import os
 import stat
 
-from application.identity import INTERNAL_NAME_PREFIX
+from application.identity import CONTEXT_FILENAME, INTERNAL_NAME_PREFIX, is_context_part_filename, is_export_output_name
 from export.events import Progress, checkpoint
+from export.memory import MemoryGuard
 from export.settings import (
     BCC_RESULT_EXTENSIONS, BCC_RESULT_FILE_EXTENSIONS, BCC_RESULT_FOLDER, BCC_RESULT_RUNS, ScanSettings, resolve_workers,
 )
@@ -143,6 +164,11 @@ class ScanResult:
     workers_used: int = 1
 
 
+# os.open refuses to follow a final symlink where the platform supports it (POSIX); a module name so tests
+# can switch it off and exercise the identity check that also protects Windows.
+_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
+
+
 @dataclass(frozen=True, slots=True)
 class FileMeta:
     path: Path
@@ -150,6 +176,36 @@ class FileMeta:
     size_bytes: int | None
     suffix: str
     name_lower: str
+
+
+# Characters that must never reach the export as themselves in a name: C0 and C1 controls (a terminal or
+# editor acts on them) and the Unicode bidirectional controls, which reorder how the rest of a line is shown,
+# so a file named "invoice\u202excod.exe" would read as "invoiceexe.docx" (the Trojan Source technique).
+_HIDDEN_CHARACTERS = frozenset(
+    [chr(code) for code in range(0x20) if code not in (0x0A, 0x0D)] + [chr(0x7F)] + [chr(code) for code in range(0x80, 0xA0)]
+    + ["\u200e", "\u200f", "\u061c"] + [chr(code) for code in range(0x202A, 0x202F)] + [chr(code) for code in range(0x2066, 0x206A)]
+)
+
+
+def visible_name(name: str) -> str:
+    """
+    A file, folder, or archive member name as it may appear in an export: every control or bidirectional
+    character is written as \\uXXXX, and line breaks as \\n and \\r, so a name can neither forge a line nor
+    make the text around it read differently from what it is. Every other character is kept.
+    """
+    if name.isascii() and name.isprintable():
+        return name
+    out = []
+    for char in name:
+        if char == "\n":
+            out.append("\\n")
+        elif char == "\r":
+            out.append("\\r")
+        elif char in _HIDDEN_CHARACTERS:
+            out.append(f"\\u{ord(char):04x}")
+        else:
+            out.append(char)
+    return "".join(out)
 
 
 def name_suffix(name: str) -> str:
@@ -166,11 +222,13 @@ class Exclusions:
     checked; a file literally named build is never mistaken for a folder.
     """
 
-    __slots__ = ("dirs", "files", "suffixes", "compound_suffixes", "extensions", "compound_extensions")
+    __slots__ = ("dirs", "files", "suffixes", "compound_suffixes", "extensions", "compound_extensions", "context_parts")
 
     def __init__(self, settings: ScanSettings) -> None:
         self.dirs = frozenset(d.lower() for d in settings.exclude_dirs)
         self.files = frozenset(f.lower() for f in settings.exclude_files)
+        # While PROJECT_CONTEXT.md is excluded, so are its continuation files (PROJECT_CONTEXT_2.md, ...).
+        self.context_parts = CONTEXT_FILENAME.lower() in self.files
         self.suffixes = frozenset(s.lower() for s in settings.exclude_suffixes)
         self.compound_suffixes = tuple(sorted(s for s in self.suffixes if s.count(".") > 1))
         self.extensions = frozenset(e.lower() for e in settings.include_extensions)
@@ -178,9 +236,12 @@ class Exclusions:
 
     def reason(self, name: str, is_dir: bool) -> str | None:
         lowered = name.lower()
-        if is_dir and lowered in self.dirs:
-            return f"excluded_directory:{name}"
-        if lowered in self.files:
+        if is_dir:
+            # Folders are matched by the folder list only. A folder named like an excluded file or
+            # suffix (data.db, assets.zip) used to be dropped whole, silently, with every source
+            # file inside it and without failing the completeness check.
+            return f"excluded_directory:{name}" if lowered in self.dirs else None
+        if lowered in self.files or (self.context_parts and is_context_part_filename(name)):
             return f"excluded_file:{name}"
         suffix = name_suffix(name)
         if suffix in self.suffixes:
@@ -273,64 +334,71 @@ def discover_candidates(
     cancel: Event | None = None,
 ) -> tuple[list[FileMeta], list[SkipRecord]]:
     """
-    Walk the project depth-first with os.scandir, never entering excluded folders, the
-    export output folder, .pch- entries, or symlinks. Each skipped folder yields one
-    record instead of one per descendant file. One lstat per entry (free on Windows,
-    where scandir returns it with the listing); paths are built only for candidates.
+    Walk the project depth-first with os.scandir, never entering excluded folders, .pch- entries, or
+    symlinks. The output folder is entered like any other folder, but what this tool wrote directly
+    inside it (export folders, flat outputs, staging) is skipped as export_output_directory, so project
+    files kept there are still exported and still counted by the completeness check. Each skipped
+    folder yields one record instead of one per descendant file. One lstat per entry (free on Windows,
+    where scandir returns it with the listing); paths are built only for candidates. The walk keeps
+    its own stack, so folder depth is limited by the file system, not by Python's recursion limit.
     """
     exclusions = Exclusions(settings)
     output_key = os.path.normcase(str(output_dir.resolve())) if output_dir is not None else None
     candidates: list[FileMeta] = []
     skipped: list[SkipRecord] = []
 
-    def visit(directory: str, relative_dir: str, directory_size: int | None) -> None:
+    def listing(directory: str, relative_dir: str, directory_size: int | None):
         checkpoint(cancel)
         try:
             with os.scandir(directory) as iterator:
                 entries = sorted(iterator, key=lambda entry: entry.name)
         except OSError:
             skipped.append(SkipRecord(relative_dir or ".", SKIP_DIRECTORY_UNAVAILABLE, directory_size))
-            return
-        for entry in entries:
-            name = entry.name
-            relative = f"{relative_dir}{os.sep}{name}" if relative_dir else name
-            if name.startswith(INTERNAL_NAME_PREFIX):
-                skipped.append(SkipRecord(relative, SKIP_INTERNAL, _size_or_none(entry)))
-                continue
-            try:
-                info = entry.stat(follow_symlinks=False)
-            except OSError:
-                skipped.append(SkipRecord(relative, SKIP_SIZE_UNAVAILABLE))
-                continue
-            mode = info.st_mode
-            if stat.S_ISLNK(mode):
-                skipped.append(SkipRecord(relative, SKIP_SYMLINK, info.st_size))
-                continue
-            if stat.S_ISDIR(mode):
-                if output_key is not None and os.path.normcase(entry.path) == output_key:
-                    skipped.append(SkipRecord(relative, SKIP_EXPORT_OUTPUT))
-                    continue
-                reason = exclusions.reason(name, is_dir=True)
-                if reason:
-                    skipped.append(SkipRecord(relative, reason))
-                    continue
-                visit(entry.path, relative, info.st_size)
-                continue
-            if not stat.S_ISREG(mode):
-                skipped.append(SkipRecord(relative, SKIP_SPECIAL_FILE, info.st_size))
-                continue
-            size = info.st_size
-            name_lower = name.lower()
-            suffix = name_suffix(name)
-            reason = exclusions.reason(name, is_dir=False)
+            return None
+        in_output = output_key is not None and os.path.normcase(directory) == output_key
+        return iter(entries), relative_dir, in_output
+
+    def visit_entry(entry: os.DirEntry, relative_dir: str, in_output: bool) -> tuple | None:
+        """Classify one entry; return the listing of a folder to enter next, or None."""
+        name = entry.name
+        relative = f"{relative_dir}{os.sep}{name}" if relative_dir else name
+        if name.startswith(INTERNAL_NAME_PREFIX):
+            skipped.append(SkipRecord(relative, SKIP_INTERNAL, _size_or_none(entry)))
+            return None
+        if in_output and is_export_output_name(name):
+            skipped.append(SkipRecord(relative, SKIP_EXPORT_OUTPUT))
+            return None
+        try:
+            info = entry.stat(follow_symlinks=False)
+        except OSError:
+            skipped.append(SkipRecord(relative, SKIP_SIZE_UNAVAILABLE))
+            return None
+        mode = info.st_mode
+        if stat.S_ISLNK(mode):
+            skipped.append(SkipRecord(relative, SKIP_SYMLINK, info.st_size))
+            return None
+        if stat.S_ISDIR(mode):
+            reason = exclusions.reason(name, is_dir=True)
             if reason:
-                skipped.append(SkipRecord(relative, reason, size))
-            elif not exclusions.is_source(suffix, name_lower):
-                skipped.append(SkipRecord(relative, SKIP_EXTENSION_NOT_INCLUDED, size))
-            elif size > settings.max_file_bytes:
-                skipped.append(SkipRecord(relative, SKIP_FILE_TOO_LARGE, size))
-            else:
-                candidates.append(FileMeta(Path(entry.path), relative, size, suffix, name_lower))
+                skipped.append(SkipRecord(relative, reason))
+                return None
+            return listing(entry.path, relative, info.st_size)
+        if not stat.S_ISREG(mode):
+            skipped.append(SkipRecord(relative, SKIP_SPECIAL_FILE, info.st_size))
+            return None
+        size = info.st_size
+        name_lower = name.lower()
+        suffix = name_suffix(name)
+        reason = exclusions.reason(name, is_dir=False)
+        if reason:
+            skipped.append(SkipRecord(relative, reason, size))
+        elif not exclusions.is_source(suffix, name_lower):
+            skipped.append(SkipRecord(relative, SKIP_EXTENSION_NOT_INCLUDED, size))
+        elif size > settings.max_file_bytes:
+            skipped.append(SkipRecord(relative, SKIP_FILE_TOO_LARGE, size))
+        else:
+            candidates.append(FileMeta(Path(entry.path), relative, size, suffix, name_lower))
+        return None
 
     def visit_results(directory: str, relative_dir: str) -> None:
         # Only regular files directly in this folder, and only BCC results; nothing below it.
@@ -361,7 +429,17 @@ def discover_candidates(
         root_size = root.lstat().st_size
     except OSError:
         root_size = None
-    visit(str(root), "", root_size)
+    first = listing(str(root), "", root_size)
+    stack = [first] if first is not None else []
+    while stack:
+        entries, relative_dir, in_output = stack[-1]
+        entry = next(entries, None)
+        if entry is None:
+            stack.pop()
+            continue
+        folder = visit_entry(entry, relative_dir, in_output)
+        if folder is not None:
+            stack.append(folder)
     for directory, relative_dir in bcc_result_folders(root, exclusions):
         visit_results(directory, relative_dir)
     return candidates, skipped
@@ -389,6 +467,34 @@ def count_lines(data: bytes) -> int:
     return data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
 
 
+def make_folders(folder: Path) -> None:
+    """
+    Create folder and any missing parents, like mkdir(parents=True, exist_ok=True). pathlib and os.makedirs
+    create parents by calling themselves once per level, so a project folders deeper than Python's recursion
+    limit failed with RecursionError while its copy was staged; this walks up and back down with a list.
+    """
+    missing = []
+    current = Path(folder)
+    while not current.is_dir():
+        missing.append(current)
+        if current.parent == current:
+            break
+        current = current.parent
+    for path in reversed(missing):
+        try:
+            os.mkdir(path)
+        except FileExistsError:
+            if not path.is_dir():
+                raise
+
+
+def _same_file(first: os.stat_result, second: os.stat_result) -> bool:
+    """Same device and file id. A file system that reports no id (0) cannot be checked and is trusted."""
+    if not first.st_ino or not second.st_ino:
+        return True
+    return (first.st_dev, first.st_ino) == (second.st_dev, second.st_ino)
+
+
 def capture_file(
     meta: FileMeta, settings: ScanSettings, spool_path: Path | None = None,
 ) -> tuple[FileRecord | None, str | None]:
@@ -398,11 +504,17 @@ def capture_file(
     thread, including the spool write, so disk writes are parallel too.
     """
     try:
-        flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+        # The name must still be a regular file, not a link put in its place since discovery. O_NOFOLLOW
+        # enforces that at open on POSIX; Windows has no such flag and os.open follows links there, so the
+        # file that was opened must also be the one this lstat saw (same device and file id).
+        before = os.lstat(meta.path)
+        if not stat.S_ISREG(before.st_mode):
+            return None, SKIP_SOURCE_CHANGED
+        flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | _NOFOLLOW
         fd = os.open(meta.path, flags)
         with os.fdopen(fd, "rb") as handle:
             info = os.fstat(handle.fileno())
-            if not stat.S_ISREG(info.st_mode):
+            if not stat.S_ISREG(info.st_mode) or not _same_file(before, info):
                 return None, SKIP_SOURCE_CHANGED
             data = handle.read(settings.max_file_bytes + 1)
     except OSError:
@@ -411,7 +523,7 @@ def capture_file(
         return None, SKIP_SOURCE_CHANGED
     if spool_path is not None:
         try:
-            spool_path.parent.mkdir(parents=True, exist_ok=True)
+            make_folders(spool_path.parent)
             spool_path.write_bytes(data)
         except OSError:
             # Typically a path too long for the staging folder. Report this one file (a
@@ -438,6 +550,7 @@ def collect_included_files(
     spool_dir: Path | None = None,
     cancel: Event | None = None,
     progress: Callable[[Progress], None] | None = None,
+    guard: MemoryGuard | None = None,
 ) -> ScanResult:
     emit = progress or (lambda _event: None)
     emit(Progress("discovering", message="Scanning project folders"))
@@ -460,7 +573,9 @@ def collect_included_files(
     included_records: list[FileRecord] = []
     captured_paths: list[Path] = []
     workers = resolve_workers(settings.workers)
-    batch_size = workers * 4
+    if guard is not None:
+        # Fewer threads when their file buffers would not fit in the memory limit.
+        workers = guard.capture_threads(workers, settings.max_file_bytes)
     done = 0
 
     def capture(meta: FileMeta) -> tuple[FileRecord | None, str | None, Path | None]:
@@ -469,9 +584,15 @@ def collect_included_files(
         return record, reason, spool_path
 
     with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="pch-capture") as pool:
-        for start in range(0, len(selected), batch_size):
+        start = 0
+        while start < len(selected):
             checkpoint(cancel)
+            if guard is not None:
+                guard.check("capturing files")
+            # Over the memory limit once: one file at a time for the rest of the capture.
+            batch_size = 1 if guard is not None and guard.throttled else workers * 4
             batch = selected[start:start + batch_size]
+            start += len(batch)
             for meta, (record, reason, spool_path) in zip(batch, pool.map(capture, batch)):
                 done += 1
                 if reason is not None:
@@ -500,47 +621,53 @@ def collect_included_files(
 
 def build_tree(root: Path, settings: ScanSettings, output_dir: Path | None = None) -> str:
     """
-    Render a directory-first folder tree using exclusion rules only. Symlinked folders
-    are shown and expanded, but one that loops back to an ancestor is labelled instead.
-    Real paths are tracked incrementally, so only symlinks cost a realpath() call.
+    Render a directory-first folder tree using exclusion rules only. A symlinked folder is listed
+    as "name/ (symlink, not followed)" and never entered: following it could list a whole drive
+    (a link to C:\\ or /) into the export, and the scan never follows one either. Inside the output
+    folder, what this tool wrote is left out (is_export_output_name). Names pass through
+    visible_name. The walk keeps its own stack, so any folder depth renders.
     """
     exclusions = Exclusions(settings)
-    lines: list[str] = [root.name + "/"]
+    lines: list[str] = [visible_name(root.name) + "/"]
     output_key = os.path.normcase(str(output_dir.resolve())) if output_dir is not None else None
 
-    def walk(directory: str, real_directory: str, prefix: str, visited: frozenset[str]) -> None:
+    def children(directory: str) -> list[tuple[str, bool, bool, str]]:
         try:
             with os.scandir(directory) as iterator:
                 listed = list(iterator)
         except OSError:
-            return
+            return []
+        in_output = output_key is not None and os.path.normcase(directory) == output_key
         entries = []
         for entry in listed:
             try:
-                is_dir = entry.is_dir()
                 is_link = entry.is_symlink()
+                is_dir = entry.is_dir()
             except OSError:
                 is_dir = is_link = False
             if entry.name.startswith(INTERNAL_NAME_PREFIX) or exclusions.reason(entry.name, is_dir):
                 continue
-            real = os.path.realpath(entry.path) if is_link else os.path.join(real_directory, entry.name)
-            if output_key is not None and os.path.normcase(real) == output_key:
+            if in_output and is_export_output_name(entry.name):
                 continue
-            entries.append((not is_dir, entry.name.lower(), entry, is_dir, real))
+            entries.append((not is_dir, entry.name.lower(), entry.name, is_dir, is_link, entry.path))
         entries.sort(key=lambda item: (item[0], item[1]))
-        for index, (_, _, entry, is_dir, real) in enumerate(entries):
-            is_last = index == len(entries) - 1
-            connector = "\u2514\u2500\u2500 " if is_last else "\u251c\u2500\u2500 "
-            key = os.path.normcase(real)
-            is_loop = is_dir and key in visited
-            suffix = "/ (symlink loop, not expanded)" if is_loop else ("/" if is_dir else "")
-            lines.append(prefix + connector + entry.name + suffix)
-            if is_dir and not is_loop:
-                extension = "    " if is_last else "\u2502   "
-                walk(entry.path, real, prefix + extension, visited | {key})
+        return [(name, is_dir, is_link, path) for _, _, name, is_dir, is_link, path in entries]
 
-    real_root = str(root.resolve())
-    walk(str(root), real_root, "", frozenset({os.path.normcase(real_root)}))
+    stack = [(children(str(root)), 0, "")]
+    while stack:
+        items, index, prefix = stack[-1]
+        if index >= len(items):
+            stack.pop()
+            continue
+        stack[-1] = (items, index + 1, prefix)
+        name, is_dir, is_link, path = items[index]
+        is_last = index == len(items) - 1
+        connector = "\u2514\u2500\u2500 " if is_last else "\u251c\u2500\u2500 "
+        suffix = "/ (symlink, not followed)" if is_dir and is_link else ("/" if is_dir else "")
+        lines.append(prefix + connector + visible_name(name) + suffix)
+        if is_dir and not is_link:
+            stack.append((children(path), 0, prefix + ("    " if is_last else "\u2502   ")))
+
     results = []
     for directory, relative_dir in bcc_result_folders(root, exclusions):
         try:
@@ -552,7 +679,7 @@ def build_tree(root: Path, settings: ScanSettings, output_dir: Path | None = Non
                 )
         except OSError:
             continue
-        results.extend(relative_dir.replace(os.sep, "/") + "/" + name for name in names)
+        results.extend(visible_name(relative_dir.replace(os.sep, "/") + "/" + name) for name in names)
     if results:
         lines.append("")
         lines.append("BCC results read from the excluded build/ folder:")

@@ -9,12 +9,14 @@ Own everything about export settings: the ScanSettings record, the standard and 
 
 Communication / relationships
 -----------------------------
-Imports application/identity.py (output and state file names for the default exclusions). Imported by
+Imports application/identity.py (output and state file names for the default exclusions) and
+  export/memory.py (the memory limit's range). Imported by
   export/scan.py (ScanSettings, resolve_workers), export/render.py and export/pipeline.py
   (ScanSettings, validate_settings, settings_for_profile), application/storage.py (ScanSettings for
   last-used settings and profiles), cli.py (presets, normalize_extension, AUTO_WORKERS,
   MAX_WORKERS), gui/state.py and gui/extras_tab.py (presets, core detection, worker
-  limits, reserved names), and gui/build_tab.py (the profile list).
+  limits, reserved names), gui/build_tab.py (the profile list), and application/activity.py
+  (ScanSettings).
 
 Settings / parameters
 ---------------------
@@ -27,7 +29,10 @@ Presets differ only in extensions, size limits, which detail sections are on, th
   per file, 5000000 total, no hashes/line counts/contents/skipped details, completeness not
   required. Archive (the default): 2000000 per file, 100000000 total, everything on,
   completeness required. Both enable ZIP and redaction, disable Git State, and use
-  workers='auto'.
+  workers='auto'. max_memory_percent (v4.8.0) is the share of physical memory an export may plan for:
+  a whole number from MIN_MEMORY_PERCENT (5) to MAX_MEMORY_PERCENT (60), default 60 in both presets;
+  validate_settings refuses anything outside that range, so no saved file or flag can raise it above
+  60. Settings saved before v4.8.0 have no key and load with 60.
 
 workers is 'auto' or a whole number 1-MAX_WORKERS (32). 'auto' runs one thread per logical
   core the OS reports for this process; an explicit count is clamped to that, so a profile
@@ -62,6 +67,18 @@ scan_archives is an on/off switch, off in both presets: when on, the export ends
   DEFAULT_ARCHIVE_DEPTH (10) in both presets. Settings saved before v4.6.0 have neither key and
   load with scanning off and depth 10. Archive text uses the existing max_file_bytes,
   max_total_bytes, and redact_sensitive_lines settings and adds no extension or exclusion.
+max_context_chars is the most characters one context file may hold: NO_CONTEXT_LIMIT (0, the
+  default in both presets) writes one PROJECT_CONTEXT.md as before, and any other value must be at
+  least MIN_CONTEXT_CHARS (10,000), so a typo cannot produce thousands of files. Five expert output
+  switches (v4.8.0) are on in both presets: include_export_summary, include_completeness_check (the
+  section only; require_complete_source still decides whether an export stops), include_skip_summary,
+  write_manifest, and write_summary_file. Settings saved earlier have none of these six keys and load
+  with no limit and every switch on.
+CREDENTIAL_FILES (.npmrc, .pypirc, .netrc, .git-credentials, SSH private key names, credentials.json,
+  client_secret.json, service-account.json, secrets.json/.yaml/.yml, and similar) are in
+  DEFAULT_EXCLUDE_FILES, and CREDENTIAL_SUFFIXES (.ppk, .jks, .keystore, .kdbx, .p8) in
+  DEFAULT_EXCLUDE_SUFFIXES, in both presets. SECRET_SUFFIXES is every excluded suffix that marks a
+  key or certificate; export/archives.py uses it to withhold such files inside archives.
 DEFAULT_EXCLUDE_DIRS keeps "updates": installs older than v4.0.1 kept self-update downloads and
   full application backups there, and exporting this tool's own folder must not pick them up.
 
@@ -77,8 +94,9 @@ validate_settings returns a validated deep copy and raises ValueError for an uns
   profile, a nonpositive or non-int size limit, a workers value other than 'auto' or 1-32
   (including True, 2.0, and '4'), an archive_depth other than 'unlimited' or 1-99, an empty
   output folder name, an empty extension list, an
-  extension or suffix without a leading dot, and a folder or file exclusion containing a path
-  separator. Those last three would otherwise be accepted and silently do nothing. Core
+  extension or suffix without a leading dot (or a lone "."), a folder or file exclusion containing a
+  path separator, and a max_context_chars other than 0 or a whole number of at least
+  MIN_CONTEXT_CHARS (True and "20000" included). Those last three would otherwise be accepted and silently do nothing. Core
   detection never returns less than 1.
 
 Known limitations
@@ -86,7 +104,8 @@ Known limitations
 Settings saved before v4.4.0 (last-used settings, custom profiles) hold their own lists, so at
   the first start of v4.4.0 application/storage.py's upgrade_saved_lists_once adds the BCC names
   to them once (upgrade_saved_lists here does the adding, and SAVED_LISTS_KEY marks an entry as
-  done; v4.5.0 raised it to 2 so archive entries also get .out and .err, and v4.7.0 to 3 for .led, .chain, .code, and .history). It only adds: archive
+  done; v4.5.0 raised it to 2 so archive entries also get .out and .err, v4.7.0 to 3 for .led, .chain, .code, and .history,
+  and v4.8.0 to 4, which adds CREDENTIAL_FILES and CREDENTIAL_SUFFIXES to the exclusions of every entry). It only adds: archive
   entries get the language, recorded, and result extensions, standard entries only the
   language ones, every entry the generated folders; a name removed afterwards stays removed. A .bccpkg or other BCC file is read as UTF-8 text for PROJECT_CONTEXT.md (invalid bytes become replacement
   characters); the ZIP and the hashes always hold the exact bytes.
@@ -120,12 +139,17 @@ from typing import Any
 import os
 
 from application.identity import EXPORTS_DIRNAME, OUTPUT_FILENAMES, STATE_FILENAMES
+from export.memory import DEFAULT_MEMORY_PERCENT, MAX_MEMORY_PERCENT, MIN_MEMORY_PERCENT
 
 UNLIMITED_DEPTH = "unlimited"
 MAX_ARCHIVE_DEPTH = 99
 DEFAULT_ARCHIVE_DEPTH = 10
 AUTO_WORKERS = "auto"
 MAX_WORKERS = 32
+# max_context_chars: 0 writes one PROJECT_CONTEXT.md of any length; any other value is the most characters
+# one context file may hold, and must be at least MIN_CONTEXT_CHARS so a typo cannot produce thousands of files.
+NO_CONTEXT_LIMIT = 0
+MIN_CONTEXT_CHARS = 10_000
 
 PROFILE_STANDARD = "standard"
 PROFILE_ARCHIVE = "archive"
@@ -164,7 +188,23 @@ BCC_GENERATED_DIRS = frozenset({".bcc-runlog", ".bcc-revisions", ".bcc-lease", "
 # they were saved with. Entries without it were saved before the BCC lists existed; upgrade_saved_lists
 # adds the BCC entries to them once.
 SAVED_LISTS_KEY = "lists_version"
-SAVED_LISTS_VERSION = 3
+SAVED_LISTS_VERSION = 4
+# Files that hold credentials by convention: package-registry and Git credential stores, SSH private keys, and
+# the JSON and YAML key files cloud SDKs and frameworks write. Several of them end in an included extension
+# (.json, .yml, .yaml), so without these names an archive export would embed them. Excluded in both presets and,
+# from SAVED_LISTS_VERSION 4, added once to settings saved earlier.
+CREDENTIAL_FILES = frozenset({
+    ".npmrc", ".pypirc", ".netrc", "_netrc", ".git-credentials", ".pgpass", ".htpasswd",
+    "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519",
+    "credentials.json", "client_secret.json", "client_secrets.json", "service-account.json",
+    "secrets.json", "secrets.yaml", "secrets.yml",
+})
+# Key stores and private-key formats not already in DEFAULT_EXCLUDE_SUFFIXES (.pem, .key, .pfx, .p12 are).
+CREDENTIAL_SUFFIXES = frozenset({".ppk", ".jks", ".keystore", ".kdbx", ".p8"})
+# Every excluded suffix that marks a key or certificate. Inside archives, a file with one of these suffixes (while
+# the suffix is still excluded) is listed without its contents, as is a file named in the excluded files list;
+# other excluded suffixes (images, binaries, databases) are binary and are listed as such.
+SECRET_SUFFIXES = frozenset({".pem", ".key", ".crt", ".pfx", ".p12"}) | CREDENTIAL_SUFFIXES
 STANDARD_EXTENSIONS = frozenset({
     ".py", ".json", ".csv", ".txt", ".md", ".toml", ".ini", ".cfg",
     ".yaml", ".yml", ".html", ".css", ".js", ".ts", ".tsx", ".jsx",
@@ -183,11 +223,12 @@ DEFAULT_EXCLUDE_DIRS = frozenset({
 DEFAULT_EXCLUDE_FILES = frozenset({
     *OUTPUT_FILENAMES, *STATE_FILENAMES,
     ".env", ".env.local", ".env.development", ".env.production", ".env.test",
+    *CREDENTIAL_FILES,
 })
 DEFAULT_EXCLUDE_SUFFIXES = frozenset({
     ".pem", ".key", ".crt", ".pfx", ".p12", ".sqlite", ".db", ".exe",
     ".dll", ".so", ".dylib", ".png", ".jpg", ".jpeg", ".gif", ".webp",
-    ".ico", ".pdf", ".zip", ".7z", ".rar",
+    ".ico", ".pdf", ".zip", ".7z", ".rar", *CREDENTIAL_SUFFIXES,
 })
 
 _PRESETS: dict[str, dict[str, Any]] = {
@@ -206,12 +247,13 @@ _PRESETS: dict[str, dict[str, Any]] = {
 }
 
 _SET_FIELDS = ("include_extensions", "exclude_dirs", "exclude_files", "exclude_suffixes")
-_INT_FIELDS = ("max_file_bytes", "max_total_bytes", "skipped_details_limit", "git_state_commit_limit")
+_INT_FIELDS = ("max_file_bytes", "max_total_bytes", "skipped_details_limit", "git_state_commit_limit", "max_context_chars", "max_memory_percent")
 _BOOL_FIELDS = (
     "include_snapshot_zip", "redact_sensitive_lines", "include_hashes", "include_line_counts",
     "include_folder_tree", "include_file_index", "include_file_contents", "include_skipped_details",
     "include_table_of_contents", "include_export_settings", "include_type_summary", "include_largest_files",
     "timestamped_export_folder", "require_complete_source", "include_git_state", "scan_archives",
+    "include_export_summary", "include_completeness_check", "include_skip_summary", "write_manifest", "write_summary_file",
 )
 _STR_FIELDS = ("profile", "output_dir_name")
 
@@ -238,6 +280,12 @@ class ScanSettings:
     include_export_settings: bool = True
     include_type_summary: bool = True
     include_largest_files: bool = True
+    # Expert output switches (v4.8.0). On in both presets; settings saved earlier have none of them and load on.
+    include_export_summary: bool = True
+    include_completeness_check: bool = True
+    include_skip_summary: bool = True
+    write_manifest: bool = True
+    write_summary_file: bool = True
     timestamped_export_folder: bool = True
     skipped_details_limit: int = 250
     require_complete_source: bool = False
@@ -246,6 +294,8 @@ class ScanSettings:
     archive_depth: int | str = DEFAULT_ARCHIVE_DEPTH
     git_state_commit_limit: int = 5
     workers: int | str = AUTO_WORKERS
+    max_context_chars: int = NO_CONTEXT_LIMIT
+    max_memory_percent: int = DEFAULT_MEMORY_PERCENT
 
     def to_jsonable(self) -> dict[str, Any]:
         data = asdict(self)
@@ -280,7 +330,8 @@ def upgrade_saved_lists(raw: Any) -> bool:
     1 adds the BCC language extensions and the generated BCC folders, and the recorded BCC
     extensions when the entry was saved from the archive profile; version 2 adds the BCC
     result extensions (.out, .err) to archive entries; version 3 adds the BCC record extensions (.led,
-    .chain, .code, .history) to archive entries. Entries only ever gain names, never
+    .chain, .code, .history) to archive entries; version 4 adds CREDENTIAL_FILES to the excluded files
+    and CREDENTIAL_SUFFIXES to the excluded suffixes of every entry. Entries only ever gain names, never
     lose one, and an entry already marked with SAVED_LISTS_VERSION is left alone, so a name
     removed afterwards stays removed. A list that is missing or is not a list of text is left
     as it is.
@@ -301,7 +352,11 @@ def upgrade_saved_lists(raw: Any) -> bool:
         extensions = extensions | BCC_RESULT_EXTENSIONS
     if saved < 3 and archive:
         extensions = extensions | BCC_RECORD_EXTENSIONS
-    for name, additions in (("include_extensions", extensions), ("exclude_dirs", folders)):
+    files: frozenset[str] = CREDENTIAL_FILES if saved < 4 else frozenset()
+    suffixes: frozenset[str] = CREDENTIAL_SUFFIXES if saved < 4 else frozenset()
+    for name, additions in (
+        ("include_extensions", extensions), ("exclude_dirs", folders), ("exclude_files", files), ("exclude_suffixes", suffixes),
+    ):
         current = raw.get(name)
         if isinstance(current, list) and all(isinstance(item, str) for item in current):
             raw[name] = sorted(set(current) | additions)
@@ -377,6 +432,17 @@ def validate_settings(settings: ScanSettings) -> ScanSettings:
     workers = settings.workers
     if workers != AUTO_WORKERS and (type(workers) is not int or not 1 <= workers <= MAX_WORKERS):
         raise ValueError(f"workers must be 'auto' or a whole number from 1 to {MAX_WORKERS} (got {workers!r}).")
+    chars = settings.max_context_chars
+    if type(chars) is not int or (chars != NO_CONTEXT_LIMIT and chars < MIN_CONTEXT_CHARS):
+        raise ValueError(
+            f"max_context_chars must be 0 (no limit) or a whole number of at least {MIN_CONTEXT_CHARS} (got {chars!r})."
+        )
+    memory = settings.max_memory_percent
+    if type(memory) is not int or not MIN_MEMORY_PERCENT <= memory <= MAX_MEMORY_PERCENT:
+        raise ValueError(
+            f"max_memory_percent must be a whole number from {MIN_MEMORY_PERCENT} to {MAX_MEMORY_PERCENT} (got {memory!r}); "
+            f"an export never plans for more than {MAX_MEMORY_PERCENT}% of the computer's memory."
+        )
     depth = settings.archive_depth
     if depth != UNLIMITED_DEPTH and (type(depth) is not int or not 1 <= depth <= MAX_ARCHIVE_DEPTH):
         raise ValueError(f"archive_depth must be 'unlimited' or a whole number from 1 to {MAX_ARCHIVE_DEPTH} (got {depth!r}).")
@@ -385,8 +451,8 @@ def validate_settings(settings: ScanSettings) -> ScanSettings:
         raise ValueError("include_extensions is empty, so nothing would be exported. Add at least one extension such as .py.")
     for name in ("include_extensions", "exclude_suffixes"):
         for item in sorted(getattr(settings, name)):
-            if not item.startswith("."):
-                raise ValueError(f"{name} entry {item!r} must start with a dot (for example '.py').")
+            if not item.startswith(".") or item == ".":
+                raise ValueError(f"{name} entry {item!r} must start with a dot (for example '.py') and name a suffix after it.")
     for name in ("exclude_dirs", "exclude_files"):
         for item in sorted(getattr(settings, name)):
             if "/" in item or "\\" in item:

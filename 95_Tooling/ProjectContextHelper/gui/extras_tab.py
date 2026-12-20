@@ -5,21 +5,31 @@ Purpose
 -------
 Build the scrollable Extras tab, which holds everything a built-in profile never turns on or that
   most exports do not need to touch: the opt-in Include Git State checkbox with its Git History
-  Limit, the Performance section (CPU Cores selector, core meter, and readout), and Custom Profiles
-  (save everything under a name, then load, delete, or refresh the list). Each section can be hidden
-  from the View tab; when all three are hidden, gui/window.py hides this whole tab. Recent Exports,
+  Limit, the Performance section (CPU Cores selector, core meter, and readout), Custom Profiles
+  (save everything under a name, then load, delete, or refresh the list), and Automatic Exports and
+  Activity Log (export one project folder again every few hours while the window is open, and read
+  the last lines of the activity log). Each section can be hidden from the View tab; when all four
+  are hidden, gui/window.py hides this whole tab. Recent Exports,
   which used to be a fourth section here, is the Exports tab (gui/exports_tab.py) since v4.7.0.
 
 Communication / relationships
 -----------------------------
 Imports export/settings.py (built-in profile names, MAX_WORKERS, resolve_workers, worker_limit),
   gui/state.py (GuiState, optional_section, the settings conversions and CPU Cores labels),
-  gui/widgets.py (scrollable area, MUTED, wrapping_label), and application/storage.py (profiles).
-  Imported by gui/window.py.
+  gui/widgets.py (scrollable area, MUTED, wrapping_label, open_folder), application/storage.py
+  (profiles), application/schedule.py (the automatic export plan), and application/activity.py (the
+  log). Imported by gui/window.py. Starts automatic exports through state.start_automatic
+  (gui/build_tab.py) and registers state.activity_refresh and state.automatic_tick.
 
 Settings / parameters
 ---------------------
-Section visibility keys: extras_git, extras_performance, extras_profiles.
+Section visibility keys: extras_git, extras_performance, extras_profiles, extras_automatic.
+  Automatic exports: Export Automatically, Every (hours) (0.25 to 720, decimals allowed), and a
+  project folder that must be an existing full path; Save Automatic Exports stores them
+  (automatic_exports.json) and Run Automatic Export Now starts one at once. The window checks
+  FIRST_CHECK_MS (5 s) after opening and then every CHECK_EVERY_MS (60 s); an export is due when
+  application/schedule.next_due says so, and uses the export settings the window shows at that
+  moment. The Activity Log box shows the last LOG_LINES lines, refreshed after every build.
   The Git History Limit entry (git_limit_var) sits under Include Git State and is a plain
   non-negative whole number; it is validated when a build or profile save starts, like every size
   field, and it is part of a saved profile. The CPU Cores selector is read-only and lists Auto plus
@@ -41,7 +51,11 @@ This tab never shows an empty page: with every section hidden, gui/window.py rem
   including when a profile is applied. A machine reporting more than 32 cores gets a note that only
   32 are used. An empty name, a reserved name, or invalid size fields or Advanced Filters entries
   show a warning before saving; saving over a name asks first; a busy settings folder or an
-  unreadable custom_profiles.json shows an error and changes nothing.
+  unreadable custom_profiles.json shows an error and changes nothing. An automatic export that comes
+  due while a build is running waits for the next check; one whose folder has gone missing waits and
+  says so; one whose window settings are invalid is skipped, logged, and counted as run. An interval
+  outside 0.25 to 720 hours, or an empty or relative folder (which would export the folder the
+  program was started from), is refused with a warning.
 
 Known limitations
 -----------------
@@ -52,7 +66,9 @@ Hiding a section never changes its setting: Git State hidden while checked still
   loading it leaves those choices as they are and says so. A stored project folder that does not
   exist on this computer is skipped with a note. The meter shows threads requested, not live CPU
   load. The Build tab's profile drop-down keeps showing the built-in profile a loaded custom profile
-  was based on; the status bar names the custom profile that was loaded.
+  was based on; the status bar names the custom profile that was loaded. Automatic exports run only
+  while this window is open (use python run.py FOLDER --every-hours H otherwise), never delete old
+  exports, and can start up to one minute late.
 
 Examples
 --------
@@ -69,8 +85,10 @@ Usage from the directory containing run.py:
     window.mainloop()
 """
 
+from pathlib import Path
+import time
 import tkinter as tk
-from tkinter import messagebox, ttk
+from tkinter import filedialog, messagebox, ttk
 
 from export.settings import MAX_WORKERS, PROFILE_ARCHIVE, PROFILE_STANDARD, resolve_workers, worker_limit
 from gui.state import (
@@ -84,11 +102,14 @@ from gui.state import (
     optional_section,
     worker_choices,
 )
-from gui.widgets import MUTED, create_scrollable_area, wrapping_label
-from application import storage
+from gui.widgets import MUTED, create_scrollable_area, open_folder, wrapping_label
+from application import activity, schedule, storage
 
 ACCENT = "#2f6fde"
 IDLE = "#dde3ec"
+CHECK_EVERY_MS = 60_000
+FIRST_CHECK_MS = 5_000
+LOG_LINES = 12
 
 
 def create_extras_tab(parent: tk.Frame, state: GuiState) -> None:
@@ -104,7 +125,125 @@ def create_extras_tab(parent: tk.Frame, state: GuiState) -> None:
 
     create_git_section(optional_section(state, "extras_git", content, padx=16, pady=(0, 8)), state)
     create_performance_section(optional_section(state, "extras_performance", content, padx=16, pady=(0, 8)), state)
-    create_profiles_section(optional_section(state, "extras_profiles", content, padx=16, pady=(0, 16)), state)
+    create_profiles_section(optional_section(state, "extras_profiles", content, padx=16, pady=(0, 8)), state)
+    create_automatic_section(optional_section(state, "extras_automatic", content, padx=16, pady=(0, 16)), state)
+
+
+def create_automatic_section(parent: tk.Frame, state: GuiState) -> None:
+    """Automatic exports every few hours while the window is open, and the activity log."""
+    frame = tk.LabelFrame(parent, text="Automatic Exports", padx=12, pady=12)
+    frame.pack(fill="x")
+    frame.columnconfigure(1, weight=1)
+    plan = schedule.load()
+    enabled_var = tk.BooleanVar(value=plan.enabled)
+    hours_var = tk.StringVar(value=f"{plan.every_hours:g}")
+    folder_var = tk.StringVar(value=plan.project_folder)
+    status_var = tk.StringVar(value=schedule.describe_next(plan))
+    wrapping_label(
+        frame, fg=MUTED, anchor="w", justify="left",
+        text=(
+            "Export one project again every few hours, with the export settings this window shows when each export "
+            "starts, while this window is open. Each export is a new timestamped folder and appears under Exports. "
+            "For exports with the window closed, run: python run.py \"<folder>\" --every-hours 6"
+        ),
+    ).grid(row=0, column=0, columnspan=3, sticky="ew", pady=(0, 8))
+    tk.Checkbutton(frame, text="Export Automatically", variable=enabled_var).grid(row=1, column=0, columnspan=3, sticky="w")
+    tk.Label(frame, text="Every (hours):").grid(row=2, column=0, sticky="w", pady=4)
+    tk.Entry(frame, textvariable=hours_var, width=8).grid(row=2, column=1, sticky="w", pady=4)
+    tk.Label(frame, text="Project Folder:").grid(row=3, column=0, sticky="w", pady=4)
+    tk.Entry(frame, textvariable=folder_var).grid(row=3, column=1, sticky="ew", pady=4)
+    folder_buttons = tk.Frame(frame)
+    folder_buttons.grid(row=4, column=1, sticky="w")
+
+    def browse() -> None:
+        chosen = filedialog.askdirectory(title="Project folder for automatic exports")
+        if chosen:
+            folder_var.set(chosen)
+
+    tk.Button(folder_buttons, text="Browse", command=browse).pack(side="left")
+    tk.Button(folder_buttons, text="Use Build Tab Folder", command=lambda: folder_var.set(state.selected_folder.get().strip())).pack(side="left", padx=(8, 0))
+    wrapping_label(frame, textvariable=status_var, fg=MUTED, anchor="w", justify="left").grid(row=5, column=0, columnspan=3, sticky="ew", pady=(8, 0))
+
+    def save_schedule() -> None:
+        try:
+            hours = schedule.parse_hours(hours_var.get())
+        except ValueError as exc:
+            messagebox.showwarning("Invalid Interval", str(exc))
+            return
+        folder = folder_var.get().strip()
+        # Path("") is the current folder, so an empty or relative entry would export wherever the app was started.
+        if enabled_var.get() and not (folder and Path(folder).is_absolute() and Path(folder).is_dir()):
+            messagebox.showwarning("Folder Not Found", "Choose an existing project folder (a full path) for automatic exports.")
+            return
+        current = schedule.load()
+        current.enabled, current.every_hours, current.project_folder = enabled_var.get(), hours, folder
+        try:
+            schedule.save(current)
+        except (OSError, TimeoutError) as exc:
+            messagebox.showerror("Could Not Save", str(exc))
+            return
+        activity.log("AUTO_SCHEDULE", source="window", enabled=current.enabled, every_hours=f"{hours:g}", project=folder or "-")
+        status_var.set(schedule.describe_next(current))
+        state.status_text.set("Automatic exports saved." if current.enabled else "Automatic exports are off.")
+        refresh_log()
+
+    def tick(reschedule: bool = True) -> None:
+        current = schedule.load()
+        now = time.time()
+        if current.enabled and current.project_folder and now >= schedule.next_due(current, now) and state.start_automatic is not None:
+            if not (Path(current.project_folder).is_absolute() and Path(current.project_folder).is_dir()):
+                status_var.set(f"Automatic exports are waiting: the folder is missing ({current.project_folder}).")
+            elif not state.jobs.busy:
+                try:
+                    settings = build_settings_from_state(state)
+                except ValueError as exc:
+                    activity.log("EXPORT_STOPPED", source="automatic", project=current.project_folder, reason=str(exc))
+                    state.status_text.set(f"Automatic export skipped: {exc}")
+                    schedule.mark_ran(current, now)
+                else:
+                    if state.start_automatic(Path(current.project_folder), settings):
+                        schedule.mark_ran(current, now)
+                status_var.set(schedule.describe_next(current, now))
+        if reschedule and not state.closing:
+            frame.after(CHECK_EVERY_MS, tick)
+
+    def run_now() -> None:
+        current = schedule.load()
+        if not (current.project_folder and Path(current.project_folder).is_absolute() and Path(current.project_folder).is_dir()):
+            messagebox.showwarning("No Folder", "Save a project folder for automatic exports first.")
+            return
+        current.last_run = 0
+        current.enabled = True
+        try:
+            schedule.save(current)
+        except (OSError, TimeoutError) as exc:
+            messagebox.showerror("Could Not Save", str(exc))
+            return
+        enabled_var.set(True)
+        tick(reschedule=False)
+
+    buttons = tk.Frame(frame)
+    buttons.grid(row=6, column=0, columnspan=3, sticky="w", pady=(10, 0))
+    tk.Button(buttons, text="Save Automatic Exports", command=save_schedule).pack(side="left")
+    tk.Button(buttons, text="Run Automatic Export Now", command=run_now).pack(side="left", padx=(8, 0))
+
+    log_frame = tk.LabelFrame(parent, text="Activity Log", padx=12, pady=12)
+    log_frame.pack(fill="x", pady=(8, 0))
+    log_var = tk.StringVar(value="")
+    wrapping_label(log_frame, textvariable=log_var, anchor="w", justify="left", font=("Consolas", 9)).pack(fill="x")
+
+    def refresh_log() -> None:
+        lines = activity.read_log(LOG_LINES)
+        log_var.set("\n".join(lines) if lines else "Nothing logged yet. Every export, from the window, automatically, or the command line, is logged here.")
+
+    log_buttons = tk.Frame(log_frame)
+    log_buttons.pack(fill="x", pady=(8, 0))
+    tk.Button(log_buttons, text="Refresh Log", command=refresh_log).pack(side="left")
+    tk.Button(log_buttons, text="Open Log Folder", command=lambda: open_folder(activity.log_path().parent)).pack(side="left", padx=(8, 0))
+    refresh_log()
+    state.activity_refresh = refresh_log
+    state.automatic_tick = lambda: tick(reschedule=False)
+    frame.after(FIRST_CHECK_MS, tick)
 
 
 def create_git_section(parent: tk.Frame, state: GuiState) -> None:

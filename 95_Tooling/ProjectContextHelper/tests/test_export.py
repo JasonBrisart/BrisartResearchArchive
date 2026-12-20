@@ -28,6 +28,19 @@ Verify the export engine end to end and the settings rules it depends on: output
   extensions (archive only, and the run log and revision history folders staying excluded); the
   redaction of quoted keys, SECRET_KEY, and Authorization without hiding lines that only mention a key
   word; Git's branch-name rules; and a crafted .git/HEAD being unable to put text into the file.
+  Since v4.8.0 it also verifies the character limit (every part at most the limit, counted as on
+  disk; the parts joined in order equal an export without a limit; parts listed in the manifest,
+  summary, and ZIP; a line longer than a part cut and kept; flat output removing a longer export's
+  parts; the limit validated), the expert output switches (each section or file gone, the table of
+  contents following, the completeness stop still working with its section off), and the v4.8.0
+  fixes: a folder named like an excluded file or suffix exported; folders deeper than the recursion
+  limit exported and drawn; a name with backticks unable to close the Folder Tree; a custom output
+  folder leaving out only what the tool wrote; the tree not following a link out of the project;
+  control and bidirectional characters escaped; the root unable to break its code span; credential
+  files excluded by both profiles; a file swapped for a link after discovery refused without
+  O_NOFOLLOW; PEM blocks, token formats, and URL passwords redacted while placeholders stay; and the
+  Git reader comparing links as links, hashing in chunks, refusing an object that inflates past its
+  cap and a HEAD that is a pipe or too large, and walking a self-containing or very wide tree safely.
 
 Communication / relationships
 -----------------------------
@@ -503,13 +516,27 @@ class EngineTests(IsolatedStateMixin, unittest.TestCase):
         self.assertTrue(second.context_path.is_file())
         self.assert_no_staging()
 
-    def test_custom_output_folder_is_excluded_from_scan_and_tree(self):
-        self.settings.output_dir_name = "my_exports"
+    def test_custom_output_folder_leaves_out_only_what_the_tool_wrote(self):
+        # The output folder used to be skipped whole, so project files kept in it were silently missing and the
+        # completeness check still said PASS. Only this tool's exports, flat outputs, and staging are left out now.
+        self.settings.output_dir_name = "docs"
+        (self.project / "docs").mkdir()
+        (self.project / "docs" / "guide.md").write_text("# Guide\n", encoding="utf-8")
         self.build()
+        self.settings.timestamped_export_folder = False
+        self.build()
+        self.settings.timestamped_export_folder = True
         result = self.build()
         manifest = json.loads(result.manifest_path.read_text(encoding="utf-8"))
-        self.assertEqual([r["relative_path"] for r in manifest["included_files"]], ["sample.py"])
-        self.assertNotIn("my_exports", result.context_path.read_text(encoding="utf-8").split("## Folder Tree")[1].split("##")[0])
+        self.assertEqual([r["relative_path"] for r in manifest["included_files"]], [os.path.join("docs", "guide.md"), "sample.py"])
+        skipped = {r["relative_path"]: r["reason"] for r in manifest["skipped_files"] if r["relative_path"].startswith("docs")}
+        self.assertTrue(skipped and set(skipped.values()) <= {"export_output_directory", "internal_tool_file"}, skipped)
+        self.assertTrue(any(name.startswith(os.path.join("docs", "project_context_")) for name in skipped), skipped)
+        self.assertIn(os.path.join("docs", "PROJECT_CONTEXT.md"), skipped, "a flat export in the folder is left out too")
+        tree = result.context_path.read_text(encoding="utf-8").split("## Folder Tree")[1].split("\n## ")[0]
+        self.assertIn("guide.md", tree)
+        self.assertNotIn("project_context_", tree)
+        self.assertNotIn("PROJECT_MANIFEST", tree)
 
     def test_output_folder_must_stay_inside_project(self):
         for name in ("../outside", str(self.base / "absolute"), "C:\\outside", "a/../../b", "."):
@@ -948,3 +975,358 @@ class ExportHelperTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ContextLimitAndExpertOutputTests(IsolatedStateMixin, unittest.TestCase):
+    """v4.8.0: the character limit, the expert output switches, and the five bug fixes in the engine."""
+
+    def setUp(self):
+        self.isolate()
+        self.project = self.base / "project"
+        self.project.mkdir()
+        rng = random.Random(11)
+        for index in range(12):
+            lines = [f"value_{index}_{line} = {rng.randint(0, 10 ** 9)}" for line in range(rng.randint(50, 900))]
+            (self.project / f"module_{index:02d}.py").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        (self.project / "notes.md").write_text("## A heading inside a file\n```\nfenced\n```\n" + "x" * 30_000 + "\n", encoding="utf-8")
+        self.settings = settings_for_profile("archive")
+
+    def build(self):
+        with mock.patch("export.pipeline.timestamp_now", return_value="2026-12-19 12:00:00 -0500"):
+            return create_context(self.project, self.settings)
+
+    def test_parts_hold_at_most_the_limit_and_join_into_the_unlimited_file(self):
+        whole = self.build().context_path.read_text(encoding="utf-8")
+        self.settings.max_context_chars = 20_000
+        result = self.build()
+        self.assertGreater(len(result.context_paths), 5)
+        self.assertEqual([path.name for path in result.context_paths],
+                         ["PROJECT_CONTEXT.md"] + [f"PROJECT_CONTEXT_{n}.md" for n in range(2, len(result.context_paths) + 1)])
+        texts = []
+        for path in result.context_paths:
+            with open(path, encoding="utf-8", newline="") as handle:
+                texts.append(handle.read())
+        weight = len(os.linesep)
+        for text in texts:
+            self.assertTrue(text, "no part is empty")
+            self.assertLessEqual(len(text.replace("\r\n", "\n")) + (weight - 1) * text.count("\n"), 20_000)
+        def without_limit_lines(text):
+            # The two exports differ only in the lines that state the limit.
+            return "\n".join(line for line in text.replace("\r\n", "\n").split("\n") if "Max characters per context file" not in line)
+        self.assertEqual(without_limit_lines("".join(texts)), without_limit_lines(whole), "joined in order, the parts are the whole file")
+        starts = [text.split("\n", 1)[0] for text in texts[1:]]
+        self.assertGreaterEqual(sum(line.startswith(("## ", "### `")) for line in starts), len(starts) // 2,
+                                "most parts start at a section or an embedded file")
+        manifest = json.loads(result.manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual([item["name"] for item in manifest["context_files"]], [path.name for path in result.context_paths])
+        summary = result.summary_path.read_text(encoding="utf-8")
+        self.assertIn("Character limit: 20000", summary)
+        self.assertIn(f"{result.context_paths[-1].name}: ", summary)
+        with zipfile.ZipFile(result.snapshot_path) as archive:
+            self.assertTrue({path.name for path in result.context_paths} <= set(archive.namelist()))
+
+    def test_no_limit_changes_nothing_and_a_file_longer_than_the_limit_is_continued(self):
+        result = self.build()
+        self.assertEqual(result.context_paths, (result.context_path,))
+        manifest = json.loads(result.manifest_path.read_text(encoding="utf-8"))
+        self.assertNotIn("context_files", manifest, "without a limit the manifest is as before")
+        self.assertNotIn("Context Files", result.summary_path.read_text(encoding="utf-8"))
+        (self.project / "one_line.txt").write_text("y" * 45_000, encoding="utf-8")
+        self.settings.max_context_chars = 10_000
+        result = self.build()
+        joined = "".join(path.read_text(encoding="utf-8") for path in result.context_paths)
+        self.assertIn("y" * 45_000, joined, "a line longer than a part is cut, not dropped")
+
+    def test_flat_output_removes_parts_left_by_a_longer_export(self):
+        self.settings.timestamped_export_folder = False
+        self.settings.max_context_chars = 10_000
+        first = self.build()
+        self.assertGreater(len(first.context_paths), 3)
+        self.settings.max_context_chars = 0
+        second = self.build()
+        left = sorted(p.name for p in second.export_dir.iterdir() if p.name.startswith("PROJECT_CONTEXT") and p.suffix == ".md")
+        self.assertEqual(left, ["PROJECT_CONTEXT.md"])
+
+    def test_the_limit_is_validated(self):
+        for bad in (1, 9_999, -5, True, "20000"):
+            self.settings.max_context_chars = bad
+            with self.assertRaises(ValueError, msg=bad):
+                validate_settings(self.settings)
+        for good in (0, 10_000, 10 ** 9):
+            self.settings.max_context_chars = good
+            self.assertEqual(validate_settings(self.settings).max_context_chars, good)
+        self.assertEqual(ScanSettings.from_jsonable({"max_context_chars": "25000"}).max_context_chars, 25_000)
+        self.assertEqual(ScanSettings.from_jsonable({}).max_context_chars, 0, "settings saved earlier have no limit")
+
+    def test_expert_switches_remove_their_section_or_file(self):
+        (self.project / "big.py").write_text("z\n" * 3_000_000, encoding="utf-8")
+        self.settings.require_complete_source = False
+        self.settings.skipped_details_limit = 0
+        baseline = self.build()
+        text = baseline.context_path.read_text(encoding="utf-8")
+        for heading in ("## Export Summary", "## Source Completeness Check", "## Skip Reason Summary"):
+            self.assertIn(heading, text)
+        self.assertIn("additional skipped files are listed in PROJECT_MANIFEST.json", text)
+        self.assertNotIn("| File | Reason | Bytes |\n|---|---|---:|\n\n", text, "a limit of 0 writes no empty table")
+        for field in ("include_export_summary", "include_completeness_check", "include_skip_summary", "write_manifest", "write_summary_file"):
+            setattr(self.settings, field, False)
+        result = self.build()
+        text = result.context_path.read_text(encoding="utf-8")
+        for heading in ("## Export Summary", "## Source Completeness Check", "## Skip Reason Summary"):
+            self.assertNotIn(heading, text)
+        self.assertIn("are not listed, because PROJECT_MANIFEST.json was turned off", text)
+        front = text.split("## Included File Contents")[0] + "## Included File Contents"
+        headings = [line[3:] for line in front.splitlines() if line.startswith("## ") and line[3:] != "Table of Contents"]
+        toc = re.findall(r"^- \[([^\]]+)\]", text.split("## Table of Contents")[1].split("\n## ")[0], re.M)
+        self.assertEqual(headings, toc, "the table of contents follows the switches")
+        self.assertIsNone(result.manifest_path)
+        self.assertIsNone(result.summary_path)
+        self.assertEqual(sorted(p.name for p in result.export_dir.iterdir()),
+                         ["PROJECT_CONTEXT.md", "PROJECT_CONTEXT_SETTINGS.json", "PROJECT_SNAPSHOT.zip"])
+        with zipfile.ZipFile(result.snapshot_path) as archive:
+            self.assertNotIn("PROJECT_MANIFEST.json", archive.namelist())
+
+    def test_completeness_still_stops_the_export_when_its_section_is_off(self):
+        self.settings.include_completeness_check = False
+        self.settings.max_file_bytes = 100
+        with self.assertRaises(ValueError):
+            self.build()
+
+    # --- bug fixes ---------------------------------------------------------------------------
+
+    def test_a_folder_named_like_an_excluded_file_or_suffix_is_still_exported(self):
+        for folder in ("cache.db", "assets.zip", ".env"):
+            (self.project / folder).mkdir()
+            (self.project / folder / "inside.py").write_text("v = 1\n", encoding="utf-8")
+        manifest = json.loads(self.build().manifest_path.read_text(encoding="utf-8"))
+        included = {r["relative_path"] for r in manifest["included_files"]}
+        for folder in ("cache.db", "assets.zip", ".env"):
+            self.assertIn(os.path.join(folder, "inside.py"), included, folder)
+        (self.project / "real.db").write_text("x", encoding="utf-8")
+        manifest = json.loads(self.build().manifest_path.read_text(encoding="utf-8"))
+        self.assertIn({"relative_path": "real.db", "reason": "excluded_suffix:.db", "size_bytes": 1}, manifest["skipped_files"])
+
+    def test_folders_deeper_than_the_recursion_limit_export(self):
+        depth = sys.getrecursionlimit() + 100
+        made = []
+        deepest = self.project
+        def remove():
+            for folder in reversed(made):
+                for child in folder.iterdir():
+                    if child.is_file():
+                        child.unlink()
+                folder.rmdir()
+        self.addCleanup(remove)
+        try:
+            for _ in range(depth):
+                deepest = deepest / "d"
+                os.mkdir(deepest)
+                made.append(deepest)
+            (deepest / "leaf.py").write_text("leaf = 1\n", encoding="utf-8")
+        except OSError:
+            self.skipTest("this file system cannot hold folders this deep")
+        result = self.build()
+        manifest = json.loads(result.manifest_path.read_text(encoding="utf-8"))
+        self.assertIn(os.path.join(*(["d"] * depth), "leaf.py"), {r["relative_path"] for r in manifest["included_files"]})
+        self.assertIn("leaf.py", result.context_path.read_text(encoding="utf-8").split("## Folder Tree")[1].split("\n## ")[0])
+
+    def test_a_name_with_backticks_cannot_close_the_folder_tree(self):
+        (self.project / "odd ```name.py").write_text("q = 1\n", encoding="utf-8")
+        text = self.build().context_path.read_text(encoding="utf-8")
+        block = text.split("## Folder Tree\n\n")[1]
+        fence = block.split("text\n", 1)[0]
+        self.assertGreaterEqual(len(fence), 4)
+        self.assertIn("\n" + fence + "\n", block, "the tree closes with its own longer fence")
+        self.assertIn("## File Index", text)
+
+    # --- security --------------------------------------------------------------------------
+
+    def test_the_folder_tree_does_not_follow_a_link_out_of_the_project(self):
+        outside = self.base / "outside"
+        (outside / "private").mkdir(parents=True)
+        (outside / "private" / "salary-list.xlsx").write_text("x", encoding="utf-8")
+        try:
+            os.symlink(outside, self.project / "linked", target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("symlinks are not available")
+        tree = self.build().context_path.read_text(encoding="utf-8").split("## Folder Tree")[1].split("\n## ")[0]
+        self.assertIn("linked/ (symlink, not followed)", tree)
+        self.assertNotIn("salary-list", tree)
+
+    def test_control_and_bidirectional_characters_in_names_are_shown_escaped(self):
+        name = "invoice\u202excod.py"
+        try:
+            (self.project / name).write_text("r = 1\n", encoding="utf-8")
+            (self.project / "bell\x07.py").write_text("b = 1\n", encoding="utf-8")
+        except OSError:
+            self.skipTest("this file system refuses these names")
+        text = self.build().context_path.read_text(encoding="utf-8")
+        self.assertNotIn("\u202e", text)
+        self.assertNotIn("\x07", text)
+        self.assertIn("invoice\\u202excod.py", text)
+        self.assertIn("bell\\u0007.py", text)
+
+    def test_the_project_root_cannot_break_its_code_span(self):
+        odd = self.base / "odd`root"
+        odd.mkdir()
+        (odd / "a.py").write_text("a = 1\n", encoding="utf-8")
+        with mock.patch("export.pipeline.timestamp_now", return_value="t"):
+            result = create_context(odd, self.settings)
+        root_line = [line for line in result.context_path.read_text(encoding="utf-8").splitlines() if line.startswith("- Root:")][0]
+        self.assertEqual(root_line.count("`"), 2, root_line)
+
+    def test_credential_files_are_excluded_by_default(self):
+        for name in ("credentials.json", "client_secret.json", "secrets.yml", "service-account.json"):
+            (self.project / name).write_text('{"type": "service_account"}\n', encoding="utf-8")
+        for profile in ("archive", "standard"):
+            self.settings = settings_for_profile(profile)
+            manifest = json.loads(self.build().manifest_path.read_text(encoding="utf-8"))
+            included = {r["relative_path"] for r in manifest["included_files"]}
+            self.assertFalse(included & {"credentials.json", "client_secret.json", "secrets.yml", "service-account.json"}, profile)
+        self.assertTrue({".ppk", ".jks", ".keystore", ".kdbx", ".p8"} <= settings_for_profile("standard").exclude_suffixes)
+
+    def test_a_file_swapped_for_a_link_after_discovery_is_not_read(self):
+        from export import scan
+        candidates, _ = scan.discover_candidates(self.project, self.settings)
+        meta = [m for m in candidates if m.relative_path == "module_00.py"][0]
+        target = self.base / "secret.txt"
+        target.write_bytes(b"s" * meta.size_bytes)  # the same size, so only the identity check can tell
+        meta.path.unlink()
+        try:
+            os.symlink(target, meta.path)
+        except (OSError, NotImplementedError):
+            self.skipTest("symlinks are not available")
+        with mock.patch.object(scan, "_NOFOLLOW", 0):
+            self.assertEqual(scan.capture_file(meta, self.settings), (None, "source_changed"),
+                             "without O_NOFOLLOW (Windows) the identity check still refuses the link")
+
+
+class RedactionV480Tests(unittest.TestCase):
+    def test_private_key_blocks_are_redacted_whole(self):
+        text = "before\n-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaA\nAAAA\n-----END OPENSSH PRIVATE KEY-----\nafter"
+        self.assertEqual(redact_text(text), "before\n[[REDACTED PRIVATE KEY BLOCK]]\nafter")
+        self.assertEqual(redact_text("-----BEGIN PRIVATE KEY-----\nMIIE\nno end"), "[[REDACTED PRIVATE KEY BLOCK]]",
+                         "a block without an END line is redacted to the end")
+        self.assertEqual(redact_text("-----BEGIN PUBLIC KEY-----\nMIIB"), "-----BEGIN PUBLIC KEY-----\nMIIB", "public keys stay")
+
+    def test_tokens_and_url_passwords_are_redacted_by_their_value(self):
+        for line in ("aws = AKIAIOSFODNN7EXAMPLE", "GH=ghp_" + "a1" * 18, "x github_pat_" + "B" * 30,
+                     "slack: xoxb-1234567890-abcdef", "key AIza" + "c" * 35, "stripe sk_live_" + "d" * 24,
+                     "openai sk-" + "e" * 40, "jwt eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
+                     "DATABASE_URL=postgres://admin:hunter2@db.internal/app", "git clone https://bob:pa55@git.example.com/r.git"):
+            with self.subTest(line):
+                self.assertEqual(redact_text("ok\n" + line), "ok\n[[REDACTED POSSIBLE SECRET LINE]]")
+
+    def test_placeholders_and_ordinary_urls_stay(self):
+        for line in ('url = f"postgres://{user}:{password}@{host}/db"', "uri = postgres://$USER:$PASS@db/x",
+                     "see https://example.com/a:b@c", "mailto:someone@example.com", "http://localhost:8080/path",
+                     "sk-short", "AKIA_not_a_key", "task-list: done"):
+            with self.subTest(line):
+                self.assertEqual(redact_text(line), line)
+
+
+class GitHardeningTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.project = Path(self.tmp.name) / "project"
+        self.git = self.project / ".git"
+        (self.git / "refs" / "heads").mkdir(parents=True)
+
+    def store(self, kind, body):
+        raw = f"{kind} {len(body)}\0".encode() + body
+        sha = hashlib.sha1(raw).hexdigest()
+        target = self.git / "objects" / sha[:2] / sha[2:]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(zlib.compress(raw))
+        return sha
+
+    def commit(self, tree):
+        commit = self.store("commit", f"tree {tree}\nauthor a <a> 0 +0000\ncommitter a <a> 0 +0000\n\ninitial\n".encode())
+        (self.git / "HEAD").write_text("ref: refs/heads/main\n", encoding="utf-8")
+        (self.git / "refs" / "heads" / "main").write_text(commit, encoding="utf-8")
+        return commit
+
+    def test_a_link_out_of_the_project_is_compared_as_a_link_and_never_read(self):
+        outside = Path(self.tmp.name) / "outside.txt"
+        outside.write_text("secret\n", encoding="utf-8")
+        try:
+            os.symlink(outside, self.project / "link.txt")
+        except (OSError, NotImplementedError):
+            self.skipTest("symlinks are not available")
+        blob = self.store("blob", os.fsencode(str(outside)))
+        self.commit(self.store("tree", b"120000 link.txt\0" + bytes.fromhex(blob)))
+        state = build_git_state(self.project)
+        self.assertEqual((state.is_dirty, state.modified_files), (False, ()),
+                         "Git stores a link as its target path; reading the target would have hashed 'secret' instead")
+        self.assertFalse([w for w in state.warnings if "could not read" in w], state.warnings)
+        if hasattr(os, "mkfifo"):
+            pipe = Path(self.tmp.name) / "pipe"
+            os.mkfifo(pipe)
+            (self.project / "link.txt").unlink()
+            os.symlink(pipe, self.project / "link.txt")
+            blob = self.store("blob", os.fsencode(str(pipe)))
+            self.commit(self.store("tree", b"120000 link.txt\0" + bytes.fromhex(blob)))
+            started = time.monotonic()
+            self.assertFalse(build_git_state(self.project).is_dirty, "a link to a pipe is not opened (it would block)")
+            self.assertLess(time.monotonic() - started, 5)
+
+    def test_tracked_files_are_hashed_in_chunks(self):
+        from export import git_state
+        data = os.urandom(3 * git_state.HASH_CHUNK + 7)
+        (self.project / "big.bin").write_bytes(data)
+        self.assertEqual(git_state.hash_working_file(str(self.project / "big.bin")), git_state.git_blob_sha1(data))
+
+    def test_an_object_that_inflates_past_the_cap_is_not_read(self):
+        from export import git_state
+        raw = b"blob " + str(git_state.MAX_OBJECT_BYTES + 10).encode() + b"\0" + b"\0" * (git_state.MAX_OBJECT_BYTES + 10)
+        sha = "ab" * 20
+        target = self.git / "objects" / sha[:2] / sha[2:]
+        target.parent.mkdir(parents=True)
+        target.write_bytes(zlib.compress(raw, 9))
+        self.assertLess(target.stat().st_size, 1_000_000)
+        self.assertIsNone(git_state.read_loose_object(self.git, sha))
+
+    def test_head_that_is_not_a_regular_file_is_not_read(self):
+        if not hasattr(os, "mkfifo"):
+            self.skipTest("named pipes are not available")
+        os.mkfifo(self.git / "HEAD")
+        import threading
+        answer = []
+        reader = threading.Thread(target=lambda: answer.append(read_head_ref(self.git)), daemon=True)
+        reader.start()
+        reader.join(5)
+        if reader.is_alive():
+            with open(self.git / "HEAD", "w") as unblock:  # let the stuck reader finish
+                unblock.write("x")
+            self.fail("reading a HEAD that is a named pipe blocked")
+        self.assertEqual(answer, [(None, None)])
+        (self.git / "HEAD").unlink()
+        (self.git / "HEAD").write_text("ref: refs/heads/main\n" + "#" * 70_000, encoding="utf-8")
+        self.assertEqual(read_head_ref(self.git), (None, None), "an oversized HEAD is refused")
+
+    def test_a_tree_that_contains_itself_is_walked_once_with_a_warning(self):
+        from export import git_state
+        blob = self.store("blob", b"x\n")
+        # A tree cannot name its own hash, so plant one under a chosen name that points at itself.
+        sha = "cd" * 20
+        body = b"100644 a.txt\0" + bytes.fromhex(blob) + b"40000 loop\0" + bytes.fromhex(sha)
+        raw = f"tree {len(body)}\0".encode() + body
+        target = self.git / "objects" / sha[:2] / sha[2:]
+        target.parent.mkdir(parents=True)
+        target.write_bytes(zlib.compress(raw))
+        with mock.patch.object(git_state, "MAX_TREE_ENTRIES", 10_000):
+            paths, warnings = git_state.walk_tree(self.git, sha)
+        self.assertEqual(paths, {"a.txt": blob})
+        self.assertTrue(any("contains itself" in w for w in warnings), warnings)
+
+    def test_a_wide_tree_stops_at_the_entry_limit(self):
+        from export import git_state
+        blob = self.store("blob", b"x\n")
+        level = self.store("tree", b"100644 f\0" + bytes.fromhex(blob))
+        for _ in range(16):  # 2**16 paths from 17 objects
+            level = self.store("tree", b"40000 a\0" + bytes.fromhex(level) + b"40000 b\0" + bytes.fromhex(level))
+        with mock.patch.object(git_state, "MAX_TREE_ENTRIES", 5000):
+            paths, warnings = git_state.walk_tree(self.git, level)
+        self.assertLessEqual(len(paths), 5000)
+        self.assertTrue(any("more than 5000 entries" in w for w in warnings), warnings[-1:])

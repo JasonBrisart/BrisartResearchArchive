@@ -16,6 +16,12 @@ Verify the archive scan: it is off by default and changes no output when off; wh
   is bounded by the remaining budget for ZIP members, for streams of unknown size, and for headers;
   that the spool folder belongs to the caller; and that extraction cannot leave the scratch folder
   (a hand-built cpio naming ../escape.txt, and a path-not-prefix containment check).
+  Since v4.8.0 it also verifies that secret files inside archives (.env, credentials.json, .key,
+  .pem) are listed and never read until their exclusion is removed; that a named pipe called
+  stuck.zip does not block an export; that entries stop at the per-export limit with a note on that
+  archive and every later one; that member names cannot forge lines or reorder text; that a member
+  path deeper than the recursion limit renders; that archive notes are escaped; and that bsdtar is
+  looked up only in System32 and absolute PATH folders, never the current folder.
 
 Communication / relationships
 -----------------------------
@@ -594,3 +600,105 @@ class ArchiveScanTests(IsolatedStateMixin, unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ArchiveHardeningV480Tests(IsolatedStateMixin, unittest.TestCase):
+    def setUp(self):
+        self.isolate()
+        self.project = self.base / "project"
+        self.project.mkdir()
+        (self.project / "sample.py").write_text("x = 1\n", encoding="utf-8")
+        self.settings = settings_for_profile("archive")
+        self.settings.scan_archives = True
+
+    def build(self):
+        result = create_context(self.project, self.settings)
+        return result.context_path.read_text(encoding="utf-8"), json.loads(result.manifest_path.read_text(encoding="utf-8"))
+
+    def test_secret_files_inside_archives_are_listed_and_not_shown(self):
+        (self.project / "deploy.zip").write_bytes(zip_bytes({
+            ".env": "DB=postgres\nNOTHING_SECRET_LOOKING=hunter2-value\n", "config/credentials.json": '{"k": "hunter2-json"}',
+            "keys/server.key": "hunter2-key", "certs/site.pem": "hunter2-pem", "readme.txt": "public text",
+        }))
+        text, manifest = self.build()
+        self.assertNotIn("hunter2", text)
+        self.assertIn("public text", text)
+        entries = {e["path"]: e for e in manifest["archives"][0]["entries"]}
+        for name in (".env", "config/credentials.json", "keys/server.key", "certs/site.pem"):
+            entry = entries[f"deploy.zip!/{name}"]
+            self.assertEqual(entry["status"], "excluded", name)
+            self.assertNotIn("sha256", entry, "a withheld file is not read, so it has no hash")
+        self.settings.exclude_files.discard(".env")
+        text, _ = self.build()
+        self.assertIn("hunter2-value", text, "removing the exclusion shows the file again")
+
+    def test_a_pipe_named_like_an_archive_is_not_opened(self):
+        if not hasattr(os, "mkfifo"):
+            self.skipTest("named pipes are not available")
+        os.mkfifo(self.project / "stuck.zip")
+        result = subprocess.run(
+            [sys.executable, str(APP_ROOT / "run.py"), str(self.project), "--scan-archives", "--no-zip"],
+            capture_output=True, text=True, timeout=60, env=os.environ.copy(),
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_entries_stop_at_the_limit_with_a_note(self):
+        (self.project / "a_many.zip").write_bytes(zip_bytes({f"f{i}.txt": "" for i in range(60)}))
+        (self.project / "b_more.zip").write_bytes(zip_bytes({"later.txt": "later"}))
+        with mock.patch.object(archives_module, "MAX_ARCHIVE_ENTRIES", 50):
+            with mock.patch.object(archives_module, "OVER_ENTRY_LIMIT", "entry limit reached"):
+                _, manifest = self.build()
+        first, second = manifest["archives"]
+        self.assertEqual(len(first["entries"]), 50)
+        self.assertEqual(first["note"], "entry limit reached")
+        self.assertEqual((second["entries"], second["note"]), ([], "entry limit reached"))
+
+    def test_member_names_cannot_forge_lines_or_reorder_text(self):
+        (self.project / "names.zip").write_bytes(zip_bytes({"evil\u202etxt.exe": "x", "two\nlines.txt": "y", "bell\x07.txt": "z"}))
+        text, _ = self.build()
+        section = text.split("## Archive Contents")[1]
+        self.assertNotIn("\u202e", section)
+        self.assertNotIn("\x07", section)
+        self.assertIn("evil\\u202etxt.exe", section)
+        self.assertIn("two\\nlines.txt", section)
+
+    def test_a_member_path_deeper_than_the_recursion_limit_renders(self):
+        deep = "/".join(["d"] * (sys.getrecursionlimit() + 50)) + "/leaf.txt"
+        (self.project / "deep.zip").write_bytes(zip_bytes({deep: "bottom"}))
+        text, _ = self.build()
+        self.assertIn("leaf.txt  (6 bytes)", text)
+
+    def test_archive_notes_are_escaped(self):
+        report = ArchiveReport("x.zip", "ZIP", 1, note="bad | name `x`\n## Injected")
+        from export.render import write_archives_markdown
+        out = io.StringIO()
+        write_archives_markdown(out, (report,), self.settings)
+        self.assertNotIn("\n## Injected", out.getvalue())
+        self.assertIn("_bad \\| name 'x' ## Injected_", out.getvalue())
+
+
+class ProgramLookupTests(unittest.TestCase):
+    def test_only_absolute_path_folders_are_searched_and_system32_comes_first(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            planted = base / "cwd"
+            planted.mkdir()
+            (planted / "tar.exe").write_text("planted", encoding="utf-8")
+            os.chmod(planted / "tar.exe", 0o755)
+            system = base / "Windows" / "System32"
+            system.mkdir(parents=True)
+            (system / "tar.exe").write_text("real", encoding="utf-8")
+            os.chmod(system / "tar.exe", 0o755)
+            cwd = os.getcwd()
+            os.chdir(planted)
+            try:
+                env = {"PATH": os.pathsep.join([".", "", "relative"]), "SystemRoot": str(base / "Windows")}
+                self.assertEqual(archives_module.find_program("tar", env, windows=True), str(system / "tar.exe"))
+                self.assertIsNone(archives_module.find_program("tar", {"PATH": os.pathsep.join([".", ""])}, windows=True),
+                                  "the current folder is never searched")
+                self.assertIsNone(archives_module.find_program("tar", {"PATH": "."}, windows=False))
+                self.assertEqual(archives_module.find_program("tar.exe", {"PATH": str(planted)}, windows=False), str(planted / "tar.exe"),
+                                 "an absolute PATH folder is searched")
+            finally:
+                os.chdir(cwd)

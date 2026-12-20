@@ -12,12 +12,16 @@ Open every archive and compressed folder in a project, read every file inside it
 
 Communication / relationships
 -----------------------------
-Imports application/identity.py (INTERNAL_NAME_PREFIX), export/events.py (checkpoint), and
-  export/settings.py (ScanSettings, UNLIMITED_DEPTH). Imported by export/pipeline.py
+Imports application/identity.py (INTERNAL_NAME_PREFIX, is_export_output_name), export/events.py
+  (checkpoint), export/scan.py (Exclusions, visible_name), and export/settings.py (ScanSettings,
+  SECRET_SUFFIXES, UNLIMITED_DEPTH). Imported by export/pipeline.py
   (scan_archives, only when scan_archives is on) and export/render.py (ArchiveReport,
   ArchiveEntry, archive_tree, display_size). ZIP, TAR, gzip, bzip2, and xz are read with the
   standard library. 7z, RAR, CAB, ISO, and the other formats libarchive reads are extracted to a
   scratch folder by the system's bsdtar (tar.exe on Windows 10 and later) and read from there.
+  find_program looks bsdtar up itself: on Windows, %SystemRoot%\\System32 first, then only the
+  absolute folders of PATH. The current folder is never searched (shutil.which on Windows searches
+  it first, which would run a tar.exe left in the folder the tool was started from).
 
 Settings / parameters
 ---------------------
@@ -31,9 +35,18 @@ scan_archives turns the whole feature on (off by default). archive_depth is how 
   it is larger than what is left is not opened at all), so an archive of thousands of large members, or a
   stream of unknown size such as a .gz, costs at most max_total_bytes of work. scan_archives needs the
   spool_dir the caller owns and removes after rendering; it creates no folder of its own outside it.
-  redact_sensitive_lines applies to archive text exactly as it does to project files. The
-  exclude lists are not applied inside archives and exclude_suffixes is not applied to the
-  archives themselves: turning the feature on is the request to see everything.
+  redact_sensitive_lines applies to archive text exactly as it does to project files. Since
+  v4.8.0 a file inside an archive whose name is in exclude_files (.env, credentials.json, ...) or
+  ends in an excluded suffix from SECRET_SUFFIXES (.key, .pem, .pfx, ...) is listed with status
+  excluded and is never read; removing the name or suffix from its list shows it again. The other
+  exclusions are not applied inside archives, and exclude_suffixes is not applied to the archives
+  themselves: turning the feature on is the request to see everything else. At most
+  MAX_ARCHIVE_ENTRIES (200,000) entries are listed per export; the archive that reaches the limit
+  and every later one carry a note (OVER_ENTRY_LIMIT) instead of more entries. Only regular files
+  are opened as archives: a named pipe or device called data.zip is not listed at all. Inside
+  the output folder, what this tool wrote is not searched. When the pipeline passes its MemoryGuard
+  (guard), it is checked once per member read, so a large archive scan stops cleanly at the memory
+  limit instead of exhausting the computer.
 
 Edge cases
 ----------
@@ -47,7 +60,9 @@ An archive that cannot be read (damaged, password-protected, or a format with no
   extension only, so a .docx or .xlsx (which are ZIP files) is one file, not an archive. Links
   inside archives are listed and never followed, and a link that an extraction leaves in the
   scratch folder is skipped. Entry names with backslashes are shown with forward slashes. A
-  .gz, .bz2, or .xz that is not a tar holds one file, named without the suffix. An archive that
+  .gz, .bz2, or .xz that is not a tar holds one file, named without the suffix. archive_tree
+  keeps its own stack, so a member path deeper than Python's recursion limit still renders, and
+  shows names through visible_name. An archive that
   contains itself is stopped by the byte budget, or by Python's recursion limit with a note when
   the depth is unlimited.
 
@@ -88,16 +103,19 @@ import gzip
 import lzma
 import os
 import shutil
+import stat
 import subprocess
+import sys
 import tarfile
 import tempfile
 import time
 import zipfile
 import zlib
 
-from application.identity import INTERNAL_NAME_PREFIX
+from application.identity import INTERNAL_NAME_PREFIX, is_export_output_name
 from export.events import Progress, checkpoint
-from export.settings import UNLIMITED_DEPTH, ScanSettings
+from export.scan import Exclusions, visible_name
+from export.settings import SECRET_SUFFIXES, UNLIMITED_DEPTH, ScanSettings
 
 # Longest suffix first, so .tar.gz is a TAR and not a gzip file.
 ARCHIVE_KINDS: tuple[tuple[str, str, str], ...] = (
@@ -122,6 +140,11 @@ SAMPLE_BYTES = 8192
 OVER_BUDGET_FILE = "The Max Total MB setting was reached before this file."
 COPY_CHUNK = 1 << 20
 EXTRACT_SECONDS = 1800
+# Entries listed across all archives of one export. A small ZIP can name millions of empty files, and every one
+# would become a manifest record and a tree line; past this many, the rest of that archive and every later
+# archive are not read, with a note saying so.
+MAX_ARCHIVE_ENTRIES = 200_000
+OVER_ENTRY_LIMIT = f"Not read further: the export reached its limit of {MAX_ARCHIVE_ENTRIES} entries inside archives."
 
 
 @dataclass(slots=True)
@@ -130,7 +153,7 @@ class ArchiveEntry:
     path: str
     kind: str = "file"           # file, folder, archive, or link
     size: int | None = None
-    status: str = "shown"        # shown, binary, too_large, over_budget, unreadable, not_opened, or opened (a nested archive that was read)
+    status: str = "shown"        # shown, binary, too_large, over_budget, unreadable, excluded, not_opened, or opened (a nested archive that was read)
     note: str = ""
     spool: Path | None = None
     sha256: str | None = None
@@ -195,7 +218,14 @@ class _Scanner:
         self.budget = _Budget(settings.max_total_bytes)
         self.depth = settings.archive_depth
         self.spooled = 0
+        self.entries = 0
+        self.exclusions = Exclusions(settings)
         self.tool = find_bsdtar()
+        self.guard = None
+
+    @property
+    def full(self) -> bool:
+        return self.entries >= MAX_ARCHIVE_ENTRIES
 
 
 def archive_info(name: str) -> tuple[str, str] | None:
@@ -215,13 +245,35 @@ def archive_kind(name: str) -> str | None:
 _BSDTAR: list[str | None] = []
 
 
+def find_program(name: str, environ=os.environ, windows: bool = sys.platform == "win32") -> str | None:
+    """
+    The full path of a program, looked up only in the absolute folders of PATH. shutil.which is not used:
+    on Windows it searches the current folder first, so a tar.exe left in whatever folder the tool was
+    started from (a project, a download) would be run. On Windows the copy in System32 is tried first.
+    """
+    candidates: list[str] = []
+    if windows:
+        system_root = environ.get("SystemRoot") or environ.get("SYSTEMROOT")
+        if system_root and os.path.isabs(system_root):
+            candidates.append(os.path.join(system_root, "System32", name + ".exe"))
+    for folder in (environ.get("PATH") or "").split(os.pathsep):
+        folder = folder.strip().strip('"')
+        if not folder or not os.path.isabs(folder):
+            continue
+        candidates.append(os.path.join(folder, name + (".exe" if windows else "")))
+    for path in candidates:
+        if os.path.isfile(path) and os.access(path, os.X_OK):
+            return path
+    return None
+
+
 def find_bsdtar() -> str | None:
     """The bsdtar (libarchive) command, or None. Windows 10+ ships it as tar.exe; GNU tar does not qualify."""
     if _BSDTAR:
         return _BSDTAR[0]
     found = None
     for candidate in ("bsdtar", "tar"):
-        path = shutil.which(candidate)
+        path = find_program(candidate)
         if not path:
             continue
         try:
@@ -397,6 +449,7 @@ def _scan_member(scanner: _Scanner, report: ArchiveReport, prefix: str, member: 
     name = _clean(member.name)
     if not name:
         return
+    scanner.entries += 1
     path = f"{prefix}!/{name}"
     if member.is_dir:
         report.entries.append(ArchiveEntry(path, "folder", None, "shown"))
@@ -412,6 +465,12 @@ def _scan_member(scanner: _Scanner, report: ArchiveReport, prefix: str, member: 
             return
         entry = ArchiveEntry(path, "file", member.size)
         report.entries.append(entry)
+        # The exclusions that keep secrets out of an export (.env, credential files, .key and .pem, ...) hold
+        # inside archives too: the file is listed and its contents are not read.
+        excluded = _withheld(scanner, name.rsplit("/", 1)[-1])
+        if excluded is not None:
+            entry.status, entry.note = "excluded", f"Not shown: {excluded}."
+            return
         if member.size is not None and member.size > settings.max_file_bytes:
             entry.status, entry.note = "too_large", f"Larger than the Max File MB setting ({settings.max_file_bytes} bytes)."
             return
@@ -447,6 +506,18 @@ def _scan_member(scanner: _Scanner, report: ArchiveReport, prefix: str, member: 
             entry = ArchiveEntry(path, "file", member.size)
             report.entries.append(entry)
         entry.status, entry.note = "unreadable", f"Could not be read ({message or type(exc).__name__})."
+
+
+def _withheld(scanner: _Scanner, name: str) -> str | None:
+    """Why a file inside an archive is listed without its contents for being secret, or None."""
+    exclusions = scanner.exclusions
+    lowered = name.lower()
+    if lowered in exclusions.files:
+        return f"{name} is in the excluded files list"
+    for suffix in exclusions.suffixes & SECRET_SUFFIXES:
+        if lowered.endswith(suffix):
+            return f"{suffix} is an excluded suffix for keys and certificates"
+    return None
 
 
 def _scan_nested(scanner: _Scanner, report: ArchiveReport, path: str, name: str, member: _Member, info: tuple[str, str], layer: int) -> None:
@@ -486,6 +557,11 @@ def _open_archive(scanner: _Scanner, report: ArchiveReport, prefix: str, path: P
         report.archives_opened += 1
         for member in sorted(members, key=lambda m: (_clean(m.name).lower(), _clean(m.name))):
             checkpoint(scanner.cancel)
+            if scanner.guard is not None:
+                scanner.guard.check("reading archives")
+            if scanner.full:
+                report.note = report.note or OVER_ENTRY_LIMIT
+                return
             try:
                 _scan_member(scanner, report, prefix, member, layer)
             except RecursionError:
@@ -500,6 +576,7 @@ def scan_archives(
     cancel: Event | None = None,
     progress: Callable[[Progress], None] | None = None,
     redact: Callable[[str], str] | None = None,
+    guard=None,
 ) -> tuple[ArchiveReport, ...]:
     """
     Every archive under root, opened to settings.archive_depth layers, as reports sorted by path. The text of
@@ -511,6 +588,7 @@ def scan_archives(
     spool.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="archive-work-", dir=spool))
     scanner = _Scanner(settings, spool, work, redact, cancel)
+    scanner.guard = guard
     reports: list[ArchiveReport] = []
     try:
         for index, (full, relative) in enumerate(found, start=1):
@@ -522,6 +600,10 @@ def scan_archives(
             except OSError:
                 size = None
             report = ArchiveReport(relative, label, size)
+            if scanner.full:
+                report.note = OVER_ENTRY_LIMIT
+                reports.append(report)
+                continue
             try:
                 _open_archive(scanner, report, relative.replace("\\", "/"), full, full.name, (label, reader), 1, None)
             except LookupError as exc:
@@ -538,24 +620,35 @@ def scan_archives(
 
 
 def _find_archives(root: Path, settings: ScanSettings, output_dir: Path | None, cancel: Event | None) -> list[tuple[Path, str]]:
+    """
+    Every regular file under root named like an archive. Excluded folders, .pch- entries, links, and what this
+    tool wrote inside the output folder are not entered or listed. Only regular files count: a named pipe or
+    device called data.zip would block the export the moment it was opened.
+    """
     exclude_dirs = {name.lower() for name in settings.exclude_dirs}
     exclude_files = {name.lower() for name in settings.exclude_files}
     output_key = os.path.normcase(os.path.realpath(output_dir)) if output_dir is not None else None
     found: list[tuple[Path, str]] = []
     for directory, dirnames, filenames in os.walk(root, followlinks=False):
         checkpoint(cancel)
+        in_output = output_key is not None and os.path.normcase(os.path.realpath(directory)) == output_key
         dirnames[:] = sorted(
             name for name in dirnames
             if name.lower() not in exclude_dirs and not name.startswith(INTERNAL_NAME_PREFIX)
             and not os.path.islink(os.path.join(directory, name))
-            and (output_key is None or os.path.normcase(os.path.realpath(os.path.join(directory, name))) != output_key)
+            and not (in_output and is_export_output_name(name))
         )
         for name in sorted(filenames):
             full = os.path.join(directory, name)
             if (
                 archive_info(name) is None or name.lower() in exclude_files
-                or name.startswith(INTERNAL_NAME_PREFIX) or os.path.islink(full)
+                or name.startswith(INTERNAL_NAME_PREFIX) or (in_output and is_export_output_name(name))
             ):
+                continue
+            try:
+                if not stat.S_ISREG(os.lstat(full).st_mode):
+                    continue
+            except OSError:
                 continue
             found.append((Path(full), os.path.relpath(full, root)))
     found.sort(key=lambda item: item[1])
@@ -581,9 +674,10 @@ def archive_tree(report: ArchiveReport) -> str:
                     slot[0] = entry
             else:
                 node = slot[1]
-    lines = [Path(base).name + "/"]
+    lines = [visible_name(Path(base).name) + "/"]
 
     def label(name: str, entry, children: dict) -> str:
+        name = visible_name(name)
         if children:
             tag = f"  (also a file, {display_size(entry.size)})" if entry is not None and entry.kind != "link" else ""
             return name + "/" + tag
@@ -591,13 +685,20 @@ def archive_tree(report: ArchiveReport) -> str:
             return name + "/"
         return name if entry.kind == "link" else f"{name}  ({display_size(entry.size)})"
 
-    def walk(node: dict, prefix: str) -> None:
-        ordered = sorted(node.items(), key=lambda item: (not item[1][1], item[0].lower()))
-        for index, (name, (entry, children)) in enumerate(ordered):
-            last = index == len(ordered) - 1
-            lines.append(prefix + ("\u2514\u2500\u2500 " if last else "\u251c\u2500\u2500 ") + label(name, entry, children))
-            if children:
-                walk(children, prefix + ("    " if last else "\u2502   "))
+    def ordered(node: dict) -> list:
+        return sorted(node.items(), key=lambda item: (not item[1][1], item[0].lower()))
 
-    walk(tree, "")
+    # Its own stack, so a member path hundreds of folders deep renders instead of exhausting recursion.
+    stack = [(ordered(tree), 0, "")]
+    while stack:
+        items, index, prefix = stack[-1]
+        if index >= len(items):
+            stack.pop()
+            continue
+        stack[-1] = (items, index + 1, prefix)
+        name, (entry, children) = items[index]
+        last = index == len(items) - 1
+        lines.append(prefix + ("\u2514\u2500\u2500 " if last else "\u251c\u2500\u2500 ") + label(name, entry, children))
+        if children:
+            stack.append((ordered(children), 0, prefix + ("    " if last else "\u2502   ")))
     return "\n".join(lines)

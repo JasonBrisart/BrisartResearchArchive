@@ -22,6 +22,10 @@ Verify remembered state (application/storage.py): the window half of a custom pr
   overview sections load with them on; that 150 random settings survive saving and loading in a custom
   profile and in last-used settings; that profile names are trimmed, overwritten, and deleted
   cleanly; and that an entry that is not a profile is not listed.
+  Since v4.8.0 it also verifies that history items with a field of the wrong type are skipped while
+  keys from a newer release are ignored, that one entry can be removed, that settings saved at lists
+  version 3 gain the credential names once (a name removed afterwards stays removed), and that
+  settings saved before v4.8.0 load with no character limit and every expert output on.
 
 Communication / relationships
 -----------------------------
@@ -146,7 +150,7 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
         before = json.loads((self.state_dir / "last_export_settings.json").read_text(encoding="utf-8"))
         self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings", "1 custom profile"])
         last = json.loads((self.state_dir / "last_export_settings.json").read_text(encoding="utf-8"))
-        self.assertEqual(last["lists_version"], 3)
+        self.assertEqual(last["lists_version"], 4)
         self.assertEqual(set(last["include_extensions"]), ARCHIVE_EXTENSIONS | {".zzz"})
         self.assertEqual(set(last["exclude_dirs"]), set(before["exclude_dirs"]) | BCC_GENERATED_DIRS)
         self.assertEqual({k: v for k, v in last.items() if k not in ("include_extensions", "exclude_dirs", "lists_version")},
@@ -195,12 +199,12 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
         (self.state_dir / "last_export_settings.json").write_text(json.dumps({**archive, "lists_version": 2}), encoding="utf-8")
         (self.state_dir / "custom_profiles.json").write_text(
             json.dumps({"profiles": {"Quick": {**standard, "lists_version": 2}, "Done": {**archive, "lists_version": 3}}}), encoding="utf-8")
-        self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings", "1 custom profile"])
+        self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings", "2 custom profiles"])
         last = storage.load_last_settings()
         self.assertEqual(last.include_extensions, ARCHIVE_EXTENSIONS - {".exit"}, "a name removed by hand stays removed; the four record types are added")
         self.assertTrue({".led", ".chain", ".code", ".history"} <= last.include_extensions)
         self.assertEqual(storage.load_profile("Quick").include_extensions, STANDARD_EXTENSIONS, "standard entries gain no record extension")
-        self.assertFalse(BCC_RECORD_EXTENSIONS & storage.load_profile("Done").include_extensions, "an entry that already has version 3 is left alone")
+        self.assertFalse(BCC_RECORD_EXTENSIONS & storage.load_profile("Done").include_extensions, "an entry at version 3 gains no record extension")
         self.assertEqual(storage.upgrade_saved_lists_once(), [])
 
     def test_settings_saved_before_the_overview_sections_load_with_them_on(self):
@@ -227,7 +231,7 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
             self.assertNotIn(".exit", loaded.include_extensions)
             self.assertNotIn(".bcc-tmp", loaded.exclude_dirs)
         raw = json.loads((self.state_dir / "custom_profiles.json").read_text(encoding="utf-8"))["profiles"]["Lab"]
-        self.assertEqual(raw["lists_version"], 3)
+        self.assertEqual(raw["lists_version"], 4)
         self.assertNotIn("lists_version", settings_for_profile("archive").to_jsonable(), "the exported settings file has no marker")
 
     def test_upgrade_skips_what_it_cannot_read_and_never_raises_on_bad_shapes(self):
@@ -238,7 +242,7 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
         self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings"])
         self.assertEqual((self.state_dir / "custom_profiles.json").read_text(encoding="utf-8"), "{not json", "a corrupted file is not rewritten")
         odd = {"Text": {**self.v430_entry("archive"), "include_extensions": ".py"}, "Number": 7,
-               "Mixed": {**self.v430_entry("archive"), "exclude_dirs": ["a", 3]}, "Marked": {**self.v430_entry("archive"), "lists_version": 3},
+               "Mixed": {**self.v430_entry("archive"), "exclude_dirs": ["a", 3]}, "Marked": {**self.v430_entry("archive"), "lists_version": 4},
                "Boolean": {**self.v430_entry("archive"), "lists_version": True}}
         (self.state_dir / "custom_profiles.json").write_text(json.dumps({"profiles": odd}), encoding="utf-8")
         self.assertEqual(storage.upgrade_saved_lists_once(), ["3 custom profiles"])
@@ -537,3 +541,53 @@ class StorageTests(IsolatedStateMixin, unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StorageV480Tests(IsolatedStateMixin, unittest.TestCase):
+    def setUp(self):
+        self.isolate()
+        self.state_dir.mkdir(parents=True)
+
+    def entry(self, **changes):
+        item = {"created": "2026-12-19 12:00:00 -0500", "root": "/p", "profile": "archive", "export_dir": "/p/out",
+                "included_count": 3, "skipped_count": 1, "total_included_bytes": 99, "git_branch": "", "git_commit_short": ""}
+        item.update(changes)
+        return item
+
+    def test_history_items_with_wrong_types_are_skipped_and_new_keys_are_ignored(self):
+        items = [self.entry(), self.entry(export_dir=["/x"]), self.entry(included_count="3"), self.entry(skipped_count=True),
+                 {k: v for k, v in self.entry().items() if k != "root"}, self.entry(added_by_a_later_release=1), "text", 5]
+        (self.state_dir / "build_history.json").write_text(json.dumps(items), encoding="utf-8")
+        entries = storage.load_history()
+        self.assertEqual(len(entries), 2, entries)
+        self.assertTrue(all(isinstance(e.export_dir, str) and type(e.included_count) is int for e in entries))
+
+    def test_one_entry_can_be_removed(self):
+        first, second = (storage.HistoryEntry(**self.entry(export_dir=name)) for name in ("/a", "/b"))
+        storage.append_history_entry(first)
+        storage.append_history_entry(second)
+        self.assertTrue(storage.remove_history_entry(first))
+        self.assertEqual(storage.load_history(), [second])
+        self.assertFalse(storage.remove_history_entry(first), "removing it again finds nothing")
+
+    def test_settings_saved_at_version_3_gain_the_credential_names_once(self):
+        from export.settings import CREDENTIAL_FILES, CREDENTIAL_SUFFIXES
+        saved = settings_for_profile("standard").to_jsonable()
+        saved["exclude_files"] = sorted(set(saved["exclude_files"]) - CREDENTIAL_FILES)
+        saved["exclude_suffixes"] = sorted(set(saved["exclude_suffixes"]) - CREDENTIAL_SUFFIXES)
+        (self.state_dir / "last_export_settings.json").write_text(json.dumps({**saved, "lists_version": 3}), encoding="utf-8")
+        self.assertEqual(storage.upgrade_saved_lists_once(), ["last-used settings"])
+        loaded = storage.load_last_settings()
+        self.assertTrue(CREDENTIAL_FILES <= loaded.exclude_files and CREDENTIAL_SUFFIXES <= loaded.exclude_suffixes)
+        loaded.exclude_files.discard("secrets.json")
+        storage.save_last_settings(loaded)
+        self.assertEqual(storage.upgrade_saved_lists_once(), [])
+        self.assertNotIn("secrets.json", storage.load_last_settings().exclude_files, "a name removed afterwards stays removed")
+
+    def test_settings_saved_before_v480_load_with_no_limit_and_every_output_on(self):
+        old = settings_for_profile("archive").to_jsonable()
+        for key in ("max_context_chars", "include_export_summary", "include_completeness_check", "include_skip_summary",
+                    "write_manifest", "write_summary_file"):
+            old.pop(key)
+        loaded = ScanSettings.from_jsonable(old)
+        self.assertEqual(loaded, settings_for_profile("archive"))

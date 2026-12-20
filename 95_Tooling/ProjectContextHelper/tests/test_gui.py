@@ -5,7 +5,7 @@ Purpose
 -------
 Verify the desktop window's behavior without a display: every control exists, Build runs on
   the worker and shows the right dialogs, Recent Exports refreshes (proving the GUI records
-  history), Performance and Recent Exports live on the Extras tab, the View tab hides and
+  history), Performance lives on the Extras tab and Recent Exports on the Exports tab, the View tab hides and
   restores sections in place and remembers the choice without changing any setting, the
   layout reflows and a scrollbar exists only while a tab's content is taller than its
   window, the mouse wheel scrolls the tab under the pointer wherever the pointer is in it
@@ -35,6 +35,18 @@ Verify the desktop window's behavior without a display: every control exists, Bu
   that only folders are ever opened; that saving, loading, and deleting a custom profile say so in the
   status bar; and that 120 random settings survive the window's controls and a saved profile
   unchanged in both directions.
+  Since v4.8.0 it also verifies that Max Characters per Context File and the completeness switch sit
+  in Export Settings, visible without Expert Mode (the switch is no longer an Advanced Filter, and a
+  value below 10,000 stops the build before it starts); that More Output Sections appears only in
+  Expert Mode, reaches the settings, and is announced when hidden switches are off; and that the
+  Exports tab filters, sizes, describes a folder's parts and ZIP, copies a path, reuses a project
+  folder, opens only the export's own context file, opens the folder on double-click, removes one
+  entry without deleting its folder, and treats its placeholder rows as no selection; that the
+  Memory Limit drop-down sits in Export Settings, offers 5% to 60% only, and clamps anything else;
+  and that Automatic Exports refuses a bad interval or an empty folder, saves a valid plan, runs an
+  export when due without any dialog, does not run again before the interval, runs at once on Run
+  Automatic Export Now, and shows both exports in the Activity Log. The random settings also cover
+  the memory limit.
 
 Communication / relationships
 -----------------------------
@@ -149,6 +161,8 @@ class GuiTests(unittest.TestCase):
             window.run_pending()
             assert build_button.options.get('state') == 'normal'
             assert 'Build Complete' in [m[1] for m in fake_tk.MESSAGES], fake_tk.MESSAGES
+            done = [m for m in fake_tk.MESSAGES if m[1] == 'Build Complete'][-1]
+            assert 'Memory peak: ' in done[2] and '(60%)' in done[2] or 'could not be applied' in done[2], done
             assert state.last_export_dir is not None and state.last_export_dir.is_dir()
             tree = [w for w in fake_tk.REGISTRY if w.kind == 'Treeview'][0]
             rows = [tree.items[i] for i in tree.get_children()]
@@ -346,7 +360,7 @@ class GuiTests(unittest.TestCase):
             settings = build_settings_from_state(state)
             assert (settings.include_extensions, settings.exclude_dirs, settings.exclude_files, settings.exclude_suffixes) == (
                 wanted.include_extensions, wanted.exclude_dirs, wanted.exclude_files, wanted.exclude_suffixes)
-            assert settings.require_complete_source is True
+            assert settings.require_complete_source is False, 'the completeness switch is in Export Settings now, so a reset leaves it alone'
             assert settings.git_state_commit_limit == 9, 'the Git History Limit is not an Advanced Filter, so a reset leaves it alone'
             assert not advanced_filters_differ(state)
             assert state.status_text.get() == "Advanced Filters reset to the 'archive' defaults.", state.status_text.get()
@@ -537,7 +551,8 @@ class GuiTests(unittest.TestCase):
         self.run_scenario('''
             boxes = {w.options['text']: w.options['variable'] for w in fake_tk.REGISTRY if w.kind == 'Checkbutton' and inside(w, view_frame)}
             assert list(boxes) == ['Profile description', 'List of generated files', 'Option descriptions',
-                                   'Git State', 'Performance (CPU cores)', 'Custom Profiles', 'Recent Exports'], list(boxes)
+                                   'Git State', 'Performance (CPU cores)', 'Custom Profiles',
+                                   'Automatic Exports and Activity Log', 'Recent Exports'], list(boxes)
             history = labelled('LabelFrame', 'Recent Exports')[0].master
             note = labelled('Label', 'Counts lines for included text files.')[0]
             assert history.visible and note.visible
@@ -702,7 +717,7 @@ class GuiTests(unittest.TestCase):
             canvas = [w for w in fake_tk.REGISTRY if w.kind == 'Canvas' and inside(w, extras_frame)][0]
             bar = [w for w in fake_tk.REGISTRY if w.kind == 'Scrollbar' and inside(w, extras_frame)][0]
             content = [c for c in canvas.calls if c[0] == 'create_window'][0][2]['window']
-            keys = ('extras_git', 'extras_performance', 'extras_profiles')
+            keys = ('extras_git', 'extras_performance', 'extras_profiles', 'extras_automatic')
             full = content.winfo_reqheight()
             state.section_vars['extras_profiles'].set(False)
             without_history = content.winfo_reqheight()
@@ -995,7 +1010,7 @@ class GuiTests(unittest.TestCase):
             fake_tk.buttons('Refresh')[0].invoke()
             item = tree.get_children()[0]
             tree.selected = (item,)
-            details = [w for w in fake_tk.REGISTRY if w.kind == 'Label' and inside(w, exports_frame) and w.options.get('textvariable') is not None][0]
+            details = [w for w in fake_tk.REGISTRY if w.kind == 'Label' and inside(w, exports_frame) and w.options.get('textvariable') is not None][-1]
             assert details.options['textvariable'].get() == ''
             tree.fire('<<TreeviewSelect>>')
             text = details.options['textvariable'].get()
@@ -1074,6 +1089,8 @@ class GuiTests(unittest.TestCase):
                 s.workers = rng.choice(['auto', 1, 2, 3])
                 s.archive_depth = rng.choice([1, 2, 10, 99, 'unlimited'])
                 s.output_dir_name = rng.choice(['PROJECT_CONTEXT_EXPORTS', 'my exports', 'out/deep'])
+                s.max_context_chars = rng.choice([0, 10000, 123456, 10 ** 9])
+                s.max_memory_percent = rng.choice([5, 30, 45, 60])
                 for name in ScanSettings.__dataclass_fields__:
                     if isinstance(getattr(s, name), bool):
                         setattr(s, name, rng.random() < 0.5)
@@ -1089,6 +1106,168 @@ class GuiTests(unittest.TestCase):
                 fake_tk.buttons('Load Selected')[0].invoke()
                 assert build_settings_from_state(state) == s, index
         ''', cores=4)
+
+    def test_character_limit_and_completeness_sit_in_export_settings(self):
+        self.run_scenario('''
+            from gui.state import advanced_filters_differ
+            assert state.expert_mode_var.get() is False
+            entries = [w for w in fake_tk.REGISTRY if w.kind == 'Entry' and w.options.get('textvariable') is state.max_chars_var]
+            labels = [w for w in fake_tk.REGISTRY if w.kind == 'Label' and w.options.get('text') == 'Max Characters per Context File:']
+            assert entries and labels and entries[0].master is labels[0].master and labels[0].master.options.get('text') == 'Export Settings'
+            boxes = [w for w in fake_tk.REGISTRY if w.kind == 'Checkbutton' and w.options.get('variable') is state.require_complete_var]
+            assert len(boxes) == 1 and boxes[0].master.options.get('text') == 'Export Settings', 'one completeness switch, in Export Settings'
+            assert boxes[0].visible, 'shown without Expert Mode'
+            assert state.max_chars_var.get() == '0' and build_settings_from_state(state).max_context_chars == 0
+            for text, wanted in (('', 0), ('25,000', 25000), (' 10000 ', 10000), ('1_000_000', 1000000)):
+                state.max_chars_var.set(text)
+                assert build_settings_from_state(state).max_context_chars == wanted, text
+            state.require_complete_var.set(False)
+            assert not advanced_filters_differ(state), 'the completeness switch is no longer an Advanced Filter'
+            state.max_chars_var.set('500')
+            state.selected_folder.set(str(project))
+            build_button.invoke()
+            assert state.jobs.thread is None and fake_tk.MESSAGES[-1][:2] == ('showwarning', 'Build Stopped'), fake_tk.MESSAGES[-1]
+            assert '10,000' in fake_tk.MESSAGES[-1][2]
+            state.max_chars_var.set('10000')
+            state.profile_var.set('standard')
+            assert state.max_chars_var.get() == '0' and state.require_complete_var.get() is False
+            state.profile_var.set('archive')
+            assert state.require_complete_var.get() is True
+        ''')
+
+    def test_memory_limit_sits_in_export_settings_and_reaches_the_settings(self):
+        self.run_scenario('''
+            boxes = [w for w in fake_tk.REGISTRY if w.kind == 'Combobox' and w.options.get('textvariable') is state.memory_percent_var]
+            assert len(boxes) == 1 and boxes[0].master.options.get('text') == 'Export Settings'
+            values = list(boxes[0].options['values'])
+            assert values[0] == '5%' and values[-1] == '60%' and '65%' not in values, values
+            assert state.memory_percent_var.get() == '60%' and build_settings_from_state(state).max_memory_percent == 60
+            for label, wanted in (('25%', 25), ('95%', 60), ('2%', 5), ('nonsense', 60)):
+                state.memory_percent_var.set(label)
+                assert build_settings_from_state(state).max_memory_percent == wanted, label
+        ''')
+
+    def test_automatic_exports_save_run_and_log(self):
+        self.run_scenario('''
+            from application import activity, schedule
+            frame = labelled('LabelFrame', 'Automatic Exports')[0]
+            hours, folder = [w for w in fake_tk.REGISTRY if w.kind == 'Entry' and inside(w, frame)]
+            enabled = [w for w in fake_tk.REGISTRY if w.kind == 'Checkbutton' and inside(w, frame)][0]
+            log_label = [w for w in fake_tk.REGISTRY if w.kind == 'Label' and inside(w, labelled('LabelFrame', 'Activity Log')[0])][0]
+            assert 'Nothing logged yet' in log_label.options['textvariable'].get()
+            enabled.options['variable'].set(True)
+            hours.options['textvariable'].set('0.1')
+            fake_tk.buttons('Save Automatic Exports')[0].invoke()
+            assert fake_tk.MESSAGES[-1][:2] == ('showwarning', 'Invalid Interval') and not schedule.load().enabled
+            hours.options['textvariable'].set('6')
+            fake_tk.buttons('Save Automatic Exports')[0].invoke()
+            assert fake_tk.MESSAGES[-1][:2] == ('showwarning', 'Folder Not Found') and not schedule.load().enabled
+            state.selected_folder.set(str(project))
+            fake_tk.buttons('Use Build Tab Folder')[0].invoke()
+            count = len(fake_tk.MESSAGES)
+            fake_tk.buttons('Save Automatic Exports')[0].invoke()
+            plan = schedule.load()
+            assert plan.enabled and plan.every_hours == 6 and plan.project_folder == str(project) and plan.last_run == 0
+            state.automatic_tick()
+            window.run_pending()
+            assert len(fake_tk.MESSAGES) == count, 'an automatic export shows no dialog'
+            assert state.status_text.get().startswith('Automatic export finished'), state.status_text.get()
+            assert schedule.load().last_run > 0
+            exports = list((project / 'PROJECT_CONTEXT_EXPORTS').iterdir())
+            assert len(exports) == 1, exports
+            state.automatic_tick()
+            window.run_pending()
+            assert len(list((project / 'PROJECT_CONTEXT_EXPORTS').iterdir())) == 1, 'not due again for 6 hours'
+            fake_tk.buttons('Run Automatic Export Now')[0].invoke()
+            window.run_pending()
+            assert len(list((project / 'PROJECT_CONTEXT_EXPORTS').iterdir())) == 2
+            text = log_label.options['textvariable'].get()
+            assert text.count('EXPORT_DONE') == 2 and 'source=automatic' in text and 'AUTO_SCHEDULE' in text, text
+            assert storage.load_history()[0].export_dir == str(state.last_export_dir)
+        ''')
+
+    def test_more_output_sections_are_expert_only_and_reach_the_settings(self):
+        self.run_scenario('''
+            from gui.state import EXPERT_OUTPUT_VARS
+            from gui.options_tab import EXPERT_CUSTOM_NOTE, EXPERT_OFF_NOTE
+            frames = [w for w in fake_tk.REGISTRY if w.kind == 'LabelFrame' and w.options.get('text') == 'More Output Sections']
+            assert len(frames) == 1
+            holder = frames[0].master
+            assert holder.visible is False, 'hidden until Expert Mode is on'
+            state.expert_mode_var.set(True)
+            assert holder.visible is True
+            labels = {w.options.get('text') for w in fake_tk.REGISTRY if w.kind == 'Checkbutton' and inside(w, frames[0])}
+            assert labels == {'Include Export Summary', 'Include Source Completeness Check', 'Include Skip Reason Summary',
+                              'Write PROJECT_MANIFEST.json', 'Write PROJECT_SUMMARY.txt'}, labels
+            for variable, field in EXPERT_OUTPUT_VARS:
+                assert getattr(build_settings_from_state(state), field) is True
+                getattr(state, variable).set(False)
+                assert getattr(build_settings_from_state(state), field) is False, field
+            state.expert_mode_var.set(False)
+            notes = [w for w in fake_tk.REGISTRY if w.kind == 'Label' and w.options.get('text') in (EXPERT_CUSTOM_NOTE, EXPERT_OFF_NOTE)]
+            assert notes and notes[0].options['text'] == EXPERT_CUSTOM_NOTE, 'hidden switches that are off are announced'
+            state.profile_var.set('standard')
+            assert all(getattr(state, variable).get() for variable, _ in EXPERT_OUTPUT_VARS), 'picking a profile turns them back on'
+            assert notes[0].options['text'] == EXPERT_OFF_NOTE
+        ''')
+
+    def test_the_exports_tab_filters_removes_and_reuses_entries(self):
+        self.run_scenario('''
+            import os
+            from unittest import mock
+            from gui.exports_tab import folder_contents
+            tree = [w for w in fake_tk.REGISTRY if w.kind == 'Treeview'][0]
+            fake_tk.buttons('Remove From List')[0].invoke()
+            assert fake_tk.MESSAGES[-1][:2] == ('showinfo', 'No Selection'), 'nothing selected says so'
+            tree.selected = (tree.get_children()[0],)
+            fake_tk.buttons('Open Selected Export Folder')[0].invoke()
+            assert fake_tk.MESSAGES[-1][:2] == ('showinfo', 'No Selection'), 'the placeholder row is not an export'
+            one = project / 'PROJECT_CONTEXT_EXPORTS' / 'one'
+            two = project / 'PROJECT_CONTEXT_EXPORTS' / 'two'
+            for folder in (one, two):
+                folder.mkdir(parents=True)
+            for name in ('PROJECT_CONTEXT.md', 'PROJECT_CONTEXT_2.md', 'PROJECT_CONTEXT_3.md', 'PROJECT_MANIFEST.json'):
+                (one / name).write_text('x', encoding='utf-8')
+            (one / 'PROJECT_SNAPSHOT.zip').write_bytes(b'z' * 250_000)
+            other = project.parent / 'other_project'
+            other.mkdir()
+            storage.append_history_entry(storage.HistoryEntry('2026-12-18 09:00:00 +0000', str(other), 'standard', str(two), 1, 0, 10))
+            storage.append_history_entry(storage.HistoryEntry('2026-12-19 09:00:00 +0000', str(project), 'archive', str(one), 4, 2, 2_500_000))
+            fake_tk.buttons('Refresh')[0].invoke()
+            assert len(tree.get_children()) == 2
+            assert tree.items[tree.get_children()[0]][4] == '2.5 MB', tree.items[tree.get_children()[0]]
+            assert folder_contents(one) == 'Holds PROJECT_CONTEXT.md in 3 parts, PROJECT_MANIFEST.json, PROJECT_SNAPSHOT.zip (250.0 KB).', folder_contents(one)
+            assert folder_contents(project / 'gone') == 'The folder no longer exists (it was moved or deleted).'
+            filters = [w for w in fake_tk.REGISTRY if w.kind == 'Entry' and inside(w, exports_frame)]
+            filters[0].options['textvariable'].set('standard')
+            assert len(tree.get_children()) == 1 and tree.items[tree.get_children()[0]][1] == 'standard'
+            filters[0].options['textvariable'].set('nothing matches this')
+            assert tree.items[tree.get_children()[0]][0] == 'No export matches the filter.'
+            filters[0].options['textvariable'].set('')
+            tree.selected = (tree.get_children()[0],)
+            tree.fire('<<TreeviewSelect>>')
+            fake_tk.buttons('Copy Folder Path')[0].invoke()
+            assert ('clipboard_append', (str(one),), {}) in tree.calls and state.status_text.get() == 'Export folder path copied.'
+            state.selected_folder.set('')
+            fake_tk.buttons('Use This Project Folder')[0].invoke()
+            assert state.selected_folder.get() == str(project)
+            with mock.patch.object(os, 'startfile', create=True) as startfile:
+                fake_tk.buttons('Open Context File')[0].invoke()
+                assert startfile.call_count == 1 and Path(startfile.call_args[0][0]) == one / 'PROJECT_CONTEXT.md'
+                from gui.widgets import open_output_file
+                startfile.reset_mock()
+                open_output_file(one / 'PROJECT_SNAPSHOT.zip')
+                open_output_file(project / 'sample.py')
+                assert not startfile.called, 'only the export text files are ever opened'
+                assert fake_tk.MESSAGES[-1][:2] == ('showerror', 'Open File Failed')
+                tree.fire('<Double-1>')
+                assert startfile.call_count == 1 and Path(startfile.call_args[0][0]) == one, 'a double-click opens the folder'
+            fake_tk.ASK_ANSWER[0] = True
+            fake_tk.buttons('Remove From List')[0].invoke()
+            assert [e.export_dir for e in storage.load_history()] == [str(two)] and one.is_dir(), 'the entry goes, the folder stays'
+            assert len(tree.get_children()) == 1
+        ''')
+
 
 class JobRunnerTests(unittest.TestCase):
     def test_result_error_and_overlap(self):

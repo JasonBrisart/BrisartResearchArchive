@@ -4,15 +4,18 @@ File: cli.py
 Purpose
 -------
 Run Project Context Helper from the command line: parse arguments, build export settings from
-  the preset, remembered settings, a named profile, and explicit flags, run the export, record
-  it, and print the result. Also lists and deletes saved custom profiles, and opens the desktop
-  window when no project folder is given.
+  the preset, remembered settings, a named profile, and explicit flags, run the export (once, or
+  again every few hours with --every-hours), and print the result including the memory peak. Also
+  lists and deletes saved custom profiles, prints the activity log (--show-log), and opens the
+  desktop window when no project folder is given.
 
 Communication / relationships
 -----------------------------
 Imports application/identity.py (banner), export/settings.py (presets and flag parsing),
-  export/pipeline.py (create_context), export/events.py (--progress), and
-  application/storage.py (profiles, last settings, record_export). Imported by run.py (main) and tests/test_cli.py. gui/window.py is imported
+  export/memory.py (the memory limit's range), export/events.py (--progress), application/activity.py
+  (run_export, which creates the export, records history, remembers settings when asked, and logs it;
+  read_log and log_path for --show-log), application/schedule.py (parse_hours for --every-hours),
+  and application/storage.py (profiles, last settings). Imported by run.py (main) and tests/test_cli.py. gui/window.py is imported
   only when the window opens, so command-line exports load neither tkinter nor any network
   module.
 
@@ -20,16 +23,28 @@ Settings / parameters
 ---------------------
 --scan-archives opens every archive in the project and writes what is inside, files included, in an
   Archive Contents section at the bottom of PROJECT_CONTEXT.md; --no-scan-archives turns it off
-  (it is off by default). --archive-depth N|unlimited sets how many layers of archives inside
+  (it is off by default). --max-context-chars N splits PROJECT_CONTEXT.md so no file holds more than
+  N characters (PROJECT_CONTEXT_2.md, _3.md, ...; 0, the default, means one file, and any other value
+  must be at least 10000). --archive-depth N|unlimited sets how many layers of archives inside
   archives are opened (1 to 99, default 10) and does nothing unless scanning is on.
   --toc, --export-settings, --type-summary, and --largest-files turn the four overview sections on, and
   their --no- forms turn them off; without either, the profile decides (archive: all four; standard: the
-  type summary only). Settings are applied in order, later winning: the --profile preset (archive by default),
+  type summary only). --export-summary, --completeness-check, --skip-summary, --manifest, and
+  --summary-file (each with a --no- form) are the expert output switches, on in both profiles;
+  --no-completeness-check hides the section only, and the check still stops an export when the
+  settings require it. OPTIONAL_OUTPUT_FLAGS and OPTIONAL_OUTPUT_FIELDS are the one table of these
+  pairs. Settings are applied in order, later winning: the --profile preset (archive by default),
   --use-last-settings, --load-profile NAME, then explicit flags. --extensions replaces the
   extension set; --exclude-dir/--exclude-file add to it. --workers accepts auto (default,
   every detected CPU core) or 1-32. Byte limits must be positive; negative detail and Git
   history limits count as 0. --progress writes phases to stderr so stdout stays parseable.
-  Every successful export is added to history; --remember-settings and --save-profile NAME
+  The result lists every context part file, and omits the manifest and summary lines when
+  those files were turned off. --max-memory-percent N (5 to 60, default 60) is the share of the
+  computer's physical memory the export may plan for (export/memory.py); the result's Memory Peak
+  line gives the highest use seen against that limit. --every-hours H (0.25 to 720) exports now and
+  again every H hours in the foreground until Ctrl+C, each run a new timestamped folder; a run that
+  stops or fails is printed and logged and the next run still happens. --max-runs N ends the loop
+  after N exports. --show-log [N] prints the last N (default 50) activity log lines and exits. Every successful export is added to history; --remember-settings and --save-profile NAME
   store its settings.
 
 Edge cases
@@ -54,8 +69,8 @@ Expected failures (bad settings, missing folder, completeness stop, filesystem e
 Known limitations
 -----------------
 Not every setting has a flag, and no flag turns hashes, contents, and similar sections back
-  on after the standard preset disables them; use a saved profile. (The four overview sections
-  are the exception: each has a --NAME and --no-NAME pair.) main() reads sys.argv; it
+  on after the standard preset disables them; use a saved profile. (The overview sections and the
+  expert output switches are the exception: each has a --NAME and --no-NAME pair.) main() reads sys.argv; it
   takes no argument list.
 
 Examples
@@ -65,6 +80,10 @@ From the directory containing run.py (or with its full path from anywhere):
     python run.py "/path/to/project"
     python run.py "/path/to/project" --profile standard --no-zip
     python run.py "/path/to/project" --workers 4 --progress
+    python run.py "/path/to/project" --max-context-chars 500000 --no-summary-file
+    python run.py "/path/to/project" --max-memory-percent 40
+    python run.py "/path/to/project" --every-hours 6
+    python run.py --show-log 20
     python run.py "/path/to/project" --save-profile "Review"
     python run.py "/path/to/project" --load-profile "Review" --no-redact
     python run.py --list-profiles
@@ -77,18 +96,37 @@ import sys
 
 from application.identity import APP_NAME, APP_VERSION
 from export.events import Progress
-from export.pipeline import create_context
 from export.settings import (
     AUTO_WORKERS,
     DEFAULT_PROFILE,
     MAX_ARCHIVE_DEPTH,
     MAX_WORKERS,
+    MIN_CONTEXT_CHARS,
     VALID_PROFILES,
     normalize_extension,
     parse_archive_depth,
     settings_for_profile,
 )
-from application import storage
+from application import activity, schedule, storage
+from export.memory import MAX_MEMORY_PERCENT, MIN_MEMORY_PERCENT
+import time
+
+
+# (flag, argparse dest, what it turns on or off, ScanSettings field). Each gets --flag and --no-flag.
+OPTIONAL_OUTPUT_FLAGS = (
+    ("toc", "table_of_contents", "the Table of Contents"), ("export-settings", "export_settings", "the Export Settings section"),
+    ("type-summary", "type_summary", "the File Type Summary"), ("largest-files", "largest_files", "the Largest Files list"),
+    ("export-summary", "export_summary", "the Export Summary section"),
+    ("completeness-check", "completeness_check", "the Source Completeness Check section (the check itself always runs)"),
+    ("skip-summary", "skip_summary", "the Skip Reason Summary section"),
+    ("manifest", "manifest", "writing PROJECT_MANIFEST.json"), ("summary-file", "summary_file", "writing PROJECT_SUMMARY.txt"),
+)
+OPTIONAL_OUTPUT_FIELDS = {
+    "table_of_contents": "include_table_of_contents", "export_settings": "include_export_settings",
+    "type_summary": "include_type_summary", "largest_files": "include_largest_files",
+    "export_summary": "include_export_summary", "completeness_check": "include_completeness_check",
+    "skip_summary": "include_skip_summary", "manifest": "write_manifest", "summary_file": "write_summary_file",
+}
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -110,10 +148,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--no-contents", action="store_true")
     parser.add_argument("--no-skipped-details", action="store_true")
     parser.add_argument("--skipped-details-limit", type=int, default=None)
-    for flag, dest, label in (
-        ("toc", "table_of_contents", "the Table of Contents"), ("export-settings", "export_settings", "the Export Settings section"),
-        ("type-summary", "type_summary", "the File Type Summary"), ("largest-files", "largest_files", "the Largest Files list"),
-    ):
+    parser.add_argument(
+        "--max-context-chars", type=int, default=None, metavar="N",
+        help=f"Most characters in one context file; the rest continues in PROJECT_CONTEXT_2.md, ... (0: no limit, the default; otherwise at least {MIN_CONTEXT_CHARS}).",
+    )
+    for flag, dest, label in OPTIONAL_OUTPUT_FLAGS:
         parser.add_argument(
             f"--{flag}", action=argparse.BooleanOptionalAction, default=None, dest=dest,
             help=f"Turn {label} on (--{flag}) or off (--no-{flag}). Without either, the profile decides.",
@@ -136,6 +175,17 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Capture threads: 'auto' (default, every detected CPU core) or 1-{MAX_WORKERS}.",
     )
     parser.add_argument("--progress", action="store_true", help="Print build phases to stderr.")
+    parser.add_argument(
+        "--max-memory-percent", type=int, default=None, metavar="N",
+        help=f"Most of this computer's memory an export may use, in percent ({MIN_MEMORY_PERCENT}-{MAX_MEMORY_PERCENT}, default {MAX_MEMORY_PERCENT}).",
+    )
+    parser.add_argument(
+        "--every-hours", default=None, metavar="H",
+        help=f"Keep running and export again every H hours ({schedule.MIN_HOURS:g}-{schedule.MAX_HOURS:g}, decimals allowed) until Ctrl+C.",
+    )
+    parser.add_argument("--max-runs", type=int, default=None, metavar="N", help="With --every-hours: stop after N exports.")
+    parser.add_argument("--show-log", nargs="?", const=50, type=int, default=None, metavar="N",
+                        help="Print the last N lines of the activity log (default 50).")
     return parser
 
 
@@ -185,10 +235,11 @@ def settings_from_args(args):
         settings.include_skipped_details = False
     if args.skipped_details_limit is not None:
         settings.skipped_details_limit = max(0, args.skipped_details_limit)
-    for dest, field in (
-        ("table_of_contents", "include_table_of_contents"), ("export_settings", "include_export_settings"),
-        ("type_summary", "include_type_summary"), ("largest_files", "include_largest_files"),
-    ):
+    if args.max_memory_percent is not None:
+        settings.max_memory_percent = args.max_memory_percent
+    if args.max_context_chars is not None:
+        settings.max_context_chars = args.max_context_chars
+    for dest, field in OPTIONAL_OUTPUT_FIELDS.items():
         if getattr(args, dest) is not None:
             setattr(settings, field, getattr(args, dest))
     if args.scan_archives:
@@ -295,6 +346,12 @@ def main() -> None:
         if not args.root:
             return
 
+    if args.show_log is not None:
+        lines = activity.read_log(args.show_log)
+        print("\n".join(lines) if lines else f"No activity logged yet ({activity.log_path()}).")
+        if not args.root:
+            return
+
     if not args.root:
         from gui.window import run_gui
         run_gui()
@@ -306,8 +363,13 @@ def main() -> None:
 
     try:
         settings = settings_from_args(args)
-        result = create_context(
-            Path(args.root), settings=settings, progress=print_progress if args.progress else None,
+        every = schedule.parse_hours(args.every_hours) if args.every_hours is not None else None
+        if every is not None:
+            run_repeatedly(args, settings, every, print_progress if args.progress else None)
+            return
+        result = activity.run_export(
+            Path(args.root), settings, source="command-line", progress=print_progress if args.progress else None,
+            remember=args.remember_settings,
         )
     except (ValueError, OSError) as exc:
         print(f"{APP_NAME} v{APP_VERSION}")
@@ -319,10 +381,6 @@ def main() -> None:
         print()
         print("Build interrupted; no export was published.")
         sys.exit(130)
-
-    storage.record_export(result, settings)
-    if args.remember_settings:
-        storage.save_last_settings(settings)
 
     if args.save_profile:
         try:
@@ -337,8 +395,12 @@ def main() -> None:
     print("----------------")
     print(f"Export Folder: {result.export_dir}")
     print(f"Context File : {result.context_path}")
-    print(f"Manifest File: {result.manifest_path}")
-    print(f"Summary File : {result.summary_path}")
+    for extra in result.context_paths[1:]:
+        print(f"Context Part : {extra}")
+    if result.manifest_path:
+        print(f"Manifest File: {result.manifest_path}")
+    if result.summary_path:
+        print(f"Summary File : {result.summary_path}")
     print(f"Settings File: {result.settings_path}")
     if result.snapshot_path:
         print(f"Snapshot Zip : {result.snapshot_path}")
@@ -350,4 +412,32 @@ def main() -> None:
     print(f"Skipped Files : {result.skipped_count}")
     print(f"Included Bytes: {result.total_included_bytes}")
     print(f"Capture Workers: {result.capture_workers}")
+    print(f"Memory Peak   : {describe_memory(result)}")
+
+
+def describe_memory(result) -> str:
+    if result.memory_budget is None:
+        return f"{result.memory_peak / 1e6:.0f} MB (limit of {result.memory_percent}% not applied: physical memory unknown)"
+    return f"{result.memory_peak / 1e6:.0f} MB of a {result.memory_budget / 1e6:.0f} MB limit ({result.memory_percent}%)"
+
+
+def run_repeatedly(args, settings, every_hours: float, progress) -> None:
+    """Export now and then every every_hours until Ctrl+C or --max-runs exports. A failed run is logged and the loop goes on."""
+    runs = 0
+    activity.log("AUTO_SCHEDULE", source="command-line", every_hours=f"{every_hours:g}", project=args.root)
+    print(f"{APP_NAME} v{APP_VERSION}: exporting {args.root} every {every_hours:g} hours. Press Ctrl+C to stop.")
+    try:
+        while True:
+            try:
+                result = activity.run_export(Path(args.root), settings, source="command-line", progress=progress,
+                                             remember=args.remember_settings)
+                print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Export written: {result.export_dir}", flush=True)
+            except (ValueError, OSError) as exc:
+                print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Export stopped: {str(exc).splitlines()[0]}", flush=True)
+            runs += 1
+            if args.max_runs is not None and runs >= args.max_runs:
+                return
+            time.sleep(every_hours * 3600)
+    except KeyboardInterrupt:
+        print("Automatic exports stopped.")
 

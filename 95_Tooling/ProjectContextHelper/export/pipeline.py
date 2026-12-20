@@ -11,11 +11,13 @@ Run one export from start to finish: validate the project folder, settings, and 
 
 Communication / relationships
 -----------------------------
-Imports application/identity.py (output names, staging prefix), export/archives.py (scan_archives), export/events.py, export/git_state.py,
-  export/render.py, export/scan.py, export/snapshot.py, and export/settings.py. Imported by cli.py and
-  gui/build_tab.py (create_context, BuildResult); application/storage.py
-  names BuildResult in type annotations only. Export history is recorded by the callers through
-  application/storage.py's record_export, not here.
+Imports application/identity.py (output names, staging prefix, context part names), export/archives.py
+  (scan_archives), export/context_parts.py (ContextParts), export/events.py, export/git_state.py,
+  export/render.py, export/scan.py, export/snapshot.py, export/settings.py, and export/memory.py
+  (MemoryGuard). Imported by application/activity.py (create_context, BuildResult), which both
+  interfaces call, and by gui/build_tab.py for BuildResult; application/storage.py names BuildResult
+  in type annotations only. Export history and the activity log are written by
+  application/activity.py, not here.
 
 Settings / parameters
 ---------------------
@@ -29,14 +31,30 @@ create_context(root, settings=None, cancel=None, progress=None). Omitted setting
   <root>/<output_dir_name>/project_context_<YYYYMMDD_HHMMSS>, with _2, _3, ... added when
   that name is taken, or straight into the output folder when timestamped_export_folder is
   off (flat output). BuildResult.capture_workers is the thread count actually used, for
-  capture and for compressing the ZIP. PROJECT_CONTEXT.md is streamed straight to its file.
+  capture and for compressing the ZIP. PROJECT_CONTEXT.md is streamed through a ContextParts:
+  with max_context_chars 0 that is one file, as before; with a limit, the context continues in
+  PROJECT_CONTEXT_2.md, PROJECT_CONTEXT_3.md, ..., BuildResult.context_paths lists every part in
+  order (context_path is the first), the manifest gains context_files and the summary a Context
+  Files block, and every part goes into the ZIP. write_manifest and write_summary_file off skip
+  those files (their BuildResult paths are None, and the ZIP leaves them out); the settings file
+  is always written. The Git state is told the output folder, so only what this tool wrote there
+  is left out of the working-tree comparison (before v4.8.0, every folder anywhere that had the
+  output folder's name was). One MemoryGuard (settings.max_memory_percent of physical memory) is
+  created per export and handed to capture, the archive scan, and the ZIP writer, and checked between
+  rendering steps; BuildResult.memory_budget, memory_peak, and memory_percent report it, the manifest
+  gains a memory block, and the summary a Memory line. An export over its limit even after slowing
+  to one thread stops with MemoryLimitExceeded and publishes nothing, like any other stop.
 
 Edge cases
 ----------
 Invalid settings, a missing root, or an unsafe output folder raise before anything is
   written. A completeness stop, cancellation, or any error before publication deletes the
-  staging folder (the output folder itself may remain, empty). Flat output overwrites the
-  generated files; with the ZIP off, an older ZIP there is left alone. The caller's settings
+  staging folder (the output folder itself may remain, empty). Staging is deleted with
+  remove_tree, which holds no open handle per level, so a project nested deeper than the
+  open-file limit no longer leaves its staged copy in the published folder. Flat output
+  overwrites the generated files and deletes continuation parts (PROJECT_CONTEXT_<n>.md) that
+  this export did not write, so a shorter context never leaves a longer one's tail beside it;
+  with the ZIP, manifest, or summary off, an older one of those is left alone. The caller's settings
   object is never modified.
 
 Known limitations
@@ -68,20 +86,22 @@ from typing import Callable
 import datetime
 import json
 import os
-import shutil
 import tempfile
 
 from application.identity import (
-    CONTEXT_FILENAME,
+    EXPORT_FOLDER_PREFIX,
     INTERNAL_NAME_PREFIX,
     MANIFEST_FILENAME,
     OUTPUT_FILENAMES,
     SETTINGS_FILENAME,
     SNAPSHOT_FILENAME,
     SUMMARY_FILENAME,
+    is_context_part_filename,
 )
 from export.archives import scan_archives
+from export.context_parts import ContextParts
 from export.events import Progress, checkpoint
+from export.memory import MemoryGuard
 from export.git_state import build_git_state
 from export.render import build_manifest, build_summary_text, redact_text, write_context_markdown
 from export.scan import collect_included_files
@@ -97,8 +117,8 @@ class BuildResult:
     root: Path
     export_dir: Path
     context_path: Path
-    manifest_path: Path
-    summary_path: Path
+    manifest_path: Path | None
+    summary_path: Path | None
     settings_path: Path
     snapshot_path: Path | None
     included_count: int
@@ -108,6 +128,12 @@ class BuildResult:
     git_branch: str | None = None
     git_commit_short: str | None = None
     git_is_dirty: bool | None = None
+    # Every context file in order: (PROJECT_CONTEXT.md,) without a character limit, or the parts with one.
+    context_paths: tuple[Path, ...] = ()
+    # Memory: the limit in force (None when physical memory is unknown) and the highest use any check saw.
+    memory_budget: int | None = None
+    memory_peak: int = 0
+    memory_percent: int = 60
 
 
 def timestamp_now() -> str:
@@ -144,13 +170,45 @@ def resolve_output_dir(root: Path, name: str) -> Path:
 
 
 def reserve_export_dir(base_export_dir: Path) -> Path:
-    stem = f"project_context_{timestamp_slug()}"
+    stem = f"{EXPORT_FOLDER_PREFIX}{timestamp_slug()}"
     candidate = base_export_dir / stem
     counter = 2
     while candidate.exists():
         candidate = base_export_dir / f"{stem}_{counter}"
         counter += 1
     return candidate
+
+
+def remove_tree(folder: Path) -> None:
+    """
+    Delete a staging folder and everything in it, ignoring what cannot be deleted. shutil.rmtree keeps one
+    open handle per folder level on POSIX, so a project nested deeper than the open-file limit left its
+    staged copy (captured/) inside the published export; this lists each level, closes it, and deletes
+    bottom-up. Links are deleted, never followed.
+    """
+    folders: list[str] = []
+    stack = [str(folder)]
+    while stack:
+        current = stack.pop()
+        try:
+            with os.scandir(current) as iterator:
+                entries = list(iterator)
+        except OSError:
+            continue
+        folders.append(current)
+        for entry in entries:
+            try:
+                if entry.is_dir(follow_symlinks=False):
+                    stack.append(entry.path)
+                else:
+                    os.unlink(entry.path)
+            except OSError:
+                pass
+    for current in reversed(folders):
+        try:
+            os.rmdir(current)
+        except OSError:
+            pass
 
 
 def publish(stage: Path, base_export_dir: Path, timestamped: bool) -> Path:
@@ -162,10 +220,14 @@ def publish(stage: Path, base_export_dir: Path, timestamped: bool) -> Path:
                 return final_dir
             except FileExistsError:
                 continue
-    for name in OUTPUT_FILENAMES:
-        produced = stage / name
-        if produced.exists():
-            os.replace(produced, base_export_dir / name)
+    produced = {entry.name for entry in os.scandir(stage) if entry.is_file(follow_symlinks=False)}
+    # A shorter context leaves no continuation file of a longer earlier export behind to be read as part of it.
+    for entry in os.scandir(base_export_dir):
+        if is_context_part_filename(entry.name) and entry.name not in produced and entry.is_file(follow_symlinks=False):
+            os.unlink(entry.path)
+    for name in sorted(produced):
+        if name in OUTPUT_FILENAMES or is_context_part_filename(name):
+            os.replace(stage / name, base_export_dir / name)
     stage.rmdir()
     return base_export_dir
 
@@ -186,17 +248,18 @@ def create_context(
     git_state = None
     if settings.include_git_state:
         git_state = build_git_state(
-            root, exclude_dirs=settings.exclude_dirs | {base_export_dir.name},
-            exclude_files=settings.exclude_files, commit_limit=settings.git_state_commit_limit,
+            root, exclude_dirs=settings.exclude_dirs, exclude_files=settings.exclude_files,
+            commit_limit=settings.git_state_commit_limit, output_dir=base_export_dir,
         )
 
+    guard = MemoryGuard(settings.max_memory_percent)
     base_export_dir.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=STAGING_PREFIX, dir=base_export_dir))
     published = False
     try:
         spool = stage / "captured"
         scan = collect_included_files(
-            root, settings, output_dir=base_export_dir, spool_dir=spool, cancel=cancel, progress=emit,
+            root, settings, output_dir=base_export_dir, spool_dir=spool, cancel=cancel, progress=emit, guard=guard,
         )
 
         archives = None
@@ -205,48 +268,71 @@ def create_context(
             emit(Progress("archives", message="Opening archives"))
             archives = scan_archives(
                 root, settings, output_dir=base_export_dir, cancel=cancel, progress=emit,
-                spool_dir=archive_spool, redact=redact_text if settings.redact_sensitive_lines else None,
+                spool_dir=archive_spool, redact=redact_text if settings.redact_sensitive_lines else None, guard=guard,
             )
 
+        guard.check("rendering")
         emit(Progress("rendering", message="Writing context, manifest, summary, and settings"))
-        with open(stage / CONTEXT_FILENAME, "w", encoding="utf-8") as handle:
+        writer = ContextParts(stage, settings.max_context_chars)
+        try:
             write_context_markdown(
-                handle, root=root, scan=scan, settings=settings, created=created, git_state=git_state, output_dir=base_export_dir,
+                writer, root=root, scan=scan, settings=settings, created=created, git_state=git_state, output_dir=base_export_dir,
                 archives=archives,
             )
-        manifest = build_manifest(root=root, scan=scan, settings=settings, created=created, git_state=git_state, archives=archives)
-        (stage / MANIFEST_FILENAME).write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-        summary_text = build_summary_text(root=root, scan=scan, settings=settings, created=created, git_state=git_state, archives=archives)
-        (stage / SUMMARY_FILENAME).write_text(summary_text, encoding="utf-8")
+        finally:
+            context_files = writer.close()
+        # The manifest and summary list the parts only when a limit is set, so an export without one is unchanged.
+        listed_parts = context_files if settings.max_context_chars else None
+        guard.check("rendering")
+        generated = [path for path, _characters in context_files]
+        if settings.write_manifest:
+            manifest = build_manifest(
+                root=root, scan=scan, settings=settings, created=created, git_state=git_state, archives=archives, context_files=listed_parts,
+                memory=guard,
+            )
+            (stage / MANIFEST_FILENAME).write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+            generated.append(stage / MANIFEST_FILENAME)
+        if settings.write_summary_file:
+            summary_text = build_summary_text(
+                root=root, scan=scan, settings=settings, created=created, git_state=git_state, archives=archives, context_files=listed_parts,
+                memory=guard,
+            )
+            (stage / SUMMARY_FILENAME).write_text(summary_text, encoding="utf-8")
+            generated.append(stage / SUMMARY_FILENAME)
         (stage / SETTINGS_FILENAME).write_text(json.dumps(settings.to_jsonable(), indent=2), encoding="utf-8")
+        generated.append(stage / SETTINGS_FILENAME)
         checkpoint(cancel)
 
         if settings.include_snapshot_zip:
             emit(Progress("zipping", message=f"Writing {SNAPSHOT_FILENAME}"))
             create_snapshot_zip(
-                zip_path=stage / SNAPSHOT_FILENAME,
-                generated=[stage / CONTEXT_FILENAME, stage / MANIFEST_FILENAME, stage / SUMMARY_FILENAME, stage / SETTINGS_FILENAME],
-                scan=scan, root=root, workers=scan.workers_used,
+                zip_path=stage / SNAPSHOT_FILENAME, generated=generated,
+                scan=scan, root=root, workers=scan.workers_used, guard=guard,
             )
+        guard.check("finishing")
         checkpoint(cancel)
-        shutil.rmtree(spool, ignore_errors=True)
-        shutil.rmtree(archive_spool, ignore_errors=True)
+        remove_tree(spool)
+        remove_tree(archive_spool)
 
         emit(Progress("publishing", message="Publishing completed export"))
         export_dir = publish(stage, base_export_dir, settings.timestamped_export_folder)
         published = True
     finally:
         if not published:
-            shutil.rmtree(stage, ignore_errors=True)
+            remove_tree(stage)
 
     snapshot_path = export_dir / SNAPSHOT_FILENAME if settings.include_snapshot_zip else None
+    context_paths = tuple(export_dir / path.name for path, _characters in context_files)
     return BuildResult(
-        created=created, root=root, export_dir=export_dir, context_path=export_dir / CONTEXT_FILENAME,
-        manifest_path=export_dir / MANIFEST_FILENAME, summary_path=export_dir / SUMMARY_FILENAME,
+        created=created, root=root, export_dir=export_dir, context_path=context_paths[0],
+        manifest_path=export_dir / MANIFEST_FILENAME if settings.write_manifest else None,
+        summary_path=export_dir / SUMMARY_FILENAME if settings.write_summary_file else None,
         settings_path=export_dir / SETTINGS_FILENAME, snapshot_path=snapshot_path,
         included_count=len(scan.included_records), skipped_count=len(scan.skipped_records),
         total_included_bytes=scan.total_included_bytes, capture_workers=scan.workers_used,
         git_branch=(git_state.branch if git_state else None),
         git_commit_short=(git_state.head_commit_short if git_state else None),
         git_is_dirty=(git_state.is_dirty if git_state else None),
+        context_paths=context_paths,
+        memory_budget=guard.budget, memory_peak=guard.peak, memory_percent=guard.percent,
     )
