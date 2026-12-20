@@ -13,19 +13,23 @@ Read a project's Python files the way Python itself does, through the ast module
 
 Communication / relationships
 -----------------------------
-Imports nothing from the application. Imported by project/scan.py (analyze_python,
-  PythonSummary, ModuleInfo), project/metadata.py (PythonSummary, is_test_path, paragraphs),
-  documents/readme.py (is_test_path, statements), documents/folders.py (first_sentence,
-  is_test_path), documents/analysis.py (ENTRY_FILENAMES), and tests/test_python_code.py.
+Imports nothing from the application. Imported by project/scan.py (analyze_python, PythonSummary,
+  ModuleInfo), project/metadata.py (PythonSummary, is_test_path, paragraphs), documents/readme.py
+  (is_test_path, statements), documents/folders.py (first_sentence, is_test_path),
+  documents/collection.py (first_sentence), documents/analysis.py (ENTRY_FILENAMES), and
+  tests/test_python_code.py.
 
 Settings / parameters
 ---------------------
-MAX_SOURCE_BYTES (2,000,000) is the largest file parsed; MAX_MODULES (400) the most modules
-  analyzed; MAX_LISTED (12) the most classes and functions kept per module; MAX_SUMMARY_CHARS
-  (200) the longest one-sentence summary. STDLIB_MODULES is sys.stdlib_module_names plus
-  __future__. ENTRY_FILENAMES ranks conventional entry-point names (run.py, main.py, app.py,
-  cli.py, __main__.py, launcher.py). IDENTITY_NAMES are the top-level string constants kept as
-  identity: __version__, VERSION, APP_VERSION, __author__, AUTHOR, APP_NAME, __title__.
+analyze_python(root, files) returns PythonSummary for the .py files among files;
+  analyze_module(root, path) returns one ModuleInfo. MAX_SOURCE_BYTES (2,000,000) is the largest
+  file parsed; MAX_MODULES (400) the most modules analyzed; MAX_LISTED (12) the most classes and
+  functions kept per module; MAX_SUMMARY_CHARS (200) the longest one-sentence summary.
+  STDLIB_MODULES is sys.stdlib_module_names plus __future__. ENTRY_FILENAMES ranks conventional
+  entry-point names (run.py, main.py, app.py, cli.py, __main__.py, launcher.py). IDENTITY_NAMES are
+  the top-level string constants kept as identity: __version__, VERSION, APP_VERSION, __author__,
+  AUTHOR, APP_NAME, __title__, AFFILIATION, REPOSITORY_NAME, and REPOSITORY_URL.
+  PythonSummary.app_imports is the set of top-level names imported by non-test modules.
 
 A header section is a line of text over a line of at least three dashes, as in the six-section
   headers (Purpose; Communication / relationships; Settings / parameters; Edge cases; Known
@@ -90,7 +94,8 @@ MAX_SUMMARY_CHARS = 200
 MIN_PURPOSE_WORDS = 5
 STDLIB_MODULES = frozenset(sys.stdlib_module_names) | {"__future__"}
 ENTRY_FILENAMES = ("run.py", "main.py", "app.py", "cli.py", "__main__.py", "launcher.py")
-IDENTITY_NAMES = ("__version__", "VERSION", "APP_VERSION", "__author__", "AUTHOR", "APP_NAME", "__title__")
+IDENTITY_NAMES = ("__version__", "VERSION", "APP_VERSION", "__author__", "AUTHOR", "APP_NAME", "__title__",
+                  "AFFILIATION", "REPOSITORY_NAME", "REPOSITORY_URL")
 STANDARD_SECTIONS = ("Purpose", "Communication / relationships", "Settings / parameters", "Edge cases",
                      "Known limitations", "Examples")
 
@@ -140,6 +145,10 @@ class PythonSummary:
 
     def _app_modules(self):
         return (module for module in self.modules if not module.error and not is_test_path(module.path))
+
+    @property
+    def app_imports(self) -> frozenset[str]:
+        return frozenset().union(*(module.imports for module in self._app_modules()))
 
     @property
     def uses_tkinter(self) -> bool:

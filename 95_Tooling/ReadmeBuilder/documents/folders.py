@@ -13,7 +13,8 @@ Communication / relationships
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
   project/python_code.py (is_test_path, first_sentence), project/metadata.py (readme_lead,
   read_text), and documents/markdown.py. Imported by documents/build.py (folder_readmes) and
-  documents/readme.py (file_summary and folder_summary, for the Project Structure table).
+  documents/readme.py (file_summary and folder_summary for Project Structure and Features,
+  module_links for How It Works).
 
 Settings / parameters
 ---------------------
@@ -29,8 +30,9 @@ folder_readmes(scan) returns {folder: text} for every folder that holds at least
     folder that import code in it. Both come from import statements, matched to the project's own
     .py files by dotted name.
   - Tests: test files outside the folder that import code in it.
-folder_summary(scan, folder) is the first sentence of the folder's README.md lead, else the
-  number of files and up to MAX_NAMED (4) of their names.
+folder_summary(scan, folder, counts=True) is the first sentence of the folder's README.md lead,
+  else the number of files and up to MAX_NAMED (4) of their names; with counts=False it is empty
+  when there is no lead. module_links(scan) maps each Python file to the project files it imports.
 
 Edge cases
 ----------
@@ -62,6 +64,7 @@ from pathlib import PurePosixPath
 
 from documents.markdown import code, table, todo
 from project.files import visible
+from project.kinds import file_role
 from project.metadata import read_text, readme_lead
 from project.python_code import first_sentence, is_test_path
 from project.scan import ProjectScan
@@ -76,20 +79,22 @@ def _folder_lead(scan: ProjectScan, folder: PurePosixPath) -> str:
 
 
 def file_summary(scan: ProjectScan, path: PurePosixPath) -> str:
-    """A Python module's summary, or the title of a Markdown file; else empty."""
+    """A Python module's summary, a Markdown title, or the role its name implies (project/kinds.py)."""
     module = scan.module(path.as_posix())
-    if module:
+    if module and module.summary:
         return module.summary
     if path.suffix.lower() == ".md":
         text = read_text(scan.root.joinpath(*path.parts))
         return next((line[2:].strip() for line in text.splitlines() if line.startswith("# ")), "")
-    return ""
+    return file_role(path)
 
 
-def folder_summary(scan: ProjectScan, folder: PurePosixPath) -> str:
+def folder_summary(scan: ProjectScan, folder: PurePosixPath, counts: bool = True) -> str:
     lead = _folder_lead(scan, folder)
     if lead:
         return first_sentence(lead)
+    if not counts:
+        return ""
     inside = [path for path in scan.listing.files if folder in path.parents]
     names = [path.name for path in inside if path.parent == folder][:MAX_NAMED]
     more = len(inside) - len(names)
@@ -116,7 +121,7 @@ def _resolve(name: str, index: dict[str, str]) -> str:
     return ""
 
 
-def _links(scan: ProjectScan) -> dict[str, set[str]]:
+def module_links(scan: ProjectScan) -> dict[str, set[str]]:
     """File path to the set of project files it imports."""
     index = _module_index(scan)
     return {module.path: {target for target in (_resolve(name, index) for name in module.imported_modules)
@@ -127,7 +132,7 @@ def _links(scan: ProjectScan) -> dict[str, set[str]]:
 def folder_readmes(scan: ProjectScan) -> dict[str, str]:
     folders = sorted({str(parent) for path in scan.listing.files for parent in path.parents if str(parent) != "."},
                      key=lambda text: text.lower())
-    links = _links(scan)
+    links = module_links(scan)
     drafts = {}
     for name in folders:
         folder = PurePosixPath(name)

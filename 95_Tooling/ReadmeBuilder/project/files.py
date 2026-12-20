@@ -12,8 +12,9 @@ Communication / relationships
 Imports version.py (OUTPUT_FILENAMES, so the tool's own drafts are never scanned). Imported by
   project/scan.py (list_project, ProjectFiles), documents/build.py (TEMPORARY_PREFIX),
   documents/manifest.py (EXCLUDED_DIRS, EXCLUDED_FILES, EXCLUDED_SUFFIXES, recorded in the
-  manifest), documents/analysis.py, documents/readme.py, and documents/folders.py (visible, for
-  names written into Markdown), and tests/test_files.py.
+  manifest), documents/analysis.py, documents/readme.py, documents/folders.py, and
+  documents/collection.py (visible, for names written into Markdown), gui/window.py (subfolders),
+  and tests/test_files.py.
 
 Settings / parameters
 ---------------------
@@ -24,7 +25,11 @@ EXCLUDED_DIRS: version-control, virtual-environment, cache, editor, build-output
   by convention (.env variants, credential stores, SSH private keys). EXCLUDED_SUFFIXES: key and
   certificate files and compiled Python. TEMPORARY_PREFIX (.readmebuilder-) marks the temporary
   files documents/build.py writes before moving them into place; one left by a crash is never
-  described. is_excluded_file(name) applies the file rules. MAX_TREE_ENTRIES (500) caps the
+  described. is_excluded_file(name) applies the file rules. list_project(root)
+  returns ProjectFiles: files (relative paths in tree order), tree (the drawn lines),
+  tree_truncated, skipped_links, and unreadable_folders. subfolders(folder) lists the folders
+  directly inside one that a scan would enter, leaving out hidden folders (starting with a dot);
+  the window uses it to add every project in a folder at once. MAX_TREE_ENTRIES (500) caps the
   entries drawn below the tree's root line; the file list itself is never capped. Entries are
   sorted folders first, then case-insensitively.
 
@@ -104,6 +109,17 @@ def is_excluded_file(name: str) -> bool:
     lowered = name.lower()
     return (name in EXCLUDED_FILES or lowered.startswith(TEMPORARY_PREFIX)
             or any(lowered.endswith(suffix) for suffix in EXCLUDED_SUFFIXES))
+
+
+def subfolders(folder: Path) -> list[Path]:
+    """The folders directly inside folder that a scan would enter, sorted by name; hidden ones left out."""
+    try:
+        with os.scandir(folder) as iterator:
+            entries = [entry for entry in iterator if not entry.name.startswith(".") and entry.name not in EXCLUDED_DIRS
+                       and not entry.is_symlink() and entry.is_dir(follow_symlinks=False)]
+    except OSError:
+        return []
+    return [Path(entry.path) for entry in sorted(entries, key=lambda entry: (entry.name.lower(), entry.name))]
 
 
 def list_project(root: Path) -> ProjectFiles:

@@ -12,7 +12,8 @@ Communication / relationships
 -----------------------------
 Imports nothing from the application. Imported by documents/readme.py (code, fenced,
   section_blocks, table, todo), documents/folders.py (code, table, todo), documents/analysis.py
-  (code, table), and documents/check.py (TODO_MARKER).
+  and documents/collection.py (code, table), documents/standard.py (table, TODO_MARKER), and
+  documents/check.py (TODO_MARKER).
 
 Settings / parameters
 ---------------------

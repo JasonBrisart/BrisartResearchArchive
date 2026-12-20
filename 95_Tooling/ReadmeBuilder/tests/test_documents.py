@@ -4,21 +4,24 @@ File: tests/test_documents.py
 Purpose
 -------
 Verify the files a run writes (documents/) from the scan (project/scan.py): readable project
-  names; the README draft in the standard layout (all twelve sections in order, To do markers only
-  where the scan cannot know, the run command, the options table, examples as code, limitations
-  as bullets, structure table, tests, version history); the folder drafts (contents, connections,
-  tests, layout recreated under --output-dir, the project untouched); the check of existing
-  READMEs (missing sections, stale paths, other versions, leftover To do markers, code blocks and
-  outside paths ignored); the analysis and manifest; repeat runs; failure handling; and
-  ReadmeBuilder describing itself, including that its own README.md files mention no missing
-  path and no version other than its current one.
+  names; the project README in the Brisart README Standard (every section in order, the byline
+  and contents line, the at-a-glance table, the quick start, features, how it works, testing,
+  recent releases, author and repository, and To do markers only where the files cannot answer);
+  a fully documented project getting a draft with no To do; collections of several projects
+  (written where the folders meet, every project's sections in order one level down, title,
+  output folder, repeated folder names, and folders with no shared parent); the folder drafts;
+  the check of existing READMEs; the analysis and manifest; repeat runs; failure handling; that
+  docs/README_STANDARD.md is exactly what the program prints; and ReadmeBuilder describing
+  itself, including that its root README.md is the project README, needs no To do, and that none
+  of its README.md files mentions a missing path or a version other than the current one.
 
 Communication / relationships
 -----------------------------
 Imports tests/support.py (APP_ROOT, ProjectCase), project/scan.py (readable_name,
-  scan_project), documents/build.py, documents/readme.py (README_SECTIONS), and version.py
-  (APP_VERSION, REPOSITORY_NAME, REPOSITORY_URL). Run by unittest discovery, or by pytest when it
-  is installed.
+  scan_project), documents/build.py (create_drafts, create_readme_draft), documents/readme.py
+  (brief), documents/standard.py (PROJECT_SECTIONS, README_SECTIONS, render_standard), and
+  version.py (APP_VERSION, REPOSITORY_NAME, REPOSITORY_URL). Run by unittest discovery, or by
+  pytest when it is installed.
 
 Settings / parameters
 ---------------------
@@ -27,7 +30,9 @@ Every test works in its own temporary project (support.ProjectCase), except the 
 
 Edge cases
 ----------
-The failed-write test makes os.replace fail and checks that the temporary file is removed.
+The failed-write test makes os.replace fail and checks that the temporary file is removed. The
+  no-shared-parent test makes os.path.commonpath fail, as it does for folders on different
+  Windows drives.
 
 Known limitations
 -----------------
@@ -48,8 +53,9 @@ import unittest
 from support import APP_ROOT, ProjectCase
 
 from documents import build
-from documents.build import create_readme_draft
-from documents.readme import README_SECTIONS
+from documents.build import create_drafts, create_readme_draft
+from documents.readme import brief
+from documents.standard import PROJECT_SECTIONS, README_SECTIONS, render_standard
 from project.scan import readable_name, scan_project
 from version import APP_VERSION, REPOSITORY_NAME, REPOSITORY_URL
 
@@ -96,7 +102,8 @@ class DocumentTests(ProjectCase):
     def test_readme_draft_content(self):
         self.sample()
         text = self.draft()
-        self.assertIn("# Sample Project\n\n## Overview\n\nTurn a folder of notes into one printable booklet, in order.\n", text)
+        self.assertIn("# Sample Project\n\n**Contents:** [Overview](#overview)", text)
+        self.assertIn("## Overview\n\nTurn a folder of notes into one printable booklet, in order.\n\n| At a glance |", text)
         self.assertIn("```bash\npython run.py\n```", text)
         self.assertNotIn("analysis.py\n```", text)
         self.assertIn("- Third-party packages imported: `requests`", text)
@@ -129,8 +136,9 @@ class DocumentTests(ProjectCase):
         self.assertIn("Configuration files: `settings.ini`", text)
         self.assertIn("```bash\npython -m pytest\n```\n\nRuns 2 tests in 1 test file.", text)
         self.assertIn("- Only plain text.\n- No network access at all.", text)
-        self.assertIn("Current version: `1.4.0`. Changes are recorded in `CHANGELOG.md`; the latest entry is `[1.4.0] - Folders`.", text)
-        self.assertIn("## Author\n\nAda\n", text)
+        self.assertIn("Current version: `1.4.0`. Changes are recorded in `CHANGELOG.md`, newest first.\n\n"
+                      "Recent releases:\n\n- [1.4.0] - Folders\n", text)
+        self.assertIn("## Author\n\nAda.\n", text)
 
     def test_existing_readme_supplies_the_overview_and_is_checked(self):
         self.sample()
@@ -253,15 +261,169 @@ class DocumentTests(ProjectCase):
                          ("run.py", "ReadmeBuilder", APP_VERSION))
         self.assertTrue(manifest["traits"]["has_window"] and manifest["traits"]["has_command_line"])
         self.assertEqual(manifest["python_analysis"]["possible_external_imports"], [])
-        self.assertEqual(manifest["readme_draft"]["todo"], ["Features", "License"])
+        self.assertEqual(manifest["readme_draft"]["todo"], [], "ReadmeBuilder's own draft needs no To do")
         text = paths[0].read_text(encoding="utf-8")
         self.assertIn("```bash\npython run.py\n```", text)
         self.assertIn("| `--folders` |", text)
         self.assertIn("- Python 3.10 or newer", text)
         checked = {check["path"]: check for check in manifest["readme_check"]}
-        self.assertIn("README.md", checked)
+        self.assertEqual(checked["README.md"]["missing_sections"], [], "the root README is the project README")
+        self.assertTrue((APP_ROOT / "README.md").read_text(encoding="utf-8").startswith("# ReadmeBuilder\n"))
         for path, check in checked.items():
             self.assertEqual((check["missing_references"], check["other_versions"], check["todo_markers"]), ([], [], 0), path)
+
+
+class CustomizationTests(ProjectCase):
+    def test_options_validate_and_order(self):
+        from documents.preferences import ReadmeOptions, TITLES
+        self.assertEqual(ReadmeOptions().selected, TITLES)
+        self.assertEqual(ReadmeOptions(("Testing", "Overview"), 0).selected, ("Overview", "Testing"))
+        for value in (-1, 201, 2.5, "100"):
+            with self.assertRaises(ValueError): ReadmeOptions(detail=value)
+        with self.assertRaises(ValueError): ReadmeOptions(("Invented",))
+
+    def test_detail_reveals_progressively_more_real_evidence(self):
+        from documents.preferences import ReadmeOptions
+        from documents.readme import build_readme
+        from project.scan import scan_project
+        self.write({"run.py": '"""Start the tool."""\ndef alpha(): pass\ndef beta(): pass\n'
+                              'class Gamma: pass\nif __name__ == "__main__": pass\n'})
+        scan = scan_project(self.root)
+        low = build_readme(scan, ReadmeOptions(detail=0)).text
+        one = build_readme(scan, ReadmeOptions(detail=1)).text
+        two = build_readme(scan, ReadmeOptions(detail=2)).text
+        self.assertNotIn("### Where to look in the code", low)
+        self.assertIn("### Where to look in the code", one)
+        self.assertNotEqual(one, two)
+        self.assertIn("`run.py`", two)
+
+    def test_selected_sections_and_manifest_are_consistent(self):
+        from documents.preferences import ReadmeOptions
+        self.write({"run.py": '"""A command-line program."""\nif __name__ == "__main__": pass\n'})
+        opts = ReadmeOptions(("Overview", "Usage", "How It Works"), 7)
+        paths = create_readme_draft(self.root, options=opts)
+        text = paths[0].read_text(encoding="utf-8")
+        self.assertIn("## Overview", text)
+        self.assertIn("## How It Works", text)
+        self.assertNotIn("## Testing", text)
+        manifest = json.loads(paths[2].read_text(encoding="utf-8"))
+        self.assertEqual(manifest["readme_draft"]["selected"], list(opts.selected))
+        self.assertEqual(manifest["readme_draft"]["detail"], 7)
+
+    def test_collection_respects_section_choices(self):
+        from documents.preferences import ReadmeOptions
+        self.write({"a/run.py": '"""One program."""\n', "b/run.py": '"""Another program."""\n'})
+        paths = create_drafts([self.root / "a", self.root / "b"], options=ReadmeOptions(("Overview", "Usage"), 0))
+        text = paths[0].read_text(encoding="utf-8")
+        self.assertEqual(text.count("### Usage"), 2)
+        self.assertNotIn("### Testing", text)
+
+
+class StandardTests(ProjectCase):
+    def test_the_standard_document_is_the_programs_own(self):
+        self.assertEqual((APP_ROOT / "docs" / "README_STANDARD.md").read_text(encoding="utf-8"), render_standard(),
+                         "docs/README_STANDARD.md is written by python run.py --standard")
+        alternatives = [name for section in PROJECT_SECTIONS for name in section.alternatives]
+        self.assertEqual(len(alternatives), len(set(alternatives)), "a heading counts for one section only")
+        self.assertEqual([title for title, _others in README_SECTIONS], [section.title for section in PROJECT_SECTIONS])
+
+    def test_a_documented_project_gets_a_finished_readme(self):
+        self.write({
+            "version.py": "APP_NAME = 'Notebook'\nAPP_VERSION = '3.2.0'\nAUTHOR = 'Ada'\nAFFILIATION = 'Brisart Research Archive'\n"
+                          "REPOSITORY_URL = 'https://example.org/notebook'\n",
+            "run.py": '"""\nPurpose\n-------\nKeep a lab notebook as plain text files, one per day.\n\nKnown limitations\n'
+                      '-----------------\nOne notebook per folder.\nNo images.\n\nExamples\n--------\nFrom here:\n\n'
+                      '    python run.py\n    python run.py notes --today\n"""\nimport argparse\nfrom lib import store\n'
+                      "p = argparse.ArgumentParser()\np.add_argument('folder', help='Notebook folder.')\n"
+                      "p.add_argument('--today', action='store_true', help='Open today.')\nif __name__ == '__main__':\n    pass\n",
+            "lib/store.py": '"""\nPurpose\n-------\nRead and write the daily files: one file per date, never overwritten.\n"""\nimport json\n',
+            "lib/README.md": "# lib/\n\nStorage for the notebook. Everything on disk goes through here.\n",
+            "tests/test_store.py": "import unittest\nfrom lib import store\nclass S(unittest.TestCase):\n    def test_a(self): pass\n",
+            "tests/support.py": "", "docs/CHANGELOG.md": "# Changes\n\n## [3.2.0] - Daily files\n\n## [3.1.0] - Search\n",
+            "LICENSE": "MIT",
+        })
+        paths = create_readme_draft(self.root)
+        text = paths[0].read_text(encoding="utf-8")
+        self.assertIn("# Notebook\n\nVersion 3.2.0 · Ada · Brisart Research Archive\n\n**Contents:** [Overview](#overview) · "
+                      "[Quick Start](#quick-start)", text)
+        self.assertIn("| Version | 3.2.0 |\n| Python | 3 |\n| Dependencies | standard library only |\n| Project type | Command-line tool |\n| Interface | command line |\n"
+                      "| Network | none: no network module is imported |\n| Tests | 1 test in 1 file |\n| License | LICENSE |", text)
+        self.assertIn("1. Install Python 3.\n2. Get the code from https://example.org/notebook and open the `sample_project` "
+                      "folder.\n3. Nothing else to install: the code uses only the standard library.\n"
+                      "4. Run `python run.py notes --today`.\n5. Check that everything works: "
+                      "`python -m unittest discover -s tests`.", text)
+        self.assertIn("- **lib/**: Storage for the notebook.", text)
+        self.assertIn("The program starts in `run.py`, which imports `lib/store.py`.", text)
+        self.assertIn("| `lib/store.py` | Read and write the daily files: one file per date, never overwritten. |", text)
+        long = "Write the analysis file: " + "where every fact came from, " * 6 + "and more."
+        self.assertEqual(brief(long), "Write the analysis file.", "a long summary is cut at its colon")
+        self.assertTrue(brief("word, " * 40).endswith("…") and len(brief("word, " * 40)) <= 121)
+        self.assertIn("Standard-library modules used: `argparse`, `json`.", text)
+        self.assertIn("| `tests/test_store.py` | 1 |", text)
+        self.assertIn("- One notebook per folder.\n- No images.", text)
+        self.assertIn("Recent releases:\n\n- [3.2.0] - Daily files\n- [3.1.0] - Search", text)
+        self.assertIn("## Author\n\nAda, Brisart Research Archive.\n\nRepository: https://example.org/notebook", text)
+        manifest = json.loads(paths[2].read_text(encoding="utf-8"))
+        self.assertEqual(manifest["kind"], "project")
+        self.assertEqual(manifest["readme_draft"]["todo"], [])
+        self.assertEqual(manifest["readme_draft"]["derived"], ["Quick Start", "Features", "How It Works"])
+        self.assertEqual(manifest["metadata"]["test_files"], 1, "tests/support.py holds no test")
+        self.assertIn("read them before publishing: Quick Start, Features, How It Works.", paths[1].read_text(encoding="utf-8"))
+
+    def test_no_license_is_stated_not_left_to_do(self):
+        self.write({"run.py": APP})
+        text = self.draft() if hasattr(self, "draft") else create_readme_draft(self.root)[0].read_text(encoding="utf-8")
+        self.assertIn("## License\n\nNo license file is included with this project.\n", text)
+
+
+class CollectionTests(ProjectCase):
+    def projects(self):
+        self.write({"one/run.py": APP, "one/version.py": "APP_VERSION = '1.0.0'\nAFFILIATION = 'Lab'\n",
+                    "two/lib.py": '"""\nPurpose\n-------\nShared helpers for the other tools in this lab.\n"""\n',
+                    "two/version.py": "APP_NAME = 'Helpers'\nAFFILIATION = 'Lab'\n"})
+        return [self.root / "one", self.root / "two"]
+
+    def test_several_folders_make_one_collection_readme(self):
+        paths = create_drafts(self.projects() + [self.root / "one"])
+        self.assertEqual([path.parent for path in paths], [self.root] * 3, "written into the folder they share")
+        text = paths[0].read_text(encoding="utf-8")
+        self.assertIn("# Sample Project\n\n2 projects · Lab\n\n**Contents:** [Overview](#overview) · [One](#one) · "
+                      "[Helpers](#helpers)\n", text)
+        self.assertIn("| [One](#one) | `1.0.0` | Turn a folder of notes into one printable booklet, in order. | `python run.py` |", text)
+        self.assertIn("| [Helpers](#helpers) |  | Shared helpers for the other tools in this lab. | none |", text)
+        self.assertIn("## One\n\nVersion 1.0.0 · Lab\n\n### Overview\n", text)
+        self.assertIn("```text\ntwo/\n", text, "the folder tree keeps its fence and is not demoted")
+        self.assertNotIn("**Contents:** [Overview](#overview) · [Quick Start]", text, "project contents lines are dropped")
+        self.assertEqual(text.count("<!-- Draft written by"), 1)
+        for project in ("## One", "## Helpers"):
+            block = text.split(project + "\n", 1)[1]
+            headings = [line[4:] for line in block.splitlines() if line.startswith("### ")][:len(PROJECT_SECTIONS)]
+            self.assertEqual(headings, [section.title for section in PROJECT_SECTIONS], project)
+        manifest = json.loads(paths[2].read_text(encoding="utf-8"))
+        self.assertEqual((manifest["kind"], manifest["title"], len(manifest["projects"])), ("collection", "Sample Project", 2))
+        self.assertEqual(manifest["projects"][1]["metadata"]["name"], "Helpers")
+        self.assertIn("## Helpers\n\nProject folder:", paths[1].read_text(encoding="utf-8"))
+
+    def test_title_output_folder_and_folder_drafts(self):
+        roots = self.projects()
+        self.write({"other/one/pkg/x.py": ""})
+        roots.append(self.root / "other" / "one")
+        out = self.base / "out"
+        out.mkdir()
+        paths = create_drafts(roots, out, folders=True, title="Lab Tools")
+        self.assertTrue(paths[0].read_text(encoding="utf-8").startswith("<!--"))
+        self.assertIn("\n# Lab Tools\n\n3 projects\n", paths[0].read_text(encoding="utf-8"))
+        self.assertTrue((out / "one-2" / "pkg" / "README_DRAFT.md").is_file(), "a repeated folder name gets a number")
+        self.assertFalse((self.root / "README_DRAFT.md").exists(), "an output folder keeps the projects untouched")
+
+    def test_folders_with_no_shared_parent_need_an_output_folder(self):
+        roots = self.projects()
+        with mock.patch.object(build.os.path, "commonpath", side_effect=ValueError("different drives")):
+            with self.assertRaises(ValueError):
+                create_drafts(roots)
+            out = self.base / "out"
+            out.mkdir()
+            self.assertEqual(create_drafts(roots, out)[0].parent, out)
 
 
 class ScanTests(ProjectCase):

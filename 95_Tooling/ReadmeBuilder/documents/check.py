@@ -11,10 +11,11 @@ Check every README.md already in the project against the project as it is now, s
 Communication / relationships
 -----------------------------
 Imports project/scan.py (ProjectScan), project/metadata.py (read_text, readme_lead),
-  documents/readme.py (README_SECTIONS), and documents/markdown.py (TODO_MARKER). Imported by
-  documents/build.py (check_readmes); the results appear in README_ANALYSIS.md
-  (documents/analysis.py) and the manifest (documents/manifest.py). tests/test_documents.py
-  exercises it through create_readme_draft, including against ReadmeBuilder's own README.md files.
+  documents/standard.py (README_SECTIONS), and documents/markdown.py (TODO_MARKER). Imported by
+  documents/build.py (check_readmes) and documents/collection.py (ReadmeCheck); the results appear
+  in README_ANALYSIS.md (documents/analysis.py) and the manifest (documents/manifest.py).
+  tests/test_documents.py exercises it through create_readme_draft, including against
+  ReadmeBuilder's own README.md files.
 
 Settings / parameters
 ---------------------
@@ -28,6 +29,9 @@ A reference is a code span or a relative link target that looks like a path: it 
   then to the project root, and reported when neither exists. Version mentions are v1.2.3 and
   "version 1.2.3"; one that differs from the current version is reported. MAX_REPORTED (25) caps
   the references listed per README.
+check_readmes(scan) returns one ReadmeCheck per README.md, in tree order: path,
+  missing_sections, missing_references, other_versions, todo_markers, and
+  written_by_readmebuilder; ReadmeCheck.clean is true when the first four are all empty.
 
 Edge cases
 ----------
@@ -61,7 +65,7 @@ from pathlib import Path, PurePosixPath
 import re
 
 from documents.markdown import TODO_MARKER
-from documents.readme import README_SECTIONS
+from documents.standard import README_SECTIONS
 from project.metadata import read_text, readme_lead
 from project.scan import ProjectScan
 

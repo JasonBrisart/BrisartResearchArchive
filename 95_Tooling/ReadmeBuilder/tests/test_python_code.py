@@ -3,17 +3,17 @@ File: tests/test_python_code.py
 
 Purpose
 -------
-Verify the Python analysis (project/python_code.py): signals come from the syntax tree, so the
+Verify the Python analysis (project/python_code.py). Signals come from the syntax tree: the
   words "sys.argv", "tkinter", and "__main__" in strings do not count, so a module that only
-  mentions them is never reported as the entry point; a main block is found with either operand
-  order; only top-level classes and functions, async included, are listed; relative imports are
-  internal; imports are sorted into standard library, internal, and possibly third-party; entry
-  points leave out tests and rank by main block, name, and depth; purposes come from six-section
-  headers, with a short Purpose falling back to a real paragraph; and unparsable, oversized,
-  undecodable, and too-deeply-nested files are reported, not fatal. Also: header
-  sections keep their line breaks and indentation, Known limitations splits into statements at
-  the margin, and argparse options (with help), environment variables, the required Python
-  version, identity constants, test counts, and dotted import names are read.
+  mentions them is never reported as the entry point, and a main block is found with either
+  operand order. Only top-level classes and functions, async included, are listed. Imports are
+  sorted into standard library, internal (relative imports included), and possibly third-party.
+  Entry points leave out tests and rank by main block, name, and depth. Purposes come from
+  six-section headers, with a short Purpose falling back to a real paragraph; header sections
+  keep their line breaks and indentation, and Known limitations splits into statements at the
+  margin. Argparse options with their help, environment variables, the required Python version,
+  identity constants, test counts, and dotted import names are read. Unparsable, oversized,
+  undecodable, and too-deeply-nested files are reported, not fatal.
 
 Communication / relationships
 -----------------------------

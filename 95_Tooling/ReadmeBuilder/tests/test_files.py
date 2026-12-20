@@ -7,7 +7,8 @@ Verify which files a scan describes and how the tree is drawn (project/files.py)
   folders are never entered, secret, output, and temporary files are never listed, symbolic links
   are neither listed nor followed, entries are ordered folders first, the tree stops at its limit
   while every file is still listed, names with control characters are escaped, an unreadable
-  folder is marked, and folders deeper than Python's recursion limit are walked.
+  folder is marked, folders deeper than Python's recursion limit are walked, and subfolders
+  lists the project folders inside a folder without hidden or excluded ones.
 
 Communication / relationships
 -----------------------------
@@ -44,7 +45,7 @@ import unittest
 from support import ProjectCase
 
 from project import files as files_module
-from project.files import list_project, visible
+from project.files import list_project, subfolders, visible
 
 
 class ListingTests(ProjectCase):
@@ -58,6 +59,11 @@ class ListingTests(ProjectCase):
         listing = list_project(self.root)
         self.assertEqual(listing.files, (PurePosixPath("src/core.py"), PurePosixPath("app.py")))
         self.assertNotIn(".git", "\n".join(listing.tree))
+
+    def test_subfolders_are_the_projects_a_scan_would_enter(self):
+        self.write({"tool_b/run.py": "", "Tool_a/run.py": "", ".hidden/x.py": "", "__pycache__/x.pyc": "", "notes.txt": ""})
+        self.assertEqual([path.name for path in subfolders(self.root)], ["Tool_a", "tool_b"])
+        self.assertEqual(subfolders(self.root / "missing"), [])
 
     def test_tree_lists_folders_first_and_draws_branches(self):
         self.write({"b.py": "", "A.md": "", "zeta/x.py": "", "Alpha/y.py": ""})

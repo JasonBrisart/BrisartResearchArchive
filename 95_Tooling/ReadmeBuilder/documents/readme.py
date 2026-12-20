@@ -3,63 +3,66 @@ File: documents/readme.py
 
 Purpose
 -------
-Write README_DRAFT.md for the whole project in the standard README layout: the same twelve
-  sections, in the same order, for every project, filled from the project's own files and marked
-  "To do" wherever the scan cannot know the answer. The author edits the draft and saves it as
-  README.md.
+Write README_DRAFT.md for one project in the Brisart README Standard (documents/standard.py): the
+  same fourteen sections, in the same order, for every project, filled from the project's own
+  files so the draft reads as a finished README. Only what the files cannot answer is marked
+  "To do"; a fact that is genuinely absent is stated instead. The author reviews the draft and
+  saves it as README.md.
 
 Communication / relationships
 -----------------------------
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
   project/python_code.py (statements, is_test_path), documents/folders.py (file_summary,
-  folder_summary), and documents/markdown.py. Imported by documents/build.py (build_readme),
-  documents/check.py (README_SECTIONS, to judge an existing README against the same layout),
-  documents/manifest.py (README_SECTIONS, DraftReadme), documents/analysis.py (DraftReadme), and
+  folder_summary, module_links), documents/standard.py (PROJECT_SECTIONS, slug), documents/preferences.py (ReadmeOptions),
+  documents/guide.py (reading_guide, BAND), documents/purpose.py (detect_purposes), and
+  documents/markdown.py. Imported by documents/build.py (build_readme), documents/collection.py
+  (build_readme, DraftReadme), documents/manifest.py and documents/analysis.py (DraftReadme), and
   tests/test_documents.py.
 
 Settings / parameters
 ---------------------
-README_SECTIONS is the standard layout, in order, each with the other headings accepted for it
-  when an existing README is checked:
-  Overview, Features, Requirements, Installation, Usage, Configuration, Project Structure, Testing,
-  Known Limitations, Version History, Author, License.
-Where each section's content comes from:
-  - Title and the line under it: the project's name, version, and author (project/metadata.py).
+build_readme(scan) returns DraftReadme: text, todo (the sections left with a To do marker, which
+  README_ANALYSIS.md and the manifest repeat), and derived (sections filled from the scan rather
+  than from the author's own words, which the analysis asks the author to review). The page opens
+  with an HTML comment naming the tool, the title, a byline (version, author, affiliation), and a
+  contents line linking every section. Where each section's content comes from:
   - Overview: the description (project/scan.py: existing README.md, package description, entry
-    point Purpose); a placeholder when there is none.
-  - Features: what the scan can see (window, command line, standard library only, other file
-    types, tests), always with a To do, because what a program does for its user is not in the
-    syntax tree.
-  - Requirements: the Python version from a sys.version_info check or requires-python, and the
-    dependencies from requirements.txt, pyproject.toml, or the third-party imports found.
-  - Installation: the install command for requirements.txt, pyproject.toml, or package.json;
-    that nothing beyond Python is needed when the code imports only the standard library; else a
-    To do, since an import name does not say which package provides it.
-  - Usage: the run command for the main entry point (quoted when its path has a space), whether
-    it opens a window, the command-line options declared with argparse (with their help text),
-    one Examples section (the entry point's, else that of the first non-test module that declares
-    options), and npm scripts.
-  - Configuration: environment variables the code reads and configuration files in the root.
-  - Project Structure: a table of the root files and top-level folders with what each is, then
-    the folder tree.
-  - Testing: the command and the number of test files and tests.
+    point Purpose), then an at-a-glance table of version, Python, dependencies, interface, tests,
+    and license.
+  - Quick Start: numbered steps: Python, getting the code (REPOSITORY_URL or the folder),
+    dependencies, the first command (the window, or the first python command in the entry point's
+    Examples), and the test command.
+  - Features: what the scan can see (window, command line, standard library only, no network
+    modules imported, tests) and one line per top-level folder from its README lead or its first
+    module's summary. A To do is added only when fewer than MIN_FEATURES lines were found.
+  - Requirements, Installation, Usage, Configuration, Project Structure: as before, from the
+    Python version check or requires-python, the install file, the entry point, argparse options,
+    the Examples section, environment variables, configuration files, and the folder tree.
+  - How It Works: the entry point and the project modules it imports, a table of every non-test
+    module with its summary (up to MAX_MODULES_LISTED), and the standard-library and third-party
+    modules used.
+  - Testing: the command, the counts, and the test files.
   - Known Limitations: the entry point's Known limitations section, one bullet per statement.
-  - Version History: the version, the changelog's path, and its latest entry.
-  - Author and License: the author found, and the license file.
-DraftReadme.todo lists the sections left with a To do marker; README_ANALYSIS.md and the
-  manifest repeat it.
+  - Version History: the version, the changelog's path, and its recent entries.
+  - Author: author, affiliation, and repository. License: the license file, or a statement that
+    there is none.
+  command(path) is the run command, quoted when the path has a space; plural(count, word) writes
+  "1 test" and "2 tests". brief(text) shortens a
+  summary for a table cell: to its first clause before a colon, else to under BRIEF_CHARS (120)
+  characters at a comma, marked with an ellipsis.
 
 Edge cases
 ----------
-A section with nothing found is still written, with a To do saying what belongs there, so every
-  draft has the same shape. Facts that are genuinely absent (no tests, no configuration, no
-  changelog) are stated, not marked To do. The first line is an HTML comment naming the tool,
-  version, and time; Markdown viewers do not show it.
+A section with nothing found is still written, so every draft has the same shape. NETWORK_MODULES
+  decides the offline line: it is written only when no non-test module imports any of them, and
+  urllib counts even for urllib.parse, so the claim errs toward silence. The byline gives the
+  version number found, even when the project's own README links to version.py instead.
 
 Known limitations
 -----------------
 The draft describes what the files say. It cannot judge whether a docstring is still true, and a
-  project whose modules have no documentation gets mostly To do markers.
+  project whose modules have no documentation gets a thinner Features and How It Works section
+  and more To do markers.
 
 Examples
 --------
@@ -76,39 +79,154 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
-from documents.folders import file_summary, folder_summary
+from documents.preferences import ReadmeOptions
+from documents.guide import BAND, reading_guide
+from documents.purpose import detect_purposes
+from documents.folders import file_summary, folder_summary, module_links
 from documents.markdown import code, fenced, section_blocks, table, todo
+from documents.standard import PROJECT_SECTIONS, slug
 from project.files import visible
 from project.python_code import is_test_path, statements
 from project.scan import ProjectScan
 from version import APP_NAME, APP_VERSION
 
-README_SECTIONS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("Overview", ("about", "introduction", "description", "what it does", "summary")),
-    ("Features", ("highlights", "capabilities")),
-    ("Requirements", ("prerequisites", "dependencies", "system requirements")),
-    ("Installation", ("install", "setup", "getting started", "quick start", "quickstart")),
-    ("Usage", ("how to use", "running", "examples", "commands")),
-    ("Configuration", ("settings", "options", "environment variables", "environment")),
-    ("Project Structure", ("structure", "layout", "contents", "files", "folder structure", "architecture")),
-    ("Testing", ("tests", "running tests", "running the tests")),
-    ("Known Limitations", ("limitations", "known issues", "caveats")),
-    ("Version History", ("changelog", "changes", "release notes", "history", "versions")),
-    ("Author", ("authors", "credits", "maintainer", "maintainers", "contact")),
-    ("License", ("licence", "licensing", "copyright")),
-)
 CONFIG_SUFFIXES = (".ini", ".cfg", ".toml", ".yaml", ".yml", ".json", ".env.example")
 NOT_CONFIG = {"pyproject.toml", "package.json", "package-lock.json"}
+NETWORK_MODULES = frozenset({"socket", "ssl", "http", "urllib", "urllib3", "ftplib", "smtplib", "poplib", "imaplib",
+                             "xmlrpc", "requests", "httpx", "aiohttp", "websocket", "websockets"})
+SKIPPED_FOLDERS = {"tests", "test", "docs", "doc"}
+MIN_FEATURES = 3
+MAX_MODULES_LISTED = 40
+BRIEF_CHARS = 120
 
 
 @dataclass(frozen=True)
 class DraftReadme:
     text: str
     todo: tuple[str, ...]
+    derived: tuple[str, ...] = ()
+
+
+def brief(text: str) -> str:
+    """A summary short enough for a table cell: cut at its first colon, else at a comma, under BRIEF_CHARS."""
+    if len(text) <= BRIEF_CHARS:
+        return text
+    head = text.split(": ", 1)[0]
+    if len(head) <= BRIEF_CHARS and len(head.split()) >= 3:
+        return head.rstrip(".") + "."
+    cut = text[:BRIEF_CHARS].rsplit(", ", 1)[0]
+    return cut.rstrip(".") + "…"
+
+
+def plural(count: int, word: str) -> str:
+    return f"{count} {word}{'' if count == 1 else 's'}"
+
+
+def _test_count(scan: ProjectScan) -> str:
+    meta = scan.metadata
+    return f"{plural(meta.test_functions, 'test')} in {plural(meta.test_files, 'file')}"
 
 
 def command(path: str) -> str:
     return f'python "{path}"' if " " in path else f"python {path}"
+
+
+def _python_line(scan: ProjectScan) -> str:
+    requires = scan.metadata.python_requires
+    if requires:
+        return f"{requires} or newer" if requires[0].isdigit() else requires
+    return "3" if ".py" in scan.extension_counts else ""
+
+
+def _dependencies(scan: ProjectScan) -> str:
+    if "requirements.txt" in scan.root_files:
+        return "listed in requirements.txt"
+    if "pyproject.toml" in scan.root_files:
+        return "declared in pyproject.toml"
+    if scan.python.external_imports:
+        return "third-party: " + ", ".join(scan.python.external_imports)
+    return "standard library only" if ".py" in scan.extension_counts else ""
+
+
+def _interface(scan: ProjectScan) -> str:
+    if scan.has_window and scan.has_command_line:
+        return "desktop window and command line"
+    if scan.has_window:
+        return "desktop window"
+    if scan.has_command_line:
+        return "command line"
+    return "Python library" if ".py" in scan.extension_counts and not scan.entry_point else ""
+
+
+def _offline(scan: ProjectScan) -> bool:
+    return ".py" in scan.extension_counts and not (scan.python.app_imports & NETWORK_MODULES)
+
+
+def _glance(scan: ProjectScan) -> str:
+    meta = scan.metadata
+    rows = [(label, value) for label, value in (
+        ("Version", meta.version),
+        ("Python", _python_line(scan)),
+        ("Dependencies", _dependencies(scan)),
+        ("Project type", ", ".join(p.label for p in detect_purposes(scan))),
+        ("Interface", _interface(scan)),
+        ("Network", "none: no network module is imported" if _offline(scan) else ""),
+        ("Tests", _test_count(scan) if meta.test_files else "none found"),
+        ("License", scan.license_file or "no license file"),
+    ) if value]
+    return table(("At a glance", ""), rows)
+
+
+def _first_example(scan: ProjectScan) -> str:
+    entry = scan.module(scan.entry_point) if scan.entry_point else None
+    for line in (entry.sections.get("Examples", "") if entry else "").splitlines():
+        stripped = line.strip()
+        if line.startswith("    ") and stripped.startswith(("python ", "py ")) and stripped != command(entry.path):
+            return stripped
+    return ""
+
+
+def _quick_start(scan: ProjectScan) -> list[str]:
+    meta = scan.metadata
+    steps = []
+    if ".py" in scan.extension_counts:
+        steps.append(f"Install Python {_python_line(scan)}.")
+    folder = visible(scan.root.name)
+    steps.append(f"Get the code from {meta.repository_url} and open the {code(folder)} folder."
+                 if meta.repository_url else f"Copy the {code(folder)} folder anywhere and open a terminal in it.")
+    install = {"requirements.txt": "pip install -r requirements.txt", "pyproject.toml": "pip install .",
+               "package.json": "npm install"}.get(meta.install)
+    if install:
+        steps.append(f"Install the dependencies: {code(install)}.")
+    elif ".py" in scan.extension_counts and not scan.python.external_imports:
+        steps.append("Nothing else to install: the code uses only the standard library.")
+    entry = scan.module(scan.entry_point) if scan.entry_point else None
+    if entry:
+        run = command(entry.path)
+        if scan.has_window and scan.has_command_line:
+            steps.append(f"Run {code(run)} to open the window, or give it arguments to use the command line (see Usage).")
+        elif scan.has_window:
+            steps.append(f"Run {code(run)}; the window opens.")
+        else:
+            example = _first_example(scan)
+            steps.append(f"Run {code(example)}." if example else
+                         f"Run {code(run + (' --help' if scan.python.options else ''))}.")
+    if meta.test_command:
+        steps.append(f"Check that everything works: {code(meta.test_command)}.")
+    return ["\n".join(f"{index}. {step}" for index, step in enumerate(steps, 1))] if entry or meta.test_command else []
+
+
+def _top_folders(scan: ProjectScan) -> list[str]:
+    return sorted({path.parts[0] for path in scan.listing.files if len(path.parts) > 1}, key=str.lower)
+
+
+def _part_summary(scan: ProjectScan, folder: str) -> str:
+    summary = folder_summary(scan, PurePosixPath(folder), counts=False)
+    if summary:
+        return summary
+    module = next((module for module in scan.python.modules
+                   if module.path.startswith(folder + "/") and module.summary and not module.error), None)
+    return module.summary if module else ""
 
 
 def _features(scan: ProjectScan) -> list[str]:
@@ -116,15 +234,24 @@ def _features(scan: ProjectScan) -> list[str]:
     if scan.has_window:
         items.append("A desktop window (tkinter)")
     if scan.has_command_line:
-        items.append("A command line")
+        count = len(scan.python.options)
+        items.append("A command line" + (f" with {plural(count, 'option')}" if count else ""))
     if ".py" in scan.extension_counts:
-        items.append("Written in Python with the standard library only" if not scan.python.external_imports
+        items.append("Written in Python with the standard library only; nothing to install" if not scan.python.external_imports
                      else "Written in Python")
+    if _offline(scan):
+        items.append("Works offline: none of its code imports a network module")
+    for folder in _top_folders(scan):
+        if folder.lower() in SKIPPED_FOLDERS:
+            continue
+        summary = _part_summary(scan, folder)
+        if summary:
+            items.append(f"**{visible(folder)}/**: {brief(summary)}")
     others = [suffix for suffix in scan.extension_counts if suffix not in (".py", ".md", ".txt", "(no extension)")]
     if others:
         items.append("Also contains " + ", ".join(code(suffix) for suffix in others[:8]) + (" and more" if len(others) > 8 else "") + " files")
     if scan.metadata.test_files:
-        items.append(f"Automated tests ({scan.metadata.test_functions} tests in {scan.metadata.test_files} files)")
+        items.append(f"Automated tests: {_test_count(scan)}")
     return items
 
 
@@ -143,6 +270,8 @@ def _requirements(scan: ProjectScan) -> list[str]:
         lines.append("Third-party packages imported: " + ", ".join(code(name) for name in scan.python.external_imports))
     elif ".py" in scan.extension_counts:
         lines.append("No third-party packages")
+    if scan.has_window:
+        lines.append("tkinter, for the desktop window" + ("; the command line works without it" if scan.has_command_line else ""))
     if "package.json" in scan.root_files:
         lines.append(f"Node.js, with the packages in {code('package.json')}")
     return lines
@@ -199,73 +328,146 @@ def _configuration(scan: ProjectScan) -> list[str]:
 
 
 def _structure(scan: ProjectScan) -> list[str]:
-    rows = []
-    folders = sorted({path.parts[0] for path in scan.listing.files if len(path.parts) > 1}, key=str.lower)
-    for folder in folders:
-        rows.append((code(visible(folder) + "/"), folder_summary(scan, PurePosixPath(folder))))
-    for path in scan.listing.files:
-        if len(path.parts) == 1:
-            rows.append((code(visible(path.name)), file_summary(scan, path)))
+    rows = [(code(visible(folder) + "/"), brief(folder_summary(scan, PurePosixPath(folder)))) for folder in _top_folders(scan)]
+    rows += [(code(visible(path.name)), brief(file_summary(scan, path))) for path in scan.listing.files if len(path.parts) == 1]
     out = [table(("Path", "What it is"), rows)] if rows else []
     out.append(fenced("\n".join(scan.listing.tree), "text"))
     return out
 
 
-def build_readme(scan: ProjectScan) -> DraftReadme:
-    meta = scan.metadata
-    sections: list[tuple[str, list[str], str]] = []   # (title, blocks, to-do text or "")
+def _how_it_works(scan: ProjectScan, detail: int = 100) -> list[str]:
+    python = scan.python
+    modules = [module for module in python.modules if not module.error and not is_test_path(module.path)]
+    if not modules:
+        return ["The project has no Python modules to describe; see Project Structure for its files."]
+    out = []
+    entry = scan.module(scan.entry_point) if scan.entry_point else None
+    if entry:
+        uses = sorted(module_links(scan).get(entry.path, ()))
+        sentence = f"The program starts in {code(entry.path)}"
+        sentence += (", which imports " + ", ".join(code(path) for path in uses) + "." if uses else ".")
+        out.append(sentence + (" The modules below do the work; each one's role comes from its own header."
+                               if len(modules) > 1 and detail > BAND else ""))
+    if detail <= BAND:      # broad READMEs: the guide's tour replaces the module and library lists
+        return out or [f"The project has {plural(len(modules), 'Python module')}; raise the detail level for a file-by-file guide."]
+    rows = [(code(visible(module.path)), brief(module.summary)) for module in modules[:MAX_MODULES_LISTED]]
+    out.append(table(("Module", "Role"), rows))
+    if len(modules) > MAX_MODULES_LISTED:
+        out.append(f"{len(modules) - MAX_MODULES_LISTED} more modules are listed in README_ANALYSIS.md.")
+    stdlib = sorted(name for name in python.app_imports if name in set(python.stdlib_imports) and name != "__future__")
+    if stdlib:
+        out.append("Standard-library modules used: " + ", ".join(code(name) for name in stdlib) + ".")
+    if python.external_imports:
+        out.append("Third-party modules imported: " + ", ".join(code(name) for name in python.external_imports) + ".")
+    return out
 
+
+def _testing(scan: ProjectScan) -> list[str]:
+    meta = scan.metadata
+    if not meta.test_command:
+        return ["No automated tests were found."]
+    files = [module.path for module in scan.python.modules if is_test_path(module.path) and module.test_count]
+    out = [fenced(meta.test_command, "bash"),
+           f"Runs {plural(meta.test_functions, 'test')} in {plural(meta.test_files, 'test file')}."]
+    if files:
+        out.append(table(("Test file", "Tests"), [(code(visible(path)), str(scan.module(path).test_count)) for path in files]))
+    return out
+
+
+def _version_history(scan: ProjectScan) -> list[str]:
+    meta = scan.metadata
+    first = []
+    if meta.version:
+        first.append(f"Current version: {code(meta.version)}.")
+    first.append(f"Changes are recorded in {code(meta.changelog)}, newest first." if meta.changelog else "No changelog was found.")
+    out = [" ".join(first)]
+    if meta.changelog_recent:
+        out.append("Recent releases:\n\n" + "\n".join(f"- {entry}" for entry in meta.changelog_recent))
+    return out
+
+
+def _author(scan: ProjectScan) -> list[str]:
+    meta = scan.metadata
+    if not meta.author:
+        return []
+    lines = [meta.author + (f", {meta.affiliation}" if meta.affiliation else "") + "."]
+    if meta.repository_url:
+        lines.append(f"Repository: {meta.repository_url}")
+    return ["\n\n".join(lines)]
+
+
+def _navigation(scan: ProjectScan) -> str:
+    """Real paths to consult next; do not invent support channels or external links."""
+    rows = []
+    if scan.entry_point:
+        rows.append((code(scan.entry_point), "Start here to run the program; see Usage for arguments."))
+    if scan.metadata.changelog:
+        rows.append((code(scan.metadata.changelog), "Release history and changes."))
+    for path in ("docs/README.md", "docs/README_STANDARD.md", "docs/CONTRIBUTING.md",
+                 "CONTRIBUTING.md", "SECURITY.md", "docs/SECURITY.md"):
+        if any(item.as_posix() == path for item in scan.listing.files):
+            rows.append((code(path), "Project documentation or guidance."))
+    if scan.metadata.test_command:
+        rows.append((code(scan.metadata.test_command), "Run the project's automated checks."))
+    if not rows:
+        return ""
+    return "### Where to go next\n\n" + table(("Where", "Why"), rows)
+
+
+def build_readme(scan: ProjectScan, options: ReadmeOptions | None = None) -> DraftReadme:
+    options = options or ReadmeOptions()
+    guide = reading_guide(scan, options.detail)
+    meta = scan.metadata
     description = scan.description
-    sections.append(("Overview", [description] if description else [],
-                     "" if description else "Say in two or three sentences what the project is for and who uses it."))
     features = _features(scan)
-    sections.append(("Features", ["\n".join(f"- {item}" for item in features)] if features else [],
-                     "List what the project does for its user. The points above are only what the scan could detect."))
-    requirements = _requirements(scan)
-    sections.append(("Requirements", ["\n".join(f"- {item}" for item in requirements)] if requirements else [],
-                     "" if requirements else "List what is needed to run the project."))
-    installation = _installation(scan)
-    sections.append(("Installation", installation, "" if installation else "Explain how to install the project."))
-    usage = _usage(scan)
-    sections.append(("Usage", usage, "" if usage else "Show how to run or use the project."))
-    sections.append(("Configuration", _configuration(scan), ""))
-    sections.append(("Project Structure", _structure(scan), ""))
-    if meta.test_command:
-        testing = [fenced(meta.test_command, "bash"),
-                   f"Runs {meta.test_functions} tests in {meta.test_files} test file{'s' if meta.test_files != 1 else ''}."]
-    else:
-        testing = ["No automated tests were found."]
-    sections.append(("Testing", testing, ""))
+    quick = _quick_start(scan)
     entry = scan.module(scan.entry_point) if scan.entry_point else None
     limits = statements(entry.sections.get("Known limitations", "")) if entry else []
     if len(limits) > 1:
         limits = ["\n".join(f"- {item}" for item in limits)]
-    sections.append(("Known Limitations", limits, "" if limits else "Record what the project does not do or does not handle."))
-    history = []
-    if meta.version:
-        history.append(f"Current version: {code(meta.version)}.")
-    if meta.changelog:
-        history.append(f"Changes are recorded in {code(meta.changelog)}"
-                       + (f"; the latest entry is {code(meta.changelog_latest)}." if meta.changelog_latest else "."))
-    else:
-        history.append("No changelog was found.")
-    sections.append(("Version History", [" ".join(history)], ""))
-    sections.append(("Author", [meta.author] if meta.author else [], "" if meta.author else "Name the author or maintainer."))
-    sections.append(("License", [f"See {code(scan.license_file)}."] if scan.license_file else [],
-                     "" if scan.license_file else "No license file was found. Add one, or state the terms here."))
-
+    installation = _installation(scan)
+    usage = _usage(scan)
+    requirements = _requirements(scan)
+    author = _author(scan)
+    content: dict[str, tuple[list[str], str]] = {       # title: (blocks, to-do text or "")
+        "Overview": (([description] if description else []) + [_glance(scan)],
+                     "" if description else "Say in two or three sentences what the project is for and who uses it."),
+        "Quick Start": (quick, "" if quick else "List the steps from a fresh copy to a running program."),
+        "Features": (["\n".join(f"- {item}" for item in features)] if features else [],
+                     "" if len(features) >= MIN_FEATURES else "List what the project does for its user."),
+        "Requirements": (["\n".join(f"- {item}" for item in requirements)] if requirements else [],
+                         "" if requirements else "List what is needed to run the project."),
+        "Installation": (installation, "" if installation else "Explain how to install the project."),
+        "Usage": (usage, "" if usage else "Show how to run or use the project."),
+        "Configuration": (_configuration(scan), ""),
+        "Project Structure": (_structure(scan), ""),
+        "How It Works": (_how_it_works(scan, options.detail) + ([_navigation(scan)] if _navigation(scan) else [])
+                         + ([guide] if guide else []), ""),
+        "Testing": (_testing(scan), ""),
+        "Known Limitations": (limits, "" if limits else "Record what the project does not do or does not handle."),
+        "Version History": (_version_history(scan), ""),
+        "Author": (author, "" if author else "Name the author or maintainer."),
+        "License": ([f"See {code(scan.license_file)}."] if scan.license_file else
+                    ["No license file is included with this project."], ""),
+    }
     out = [f"<!-- Draft written by {APP_NAME} v{APP_VERSION} on {scan.created}. "
-           "Fill in every To do, then save it as README.md. -->", "", f"# {scan.name}", ""]
-    byline = " · ".join(part for part in (f"Version {meta.version}" if meta.version else "", meta.author) if part)
+           "Review it, fill in any To do, then save it as README.md. -->", "", f"# {scan.name}", ""]
+    byline = " · ".join(part for part in (f"Version {meta.version}" if meta.version else "", meta.author, meta.affiliation) if part)
     if byline:
         out += [byline, ""]
+    out += ["**Contents:** " + " · ".join(f"[{section.title}](#{slug(section.title)})" for section in PROJECT_SECTIONS if section.title in options.selected), ""]
     todos = []
-    for title, blocks, todo_text in sections:
-        out += [f"## {title}", ""]
+    for section in PROJECT_SECTIONS:
+        if section.title not in options.selected:
+            continue
+        blocks, todo_text = content[section.title]
+        out += [f"## {section.title}", ""]
         for block in blocks:
             if block:
                 out += [block, ""]
         if todo_text:
             out += [todo(todo_text), ""]
-            todos.append(title)
-    return DraftReadme("\n".join(out), tuple(todos))
+            todos.append(section.title)
+    derived = tuple(title for title, made in (("Quick Start", bool(quick)), ("Features", bool(features)),
+                                              ("How It Works", entry is not None)) if made)
+    return DraftReadme("\n".join(out), tuple(todos), tuple(s for s in derived if s in options.selected))

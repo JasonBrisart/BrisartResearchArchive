@@ -4,10 +4,12 @@ File: tests/test_cli.py
 Purpose
 -------
 Verify the command line end to end by running run.py as a separate process: it writes the three
-  files and prints their paths, --output-dir works, --folders writes a draft in every folder, a
-  missing project or output folder prints "Error: ..." and exits 1 without a traceback, --version
-  prints the version, an unknown option exits 2, no folder on a Python without tkinter explains
-  itself instead of crashing, and a command-line run never loads tkinter or a network module.
+  files and prints their paths, --output-dir works, --folders writes a draft in every folder,
+  several folders write one collection with --title, --standard prints the Brisart README
+  Standard, a missing project or output folder prints "Error: ..." and exits 1 without a
+  traceback, --version prints the version, an unknown option exits 2, no folder on a Python
+  without tkinter explains itself instead of crashing, and a command-line run never loads tkinter
+  or a network module.
 
 Communication / relationships
 -----------------------------
@@ -16,7 +18,9 @@ Imports tests/support.py (APP_ROOT, ProjectCase) and version.py (APP_VERSION). S
 
 Settings / parameters
 ---------------------
-Each run has a 60-second timeout.
+run_tool(*args) starts run.py with the given arguments and returns the finished process; each
+  run has a 60-second timeout. Every test works in its own temporary project
+  (support.ProjectCase).
 
 Edge cases
 ----------
@@ -69,6 +73,19 @@ class CliTests(ProjectCase):
         self.assertTrue((self.root / "lib" / "README_DRAFT.md").exists())
         self.assertTrue((self.root / "lib" / "deep" / "README_DRAFT.md").exists())
         self.assertEqual(len(done.stdout.splitlines()), 6, "Created: plus three main files plus two folder drafts")
+
+    def test_several_folders_write_one_collection(self):
+        self.write({"one/run.py": "if __name__ == '__main__':\n    pass\n", "two/lib.py": ""})
+        done = self.run_tool(str(self.root / "one"), str(self.root / "two"), "--title", "Lab Tools")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(done.stdout.splitlines()[1], str(self.root.resolve() / "README_DRAFT.md"))
+        self.assertIn("# Lab Tools\n\n2 projects\n", (self.root / "README_DRAFT.md").read_text(encoding="utf-8"))
+
+    def test_standard_prints_the_brisart_readme_standard(self):
+        done = self.run_tool("--standard")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertTrue(done.stdout.startswith("# The Brisart README Standard\n"))
+        self.assertIn("| 9 | How It Works |", done.stdout)
 
     def test_version_and_unknown_options(self):
         version = self.run_tool("--version")

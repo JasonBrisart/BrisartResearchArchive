@@ -14,12 +14,14 @@ Communication / relationships
 Imports project/files.py (list_project), project/python_code.py (analyze_python), and
   project/metadata.py (read_metadata). Imported by documents/build.py (scan_project,
   validate_root); by documents/readme.py, documents/folders.py, documents/check.py,
-  documents/analysis.py, and documents/manifest.py (ProjectScan); and by tests/test_documents.py
+  documents/analysis.py, and documents/manifest.py (ProjectScan); by documents/collection.py
+  (ProjectScan, readable_name, for a collection's default title); and by tests/test_documents.py
   and tests/test_metadata.py.
 
 Settings / parameters
 ---------------------
-validate_root resolves the folder and refuses one that is missing or is a file. The project's name
+scan_project(root) returns ProjectScan; validate_root resolves the folder and refuses one that is
+  missing or is a file. The project's name
   is its own APP_NAME or __title__ constant, pyproject.toml or package.json name, the title
   of its existing README.md, else readable_name(folder): separators (_ - .) become spaces, a word
   that already has capitals keeps them (ReadmeBuilder stays ReadmeBuilder), known short words take

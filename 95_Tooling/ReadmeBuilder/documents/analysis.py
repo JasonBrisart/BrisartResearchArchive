@@ -14,15 +14,20 @@ Communication / relationships
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
   project/python_code.py (ENTRY_FILENAMES), documents/readme.py (DraftReadme),
   documents/check.py (ReadmeCheck), and documents/markdown.py (code, table). Imported by
-  documents/build.py (build_analysis); tests/test_documents.py reads what it writes.
+  documents/build.py and documents/collection.py (build_analysis); tests/test_documents.py reads
+  what it writes.
 
 Settings / parameters
 ---------------------
-Sections, in order: Scan, Project Facts, Detected, README Draft, README Check, File Types,
-  Components, Entry Points, Command-Line Options, Modules, Imports, and Not Analyzed (only when
-  something was skipped). Project Facts names the source of each fact (a file, or "not found").
-  README Check has one subsection per README.md, or says that none exists. Names go through
-  code() and visible(), so a backtick or control character in a file name cannot break the page.
+build_analysis(scan, draft, checks, folder_drafts) returns the page as text; documents/build.py
+  writes it. Sections, in order: Scan, Project Facts, Detected, README Draft, README Check, File
+  Types, Components, Entry Points, Command-Line Options, Modules, Imports, and Not Analyzed (only
+  when something was skipped). Project Facts names the source of each fact (a file, or "not found"),
+  including affiliation and repository. README Draft also names the sections written from the scan,
+  for the author to read before publishing. README Check has one subsection per README.md, or says
+  that none exists. Names go through code() and visible(), so a backtick or control character in a
+  file name cannot break the page. The page ends with one attribution line: name, version, author,
+  and affiliation from version.py.
 
 Edge cases
 ----------
@@ -84,6 +89,8 @@ def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCh
             f"- Name: {_fact(scan.name, meta.sources.get('name', 'the folder name'))}",
             f"- Version: {_fact(meta.version, meta.sources.get('version', ''))}",
             f"- Author: {_fact(meta.author, meta.sources.get('author', ''))}",
+            f"- Affiliation: {_fact(meta.affiliation, meta.sources.get('affiliation', ''))}",
+            f"- Repository: {_fact(meta.repository_url, meta.sources.get('repository_url', ''))}",
             f"- Description: {'from ' + code(description_source) if description else 'not found'}",
             f"- Python version: {_fact(meta.python_requires, meta.sources.get('python_requires', ''))}",
             f"- Install file: {code(meta.install) if meta.install else 'none'}",
@@ -100,6 +107,9 @@ def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCh
             f"- Environment variables read: {_names(python.env_vars)}", ""]
     out += ["## README Draft", "",
             "Sections still marked To do: " + (", ".join(draft.todo) if draft.todo else "none") + "."]
+    if draft.derived:
+        out += ["", "Written from the scan rather than from the project's own words, so read them before publishing: "
+                + ", ".join(draft.derived) + "."]
     if folder_drafts:
         out += ["", f"Folder drafts written ({len(folder_drafts)}): " + ", ".join(code(path) for path in folder_drafts) + "."]
     out += ["", "## README Check", ""]

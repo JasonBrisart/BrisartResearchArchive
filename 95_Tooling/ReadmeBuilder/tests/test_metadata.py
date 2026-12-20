@@ -3,17 +3,19 @@ File: tests/test_metadata.py
 
 Purpose
 -------
-Verify what project/metadata.py finds a project saying about itself: identity constants, with a
-  root version.py first; pyproject.toml and package.json fields, including an author given as an
-  object; the existing README's title and lead paragraph, past comments, badges, code, and the
-  standard layout's byline, with a version number or a link to version.py; the required Python
-  version; the install file; the test command for pytest and unittest suites; the changelog in
-  the root or docs/ and its latest entry; and malformed files ignored.
+Verify what project/metadata.py finds a project saying about itself: identity constants,
+  including affiliation and repository, with a root version.py first; pyproject.toml and
+  package.json fields, including an author given as an object and a repository URL; the existing
+  README's title and lead paragraph, past comments, badges, code, and the standard layout's
+  byline, with a version number or a link to version.py; the required Python version; the
+  install file; the test command for pytest and unittest suites; the changelog in the root or
+  docs/, its latest entry, and its recent entries; and malformed files ignored.
 
 Communication / relationships
 -----------------------------
 Imports tests/support.py (ProjectCase), project/scan.py (scan_project, which calls
-  read_metadata), and project/metadata.py (readme_lead, changelog_latest). Run by unittest
+  read_metadata), and project/metadata.py (readme_lead, changelog_entries,
+  changelog_latest). Run by unittest
   discovery, or by pytest when it is installed.
 
 Settings / parameters
@@ -40,7 +42,7 @@ import unittest
 
 from support import ProjectCase
 
-from project.metadata import changelog_latest, readme_lead
+from project.metadata import changelog_entries, changelog_latest, readme_lead
 from project.scan import scan_project
 
 
@@ -50,10 +52,12 @@ class MetadataTests(ProjectCase):
 
     def test_identity_constants_prefer_the_root_version_file(self):
         self.write({"run.py": "APP_VERSION = '9.9.9'\nif __name__ == '__main__':\n    pass\n",
-                    "version.py": "APP_NAME = 'Tool'\nAPP_VERSION = '1.0.0'\nAUTHOR = 'Ada'\n",
+                    "version.py": "APP_NAME = 'Tool'\nAPP_VERSION = '1.0.0'\nAUTHOR = 'Ada'\nAFFILIATION = 'Lab'\n"
+                                  "REPOSITORY_URL = 'https://example.org/tool'\n",
                     "tests/test_a.py": "__version__ = '0.0.1'\n"})
         meta = self.meta()
         self.assertEqual((meta.name, meta.version, meta.author), ("Tool", "1.0.0", "Ada"))
+        self.assertEqual((meta.affiliation, meta.repository_url), ("Lab", "https://example.org/tool"))
         self.assertEqual(meta.sources["version"], "version.py")
         self.assertEqual(scan_project(self.root).name, "Tool")
 
@@ -66,8 +70,10 @@ class MetadataTests(ProjectCase):
         self.assertEqual((meta.python_requires, meta.install), (">=3.11", "pyproject.toml"))
 
     def test_package_json_and_malformed_files(self):
-        self.write({"package.json": '{"name": "web", "version": "3.1.0", "author": {"name": "Bo"}, "scripts": {"test": "x", "build": "y"}}'})
+        self.write({"package.json": '{"name": "web", "version": "3.1.0", "author": {"name": "Bo"}, "scripts": {"test": "x", "build": "y"}, '
+                                    '"repository": {"url": "https://example.org/web"}}'})
         meta = self.meta()
+        self.assertEqual(meta.repository_url, "https://example.org/web")
         self.assertEqual((meta.name, meta.version, meta.author, meta.install), ("web", "3.1.0", "Bo", "package.json"))
         self.assertEqual(meta.npm_scripts, ("build", "test"))
         self.write({"package.json": "[1, 2]", "pyproject.toml": "not = [toml"})
@@ -97,6 +103,8 @@ class MetadataTests(ProjectCase):
         self.write({"docs/CHANGELOG.md": "# Changes\n\n```\n## not this\n```\n\n## [1.1.0] - Faster\n\n## [1.0.0] - First\n"})
         meta = self.meta()
         self.assertEqual((meta.changelog, meta.changelog_latest), ("docs/CHANGELOG.md", "[1.1.0] - Faster"))
+        self.assertEqual(meta.changelog_recent, ("[1.1.0] - Faster", "[1.0.0] - First"))
+        self.assertEqual(changelog_entries("".join(f"## {n}\n" for n in range(9)), 3), ("0", "1", "2"))
         self.write({"CHANGES.md": "## 2.0\n"})
         self.assertEqual(self.meta().changelog, "CHANGES.md", "the root comes first")
         self.assertEqual(changelog_latest("no headings"), "")

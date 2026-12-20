@@ -11,20 +11,23 @@ Build README_BUILDER_MANIFEST.json, the machine-readable form of a run: what was
 Communication / relationships
 -----------------------------
 Imports version.py (identity and output names), project/files.py (the exclusion lists),
-  project/scan.py (ProjectScan), documents/readme.py (DraftReadme), and documents/check.py
-  (ReadmeCheck). Imported by documents/build.py (build_manifest).
+  project/scan.py (ProjectScan), documents/readme.py (DraftReadme), documents/standard.py
+  (README_SECTIONS), and documents/check.py (ReadmeCheck). Imported by documents/build.py and
+  documents/collection.py (build_manifest).
 
 Settings / parameters
 ---------------------
-Top-level keys: created, app_name, version, author, affiliation, repository_name,
-  repository_url, root, output_readme, output_analysis, output_manifest, files_scanned,
-  extension_counts, components, traits, entry_point, description, description_source, metadata,
-  readme_draft, readme_check, folder_drafts, python_analysis, skipped, excluded_dirs,
-  excluded_files, excluded_suffixes.
-  - metadata: name, version, author, description, python_requires, install, test_files,
-    test_functions, test_command, changelog, changelog_latest, npm_scripts, and sources (the file
-    each of name, version, author, description, and python_requires came from).
-  - readme_draft: sections (the standard layout, in order) and todo (those left with a To do).
+build_manifest(scan, draft, checks, folder_drafts) returns a dict; documents/build.py writes it as
+  UTF-8 JSON with an indent of 2 and non-ASCII characters kept as written. Top-level keys: created,
+  kind ("project"), app_name, version, author, affiliation, repository_name, repository_url, root,
+  output_readme, output_analysis, output_manifest, files_scanned, extension_counts, components,
+  traits, entry_point, description, description_source, metadata, readme_draft, readme_check,
+  folder_drafts, python_analysis, skipped, excluded_dirs, excluded_files, excluded_suffixes.
+  - metadata: name, version, author, affiliation, repository_url, description, python_requires,
+    install, test_files, test_functions, test_command, changelog, changelog_latest,
+    changelog_recent, npm_scripts, and sources (the file each fact came from).
+  - readme_draft: sections (the standard layout, in order), todo (those left with a To do), and
+    derived (those written from the scan, for the author to review).
   - readme_check: one object per README.md with path, missing_sections, missing_references,
     other_versions, todo_markers, and written_by_readmebuilder.
   - folder_drafts: the folder drafts written, relative to the output folder; empty unless asked.
@@ -33,8 +36,9 @@ Top-level keys: created, app_name, version, author, affiliation, repository_name
     classes, functions, has_main_block, uses_argparse, uses_sys_argv, uses_tkinter, test_count,
     error).
   Lists are sorted where order carries no meaning. Paths use forward slashes. repository_name
-  and repository_url come from version.py and identify the Brisart Research Archive repository
-  that holds ReadmeBuilder, not the scanned project.
+  and repository_url at the top level come from version.py and identify the Brisart Research
+  Archive repository that holds ReadmeBuilder; metadata.repository_url is the scanned project's.
+  A collection's manifest (documents/collection.py) holds one of these per project under projects.
 
 Edge cases
 ----------
@@ -44,7 +48,8 @@ Keys are only ever added, never renamed or removed, and a key keeps its meaning.
 
 Known limitations
 -----------------
-There is no schema version field; a consumer tells formats apart by the version key.
+There is no schema version field; a consumer tells formats apart by the version key, and a
+  project manifest from a collection by kind.
 
 Examples
 --------
@@ -62,17 +67,20 @@ from __future__ import annotations
 from dataclasses import asdict
 
 from documents.check import ReadmeCheck
-from documents.readme import README_SECTIONS, DraftReadme
+from documents.readme import DraftReadme
+from documents.preferences import ReadmeOptions
+from documents.standard import README_SECTIONS
 from project.files import EXCLUDED_DIRS, EXCLUDED_FILES, EXCLUDED_SUFFIXES
 from project.scan import ProjectScan
 from version import AFFILIATION, ANALYSIS_FILENAME, APP_NAME, APP_VERSION, AUTHOR, MANIFEST_FILENAME, README_FILENAME, REPOSITORY_NAME, REPOSITORY_URL
 
 
-def build_manifest(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCheck, ...], folder_drafts: tuple[str, ...]) -> dict:
+def build_manifest(scan: ProjectScan, draft: DraftReadme, checks, folder_drafts, options: ReadmeOptions | None = None) -> dict:
     meta = scan.metadata
     python = scan.python
     return {
         "created": scan.created,
+        "kind": "project",
         "app_name": APP_NAME,
         "version": APP_VERSION,
         "author": AUTHOR,
@@ -102,13 +110,17 @@ def build_manifest(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCh
         "description_source": scan.description_and_source[1] or None,
         "metadata": {
             "name": scan.name, "version": meta.version or None, "author": meta.author or None,
+            "affiliation": meta.affiliation or None, "repository_url": meta.repository_url or None,
             "description": meta.description or None, "python_requires": meta.python_requires or None,
             "install": meta.install or None, "test_files": meta.test_files, "test_functions": meta.test_functions,
             "test_command": meta.test_command or None, "changelog": meta.changelog or None,
-            "changelog_latest": meta.changelog_latest or None, "npm_scripts": list(meta.npm_scripts),
+            "changelog_latest": meta.changelog_latest or None, "changelog_recent": list(meta.changelog_recent),
+            "npm_scripts": list(meta.npm_scripts),
             "sources": dict(sorted(meta.sources.items())),
         },
-        "readme_draft": {"sections": [title for title, _others in README_SECTIONS], "todo": list(draft.todo)},
+        "readme_draft": {"sections": [title for title, _others in README_SECTIONS], "todo": list(draft.todo),
+                         "derived": list(draft.derived), "selected": list((options or ReadmeOptions()).selected),
+                         "detail": (options or ReadmeOptions()).detail},
         "readme_check": [
             {"path": check.path, "missing_sections": list(check.missing_sections),
              "missing_references": list(check.missing_references), "other_versions": list(check.other_versions),

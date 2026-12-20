@@ -1,5 +1,123 @@
 # ReadmeBuilder Changelog
 
+## [2.4.0] - 2026-12-20 - Detail slider changes how the code guide is written
+
+The detail slider now changes how the code guide is written, as well as how much it shows. Positions 1–200 fall into five 40-position bands. Each band uses its own voice: Tour, Orientation, Task map, Walkthrough, or Reference. Within each band, file roles, line numbers, and docstring summaries are added at fixed positions. The guide shows up to as many findings as the position number. On a project with at least 200 findings, every one of the 201 positions gives a different guide. ReadmeBuilder also identifies file types and the project's purpose more accurately.
+
+The 14-section Brisart README Standard, output file names, manifest layout, the `--detail` and `--exclude-section` options, and the requirement for only Python and its standard library are unchanged. Existing commands still work. The default position is still 100, which now produces a Task map instead of a list of the first 100 findings.
+
+This release does not change the explanation style of sections other than How It Works. It does not read the code of languages other than Python, and it does not inspect a file's contents to identify its type.
+
+### Added
+
+- `documents/guide.py`: `reading_guide(scan, level)`, `findings(scan)`, `VOICES`, and `BAND`. Uses `ast` to list each module's public classes, functions, and methods with their signatures, line numbers, and first docstring sentences. Names that start with an underscore are skipped, and files larger than `MAX_PARSE_BYTES` (400 KB) are not parsed.
+- `documents/purpose.py`: `detect_purposes(scan)` returns `Purpose(label, evidence)` items. It can detect a desktop app, command-line tool, web service or HTTP client, data analysis, compiler or language tool, archiver, security tool, database application, game or simulation, documentation generator, low-level tool, library, or test-heavy project. Evidence comes from code outside the tests: imports, words in file names, and file extensions. The README's at-a-glance table now has a **Project type** row.
+- `project/kinds.py`: `file_role(path)` identifies a file from its exact name (for example `Dockerfile`, `pyproject.toml`, `conftest.py`, or `__main__.py`), a name prefix, or about 70 extensions. These include BCC source code (`.bcc`), package manifests (`.bccpkg`), test files (`.args`, `.input`, `.expected`, and `.exit`), and `.sha256` checksums.
+- `gui/window.py`: `detail_text(level)` and a line under the slider that updates as it moves, showing the current voice and the details it adds.
+- Tests: `tests/test_guide.py` (7), `tests/test_kinds.py` (4, covering every table entry through subtests), and `tests/test_purpose.py` (4, covering every rule). The suite now has 73 tests.
+
+### Changed
+
+- `documents/readme.py`: How It Works uses `reading_guide` instead of the former `_evidence`. At positions 40 and below, it leaves out the module table and library lists so the README stays general.
+- `documents/folders.py`: `file_summary` falls back to `project/kinds.py` for files without a header or heading, including Python files without a docstring. `FILE_ROLES` has moved to `project/kinds.py`.
+- Documentation: the root README's Configuration section includes a table of the voices; README files in `documents/`, `project/`, `tests/`, and `gui/` and the affected Python file headers have been updated. `version.py` now says 2.4.0.
+
+### Removed
+
+- `documents/readme.py`: `_evidence`, replaced by `documents/guide.py`.
+- The guide no longer shows the position number, so differences between positions come from the content.
+
+## [2.3.0] - 2026-12-20 - Configurable README sections and evidence detail
+
+- Added a dedicated **README Settings** tab. All fourteen standard sections start enabled, and each can be unchecked; **Restore defaults** resets the selections and detail level. The **Projects** tab retains single- and multi-project selection.
+- Added a stepped **0–200** detail slider with major marks every 20, broad to specific. Each integer step allows one more verified code finding in the How It Works section, up to the evidence actually present. Small projects can reach a plateau; no fabricated distinctions.
+- Added `documents/preferences.py` with validated `ReadmeOptions`; the CLI exposes `--detail` and repeatable `--exclude-section`. Single and collection builds use the same options, and the manifest records them.
+- Improved file-role detection for common data, configuration, scripts, image assets, notebooks, and license/dependency files, based on names and extensions. Added **Where to go next** with discovered entry points, documentation, changelogs, and test commands, and **Where to look in the code** with real modules, classes, functions, imports, and environment variables.
+- The Brisart README Standard remains the canonical section list. Customization affects only generated drafts. No internet or third-party dependencies were added. `APP_VERSION` is 2.3.0 in `version.py`.
+- Verification: 58 unit tests on Linux/Python 3.12; the real Tk desktop window remains untested here because `_tkinter` is unavailable. New tests exercise settings validation, progressive detail, section omission, manifest metadata, and collection propagation.
+
+## [2.2.0] - 2026-12-20 - The Brisart README Standard, finished drafts, and collection READMEs for several projects
+
+ReadmeBuilder 2.2.0 turns the draft into a README that can be published after a read-through. The layout is now the Brisart README Standard, defined once in the new `documents/standard.py`: fourteen sections instead of twelve, with Quick Start and How It Works added. Every draft opens with a byline that includes the affiliation, a contents line linking every section, and an at-a-glance table, and it fills Quick Start, Features, and How It Works from the scan. For a project whose files document themselves, such as ReadmeBuilder, the draft now has no To do left at all.
+
+Several projects can now be described in one document. Give two or more folders, on the command line or in the window's new folder list, and ReadmeBuilder writes one collection README: an overview table of every project, then each project's full README one heading level down, with the analysis and the manifest combined the same way. The standard itself is printed by `python run.py --standard`, and `docs/README_STANDARD.md` is that output, so the document and the program cannot disagree.
+
+Single-project runs keep their output file names, their `--output-dir` and `--folders` behaviour, and their exit codes. What changes for existing users: the root README check now expects Quick Start and How It Works, so a README that passed in 2.1.2 is reported as missing those two sections; the headings Getting Started, Quick Start, and Quickstart now count for Quick Start instead of Installation, and Architecture for How It Works instead of Project Structure. Code that imported `README_SECTIONS` from `documents/readme.py` must import it from `documents/standard.py`. Manifest keys are only added. This release adds no dependency, no configuration file, and no network access, and Python 3.10 remains the minimum.
+
+### Added
+
+- `documents/standard.py`: `Section`, `PROJECT_SECTIONS` (the fourteen sections with their accepted alternative headings, what belongs in each, and where ReadmeBuilder finds it), `README_SECTIONS`, `FOLDER_SECTIONS`, `COLLECTION_PARTS`, `IDENTITY_BLOCK`, `slug`, and `render_standard`. `documents/readme.py`, `documents/check.py`, and `documents/manifest.py` read the layout from here.
+- `documents/collection.py`: `ProjectPart`, `build_collection`, `demote`, and `collection_title`, which join several projects into one README, one analysis, and one manifest of kind `collection` with a `projects` list.
+- `documents/build.py`: `create_drafts(roots, output_dir=None, folders=False, title=None)`, the one entry point for the command line and the window, and `create_collection_draft`. A collection is written into the folder the projects share unless an output folder is given; folders with no shared parent and no output folder raise `ValueError`. With `--folders`, each project's folder drafts go into the project, or under `<output folder>/<project folder name>/`, with `-2`, `-3` added to repeated names.
+- `cli.py`: several `FOLDER` arguments for a collection, `--title TEXT` for its heading, and `--standard` to print the standard.
+- `gui/window.py`: a folder list with **Add Folder**, **Add Every Folder Inside**, **Remove**, and **Clear**, an optional output folder with **Browse**, and an optional collection title. The window now has the command line's `--output-dir`.
+- `project/files.py`: `subfolders(folder)`, the folders directly inside one that a scan would enter, for **Add Every Folder Inside**.
+- `documents/readme.py`: the Quick Start and How It Works sections, the at-a-glance table, the contents line, `brief` (summaries short enough for a table cell), `plural`, `NETWORK_MODULES` for the offline line, and `DraftReadme.derived`, the sections written from the scan.
+- `project/metadata.py`: `affiliation`, `repository_url`, and `changelog_recent` on `ProjectMetadata`, read from `AFFILIATION` and `REPOSITORY_URL` in `version.py`, the Repository, Source, or Homepage URL in pyproject.toml, and `repository` in package.json; `changelog_entries(text, limit)`. `project/python_code.py`: `AFFILIATION`, `REPOSITORY_NAME`, and `REPOSITORY_URL` in `IDENTITY_NAMES`, and `PythonSummary.app_imports`.
+- Manifest keys: `kind` (`project`), `metadata.affiliation`, `metadata.repository_url`, `metadata.changelog_recent`, and `readme_draft.derived`. `README_ANALYSIS.md` lists affiliation and repository under Project Facts and names the sections written from the scan.
+- `docs/README_STANDARD.md`, regenerated from `render_standard()`.
+- Tests: 54, up from 45. `tests/test_documents.py` has 19 (up from 13): the standard document matching the program, a fully documented project getting a draft with no To do, a missing license stated rather than marked, and three collection tests. `tests/test_cli.py` has 7 (up from 5): a collection with `--title`, and `--standard`. `tests/test_files.py` has 8 (up from 7): `subfolders`. `tests/test_metadata.py` (6) and `tests/test_python_code.py` (14) are unchanged in number; the metadata tests now also cover affiliation, repository, and recent changelog entries.
+
+### Changed
+
+- `documents/readme.py`: `build_readme` writes the fourteen sections. Features lists what the scan can see, an offline line when no non-test module imports a network module, and one line per top-level folder from its README or its first module, and is marked To do only when fewer than three lines were found. Requirements names tkinter when the project has a window. Testing adds a table of test files. Version History lists up to five recent changelog entries. Author adds the affiliation and repository. A project without a license file is told so instead of getting a To do. Long summaries in tables are shortened with `brief`.
+- The draft's opening comment says to review the draft, fill in any To do, and save it as README.md.
+- `documents/folders.py`: `folder_summary` takes `counts=False` to return nothing when a folder has no README lead, and `_links` is now the public `module_links`, used by How It Works.
+- `documents/check.py` and `documents/manifest.py`: `README_SECTIONS` comes from `documents/standard.py`.
+- `README.md`: rewritten in the fourteen-section standard, with the window's controls, the collection command line, and how the modules fit together. `docs/README.md`, `documents/README.md`, `gui/README.md`, `project/README.md`, and `tests/README.md` describe the new files, functions, and test counts.
+- Module headers: `run.py`, `cli.py`, `version.py`, `documents/analysis.py`, `documents/build.py`, `documents/check.py`, `documents/folders.py`, `documents/manifest.py`, `documents/markdown.py`, `documents/readme.py`, `gui/window.py`, `project/files.py`, `project/metadata.py`, `project/python_code.py`, `project/scan.py`, and every test file describe the new behaviour and list their new importers. `run.py`'s Known limitations no longer says that Features always needs a person.
+- `version.py`: `APP_VERSION` is `2.2.0`.
+
+### Fixed
+
+- `project/metadata.py`: `test_files` counted every file under `tests/`, so a shared helper such as `tests/support.py` made ReadmeBuilder report 45 tests in 6 files. It now counts the files that hold at least one test.
+- `README.md` was again a copy of a folder README (`project/README.md`), and `docs/README_STANDARD.md` was missing. Both are restored; the standard is now written by the program.
+
+### Removed
+
+- `README_SECTIONS` from `documents/readme.py`; it is in `documents/standard.py`.
+- The To do under License when a project has no license file, and the To do under Features when the scan finds at least three features.
+
+### Verification
+
+Run on Linux with Python 3.12: `python -m unittest discover -s tests` ran 54 tests, OK, and `python -m pytest` passed the same 54. ReadmeBuilder run on itself reported no problems in any of its six README.md files and no To do in its draft. The window's wiring was exercised with a stand-in tkinter module: **Add Every Folder Inside** on a folder of two projects followed by **Build README Draft** wrote a collection README into that folder. Every module named in a Communication / relationships section matches the imports in the code. Not run: Windows, macOS, Python 3.10 and 3.11, and the real desktop window, which has no automated test and was not opened, because this machine's Python has no tkinter.
+
+## [2.1.2] - 2026-12-20 - Root README restored and every module header reviewed
+
+ReadmeBuilder 2.1.2 is a documentation release. The root `README.md` had been replaced by a copy of `tests/README.md`, so the first file a reader opens described the test folder instead of the program. It is the project README again, in the twelve-section standard layout, and now opens its Usage section with a quick start for the window. Every Python file's six-section header was reviewed once more: the public functions each module offers are named with what they return, behaviour the headers left unstated is described, and paragraphs that had been wrapped unevenly are rewrapped to 100 characters.
+
+Program behaviour is unchanged. Output file names, command-line options, the window, manifest keys and values other than `version`, and the draft's layout are the same as in 2.1.1, and nothing needs to be migrated. Python 3.10 remains the minimum, and this release adds no dependency, no configuration file, and no network access.
+
+### Added
+
+- `tests/test_documents.py`: `test_readmebuilder_describes_itself` now also requires the root `README.md` to start with `# ReadmeBuilder` and to have every standard section, so a folder README copied over the project README fails the suite. Still 45 tests; no test was added or removed.
+- `README.md`: a Quick start under Usage (open `run.py`, choose the folder, build, finish the draft), a note that `--output-dir` keeps drafts out of the project being described, and a Known Limitations entry that the window always writes into the project folder.
+
+### Changed
+
+- `README.md`: restored as the project README, written for someone opening the program for the first time. The overview says what the program does in plain terms and points to `run.py`; Usage has a numbered quick start for the window and a table of the files a run writes; Requirements says where tkinter comes from; Known Limitations says what closing the window during a build leaves behind. The Project Structure section says every folder has its own README and every Python file a six-section header, and the Configuration section names `project/files.py` for the exclusions and `version.py` for the output names.
+- Module headers now name each module's entry points and their results: `build_analysis` (`documents/analysis.py`), `check_readmes` and `ReadmeCheck.clean` (`documents/check.py`), `build_manifest` and how `documents/build.py` serialises it (`documents/manifest.py`), `build_readme`, `DraftReadme`, and `command` (`documents/readme.py`), `list_project` and `ProjectFiles` (`project/files.py`), `read_metadata` (`project/metadata.py`), `analyze_python` and `analyze_module` (`project/python_code.py`), `scan_project` (`project/scan.py`), and `run_tool` (`tests/test_cli.py`).
+- `run.py`: the header names `sys` among its imports, states that nothing imports it, says that opening it from a file manager without arguments opens the window, and introduces its Examples with the folder they run from, like every other header.
+- `cli.py`: Known limitations says nothing is printed until every file has been written.
+- `documents/analysis.py`: the header describes the attribution line at the end of the page.
+- `documents/readme.py`: Edge cases says the draft's byline gives the version number found, even for a project whose own README links to `version.py`.
+- `gui/window.py`: Edge cases says the window always writes into the project folder; its wrapping is evened out.
+- `tests/test_python_code.py`: Purpose is rewritten as separate sentences instead of one run-on list.
+- `tests/test_documents.py`: Purpose describes the new root README checks.
+- `version.py`: `APP_VERSION` is `2.1.2`.
+
+### Fixed
+
+- `README.md` described `tests/` instead of ReadmeBuilder. The self-description test failed on it (`support.py`, `test_cli.py`, and the other test file names were reported as paths that do not exist from the root), and now passes.
+
+### Removed
+
+- `README_DRAFT.md`, `README_ANALYSIS.md`, and `README_BUILDER_MANIFEST.json` from the project root, again. They were written by a run of 2.1.0 on this folder and still described that version.
+
+### Verification
+
+Run on Linux with Python 3.12: `python -m unittest discover -s tests` ran 45 tests, OK, and `python -m pytest` passed the same 45. Every non-test header still has its six sections in order with no line over 100 characters, and every module named in a Communication / relationships section matches the imports in the code. A run of ReadmeBuilder on itself with `--folders` and `--output-dir` reported no problems in any of the six README.md files. Not run: Windows, macOS, Python 3.10 and 3.11, and the desktop window, which has no automated test and was not opened.
+
 ## [2.1.1] - 2026-12-20 - Documentation pass, a README for every folder, one source for the version, and the byline no longer read as the overview
 
 ReadmeBuilder 2.1.1 is a documentation release with one correction. Every Python file's six-section header was checked against the code beneath it and corrected where it had drifted: import and imported-by lists now match the real imports, constants and functions the headers left out are named, a test-counting rule that described the wrong behaviour is restated, and history that belonged in this changelog is gone from the headers. Every test file's example now runs the suite with the standard library's unittest, which needs nothing installed. ReadmeBuilder now has its own README.md in the standard layout, and docs/, documents/, gui/, project/, and tests/ each have a README.md that describes only that folder.

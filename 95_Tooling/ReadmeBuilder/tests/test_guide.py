@@ -1,0 +1,98 @@
+"""
+File: tests/test_guide.py
+
+Purpose
+-------
+Verify documents/guide.py, the 200-level reading guide: level 0 is empty, every level from 1 to 200
+  gives a different guide on a project with enough findings, each 40-step band uses its own voice,
+  the within-band knobs (file roles, line numbers, docstrings) switch on at their steps, findings
+  grow with the level, private names are hidden, and out-of-range levels are refused.
+
+Communication / relationships
+-----------------------------
+Imports tests/support.py (ProjectCase), documents/guide.py, project/scan.py.
+
+Settings / parameters
+---------------------
+big_project() writes 6 modules with 40 public functions each plus data files: over 240 findings.
+
+Edge cases
+----------
+A tiny project reaches a plateau; the guide stays valid and never invents findings.
+
+Known limitations
+-----------------
+Checks structure and distinctness, not how well the prose reads.
+
+Examples
+--------
+    python -m unittest tests.test_guide
+"""
+
+import unittest
+
+from support import ProjectCase
+from documents.guide import BAND, MAX_LEVEL, VOICES, findings, reading_guide
+from project.scan import scan_project
+
+
+class GuideTests(ProjectCase):
+    def big_project(self):
+        files = {"run.py": '"""Start the lab tool."""\nimport mod0\nif __name__ == "__main__": pass\n',
+                 "data/table.csv": "a,b\n", "config.toml": "x = 1\n"}
+        for m in range(6):
+            body = f'"""Module {m} does part {m}."""\n' + "".join(
+                f'def f{m}_{i}(a, b=1):\n    """Compute item {i}."""\n\n' for i in range(40)) + "def _hidden(): pass\n"
+            files[f"mod{m}.py"] = body
+        self.write(files)
+        return scan_project(self.root)
+
+    def test_every_level_is_different(self):
+        scan = self.big_project()
+        outputs = [reading_guide(scan, level) for level in range(MAX_LEVEL + 1)]
+        self.assertEqual(outputs[0], "")
+        self.assertEqual(len(set(outputs)), MAX_LEVEL + 1)
+
+    def test_each_band_has_its_voice(self):
+        scan = self.big_project()
+        for band, (name, _intent) in enumerate(VOICES):
+            with self.subTest(voice=name):
+                self.assertIn(f"**{name}:**", reading_guide(scan, band * BAND + 1))
+        self.assertIn("| To work on | Open |", reading_guide(scan, 2 * BAND + 1))
+        self.assertIn("| File | Line | Kind | Signature | Description |", reading_guide(scan, MAX_LEVEL))
+
+    def test_knobs_switch_on_in_order(self):
+        scan = self.big_project()
+        ref = 4 * BAND + 1                           # Reference voice, step 0
+        self.assertIn("| `mod0.py` |  | Function |", reading_guide(scan, ref + 19))
+        self.assertIn("| `mod0.py` | 2 | Function |", reading_guide(scan, ref + 20))
+        self.assertNotIn("Compute item", reading_guide(scan, ref + 29))
+        self.assertIn("Compute item", reading_guide(scan, ref + 30))
+
+    def test_file_roles_switch_on_at_step_ten(self):
+        self.write({"run.py": '"""Tiny."""\nif __name__ == "__main__": pass\n', "config.toml": "x = 1\n"})
+        scan = scan_project(self.root)
+        self.assertNotIn("config.toml", reading_guide(scan, 10))
+        self.assertIn("`config.toml`: TOML configuration.", reading_guide(scan, 11))
+
+    def test_findings_grow_and_hide_private_names(self):
+        scan = self.big_project()
+        rows = [reading_guide(scan, level).count("\n| ") for level in range(BAND * 4 + 1, MAX_LEVEL + 1)]
+        self.assertEqual(rows, sorted(rows))
+        self.assertNotIn("_hidden", reading_guide(scan, MAX_LEVEL))
+
+    def test_small_project_plateaus_without_inventing(self):
+        self.write({"run.py": '"""Tiny."""\nif __name__ == "__main__": pass\n'})
+        scan = scan_project(self.root)
+        self.assertEqual(reading_guide(scan, 5), reading_guide(scan, 6))
+        self.assertIn("Tiny.", reading_guide(scan, 200))
+
+    def test_out_of_range(self):
+        scan = self.big_project()
+        for bad in (-1, MAX_LEVEL + 1):
+            with self.assertRaises(ValueError):
+                reading_guide(scan, bad)
+
+
+if __name__ == "__main__":
+    unittest.main()
