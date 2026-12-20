@@ -3,35 +3,38 @@ File: project/scan.py
 
 Purpose
 -------
-Scan a project once and hold everything the three documents describe (ProjectScan): its
-  readable name, the files and tree from project/files.py, the Python analysis from
-  project/python_code.py, file-type counts, top-level components, license, version, and
-  dependency files, whether it has a window or a command line, what kind of project it is, and
-  the description taken from its main entry point. Version 1.0.0 analyzed every Python file three
-  times, once per document; the documents now share this one scan.
+Scan a project once and hold everything the documents describe (ProjectScan): the files and tree
+  from project/files.py, the Python analysis from project/python_code.py, the project's own facts
+  from project/metadata.py, file-type counts, top-level components, license and version files,
+  whether it has a window or a command line, what kind of project it is, and the description the
+  README opens with. Every document in a run is built from this one scan.
 
 Communication / relationships
 -----------------------------
-Imports project/files.py (list_project) and project/python_code.py (analyze_python). Imported by
-  documents/build.py (scan_project, validate_root) and by documents/readme.py,
-  documents/analysis.py, and documents/manifest.py (ProjectScan, for type annotations).
+Imports project/files.py (list_project), project/python_code.py (analyze_python), and
+  project/metadata.py (read_metadata). Imported by documents/build.py (scan_project,
+  validate_root) and by every module in documents/ (ProjectScan).
 
 Settings / parameters
 ---------------------
-validate_root resolves the folder and refuses one that is missing or is a file. readable_name
-  turns a folder name into a title: separators (_ - .) become spaces, a word that already has
-  capitals keeps them (ReadmeBuilder stays ReadmeBuilder), known short words take their usual
-  form (API, CLI, GUI, JSON, CSV, AI, UI, URL, PDF, ID), and other words are capitalized.
-  LICENSE_NAMES and VERSION_NAMES are the root files looked for, case-insensitively.
-  EXAMPLES_PER_COMPONENT (5) caps the example files listed per top-level folder.
+validate_root resolves the folder and refuses one that is missing or is a file. The project's name
+  is its own APP_NAME or __title__ constant, pyproject.toml or package.json name, the title
+  of its existing README.md, else readable_name(folder): separators (_ - .) become spaces, a word that already has capitals keeps
+  them (ReadmeBuilder stays ReadmeBuilder), known short words take their usual form (API, CLI, GUI,
+  JSON, CSV, AI, UI, URL, PDF, ID), and other words are capitalized. LICENSE_NAMES and
+  VERSION_NAMES are the root files looked for, case-insensitively. EXAMPLES_PER_COMPONENT (5) caps
+  the example files listed per top-level folder.
+
+The description, first found wins, with its source in description_source: the lead paragraph of
+  the existing README.md ("README.md"), the pyproject.toml or package.json description, the
+  Purpose of the main entry point, the Purpose of the first module that has one; else empty, and
+  the README writes a placeholder.
 
 Edge cases
 ----------
 has_window is true when a non-test module imports tkinter; has_command_line when one uses
-  argparse or sys.argv. A main block alone does not make a command line. The description is the
-  Purpose (or first docstring paragraph) of the best entry point, else of the first module that
-  has one, else empty, and the README then uses a sentence built from project_type. created is
-  local time on a 12-hour clock with the zone name, such as 2026-12-19 08:06:11 PM EST.
+  argparse or sys.argv. A main block alone does not make a command line. created is local time on
+  a 12-hour clock with the zone name, such as 2026-12-19 08:06:11 PM EST.
 
 Known limitations
 -----------------
@@ -46,21 +49,21 @@ From the folder containing run.py:
 
     from pathlib import Path
     from project.scan import scan_project, validate_root
-
     scan = scan_project(validate_root(Path("/path/to/project")))
-    print(scan.name, scan.project_type, scan.python.entry_points)
+    print(scan.name, scan.metadata.version, scan.project_type, scan.python.entry_points)
 """
 
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 import datetime
 import re
 
 from project.files import ProjectFiles, list_project
-from project.python_code import PythonSummary, analyze_python
+from project.metadata import ProjectMetadata, read_metadata
+from project.python_code import ModuleInfo, PythonSummary, analyze_python
 
 LICENSE_NAMES = ("license", "license.md", "license.txt", "copying", "copying.txt")
 VERSION_NAMES = ("version.py", "version.txt", "version", "pyproject.toml", "package.json")
@@ -84,9 +87,10 @@ class ProjectScan:
     created: str
     listing: ProjectFiles
     python: PythonSummary
+    metadata: ProjectMetadata
     extension_counts: dict[str, int]
     components: tuple[Component, ...]
-    root_files: frozenset[str] = field(default_factory=frozenset)   # lower-case names of files directly in the root
+    root_files: frozenset[str]          # lower-case names of files directly in the root
     license_file: str = ""
     version_file: str = ""
 
@@ -105,6 +109,9 @@ class ProjectScan:
     @property
     def has_readme(self) -> bool:
         return "readme.md" in self.root_files
+
+    def module(self, path: str) -> ModuleInfo | None:
+        return next((module for module in self.python.modules if module.path == path), None)
 
     @property
     def project_type(self) -> str:
@@ -125,11 +132,20 @@ class ProjectScan:
         return "project"
 
     @property
+    def description_and_source(self) -> tuple[str, str]:
+        if self.metadata.readme_lead:
+            return self.metadata.readme_lead, "README.md"
+        if self.metadata.description:
+            return self.metadata.description, self.metadata.sources.get("description", "")
+        entry = self.module(self.entry_point) if self.entry_point else None
+        if entry and entry.purpose:
+            return entry.purpose, entry.path
+        module = next((module for module in self.python.modules if module.purpose and not module.error), None)
+        return (module.purpose, module.path) if module else ("", "")
+
+    @property
     def description(self) -> str:
-        by_path = {module.path: module for module in self.python.modules}
-        if self.entry_point and by_path[self.entry_point].purpose:
-            return by_path[self.entry_point].purpose
-        return next((module.purpose for module in self.python.modules if module.purpose and not module.error), "")
+        return self.description_and_source[0]
 
 
 def validate_root(root: Path) -> Path:
@@ -172,14 +188,17 @@ def _components(files: tuple[PurePosixPath, ...]) -> tuple[Component, ...]:
 
 def scan_project(root: Path) -> ProjectScan:
     listing = list_project(root)
+    python = analyze_python(root, listing.files)
+    metadata = read_metadata(root, listing.files, python)
     root_files = frozenset(path.name.lower() for path in listing.files if len(path.parts) == 1)
     original = {path.name.lower(): path.name for path in listing.files if len(path.parts) == 1}
     return ProjectScan(
         root=root,
-        name=readable_name(root.name),
+        name=metadata.name or readable_name(root.name),
         created=datetime.datetime.now().astimezone().strftime("%Y-%m-%d %I:%M:%S %p %Z"),
         listing=listing,
-        python=analyze_python(root, listing.files),
+        python=python,
+        metadata=metadata,
         extension_counts=dict(sorted(Counter(path.suffix.lower() or "(no extension)" for path in listing.files).items())),
         components=_components(listing.files),
         root_files=root_files,

@@ -4,48 +4,63 @@ File: project/python_code.py
 Purpose
 -------
 Read a project's Python files the way Python itself does, through the ast module, and report
-  what a README needs: each module's purpose, its top-level classes and functions, what it
-  imports, whether it can be run (an if __name__ == "__main__": block), and whether it uses
-  argparse, sys.argv, or tkinter; then sort the imports into standard library, internal, and
-  possibly third-party, and rank the likely entry points.
+  what a README needs from each one: its documented purpose and the other sections of its header,
+  its top-level classes and functions, what it imports, whether it can be run, the command-line
+  options it declares, the environment variables it reads, the Python version it insists on, its
+  identity constants (version, author, name), and how many tests it holds. Across the project it
+  sorts the imports into standard library, internal, and possibly third-party, and ranks the
+  likely entry points.
 
 Communication / relationships
 -----------------------------
-Imports nothing from the application. Imported by project/scan.py (analyze_python, PythonSummary,
-  ModuleInfo).
+Imports nothing from the application. Imported by project/scan.py (analyze_python,
+  PythonSummary, ModuleInfo), project/metadata.py (PythonSummary, is_test_path, paragraphs),
+  documents/readme.py (is_test_path, statements), documents/folders.py (first_sentence,
+  is_test_path), and documents/analysis.py (ENTRY_FILENAMES).
 
 Settings / parameters
 ---------------------
 MAX_SOURCE_BYTES (2,000,000) is the largest file parsed; MAX_MODULES (400) the most modules
-  analyzed; MAX_LISTED (12) the most classes and functions kept per module. STDLIB_MODULES is
-  sys.stdlib_module_names plus __future__. ENTRY_FILENAMES ranks conventional entry-point names
-  (run.py, main.py, app.py, cli.py, __main__.py, launcher.py). A module is an entry point when it
-  has a main block or one of those names, and is not a test (under tests/ or test/, or named
-  test_*.py or *_test.py). Entry points are ranked by: main block, conventional name, closeness to
-  the root, then path. A module's purpose is the Purpose section of a six-section header
-  docstring; when that is shorter than MIN_PURPOSE_WORDS (5) words, such as a bare project name,
-  it is the first paragraph of at least five words outside the other five standard sections, and
-  without sections the docstring's first paragraph. Its summary is the first sentence of that,
-  at most 200 characters.
+  analyzed; MAX_LISTED (12) the most classes and functions kept per module; MAX_SUMMARY_CHARS
+  (200) the longest one-sentence summary. STDLIB_MODULES is sys.stdlib_module_names plus
+  __future__. ENTRY_FILENAMES ranks conventional entry-point names (run.py, main.py, app.py,
+  cli.py, __main__.py, launcher.py). IDENTITY_NAMES are the top-level string constants kept as
+  identity: __version__, VERSION, APP_VERSION, __author__, AUTHOR, APP_NAME, __title__.
+
+A header section is a line of text over a line of at least three dashes, as in the six-section
+  headers (Purpose; Communication / relationships; Settings / parameters; Edge cases; Known
+  limitations; Examples). ModuleInfo.sections keeps every such section with its line breaks and
+  indentation as written, so an Examples section can be shown as code (lines indented four or
+  more spaces) and a list of limitations as separate statements (lines starting at the margin). A module's purpose is its
+  Purpose section; when that is shorter than MIN_PURPOSE_WORDS (5) words, such as a bare project
+  name, it is the first paragraph of at least five words outside the other standard sections, and
+  a docstring without sections uses its first paragraph. The summary is the first sentence.
+
+Command-line options are the literal arguments of every <parser>.add_argument(...) call, with
+  the help= text when it is a plain string. Environment variables are the literal names in
+  os.environ[...], os.environ.get(...), and os.getenv(...). The required Python version comes from
+  a comparison of sys.version_info with a literal tuple, such as sys.version_info < (3, 10).
+  Tests are functions named test_* at the top level or inside a class.
 
 Edge cases
 ----------
 Every signal comes from the syntax tree, not from text: a file that merely contains the words
-  "sys.argv", "tkinter", or "__main__" in a string or comment does not count (version 1.0.0
-  searched the text, so its own analysis.py, which tests for those words, was reported as the
-  project's GUI entry point). Only top-level classes and functions are listed, async ones
-  included; methods and nested functions are not. Relative imports (from . import x) are
-  internal. A file that is too large, cannot be read, does not parse, or is nested too deeply for Python's
-  parser (which raises RecursionError or MemoryError rather than SyntaxError) is listed with the
-  reason in error and contributes nothing else. Files are decoded as UTF-8 (a byte-order mark is
-  dropped and invalid bytes replaced).
+  "sys.argv", "tkinter", or "__main__" in a string or comment does not count. Only top-level
+  classes and functions are listed, async ones included. Relative imports (from . import x) are
+  internal. A file that is too large, cannot be read, does not parse, or is nested too deeply for
+  Python's parser (which raises RecursionError or MemoryError rather than SyntaxError) is listed
+  with the reason in error and contributes nothing else. Files are decoded as UTF-8 (a
+  byte-order mark is dropped and invalid bytes replaced). Control characters in docstrings are
+  replaced by spaces before they reach a document.
 
 Known limitations
 -----------------
 Imports inside functions and conditional imports count like any other. Whether an import is
   third-party is a guess: anything that is neither standard library nor a module or top-level
-  folder of the project. A program started some other way (a console_scripts entry, python -m
-  package) is found only if it has a main block or a conventional name.
+  folder of the project. Options added through a loop, a helper, or a non-argparse library
+  (click, typer) are not found, and help text built at run time is left out. A program started
+  some other way (a console_scripts entry, python -m package) is found only if it has a main block
+  or a conventional name.
 
 Examples
 --------
@@ -53,14 +68,13 @@ From the folder containing run.py:
 
     from pathlib import Path, PurePosixPath
     from project.python_code import analyze_python
-
     summary = analyze_python(Path("/path/to/project"), [PurePosixPath("run.py")])
     print(summary.entry_points, summary.external_imports)
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 import ast
 import sys
@@ -69,8 +83,22 @@ MAX_SOURCE_BYTES = 2_000_000
 MAX_MODULES = 400
 MAX_LISTED = 12
 MAX_SUMMARY_CHARS = 200
+MIN_PURPOSE_WORDS = 5
 STDLIB_MODULES = frozenset(sys.stdlib_module_names) | {"__future__"}
 ENTRY_FILENAMES = ("run.py", "main.py", "app.py", "cli.py", "__main__.py", "launcher.py")
+IDENTITY_NAMES = ("__version__", "VERSION", "APP_VERSION", "__author__", "AUTHOR", "APP_NAME", "__title__")
+STANDARD_SECTIONS = ("Purpose", "Communication / relationships", "Settings / parameters", "Edge cases",
+                     "Known limitations", "Examples")
+
+
+@dataclass(frozen=True)
+class Option:
+    flags: tuple[str, ...]      # ("root",) for a positional, ("-o", "--output-dir") for an option
+    help: str = ""
+
+    @property
+    def positional(self) -> bool:
+        return not self.flags[0].startswith("-")
 
 
 @dataclass(frozen=True)
@@ -80,11 +108,20 @@ class ModuleInfo:
     purpose: str = ""
     classes: tuple[str, ...] = ()
     functions: tuple[str, ...] = ()
-    imports: frozenset[str] = frozenset()
+    imports: frozenset[str] = frozenset()            # top-level names: "project" for project.files
+    imported_modules: frozenset[str] = frozenset()   # dotted names: "project.files"
+    sections: dict[str, str] = field(default_factory=dict)
+    options: tuple[Option, ...] = ()
+    env_vars: frozenset[str] = frozenset()
+    python_requires: tuple[int, ...] = ()
+    identity: dict[str, str] = field(default_factory=dict)
+    test_count: int = 0
     has_main_block: bool = False
     uses_argparse: bool = False
     uses_sys_argv: bool = False
     uses_tkinter: bool = False
+    uses_pytest: bool = False
+    uses_unittest: bool = False
     error: str = ""
 
 
@@ -97,13 +134,32 @@ class PythonSummary:
     external_imports: tuple[str, ...]
     entry_points: tuple[str, ...]      # best first
 
+    def _app_modules(self):
+        return (module for module in self.modules if not module.error and not is_test_path(module.path))
+
     @property
     def uses_tkinter(self) -> bool:
-        return any(module.uses_tkinter for module in self.modules if not is_test_path(module.path))
+        return any(module.uses_tkinter for module in self._app_modules())
 
     @property
     def uses_command_line(self) -> bool:
-        return any(module.uses_argparse or module.uses_sys_argv for module in self.modules if not is_test_path(module.path))
+        return any(module.uses_argparse or module.uses_sys_argv for module in self._app_modules())
+
+    @property
+    def options(self) -> tuple[Option, ...]:
+        seen: dict[tuple[str, ...], Option] = {}
+        for module in self._app_modules():
+            for option in module.options:
+                seen.setdefault(option.flags, option)
+        return tuple(seen.values())
+
+    @property
+    def env_vars(self) -> tuple[str, ...]:
+        return tuple(sorted(set().union(*(module.env_vars for module in self._app_modules()))))
+
+    @property
+    def python_requires(self) -> tuple[int, ...]:
+        return max((module.python_requires for module in self._app_modules()), default=())
 
 
 def is_test_path(path: str) -> bool:
@@ -112,8 +168,12 @@ def is_test_path(path: str) -> bool:
     return bool({"tests", "test"} & {part.lower() for part in parts[:-1]}) or name.startswith("test_") or name.endswith("_test.py")
 
 
+def _is_underline(text: str) -> bool:
+    return len(text) >= 3 and set(text) == {"-"}
+
+
 def header_sections(docstring: str) -> dict[str, str]:
-    """The sections of a docstring written as 'Title' over a line of dashes, each joined into one paragraph."""
+    """Every 'Title' over a line of dashes, with its text: line breaks and indentation kept, blank edges trimmed."""
     lines = docstring.splitlines()
     sections: dict[str, list[str]] = {}
     current = None
@@ -122,22 +182,55 @@ def header_sections(docstring: str) -> dict[str, str]:
         if index == skip:
             continue
         following = lines[index + 1].strip() if index + 1 < len(lines) else ""
-        if line.strip() and len(following) >= 3 and set(following) == {"-"}:
+        if line.strip() and _is_underline(following):
             current = line.strip()
             sections[current] = []
             skip = index + 1
         elif current is not None:
-            sections[current].append(line.strip())
-    return {title: " ".join(part for part in parts if part) for title, parts in sections.items()}
+            sections[current].append(line)
+    return {title: "\n".join(body).strip("\n") for title, body in sections.items()}
 
 
-STANDARD_SECTIONS = ("Purpose", "Communication / relationships", "Settings / parameters", "Edge cases",
-                     "Known limitations", "Examples")
-MIN_PURPOSE_WORDS = 5
+def as_paragraph(text: str) -> str:
+    """Section text joined into one line, for a summary or a table cell."""
+    return " ".join(line.strip() for line in text.splitlines() if line.strip())
 
 
-def _paragraphs(docstring: str) -> list[tuple[str, str]]:
-    """(section title or "", paragraph) for every paragraph, headings, their underlines, and File: lines left out."""
+def statements(text: str) -> list[str]:
+    """
+    Separate statements of six-section header text: a line at the margin starts one, lines indented
+    less than four spaces continue it, and a blank line or a code line (four or more spaces) ends it.
+    """
+    found: list[str] = []
+    current: list[str] = []
+    for line in text.splitlines() + [""]:
+        indent = len(line) - len(line.lstrip())
+        if not line.strip() or indent >= 4:
+            if current:
+                found.append(" ".join(current))
+                current = []
+        elif indent == 0 and current:
+            found.append(" ".join(current))
+            current = [line.strip()]
+        else:
+            current.append(line.strip())
+    return found
+
+
+def paragraphs(text: str) -> list[str]:
+    """Blank-line-separated paragraphs of section text, each joined into one line."""
+    found, current = [], []
+    for line in text.splitlines() + [""]:
+        if line.strip():
+            current.append(line.strip())
+        elif current:
+            found.append(" ".join(current))
+            current = []
+    return found
+
+
+def _docstring_paragraphs(docstring: str) -> list[tuple[str, str]]:
+    """(section title or "", paragraph) for every paragraph; headings, underlines, and File: lines left out."""
     lines = docstring.splitlines()
     found: list[tuple[str, str]] = []
     section, paragraph = "", []
@@ -150,10 +243,10 @@ def _paragraphs(docstring: str) -> list[tuple[str, str]]:
     for index, line in enumerate(lines):
         text = line.strip()
         following = lines[index + 1].strip() if index + 1 < len(lines) else ""
-        if text and len(following) >= 3 and set(following) == {"-"}:
+        if text and _is_underline(following):
             flush()
             section = text
-        elif not text or (len(text) >= 3 and set(text) == {"-"}):
+        elif not text or _is_underline(text):
             flush()
         elif not text.startswith(("File:", "#!")):
             paragraph.append(text)
@@ -161,25 +254,26 @@ def _paragraphs(docstring: str) -> list[tuple[str, str]]:
     return found
 
 
-def describe_docstring(docstring: str) -> tuple[str, str]:
-    """
-    (summary, purpose) from a module docstring. The purpose is the Purpose section of a six-section
-    header, or, when that is shorter than MIN_PURPOSE_WORDS words (a bare name), the first paragraph
-    of at least that many words outside the other five standard sections; without sections it is
-    the first paragraph.
-    """
-    clean = "".join(char if char.isprintable() or char in "\n\t" else " " for char in docstring)
-    purpose = header_sections(clean).get("Purpose", "")
-    if len(purpose.split()) < MIN_PURPOSE_WORDS:
-        fallback = next((text for section, text in _paragraphs(clean)
-                         if section not in STANDARD_SECTIONS[1:] and len(text.split()) >= MIN_PURPOSE_WORDS), "")
-        purpose = fallback or purpose or next((text for _section, text in _paragraphs(clean)), "")
-    sentence = purpose.split(". ")[0].strip()
-    if sentence and not sentence.endswith((".", "!", "?")):
+def first_sentence(text: str) -> str:
+    sentence = text.split(". ")[0].strip()
+    if sentence and not sentence.endswith((".", "!", "?", ":")):
         sentence += "."
     if len(sentence) > MAX_SUMMARY_CHARS:
         sentence = sentence[: MAX_SUMMARY_CHARS - 1].rstrip() + "…"
-    return sentence, purpose
+    return sentence
+
+
+def describe_docstring(docstring: str) -> tuple[str, str, dict[str, str]]:
+    """(summary, purpose, sections) from a module docstring; see Settings / parameters above."""
+    clean = "".join(char if char.isprintable() or char in "\n\t" else " " for char in docstring)
+    sections = header_sections(clean)
+    purpose = as_paragraph(sections.get("Purpose", ""))
+    if len(purpose.split()) < MIN_PURPOSE_WORDS:
+        found = _docstring_paragraphs(clean)
+        fallback = next((text for section, text in found
+                         if section not in STANDARD_SECTIONS[1:] and len(text.split()) >= MIN_PURPOSE_WORDS), "")
+        purpose = fallback or purpose or next((text for _section, text in found), "")
+    return first_sentence(purpose), purpose, sections
 
 
 def _is_main_block(node: ast.stmt) -> bool:
@@ -194,6 +288,28 @@ def _is_main_block(node: ast.stmt) -> bool:
     return has_name and has_main
 
 
+def _is_dotted(node: ast.AST, first: str, second: str) -> bool:
+    return isinstance(node, ast.Attribute) and node.attr == second and isinstance(node.value, ast.Name) and node.value.id == first
+
+
+def _string(node: ast.AST | None) -> str | None:
+    return node.value if isinstance(node, ast.Constant) and isinstance(node.value, str) else None
+
+
+def _version_tuple(node: ast.AST) -> tuple[int, ...]:
+    if isinstance(node, ast.Tuple) and node.elts and all(isinstance(item, ast.Constant) and type(item.value) is int for item in node.elts):
+        return tuple(item.value for item in node.elts)
+    return ()
+
+
+def _option(node: ast.Call) -> Option | None:
+    flags = tuple(text for text in (_string(arg) for arg in node.args) if text is not None)
+    if not flags or len(flags) != len(node.args):
+        return None
+    help_text = next((_string(keyword.value) or "" for keyword in node.keywords if keyword.arg == "help"), "")
+    return Option(flags, " ".join(help_text.split()))
+
+
 def analyze_module(root: Path, relative: PurePosixPath) -> ModuleInfo:
     path = root.joinpath(*relative.parts)
     name = relative.as_posix()
@@ -205,27 +321,62 @@ def analyze_module(root: Path, relative: PurePosixPath) -> ModuleInfo:
         return ModuleInfo(name, error=f"could not be read ({exc.strerror or exc})")
     try:
         tree = ast.parse(source, filename=name)
+        nodes = list(ast.walk(tree))
     except (SyntaxError, ValueError) as exc:
         line = getattr(exc, "lineno", None)
         return ModuleInfo(name, error=f"does not parse (line {line})" if line else "does not parse")
     except (RecursionError, MemoryError):
         return ModuleInfo(name, error="nested too deeply to analyze")
-    summary, purpose = describe_docstring(ast.get_docstring(tree) or "")
+    summary, purpose, sections = describe_docstring(ast.get_docstring(tree) or "")
     imports: set[str] = set()
+    dotted: set[str] = set()
+    options: list[Option] = []
+    env_vars: set[str] = set()
+    requires: tuple[int, ...] = ()
     uses_sys_argv = False
-    for node in ast.walk(tree):
+    tests = 0
+    for node in nodes:
         if isinstance(node, ast.Import):
-            imports.update(alias.name.split(".")[0] for alias in node.names)
+            for alias in node.names:
+                imports.add(alias.name.split(".")[0])
+                dotted.add(alias.name)
         elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
             imports.add(node.module.split(".")[0])
-        elif isinstance(node, ast.Attribute) and node.attr == "argv" and isinstance(node.value, ast.Name) and node.value.id == "sys":
+            dotted.add(node.module)
+            dotted.update(f"{node.module}.{alias.name}" for alias in node.names if alias.name != "*")
+        elif _is_dotted(node, "sys", "argv"):
             uses_sys_argv = True
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            if node.func.attr == "add_argument":
+                option = _option(node)
+                if option:
+                    options.append(option)
+            elif node.args and (_is_dotted(node.func, "os", "getenv")
+                                or (node.func.attr == "get" and _is_dotted(node.func.value, "os", "environ"))):
+                if _string(node.args[0]):
+                    env_vars.add(_string(node.args[0]))
+        elif isinstance(node, ast.Subscript) and _is_dotted(node.value, "os", "environ") and _string(node.slice):
+            env_vars.add(_string(node.slice))
+        elif isinstance(node, ast.Compare) and len(node.comparators) == 1:
+            sides = (node.left, node.comparators[0])
+            if any(_is_dotted(side, "sys", "version_info") for side in sides):
+                requires = max(requires, *(_version_tuple(side) for side in sides))
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test"):
+            tests += 1
+    identity = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            if node.targets[0].id in IDENTITY_NAMES and _string(node.value) is not None:
+                identity[node.targets[0].id] = _string(node.value)
     classes = [node.name for node in tree.body if isinstance(node, ast.ClassDef)]
     functions = [node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))]
     return ModuleInfo(
         name, summary, purpose, tuple(classes[:MAX_LISTED]), tuple(functions[:MAX_LISTED]), frozenset(imports),
+        frozenset(dotted), sections, tuple(options), frozenset(env_vars), requires, identity,
+        test_count=tests if is_test_path(name) else 0,
         has_main_block=any(_is_main_block(node) for node in tree.body),
         uses_argparse="argparse" in imports, uses_sys_argv=uses_sys_argv, uses_tkinter="tkinter" in imports,
+        uses_pytest="pytest" in imports, uses_unittest="unittest" in imports,
     )
 
 

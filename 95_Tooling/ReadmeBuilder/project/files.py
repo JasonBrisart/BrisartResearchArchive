@@ -10,14 +10,16 @@ Decide which files of a project ReadmeBuilder looks at, and draw the project's f
 Communication / relationships
 -----------------------------
 Imports version.py (OUTPUT_FILENAMES, so the tool's own drafts are never scanned). Imported by
-  project/scan.py (list_project, ProjectFiles) and documents/analysis.py and documents/readme.py
-  (visible, for names written into Markdown).
+  project/scan.py (list_project, ProjectFiles), documents/build.py (TEMPORARY_PREFIX), and
+  documents/analysis.py, documents/readme.py, and documents/folders.py (visible, for names written
+  into Markdown).
 
 Settings / parameters
 ---------------------
 EXCLUDED_DIRS: version-control, virtual-environment, cache, editor, build-output, and
   dependency folders, plus PROJECT_CONTEXT_EXPORTS (Project Context Helper's exports). They are
-  matched by exact name at any depth. EXCLUDED_FILES: the three outputs and files that hold
+  matched by exact name at any depth. EXCLUDED_FILES: ReadmeBuilder's outputs (matched at any depth, so
+  folder drafts are never scanned either) and files that hold
   secrets by convention (.env variants, credential stores, SSH private keys). EXCLUDED_SUFFIXES:
   key and certificate files and compiled Python. TEMPORARY_PREFIX (.readmebuilder-) marks the
   temporary files documents/build.py writes before moving them into place; one left by a crash is

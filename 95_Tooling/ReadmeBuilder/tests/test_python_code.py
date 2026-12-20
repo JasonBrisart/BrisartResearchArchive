@@ -10,7 +10,10 @@ Verify the Python analysis (project/python_code.py): signals come from the synta
   internal; imports are sorted into standard library, internal, and possibly third-party; entry
   points leave out tests and rank by main block, name, and depth; purposes come from six-section
   headers, with a short Purpose falling back to a real paragraph; and unparsable, oversized,
-  undecodable, and too-deeply-nested files are reported, not fatal.
+  undecodable, and too-deeply-nested files are reported, not fatal. Also: header
+  sections keep their line breaks and indentation, Known limitations splits into statements at
+  the margin, and argparse options (with help), environment variables, the required Python
+  version, identity constants, test counts, and dotted import names are read.
 
 Communication / relationships
 -----------------------------
@@ -41,7 +44,7 @@ import unittest
 from support import ProjectCase
 
 from project import python_code
-from project.python_code import analyze_module, analyze_python, describe_docstring, is_test_path
+from project.python_code import analyze_module, analyze_python, describe_docstring, is_test_path, statements
 
 HEADER = '''"""
 File: tool.py
@@ -83,7 +86,8 @@ class ModuleTests(ProjectCase):
             self.assertIn("not read", self.module("x = 1234567890\n", "big.py").error)
 
     def test_six_section_header_gives_the_purpose(self):
-        summary, purpose = describe_docstring(HEADER.strip('"\n'))
+        summary, purpose, sections = describe_docstring(HEADER.strip('"\n'))
+        self.assertEqual(sections["Communication / relationships"], "Imports nothing from the application at all.")
         self.assertEqual(purpose, "Turn a folder of notes into one printable booklet, in order.")
         self.assertEqual(summary, purpose)
 
@@ -94,6 +98,40 @@ class ModuleTests(ProjectCase):
                "A tiny no-dependency utility that scans a project folder.\n")
         self.assertEqual(describe_docstring(doc)[1], "A tiny no-dependency utility that scans a project folder.")
         self.assertEqual(describe_docstring("Short.\n\nMore text here.")[1], "Short.", "no sections: the first paragraph")
+
+
+    def test_sections_keep_their_layout_and_statements_split_at_the_margin(self):
+        doc = ("Known limitations\n-----------------\nFirst point that\n  continues here.\nSecond point.\n\n"
+               "Examples\n--------\nFrom the folder:\n\n    python run.py\n        --flag\n")
+        sections = describe_docstring(doc)[2]
+        self.assertEqual(statements(sections["Known limitations"]), ["First point that continues here.", "Second point."])
+        self.assertEqual(sections["Examples"], "From the folder:\n\n    python run.py\n        --flag")
+        self.assertEqual(statements("Prose.\n\n    code()\nMore."), ["Prose.", "More."])
+
+    def test_options_environment_version_identity_and_tests(self):
+        info = self.module(
+            "import argparse, os, sys\n"
+            "if sys.version_info < (3, 10):\n    raise SystemExit\n"
+            "__version__ = '1.2.3'\nAUTHOR = 'Ada'\nVERSION = 7\n"
+            "p = argparse.ArgumentParser()\n"
+            "p.add_argument('root', help='The   folder.')\n"
+            "p.add_argument('-o', '--out', help='Where | to write.')\n"
+            "p.add_argument(NAME)\n"
+            "os.environ.get('APP_HOME'); os.getenv('APP_MODE'); os.environ['APP_KEY']; os.environ.get(dynamic)\n")
+        self.assertEqual([(o.flags, o.help) for o in info.options],
+                         [(("root",), "The folder."), (("-o", "--out"), "Where | to write.")], "a non-literal flag is left out")
+        self.assertTrue(info.options[0].positional and not info.options[1].positional)
+        self.assertEqual(info.env_vars, {"APP_HOME", "APP_MODE", "APP_KEY"})
+        self.assertEqual(info.python_requires, (3, 10))
+        self.assertEqual(info.identity, {"__version__": "1.2.3", "AUTHOR": "Ada"}, "only string constants")
+        tests = self.module("import unittest\nclass T(unittest.TestCase):\n    def test_a(self): pass\n    def helper(self): pass\n"
+                            "def test_b(): pass\n", "tests/test_x.py")
+        self.assertEqual((tests.test_count, tests.uses_unittest), (2, True))
+        self.assertEqual(self.module("def test_not_a_test_file(): pass\n", "tools.py").test_count, 0)
+
+    def test_imported_modules_keep_dotted_names(self):
+        info = self.module("import project.files\nfrom documents.build import create\nfrom x import *\n")
+        self.assertEqual(info.imported_modules, {"project.files", "documents.build", "documents.build.create", "x"})
 
 
 class SummaryTests(ProjectCase):

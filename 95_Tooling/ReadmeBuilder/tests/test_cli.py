@@ -4,7 +4,7 @@ File: tests/test_cli.py
 Purpose
 -------
 Verify the command line end to end by running run.py as a separate process: it writes the three
-  files and prints their paths, --output-dir works, a missing project or output folder prints
+  files and prints their paths, --output-dir works, --folders writes a draft in every folder, a missing project or output folder prints
   "Error: ..." and exits 1 without a traceback, --version prints the version, an unknown option
   exits 2, no folder on a Python without tkinter explains itself
   instead of crashing, and a command-line run never loads tkinter or a network module.
@@ -57,9 +57,17 @@ class CliTests(ProjectCase):
             self.assertTrue(failed.stderr.startswith("Error: "), failed.stderr)
             self.assertNotIn("Traceback", failed.stderr)
 
+    def test_folders_option_writes_one_draft_per_folder(self):
+        self.write({"run.py": "if __name__ == '__main__':\n    pass\n", "lib/a.py": "", "lib/deep/b.py": ""})
+        done = self.run_tool(str(self.root), "--folders")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertTrue((self.root / "lib" / "README_DRAFT.md").exists())
+        self.assertTrue((self.root / "lib" / "deep" / "README_DRAFT.md").exists())
+        self.assertEqual(len(done.stdout.splitlines()), 6, "Created: plus three main files plus two folder drafts")
+
     def test_version_and_unknown_options(self):
         version = self.run_tool("--version")
-        self.assertEqual((version.returncode, version.stdout.strip()), (0, "ReadmeBuilder v2.0.0"))
+        self.assertEqual((version.returncode, version.stdout.strip()), (0, "ReadmeBuilder v2.1.0"))
         self.assertEqual(self.run_tool("--colour").returncode, 2)
 
     def test_command_line_runs_load_no_window_or_network_code(self):

@@ -3,8 +3,9 @@ File: cli.py
 
 Purpose
 -------
-Run ReadmeBuilder from the command line: read the arguments, write the three files for the
-  given project folder, and print where they went; with no folder, open the desktop window.
+Run ReadmeBuilder from the command line: read the arguments, write the README draft, its
+  analysis, and its manifest (and, with --folders, a draft for every folder) for the given
+  project folder, and print every path written; with no folder, open the desktop window.
 
 Communication / relationships
 -----------------------------
@@ -15,8 +16,9 @@ Imports version.py (--version) and documents/build.py (create_readme_draft). gui
 Settings / parameters
 ---------------------
 root: the project folder (optional; without it the window opens). --output-dir DIR: write the
-  three files there instead of into the project folder; the folder must exist. --version: print
-  the name and version. main(argv=None) reads sys.argv when argv is None and returns the exit
+  files there instead of into the project folder; the folder must exist, and folder drafts are
+  placed in the same layout below it. --folders: also write README_DRAFT.md in every folder,
+  describing only that folder. --version: print the name and version. main(argv=None) reads sys.argv when argv is None and returns the exit
   code.
 
 Edge cases
@@ -25,7 +27,7 @@ A missing project or output folder, a file given as a folder, or a file that can
   prints "Error: ..." to stderr and returns 1. Nothing is written when the folders are wrong or the
   scan fails; when a write fails, files already written in that run stay (see documents/build.py).
   With no folder on a Python that has no tkinter, it says so and returns 1 instead of a
-  traceback. Unknown arguments return 2 (argparse). Version 1.0.0 printed a Python traceback for a missing folder.
+  traceback. Unknown arguments return 2 (argparse).
 
 Known limitations
 -----------------
@@ -37,6 +39,7 @@ From the folder containing run.py:
 
     python run.py "/path/to/project"
     python run.py "/path/to/project" --output-dir "/path/to/drafts"
+    python run.py "/path/to/project" --folders
     python run.py --version
 """
 
@@ -53,11 +56,12 @@ from version import APP_NAME, APP_VERSION
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="run.py",
-        description=f"{APP_NAME} v{APP_VERSION}: write a README draft, a technical analysis, and a JSON manifest for a project folder.",
+        description=f"{APP_NAME} v{APP_VERSION}: write a standard README draft, the analysis behind it, and a JSON manifest for a project folder.",
     )
     parser.add_argument("root", nargs="?", help="Project folder. Without it, the window opens.")
     parser.add_argument("--output-dir", metavar="DIR", help="Write the files here instead of into the project folder.")
-    parser.add_argument("--version", action="version", version=f"{APP_NAME} v{APP_VERSION}")
+    parser.add_argument("--folders", action="store_true", help="Also write a README_DRAFT.md for every folder, describing only that folder.")
+    parser.add_argument("--version", action="version", version=f"{APP_NAME} v{APP_VERSION}", help="Print the name and version, then exit.")
     return parser
 
 
@@ -73,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
         run_gui()
         return 0
     try:
-        paths = create_readme_draft(Path(args.root), Path(args.output_dir) if args.output_dir else None)
+        paths = create_readme_draft(Path(args.root), Path(args.output_dir) if args.output_dir else None, args.folders)
     except OSError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1

@@ -3,8 +3,9 @@ File: gui/window.py
 
 Purpose
 -------
-The desktop window: choose a project folder, write the README draft on a background thread so
-  the window never freezes, and open the folder the files went to.
+The desktop window: choose a project folder, choose whether every folder also gets a draft, write
+  the drafts on a background thread so the window never freezes, and open the folder the files
+  went to.
 
 Communication / relationships
 -----------------------------
@@ -13,15 +14,16 @@ Imports version.py (title and attribution) and documents/build.py (create_readme
 
 Settings / parameters
 ---------------------
-The window opens at 700x440 (at least 560x400) and every label wraps to the window's width. The
-  folder box starts empty. Build README Draft is disabled while a build runs; the worker's result
+The window opens at 700x480 (at least 560x440) and every label wraps to the window's width. The
+  folder box starts empty and the folder-drafts box unticked; ticking it is the same as the
+  command line's --folders. Build README Draft is disabled while a build runs; the worker's result
   is collected every POLL_MS (100 ms) on the Tk thread, which is the only thread that touches a
   widget. Open Output Folder opens the folder of the last build.
 
 Edge cases
 ----------
-An empty folder box shows a warning instead of building (version 1.0.0 started in the current
-  folder, so a click wrote drafts into wherever the program was launched from). Errors from the
+An empty folder box shows a warning instead of building. The status line names the three main
+  files and counts the folder drafts rather than listing them. Errors from the
   build appear in a dialog and the status line; the window stays usable. Open Output Folder opens
   only an existing folder, never a file, and is disabled until a build succeeds.
 
@@ -71,9 +73,10 @@ def open_folder(folder: Path) -> None:
 def run_gui() -> None:
     window = tk.Tk()
     window.title(f"{APP_NAME} v{APP_VERSION}")
-    window.geometry("700x440")
-    window.minsize(560, 400)
+    window.geometry("700x480")
+    window.minsize(560, 440)
     folder_var = tk.StringVar(value="")
+    folders_var = tk.BooleanVar(value=False)
     status_var = tk.StringVar(value="Choose a project folder, then click Build README Draft.")
     results: queue.Queue = queue.Queue()
     last_output: list[Path] = []
@@ -82,7 +85,8 @@ def run_gui() -> None:
     tk.Label(window, text=f"v{APP_VERSION} · {AUTHOR} · {AFFILIATION}", fg="gray").pack()
     info = tk.Label(
         window, justify="center",
-        text="Writes README_DRAFT.md (to edit and publish), README_ANALYSIS.md (what was detected), "
+        text="Writes README_DRAFT.md in the standard layout (fill in the To do sections, then save it as README.md), "
+             "README_ANALYSIS.md (where each part came from, and problems in the READMEs you already have), "
              "and README_BUILDER_MANIFEST.json into the project folder. An existing README.md is never changed.",
     )
     info.pack(fill="x", padx=24, pady=10)
@@ -97,6 +101,7 @@ def run_gui() -> None:
             folder_var.set(chosen)
 
     tk.Button(row, text="Browse", command=browse).pack(side="left", padx=(8, 0))
+    tk.Checkbutton(window, text="Also write a README draft for every folder", variable=folders_var).pack(anchor="w", padx=24)
     buttons = tk.Frame(window)
     buttons.pack(pady=10)
     build_button = tk.Button(buttons, text="Build README Draft", width=24, height=2)
@@ -124,7 +129,10 @@ def run_gui() -> None:
         if kind == "done":
             last_output[:] = [payload[0].parent]
             open_button.config(state="normal")
-            status_var.set("Created:\n" + "\n".join(str(path) for path in payload))
+            lines = [str(path) for path in payload[:3]]
+            if len(payload) > 3:
+                lines.append(f"and {len(payload) - 3} folder drafts")
+            status_var.set("Created:\n" + "\n".join(lines))
         else:
             status_var.set(f"Error: {payload}")
             messagebox.showerror("Could Not Build", str(payload))
@@ -136,10 +144,11 @@ def run_gui() -> None:
             return
         build_button.config(state="disabled")
         status_var.set("Scanning the project...")
+        folders = folders_var.get()
 
         def work() -> None:
             try:
-                results.put(("done", create_readme_draft(Path(text))))
+                results.put(("done", create_readme_draft(Path(text), folders=folders)))
             except Exception as exc:  # reported in the window; the worker must never die silently
                 results.put(("error", exc))
 

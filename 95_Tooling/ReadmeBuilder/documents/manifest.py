@@ -3,30 +3,43 @@ File: documents/manifest.py
 
 Purpose
 -------
-Build README_BUILDER_MANIFEST.json, the machine-readable form of the scan, so other tools (or a
-  later run) can compare what was detected without reading Markdown.
+Build README_BUILDER_MANIFEST.json, the machine-readable form of a run: what was scanned, the
+  project's facts and where they came from, what the draft still needs, what the README check
+  found, and the full Python analysis, so other tools (or a later run) can compare results
+  without reading Markdown.
 
 Communication / relationships
 -----------------------------
-Imports version.py (identity and output names), project/files.py (the exclusion lists), and
-  project/scan.py (ProjectScan). Imported by documents/build.py (build_manifest).
+Imports version.py (identity and output names), project/files.py (the exclusion lists),
+  project/scan.py (ProjectScan), documents/readme.py (DraftReadme), and documents/check.py
+  (ReadmeCheck). Imported by documents/build.py (build_manifest).
 
 Settings / parameters
 ---------------------
 Top-level keys: created, app_name, version, author, affiliation, repository_name,
-  repository_url, root, output_readme, output_analysis, output_manifest, files_scanned, extension_counts, components, traits,
-  entry_point, description, python_analysis, skipped, excluded_dirs, excluded_files,
-  excluded_suffixes. python_analysis holds modules_analyzed, modules_not_analyzed, the three
-  import lists, entry_points, and one object per module (path, summary, classes, functions,
-  has_main_block, uses_argparse, uses_sys_argv, uses_tkinter, error). Lists are sorted where order
-  carries no meaning. Paths use forward slashes.
+  repository_url, root, output_readme, output_analysis, output_manifest, files_scanned,
+  extension_counts, components, traits, entry_point, description, description_source, metadata,
+  readme_draft, readme_check, folder_drafts, python_analysis, skipped, excluded_dirs,
+  excluded_files, excluded_suffixes.
+  - metadata: name, version, author, description, python_requires, install, test_files,
+    test_functions, test_command, changelog, changelog_latest, npm_scripts, and sources (the file
+    each of name, version, author, description, and python_requires came from).
+  - readme_draft: sections (the standard layout, in order) and todo (those left with a To do).
+  - readme_check: one object per README.md with path, missing_sections, missing_references,
+    other_versions, todo_markers, and written_by_readmebuilder.
+  - folder_drafts: the folder drafts written, relative to the output folder; empty unless asked.
+  - python_analysis: modules_analyzed, modules_not_analyzed, the three import lists,
+    entry_points, options (flags and help), env_vars, and one object per module (path, summary,
+    classes, functions, has_main_block, uses_argparse, uses_sys_argv, uses_tkinter, test_count,
+    error).
+  Lists are sorted where order carries no meaning. Paths use forward slashes. repository_name
+  and repository_url identify where ReadmeBuilder itself is kept, not the scanned project.
 
 Edge cases
 ----------
-Compared with version 1.0.0: repository_name and repository_url are gone (the tool no longer
-  names a repository), affiliation, entry_point, description, and skipped are new, traits uses
-  has_window and has_command_line instead of has_gui_signals and has_cli_signals, and the
-  per-module has_main_guard is has_main_block.
+Every key from version 2.0.0 is still written with the same meaning; 2.1.0 only adds keys
+  (description_source, metadata, readme_draft, readme_check, folder_drafts, and in
+  python_analysis options, env_vars, and each module's test_count).
 
 Known limitations
 -----------------
@@ -38,22 +51,24 @@ From the folder containing run.py:
 
     import json
     from pathlib import Path
-    from documents.manifest import build_manifest
-    from project.scan import scan_project, validate_root
-
-    print(json.dumps(build_manifest(scan_project(validate_root(Path("/path/to/project")))), indent=2))
+    from documents.build import create_readme_draft
+    paths = create_readme_draft(Path("/path/to/project"))
+    print(json.loads(paths[2].read_text(encoding="utf-8"))["readme_draft"]["todo"])
 """
 
 from __future__ import annotations
 
 from dataclasses import asdict
 
+from documents.check import ReadmeCheck
+from documents.readme import README_SECTIONS, DraftReadme
 from project.files import EXCLUDED_DIRS, EXCLUDED_FILES, EXCLUDED_SUFFIXES
 from project.scan import ProjectScan
 from version import AFFILIATION, ANALYSIS_FILENAME, APP_NAME, APP_VERSION, AUTHOR, MANIFEST_FILENAME, README_FILENAME, REPOSITORY_NAME, REPOSITORY_URL
 
 
-def build_manifest(scan: ProjectScan) -> dict:
+def build_manifest(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCheck, ...], folder_drafts: tuple[str, ...]) -> dict:
+    meta = scan.metadata
     python = scan.python
     return {
         "created": scan.created,
@@ -83,6 +98,23 @@ def build_manifest(scan: ProjectScan) -> dict:
         },
         "entry_point": scan.entry_point or None,
         "description": scan.description,
+        "description_source": scan.description_and_source[1] or None,
+        "metadata": {
+            "name": scan.name, "version": meta.version or None, "author": meta.author or None,
+            "description": meta.description or None, "python_requires": meta.python_requires or None,
+            "install": meta.install or None, "test_files": meta.test_files, "test_functions": meta.test_functions,
+            "test_command": meta.test_command or None, "changelog": meta.changelog or None,
+            "changelog_latest": meta.changelog_latest or None, "npm_scripts": list(meta.npm_scripts),
+            "sources": dict(sorted(meta.sources.items())),
+        },
+        "readme_draft": {"sections": [title for title, _others in README_SECTIONS], "todo": list(draft.todo)},
+        "readme_check": [
+            {"path": check.path, "missing_sections": list(check.missing_sections),
+             "missing_references": list(check.missing_references), "other_versions": list(check.other_versions),
+             "todo_markers": check.todo_markers, "written_by_readmebuilder": check.written_by_readmebuilder}
+            for check in checks
+        ],
+        "folder_drafts": list(folder_drafts),
         "python_analysis": {
             "modules_analyzed": len(python.modules),
             "modules_not_analyzed": python.not_analyzed,
@@ -90,12 +122,15 @@ def build_manifest(scan: ProjectScan) -> dict:
             "internal_imports": list(python.internal_imports),
             "possible_external_imports": list(python.external_imports),
             "entry_points": list(python.entry_points),
+            "options": [{"flags": list(option.flags), "help": option.help} for option in python.options],
+            "env_vars": list(python.env_vars),
             "modules": [
                 {
                     "path": module.path, "summary": module.summary, "classes": list(module.classes),
                     "functions": list(module.functions), "has_main_block": module.has_main_block,
                     "uses_argparse": module.uses_argparse, "uses_sys_argv": module.uses_sys_argv,
-                    "uses_tkinter": module.uses_tkinter, "error": module.error or None,
+                    "uses_tkinter": module.uses_tkinter,
+                    "test_count": module.test_count, "error": module.error or None,
                 }
                 for module in python.modules
             ],

@@ -1,5 +1,47 @@
 # ReadmeBuilder Changelog
 
+## [2.1.0] - 2026-12-20 - Standard README layout, folder drafts, and README checks
+
+ReadmeBuilder 2.1.0 turns the draft into a standard README. Every project draft now has the same twelve sections in the same order: Overview, Features, Requirements, Installation, Usage, Configuration, Project Structure, Testing, Known Limitations, Version History, Author, and License. Each section is filled from what the project's files already say: the name, version, and author constants; the module headers' Purpose, Examples, and Known limitations sections; the argparse options and their help text; the environment variables read; the required Python version; the test suite; and the changelog. A section the scan cannot fill is marked `> **To do:**` with a note on what belongs there. A fact that is genuinely absent, such as having no tests, is stated instead of marked.
+
+Two capabilities are new. `--folders` (or the matching check box in the window) writes a `README_DRAFT.md` into every folder. Each folder draft describes only that folder: its contents, what its code uses, what uses it, and which tests exercise it. Every run also checks the README.md files the project already has, and reports missing standard sections, paths that no longer exist, version numbers that differ from the current version, and To do markers left unfilled. The layout and the check rules are documented in `docs/README_STANDARD.md`.
+
+Output file names, the command-line arguments from 2.0.0, and every manifest key from 2.0.0 are unchanged; the manifest only gains keys. The draft no longer describes itself as GitHub-facing or assumes a hosting service, and nothing is fetched or run from the scanned project. Python 3.10 remains the minimum. On 3.10, pyproject.toml counts as an install file but its fields are not read, because `tomllib` arrived in 3.11. This release adds no configuration file and no network access.
+
+### Added
+
+- `project/metadata.py`: `read_metadata` and `ProjectMetadata`, covering the project's own name, version, author, and description, from identity constants (with a root `version.py` first), then `pyproject.toml`, then `package.json`; the name can also come from the existing README's title. It also finds the required Python version, the install file, the test command (`python -m pytest` when any test imports pytest, otherwise `python -m unittest discover -s tests`), the changelog in the root or `docs/` with its latest entry, the existing README's opening paragraph, and npm scripts. Each fact records its source in `sources`.
+- `documents/folders.py`: `folder_readmes`, which writes one draft per folder with Contents, How It Connects, and Tests sections. Connections are read from import statements and matched to the project's own `.py` files by dotted name. `file_summary` and `folder_summary` are shared with the project draft's structure table.
+- `documents/check.py`: `check_readmes` and `ReadmeCheck`, which check every README.md for missing sections (root README only, with accepted alternative headings), code-span and link paths that do not exist, `v1.2.3` and `version 1.2.3` mentions that differ from the current version, and leftover To do markers. Fenced code, URLs, placeholders, options, and paths outside the project are ignored.
+- `project/python_code.py`: each `ModuleInfo` now carries `sections` (every header section with its line breaks and indentation), `options` (`Option` objects from literal `add_argument` calls, with help text), `env_vars`, `python_requires`, `identity`, `test_count`, `imported_modules` (dotted names), `uses_pytest`, and `uses_unittest`. New helpers: `statements`, `paragraphs`, `as_paragraph`, and `first_sentence`.
+- `documents/markdown.py`: `table` (pipe-escaped cells), `todo` and `TODO_MARKER`, and `section_blocks`, which turns a header's Examples section into prose and fenced code labelled `bash` or `python`.
+- `cli.py`: the `--folders` option, and help text for `--version`. `gui/window.py`: an **Also write a README draft for every folder** check box.
+- `README_ANALYSIS.md`: Project Facts (each fact with its source), README Draft (the sections still marked To do and the folder drafts written), README Check (one subsection per README.md), and Command-Line Options sections, plus environment variables and per-module test counts.
+- `README_BUILDER_MANIFEST.json`: new keys `description_source`, `metadata`, `readme_draft`, `readme_check`, and `folder_drafts`, plus `options`, `env_vars`, and each module's `test_count` under `python_analysis`.
+- `docs/README_STANDARD.md`: the standard layout, the folder layout, the To do convention, and the check rules, written for anyone who writes a README by hand.
+- Tests: 45 tests, up from 30. `tests/test_metadata.py` is new (6 tests), `tests/test_python_code.py` has 14 (up from 11), `tests/test_documents.py` 13 (up from 8), `tests/test_cli.py` 5 (up from 4), and `tests/test_files.py` 7 (unchanged). The self-description test now runs with folder drafts and checks the name, version, and To do sections that ReadmeBuilder reports for itself.
+
+### Changed
+
+- `documents/readme.py`: `build_readme` returns `DraftReadme` (the text and the To do sections) and writes the twelve standard sections listed in `README_SECTIONS`. Requirements gives the detected Python version (such as Python 3.10 or newer) instead of always saying Python 3. Usage adds the options table and the entry point's examples. Project Structure adds a table of root files and top-level folders above the tree. Testing gives the command and the test count. Features counts test functions instead of test files.
+- `project/scan.py`: `ProjectScan` holds `metadata`. The project name prefers the project's own name over the folder name. The description now comes first from the existing README.md's opening paragraph, then from the package description, then from the entry point's Purpose; `description_and_source` reports which.
+- `project/python_code.py`: `describe_docstring` returns `(summary, purpose, sections)`. A summary may end with a colon without gaining a period.
+- `documents/build.py`: `create_readme_draft(root, output_dir=None, folders=False)` returns every path written: the three main files first, then the folder drafts. With `--output-dir`, folder drafts recreate the project's layout under the output folder, so the project itself is not touched. The existing README files are checked before anything is written.
+- `documents/analysis.py` and `documents/manifest.py`: take the draft, the check results, and the folder-draft paths along with the scan.
+- `run.py`: its Purpose, Known limitations, and Examples now describe the product, because the draft's Overview, Known Limitations, and Usage sections are taken from the entry point.
+- The draft's opening comment says to fill in every To do and then save the draft as README.md.
+
+### Fixed
+
+- `documents/manifest.py`: the module documentation said `repository_name` and `repository_url` were no longer written, but 2.0.0 writes them. The documentation now says what they are: where ReadmeBuilder itself is kept, shown only in the manifest.
+- `documents/readme.py`: the module documentation described the draft as GitHub-facing and said GitHub hides its opening comment. It now describes a README for any destination.
+
+### Removed
+
+- The `features` and `requirements` functions in `documents/readme.py`, replaced by the section builders behind `build_readme`.
+- The sentence "Run from the project folder; ..." under Usage, replaced by the run command, the window note, the options table, and the examples.
+- The 1.0.0 comparisons in the documentation of `cli.py` and `gui/window.py`. The changelog keeps that history.
+
 ## [2.0.0] - 2026-12-19 - Rebuilt around one scan and the Python syntax tree
 
 ReadmeBuilder 2.0.0 is a rebuild of 1.0.0. It still writes the same three files under the same names, `README_DRAFT.md`, `README_ANALYSIS.md`, and `README_BUILDER_MANIFEST.json`, into the project folder, and it still never changes a project's own `README.md`. Everything behind those files was rewritten: the project is scanned once instead of once per document, every Python signal now comes from the syntax tree rather than from searching the text, and each file is written atomically.

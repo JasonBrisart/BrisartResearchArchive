@@ -3,23 +3,26 @@ File: documents/analysis.py
 
 Purpose
 -------
-Write README_ANALYSIS.md, the technical record behind the draft: when and where the scan ran, what
-  it detected and why, file types, top-level components, ranked entry points, every Python
-  module's summary, classes, and functions, the imports sorted into standard library, internal,
-  and possibly third-party, and anything that could not be analyzed.
+Write README_ANALYSIS.md, the record behind the draft: where every fact in README_DRAFT.md came
+  from, which sections still need a person, what the check of the existing READMEs found, and the
+  full detail of the scan (file types, components, entry points, command-line options, every
+  Python module, imports, and anything that could not be analyzed). It is for the author to work
+  from, not for publishing.
 
 Communication / relationships
 -----------------------------
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
-  project/python_code.py (ENTRY_FILENAMES), and
-  documents/markdown.py (code). Imported by documents/build.py (build_analysis).
+  project/python_code.py (ENTRY_FILENAMES), documents/readme.py (DraftReadme),
+  documents/check.py (ReadmeCheck), and documents/markdown.py. Imported by documents/build.py
+  (build_analysis).
 
 Settings / parameters
 ---------------------
-Sections, in order: Scan, Detected, File Types, Components, Entry Points, Modules, Imports,
-  Not Analyzed (only when something was skipped). Names go through code(), so a backtick in a
-  file name cannot break the page; module paths are written with forward slashes on every
-  platform.
+Sections, in order: Scan, Project Facts, Detected, README Draft, README Check, File Types,
+  Components, Entry Points, Command-Line Options, Modules, Imports, and Not Analyzed (only when
+  something was skipped). Project Facts names the source of each fact (a file, or "not found").
+  README Check has one subsection per README.md, or says that none exists. Names go through
+  code() and visible(), so a backtick or control character in a file name cannot break the page.
 
 Edge cases
 ----------
@@ -36,15 +39,15 @@ Examples
 From the folder containing run.py:
 
     from pathlib import Path
-    from documents.analysis import build_analysis
-    from project.scan import scan_project, validate_root
-
-    print(build_analysis(scan_project(validate_root(Path("/path/to/project")))))
+    from documents.build import create_readme_draft
+    create_readme_draft(Path("/path/to/project"))   # README_ANALYSIS.md is the second file written
 """
 
 from __future__ import annotations
 
-from documents.markdown import code
+from documents.check import ReadmeCheck
+from documents.markdown import code, table
+from documents.readme import DraftReadme
 from project.files import visible
 from project.python_code import ENTRY_FILENAMES
 from project.scan import ProjectScan
@@ -55,22 +58,69 @@ def _names(names) -> str:
     return ", ".join(code(name) for name in names) if names else "none"
 
 
-def build_analysis(scan: ProjectScan) -> str:
+PLAIN_SOURCES = ("the folder name", "a sys.version_info check")
+
+
+def _fact(value: str, source: str) -> str:
+    if not value:
+        return "not found"
+    if not source:
+        return code(value)
+    return f"{code(value)} (from {source if source in PLAIN_SOURCES else code(source)})"
+
+
+def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCheck, ...], folder_drafts: tuple[str, ...]) -> str:
     python = scan.python
+    meta = scan.metadata
+    description, description_source = scan.description_and_source
     out = [f"# {scan.name}: README Analysis", "",
-           f"What {APP_NAME} found when it wrote README_DRAFT.md. Use it to check the draft; it is not meant to be published.", ""]
+           f"What {APP_NAME} found when it wrote README_DRAFT.md, and where each part came from. "
+           "Work from it while editing the draft; it is not meant to be published.", ""]
     out += ["## Scan", "",
             f"- Created: {code(scan.created)}",
             f"- Project folder: {code(visible(str(scan.root)))}",
-            f"- Files described: {len(scan.listing.files)}",
+            f"- Files described: {len(scan.listing.files)}", ""]
+    out += ["## Project Facts", "",
+            f"- Name: {_fact(scan.name, meta.sources.get('name', 'the folder name'))}",
+            f"- Version: {_fact(meta.version, meta.sources.get('version', ''))}",
+            f"- Author: {_fact(meta.author, meta.sources.get('author', ''))}",
+            f"- Description: {'from ' + code(description_source) if description else 'not found'}",
+            f"- Python version: {_fact(meta.python_requires, meta.sources.get('python_requires', ''))}",
+            f"- Install file: {code(meta.install) if meta.install else 'none'}",
+            f"- Tests: {f'{meta.test_functions} tests in {meta.test_files} files, run with {code(meta.test_command)}' if meta.test_command else 'none found'}",
+            f"- Changelog: {code(meta.changelog) if meta.changelog else 'not found'}"
+            + (f", latest entry {code(meta.changelog_latest)}" if meta.changelog_latest else ""),
             f"- Existing README.md: {'yes' if scan.has_readme else 'no'}",
-            f"- License file: {code(scan.license_file) if scan.license_file else 'none'}",
-            f"- Version or project file: {code(scan.version_file) if scan.version_file else 'none'}", ""]
+            f"- License file: {code(scan.license_file) if scan.license_file else 'none'}", ""]
     out += ["## Detected", "",
             f"- Kind of project: {scan.project_type}",
             f"- Desktop window: {'yes (a non-test module imports tkinter)' if scan.has_window else 'no'}",
             f"- Command line: {'yes (a non-test module uses argparse or sys.argv)' if scan.has_command_line else 'no'}",
-            f"- Main entry point: {code(scan.entry_point) if scan.entry_point else 'none'}", ""]
+            f"- Main entry point: {code(scan.entry_point) if scan.entry_point else 'none'}",
+            f"- Environment variables read: {_names(python.env_vars)}", ""]
+    out += ["## README Draft", "",
+            "Sections still marked To do: " + (", ".join(draft.todo) if draft.todo else "none") + "."]
+    if folder_drafts:
+        out += ["", f"Folder drafts written ({len(folder_drafts)}): " + ", ".join(code(path) for path in folder_drafts) + "."]
+    out += ["", "## README Check", ""]
+    if not checks:
+        out += ["The project has no README.md yet.", ""]
+    for check in checks:
+        out += [f"### {code(visible(check.path))}", ""]
+        if check.clean:
+            out += ["No problems found.", ""]
+            continue
+        if check.written_by_readmebuilder:
+            out += ["- Published from a ReadmeBuilder draft."]
+        if check.missing_sections:
+            out += ["- Standard sections missing: " + ", ".join(check.missing_sections)]
+        if check.missing_references:
+            out += ["- Mentions paths that do not exist: " + ", ".join(code(visible(item)) for item in check.missing_references)]
+        if check.other_versions:
+            out += [f"- Mentions versions other than the current {code(meta.version)}: " + ", ".join(code(item) for item in check.other_versions)]
+        if check.todo_markers:
+            out += [f"- To do markers left: {check.todo_markers}"]
+        out += [""]
     out += ["## File Types", ""]
     out += [f"- {code(suffix)}: {count}" for suffix, count in scan.extension_counts.items()] or ["- none"]
     out += ["", "## Components", ""]
@@ -84,14 +134,16 @@ def build_analysis(scan: ProjectScan) -> str:
     out += ["## Entry Points", "",
             "Modules with an `if __name__ == \"__main__\":` block or a conventional name (run.py, main.py, app.py, ...), "
             "tests left out, best first.", ""]
-    by_path = {module.path: module for module in python.modules}
     for path in python.entry_points:
-        module = by_path[path]
+        module = scan.module(path)
         reasons = (["main block"] if module.has_main_block else []) + (["conventional name"] if path.split("/")[-1].lower() in ENTRY_FILENAMES else [])
         out.append(f"- {code(visible(path))} ({', '.join(reasons)})")
     if not python.entry_points:
         out.append("- none")
-    out += ["", "## Modules", ""]
+    out += ["", "## Command-Line Options", ""]
+    rows = [(", ".join(option.flags), option.help or "(no help text)") for option in python.options]
+    out += [table(("Option", "Help"), rows) if rows else "None declared with argparse.", ""]
+    out += ["## Modules", ""]
     for module in python.modules:
         if module.error:
             continue
@@ -106,6 +158,8 @@ def build_analysis(scan: ProjectScan) -> str:
                                          ("sys.argv", module.uses_sys_argv), ("tkinter", module.uses_tkinter)) if on]
         if flags:
             out += ["- Uses: " + ", ".join(flags)]
+        if module.test_count:
+            out += [f"- Tests: {module.test_count}"]
         out += [""]
     if not python.modules:
         out += ["No Python modules were found.", ""]
