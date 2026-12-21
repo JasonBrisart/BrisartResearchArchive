@@ -81,6 +81,14 @@ Constants that belong to one project, such as ReadmeBuilder's output file names,
 
 A section the author must write contains a line beginning `> **To do:**` that says what belongs there. ReadmeBuilder writes this marker only where the files cannot supply the answer. When a fact is genuinely absent, such as when a project has no tests or no license file, the draft says so instead. When a README is checked, every marker left in it is counted, so a draft published unfinished is easy to spot.
 
+## Kept text
+
+Text an author writes by hand can be kept through every regeneration. Put a line holding only `<!-- readmebuilder:keep NAME -->` before it and a line holding only `<!-- readmebuilder:end -->` after it; NAME is optional. The next draft carries the block, markers included, to the end of the same section. A block whose section is left out of a draft is reported rather than moved somewhere else.
+
+## Templates
+
+A project that must follow a house layout can give ReadmeBuilder a Markdown template with the placeholders `{{title}}`, `{{byline}}`, `{{contents}}`, `{{section: NAME}}`, and `{{sections}}`. The template decides where each part goes; the parts are still the ones this standard defines, and the README check still measures the result against this standard.
+
 ## The README check
 
 Every README.md in a project is checked for:
@@ -88,4 +96,6 @@ Every README.md in a project is checked for:
 - **Missing sections:** for the root README only, any section above not found under its own name or an accepted alternative heading. An opening paragraph before the first level-2 heading counts as the Overview.
 - **Paths that do not exist:** code spans and relative links that look like paths, looked up from the README's own folder and from the root. Fenced code blocks are skipped.
 - **Other versions:** mentions such as `v1.2.3` or `version 1.2.3` that differ from the project's current version.
+- **Drifted facts:** for the root README only, statements the project no longer matches: a test count, a test file's count in a table, the flags in an options table, or the Python version.
+- **Keep markers:** a keep block that is never closed, opened inside another, or an end marker with none open.
 - **To do markers:** how many are left in the file.

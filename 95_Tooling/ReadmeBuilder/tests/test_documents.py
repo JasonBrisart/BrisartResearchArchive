@@ -13,14 +13,19 @@ Verify the files a run writes (documents/) from the scan (project/scan.py): read
   the check of existing READMEs; the analysis and manifest; repeat runs; failure handling; that
   docs/README_STANDARD.md is exactly what the program prints; and ReadmeBuilder describing
   itself, including that its root README.md is the project README, needs no To do, and that none
-  of its README.md files mentions a missing path or a version other than the current one.
+  of its README.md files mentions a missing path, a version other than the current one, a fact
+  the code no longer matches, or a broken keep marker, and that an option's help text bound to a
+  module-level name reaches its README. DriftTests check every drifted fact a published draft can
+  develop and the diff of a draft against README.md; SettingsTests check that saved settings
+  round-trip, stay out of the scan, and refuse bad files and templates from outside the project.
 
 Communication / relationships
 -----------------------------
 Imports tests/support.py (APP_ROOT, ProjectCase), project/scan.py (readable_name,
   scan_project), documents/build.py (create_drafts, create_readme_draft), documents/readme.py
   (brief), documents/standard.py (PROJECT_SECTIONS, README_SECTIONS, render_standard),
-  documents/preferences.py (ReadmeOptions, arrange), and
+  documents/preferences.py (ReadmeOptions, arrange, read_settings), documents/check.py
+  (check_readmes, draft_diff), and
   version.py (APP_VERSION, REPOSITORY_NAME, REPOSITORY_URL). Run by unittest discovery, or by
   pytest when it is installed.
 
@@ -271,7 +276,9 @@ class DocumentTests(ProjectCase):
         self.assertEqual(checked["README.md"]["missing_sections"], [], "the root README is the project README")
         self.assertTrue((APP_ROOT / "README.md").read_text(encoding="utf-8").startswith("# ReadmeBuilder\n"))
         for path, check in checked.items():
-            self.assertEqual((check["missing_references"], check["other_versions"], check["todo_markers"]), ([], [], 0), path)
+            self.assertEqual((check["missing_references"], check["other_versions"], check["todo_markers"],
+                              check["drifted_facts"], check["keep_problems"]), ([], [], 0, [], []), path)
+        self.assertIn("| `--audience` | Set detail and wording together for a reader:", text, "module-level help text is read")
 
 
 class CustomizationTests(ProjectCase):
@@ -492,6 +499,68 @@ class CollectionTests(ProjectCase):
             out = self.base / "out"
             out.mkdir()
             self.assertEqual(create_drafts(roots, out)[0].parent, out)
+
+
+class DriftTests(ProjectCase):
+    def project(self):
+        self.write({"run.py": "import argparse\nimport sys\nif sys.version_info < (3, 11):\n    raise SystemExit\n"
+                              "p = argparse.ArgumentParser()\np.add_argument('--fast', help='Go fast.')\n"
+                              "if __name__ == '__main__':\n    p.parse_args()\n",
+                    "tests/test_a.py": "def test_one(): pass\ndef test_two(): pass\n"})
+
+    def test_a_published_draft_has_no_drift_until_the_project_changes(self):
+        from documents.check import check_readmes
+        self.project()
+        draft = create_readme_draft(self.root)[0].read_text(encoding="utf-8")
+        (self.root / "README.md").write_text(draft.split("\n", 2)[2], encoding="utf-8")
+        self.assertEqual(check_readmes(scan_project(self.root))[0].drifted_facts, ())
+        self.write({"tests/test_a.py": "def test_one(): pass\ndef test_two(): pass\ndef test_three(): pass\n",
+                    "run.py": (self.root / "run.py").read_text(encoding="utf-8").replace("(3, 11)", "(3, 12)")
+                    .replace("--fast', help='Go fast.')", "--slow', help='Go slow.')")})
+        drift = check_readmes(scan_project(self.root))[0].drifted_facts
+        self.assertIn("says 2 tests in 1 files; the project has 3 in 1", drift)
+        self.assertIn("lists tests/test_a.py with 2 tests; it has 3", drift)
+        self.assertIn("does not list the options --slow", drift)
+        self.assertIn("lists options the code no longer declares: --fast", drift)
+        self.assertIn("says Python 3.11 or newer; the code requires 3.12", drift)
+        analysis = create_readme_draft(self.root)[1].read_text(encoding="utf-8")
+        self.assertIn("- No longer true: says Python 3.11 or newer; the code requires 3.12", analysis)
+
+    def test_file_types_local_folders_and_readmebuilder_files_are_not_missing_paths(self):
+        from documents.check import check_readmes
+        self.project()
+        self.write({"README.md": "# P\n\nReads `.bcc` files, `.git/info/exclude`, `node_modules/x.js`, "
+                                 "`.readmebuilder.json`, and `README_DRAFT.md`, but `lib/gone.py` is gone.\n"})
+        self.assertEqual(check_readmes(scan_project(self.root))[0].missing_references, ("lib/gone.py",))
+
+    def test_the_diff_leaves_out_the_draft_comment(self):
+        from documents.check import draft_diff
+        self.assertEqual(draft_diff("# T\n\nText.\n", "<!-- Draft written by ReadmeBuilder -->\n\n# T\n\nText.\n"), "")
+        difference = draft_diff("# T\n\nOld.\n", "<!-- Draft written by ReadmeBuilder -->\n\n# T\n\nNew.\n")
+        self.assertIn("-Old.\n+New.\n", difference)
+
+
+class SettingsTests(ProjectCase):
+    def test_settings_round_trip_and_refuse_bad_files(self):
+        from documents.build import save_settings
+        from documents.preferences import ReadmeOptions, read_settings
+        self.write({"run.py": APP, "house.md": "{{title}}\n\n{{sections}}\n"})
+        self.assertIsNone(read_settings(self.root))
+        options = ReadmeOptions(("Overview", "Usage"), 40, 160, None, True, str(self.root / "house.md"))
+        path = save_settings(self.root, options, True)
+        self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["template"], "house.md", "stored relative to the project")
+        saved = read_settings(self.root)
+        self.assertEqual((saved.options, saved.folders), (options, True))
+        self.assertNotIn(".readmebuilder.json", [p.name for p in scan_project(self.root).listing.files])
+        outside = self.base / "outside.md"
+        outside.write_text("{{title}}\n", encoding="utf-8")
+        for data in ({"readmebuilder_settings": 1, "template": "../outside.md"}, {"readmebuilder_settings": 1, "detail": 900},
+                     {"readmebuilder_settings": 1, "colour": "red"}, {"readmebuilder_settings": 2}, ["not", "an", "object"]):
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaises(ValueError, msg=data):
+                read_settings(self.root)
+        with self.assertRaises(ValueError):
+            save_settings(self.root, ReadmeOptions(template=str(outside)))
 
 
 class ScanTests(ProjectCase):

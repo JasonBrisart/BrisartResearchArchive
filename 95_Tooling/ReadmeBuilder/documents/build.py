@@ -11,18 +11,19 @@ Produce a run's files the way both the command line and the window do: check the
 
 Communication / relationships
 -----------------------------
-Imports version.py (output names), project/files.py (TEMPORARY_PREFIX), project/scan.py
-  (validate_root, scan_project), and documents/readme.py, documents/folders.py,
+Imports version.py (output names and SETTINGS_FILENAME), project/files.py (TEMPORARY_PREFIX),
+  project/scan.py (validate_root, scan_project), and documents/readme.py, documents/folders.py,
   documents/check.py, documents/analysis.py, documents/manifest.py, documents/collection.py, and
-  documents/preferences.py (ReadmeOptions). Imported by cli.py (create_drafts, plan_drafts for
-  --preview), gui/window.py (create_drafts, plan_drafts, target_folder), and tests.
+  documents/preferences.py (ReadmeOptions, settings_data). Imported by cli.py and gui/window.py
+  (create_drafts, plan_drafts, save_settings, target_folder) and by the tests.
 
 Settings / parameters
 ---------------------
 plan_drafts(roots, output_dir=None, folders=False, title=None, options=None) scans and builds
   everything and returns [(path, text), ...] without writing: the three main files first, then the
   folder drafts in folder order. create_drafts(...) with the same arguments writes that plan and
-  returns the paths written. Folders given twice count once.
+  returns the paths written. Folders given twice count once. Each project is scanned with
+  options.gitignore, so .gitignore rules apply only when asked for.
 create_readme_draft(root, output_dir=None, folders=False, options=None) and
   create_collection_draft(roots, output_dir=None, folders=False, title=None, options=None) write
   one project's files or one collection's. A project's files go into output_dir, or into the
@@ -31,7 +32,10 @@ create_readme_draft(root, output_dir=None, folders=False, options=None) and
   into output_dir, or into the folder the projects share; its folder drafts go into each project,
   or under output_dir/<project folder name>/ (a repeated name gets -2, -3).
 target_folder(roots, output_dir=None) is the folder the three main files will be written to,
-  worked out without scanning, so the window can ask before a build starts.
+  worked out without scanning, so the window can ask before a build starts and --diff knows
+  which README.md the draft would replace.
+save_settings(folder, options, folders=False) writes SETTINGS_FILENAME into a project folder from
+  documents/preferences.py settings_data and returns its path.
 atomic_write(path, text) writes one file: UTF-8 with \\n line endings, first to a hidden
   .readmebuilder-*.tmp file in the same folder, then moved into place with os.replace, so a reader
   never sees half a file; a failed write removes its temporary file and re-raises.
@@ -77,10 +81,10 @@ from documents.collection import ProjectPart, build_collection, collection_title
 from documents.folders import folder_readmes
 from documents.manifest import build_manifest
 from documents.readme import build_readme
-from documents.preferences import ReadmeOptions
+from documents.preferences import ReadmeOptions, settings_data
 from project.files import TEMPORARY_PREFIX
 from project.scan import scan_project, validate_root
-from version import ANALYSIS_FILENAME, MANIFEST_FILENAME, README_FILENAME
+from version import ANALYSIS_FILENAME, MANIFEST_FILENAME, README_FILENAME, SETTINGS_FILENAME
 
 
 def atomic_write(path: Path, text: str) -> None:
@@ -123,7 +127,7 @@ Plan = list[tuple[Path, str]]
 def _project_plan(root: Path, output_dir: Path | None, folders: bool, options: ReadmeOptions | None) -> Plan:
     root = validate_root(root)
     target = _output_folder(output_dir) or root
-    scan = scan_project(root)
+    scan = scan_project(root, bool(options and options.gitignore))
     checks = check_readmes(scan)
     draft = build_readme(scan, options)
     folder_texts = folder_readmes(scan) if folders else {}
@@ -165,7 +169,7 @@ def _collection_plan(roots, output_dir: Path | None, folders: bool, title: str |
         target = common
     parts, folder_documents, used = [], [], set()
     for root in roots:
-        scan = scan_project(root)
+        scan = scan_project(root, bool(options and options.gitignore))
         texts = folder_readmes(scan) if folders else {}
         base = root
         if output_dir is not None:
@@ -218,3 +222,11 @@ def target_folder(roots, output_dir: Path | None = None) -> Path:
     if common is None:
         raise ValueError("The folders share no parent folder; choose an output folder for the collection.")
     return common
+
+
+def save_settings(folder: Path, options: ReadmeOptions, folders: bool = False) -> Path:
+    """Write options to folder/SETTINGS_FILENAME atomically and return its path."""
+    folder = validate_root(folder)
+    path = folder / SETTINGS_FILENAME
+    atomic_write(path, _json(settings_data(options, folders, folder)))
+    return path

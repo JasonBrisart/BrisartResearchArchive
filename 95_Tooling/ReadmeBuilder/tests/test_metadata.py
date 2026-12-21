@@ -7,16 +7,17 @@ Verify what project/metadata.py finds a project saying about itself: identity co
   including affiliation and repository, with a root version.py first; pyproject.toml and
   package.json fields, including an author given as an object and a repository URL; the existing
   README's title and lead paragraph, past comments, badges, code, and the standard layout's
-  byline, with a version number or a link to version.py; the required Python version; the
+  byline, with a version number or a link to version.py, and never from a section after the
+  Overview; the required Python version; the
   install file; the test command for pytest and unittest suites; the changelog in the root or
   docs/, its latest entry, and its recent entries; and malformed files ignored.
 
 Communication / relationships
 -----------------------------
 Imports tests/support.py (ProjectCase), project/scan.py (scan_project, which calls
-  read_metadata), and project/metadata.py (readme_lead, changelog_entries,
-  changelog_latest). Run by unittest
-  discovery, or by pytest when it is installed.
+  read_metadata), project/metadata.py (readme_lead, changelog_entries, changelog_latest,
+  OVERVIEW_HEADINGS), and documents/standard.py (PROJECT_SECTIONS). Run by unittest discovery,
+  or by pytest when it is installed.
 
 Settings / parameters
 ---------------------
@@ -89,6 +90,12 @@ class MetadataTests(ProjectCase):
         self.assertEqual(readme_lead("# T\n\n- a list\n\n1. step\n\n| a |\n"), "")
         self.assertEqual(readme_lead("# T\n\nVersion 1.4.0 · Ada Byron\n\nVersion 3 of the parser.\n"), "Version 3 of the parser.")
         self.assertEqual(readme_lead("# T\n\nVersion [`version.py`](version.py) · Ada Byron\n\nSorts notes.\n"), "Sorts notes.")
+        self.assertEqual(readme_lead("# T\n\n## Overview\n\nSorts notes.\n"), "Sorts notes.")
+        self.assertEqual(readme_lead("# T\n\n## Overview\n\n| a |\n\n## Installation\n\nNothing to install.\n"), "",
+                         "a later section is not the overview")
+        from documents.standard import PROJECT_SECTIONS
+        from project.metadata import OVERVIEW_HEADINGS
+        self.assertEqual(OVERVIEW_HEADINGS, {"overview", *PROJECT_SECTIONS[0].alternatives})
 
     def test_a_root_readme_copied_from_a_folder_readme_is_not_the_overview(self):
         self.write({"README.md": "# Tool\n\nThe automated test suite.\n",

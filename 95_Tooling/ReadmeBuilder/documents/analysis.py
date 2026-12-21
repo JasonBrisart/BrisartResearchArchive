@@ -22,22 +22,27 @@ Settings / parameters
 ---------------------
 build_analysis(scan, draft, checks, folder_drafts, options=None) returns the page as text;
   documents/build.py writes it. Sections, in order: Scan, Project Facts, Detected, README Draft,
-  README Check, File Types, Components, Entry Points, Command-Line Options, Modules, Imports, and
-  Not Analyzed (only when something was skipped). Project Facts names the source of each fact (a
-  file, or "not found"), including affiliation, repository, and a license inherited from the
-  repository root, and says when a root README's opening was ignored as a copy of a folder README.
-  README Draft names the sections still marked To do, the sections written from the scan (for the
-  author to read before publishing), and, when options are given, the audience, the detail and
-  wording levels, and the sections in the order written. README Check has one subsection per
-  README.md, or says that none exists. Names go through code() and visible(), so a backtick or
-  control character in a file name cannot break the page. The page ends with one attribution line:
-  name, version, author, and affiliation from version.py.
+  README Check, File Types, Components, Entry Points, Command-Line Options, Modules, BCC Files
+  (only when the project has .bcc files), Imports, and Not Analyzed (only when something was
+  skipped). Project Facts names the source of each fact (a file, or "not found"), including
+  affiliation, repository, and a license inherited from the repository root, and says when a
+  root README's opening was ignored as a copy of a folder README. README Draft names the
+  sections still marked To do, the sections written from the scan (for the author to read before
+  publishing), the blocks kept unchanged from README.md, keep markers that were not used, the
+  template, and, when options are given, the audience, the detail and wording levels, and the
+  sections in the order written. README Check has one subsection per README.md, including facts
+  it states that the project no longer matches and broken keep markers, or says that none
+  exists. Command-Line Options says "(help text built at run time)" for help the scan could not
+  work out. BCC Files gives each .bcc file's Purpose and jobs. Names go through code() and
+  visible(), so a backtick or control character in a file name cannot break the page. The page
+  ends with one attribution line: name, version, author, and affiliation from version.py.
 
 Edge cases
 ----------
-Not Analyzed lists files over the size limit, unreadable or unparsable files, .py files past the
-  module limit, symbolic links not followed, unreadable folders, and a tree cut at its entry
-  limit, so a reader knows what the draft could not see.
+Not Analyzed lists files over the size limit, unreadable or unparsable Python and BCC files,
+  .py files past the module limit, symbolic links not followed, unreadable folders, files and
+  folders left out by .gitignore rules, and a tree cut at its entry limit, so a reader knows what
+  the draft could not see.
 
 Known limitations
 -----------------
@@ -118,6 +123,12 @@ def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCh
     if options is not None:
         out += ["", f"Settings: {options.audience} audience (detail {options.detail}, wording {options.wording}); sections, in order: "
                 + ", ".join(options.selected) + "."]
+    if draft.kept:
+        out += ["", "Kept unchanged from README.md: " + ", ".join(code(name) for name in draft.kept) + "."]
+    if draft.keep_problems:
+        out += ["", "Keep markers not used: " + "; ".join(draft.keep_problems) + "."]
+    if options is not None and options.template:
+        out += ["", f"Laid out with the template {code(visible(options.template))}."]
     if draft.derived:
         out += ["", "Written from the scan rather than from the project's own words, so read them before publishing: "
                 + ", ".join(draft.derived) + "."]
@@ -141,6 +152,8 @@ def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCh
             out += [f"- Mentions versions other than the current {code(meta.version)}: " + ", ".join(code(item) for item in check.other_versions)]
         if check.todo_markers:
             out += [f"- To do markers left: {check.todo_markers}"]
+        out += [f"- No longer true: {fact}" for fact in check.drifted_facts]
+        out += [f"- Keep marker problem: {problem}" for problem in check.keep_problems]
         out += [""]
     out += ["## File Types", ""]
     out += [f"- {code(suffix)}: {count}" for suffix, count in scan.extension_counts.items()] or ["- none"]
@@ -162,7 +175,8 @@ def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCh
     if not python.entry_points:
         out.append("- none")
     out += ["", "## Command-Line Options", ""]
-    rows = [(", ".join(option.flags), option.help or "(no help text)") for option in python.options]
+    rows = [(", ".join(option.flags), option.help or ("(help text built at run time)" if option.help_dynamic else "(no help text)"))
+            for option in python.options]
     out += [table(("Option", "Help"), rows) if rows else "None declared with argparse.", ""]
     out += ["## Modules", ""]
     for module in python.modules:
@@ -184,17 +198,27 @@ def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCh
         out += [""]
     if not python.modules:
         out += ["No Python modules were found.", ""]
+    if scan.bcc:
+        out += ["## BCC Files", ""]
+        for module in scan.bcc:
+            if module.error:
+                continue
+            out += [f"- {code(visible(module.path))}: " + (module.summary or "no Purpose header")
+                    + (f"; jobs: {_names([job.name for job in module.jobs])}" if module.jobs else "; no jobs")]
+        out += [""]
     out += ["## Imports", "",
             f"- Standard library: {_names(python.stdlib_imports)}",
             f"- Internal (the project's own modules and folders): {_names(python.internal_imports)}",
             f"- Possibly third-party (neither of the above; check by hand): {_names(python.external_imports)}", ""]
-    skipped = [f"- {code(visible(module.path))}: {module.error}" for module in python.modules if module.error]
+    skipped = [f"- {code(visible(module.path))}: {module.error}" for module in python.modules + scan.bcc if module.error]
     if python.not_analyzed:
         skipped.append(f"- {python.not_analyzed} more .py files past the limit of {len(python.modules)} modules")
     if scan.listing.skipped_links:
         skipped.append(f"- {scan.listing.skipped_links} symbolic links, not followed")
     if scan.listing.unreadable_folders:
         skipped.append(f"- {scan.listing.unreadable_folders} folders that could not be read")
+    if scan.listing.gitignored:
+        skipped.append(f"- {scan.listing.gitignored} files and folders left out by .gitignore rules")
     if scan.listing.tree_truncated:
         skipped.append("- The folder tree in the draft stops at its entry limit; every file is still described here")
     if skipped:

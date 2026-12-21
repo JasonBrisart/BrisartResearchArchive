@@ -7,7 +7,7 @@ The documents about ReadmeBuilder that are not tied to a single source file. Eac
 | Path | What it is |
 |---|---|
 | `CHANGELOG.md` | Every release, newest first, with what changed, what did not, and how it was tested. |
-| `README_STANDARD.md` | The Brisart README Standard: the fourteen project sections and where each comes from, the folder and collection layouts, the `version.py` identity block, the To do convention, and the check rules. |
+| `README_STANDARD.md` | The Brisart README Standard: the fourteen project sections and where each comes from, the folder and collection layouts, the `version.py` identity block, the To do convention, kept text, templates, and the check rules including drift. |
 
 ## How It Connects
 

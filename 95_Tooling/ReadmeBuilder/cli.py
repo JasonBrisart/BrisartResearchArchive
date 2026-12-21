@@ -3,78 +3,100 @@ File: cli.py
 
 Purpose
 -------
-Run ReadmeBuilder from the command line: read the arguments, write the README draft, its
-  analysis, and its manifest for the given project folder (or one collection draft for several
-  folders, and with --folders a draft for every folder inside them), and print every path
-  written; with --preview, print the README draft instead and write nothing; print the Brisart
-  README Standard with --standard; with no folder, open the desktop window.
+Run ReadmeBuilder from the command line: read the arguments and saved settings, then write the
+  README draft, its analysis, and its manifest for the given project folder (or one collection
+  draft for several folders, and with --folders a draft for every folder inside them), and print
+  every path written. Read-only modes write nothing: --check checks existing READMEs for CI (as
+  text or, with --json, one JSON object), --diff shows how the draft differs from README.md,
+  --preview prints the draft, and --standard prints the Brisart README Standard. --discover finds
+  every project inside the folders given; --save-settings stores the options in the first
+  project. With no folder, open the desktop window.
 
 Communication / relationships
 -----------------------------
-Imports version.py (APP_NAME, APP_VERSION), documents/build.py (create_drafts, plan_drafts),
-  documents/preferences.py (AUDIENCES, ReadmeOptions, TITLES, arrange, audience_levels), and
-  documents/standard.py (render_standard). gui/window.py is imported only when the window opens, so
-  a command-line run never loads tkinter. Imported by run.py (main); tests/test_cli.py exercises it
-  through run.py.
+Imports version.py (APP_NAME, APP_VERSION, SETTINGS_FILENAME), documents/build.py
+  (create_drafts, plan_drafts, save_settings, target_folder), documents/check.py (check_readmes,
+  draft_diff), documents/preferences.py (AUDIENCES, ReadmeOptions, TITLES, arrange,
+  audience_levels, read_settings, with_levels), documents/standard.py (render_standard),
+  documents/template.py (load_template), project/files.py (discover_projects), project/metadata.py
+  (read_text), and project/scan.py (scan_project, validate_root). gui/window.py is imported only
+  when the window opens, so a command-line run never loads tkinter. Imported by run.py (main);
+  tests/test_cli.py exercises it through run.py.
 
 Settings / parameters
 ---------------------
 folders (FOLDER ...): one or more project folders; none opens the window. One folder writes that
-  project's files; two or more write one collection describing them all. --output-dir DIR: write the
-  files there instead; the folder must already exist. Without it a single project's files go into
-  the project folder and a collection's into the folder the projects share. --folders: also write
-  README_DRAFT.md in every folder of every project, describing only that folder. --title TEXT: the
-  collection's heading (ignored for one folder). --audience NAME: set both levels for a reader
-  (newcomer, user, standard, contributor, or maintainer; documents/preferences.py). --detail 0..200:
-  how specific the code guide is (documents/guide.py). --wording 0..200: how plain or technical the
-  wording is (documents/wording.py). An explicit --detail or --wording overrides that half of
-  --audience, which is how the unusual combinations are reached. --exclude-section NAME
-  (repeatable): leave a section out. --section-order "A,B,...": put these sections first, in this
-  order, and the rest after them in standard order. --preview: print the README draft to standard
-  output and the paths that would be written to standard error, and write nothing. --standard: print
-  the standard as Markdown and exit. --version: print the name and version, then exit.
+  project's files; two or more write one collection describing them all. --discover: search each
+  FOLDER for projects (project/files.py discover_projects) and use those instead.
+  --output-dir DIR: write the files there; the folder must already exist. --folders: also write
+  README_DRAFT.md in every folder. --title TEXT: the collection's heading. --audience NAME: set
+  both levels for a reader (AUDIENCE_HELP lists them). --detail 0..200 and --wording 0..200
+  override that half of --audience. --exclude-section NAME (repeatable) and --section-order
+  "A,B,...". --template FILE: lay the draft out in a Markdown template (documents/template.py).
+  --gitignore: leave out what the project's .gitignore rules ignore.
+Modes: --check (exit 0 when every README passes, 1 when the root README is missing or any README
+  is stale, including drifted facts and bad keep markers; --json prints one object with passed and
+  one entry per project); --diff (unified diff from README.md to the draft on standard output, exit
+  0 when they match and 1 when they differ); --preview; --save-settings (write SETTINGS_FILENAME in
+  the first project and exit); --standard; --version.
+Saved settings: unless --no-settings is given, the first project's SETTINGS_FILENAME supplies
+  the starting options (documents/preferences.py read_settings), and every option given on the
+  command line replaces its part of them. resolve_options(args, folders) does this.
 build_parser() returns the argparse parser; main(argv=None) reads sys.argv when argv is None and
-  returns the exit code.
+  returns the exit code. run_check and run_diff carry out the two read-only modes.
 
 Edge cases
 ----------
 A missing project folder, a file given as the project folder, an output path that is not an
   existing folder, folders that share no parent without --output-dir, an unknown section name in
-  --section-order, or a file that cannot be written prints "Error: ..." to stderr and returns 1.
-  Nothing is written when the folders are wrong or a scan fails; when a write fails, files already
-  written in that run stay (see documents/build.py). With no folder on a Python that has no
-  tkinter, it says so and returns 1 instead of a traceback. Unknown arguments, a level outside
-  0-200, and an unknown --exclude-section name return 2 (argparse).
+  --section-order, a template that cannot be used, a settings file that is not valid, --discover
+  finding no project, or a file that cannot be written prints "Error: ..." to stderr and returns 1.
+  Combinations that cannot work (CONFLICTS, such as --check with --diff), --json without --check,
+  and a mode that needs a folder given none return 2, as do unknown arguments and a level outside
+  0-200 (argparse). Nothing is written when the folders are wrong or a scan fails; when a write
+  fails, files already written in that run stay (see documents/build.py). With no folder on a
+  Python that has no tkinter, it says so and returns 1 instead of a traceback.
 
 Known limitations
 -----------------
 There is no option to change the exclusions or the output names. Nothing is printed while large
-  projects are scanned; the paths appear once every file has been written. The command line never
-  asks for confirmation; the window does.
+  projects are scanned. --diff compares only the main README draft, not the folder drafts. The
+  command line never asks for confirmation; the window does.
 
 Examples
 --------
 From the folder containing run.py:
     python run.py "/path/to/project"
     python run.py "/path/to/project" --preview --audience newcomer
-    python run.py "/path/to/project" --output-dir "/path/to/drafts"
-    python run.py "/path/to/project" --folders --detail 60 --section-order "Quick Start,Usage"
+    python run.py "/path/to/project" --check --json
+    python run.py "/path/to/project" --diff
+    python run.py "/path/to/archive" --discover --check
+    python run.py "/path/to/project" --gitignore --template house.md --save-settings
     python run.py "/path/to/tool_one" "/path/to/tool_two" --title "Lab Tools"
     python run.py --standard
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 import argparse
+import json
 import sys
 
-from documents.build import create_drafts, plan_drafts
-from documents.check import check_readmes
-from project.scan import scan_project, validate_root
-from documents.preferences import AUDIENCES, MAX_LEVEL, ReadmeOptions, TITLES, arrange, audience_levels
+from documents.build import create_drafts, plan_drafts, save_settings, target_folder
+from documents.check import check_readmes, draft_diff
+from documents.preferences import (AUDIENCES, MAX_LEVEL, ReadmeOptions, TITLES, arrange, audience_levels, read_settings,
+                                   with_levels)
 from documents.standard import render_standard
-from version import APP_NAME, APP_VERSION
+from documents.template import load_template
+from project.files import discover_projects
+from project.metadata import read_text
+from project.scan import scan_project, validate_root
+from version import APP_NAME, APP_VERSION, SETTINGS_FILENAME
+
+AUDIENCE_HELP = ("Set detail and wording together for a reader: newcomer (20/20), user (60/60), standard (100/100), "
+                 "contributor (140/140), or maintainer (200/200). Default standard.")
 
 
 def _level(text: str) -> int:
@@ -96,28 +118,139 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("folders", nargs="*", metavar="FOLDER",
                         help="Project folders. One writes its README; several write one collection README. None opens the window.")
     parser.add_argument("--output-dir", metavar="DIR", help="Write the files here instead of into the project folder.")
-    parser.add_argument("--folders", dest="folder_drafts", action="store_true",
+    parser.add_argument("--folders", dest="folder_drafts", action="store_true", default=None,
                         help="Also write a README_DRAFT.md for every folder, describing only that folder.")
     parser.add_argument("--title", metavar="TEXT", help="Heading of a collection README. Default: the shared folder's name.")
     parser.add_argument("--audience", choices=[name.lower() for name, *_rest in AUDIENCES], type=str.lower,
-                        help="Set detail and wording together for a reader: " + ", ".join(
-                            f"{name.lower()} ({detail}/{wording})" for name, detail, wording, _who in AUDIENCES)
-                        + ". Default standard.")
+                        help=AUDIENCE_HELP)
     parser.add_argument("--detail", type=_level, metavar="0..200",
                         help="How specific the code guide is, 0 broad to 200 specific; overrides --audience.")
     parser.add_argument("--wording", type=_level, metavar="0..200",
                         help="How technical the wording is, 0 plain to 200 technical; overrides --audience.")
-    parser.add_argument("--exclude-section", action="append", choices=TITLES, default=[],
+    parser.add_argument("--exclude-section", action="append", choices=TITLES, default=None,
                         metavar="SECTION", help="Omit a standard section (repeatable).")
     parser.add_argument("--section-order", metavar="A,B,...",
                         help="Comma-separated sections to put first, in this order; the rest follow in standard order.")
+    parser.add_argument("--template", metavar="FILE",
+                        help="Lay the README draft out in this Markdown template ({{title}}, {{section: Usage}}, {{sections}}, ...).")
+    parser.add_argument("--gitignore", action="store_true", default=None,
+                        help="Leave out files and folders the project's .gitignore rules ignore.")
+    parser.add_argument("--discover", action="store_true",
+                        help="Treat each FOLDER as a place to search: use every project found inside it.")
     parser.add_argument("--check", action="store_true",
                         help="Check existing README.md files without writing; exit 1 if missing or stale.")
+    parser.add_argument("--json", action="store_true",
+                        help="With --check, print the results as one JSON object instead of text.")
+    parser.add_argument("--diff", action="store_true",
+                        help="Print how the draft differs from the existing README.md and write nothing; exit 1 if they differ.")
     parser.add_argument("--preview", action="store_true",
                         help="Print the README draft and the paths it would write, and write nothing.")
+    parser.add_argument("--save-settings", action="store_true",
+                        help=f"Save these settings to {SETTINGS_FILENAME} in the first project folder, then exit.")
+    parser.add_argument("--no-settings", action="store_true",
+                        help=f"Ignore a saved {SETTINGS_FILENAME}.")
     parser.add_argument("--standard", action="store_true", help="Print the Brisart README Standard and exit.")
     parser.add_argument("--version", action="version", version=f"{APP_NAME} v{APP_VERSION}", help="Print the name and version, then exit.")
     return parser
+
+
+CONFLICTS = (("check", "preview"), ("check", "diff"), ("diff", "preview"), ("save_settings", "check"),
+             ("save_settings", "diff"), ("save_settings", "preview"))
+
+
+def _usage_error(args) -> str:
+    for first, second in CONFLICTS:
+        if getattr(args, first) and getattr(args, second):
+            return f"--{first.replace('_', '-')} and --{second.replace('_', '-')} cannot be combined."
+    if args.json and not args.check:
+        return "--json is only used with --check."
+    for flag in ("check", "diff", "save_settings", "discover"):
+        if getattr(args, flag) and not args.folders:
+            return f"--{flag.replace('_', '-')} requires at least one project folder."
+    return ""
+
+
+def resolve_options(args, folders: list[Path]) -> tuple[ReadmeOptions, bool]:
+    """The options for this run: saved settings first, then whatever the command line gives explicitly."""
+    saved = None if args.no_settings or not folders else read_settings(validate_root(folders[0]))
+    options = saved.options if saved else ReadmeOptions()
+    folder_drafts = saved.folders if saved else False
+    if args.audience:
+        options = with_levels(options, *audience_levels(args.audience))
+    options = with_levels(options, args.detail, args.wording)
+    if args.exclude_section is not None:
+        options = replace(options, sections=tuple(title for title in TITLES if title not in args.exclude_section))
+    if args.section_order:
+        options = replace(options, order=arrange(name.strip() for name in args.section_order.split(",") if name.strip()))
+    if args.gitignore:
+        options = replace(options, gitignore=True)
+    if args.template:
+        options = replace(options, template=str(Path(args.template).expanduser().resolve()))
+    if args.folder_drafts:
+        folder_drafts = True
+    if options.template:
+        load_template(options.template)
+    return options, folder_drafts
+
+
+def _projects(args) -> list[Path]:
+    folders = [Path(folder) for folder in args.folders]
+    if not args.discover:
+        return folders
+    found: list[Path] = []
+    for folder in folders:
+        for project in discover_projects(validate_root(folder)):
+            if project not in found:
+                found.append(project)
+    if not found:
+        raise ValueError("No projects were found inside " + ", ".join(str(folder) for folder in folders)
+                         + " (a project folder holds version.py, pyproject.toml, package.json, setup.py, run.py, main.py, or app.py).")
+    return found
+
+
+def run_check(folders: list[Path], options: ReadmeOptions, as_json: bool) -> int:
+    results, failed, seen = [], False, set()
+    for folder in folders:
+        root = validate_root(folder)
+        if root in seen:
+            continue
+        seen.add(root)
+        checks = check_readmes(scan_project(root, options.gitignore))
+        has_root = any(check.path.lower() == "readme.md" for check in checks)
+        failed = failed or not has_root or any(not check.clean for check in checks)
+        results.append({"root": str(root), "root_readme": has_root, "readmes": [check.as_dict() for check in checks]})
+    if as_json:
+        print(json.dumps({"app_name": APP_NAME, "version": APP_VERSION, "passed": not failed, "projects": results},
+                         indent=2, ensure_ascii=False))
+        return 1 if failed else 0
+    labels = (("missing_sections", "Missing sections"), ("missing_references", "Missing paths"),
+              ("other_versions", "Outdated versions"), ("drifted_facts", "Drifted facts"), ("keep_problems", "Keep markers"))
+    for project in results:
+        root = Path(project["root"])
+        if not project["root_readme"]:
+            print(f"STALE {root / 'README.md'}: missing root README")
+        for check in project["readmes"]:
+            if check["clean"]:
+                print(f"OK {root / check['path']}")
+                continue
+            print(f"STALE {root / check['path']}:")
+            for key, label in labels:
+                if check[key]:
+                    print(f"  {label}: " + ("; " if key in ("drifted_facts", "keep_problems") else ", ").join(check[key]))
+            if check["todo_markers"]:
+                print(f"  To do markers: {check['todo_markers']}")
+    return 1 if failed else 0
+
+
+def run_diff(folders: list[Path], output: Path | None, folder_drafts: bool, title: str | None, options: ReadmeOptions) -> int:
+    plan = plan_drafts(folders, output, folder_drafts, title, options)
+    readme = target_folder(folders) / "README.md"
+    existing = read_text(readme) if readme.is_file() else ""
+    difference = draft_diff(existing, plan[0][1], str(readme))
+    if not readme.is_file():
+        print(f"No README.md at {readme}; the whole draft is new.", file=sys.stderr)
+    sys.stdout.write(difference)
+    return 1 if difference else 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -125,11 +258,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.standard:
         sys.stdout.write(render_standard())
         return 0
-    if args.check and args.preview:
-        print("Error: --check and --preview cannot be combined.", file=sys.stderr)
-        return 2
-    if args.check and not args.folders:
-        print("Error: --check requires at least one project folder.", file=sys.stderr)
+    problem = _usage_error(args)
+    if problem:
+        print(f"Error: {problem}", file=sys.stderr)
         return 2
     if not args.folders:
         try:
@@ -141,47 +272,22 @@ def main(argv: list[str] | None = None) -> int:
         run_gui()
         return 0
     try:
-        order = arrange(name.strip() for name in args.section_order.split(",") if name.strip()) if args.section_order else None
-        detail, wording = audience_levels(args.audience or "standard")
-        detail = detail if args.detail is None else args.detail
-        wording = wording if args.wording is None else args.wording
-        options = ReadmeOptions(tuple(s for s in TITLES if s not in args.exclude_section), detail, wording, order)
-        folders = [Path(folder) for folder in args.folders]
+        folders = _projects(args)
+        options, folder_drafts = resolve_options(args, folders)
         output = Path(args.output_dir) if args.output_dir else None
+        if args.save_settings:
+            print("Saved:", save_settings(folders[0], options, folder_drafts), sep="\n")
+            return 0
         if args.check:
-            failed = False
-            seen = set()
-            for folder in folders:
-                root = validate_root(folder)
-                if root in seen:
-                    continue
-                seen.add(root)
-                scan = scan_project(root)
-                checks = check_readmes(scan)
-                if not any(check.path.lower() == "readme.md" for check in checks):
-                    print(f"STALE {root / 'README.md'}: missing root README")
-                    failed = True
-                for check in checks:
-                    if check.clean:
-                        print(f"OK {root / check.path}")
-                        continue
-                    failed = True
-                    print(f"STALE {root / check.path}:")
-                    if check.missing_sections:
-                        print("  Missing sections: " + ", ".join(check.missing_sections))
-                    if check.missing_references:
-                        print("  Missing paths: " + ", ".join(check.missing_references))
-                    if check.other_versions:
-                        print("  Outdated versions: " + ", ".join(check.other_versions))
-                    if check.todo_markers:
-                        print(f"  To do markers: {check.todo_markers}")
-            return 1 if failed else 0
+            return run_check(folders, options, args.json)
+        if args.diff:
+            return run_diff(folders, output, folder_drafts, args.title, options)
         if args.preview:
-            plan = plan_drafts(folders, output, args.folder_drafts, args.title, options)
+            plan = plan_drafts(folders, output, folder_drafts, args.title, options)
             sys.stdout.write(plan[0][1] + "\n")
             print("Would write (nothing was written):", *(path for path, _text in plan), sep="\n", file=sys.stderr)
             return 0
-        paths = create_drafts(folders, output, args.folder_drafts, args.title, options)
+        paths = create_drafts(folders, output, folder_drafts, args.title, options)
     except (OSError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1

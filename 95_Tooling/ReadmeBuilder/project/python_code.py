@@ -14,10 +14,10 @@ Read a project's Python files the way Python itself does, through the ast module
 Communication / relationships
 -----------------------------
 Imports nothing from the application. Imported by project/scan.py (analyze_python, PythonSummary,
-  ModuleInfo), project/metadata.py (PythonSummary, is_test_path, paragraphs), documents/readme.py
-  (is_test_path, statements), documents/folders.py (first_sentence, is_test_path),
-  documents/collection.py (first_sentence), documents/analysis.py (ENTRY_FILENAMES), and
-  tests/test_python_code.py.
+  ModuleInfo), project/bcc_code.py (first_sentence, header_sections), project/metadata.py
+  (PythonSummary, is_test_path, paragraphs), documents/readme.py (is_test_path, statements),
+  documents/folders.py (first_sentence, is_test_path), documents/collection.py (first_sentence),
+  documents/analysis.py (ENTRY_FILENAMES), and tests/test_python_code.py.
 
 Settings / parameters
 ---------------------
@@ -41,12 +41,17 @@ A header section is a line of text over a line of at least three dashes, as in t
   standard sections, and a docstring without sections uses its first paragraph. The summary is the
   first sentence.
 
-Command-line options are the literal arguments of every <parser>.add_argument(...) call, with
-  the help= text when it is a plain string. Environment variables are the literal names in
-  os.environ[...], os.environ.get(...), and os.getenv(...). The required Python version comes from
-  a comparison of sys.version_info with a literal tuple, such as sys.version_info < (3, 10); the
-  highest tuple in a module wins, and across the project the highest among non-test modules.
-  is_test_path(path) is true for a file under a tests or test folder, or named test_*.py or
+Command-line options are the arguments of every <parser>.add_argument(...) call that static_text can
+  work out, with the help= text worked out the same way. static_text(node, names) gives the text an
+  expression always produces without running it: a string literal, + between texts, an f-string
+  whose parts are all texts, "sep".join of a literal list or tuple of texts, or a name bound at
+  module level to such a text (the last binding wins; a binding to anything else forgets the name).
+  Help that cannot be worked out leaves Option.help empty and sets Option.help_dynamic, so a README
+  can say it is built at run time instead of showing nothing. Environment variables are the literal
+  names in os.environ[...], os.environ.get(...), and os.getenv(...). The required Python version
+  comes from a comparison of sys.version_info with a literal tuple, such as sys.version_info < (3,
+  10); the highest tuple in a module wins, and across the project the highest among non-test
+  modules. is_test_path(path) is true for a file under a tests or test folder, or named test_*.py or
   *_test.py. In such a file, every function whose name starts with "test", at any depth and async
   included, counts as a test; other files report no tests.
 
@@ -66,7 +71,8 @@ Known limitations
 Imports inside functions and conditional imports count like any other. Whether an import is
   third-party is a guess: anything that is neither standard library nor a module or top-level
   folder of the project. Options added through a loop, a helper, or a non-argparse library
-  (click, typer) are not found, and help text built at run time is left out. A program started
+  (click, typer) are not found, and help text that calls a function, reads a variable inside a
+  function, or formats a number is marked as built at run time rather than read. A program started
   some other way (a console_scripts entry, python -m package) is found only if it has a main block
   or a conventional name.
 
@@ -104,6 +110,7 @@ STANDARD_SECTIONS = ("Purpose", "Communication / relationships", "Settings / par
 class Option:
     flags: tuple[str, ...]      # ("root",) for a positional, ("-o", "--output-dir") for an option
     help: str = ""
+    help_dynamic: bool = False  # help= was given but is built when the program runs
 
     @property
     def positional(self) -> bool:
@@ -315,12 +322,63 @@ def _version_tuple(node: ast.AST) -> tuple[int, ...]:
     return ()
 
 
-def _option(node: ast.Call) -> Option | None:
-    flags = tuple(text for text in (_string(arg) for arg in node.args) if text is not None)
+def static_text(node: ast.AST | None, names: dict[str, str] | None = None) -> str | None:
+    """The text an expression always produces, without running it, or None when that needs the program to run.
+
+    Handled: string literals, + between texts, f-strings whose parts are all texts, "sep".join of a
+    literal list or tuple of texts, and names bound at module level to such a text.
+    """
+    names = names or {}
+    if isinstance(node, ast.Constant):
+        return node.value if isinstance(node.value, str) else None
+    if isinstance(node, ast.Name):
+        return names.get(node.id)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        left, right = static_text(node.left, names), static_text(node.right, names)
+        return left + right if left is not None and right is not None else None
+    if isinstance(node, ast.JoinedStr):
+        parts = []
+        for value in node.values:
+            if isinstance(value, ast.FormattedValue):
+                if value.conversion not in (-1, 115) or value.format_spec is not None:
+                    return None
+                text = static_text(value.value, names)
+            else:
+                text = static_text(value, names)
+            if text is None:
+                return None
+            parts.append(text)
+        return "".join(parts)
+    if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "join"
+            and len(node.args) == 1 and not node.keywords and isinstance(node.args[0], (ast.List, ast.Tuple))):
+        separator = static_text(node.func.value, names)
+        items = [static_text(item, names) for item in node.args[0].elts]
+        if separator is None or any(item is None for item in items):
+            return None
+        return separator.join(items)
+    return None
+
+
+def _module_texts(tree: ast.Module) -> dict[str, str]:
+    """Module-level names bound once to a text static_text can work out, in order of assignment."""
+    names: dict[str, str] = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            text = static_text(node.value, names)
+            if text is not None:
+                names[node.targets[0].id] = text
+            else:
+                names.pop(node.targets[0].id, None)
+    return names
+
+
+def _option(node: ast.Call, names: dict[str, str]) -> Option | None:
+    flags = tuple(text for text in (static_text(arg, names) for arg in node.args) if text is not None)
     if not flags or len(flags) != len(node.args):
         return None
-    help_text = next((_string(keyword.value) or "" for keyword in node.keywords if keyword.arg == "help"), "")
-    return Option(flags, " ".join(help_text.split()))
+    help_node = next((keyword.value for keyword in node.keywords if keyword.arg == "help"), None)
+    help_text = static_text(help_node, names) if help_node is not None else ""
+    return Option(flags, " ".join((help_text or "").split()), help_node is not None and help_text is None)
 
 
 def analyze_module(root: Path, relative: PurePosixPath) -> ModuleInfo:
@@ -341,6 +399,7 @@ def analyze_module(root: Path, relative: PurePosixPath) -> ModuleInfo:
     except (RecursionError, MemoryError):
         return ModuleInfo(name, error="nested too deeply to analyze")
     summary, purpose, sections = describe_docstring(ast.get_docstring(tree) or "")
+    texts = _module_texts(tree)
     imports: set[str] = set()
     dotted: set[str] = set()
     options: list[Option] = []
@@ -361,7 +420,7 @@ def analyze_module(root: Path, relative: PurePosixPath) -> ModuleInfo:
             uses_sys_argv = True
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
             if node.func.attr == "add_argument":
-                option = _option(node)
+                option = _option(node, texts)
                 if option:
                     options.append(option)
             elif node.args and (_is_dotted(node.func, "os", "getenv")

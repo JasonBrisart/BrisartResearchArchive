@@ -5,27 +5,33 @@ Purpose
 -------
 Write README_DRAFT.md for one project in the Brisart README Standard (documents/standard.py): the
   fourteen standard sections, filled from the project's own files so the draft reads as a finished
-  README, in the order, at the detail, and in the wording the person chose. Only what the files
+  README, in the order, at the detail, and in the wording the person chose, laid out in the
+  standard layout or in the person's template. Text the author kept by hand in the existing
+  README.md (documents/keep.py) is carried into the same section unchanged. Only what the files
   cannot answer is marked "To do"; a fact that is genuinely absent is stated instead. The author
   reviews the draft and saves it as README.md.
 
 Communication / relationships
 -----------------------------
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
-  project/python_code.py (statements, is_test_path), documents/folders.py (file_summary,
-  folder_summary, module_links), documents/standard.py (slug), documents/preferences.py
-  (ReadmeOptions), documents/guide.py (reading_guide, BAND), documents/wording.py (say, glossary,
-  technical_notes), documents/purpose.py (detect_purposes), and documents/markdown.py. Imported by
-  documents/build.py (build_readme), documents/collection.py (build_readme, command, DraftReadme),
-  documents/manifest.py and documents/analysis.py (DraftReadme), and the tests.
+  project/python_code.py (statements, is_test_path), project/metadata.py (read_text),
+  documents/folders.py (file_summary, folder_summary, module_links), documents/standard.py (slug),
+  documents/preferences.py (ReadmeOptions, TITLES), documents/guide.py (reading_guide, BAND),
+  documents/wording.py (say, glossary, technical_notes), documents/purpose.py (detect_purposes),
+  documents/keep.py (kept_blocks, place), documents/template.py (load_template, placed_sections,
+  render), and documents/markdown.py. Imported by documents/build.py (build_readme),
+  documents/collection.py (build_readme, command, DraftReadme), documents/manifest.py and
+  documents/analysis.py (DraftReadme), and the tests.
 
 Settings / parameters
 ---------------------
 build_readme(scan, options=None) returns DraftReadme: text, todo (the sections left with a To do
   marker, which README_ANALYSIS.md and the manifest repeat), and derived (sections filled from the
   scan rather than from the author's own words, which the analysis asks the author to review),
-  both in the order written. options (documents/preferences.py) picks the sections, their order,
-  the detail level (the code guide, documents/guide.py), and the wording level (the voice of the
+  both in the order written, kept (the names of blocks carried over from README.md), and
+  keep_problems (markers not used and blocks not placed). options (documents/preferences.py)
+  picks the sections, their order, the template, the
+  detail level (the code guide, documents/guide.py), and the wording level (the voice of the
   fixed sentences, a word list below 100, technical notes above it; documents/wording.py); None
   means every section in standard order at 100 and 100. The page opens with an HTML comment
   naming the tool, the title, a byline (version, author, affiliation), and a contents line linking
@@ -63,7 +69,12 @@ An included section with nothing found is still written, so drafts with the same
   module imports any of them, and urllib counts even for urllib.parse, so the claim errs toward
   silence. The byline gives the version number found, even when the project's own README links to
   version.py instead. A draft with every section left out has only its title, byline, and an
-  empty contents line.
+  empty contents line. A kept block goes at the end of the section it sat under; one whose section
+  is left out is not placed and is listed in DraftReadme.keep_problems; one under a heading that
+  is not a standard section keeps that heading at the end of the draft; one before the first
+  section goes after the contents line. An option whose help text is built at run time shows
+  DYNAMIC_HELP instead of an empty cell. With a template, the contents line links only the
+  sections the template places.
 
 Known limitations
 -----------------
@@ -95,7 +106,11 @@ from documents.wording import glossary, say, technical_notes
 from documents.purpose import detect_purposes
 from documents.folders import file_summary, folder_summary, module_links
 from documents.markdown import code, fenced, section_blocks, table, todo
+from documents.keep import kept_blocks, place
+from documents.preferences import TITLES
 from documents.standard import slug
+from documents.template import load_template, placed_sections, render
+from project.metadata import read_text
 from project.files import visible
 from project.python_code import is_test_path, statements
 from project.scan import ProjectScan
@@ -109,6 +124,7 @@ SKIPPED_FOLDERS = {"tests", "test", "docs", "doc"}
 MIN_FEATURES = 3
 MAX_MODULES_LISTED = 40
 BRIEF_CHARS = 120
+DYNAMIC_HELP = "(help text built when the program runs; see --help)"
 
 
 @dataclass(frozen=True)
@@ -116,6 +132,8 @@ class DraftReadme:
     text: str
     todo: tuple[str, ...]
     derived: tuple[str, ...] = ()
+    kept: tuple[str, ...] = ()            # names of the blocks carried over from README.md
+    keep_problems: tuple[str, ...] = ()   # markers that could not be used, and blocks not placed
 
 
 def brief(text: str) -> str:
@@ -310,7 +328,8 @@ def _usage(scan: ProjectScan, words: int = 100) -> list[str]:
             out.append("Opens the window when run without arguments." if scan.has_command_line else "Opens the window.")
     options = scan.python.options
     if options:
-        rows = [(", ".join(code(flag) for flag in option.flags), option.help or "") for option in options]
+        rows = [(", ".join(code(flag) for flag in option.flags),
+                 option.help or (DYNAMIC_HELP if option.help_dynamic else "")) for option in options]
         out.append("Command-line options:")
         out.append(table(("Option", "What it does"), rows))
     for module in [entry] + [module for module in scan.python.modules if module.options and not is_test_path(module.path)]:
@@ -486,17 +505,39 @@ def build_readme(scan: ProjectScan, options: ReadmeOptions | None = None) -> Dra
             overview.append(words_used)
         else:
             sections.insert(0, ("", [words_used]))
-    out = [f"<!-- Draft written by {APP_NAME} v{APP_VERSION} on {scan.created}. "
-           "Review it, fill in any To do, then save it as README.md. -->", "", f"# {scan.name}", ""]
+    blocks, problems = kept_blocks(read_text(scan.root / "README.md")) if scan.has_readme else ((), ())
+    problems = list(problems)
+    dropped = set()
+    for block in place(sections, blocks):
+        if block.section in TITLES:
+            dropped.add(block.name)
+            problems.append(f"block {block.name}: its section, {block.section}, is left out of this draft")
+        else:
+            sections.append((block.section, [block.text]))
+    header = f"<!-- Draft written by {APP_NAME} v{APP_VERSION} on {scan.created}. " \
+             "Review it, fill in any To do, then save it as README.md. -->"
     byline = " · ".join(part for part in (f"Version {meta.version}" if meta.version else "", meta.author, meta.affiliation) if part)
-    if byline:
-        out += [byline, ""]
-    out += ["**Contents:** " + " · ".join(f"[{title}](#{slug(title)})" for title in options.selected), ""]
-    for title, body in sections:
-        if title:
-            out += [f"## {title}", ""]
-        for block in body:
-            out += [block, ""]
+    rendered = {title: "\n\n".join([f"## {title}"] + body) for title, body in sections if title}
+    preamble = "\n\n".join(block for title, body in sections if not title for block in body)
+    if options.template:
+        template = load_template(options.template)
+        placed = placed_sections(template, [title for title, _body in sections if title])
+        contents = "**Contents:** " + " · ".join(f"[{title}](#{slug(title)})" for title in placed)
+        text = header + "\n\n" + render(template, f"# {scan.name}", byline, contents + ("\n\n" + preamble if preamble else ""),
+                                          rendered)
+    else:
+        listed = [title for title, _body in sections if title]
+        out = [header, "", f"# {scan.name}", ""]
+        if byline:
+            out += [byline, ""]
+        out += ["**Contents:** " + " · ".join(f"[{title}](#{slug(title)})" for title in listed), ""]
+        if preamble:
+            out += [preamble, ""]
+        for title in listed:
+            out += [rendered[title], ""]
+        text = "\n".join(out)
     derived = tuple(title for title, made in (("Quick Start", bool(quick)), ("Features", bool(features)),
                                               ("How It Works", entry is not None)) if made)
-    return DraftReadme("\n".join(out), tuple(todos), tuple(title for title in options.selected if title in derived))
+    return DraftReadme(text, tuple(todos), tuple(title for title in options.selected if title in derived),
+                       tuple(block.name for block in blocks if block.name not in dropped),
+                       tuple(problems))

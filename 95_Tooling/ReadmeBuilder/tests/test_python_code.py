@@ -3,17 +3,18 @@ File: tests/test_python_code.py
 
 Purpose
 -------
-Verify the Python analysis (project/python_code.py). Signals come from the syntax tree: the
-  words "sys.argv", "tkinter", and "__main__" in strings do not count, so a module that only
-  mentions them is never reported as the entry point, and a main block is found with either
-  operand order. Only top-level classes and functions, async included, are listed. Imports are
-  sorted into standard library, internal (relative imports included), and possibly third-party.
-  Entry points leave out tests and rank by main block, name, and depth. Purposes come from
-  six-section headers, with a short Purpose falling back to a real paragraph; header sections
-  keep their line breaks and indentation, and Known limitations splits into statements at the
-  margin. Argparse options with their help, environment variables, the required Python version,
-  identity constants, test counts, and dotted import names are read. Unparsable, oversized,
-  undecodable, and too-deeply-nested files are reported, not fatal.
+Verify the Python analysis (project/python_code.py). Signals come from the syntax tree: the words
+  "sys.argv", "tkinter", and "__main__" in strings do not count, so a module that only mentions them
+  is never reported as the entry point, and a main block is found with either operand order. Only
+  top-level classes and functions, async included, are listed. Imports are sorted into standard
+  library, internal (relative imports included), and possibly third-party. Entry points leave out
+  tests and rank by main block, name, and depth. Purposes come from six-section headers, with a
+  short Purpose falling back to a real paragraph; header sections keep their line breaks and
+  indentation, and Known limitations splits into statements at the margin. Argparse options with
+  their help (worked out from concatenation, f-strings, join, and module-level names, or marked as
+  built at run time), environment variables, the required Python version, identity constants, test
+  counts, and dotted import names are read. Unparsable, oversized, undecodable, and
+  too-deeply-nested files are reported, not fatal.
 
 Communication / relationships
 -----------------------------
@@ -131,6 +132,17 @@ class ModuleTests(ProjectCase):
                             "def test_b(): pass\n", "tests/test_x.py")
         self.assertEqual((tests.test_count, tests.uses_unittest), (2, True))
         self.assertEqual(self.module("def test_not_a_test_file(): pass\n", "tools.py").test_count, 0)
+
+    def test_help_text_worked_out_without_running(self):
+        info = self.module(
+            "import argparse\nPLAIN = 'Plain text.'\nJOINED = 'Two ' + 'parts.'\nSEP = ', '\nLATER = PLAIN\nLATER = input()\n"
+            "p = argparse.ArgumentParser()\n"
+            "p.add_argument('--a', help=PLAIN)\np.add_argument('--b', help=JOINED + ' More.')\n"
+            "p.add_argument('--c', help=f'{PLAIN} {SEP}')\np.add_argument('--d', help=SEP.join(['x', 'y']))\n"
+            "p.add_argument('--e', help=LATER)\np.add_argument('--f', help=str(1))\np.add_argument('--g')\n")
+        self.assertEqual([(o.flags[0], o.help, o.help_dynamic) for o in info.options], [
+            ("--a", "Plain text.", False), ("--b", "Two parts. More.", False), ("--c", "Plain text. ,", False),
+            ("--d", "x, y", False), ("--e", "", True), ("--f", "", True), ("--g", "", False)])
 
     def test_imported_modules_keep_dotted_names(self):
         info = self.module("import project.files\nfrom documents.build import create\nfrom x import *\n")

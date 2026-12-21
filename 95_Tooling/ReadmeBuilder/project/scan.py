@@ -11,28 +11,29 @@ Scan a project once and hold everything the documents describe (ProjectScan): th
 
 Communication / relationships
 -----------------------------
-Imports project/files.py (list_project), project/python_code.py (analyze_python), and
-  project/metadata.py (read_metadata). Imported by documents/build.py (scan_project,
+Imports project/files.py (list_project), project/python_code.py (analyze_python),
+  project/bcc_code.py (analyze_bcc, BccModule), project/git.py (repository_root), and
+  project/metadata.py (read_metadata). Imported by documents/build.py and cli.py (scan_project,
   validate_root); by documents/readme.py, documents/folders.py, documents/check.py,
-  documents/analysis.py, and documents/manifest.py (ProjectScan); by documents/collection.py
-  (ProjectScan, readable_name, for a collection's default title); and by tests/test_documents.py
-  and tests/test_metadata.py.
+  documents/analysis.py, documents/guide.py, and documents/manifest.py (ProjectScan); by
+  documents/collection.py (ProjectScan, readable_name, for a collection's default title); and by
+  the tests.
 
 Settings / parameters
 ---------------------
-scan_project(root) returns ProjectScan; validate_root resolves the folder and refuses one that is
-  missing or is a file. The project's name
-  is its own APP_NAME or __title__ constant, pyproject.toml or package.json name, the title
-  of its existing README.md, else readable_name(folder): separators (_ - .) become spaces, a word
-  that already has capitals keeps them (ReadmeBuilder stays ReadmeBuilder), known short words take
-  their usual form (API, CLI, GUI, JSON, CSV, AI, UI, URL, PDF, ID), and other words are
-  capitalized. LICENSE_NAMES and VERSION_NAMES are the root files looked for, case-insensitively.
-  When the project folder has no license file and sits inside a repository (repository_root: the
-  nearest folder at or above it holding .git, at most MAX_PARENT_LEVELS up), the repository
-  root's license is used instead: license_file is then a relative path such as ../../LICENSE.md
-  and license_inherited is true.
-  Components group the files by top-level folder (root files as "(root files)"), largest first;
-  EXAMPLES_PER_COMPONENT (5) caps the example files listed for each.
+scan_project(root, gitignore=False) returns ProjectScan, applying .gitignore rules to the walk when
+  gitignore is True (ProjectScan.gitignore records it); validate_root resolves the folder and
+  refuses one that is missing or is a file. The project's name is its own APP_NAME or __title__
+  constant, pyproject.toml or package.json name, the title of its existing README.md, else
+  readable_name(folder): separators (_ - .) become spaces, a word that already has capitals keeps
+  them (ReadmeBuilder stays ReadmeBuilder), known short words take their usual form (API, CLI, GUI,
+  JSON, CSV, AI, UI, URL, PDF, ID), and other words are capitalized. LICENSE_NAMES and VERSION_NAMES
+  are the root files looked for, case-insensitively. When the project folder has no license file and
+  sits inside a repository (project/git.py repository_root), the repository root's license is used
+  instead: license_file is then a relative path such as ../../LICENSE.md and license_inherited is
+  true. Components group the files by top-level folder (root files as "(root files)"), largest
+  first; EXAMPLES_PER_COMPONENT (5) caps the example files listed for each. bcc holds every .bcc
+  file read by project/bcc_code.py; bcc_module(path) finds one, as module(path) finds a Python one.
 
 The description, first found wins, with its source in description_source: the lead paragraph of
   the existing README.md ("README.md"), the pyproject.toml or package.json description, the
@@ -47,10 +48,11 @@ has_window is true when a non-test module imports tkinter; has_command_line when
 
 Known limitations
 -----------------
-Only Python is analyzed in depth; other languages are counted by extension and appear in the
-  tree. The kind of project is inferred from those signals and can be wrong. The zone name in
-  created comes from the operating system: Linux and macOS give an abbreviation such as EST,
-  while Windows usually gives the full name, such as Eastern Standard Time.
+Python is analyzed in depth and BCC for its headers and jobs; other languages are counted by
+  extension and appear in the tree. The kind of project is inferred from those signals and can be
+  wrong. The zone name in created comes from the operating system: Linux and macOS give an
+  abbreviation such as EST, while Windows usually gives the full name, such as Eastern Standard
+  Time.
 
 Examples
 --------
@@ -71,7 +73,9 @@ import datetime
 import os
 import re
 
+from project.bcc_code import BccModule, analyze_bcc
 from project.files import ProjectFiles, list_project
+from project.git import repository_root
 from project.metadata import ProjectMetadata, read_metadata
 from project.python_code import ModuleInfo, PythonSummary, analyze_python
 
@@ -80,7 +84,6 @@ VERSION_NAMES = ("version.py", "version.txt", "version", "pyproject.toml", "pack
 KNOWN_WORDS = {"api": "API", "cli": "CLI", "gui": "GUI", "json": "JSON", "csv": "CSV", "ai": "AI", "ui": "UI",
                "url": "URL", "pdf": "PDF", "id": "ID"}
 EXAMPLES_PER_COMPONENT = 5
-MAX_PARENT_LEVELS = 64
 
 
 @dataclass(frozen=True)
@@ -105,6 +108,8 @@ class ProjectScan:
     license_file: str = ""
     version_file: str = ""
     license_inherited: bool = False     # license_file is the repository root's, written relative to root
+    bcc: tuple[BccModule, ...] = ()     # every .bcc file read by project/bcc_code.py
+    gitignore: bool = False             # the walk applied .gitignore rules
 
     @property
     def has_window(self) -> bool:
@@ -124,6 +129,9 @@ class ProjectScan:
 
     def module(self, path: str) -> ModuleInfo | None:
         return next((module for module in self.python.modules if module.path == path), None)
+
+    def bcc_module(self, path: str) -> BccModule | None:
+        return next((module for module in self.bcc if module.path == path), None)
 
     @property
     def project_type(self) -> str:
@@ -198,18 +206,6 @@ def _components(files: tuple[PurePosixPath, ...]) -> tuple[Component, ...]:
     return tuple(sorted(components, key=lambda component: (-component.file_count, component.name.lower())))
 
 
-def repository_root(root: Path) -> Path | None:
-    """The nearest folder at or above root that holds .git (a folder, or a file for a worktree), or None."""
-    folder = Path(root)
-    for _ in range(MAX_PARENT_LEVELS):
-        if (folder / ".git").exists():
-            return folder
-        if folder.parent == folder:
-            return None
-        folder = folder.parent
-    return None
-
-
 def _root_license(root: Path) -> str:
     """A license file in the repository root above root, as a relative path with forward slashes, or ""."""
     repository = repository_root(root)
@@ -224,8 +220,8 @@ def _root_license(root: Path) -> str:
     return PurePosixPath(*Path(os.path.relpath(repository / found, root)).parts).as_posix() if found else ""
 
 
-def scan_project(root: Path) -> ProjectScan:
-    listing = list_project(root)
+def scan_project(root: Path, gitignore: bool = False) -> ProjectScan:
+    listing = list_project(root, gitignore)
     python = analyze_python(root, listing.files)
     metadata = read_metadata(root, listing.files, python)
     root_files = frozenset(path.name.lower() for path in listing.files if len(path.parts) == 1)
@@ -245,4 +241,6 @@ def scan_project(root: Path) -> ProjectScan:
         license_file=own_license or inherited,
         version_file=next((original[name] for name in VERSION_NAMES if name in root_files), ""),
         license_inherited=bool(inherited and not own_license),
+        bcc=analyze_bcc(root, listing.files),
+        gitignore=gitignore,
     )

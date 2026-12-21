@@ -13,33 +13,36 @@ Communication / relationships
 Imports version.py (identity and output names), project/files.py (the exclusion lists),
   project/scan.py (ProjectScan), documents/readme.py (DraftReadme), documents/standard.py
   (README_SECTIONS), documents/preferences.py (ReadmeOptions), and documents/check.py
-  (ReadmeCheck). Imported by documents/build.py and
-  documents/collection.py (build_manifest).
+  (ReadmeCheck). Imported by documents/build.py and documents/collection.py (build_manifest).
 
 Settings / parameters
 ---------------------
-build_manifest(scan, draft, checks, folder_drafts, options=None) returns a dict;
-  documents/build.py writes it as UTF-8 JSON with an indent of 2 and non-ASCII characters kept as
-  written. Top-level keys: created, kind ("project"), app_name, version, author, affiliation,
-  repository_name, repository_url, root, output_readme, output_analysis, output_manifest,
-  files_scanned, extension_counts, components, traits (including license_file and
-  license_inherited), entry_point, description, description_source, metadata, readme_draft,
-  readme_check, folder_drafts, python_analysis, skipped, excluded_dirs, excluded_files,
-  excluded_suffixes.
+build_manifest(scan, draft, checks, folder_drafts, options=None) returns a dict; documents/build.py
+  writes it as UTF-8 JSON with an indent of 2 and non-ASCII characters kept as written. Top-level
+  keys: created, kind ("project"), app_name, version, author, affiliation, repository_name,
+  repository_url, root, output_readme, output_analysis, output_manifest, files_scanned,
+  extension_counts, components, traits (including license_file and license_inherited), entry_point,
+  description, description_source, metadata, readme_draft, readme_check, folder_drafts,
+  python_analysis, skipped, bcc_analysis, excluded_dirs, excluded_files, excluded_suffixes.
   - metadata: name, version, author, affiliation, repository_url, description, python_requires,
     install, test_files, test_functions, test_command, changelog, changelog_latest,
     changelog_recent, npm_scripts, and sources (the file each fact came from).
   - readme_draft: sections (the standard layout, in order), todo (those left with a To do),
     derived (those written from the scan, for the author to review), selected (the sections
     included, in the order written), order (all fourteen in the chosen order), detail and
-    wording (the two 0-200 levels), and audience (the matching preset name, or "Custom").
+    wording (the two 0-200 levels), audience (the matching preset name, or "Custom"), gitignore
+    and template (the scan filter and layout used), kept (blocks carried over from README.md),
+    and keep_problems.
   - readme_check: one object per README.md with path, missing_sections, missing_references,
-    other_versions, todo_markers, and written_by_readmebuilder.
+    other_versions, todo_markers, written_by_readmebuilder, drifted_facts, and keep_problems.
   - folder_drafts: the folder drafts written, relative to the output folder; empty unless asked.
-  - python_analysis: modules_analyzed, modules_not_analyzed, the three import lists,
-    entry_points, options (flags and help), env_vars, and one object per module (path, summary,
+  - python_analysis: modules_analyzed, modules_not_analyzed, the three import lists, entry_points,
+    options (flags, help, and help_dynamic), env_vars, and one object per module (path, summary,
     classes, functions, has_main_block, uses_argparse, uses_sys_argv, uses_tkinter, test_count,
     error).
+  - skipped: symbolic_links, unreadable_folders, tree_truncated, and gitignored.
+  - bcc_analysis: modules, one object per .bcc file with path, summary, jobs (name, parameters,
+    line), and error.
   Lists are sorted where order carries no meaning. Paths use forward slashes. repository_name
   and repository_url at the top level come from version.py and identify the Brisart Research
   Archive repository that holds ReadmeBuilder; metadata.repository_url is the scanned project's.
@@ -127,11 +130,14 @@ def build_manifest(scan: ProjectScan, draft: DraftReadme, checks, folder_drafts,
         },
         "readme_draft": {"sections": [title for title, _others in README_SECTIONS], "todo": list(draft.todo),
                          "derived": list(draft.derived), "selected": list(chosen.selected),
-                         "detail": chosen.detail, "wording": chosen.wording, "audience": chosen.audience, "order": list(chosen.ordered)},
+                         "detail": chosen.detail, "wording": chosen.wording, "audience": chosen.audience, "order": list(chosen.ordered),
+                         "gitignore": chosen.gitignore, "template": chosen.template,
+                         "kept": list(draft.kept), "keep_problems": list(draft.keep_problems)},
         "readme_check": [
             {"path": check.path, "missing_sections": list(check.missing_sections),
              "missing_references": list(check.missing_references), "other_versions": list(check.other_versions),
-             "todo_markers": check.todo_markers, "written_by_readmebuilder": check.written_by_readmebuilder}
+             "todo_markers": check.todo_markers, "written_by_readmebuilder": check.written_by_readmebuilder,
+             "drifted_facts": list(check.drifted_facts), "keep_problems": list(check.keep_problems)}
             for check in checks
         ],
         "folder_drafts": list(folder_drafts),
@@ -142,7 +148,8 @@ def build_manifest(scan: ProjectScan, draft: DraftReadme, checks, folder_drafts,
             "internal_imports": list(python.internal_imports),
             "possible_external_imports": list(python.external_imports),
             "entry_points": list(python.entry_points),
-            "options": [{"flags": list(option.flags), "help": option.help} for option in python.options],
+            "options": [{"flags": list(option.flags), "help": option.help, "help_dynamic": option.help_dynamic}
+                        for option in python.options],
             "env_vars": list(python.env_vars),
             "modules": [
                 {
@@ -159,6 +166,12 @@ def build_manifest(scan: ProjectScan, draft: DraftReadme, checks, folder_drafts,
             "symbolic_links": scan.listing.skipped_links,
             "unreadable_folders": scan.listing.unreadable_folders,
             "tree_truncated": scan.listing.tree_truncated,
+            "gitignored": scan.listing.gitignored,
+        },
+        "bcc_analysis": {
+            "modules": [{"path": module.path, "summary": module.summary,
+                         "jobs": [{"name": job.name, "parameters": job.parameters, "line": job.line} for job in module.jobs],
+                         "error": module.error or None} for module in scan.bcc],
         },
         "excluded_dirs": sorted(EXCLUDED_DIRS),
         "excluded_files": sorted(EXCLUDED_FILES),

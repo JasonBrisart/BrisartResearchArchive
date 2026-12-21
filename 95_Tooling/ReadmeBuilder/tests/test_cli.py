@@ -9,11 +9,15 @@ Verify the command line end to end by running run.py as a separate process: it w
   Standard, a missing project or output folder prints "Error: ..." and exits 1 without a
   traceback, --version prints the version, an unknown option exits 2, no folder on a Python
   without tkinter explains itself instead of crashing, and a command-line run never loads tkinter
-  or a network module.
+  or a network module. Also --check with --json and --discover across a monorepo, --diff exit
+  statuses and writing nothing, saved settings applying until a flag or --no-settings overrides
+  them and a broken settings file reported, the option combinations refused with exit 2, and
+  AUDIENCE_HELP naming every audience.
 
 Communication / relationships
 -----------------------------
-Imports tests/support.py (APP_ROOT, ProjectCase) and version.py (APP_VERSION). Starts run.py
+Imports tests/support.py (APP_ROOT, ProjectCase), version.py (APP_VERSION), and, for the
+  help-text test, cli.py (AUDIENCE_HELP) and documents/preferences.py (AUDIENCES). Starts run.py
   with the same Python, so it exercises run.py, cli.py, and everything they call.
 
 Settings / parameters
@@ -134,6 +138,58 @@ class CliTests(ProjectCase):
         self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
         self.assertIn("OK ", clean.stdout)
         self.assertFalse((self.root / "README_DRAFT.md").exists())
+
+    def test_check_json_and_discover(self):
+        self.write({"one/run.py": "print(1)\n", "group/two/version.py": "APP_VERSION = '1.0.0'\n",
+                    "group/two/README.md": "# Two\n\nShared helpers for the lab.\n", "notes/plain.txt": ""})
+        done = self.run_tool(str(self.root), "--discover", "--check", "--json")
+        self.assertEqual(done.returncode, 1, done.stderr)
+        report = json.loads(done.stdout)
+        self.assertEqual([project["root"] for project in report["projects"]],
+                         [str((self.root / "group" / "two").resolve()), str((self.root / "one").resolve())])
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["projects"][0]["readmes"][0]["path"], "README.md")
+        self.assertIn("Quick Start", report["projects"][0]["readmes"][0]["missing_sections"])
+        self.assertEqual(self.run_tool(str(self.root / "notes"), "--discover", "--check").returncode, 1)
+        self.assertEqual(self.run_tool(str(self.root), "--json").returncode, 2)
+
+    def test_diff_writes_nothing_and_reports_changes(self):
+        self.write({"run.py": "if __name__ == '__main__':\n    pass\n"})
+        missing = self.run_tool(str(self.root), "--diff")
+        self.assertEqual(missing.returncode, 1)
+        self.assertIn("the whole draft is new", missing.stderr)
+        self.assertFalse((self.root / "README_DRAFT.md").exists())
+        for _publish in range(2):      # the second run lists the README.md the first one published
+            self.run_tool(str(self.root))
+            draft = (self.root / "README_DRAFT.md").read_text(encoding="utf-8")
+            (self.root / "README.md").write_text(draft.split("\n", 2)[2], encoding="utf-8")
+        (self.root / "README_DRAFT.md").unlink()
+        same = self.run_tool(str(self.root), "--diff")
+        self.assertEqual((same.returncode, same.stdout), (0, ""), same.stdout)
+        self.assertEqual(self.run_tool(str(self.root), "--diff", "--preview").returncode, 2)
+
+    def test_saved_settings_apply_until_overridden(self):
+        self.write({"run.py": "if __name__ == '__main__':\n    pass\n"})
+        saved = self.run_tool(str(self.root), "--audience", "maintainer", "--exclude-section", "License", "--save-settings")
+        self.assertEqual(saved.returncode, 0, saved.stderr)
+        self.assertFalse((self.root / "README_DRAFT.md").exists())
+        manifest = self.root / "README_BUILDER_MANIFEST.json"
+        for args, wanted in (((), (200, 200, False)), (("--wording", "20"), (200, 20, False)),
+                             (("--no-settings",), (100, 100, True))):
+            done = self.run_tool(str(self.root), *args)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            draft = json.loads(manifest.read_text(encoding="utf-8"))["readme_draft"]
+            self.assertEqual((draft["detail"], draft["wording"], "License" in draft["selected"]), wanted, args)
+        (self.root / ".readmebuilder.json").write_text("{broken", encoding="utf-8")
+        broken = self.run_tool(str(self.root))
+        self.assertEqual(broken.returncode, 1)
+        self.assertIn(".readmebuilder.json cannot be read", broken.stderr)
+
+    def test_audience_help_names_every_audience(self):
+        from cli import AUDIENCE_HELP
+        from documents.preferences import AUDIENCES
+        for name, detail, wording, _who in AUDIENCES:
+            self.assertIn(f"{name.lower()} ({detail}/{wording})", AUDIENCE_HELP)
 
     def test_version_and_unknown_options(self):
         version = self.run_tool("--version")

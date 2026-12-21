@@ -10,15 +10,17 @@ Be the one place where ReadmeBuilder's identity and version are written: its nam
 
 Communication / relationships
 -----------------------------
-Imports nothing. Imported by cli.py (--version and the help description), project/files.py
-  (OUTPUT_FILENAMES, so they are never scanned), documents/build.py (the three output names),
-  documents/readme.py and documents/folders.py (the name and version in each draft's first-line
-  comment), documents/analysis.py (attribution), documents/manifest.py and documents/collection.py
-  (identity, repository, and output names), documents/wording.py (the closing technical note),
-  gui/window.py (title, attribution, repository, and output names), tests/test_cli.py
-  (APP_VERSION, compared with --version), and tests/test_documents.py (APP_VERSION, REPOSITORY_NAME,
-  and REPOSITORY_URL, compared with the manifest). README.md, written by ReadmeBuilder itself,
-  gives the version it reads here.
+Imports nothing. Imported by cli.py (--version, the help description, and SETTINGS_FILENAME),
+  project/files.py (OUTPUT_FILENAMES and SETTINGS_FILENAME, so they are never scanned),
+  documents/build.py (the three output names and SETTINGS_FILENAME), documents/preferences.py
+  (SETTINGS_FILENAME), documents/check.py (OUTPUT_FILENAMES and SETTINGS_FILENAME, never reported
+  as missing), documents/readme.py and documents/folders.py (the name and version in
+  each draft's first-line comment), documents/analysis.py (attribution), documents/manifest.py
+  and documents/collection.py (identity, repository, and output names), documents/wording.py
+  (the closing technical note), gui/window.py (title, attribution, repository, output names, and
+  SETTINGS_FILENAME), tests/test_cli.py (APP_VERSION, compared with --version), and
+  tests/test_documents.py (APP_VERSION, REPOSITORY_NAME, and REPOSITORY_URL, compared with the
+  manifest). README.md, written by ReadmeBuilder itself, gives the version it reads here.
 
 Settings / parameters
 ---------------------
@@ -34,6 +36,8 @@ The identity block follows the Brisart Research Archive baseline for version.py,
 Project-specific constants follow the identity block. Here they are the outputs:
   README_FILENAME (README_DRAFT.md), ANALYSIS_FILENAME (README_ANALYSIS.md), and
   MANIFEST_FILENAME (README_BUILDER_MANIFEST.json); OUTPUT_FILENAMES is the three together.
+  SETTINGS_FILENAME (.readmebuilder.json) is where a project keeps its saved settings
+  (documents/preferences.py); it is written only when asked.
 
 Edge cases
 ----------
@@ -58,7 +62,7 @@ From the folder containing run.py:
 """
 
 APP_NAME = "ReadmeBuilder"
-APP_VERSION = "2.7.0"
+APP_VERSION = "3.0.0"
 AUTHOR = "Jason Brisart"
 AFFILIATION = "Brisart Research Archive"
 REPOSITORY_NAME = "github.com/JasonBrisart/BrisartResearchArchive"
@@ -68,3 +72,4 @@ README_FILENAME = "README_DRAFT.md"
 ANALYSIS_FILENAME = "README_ANALYSIS.md"
 MANIFEST_FILENAME = "README_BUILDER_MANIFEST.json"
 OUTPUT_FILENAMES = (README_FILENAME, ANALYSIS_FILENAME, MANIFEST_FILENAME)
+SETTINGS_FILENAME = ".readmebuilder.json"

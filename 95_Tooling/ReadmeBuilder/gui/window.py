@@ -3,23 +3,29 @@ File: gui/window.py
 
 Purpose
 -------
-The desktop window. Three tabs and a menu bar: Projects (the folders to describe, an output
-  folder, a collection title, and whether every folder gets a draft), Sections (which of the
-  fourteen standard sections the draft includes and the order they appear in), and Detail & Wording
-  (an Audience choice that sets both 0-200 sliders at once, with Advanced to move them separately:
-  how specific the code guide is, and how plain or technical the wording is). Preview shows exactly
-  what would be written before anything is written; Build asks for confirmation first and says when
-  it has finished. Scans run on a background thread, so the window never freezes.
+The desktop window. Three tabs and a menu bar: Projects (the folders to describe, found one by
+  one, every folder inside one, or every project inside one; an output folder, a collection
+  title, and whether every folder gets a draft), Sections (which of the fourteen standard
+  sections the draft includes and the order they appear in), and Detail & Wording (an Audience
+  choice that sets both 0-200 sliders at once, with Advanced to move them separately). The
+  Settings menu adds the .gitignore filter, a template, and saving or loading the settings kept
+  in the first project. Preview shows exactly what would be written, with a page comparing the
+  draft to the README.md it would replace, before anything is written; Build asks for
+  confirmation first and says when it has finished. Scans run on a background thread, so the
+  window never freezes.
 
 Communication / relationships
 -----------------------------
-Imports version.py (title and attribution), documents/build.py (plan_drafts for Preview,
-  create_drafts for Build, target_folder for the confirmation), documents/preferences.py
+Imports version.py (title, attribution, output names, and SETTINGS_FILENAME), documents/build.py
+  (plan_drafts for Preview, create_drafts for Build, target_folder for the confirmation and the
+  Changes page, save_settings), documents/check.py (draft_diff), documents/preferences.py
   (AUDIENCES, CUSTOM, ReadmeOptions, TITLES, DEFAULT_LEVEL, MAX_LEVEL, audience_levels,
-  audience_of), documents/guide.py and documents/wording.py
-  (describe_level, the lines under the sliders), documents/standard.py (render_standard, for Help),
-  and project/files.py (subfolders). Imported only by cli.py, and only when no project folder is
-  given; tests/test_window.py imports it with a stand-in tkinter to check the helpers below.
+  audience_of, read_settings), documents/template.py (load_template), documents/guide.py and
+  documents/wording.py (describe_level, the lines under the sliders), documents/standard.py
+  (render_standard, for Help), project/files.py (subfolders, discover_projects), and
+  project/metadata.py (read_text). Imported only by cli.py, and only when no project folder is
+  given; tests/test_window.py imports it with a stand-in tkinter to check the helpers below and to
+  build the whole window.
 
 Settings / parameters
 ---------------------
@@ -31,17 +37,22 @@ run_gui() builds the window and blocks until it closes. open_folder(folder) open
   - confirm_text(target, folders, options, existing): the question asked before a build.
   - finished_text(paths): the message shown after one.
   - audience_text(detail, wording): the line above the sliders, naming the audience or Custom.
-  Menus: File (Add Folder, Add Every Folder Inside, Choose Output Folder, Quit), Build (Preview,
-  Build README Draft, Open Output Folder), Settings (Ask before building, Tell me when finished,
-  Also write a draft for every folder, Audience, Advanced sliders, Restore defaults), and Help
-  (The README Standard, About). Sections tab: double-click or Include / Leave Out toggles the
-  selected section; Move Up, Move Down, To Top, and To Bottom move it; the Position slider moves
-  it straight to a place from 1 to 14; Standard Order resets the order. Detail & Wording tab: the
-  five AUDIENCES (documents/preferences.py) as buttons; the sliders are greyed out and follow the
-  audience until Advanced is ticked; a combination that matches no audience shows as Custom, and
-  unticking Advanced from Custom goes back to Standard. The window opens at
-  880x780 (at least 700x620). POLL_MS (100 ms) is how often the Tk thread, the only thread that
-  touches a widget, collects a worker's result.
+  - template_text(template): the status line naming the template, or the standard layout.
+  - diff_text(readme, difference, exists): the Preview's "Changes vs README.md" page.
+  Menus: File (Add Folder, Add Every Folder Inside, Add Every Project Inside, Choose Output
+  Folder, Quit), Build (Preview, Build README Draft, Open Output Folder), Settings (Ask before
+  building, Tell me when finished, Also write a draft for every folder, Audience, Advanced
+  sliders, Respect .gitignore, Choose Template, Clear Template, Load Settings From First Project,
+  Save Settings To First Project, Restore defaults), and Help (The README Standard, About).
+  Sections tab: double-click or Include / Leave Out toggles the selected section; Move Up, Move
+  Down, To Top, and To Bottom move it; the Position slider moves it straight to a place from 1 to
+  14; Standard Order resets the order. Detail & Wording tab: the five AUDIENCES
+  (documents/preferences.py) as buttons; the sliders are greyed out and follow the audience until
+  Advanced is ticked; a combination that matches no audience shows as Custom, and unticking
+  Advanced from Custom goes back to Standard. Load Settings sets every control from the first
+  project's SETTINGS_FILENAME, ticking Advanced when the saved levels are a Custom pair. The
+  window opens at 880x780 (at least 700x620). POLL_MS (100 ms) is how often the Tk thread, the
+  only thread that touches a widget, collects a worker's result.
 
 Edge cases
 ----------
@@ -49,17 +60,19 @@ An empty folder list shows a warning instead of building. A folder already liste
   twice. Preview and Build are refused while a scan is running. Turning off Ask before building
   skips the question; turning off Tell me when finished skips the closing message, and the status
   line still names what was written. Leaving every section out is allowed: the draft then has a
-  title, byline, and nothing else. Errors from a scan or a write appear in a dialog and the status
-  line, and the window stays usable. Open Output Folder opens only an existing folder.
+  title, byline, and nothing else. A template that cannot be used is refused when chosen, and a
+  settings file that is not valid is reported without changing any control. Errors from a scan or
+  a write appear in a dialog and the status line, and the window stays usable. Open Output
+  Folder opens only an existing folder.
 
 Known limitations
 -----------------
-The window itself is not covered by automated tests; tests/test_window.py checks its helpers with
-  a stand-in tkinter, and the files it writes come from the same create_drafts the command line
-  tests cover. Check the window by eye after changing it. Settings are not saved between runs. A
-  build after a preview scans again, so a file changed in between shows up only in the build.
-  Closing the window during a build ends the program; files already moved into place stay, and an
-  unfinished one is left as a .readmebuilder-*.tmp file that later scans ignore.
+tests/test_window.py checks the helpers and builds the whole window with a stand-in tkinter, so
+  every control is created and wired, but no real widget is drawn or clicked; check the window by
+  eye after changing it. Settings last until the window closes unless they are saved to a
+  project. A build after a preview scans again, so a file changed in between shows up only in the
+  build. Closing the window during a build ends the program; files already moved into place stay,
+  and an unfinished one is left as a .readmebuilder-*.tmp file that later scans ignore.
 
 Examples
 --------
@@ -78,14 +91,18 @@ import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from documents.build import create_drafts, plan_drafts, target_folder
+from documents.build import create_drafts, plan_drafts, save_settings, target_folder
+from documents.check import draft_diff
 from documents.guide import describe_level as detail_line
-from documents.preferences import AUDIENCES, CUSTOM, DEFAULT_LEVEL, MAX_LEVEL, ReadmeOptions, TITLES, audience_levels, audience_of
+from documents.preferences import AUDIENCES, CUSTOM, DEFAULT_LEVEL, MAX_LEVEL, ReadmeOptions, TITLES, audience_levels, \
+    audience_of, read_settings
+from documents.template import load_template
 from documents.standard import render_standard
 from documents.wording import describe_level as wording_line
-from project.files import subfolders
+from project.files import discover_projects, subfolders
+from project.metadata import read_text
 from version import AFFILIATION, ANALYSIS_FILENAME, APP_NAME, APP_VERSION, AUTHOR, MANIFEST_FILENAME, \
-    README_FILENAME, REPOSITORY_URL
+    README_FILENAME, REPOSITORY_URL, SETTINGS_FILENAME
 
 POLL_MS = 100
 
@@ -122,6 +139,22 @@ def audience_text(detail: int, wording: int) -> str:
     name = audience_of(detail, wording)
     who = next((who for audience, _d, _w, who in AUDIENCES if audience == name), "a combination set by hand.")
     return f"{name} (detail {detail}, wording {wording}): {who}"
+
+
+def template_text(template: str | None) -> str:
+    """The line naming the template a draft is laid out in."""
+    if not template:
+        return "Template: none (the standard layout)."
+    return f"Template: {Path(template).name} ({template})."
+
+
+def diff_text(readme: Path, difference: str, exists: bool) -> str:
+    """The Preview page comparing the draft with the README.md it would replace."""
+    if not exists:
+        return f"There is no README.md at {readme}; the whole draft is new."
+    if not difference:
+        return f"The draft matches {readme} (apart from its first-line comment)."
+    return difference
 
 
 def finished_text(paths) -> str:
@@ -183,11 +216,14 @@ def run_gui() -> None:
     wording_var = tk.IntVar(value=DEFAULT_LEVEL)
     audience_var = tk.StringVar(value="Standard")
     advanced_var = tk.BooleanVar(value=False)
+    gitignore_var = tk.BooleanVar(value=False)
+    template_var = tk.StringVar(value="")
     status_var = tk.StringVar(value="Add one project folder for its README, or several for one collection README. "
                                     "Preview shows the result before anything is written.")
     results: queue.Queue = queue.Queue()
     last_output: list[Path] = []
     busy = [False]
+    preview_roots: list[Path] = []
     state = {"order": TITLES, "included": set(TITLES)}
 
     tk.Label(window, text=APP_NAME, font=("Segoe UI", 16, "bold")).pack(pady=(12, 2))
@@ -234,6 +270,14 @@ def run_gui() -> None:
                 messagebox.showinfo("No Folders", f"{chosen} has no folders inside it to add.")
             add(found)
 
+    def add_projects() -> None:
+        chosen = filedialog.askdirectory(title="Add every project inside this folder")
+        if chosen:
+            found = discover_projects(Path(chosen))
+            if not found:
+                messagebox.showinfo("No Projects", f"No project folders were found inside {chosen}.")
+            add(found)
+
     def remove() -> None:
         for index in reversed(folder_list.curselection()):
             folder_list.delete(index)
@@ -245,7 +289,8 @@ def run_gui() -> None:
 
     controls = tk.Frame(projects_tab)
     controls.pack(fill="x", padx=20, pady=(6, 4))
-    for text, action in (("Add Folder", add_folder), ("Add Every Folder Inside", add_inside), ("Remove", remove),
+    for text, action in (("Add Folder", add_folder), ("Add Every Folder Inside", add_inside),
+                         ("Add Every Project Inside", add_projects), ("Remove", remove),
                          ("Clear", lambda: folder_list.delete(0, "end"))):
         tk.Button(controls, text=text, command=action).pack(side="left", padx=(0, 6))
     fields = tk.Frame(projects_tab)
@@ -405,6 +450,8 @@ def run_gui() -> None:
         advanced_var.set(False)
         audience_var.set("Standard")
         set_advanced()
+        gitignore_var.set(False)
+        template_var.set("")
 
     tk.Button(levels_tab, text="Restore defaults", command=restore_defaults).pack(anchor="w", padx=20, pady=16)
 
@@ -424,7 +471,8 @@ def run_gui() -> None:
             return None
         output = output_var.get().strip()
         options = ReadmeOptions(tuple(title for title in TITLES if title in state["included"]),
-                                detail_var.get(), wording_var.get(), tuple(state["order"]))
+                                detail_var.get(), wording_var.get(), tuple(state["order"]), gitignore_var.get(),
+                                template_var.get() or None)
         return roots, Path(output) if output else None, title_var.get().strip() or None, folders_var.get(), options
 
     def start(kind: str, work) -> None:
@@ -447,6 +495,7 @@ def run_gui() -> None:
         if chosen:
             roots, output, title, folders, options = chosen
             status_var.set(f"Preparing a preview of {len(roots)} project{'s' if len(roots) != 1 else ''}; nothing is written...")
+            preview_roots[:] = roots
             start("preview", lambda: plan_drafts(roots, output, folders, title, options))
 
     def build() -> None:
@@ -469,9 +518,16 @@ def run_gui() -> None:
         status_var.set(f"Scanning {len(roots)} project{'s' if len(roots) != 1 else ''}...")
         start("done", lambda: create_drafts(roots, output, folders, title, options))
 
-    def show_preview(plan) -> None:
+    def show_preview(plan, roots) -> None:
         main, folder_pages = plan[:3], plan[3:]
         pages = [(path.name, text) for path, text in main]
+        try:
+            readme = target_folder(roots) / "README.md"
+            exists = readme.is_file()
+            pages.append(("Changes vs README.md", diff_text(readme, draft_diff(read_text(readme) if exists else "",
+                                                                              main[0][1], str(readme)), exists)))
+        except (OSError, ValueError):
+            pass
         if folder_pages:
             joined = "\n\n".join(f"===== {path} =====\n\n{text}" for path, text in folder_pages)
             pages.append((f"Folder drafts ({len(folder_pages)})", joined))
@@ -495,7 +551,7 @@ def run_gui() -> None:
         build_button.config(state="normal")
         if kind == "preview":
             status_var.set(f"Preview ready: {len(payload)} files would be written. Nothing has been written.")
-            show_preview(payload)
+            show_preview(payload, list(preview_roots))
         elif kind == "done":
             last_output[:] = [payload[0].parent]
             open_button.config(state="normal")
@@ -515,10 +571,68 @@ def run_gui() -> None:
         notebook.select(projects_tab)
         browse_output()
 
+    def choose_template() -> None:
+        chosen = filedialog.askopenfilename(title="Choose a README template", filetypes=[("Markdown", "*.md"), ("All files", "*")])
+        if not chosen:
+            return
+        try:
+            load_template(chosen)
+        except ValueError as exc:
+            messagebox.showerror("Template Not Used", str(exc))
+            return
+        template_var.set(chosen)
+        status_var.set(template_text(chosen))
+
+    def first_project() -> Path | None:
+        listed = folder_list.get(0, "end")
+        if not listed:
+            notebook.select(projects_tab)
+            messagebox.showwarning("No Folder", "Add a project folder first; settings are kept in the first one.")
+            return None
+        return Path(listed[0])
+
+    def load_saved() -> None:
+        folder = first_project()
+        if folder is None:
+            return
+        try:
+            saved = read_settings(folder)
+        except ValueError as exc:
+            messagebox.showerror("Settings Not Loaded", str(exc))
+            return
+        if saved is None:
+            messagebox.showinfo("No Settings", f"{folder} has no {SETTINGS_FILENAME}.")
+            return
+        chosen = saved.options
+        state["order"] = chosen.ordered
+        state["included"] = set(chosen.selected)
+        refresh()
+        advanced_var.set(audience_of(chosen.detail, chosen.wording) == CUSTOM)
+        set_advanced()
+        detail_var.set(chosen.detail)
+        wording_var.set(chosen.wording)
+        gitignore_var.set(chosen.gitignore)
+        template_var.set(chosen.template or "")
+        folders_var.set(saved.folders)
+        status_var.set(f"Loaded settings from {saved.path}. " + template_text(chosen.template))
+
+    def save_current() -> None:
+        folder = first_project()
+        chosen = current()
+        if folder is None or chosen is None:
+            return
+        try:
+            path = save_settings(folder, chosen[4], chosen[3])
+        except (OSError, ValueError) as exc:
+            messagebox.showerror("Settings Not Saved", str(exc))
+            return
+        status_var.set(f"Saved settings to {path}.")
+
     menubar = tk.Menu(window)
     file_menu = tk.Menu(menubar, tearoff=False)
     file_menu.add_command(label="Add Folder...", command=add_folder)
     file_menu.add_command(label="Add Every Folder Inside...", command=add_inside)
+    file_menu.add_command(label="Add Every Project Inside...", command=add_projects)
     file_menu.add_command(label="Choose Output Folder...", command=choose_output)
     file_menu.add_separator()
     file_menu.add_command(label="Quit", command=window.destroy)
@@ -539,6 +653,13 @@ def run_gui() -> None:
                                       command=choose_audience)
     settings_menu.add_cascade(label="Audience", menu=audience_menu)
     settings_menu.add_checkbutton(label="Advanced sliders", variable=advanced_var, command=set_advanced)
+    settings_menu.add_checkbutton(label="Respect .gitignore", variable=gitignore_var)
+    settings_menu.add_separator()
+    settings_menu.add_command(label="Choose Template...", command=choose_template)
+    settings_menu.add_command(label="Clear Template", command=lambda: (template_var.set(""), status_var.set(template_text(None))))
+    settings_menu.add_separator()
+    settings_menu.add_command(label=f"Load Settings From First Project ({SETTINGS_FILENAME})", command=load_saved)
+    settings_menu.add_command(label="Save Settings To First Project", command=save_current)
     settings_menu.add_separator()
     settings_menu.add_command(label="Restore defaults", command=restore_defaults)
     menubar.add_cascade(label="Settings", menu=settings_menu)

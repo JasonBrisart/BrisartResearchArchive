@@ -12,11 +12,11 @@ Define the Brisart README Standard, the one README layout ReadmeBuilder writes, 
 
 Communication / relationships
 -----------------------------
-Imports documents/markdown.py (table, TODO_MARKER). Imported by documents/readme.py
-  (PROJECT_SECTIONS, slug), documents/collection.py (slug), documents/check.py
-  (README_SECTIONS), documents/manifest.py (README_SECTIONS), cli.py (render_standard, for
-  --standard), and tests/test_documents.py. docs/README_STANDARD.md is render_standard()'s output,
-  and a test keeps the two identical.
+Imports documents/markdown.py (table, TODO_MARKER). Imported by documents/readme.py (slug),
+  documents/template.py and documents/preferences.py (PROJECT_SECTIONS), documents/collection.py
+  (slug), documents/check.py and documents/manifest.py (README_SECTIONS), cli.py
+  (render_standard, for --standard), and tests/test_documents.py and tests/test_metadata.py.
+  docs/README_STANDARD.md is render_standard()'s output, and a test keeps the two identical.
 
 Settings / parameters
 ---------------------
@@ -28,6 +28,8 @@ Section(title, alternatives, belongs, source): one project section. alternatives
   README_SECTIONS is the same list as (title, alternatives) pairs, the form the check and the
   manifest use. FOLDER_SECTIONS and COLLECTION_PARTS describe the other two layouts.
   IDENTITY_BLOCK lists the version.py constants in order with what each holds.
+render_standard() also describes the keep markers (documents/keep.py), templates
+  (documents/template.py), and every rule of the README check (documents/check.py).
 slug(title) is the anchor a Markdown viewer gives a heading ("Quick Start" -> "quick-start").
   render_standard() returns the whole standard as Markdown.
 
@@ -195,6 +197,16 @@ def render_standard() -> str:
         "ReadmeBuilder writes this marker only where the files cannot supply the answer. When a fact is genuinely "
         "absent, such as when a project has no tests or no license file, the draft says so instead. When a README "
         "is checked, every marker left in it is counted, so a draft published unfinished is easy to spot.", "",
+        "## Kept text", "",
+        "Text an author writes by hand can be kept through every regeneration. Put a line holding only "
+        "`<!-- readmebuilder:keep NAME -->` before it and a line holding only `<!-- readmebuilder:end -->` after it; "
+        "NAME is optional. The next draft carries the block, markers included, to the end of the same section. "
+        "A block whose section is left out of a draft is reported rather than moved somewhere else.", "",
+        "## Templates", "",
+        "A project that must follow a house layout can give ReadmeBuilder a Markdown template with the placeholders "
+        "`{{title}}`, `{{byline}}`, `{{contents}}`, `{{section: NAME}}`, and `{{sections}}`. The template decides "
+        "where each part goes; the parts are still the ones this standard defines, and the README check still "
+        "measures the result against this standard.", "",
         "## The README check", "",
         "Every README.md in a project is checked for:", "",
         "- **Missing sections:** for the root README only, any section above not found under its own name or "
@@ -204,6 +216,9 @@ def render_standard() -> str:
         "README's own folder and from the root. Fenced code blocks are skipped.",
         "- **Other versions:** mentions such as `v1.2.3` or `version 1.2.3` that differ from the project's "
         "current version.",
+        "- **Drifted facts:** for the root README only, statements the project no longer matches: a test count, a "
+        "test file's count in a table, the flags in an options table, or the Python version.",
+        "- **Keep markers:** a keep block that is never closed, opened inside another, or an end marker with none open.",
         "- **To do markers:** how many are left in the file.", "",
     ]
     return "\n".join(out)

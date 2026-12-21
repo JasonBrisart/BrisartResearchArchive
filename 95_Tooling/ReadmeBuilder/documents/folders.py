@@ -12,10 +12,10 @@ Communication / relationships
 -----------------------------
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
   project/python_code.py (is_test_path, first_sentence), project/metadata.py (readme_lead,
-  read_text), project/kinds.py (file_role, for files with no header or title), and
-  documents/markdown.py. Imported by documents/build.py (folder_readmes) and
-  documents/readme.py (file_summary and folder_summary for Project Structure and Features,
-  module_links for How It Works).
+  read_text), project/kinds.py (file_role, for files with no header or title), documents/keep.py
+  (kept_blocks, for text kept from a folder's README.md), and documents/markdown.py. Imported by
+  documents/build.py (folder_readmes) and documents/readme.py (file_summary and folder_summary
+  for Project Structure and Features, module_links for How It Works).
 
 Settings / parameters
 ---------------------
@@ -25,15 +25,19 @@ folder_readmes(scan) returns {folder: text} for every folder that holds at least
   any exist) Tests.
   - Overview: the lead paragraph of the folder's own README.md; else a To do.
   - Contents: one row per subfolder (its folder_summary) and per file other than the folder's
-    own README.md (file_summary: a Python module's summary, a Markdown file's title).
+    own README.md (file_summary).
   - How It Connects (only when the folder holds Python or is imported): Uses lists the project's
     modules outside the folder that code in the folder imports; Used by lists modules outside the
     folder that import code in it. Both come from import statements, matched to the project's own
     .py files by dotted name.
   - Tests: test files outside the folder that import code in it.
-folder_summary(scan, folder, counts=True) is the first sentence of the folder's README.md lead,
-  else the number of files and up to MAX_NAMED (4) of their names; with counts=False it is empty
-  when there is no lead. module_links(scan) maps each Python file to the project files it imports.
+  - Kept text: every keep block in the folder's own README.md (documents/keep.py), unchanged, at
+    the end of the draft.
+file_summary(scan, path) is a Python module's or a BCC file's summary, a Markdown file's title, or
+  the role project/kinds.py gives its name. folder_summary(scan, folder, counts=True) is the first
+  sentence of the folder's README.md lead, else the number of files and up to MAX_NAMED (4) of their
+  names; with counts=False it is empty when there is no lead. module_links(scan) maps each Python
+  file to the project files it imports.
 
 Edge cases
 ----------
@@ -63,6 +67,7 @@ from __future__ import annotations
 
 from pathlib import PurePosixPath
 
+from documents.keep import kept_blocks
 from documents.markdown import code, table, todo
 from project.files import visible
 from project.kinds import file_role
@@ -81,7 +86,7 @@ def _folder_lead(scan: ProjectScan, folder: PurePosixPath) -> str:
 
 def file_summary(scan: ProjectScan, path: PurePosixPath) -> str:
     """A Python module's summary, a Markdown title, or the role its name implies (project/kinds.py)."""
-    module = scan.module(path.as_posix())
+    module = scan.module(path.as_posix()) or scan.bcc_module(path.as_posix())
     if module and module.summary:
         return module.summary
     if path.suffix.lower() == ".md":
@@ -164,5 +169,9 @@ def folder_readmes(scan: ProjectScan) -> dict[str, str]:
                     f"- Used by: {', '.join(code(path) for path in users) if users else 'no other project modules'}", ""]
         if tests:
             out += ["## Tests", "", "Exercised by " + ", ".join(code(path) for path in tests) + ".", ""]
+        own = next((path for path in scan.listing.files if path.parent == folder and path.name.lower() == "readme.md"), None)
+        if own is not None:
+            blocks, _problems = kept_blocks(read_text(scan.root.joinpath(*own.parts)))
+            out += [block.text + "\n" for block in blocks]
         drafts[name] = "\n".join(out)
     return drafts

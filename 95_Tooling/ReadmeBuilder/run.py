@@ -7,10 +7,13 @@ ReadmeBuilder writes a finished-looking README for a Python project from the pro
   offline and with the standard library only. It reads the code the way Python does, takes the
   project's name, version, author, purpose, options, examples, tests, and limitations from what
   the files already say, and lays them out in the Brisart README Standard: the same fourteen
-  sections every time, from Overview and Quick Start to How It Works and License. Several
-  projects can be described in one collection README. It also checks the README files a project
-  already has and can draft one for every folder. Start it with run.py: with project folders it
-  runs from the command line, and without them it opens the desktop window.
+  sections every time, from Overview and Quick Start to How It Works and License, or in a
+  template of your own. Text you mark to keep survives every regeneration. It checks the READMEs
+  a project already has, including facts that have drifted from the code, can run that check in
+  CI across every project in a monorepo, shows how a new draft differs from the current README,
+  and can draft a README for every folder or one collection README for several projects. Start it
+  with run.py: with project folders it runs from the command line, and without them it opens the
+  desktop window.
 
 Communication / relationships
 -----------------------------
@@ -24,18 +27,23 @@ Settings / parameters
 Every argument is passed to cli.main; python run.py --help lists them. Without arguments, as
   when run.py is opened from a file manager where .py files start Python, the window opens. The
   project's existing README.md files are never changed: drafts are written as README_DRAFT.md,
-  with README_ANALYSIS.md and README_BUILDER_MANIFEST.json beside them.
+  with README_ANALYSIS.md and README_BUILDER_MANIFEST.json beside them. A project's
+  .readmebuilder.json, written only by --save-settings or the window's Save Settings, sets the
+  starting options for that project.
 
 Edge cases
 ----------
 On Python older than 3.10 it stops with a one-line message before importing anything else. The
-  exit code is cli.main's: 0 after writing the files or closing the window, 1 when a folder is
-  missing or a file cannot be written, 2 for an unknown argument.
+  exit code is cli.main's: 0 after writing the files, closing the window, a clean --check, or a
+  --diff with no changes; 1 when a folder is missing, a file cannot be written, --check finds a
+  stale README, or --diff finds a difference; 2 for an unknown argument or options that cannot be
+  combined.
 
 Known limitations
 -----------------
 Needs Python 3.10 or newer (the standard-library module list comes from sys.stdlib_module_names).
-Python is read in depth; other languages appear in the file counts and folder tree only.
+Python is read in depth and BCC for its headers and jobs; other languages appear in the file
+  counts and folder tree only.
 What a program does for its user is partly inferred from its structure and module headers, so
   the Features and How It Works sections should be read before publishing, and a project without
   module documentation gets a thinner draft.
@@ -44,13 +52,13 @@ Nothing runs the scanned project's code and nothing goes over the network.
 Examples
 --------
 From the folder containing run.py:
-
     python run.py
     python run.py "C:\\Path\\To\\Project"
     python run.py "/path/to/project" --output-dir "/path/to/drafts"
     python run.py "/path/to/project" --folders
+    python run.py "/path/to/project" --diff
+    python run.py "/path/to/archive" --discover --check --json
     python run.py "/path/to/tool_one" "/path/to/tool_two" --title "Lab Tools"
-
 """
 
 import sys

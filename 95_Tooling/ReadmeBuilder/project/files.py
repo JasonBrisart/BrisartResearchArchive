@@ -5,33 +5,44 @@ Purpose
 -------
 Decide which files of a project ReadmeBuilder looks at, and draw the project's folder tree, in
   one walk of the folder: excluded folders are never entered, secret and generated files are
-  never listed, and symbolic links are never followed.
+  never listed, symbolic links are never followed, and, when asked, what the project's .gitignore
+  rules ignore is left out. Also find the projects inside a folder, for a monorepo.
 
 Communication / relationships
 -----------------------------
-Imports version.py (OUTPUT_FILENAMES, so the tool's own drafts are never scanned). Imported by
-  project/scan.py (list_project, ProjectFiles), documents/build.py (TEMPORARY_PREFIX),
-  documents/manifest.py (EXCLUDED_DIRS, EXCLUDED_FILES, EXCLUDED_SUFFIXES, recorded in the
-  manifest), documents/analysis.py, documents/readme.py, documents/folders.py, and
-  documents/collection.py (visible, for names written into Markdown), gui/window.py (subfolders),
-  and tests/test_files.py.
+Imports version.py (OUTPUT_FILENAMES and SETTINGS_FILENAME, so the tool's own files are never
+  scanned) and project/git.py (IgnoreRules). Imported by project/scan.py (list_project,
+  ProjectFiles), documents/build.py (TEMPORARY_PREFIX), documents/manifest.py (EXCLUDED_DIRS,
+  EXCLUDED_FILES, EXCLUDED_SUFFIXES, recorded in the manifest), documents/analysis.py,
+  documents/readme.py, documents/folders.py, and documents/collection.py (visible, for names
+  written into Markdown), cli.py (discover_projects, for --discover), gui/window.py (subfolders
+  and discover_projects), and tests/test_files.py and tests/test_git.py.
 
 Settings / parameters
 ---------------------
 EXCLUDED_DIRS: version-control, virtual-environment, cache, editor, build-output, and
   dependency folders, plus updates and PROJECT_CONTEXT_EXPORTS (Project Context Helper's
   exports). They are matched by exact name at any depth. EXCLUDED_FILES: ReadmeBuilder's outputs
-  (matched at any depth, so folder drafts are never scanned either) and files that hold secrets
-  by convention (.env variants, credential stores, SSH private keys). EXCLUDED_SUFFIXES: key and
-  certificate files and compiled Python. TEMPORARY_PREFIX (.readmebuilder-) marks the temporary
-  files documents/build.py writes before moving them into place; one left by a crash is never
-  described. is_excluded_file(name) applies the file rules. list_project(root)
-  returns ProjectFiles: files (relative paths in tree order), tree (the drawn lines),
-  tree_truncated, skipped_links, and unreadable_folders. subfolders(folder) lists the folders
-  directly inside one that a scan would enter, leaving out hidden folders (starting with a dot);
-  the window uses it to add every project in a folder at once. MAX_TREE_ENTRIES (500) caps the
+  and its settings file (matched at any depth, so folder drafts are never scanned either) and
+  files that hold secrets by convention (.env variants, credential stores, SSH private keys).
+  EXCLUDED_SUFFIXES: key and certificate files and compiled Python. TEMPORARY_PREFIX
+  (.readmebuilder-) marks the temporary files documents/build.py writes before moving them into
+  place; one left by a crash is never described. is_excluded_file(name) applies the file rules.
+list_project(root, gitignore=False) returns ProjectFiles: files (relative paths in tree order),
+  tree (the drawn lines), tree_truncated, skipped_links, unreadable_folders, and gitignored (the
+  files and folders the .gitignore rules left out; 0 when gitignore is False). With gitignore,
+  the rules come from project/git.py IgnoreRules: the repository's ignore files above the
+  project, then each folder's .gitignore as the walk enters it. MAX_TREE_ENTRIES (500) caps the
   entries drawn below the tree's root line; the file list itself is never capped. Entries are
   sorted folders first, then case-insensitively.
+subfolders(folder) lists the folders directly inside one that a scan would enter, leaving out
+  hidden folders (starting with a dot); the window uses it to add every folder at once.
+discover_projects(folder) returns every project at or below folder: a folder directly holding
+  one of PROJECT_MARKERS (version.py, pyproject.toml, package.json, setup.py, run.py, main.py,
+  app.py) is a project, and its own subfolders are not searched further. folder itself is
+  returned alone when it is a project. The search follows subfolders' rules, goes at most
+  MAX_DISCOVER_DEPTH (12) levels down, stops at MAX_DISCOVERED (500) projects, and returns them
+  sorted by path.
 
 Edge cases
 ----------
@@ -45,7 +56,10 @@ The walk keeps its own stack instead of recursing, so folder depth is limited by
 Known limitations
 -----------------
 Exclusions are fixed; there is no setting to change them. A folder named like an excluded folder
-  (a source folder called build, for example) is skipped too. .gitignore is not read.
+  (a source folder called build, for example) is skipped too. .gitignore rules apply only when
+  asked for, with the limits listed in project/git.py. discover_projects recognises Python and
+  Node.js projects by their marker files; a project with none of them, such as a folder of BCC
+  sources, is not discovered and has to be given by its own folder.
 
 Examples
 --------
@@ -66,7 +80,8 @@ from pathlib import Path, PurePosixPath
 import os
 import unicodedata
 
-from version import OUTPUT_FILENAMES
+from project.git import IgnoreRules
+from version import OUTPUT_FILENAMES, SETTINGS_FILENAME
 
 EXCLUDED_DIRS = frozenset({
     ".git", ".hg", ".svn", ".venv", "venv", "env", "__pycache__", ".mypy_cache", ".pytest_cache",
@@ -74,13 +89,16 @@ EXCLUDED_DIRS = frozenset({
     "PROJECT_CONTEXT_EXPORTS",
 })
 EXCLUDED_FILES = frozenset({
-    *OUTPUT_FILENAMES,
+    *OUTPUT_FILENAMES, SETTINGS_FILENAME,
     ".env", ".env.local", ".env.development", ".env.production", ".env.test",
     ".netrc", "_netrc", ".npmrc", ".pypirc", ".pgpass", ".git-credentials", ".htpasswd",
     "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519", "credentials.json", "client_secret.json", "secrets.json",
 })
 EXCLUDED_SUFFIXES = frozenset({".pem", ".key", ".crt", ".pfx", ".p12", ".ppk", ".kdbx", ".pyc", ".pyo"})
 MAX_TREE_ENTRIES = 500
+PROJECT_MARKERS = frozenset({"version.py", "pyproject.toml", "package.json", "setup.py", "run.py", "main.py", "app.py"})
+MAX_DISCOVER_DEPTH = 12
+MAX_DISCOVERED = 500
 
 
 @dataclass(frozen=True)
@@ -90,6 +108,7 @@ class ProjectFiles:
     tree_truncated: bool
     skipped_links: int
     unreadable_folders: int
+    gitignored: int = 0                # files and folders left out by .gitignore rules
 
 
 def visible(name: str) -> str:
@@ -122,36 +141,44 @@ def subfolders(folder: Path) -> list[Path]:
     return [Path(entry.path) for entry in sorted(entries, key=lambda entry: (entry.name.lower(), entry.name))]
 
 
-def list_project(root: Path) -> ProjectFiles:
-    """Walk root once: the files to describe, and the tree to draw."""
+def list_project(root: Path, gitignore: bool = False) -> ProjectFiles:
+    """Walk root once: the files to describe, and the tree to draw; with gitignore, .gitignore rules apply."""
     files: list[PurePosixPath] = []
     tree = [f"{visible(root.name) or str(root)}/"]
     truncated = False
-    counts = {"links": 0, "unreadable": 0}
+    counts = {"links": 0, "unreadable": 0, "ignored": 0}
+    rules = IgnoreRules.for_project(root) if gitignore else None
 
-    def children(folder: str) -> list[os.DirEntry] | None:
+    def children(folder: str, relative: PurePosixPath) -> list[os.DirEntry] | None:
         try:
             with os.scandir(folder) as iterator:
                 entries = list(iterator)
         except OSError:
             counts["unreadable"] += 1
             return None
+        if rules is not None:
+            rules.add_folder(relative.parts, root)
         folders, plain = [], []
         for entry in entries:
             try:
                 if entry.is_symlink():
                     counts["links"] += 1
-                elif entry.is_dir(follow_symlinks=False):
-                    if entry.name not in EXCLUDED_DIRS:
-                        folders.append(entry)
-                elif entry.is_file(follow_symlinks=False) and not is_excluded_file(entry.name):
-                    plain.append(entry)
+                    continue
+                is_dir = entry.is_dir(follow_symlinks=False)
+                if is_dir and entry.name in EXCLUDED_DIRS:
+                    continue
+                if not is_dir and (not entry.is_file(follow_symlinks=False) or is_excluded_file(entry.name)):
+                    continue
+                if rules is not None and rules.ignored((relative / entry.name).parts, is_dir):
+                    counts["ignored"] += 1
+                    continue
+                (folders if is_dir else plain).append(entry)
             except OSError:
                 continue
         order = lambda entry: (entry.name.lower(), entry.name)
         return sorted(folders, key=order) + sorted(plain, key=order)
 
-    top = children(str(root))
+    top = children(str(root), PurePosixPath())
     stack: list[tuple[list[os.DirEntry], int, str, PurePosixPath]] = [(top or [], 0, "", PurePosixPath())]
     while stack:
         entries, index, prefix, relative = stack[-1]
@@ -165,7 +192,7 @@ def list_project(root: Path) -> ProjectFiles:
         path = relative / entry.name
         nested = None
         if is_folder:
-            nested = children(entry.path)
+            nested = children(entry.path, path)
         if len(tree) <= MAX_TREE_ENTRIES:
             label = visible(entry.name) + ("/" if is_folder else "") + (" (unreadable)" if is_folder and nested is None else "")
             tree.append(prefix + ("└── " if last else "├── ") + label)
@@ -177,4 +204,33 @@ def list_project(root: Path) -> ProjectFiles:
             files.append(path)
     if truncated:
         tree.append(f"... (tree stops at {MAX_TREE_ENTRIES} entries; every file is still described)")
-    return ProjectFiles(tuple(files), tuple(tree), truncated, counts["links"], counts["unreadable"])
+    return ProjectFiles(tuple(files), tuple(tree), truncated, counts["links"], counts["unreadable"], counts["ignored"])
+
+
+def is_project_folder(folder: Path) -> bool:
+    """True when folder directly holds one of PROJECT_MARKERS."""
+    try:
+        with os.scandir(folder) as iterator:
+            names = {entry.name.lower() for entry in iterator if entry.is_file(follow_symlinks=False)}
+    except OSError:
+        return False
+    return bool(names & PROJECT_MARKERS)
+
+
+def discover_projects(folder: Path) -> list[Path]:
+    """Every project at or below folder: a project's own subfolders are not searched for more projects."""
+    folder = Path(folder)
+    if is_project_folder(folder):
+        return [folder]
+    found: list[Path] = []
+    queue = [(folder, 0)]
+    while queue and len(found) < MAX_DISCOVERED:
+        current, depth = queue.pop(0)
+        for child in subfolders(current):
+            if len(found) >= MAX_DISCOVERED:
+                break
+            if is_project_folder(child):
+                found.append(child)
+            elif depth + 1 < MAX_DISCOVER_DEPTH:
+                queue.append((child, depth + 1))
+    return sorted(found, key=lambda path: str(path).lower())

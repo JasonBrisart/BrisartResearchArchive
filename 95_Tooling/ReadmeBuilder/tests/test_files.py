@@ -8,7 +8,8 @@ Verify which files a scan describes and how the tree is drawn (project/files.py)
   are neither listed nor followed, entries are ordered folders first, the tree stops at its limit
   while every file is still listed, names with control characters are escaped, an unreadable
   folder is marked, folders deeper than Python's recursion limit are walked, and subfolders
-  lists the project folders inside a folder without hidden or excluded ones.
+  lists the project folders inside a folder without hidden or excluded ones, and
+  discover_projects finds projects by their marker files without searching inside a project.
 
 Communication / relationships
 -----------------------------
@@ -64,6 +65,14 @@ class ListingTests(ProjectCase):
         self.write({"tool_b/run.py": "", "Tool_a/run.py": "", ".hidden/x.py": "", "__pycache__/x.pyc": "", "notes.txt": ""})
         self.assertEqual([path.name for path in subfolders(self.root)], ["Tool_a", "tool_b"])
         self.assertEqual(subfolders(self.root / "missing"), [])
+
+    def test_discover_finds_projects_without_entering_them(self):
+        from project.files import discover_projects
+        self.write({"tools/a/run.py": "", "tools/a/sub/main.py": "", "tools/b/version.py": "", "tools/deep/x/y/pyproject.toml": "",
+                    "docs/readme.txt": "", "node_modules/c/package.json": "", ".hidden/d/run.py": ""})
+        found = [path.relative_to(self.root).as_posix() for path in discover_projects(self.root)]
+        self.assertEqual(found, ["tools/a", "tools/b", "tools/deep/x/y"])
+        self.assertEqual(discover_projects(self.root / "tools" / "a"), [self.root / "tools" / "a"])
 
     def test_tree_lists_folders_first_and_draws_branches(self):
         self.write({"b.py": "", "A.md": "", "zeta/x.py": "", "Alpha/y.py": ""})

@@ -12,8 +12,9 @@ Communication / relationships
 -----------------------------
 Imports project/python_code.py (PythonSummary, is_test_path, paragraphs). Imported by
   project/scan.py (read_metadata, ProjectMetadata), which stores the result on ProjectScan for
-  every document; documents/folders.py and documents/check.py (read_text, readme_lead); and
-  tests/test_metadata.py (readme_lead, changelog_entries, changelog_latest).
+  every document; documents/folders.py and documents/check.py (read_text, readme_lead);
+  documents/readme.py, cli.py, and gui/window.py (read_text); and tests/test_metadata.py
+  (readme_lead, changelog_entries, changelog_latest, OVERVIEW_HEADINGS).
 
 Settings / parameters
 ---------------------
@@ -97,6 +98,9 @@ AUTHOR_KEYS = ("AUTHOR", "__author__")
 AFFILIATION_KEYS = ("AFFILIATION",)
 REPOSITORY_KEYS = ("REPOSITORY_URL",)
 MAX_RECENT = 5
+# The Overview section's heading and its accepted alternatives (documents/standard.py; a test keeps them equal).
+OVERVIEW_HEADINGS = frozenset({"overview", "about", "introduction", "description", "what it does", "summary"})
+KEPT_TEXT = re.compile(r"^\s*<!--\s*readmebuilder:keep\b.*?<!--\s*readmebuilder:end\s*-->", re.S | re.M)
 BYLINE = re.compile(r"Version \S+( · .+)?$")      # the line under the title in the standard layout
 
 
@@ -152,7 +156,8 @@ def _package_json(root: Path) -> dict:
 
 def readme_lead(text: str) -> str:
     """The first ordinary paragraph after a README's title, past the standard byline (version, author, affiliation)."""
-    body = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    body = KEPT_TEXT.sub("", text)      # hand-kept blocks are the author's extras, not the project's description
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
     in_fence = False
     lines = []
     for line in body.splitlines():
@@ -163,6 +168,8 @@ def readme_lead(text: str) -> str:
             continue
         lines.append("" if in_fence else line)
     for paragraph in paragraphs("\n".join(lines)):
+        if paragraph.startswith("## ") and paragraph[3:].strip().lower() not in OVERVIEW_HEADINGS:
+            return ""      # past the opening and the Overview section: anything later describes something else
         if (not paragraph.startswith(("#", ">", "!", "[!", "<", "-", "*", "|", "=")) and not re.match(r"\d+\. ", paragraph)
                 and not BYLINE.match(paragraph)):
             return paragraph

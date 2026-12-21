@@ -10,11 +10,11 @@ Write the README's "Where to look in the code" guide at one of 200 detail levels
 
 Communication / relationships
 -----------------------------
-Imports ast, project/scan.py (ProjectScan), project/files.py (visible), project/kinds.py
-  (file_role), project/metadata.py (read_text), project/python_code.py (first_sentence,
-  is_test_path), and documents/markdown.py (code, table). Imported by documents/readme.py (How It
-  Works), gui/window.py (describe_level, the line under the detail slider), and
-  tests/test_guide.py.
+Imports ast, project/scan.py (ProjectScan, including its BCC files), project/files.py (visible),
+  project/kinds.py (file_role), project/metadata.py (read_text), project/python_code.py
+  (first_sentence, is_test_path), and documents/markdown.py (code, table). Imported by
+  documents/readme.py (How It Works), gui/window.py (describe_level, the line under the detail
+  slider), and tests/test_guide.py and tests/test_bcc_code.py.
 
 Settings / parameters
 ---------------------
@@ -24,8 +24,9 @@ reading_guide(scan, level): level 0 returns "" (broadest README, no guide); 1-20
   index). step = (level - 1) % 40 adds, cumulatively: roles for non-Python files (step >= 10), line
   numbers (>= 20), and first docstring sentences (>= 30). The guide shows the first `level` findings
   in a fixed order: entry point, other modules, their public classes, functions, and methods, then
-  other files. Parsing stops at MAX_PARSE_BYTES per file. describe_level(level) is the line the
-  window shows under the detail slider.
+  each BCC file with its jobs (project/bcc_code.py, kind "Job"), then other files. Parsing stops at
+  MAX_PARSE_BYTES per file. describe_level(level) is the line the window shows under the detail
+  slider.
 
 Edge cases
 ----------
@@ -35,7 +36,8 @@ Files that fail to parse still appear as modules without symbols. Private names 
 
 Known limitations
 -----------------
-Only Python is read for symbols; other languages are described by file role. Task-map wording is
+Python is read for symbols through its syntax tree and BCC for job declarations by line; other
+  languages are described by file role. Task-map wording is
   built from each module's own summary, so a vague docstring yields a vague task.
 
 Examples
@@ -74,7 +76,7 @@ VOICES = (
 @dataclass(frozen=True)
 class Finding:
     path: str
-    kind: str            # Module, Class, Function, Method, File
+    kind: str            # Module, Class, Function, Method, Job (BCC), File
     name: str
     line: int = 0
     signature: str = ""
@@ -116,7 +118,11 @@ def findings(scan: ProjectScan) -> list[Finding]:
     for m in modules:
         if not m.error:
             items += _symbols(scan, m.path)
-    seen = {m.path for m in modules}
+    bcc = sorted((b for b in scan.bcc if not is_test_path(b.path) and not b.error), key=lambda b: (b.path.count("/"), b.path))
+    for b in bcc:
+        items.append(Finding(b.path, "Module", b.path, 0, "", b.summary or file_role(PurePosixPath(b.path))))
+        items += [Finding(b.path, "Job", job.name, job.line, f"{job.name}({job.parameters})") for job in b.jobs]
+    seen = {m.path for m in modules} | {b.path for b in bcc}
     for path in scan.listing.files:
         text = path.as_posix()
         if text not in seen and not is_test_path(text):
