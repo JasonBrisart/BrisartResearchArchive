@@ -37,7 +37,7 @@ build_manifest(scan, draft, checks, folder_drafts, options=None) returns a dict;
     other_versions, todo_markers, written_by_readmebuilder, drifted_facts, and keep_problems.
   - folder_drafts: the folder drafts written, relative to the output folder; empty unless asked.
   - python_analysis: modules_analyzed, modules_not_analyzed, the three import lists, entry_points,
-    options (flags, help, and help_dynamic), env_vars, and one object per module (path, summary,
+    options (flags, help, and help_dynamic), env_vars, settings_files (file, constant, module), and one object per module (path, summary,
     classes, functions, has_main_block, uses_argparse, uses_sys_argv, uses_tkinter, test_count,
     error).
   - skipped: symbolic_links, unreadable_folders, tree_truncated, and gitignored.
@@ -151,6 +151,8 @@ def build_manifest(scan: ProjectScan, draft: DraftReadme, checks, folder_drafts,
             "options": [{"flags": list(option.flags), "help": option.help, "help_dynamic": option.help_dynamic}
                         for option in python.options],
             "env_vars": list(python.env_vars),
+            "settings_files": [{"file": name, "constant": constant, "module": path}
+                               for name, constant, path in python.settings_files],
             "modules": [
                 {
                     "path": module.path, "summary": module.summary, "classes": list(module.classes),

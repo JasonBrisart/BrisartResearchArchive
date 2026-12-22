@@ -10,7 +10,9 @@ Verify the files a run writes (documents/) from the scan (project/scan.py): read
   a fully documented project getting a draft with no To do; collections of several projects
   (written where the folders meet, every project's sections in order one level down, title,
   output folder, repeated folder names, and folders with no shared parent); the folder drafts;
-  the check of existing READMEs; the analysis and manifest; repeat runs; failure handling; that
+  the check of existing READMEs; the analysis and manifest; a settings file the code names being
+  described under Configuration (and in the manifest) instead of denied; table cells ending on a
+  whole clause; repeat runs; failure handling; that
   docs/README_STANDARD.md is exactly what the program prints; and ReadmeBuilder describing
   itself, including that its root README.md is the project README, needs no To do, and that none
   of its README.md files mentions a missing path, a version other than the current one, a fact
@@ -140,7 +142,7 @@ class DocumentTests(ProjectCase):
         self.assertIn("Examples:\n\nFrom here:\n\n```bash\npython run.py notes\n```", text)
         self.assertIn("Environment variables read by the code: `NOTES_HOME`", text)
         self.assertIn("Configuration files: `settings.ini`", text)
-        self.assertIn("```bash\npython -m pytest\n```\n\nRuns 2 tests in 1 test file.", text)
+        self.assertIn("```bash\npython -m pytest\n```\n\n2 tests in 1 test file, counted from the source, not run here.", text)
         self.assertIn("- Only plain text.\n- No network access at all.", text)
         self.assertIn("Current version: `1.4.0`. Changes are recorded in `CHANGELOG.md`, newest first.\n\n"
                       "Recent releases:\n\n- [1.4.0] - Folders\n", text)
@@ -561,6 +563,29 @@ class SettingsTests(ProjectCase):
                 read_settings(self.root)
         with self.assertRaises(ValueError):
             save_settings(self.root, ReadmeOptions(template=str(outside)))
+
+
+class ConfigurationTests(ProjectCase):
+    def test_a_settings_file_the_code_names_is_described_not_denied(self):
+        from documents.readme import build_readme
+        from documents.manifest import build_manifest
+        self.write({"run.py": APP, "version.py": 'SETTINGS_FILENAME = ".tool.json"\n'})
+        scan = scan_project(self.root)
+        draft = build_readme(scan)
+        self.assertIn("Settings files the code names: `.tool.json` (`SETTINGS_FILENAME` in `version.py`).", draft.text)
+        self.assertNotIn("No environment variables or configuration files were found", draft.text)
+        manifest = build_manifest(scan, draft, (), ())
+        self.assertEqual(manifest["python_analysis"]["settings_files"],
+                         [{"file": ".tool.json", "constant": "SETTINGS_FILENAME", "module": "version.py"}])
+
+    def test_table_cells_end_on_a_whole_clause(self):
+        from documents.readme import build_readme
+        purpose = ("Check every README.md against the project as it is now, so stale documentation is found before it "
+                   "misleads anyone: which sections are missing, which files are gone, and which facts drifted.")
+        self.write({"run.py": APP, "lib/check.py": f'"""\nPurpose\n-------\n{purpose}\n"""\n'})
+        text = build_readme(scan_project(self.root)).text
+        self.assertIn("| `lib/check.py` | Check every README.md against the project as it is now, so stale documentation "
+                      "is found before it misleads anyone. |", text)
 
 
 class ScanTests(ProjectCase):

@@ -6,7 +6,9 @@ Purpose
 Verify documents/guide.py, the 200-level reading guide: level 0 is empty, every level from 1 to 200
   gives a different guide on a project with enough findings, each 40-step band uses its own voice,
   the within-band knobs (file roles, line numbers, docstrings) switch on at their steps, findings
-  grow with the level, private names are hidden, and out-of-range levels are refused.
+  grow with the level, private names are hidden, out-of-range levels are refused, and the Tour opens
+  with a "How it fits together" paragraph (start file, how it is used, each folder's role, where the
+  tests are) followed by one short bullet per finding, each ending on a whole clause.
 
 Communication / relationships
 -----------------------------
@@ -93,6 +95,17 @@ class GuideTests(ProjectCase):
         self.assertIn("with file roles, line numbers, docstrings.", describe_level(200))
         with self.assertRaises(ValueError):
             describe_level(201)
+
+    def test_tour_opens_with_how_it_fits_together(self):
+        self.write({"run.py": '"""Start the notes tool."""\nimport argparse\nimport lib.store\nif __name__ == "__main__": pass\n',
+                    "lib/store.py": '"""Keep the notes on disk: one file per day, never overwritten, with a ' + "very " * 30 + 'long tail."""\n',
+                    "tests/test_store.py": "def test_a(): pass\n"})
+        tour = reading_guide(scan_project(self.root), 20)
+        self.assertIn("**How it fits together:** You start the program with `run.py`, which you run from the command line. "
+                      "The work is split between `lib/` (keep the notes on disk). The automated checks are in `tests/`.", tour)
+        self.assertIn("- `lib/store.py`: Keep the notes on disk.", tour)
+        bullets = [line for line in tour.splitlines() if line.startswith("- ")]
+        self.assertTrue(bullets and all(len(line) < 140 for line in bullets), "one short line per finding")
 
     def test_out_of_range(self):
         scan = self.big_project()

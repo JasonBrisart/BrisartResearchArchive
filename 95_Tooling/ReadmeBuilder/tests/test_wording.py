@@ -7,7 +7,9 @@ Verify documents/wording.py, the 0-200 wording slider: position 100 writes the s
   with nothing added; sliding left within a voice explains more of the words the draft actually
   uses and never a word it does not use; sliding right adds technical notes in threshold order;
   each 40-position band has its own voice for the fixed sentences; the line under the slider
-  describes each position; and levels outside 0-200 are refused.
+  describes each position; levels outside 0-200 are refused; and no voice states a fact more
+  strongly than the scan found it (the offline phrases never say the code cannot reach a network,
+  and every test_count phrase says the tests were counted, not run).
 
 Communication / relationships
 -----------------------------
@@ -118,6 +120,22 @@ class WordingTests(ProjectCase):
         self.assertEqual(tuple(threshold for threshold, _text in wording._notes(scan)), wording.NOTE_THRESHOLDS)
         ranks = [rank for rank, *_rest in wording.TERMS]
         self.assertEqual(len(ranks), len(set(ranks)), "one term per rank, so each tick adds at most one word")
+
+    def test_plain_voices_claim_no_more_than_the_scan_found(self):
+        for key in ("offline_feature", "network_glance"):
+            for phrase in wording.PHRASES[key]:
+                with self.subTest(phrase=phrase):
+                    self.assertNotRegex(phrase.lower(), r"does not use the internet|cannot|never connects")
+        for band, phrase in enumerate(wording.PHRASES["test_count"]):
+            with self.subTest(band=band):
+                self.assertIn("{count}", phrase)
+                self.assertRegex(phrase, r"not run|no run is recorded|does not record a run")
+
+    def test_test_count_sentence_follows_the_voice(self):
+        scan = self.sample()
+        self.assertIn("The project comes with 1 test in 1 test file. They were counted by reading the files, not run",
+                      self.text(scan, 10))
+        self.assertIn("1 test in 1 test file, counted from the source, not run here.", self.text(scan, 100))
 
 
 if __name__ == "__main__":

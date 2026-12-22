@@ -117,7 +117,9 @@ def build_analysis(scan: ProjectScan, draft: DraftReadme, checks: tuple[ReadmeCh
             f"- Desktop window: {'yes (a non-test module imports tkinter)' if scan.has_window else 'no'}",
             f"- Command line: {'yes (a non-test module uses argparse or sys.argv)' if scan.has_command_line else 'no'}",
             f"- Main entry point: {code(scan.entry_point) if scan.entry_point else 'none'}",
-            f"- Environment variables read: {_names(python.env_vars)}", ""]
+            f"- Environment variables read: {_names(python.env_vars)}",
+            "- Settings files named in the code: " + (", ".join(f"{code(name)} ({code(constant)} in {code(path)})"
+                                                         for name, constant, path in python.settings_files) or "none"), ""]
     out += ["## README Draft", "",
             "Sections still marked To do: " + (", ".join(draft.todo) if draft.todo else "none") + "."]
     if options is not None:

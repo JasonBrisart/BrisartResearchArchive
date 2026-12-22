@@ -12,14 +12,18 @@ Communication / relationships
 -----------------------------
 Imports ast, project/scan.py (ProjectScan, including its BCC files), project/files.py (visible),
   project/kinds.py (file_role), project/metadata.py (read_text), project/python_code.py
-  (first_sentence, is_test_path), and documents/markdown.py (code, table). Imported by
+  (first_sentence, is_test_path, shorten), documents/folders.py (folder_role), and
+  documents/markdown.py (code, table). Imported by
   documents/readme.py (How It Works), gui/window.py (describe_level, the line under the detail
   slider), and tests/test_guide.py and tests/test_bcc_code.py.
 
 Settings / parameters
 ---------------------
 reading_guide(scan, level): level 0 returns "" (broadest README, no guide); 1-200 return the guide.
-  band = (level - 1) // 40 picks the voice in VOICES: 0 Tour (prose), 1 Orientation (what each file
+  band = (level - 1) // 40 picks the voice in VOICES: 0 Tour (a "How it fits together" paragraph
+  naming the start file, how it is used, and each top-level folder's role from folder_role in
+  documents/folders.py, then one short bullet per finding, each cut to a whole clause under
+  TOUR_CHARS (90) characters with shorten), 1 Orientation (what each file
   is), 2 Task map (responsibility -> file), 3 Walkthrough (per-file public API), 4 Reference (symbol
   index). step = (level - 1) % 40 adds, cumulatively: roles for non-Python files (step >= 10), line
   numbers (>= 20), and first docstring sentences (>= 30). The guide shows the first `level` findings
@@ -30,7 +34,9 @@ reading_guide(scan, level): level 0 returns "" (broadest README, no guide); 1-20
 
 Edge cases
 ----------
-Files that fail to parse still appear as modules without symbols. Private names (leading underscore)
+Files that fail to parse still appear as modules without symbols. The Tour's opening paragraph
+  is the same at every Tour level and leaves out test folders' roles and folders with no README
+  lead or documented module; a project with no entry point and no folders gets no paragraph. Private names (leading underscore)
   are skipped. With fewer findings than the level, extra steps change nothing until the next knob or
   voice; small projects therefore have fewer distinct guides than large ones.
 
@@ -54,16 +60,19 @@ import ast
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
+from documents.folders import folder_role
 from documents.markdown import code, table
 from project.files import visible
 from project.kinds import file_role
 from project.metadata import read_text
-from project.python_code import first_sentence, is_test_path
+from project.python_code import first_sentence, is_test_path, shorten
 from project.scan import ProjectScan
 
 MAX_LEVEL = 200
 BAND = 40
 MAX_PARSE_BYTES = 400_000
+TOUR_CHARS = 90
+TEST_FOLDERS = ("tests", "test")
 VOICES = (
     ("Tour", "A short walk through the project in plain sentences, for someone deciding whether it is what they need."),
     ("Orientation", "What each file is, so you know which one to open first."),
@@ -138,6 +147,32 @@ def _task(item: Finding) -> str:
     return item.doc.rstrip(".") if item.doc else f"Everything in {code(visible(item.path))}"
 
 
+def _fits_together(scan: ProjectScan) -> str:
+    """The Tour's opening paragraph: where the program starts, how it is used, what each top-level folder does."""
+    sentences = []
+    if scan.entry_point:
+        how = ("which opens a window, or works on the command line when given arguments"
+               if scan.has_window and scan.has_command_line else
+               "which opens a window" if scan.has_window else
+               "which you run from the command line" if scan.has_command_line else "")
+        sentences.append(f"You start the program with {code(visible(scan.entry_point))}" + (f", {how}." if how else "."))
+    folders = sorted({path.parts[0] for path in scan.listing.files if len(path.parts) > 1}, key=str.lower)
+    parts = []
+    for folder in folders:
+        if folder.lower() in TEST_FOLDERS:
+            continue
+        role = shorten(folder_role(scan, folder), TOUR_CHARS).rstrip(".")
+        if role:
+            parts.append(f"{code(visible(folder) + '/')} ({role[:1].lower() + role[1:]})")
+    if parts:
+        joined = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+        sentences.append(f"The work is split between {joined}.")
+    tests = next((folder for folder in folders if folder.lower() in TEST_FOLDERS), "")
+    if tests:
+        sentences.append(f"The automated checks are in {code(visible(tests) + '/')}.")
+    return ("**How it fits together:** " + " ".join(sentences)) if sentences else ""
+
+
 def reading_guide(scan: ProjectScan, level: int) -> str:
     if not 0 <= level <= MAX_LEVEL:
         raise ValueError("level must be 0-200")
@@ -151,12 +186,15 @@ def reading_guide(scan: ProjectScan, level: int) -> str:
     name, intent = VOICES[band]
     head = f"### Where to look in the code\n\n**{name}:** {intent}\n\n"
     if band == 0:
-        sentences = []
+        bullets = []
         for item in items:
-            what = item.doc.rstrip(".") if (item.doc and (docs or item.kind in ("Module", "File"))) else item.kind.lower()
+            what = item.doc if (item.doc and (docs or item.kind in ("Module", "File"))) else item.kind.lower()
+            what = shorten(what, TOUR_CHARS)
+            what += "" if what.endswith((".", "…", "!", "?")) else "."
             subject = code(visible(item.path)) if item.kind in ("Module", "File") else f"{code(item.name)} in {_where(item, lines)}"
-            sentences.append(f"{subject}: {what}.")
-        return head + " ".join(sentences)
+            bullets.append(f"- {subject}: {what}")
+        overview = _fits_together(scan)
+        return head + (overview + "\n\n" if overview else "") + "\n".join(bullets)
     if band == 1:
         rows = [(_where(i, lines), i.kind, i.doc or "-") for i in items]
         return head + table(("Open", "Kind", "What it is"), rows)

@@ -14,7 +14,7 @@ The README opens with the project's name as its title. Below it, one line gives 
 | 4 | Requirements | What must be present to run it. | A sys.version_info check or requires-python, plus requirements.txt, pyproject.toml, or the third-party imports found. |
 | 5 | Installation | How to install it. | requirements.txt, pyproject.toml, or package.json. A standard-library-only project needs nothing beyond Python. |
 | 6 | Usage | How to run it, with its options and examples. | The main entry point, the options declared with argparse and their help text, the entry point's Examples section, and npm scripts. |
-| 7 | Configuration | Environment variables and settings files. | os.environ and os.getenv lookups with literal names, plus configuration files in the root. |
+| 7 | Configuration | Environment variables and settings files. | os.environ and os.getenv lookups with literal names, configuration files in the root, and settings files the code names in a SETTINGS or CONFIG constant. |
 | 8 | Project Structure | One line per root file and top-level folder, then the folder tree. | Module summaries, Markdown titles, and folder READMEs. |
 | 9 | How It Works | How the parts fit together: where the program starts and what each module does. | The entry point and the project modules it imports, each non-test module's Purpose, and the standard-library and third-party modules used. |
 | 10 | Testing | The command that runs the tests and how many there are. | The test files and their test functions. pytest is used when any test imports it, otherwise unittest. |

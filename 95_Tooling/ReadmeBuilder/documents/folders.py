@@ -14,8 +14,9 @@ Imports version.py (attribution), project/scan.py (ProjectScan), project/files.p
   project/python_code.py (is_test_path, first_sentence), project/metadata.py (readme_lead,
   read_text), project/kinds.py (file_role, for files with no header or title), documents/keep.py
   (kept_blocks, for text kept from a folder's README.md), and documents/markdown.py. Imported by
-  documents/build.py (folder_readmes) and documents/readme.py (file_summary and folder_summary
-  for Project Structure and Features, module_links for How It Works).
+  documents/build.py (folder_readmes), documents/readme.py (file_summary and folder_summary for
+  Project Structure, folder_role for Features, module_links for How It Works), and
+  documents/guide.py (folder_role, for the Tour's opening paragraph).
 
 Settings / parameters
 ---------------------
@@ -36,8 +37,10 @@ folder_readmes(scan) returns {folder: text} for every folder that holds at least
 file_summary(scan, path) is a Python module's or a BCC file's summary, a Markdown file's title, or
   the role project/kinds.py gives its name. folder_summary(scan, folder, counts=True) is the first
   sentence of the folder's README.md lead, else the number of files and up to MAX_NAMED (4) of their
-  names; with counts=False it is empty when there is no lead. module_links(scan) maps each Python
-  file to the project files it imports.
+  names; with counts=False it is empty when there is no lead. folder_role(scan, folder) is what a
+  top-level folder is for: its folder_summary without counts, else the summary of the first
+  documented module inside it, else "". module_links(scan) maps each Python file to the project
+  files it imports.
 
 Edge cases
 ----------
@@ -106,6 +109,16 @@ def folder_summary(scan: ProjectScan, folder: PurePosixPath, counts: bool = True
     more = len(inside) - len(names)
     listed = (", ".join(names) + (f", and {more} more" if more else "")) if names else "all in subfolders"
     return f"{len(inside)} file{'s' if len(inside) != 1 else ''}: {listed}"
+
+
+def folder_role(scan: ProjectScan, folder: str) -> str:
+    """What a top-level folder is for: its README lead, else the summary of its first documented module; "" when neither exists."""
+    summary = folder_summary(scan, PurePosixPath(folder), counts=False)
+    if summary:
+        return summary
+    module = next((module for module in scan.python.modules
+                   if module.path.startswith(folder + "/") and module.summary and not module.error), None)
+    return module.summary if module else ""
 
 
 def _module_index(scan: ProjectScan) -> dict[str, str]:

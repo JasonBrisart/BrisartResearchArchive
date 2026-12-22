@@ -14,8 +14,8 @@ Write README_DRAFT.md for one project in the Brisart README Standard (documents/
 Communication / relationships
 -----------------------------
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
-  project/python_code.py (statements, is_test_path), project/metadata.py (read_text),
-  documents/folders.py (file_summary, folder_summary, module_links), documents/standard.py (slug),
+  project/python_code.py (statements, is_test_path, shorten), project/metadata.py (read_text),
+  documents/folders.py (file_summary, folder_summary, folder_role, module_links), documents/standard.py (slug),
   documents/preferences.py (ReadmeOptions, TITLES), documents/guide.py (reading_guide, BAND),
   documents/wording.py (say, glossary, technical_notes), documents/purpose.py (detect_purposes),
   documents/keep.py (kept_blocks, place), documents/template.py (load_template, placed_sections,
@@ -46,21 +46,28 @@ build_readme(scan, options=None) returns DraftReadme: text, todo (the sections l
   - Features: what the scan can see (window, command line, standard library only, no network
     modules imported, tests) and one line per top-level folder from its README lead or its first
     module's summary. A To do is added only when fewer than MIN_FEATURES lines were found.
-  - Requirements, Installation, Usage, Configuration, Project Structure: the Python version check
-    or requires-python, the install file, the entry point, argparse options, the Examples section,
-    environment variables, configuration files, and the folder tree.
+  - Requirements, Installation, Usage, Project Structure: the Python version check or
+    requires-python, the install file, the entry point, argparse options, the Examples section,
+    and the folder tree.
+  - Configuration: environment variables the code reads, configuration files in the root, and
+    settings files the code names (project/python_code.py, settings_files), each with the
+    constant and module naming it. "No environment variables or configuration files were found"
+    is written only when all three are empty, so a project that saves settings is never described
+    as having none.
   - How It Works: the entry point and the project modules it imports, a table of every non-test
     module with its summary (up to MAX_MODULES_LISTED; left out at detail 40 and below), the
     standard-library and third-party modules used, where to go next, the code guide, and, above
     wording 100, the technical notes.
-  - Testing: the command, the counts, and the test files.
+  - Testing: the command, the counts (say "test_count", which states that the tests were counted
+    from the source, not run), and the test files.
   - Known Limitations: the entry point's Known limitations section, one bullet per statement.
   - Version History: the version, the changelog's path, and its recent entries.
   - Author: author, affiliation, and repository. License: the license file, the repository root's
     license when the project has none of its own, or a statement that there is none.
   command(path) is the run command, quoted when the path has a space; plural(count, word) writes
-  "1 test" and "2 tests". brief(text) shortens a summary for a table cell: to its first clause
-  before a colon, else to under BRIEF_CHARS (120) characters at a comma, marked with an ellipsis.
+  "1 test" and "2 tests". brief(text) shortens a summary for a table cell to under BRIEF_CHARS
+  (120) characters with project/python_code.py shorten: the longest whole leading clause, and an
+  ellipsis only when no clause fits.
 
 Edge cases
 ----------
@@ -104,7 +111,7 @@ from documents.preferences import ReadmeOptions
 from documents.guide import BAND, reading_guide
 from documents.wording import glossary, say, technical_notes
 from documents.purpose import detect_purposes
-from documents.folders import file_summary, folder_summary, module_links
+from documents.folders import file_summary, folder_role, folder_summary, module_links
 from documents.markdown import code, fenced, section_blocks, table, todo
 from documents.keep import kept_blocks, place
 from documents.preferences import TITLES
@@ -112,7 +119,7 @@ from documents.standard import slug
 from documents.template import load_template, placed_sections, render
 from project.metadata import read_text
 from project.files import visible
-from project.python_code import is_test_path, statements
+from project.python_code import is_test_path, shorten, statements
 from project.scan import ProjectScan
 from version import APP_NAME, APP_VERSION
 
@@ -137,14 +144,8 @@ class DraftReadme:
 
 
 def brief(text: str) -> str:
-    """A summary short enough for a table cell: cut at its first colon, else at a comma, under BRIEF_CHARS."""
-    if len(text) <= BRIEF_CHARS:
-        return text
-    head = text.split(": ", 1)[0]
-    if len(head) <= BRIEF_CHARS and len(head.split()) >= 3:
-        return head.rstrip(".") + "."
-    cut = text[:BRIEF_CHARS].rsplit(", ", 1)[0]
-    return cut.rstrip(".") + "…"
+    """A summary short enough for a table cell: its longest whole leading clause under BRIEF_CHARS (shorten)."""
+    return shorten(text, BRIEF_CHARS)
 
 
 def plural(count: int, word: str) -> str:
@@ -249,15 +250,6 @@ def _top_folders(scan: ProjectScan) -> list[str]:
     return sorted({path.parts[0] for path in scan.listing.files if len(path.parts) > 1}, key=str.lower)
 
 
-def _part_summary(scan: ProjectScan, folder: str) -> str:
-    summary = folder_summary(scan, PurePosixPath(folder), counts=False)
-    if summary:
-        return summary
-    module = next((module for module in scan.python.modules
-                   if module.path.startswith(folder + "/") and module.summary and not module.error), None)
-    return module.summary if module else ""
-
-
 def _features(scan: ProjectScan, words: int = 100) -> list[str]:
     items = []
     if scan.has_window:
@@ -272,7 +264,7 @@ def _features(scan: ProjectScan, words: int = 100) -> list[str]:
     for folder in _top_folders(scan):
         if folder.lower() in SKIPPED_FOLDERS:
             continue
-        summary = _part_summary(scan, folder)
+        summary = folder_role(scan, folder)
         if summary:
             items.append(f"**{visible(folder)}/**: {brief(summary)}")
     others = [suffix for suffix in scan.extension_counts if suffix not in (".py", ".md", ".txt", "(no extension)")]
@@ -351,6 +343,11 @@ def _configuration(scan: ProjectScan) -> list[str]:
                    if len(path.parts) == 1 and path.name.lower() not in NOT_CONFIG and path.name.lower().endswith(CONFIG_SUFFIXES))
     if files:
         out.append("Configuration files: " + ", ".join(code(name) for name in files))
+    named = [(name, constant, path) for name, constant, path in scan.python.settings_files if name not in files]
+    if named:
+        out.append("Settings files the code names: " + "; ".join(
+            f"{code(name)} ({code(constant)} in {code(path)})" for name, constant, path in named)
+            + ". The file is in the project folder only once it has been written.")
     if not out:
         out.append("No environment variables or configuration files were found"
                    + ("; the program is configured through the command-line options under Usage." if scan.python.options else "."))
@@ -398,7 +395,7 @@ def _testing(scan: ProjectScan, words: int = 100) -> list[str]:
         return [say("no_tests", words)]
     files = [module.path for module in scan.python.modules if is_test_path(module.path) and module.test_count]
     out = [say("testing_intro", words), fenced(meta.test_command, "bash"),
-           f"Runs {plural(meta.test_functions, 'test')} in {plural(meta.test_files, 'test file')}."]
+           say("test_count", words, count=f"{plural(meta.test_functions, 'test')} in {plural(meta.test_files, 'test file')}")]
     if files:
         out.append(table(("Test file", "Tests"), [(code(visible(path)), str(scan.module(path).test_count)) for path in files]))
     return out

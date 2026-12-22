@@ -23,8 +23,10 @@ Settings / parameters
 band_of(level): (level - 1) // BAND for 1-200, capped at 4; level 0 counts as the first band.
   VOICES: 0 Plain, 1 Everyday, 2 Balanced, 3 Technical, 4 Specialist.
 say(key, level, **values) returns the PHRASES entry for that key in the level's voice, with the
-  values filled in. The Balanced text of every phrase is the wording ReadmeBuilder used before the
-  wording slider existed, so drafts at the default are unchanged; an empty string adds nothing.
+  values filled in. Every voice states the same fact with the same certainty: a plainer voice may
+  drop how a fact was found, but never makes a claim stronger than the scan supports (the offline
+  phrases say the code is made to work without a network, not that it cannot reach one, and
+  test_count says the tests were counted, not run). An empty string adds nothing.
 glossary(text, level) returns a "Words used in this README" table, or "" at 100 and above. It
   lists, alphabetically, every TERMS entry whose rank is at or above the level and whose pattern
   occurs in text, so sliding left explains more words, the most technical ones first. Ranks run
@@ -104,15 +106,15 @@ PHRASES = {
         "Pure Python: every non-test import is standard library or internal",
     ),
     "offline_feature": (
-        "Does not use the internet: none of its code is written to connect to a network",
-        "Works without an internet connection: none of its code uses network modules",
+        "Made to work without the internet: none of its code brings in Python's networking tools by name",
+        "Made to work without an internet connection: none of its code imports a network module by name",
         "Works offline: none of its code imports a network module",
         "No network access in its code: no network module is imported by non-test modules",
         "No network module (socket, ssl, http, urllib, requests, and similar) is imported by name in non-test code",
     ),
     "network_glance": (
-        "does not use the internet",
-        "works without an internet connection",
+        "made to work offline (no networking tools named in its code)",
+        "made to work offline (no network module imported by name)",
         "none: no network module is imported",
         "none: no network module imported by non-test code",
         "none imported by name in non-test code",
@@ -151,6 +153,13 @@ PHRASES = {
         "See {path}, the license of the repository this project is part of.",
         "See {path} (inherited from the repository root).",
         "See {path}: no license in the project folder, so the repository root's license applies.",
+    ),
+    "test_count": (
+        "The project comes with {count}. They were counted by reading the files, not run; the command above runs them and shows whether they pass.",
+        "{count}, counted from the source and not run; the command above runs them and reports whether they pass.",
+        "{count}, counted from the source, not run here.",
+        "{count}, counted from test functions in the source; this README does not record a run.",
+        "{count} (functions named test* in test files, counted from the syntax tree; no run is recorded).",
     ),
     "usage_intro": (
         "Open a terminal (the window where you type commands) in the project folder, then type:",

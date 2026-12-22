@@ -3,7 +3,10 @@ File: tests/test_python_code.py
 
 Purpose
 -------
-Verify the Python analysis (project/python_code.py). Signals come from the syntax tree: the words
+Verify the Python analysis (project/python_code.py). shorten keeps the longest whole leading
+  clause that fits, never one that leaves a bracket open, and cuts at a word only when no clause
+  fits; settings files are read from SETTINGS or CONFIG constants naming a bare file, and not from
+  paths, other names, or test modules. Signals come from the syntax tree: the words
   "sys.argv", "tkinter", and "__main__" in strings do not count, so a module that only mentions them
   is never reported as the entry point, and a main block is found with either operand order. Only
   top-level classes and functions, async included, are listed. Imports are sorted into standard
@@ -48,7 +51,7 @@ import unittest
 from support import ProjectCase
 
 from project import python_code
-from project.python_code import analyze_module, analyze_python, describe_docstring, is_test_path, statements
+from project.python_code import analyze_module, analyze_python, describe_docstring, is_test_path, shorten, statements
 
 HEADER = '''"""
 File: tool.py
@@ -176,6 +179,27 @@ class SummaryTests(ProjectCase):
         with mock.patch.object(python_code, "MAX_MODULES", 3):
             summary = analyze_python(self.root, [PurePosixPath(f"m{index}.py") for index in range(5)])
         self.assertEqual((len(summary.modules), summary.not_analyzed), (3, 2))
+
+
+class ShortenAndSettingsTests(ProjectCase):
+    def test_shorten_keeps_whole_clauses(self):
+        self.assertEqual(shorten("Short enough.", 40), "Short enough.")
+        long = "Infer what kind of project a scan describes (desktop app, command-line tool, web service, compiler, game)"
+        self.assertEqual(shorten(long, 60), "Infer what kind of project a scan describes.", "a clause that opens a bracket is never used")
+        check = ("Check every README.md against the project as it is now, so stale documentation is found before it "
+                 "misleads anyone: which sections are missing and which files are gone")
+        self.assertEqual(shorten(check, 120), "Check every README.md against the project as it is now, so stale "
+                                              "documentation is found before it misleads anyone.", "the longest clause that fits")
+        self.assertEqual(shorten(check, 80), "Check every README.md against the project as it is now.")
+        words = "word " * 60
+        self.assertTrue(shorten(words, 50).endswith("word…") and len(shorten(words, 50)) <= 50, "no clause: cut at a word")
+
+    def test_settings_files_named_in_constants(self):
+        self.write({"version.py": 'SETTINGS_FILENAME = ".tool.json"\nCONFIG_PATH = "conf/x.toml"\nOTHER = "notes.json"\n',
+                    "tests/test_x.py": 'TEST_CONFIG = "fixture.ini"\n'})
+        summary = analyze_python(self.root, [PurePosixPath("version.py"), PurePosixPath("tests/test_x.py")])
+        self.assertEqual(summary.settings_files, ((".tool.json", "SETTINGS_FILENAME", "version.py"),),
+                         "paths, unrelated names, and test modules do not count")
 
 
 class DeepNestingTests(ProjectCase):

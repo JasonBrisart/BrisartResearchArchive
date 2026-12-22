@@ -6,8 +6,9 @@ Purpose
 Read a project's Python files the way Python itself does, through the ast module, and report
   what a README needs from each one: its documented purpose and the other sections of its header,
   its top-level classes and functions, what it imports, whether it can be run, the command-line
-  options it declares, the environment variables it reads, the Python version it insists on, its
-  identity constants (version, author, name), and how many tests it holds. Across the project it
+  options it declares, the environment variables it reads, the settings files it names, the Python
+  version it insists on, its identity constants (version, author, name), and how many tests it
+  holds. Across the project it
   sorts the imports into standard library, internal, and possibly third-party, and ranks the
   likely entry points.
 
@@ -17,6 +18,7 @@ Imports nothing from the application. Imported by project/scan.py (analyze_pytho
   ModuleInfo), project/bcc_code.py (first_sentence, header_sections), project/metadata.py
   (PythonSummary, is_test_path, paragraphs), documents/readme.py (is_test_path, statements),
   documents/folders.py (first_sentence, is_test_path), documents/collection.py (first_sentence),
+  documents/readme.py and documents/guide.py (shorten),
   documents/analysis.py (ENTRY_FILENAMES), and tests/test_python_code.py.
 
 Settings / parameters
@@ -25,6 +27,11 @@ analyze_python(root, files) returns PythonSummary for the .py files among files;
   analyze_module(root, path) returns one ModuleInfo. MAX_SOURCE_BYTES (2,000,000) is the largest
   file parsed; MAX_MODULES (400) the most modules analyzed; MAX_LISTED (12) the most classes and
   functions kept per module; MAX_SUMMARY_CHARS (200) the longest one-sentence summary.
+  shorten(text, limit) fits a summary into limit characters: the longest leading clause (ended by
+  one of CLAUSE_BREAKS, at least three words, brackets closed) that fits, ending in a full stop;
+  an opening bracket ends a clause only when its aside runs past limit, so "Code (.bcc) files"
+  is never cut to "Code.". Commas between list items are not clause breaks. Only when no clause
+  fits is the text cut at a word and marked with an ellipsis.
   STDLIB_MODULES is sys.stdlib_module_names plus __future__. ENTRY_FILENAMES ranks conventional
   entry-point names (run.py, main.py, app.py, cli.py, __main__.py, launcher.py). IDENTITY_NAMES are
   the top-level string constants kept as identity: __version__, VERSION, APP_VERSION, __author__,
@@ -48,7 +55,10 @@ Command-line options are the arguments of every <parser>.add_argument(...) call 
   module level to such a text (the last binding wins; a binding to anything else forgets the name).
   Help that cannot be worked out leaves Option.help empty and sets Option.help_dynamic, so a README
   can say it is built at run time instead of showing nothing. Environment variables are the literal
-  names in os.environ[...], os.environ.get(...), and os.getenv(...). The required Python version
+  names in os.environ[...], os.environ.get(...), and os.getenv(...). A settings file is a
+  module-level NAME = "file" whose NAME contains SETTINGS or CONFIG and whose text is a bare file
+  name ending in one of SETTINGS_SUFFIXES (SETTINGS_FILENAME = ".readmebuilder.json");
+  PythonSummary.settings_files lists them once per file name. The required Python version
   comes from a comparison of sys.version_info with a literal tuple, such as sys.version_info < (3,
   10); the highest tuple in a module wins, and across the project the highest among non-test
   modules. is_test_path(path) is true for a file under a tests or test folder, or named test_*.py or
@@ -97,6 +107,9 @@ MAX_SOURCE_BYTES = 2_000_000
 MAX_MODULES = 400
 MAX_LISTED = 12
 MAX_SUMMARY_CHARS = 200
+CLAUSE_BREAKS = (": ", "; ", " (", " — ", ", so ", ", which ")
+SETTINGS_WORDS = ("SETTINGS", "CONFIG")
+SETTINGS_SUFFIXES = (".json", ".toml", ".ini", ".cfg", ".yaml", ".yml", ".conf", ".rc")
 MIN_PURPOSE_WORDS = 5
 STDLIB_MODULES = frozenset(sys.stdlib_module_names) | {"__future__"}
 ENTRY_FILENAMES = ("run.py", "main.py", "app.py", "cli.py", "__main__.py", "launcher.py")
@@ -131,6 +144,7 @@ class ModuleInfo:
     env_vars: frozenset[str] = frozenset()
     python_requires: tuple[int, ...] = ()
     identity: dict[str, str] = field(default_factory=dict)
+    settings_files: tuple[tuple[str, str], ...] = ()   # (constant, file name) for a settings file named in code
     test_count: int = 0
     has_main_block: bool = False
     uses_argparse: bool = False
@@ -176,6 +190,15 @@ class PythonSummary:
     @property
     def env_vars(self) -> tuple[str, ...]:
         return tuple(sorted(set().union(*(module.env_vars for module in self._app_modules()))))
+
+    @property
+    def settings_files(self) -> tuple[tuple[str, str, str], ...]:
+        """(file name, constant, module path) for every settings file a non-test module names, by file name."""
+        found = {}
+        for module in self._app_modules():
+            for constant, name in module.settings_files:
+                found.setdefault(name, (name, constant, module.path))
+        return tuple(found[name] for name in sorted(found))
 
     @property
     def python_requires(self) -> tuple[int, ...]:
@@ -274,13 +297,28 @@ def _docstring_paragraphs(docstring: str) -> list[tuple[str, str]]:
     return found
 
 
+def shorten(text: str, limit: int) -> str:
+    """text, or its longest leading clause that fits in limit and closes its brackets; else cut at a word with an ellipsis."""
+    if len(text) <= limit:
+        return text
+    heads = []
+    for mark in CLAUSE_BREAKS:
+        if mark in text:
+            head = text.split(mark, 1)[0].rstrip(" .,;:")
+            if mark == " (" and -1 < text.find(")", len(head)) < limit:
+                continue    # a short aside such as "(.bcc)" belongs to the clause; only a long trailing list may be cut
+            if len(head) < limit and len(head.split()) >= 3 and head.count("(") == head.count(")"):
+                heads.append(head)
+    if heads:
+        return max(heads, key=len) + "."
+    return text[: limit - 1].rsplit(" ", 1)[0].rstrip(" .,;:(") + "…"
+
+
 def first_sentence(text: str) -> str:
     sentence = text.split(". ")[0].strip()
     if sentence and not sentence.endswith((".", "!", "?", ":")):
         sentence += "."
-    if len(sentence) > MAX_SUMMARY_CHARS:
-        sentence = sentence[: MAX_SUMMARY_CHARS - 1].rstrip() + "…"
-    return sentence
+    return shorten(sentence, MAX_SUMMARY_CHARS)
 
 
 def describe_docstring(docstring: str) -> tuple[str, str, dict[str, str]]:
@@ -314,6 +352,12 @@ def _is_dotted(node: ast.AST, first: str, second: str) -> bool:
 
 def _string(node: ast.AST | None) -> str | None:
     return node.value if isinstance(node, ast.Constant) and isinstance(node.value, str) else None
+
+
+def _is_settings_file(constant: str, value: str) -> bool:
+    """True for a module-level NAME = "file" whose NAME says settings or config and whose text is a bare settings-file name."""
+    return (any(word in constant.upper() for word in SETTINGS_WORDS) and value.lower().endswith(SETTINGS_SUFFIXES)
+            and len(value) <= 80 and not any(char in value for char in "/\\ {}"))
 
 
 def _version_tuple(node: ast.AST) -> tuple[int, ...]:
@@ -436,15 +480,19 @@ def analyze_module(root: Path, relative: PurePosixPath) -> ModuleInfo:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test"):
             tests += 1
     identity = {}
+    settings = []
     for node in tree.body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
-            if node.targets[0].id in IDENTITY_NAMES and _string(node.value) is not None:
-                identity[node.targets[0].id] = _string(node.value)
+            target, value = node.targets[0].id, _string(node.value)
+            if target in IDENTITY_NAMES and value is not None:
+                identity[target] = value
+            if value and _is_settings_file(target, value):
+                settings.append((target, value))
     classes = [node.name for node in tree.body if isinstance(node, ast.ClassDef)]
     functions = [node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))]
     return ModuleInfo(
         name, summary, purpose, tuple(classes[:MAX_LISTED]), tuple(functions[:MAX_LISTED]), frozenset(imports),
-        frozenset(dotted), sections, tuple(options), frozenset(env_vars), requires, identity,
+        frozenset(dotted), sections, tuple(options), frozenset(env_vars), requires, identity, tuple(settings),
         test_count=tests if is_test_path(name) else 0,
         has_main_block=any(_is_main_block(node) for node in tree.body),
         uses_argparse="argparse" in imports, uses_sys_argv=uses_sys_argv, uses_tkinter="tkinter" in imports,

@@ -97,7 +97,8 @@ PROJECT_SECTIONS: tuple[Section, ...] = (
             "point's Examples section, and npm scripts."),
     Section("Configuration", ("settings", "options", "environment variables", "environment"),
             "Environment variables and settings files.",
-            "os.environ and os.getenv lookups with literal names, plus configuration files in the root."),
+            "os.environ and os.getenv lookups with literal names, configuration files in the root, and settings "
+            "files the code names in a SETTINGS or CONFIG constant."),
     Section("Project Structure", ("structure", "layout", "contents", "files", "folder structure"),
             "One line per root file and top-level folder, then the folder tree.",
             "Module summaries, Markdown titles, and folder READMEs."),
