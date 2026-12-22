@@ -9,11 +9,11 @@ The README opens with the project's name as its title. Below it, one line gives 
 | # | Section | What belongs in it | Where ReadmeBuilder gets it |
 |---|---|---|---|
 | 1 | Overview | Two or three sentences on what the project is for and who uses it, then an at-a-glance table: version, Python, dependencies, interface, tests, and license. | The opening paragraph of the existing README.md, then the description in pyproject.toml or package.json, then the Purpose section of the main entry point. The table comes from the scan. |
-| 2 | Quick Start | Numbered steps from nothing to a running program: Python, getting the code, dependencies, the first command, and how to check it works. | The required Python version, REPOSITORY_URL, the install file, the main entry point and its Examples section, and the test command. |
-| 3 | Features | What the project does for its user. | What the scan can see (a window, a command line, standard library only, no network modules, tests) and one line per top-level part, from its folder README or its modules' Purpose. |
+| 2 | Quick Start | Numbered steps from nothing to a running program: Python, getting the code, dependencies, the first command, and how to check it works. | The required Python version, REPOSITORY_URL and the project's folder inside that repository, the install file, the main entry point and its Examples section, and the test command. |
+| 3 | Features | What the project does for its user. | One line per on/off command-line option, from its own help text, then what the scan can see (a window, a command line, standard library only, no network modules, tests). A project with fewer than three such options gets one line per top-level part instead, from its folder README or its modules' Purpose. |
 | 4 | Requirements | What must be present to run it. | A sys.version_info check or requires-python, plus requirements.txt, pyproject.toml, or the third-party imports found. |
 | 5 | Installation | How to install it. | requirements.txt, pyproject.toml, or package.json. A standard-library-only project needs nothing beyond Python. |
-| 6 | Usage | How to run it, with its options and examples. | The main entry point, the options declared with argparse and their help text, the entry point's Examples section, and npm scripts. |
+| 6 | Usage | How to run it, with its options and examples. | The main entry point, the entry point's Examples section, the options declared with argparse and their help text (help built from the project's own constants is worked out), and npm scripts. Examples come before the options table; below wording 100 the table is folded. |
 | 7 | Configuration | Environment variables and settings files. | os.environ and os.getenv lookups with literal names, configuration files in the root, and settings files the code names in a SETTINGS or CONFIG constant. |
 | 8 | Project Structure | One line per root file and top-level folder, then the folder tree. | Module summaries, Markdown titles, and folder READMEs. |
 | 9 | How It Works | How the parts fit together: where the program starts and what each module does. | The entry point and the project modules it imports, each non-test module's Purpose, and the standard-library and third-party modules used. |
@@ -21,7 +21,7 @@ The README opens with the project's name as its title. Below it, one line gives 
 | 11 | Known Limitations | What the project does not do or does not handle. | The entry point's Known limitations section, one bullet per statement. |
 | 12 | Version History | The current version, where the changelog is, and its most recent entries. | The version constants and the level-2 headings of CHANGELOG.md, in the root or in docs/. |
 | 13 | Author | The author or maintainer, their affiliation, and where the code is kept. | AUTHOR, AFFILIATION, and REPOSITORY_URL, then pyproject.toml or package.json. |
-| 14 | License | The license file or the terms. | LICENSE, LICENSE.md, LICENSE.txt, or COPYING in the root; when there is none, the README says so. |
+| 14 | License | The license file or the terms. | LICENSE, LICENSE.md, LICENSE.txt, or COPYING in the root, else the Git repository root's; when there is none, the README says so, and a copy outside its repository says the license could not be checked and names REPOSITORY_URL. |
 
 Other headings an existing README may use for a section:
 

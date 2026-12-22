@@ -31,7 +31,10 @@ scan_project(root, gitignore=False) returns ProjectScan, applying .gitignore rul
   are the root files looked for, case-insensitively. When the project folder has no license file and
   sits inside a repository (project/git.py repository_root), the repository root's license is used
   instead: license_file is then a relative path such as ../../LICENSE.md and license_inherited is
-  true. Components group the files by top-level folder (root files as "(root files)"), largest
+  true. repository_path is the project folder relative to that repository root, such as
+  95_Tooling/ReadmeBuilder ("" when the project is the root, None when no repository holds it), so
+  a README can say which folder of the published repository to open even when it was written from
+  a copy. Components group the files by top-level folder (root files as "(root files)"), largest
   first; EXAMPLES_PER_COMPONENT (5) caps the example files listed for each. bcc holds every .bcc
   file read by project/bcc_code.py; bcc_module(path) finds one, as module(path) finds a Python one.
 
@@ -110,6 +113,7 @@ class ProjectScan:
     license_inherited: bool = False     # license_file is the repository root's, written relative to root
     bcc: tuple[BccModule, ...] = ()     # every .bcc file read by project/bcc_code.py
     gitignore: bool = False             # the walk applied .gitignore rules
+    repository_path: str | None = None  # the project folder relative to its Git repository root ("" at the root); None outside one
 
     @property
     def has_window(self) -> bool:
@@ -220,6 +224,14 @@ def _root_license(root: Path) -> str:
     return PurePosixPath(*Path(os.path.relpath(repository / found, root)).parts).as_posix() if found else ""
 
 
+def _repository_path(root: Path) -> str | None:
+    """root relative to the Git repository holding it, with forward slashes ("" for the root itself); None outside a repository."""
+    repository = repository_root(root)
+    if repository is None:
+        return None
+    return PurePosixPath(*Path(os.path.relpath(root, repository)).parts).as_posix() if repository != root else ""
+
+
 def scan_project(root: Path, gitignore: bool = False) -> ProjectScan:
     listing = list_project(root, gitignore)
     python = analyze_python(root, listing.files)
@@ -243,4 +255,5 @@ def scan_project(root: Path, gitignore: bool = False) -> ProjectScan:
         license_inherited=bool(inherited and not own_license),
         bcc=analyze_bcc(root, listing.files),
         gitignore=gitignore,
+        repository_path=_repository_path(root),
     )

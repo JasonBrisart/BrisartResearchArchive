@@ -9,7 +9,8 @@ Verify documents/wording.py, the 0-200 wording slider: position 100 writes the s
   each 40-position band has its own voice for the fixed sentences; the line under the slider
   describes each position; levels outside 0-200 are refused; and no voice states a fact more
   strongly than the scan found it (the offline phrases never say the code cannot reach a network,
-  and every test_count phrase says the tests were counted, not run).
+  and every test_count phrase says the tests were counted, not run); and the word list is folded
+  in a <details> block and leaves out words that appear only in code blocks.
 
 Communication / relationships
 -----------------------------
@@ -130,6 +131,12 @@ class WordingTests(ProjectCase):
             with self.subTest(band=band):
                 self.assertIn("{count}", phrase)
                 self.assertRegex(phrase, r"not run|no run is recorded|does not record a run")
+
+    def test_word_list_is_folded_and_ignores_words_only_in_code(self):
+        block = wording.glossary("Run this:\n\n```bash\npython -m pytest\n```\n\nThe changelog lists versions.", 10)
+        self.assertIn("<details>\n<summary>Show the 2 words this README explains</summary>", block)
+        self.assertNotIn("pytest", block, "a word only inside a code block is not explained")
+        self.assertIn("| changelog |", block)
 
     def test_test_count_sentence_follows_the_voice(self):
         scan = self.sample()

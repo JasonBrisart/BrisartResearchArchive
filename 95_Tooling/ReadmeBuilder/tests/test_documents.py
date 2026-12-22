@@ -10,7 +10,11 @@ Verify the files a run writes (documents/) from the scan (project/scan.py): read
   a fully documented project getting a draft with no To do; collections of several projects
   (written where the folders meet, every project's sections in order one level down, title,
   output folder, repeated folder names, and folders with no shared parent); the folder drafts;
-  the check of existing READMEs; the analysis and manifest; a settings file the code names being
+  the check of existing READMEs; the analysis and manifest; Features listing the program's on/off
+  options rather than its folders; Usage putting examples before options and folding the options
+  for plain readers while the check still reads them; Quick Start naming the project's folder in
+  its repository and a copy outside its repository saying its license could not be checked; the
+  root README described as "This README."; a settings file the code names being
   described under Configuration (and in the manifest) instead of denied; table cells ending on a
   whole clause; repeat runs; failure handling; that
   docs/README_STANDARD.md is exactly what the program prints; and ReadmeBuilder describing
@@ -563,6 +567,63 @@ class SettingsTests(ProjectCase):
                 read_settings(self.root)
         with self.assertRaises(ValueError):
             save_settings(self.root, ReadmeOptions(template=str(outside)))
+
+
+class ReadabilityTests(ProjectCase):
+    TOOL = ('"""\nPurpose\n-------\nSort lab notes into dated folders.\n\nExamples\n--------\n    python run.py notes\n"""\n'
+            "import argparse\np = argparse.ArgumentParser()\np.add_argument('folder', help='Notes folder.')\n"
+            "p.add_argument('--check', action='store_true', help='Report notes without a date.')\n"
+            "p.add_argument('--merge', action='store_true', help='Merge notes from the same day.')\n"
+            "p.add_argument('--archive', action='store_true', help='Move old notes into archive/.')\n"
+            "p.add_argument('--out', help='Where to write.')\nif __name__ == '__main__':\n    p.parse_args()\n")
+
+    def test_features_list_what_the_program_can_do(self):
+        from documents.readme import build_readme
+        self.write({"run.py": self.TOOL, "lib/store.py": '"""Keep the notes on disk in dated folders."""\n'})
+        features = build_readme(scan_project(self.root)).text.split("## Features", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("- `--check`: Report notes without a date\n- `--merge`: Merge notes from the same day\n"
+                      "- `--archive`: Move old notes into archive/", features)
+        self.assertNotIn("**lib/**", features, "folders are described under Project Structure, not as features")
+        self.assertNotIn("--out", features, "an option that takes a value is not a feature by itself")
+
+    def test_usage_shows_examples_first_and_folds_options_for_plain_readers(self):
+        from documents.preferences import ReadmeOptions
+        from documents.readme import build_readme
+        from documents.check import drifted_facts
+        self.write({"run.py": self.TOOL})
+        scan = scan_project(self.root)
+        standard = build_readme(scan).text
+        self.assertLess(standard.index("Examples:"), standard.index("Command-line options:"))
+        plain = build_readme(scan, ReadmeOptions(detail=20, wording=20)).text
+        self.assertIn("<details>\n<summary>All 5 options (click to show)</summary>\n\n| Option | What it does |", plain)
+        self.assertEqual(drifted_facts(scan, plain), (), "the check still reads a folded options table")
+
+    def test_quick_start_and_license_name_the_repository_folder(self):
+        from documents.readme import build_readme
+        repository = self.base / "archive"
+        (repository / ".git").mkdir(parents=True)
+        (repository / "LICENSE.md").write_text("MIT", encoding="utf-8")
+        project = repository / "tools" / "notes"
+        project.mkdir(parents=True)
+        (project / "run.py").write_text(self.TOOL, encoding="utf-8")
+        (project / "version.py").write_text('REPOSITORY_URL = "https://example.org/archive"\n', encoding="utf-8")
+        inside = build_readme(scan_project(project)).text
+        self.assertIn("Get the code from https://example.org/archive and open the `tools/notes` folder.", inside)
+        self.assertIn("See `../../LICENSE.md`", inside)
+        self.write({"run.py": self.TOOL, "version.py": 'REPOSITORY_URL = "https://example.org/archive"\n'})
+        copy = build_readme(scan_project(self.root)).text
+        self.assertIn("| License | not found in this copy |", copy)
+        self.assertIn("No license file was found in this copy, which is not inside its repository; see https://example.org/archive.",
+                      copy)
+        self.assertNotIn("| `README.md` | Sample Project |", copy)
+
+    def test_root_readme_is_described_as_this_readme(self):
+        from documents.folders import file_summary
+        from pathlib import PurePosixPath
+        self.write({"run.py": self.TOOL, "README.md": "# Notes\n\nSort notes.\n", "docs/README.md": "# docs\n"})
+        scan = scan_project(self.root)
+        self.assertEqual(file_summary(scan, PurePosixPath("README.md")), "This README.")
+        self.assertNotEqual(file_summary(scan, PurePosixPath("docs/README.md")), "docs")
 
 
 class ConfigurationTests(ProjectCase):

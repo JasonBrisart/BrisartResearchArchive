@@ -40,15 +40,22 @@ build_readme(scan, options=None) returns DraftReadme: text, todo (the sections l
     point Purpose), an at-a-glance table of version, Python, dependencies, project type,
     interface, network, tests, and license, and, below wording 100, "Words used in this README"
     (placed before the first section when Overview is left out).
-  - Quick Start: numbered steps: Python, getting the code (REPOSITORY_URL or the folder),
+  - Quick Start: numbered steps: Python, getting the code (REPOSITORY_URL and the project's folder
+    inside the repository, ProjectScan.repository_path, so a draft written from a copy still names
+    the published folder; or, without a URL, the folder),
     dependencies, the first command (the window, or the first python command in the entry point's
     Examples), and the test command.
-  - Features: what the scan can see (window, command line, standard library only, no network
-    modules imported, tests) and one line per top-level folder from its README lead or its first
-    module's summary. A To do is added only when fewer than MIN_FEATURES lines were found.
-  - Requirements, Installation, Usage, Project Structure: the Python version check or
-    requires-python, the install file, the entry point, argparse options, the Examples section,
-    and the folder tree.
+  - Features: first what the program can do, one line per on/off option (Option.switch) with the
+    option and its own help text, cut to CAPABILITY_CHARS (110), at most MAX_CAPABILITIES (12);
+    then what the scan can see (window, command line, standard library only, no network modules
+    imported, tests). A project with fewer than MIN_FEATURES on/off options gets one line per
+    top-level folder instead, from folder_role. A To do is added only when fewer than MIN_FEATURES
+    lines were found.
+  - Usage: the run command, the entry point's Examples section, then the options table; below
+    wording 100 the table is folded into a <details> block so the examples stay in the reader's
+    path. The README check reads the folded table like any other.
+  - Requirements, Installation, Project Structure: the Python version check or requires-python,
+    the install file, and the folder tree; the root README.md is described as "This README.".
   - Configuration: environment variables the code reads, configuration files in the root, and
     settings files the code names (project/python_code.py, settings_files), each with the
     constant and module naming it. "No environment variables or configuration files were found"
@@ -63,7 +70,10 @@ build_readme(scan, options=None) returns DraftReadme: text, todo (the sections l
   - Known Limitations: the entry point's Known limitations section, one bullet per statement.
   - Version History: the version, the changelog's path, and its recent entries.
   - Author: author, affiliation, and repository. License: the license file, the repository root's
-    license when the project has none of its own, or a statement that there is none.
+    license when the project has none of its own, or a statement that there is none. When nothing is
+    found, the project names a REPOSITORY_URL, and the copy scanned is not inside a Git repository,
+    the draft says the license could not be checked from this copy instead of saying there is
+    none (_license_unverified).
   command(path) is the run command, quoted when the path has a space; plural(count, word) writes
   "1 test" and "2 tests". brief(text) shortens a summary for a table cell to under BRIEF_CHARS
   (120) characters with project/python_code.py shorten: the longest whole leading clause, and an
@@ -131,6 +141,8 @@ SKIPPED_FOLDERS = {"tests", "test", "docs", "doc"}
 MIN_FEATURES = 3
 MAX_MODULES_LISTED = 40
 BRIEF_CHARS = 120
+CAPABILITY_CHARS = 110
+MAX_CAPABILITIES = 12
 DYNAMIC_HELP = "(help text built when the program runs; see --help)"
 
 
@@ -202,7 +214,7 @@ def _glance(scan: ProjectScan, words: int = 100) -> str:
         ("Interface", _interface(scan)),
         ("Network", say("network_glance", words) if _offline(scan) else ""),
         ("Tests", _test_count(scan) if meta.test_files else "none found"),
-        ("License", scan.license_file or "no license file"),
+        ("License", scan.license_file or ("not found in this copy" if _license_unverified(scan) else "no license file")),
     ) if value]
     return table(("At a glance", ""), rows)
 
@@ -221,9 +233,13 @@ def _quick_start(scan: ProjectScan, words: int = 100) -> list[str]:
     steps = []
     if ".py" in scan.extension_counts:
         steps.append(f"Install Python {_python_line(scan)}.")
-    folder = visible(scan.root.name)
-    steps.append(f"Get the code from {meta.repository_url} and open the {code(folder)} folder."
-                 if meta.repository_url else f"Copy the {code(folder)} folder anywhere and open a terminal in it.")
+    folder = visible(scan.repository_path or scan.root.name)
+    if meta.repository_url and scan.repository_path == "":
+        steps.append(f"Get the code from {meta.repository_url}.")
+    elif meta.repository_url:
+        steps.append(f"Get the code from {meta.repository_url} and open the {code(folder)} folder.")
+    else:
+        steps.append(f"Copy the {code(folder)} folder anywhere and open a terminal in it.")
     install = {"requirements.txt": "pip install -r requirements.txt", "pyproject.toml": "pip install .",
                "package.json": "npm install"}.get(meta.install)
     if install:
@@ -250,8 +266,15 @@ def _top_folders(scan: ProjectScan) -> list[str]:
     return sorted({path.parts[0] for path in scan.listing.files if len(path.parts) > 1}, key=str.lower)
 
 
+def _capabilities(scan: ProjectScan) -> list[str]:
+    """What the program can do, from its on/off options: their own help text, with the option that turns each on."""
+    return [f"{code(option.flags[-1])}: {shorten(option.help.rstrip('.'), CAPABILITY_CHARS).rstrip('.')}"
+            for option in scan.python.options if option.switch and option.help][:MAX_CAPABILITIES]
+
+
 def _features(scan: ProjectScan, words: int = 100) -> list[str]:
-    items = []
+    capabilities = _capabilities(scan)
+    items = list(capabilities) if len(capabilities) >= MIN_FEATURES else []
     if scan.has_window:
         items.append("A desktop window (tkinter)")
     if scan.has_command_line:
@@ -261,7 +284,7 @@ def _features(scan: ProjectScan, words: int = 100) -> list[str]:
         items.append(say("stdlib_feature", words) if not scan.python.external_imports else "Written in Python")
     if _offline(scan):
         items.append(say("offline_feature", words))
-    for folder in _top_folders(scan):
+    for folder in ([] if len(capabilities) >= MIN_FEATURES else _top_folders(scan)):
         if folder.lower() in SKIPPED_FOLDERS:
             continue
         summary = folder_role(scan, folder)
@@ -318,18 +341,23 @@ def _usage(scan: ProjectScan, words: int = 100) -> list[str]:
         out.append(fenced(command(entry.path), "bash"))
         if scan.has_window:
             out.append("Opens the window when run without arguments." if scan.has_command_line else "Opens the window.")
-    options = scan.python.options
-    if options:
-        rows = [(", ".join(code(flag) for flag in option.flags),
-                 option.help or (DYNAMIC_HELP if option.help_dynamic else "")) for option in options]
-        out.append("Command-line options:")
-        out.append(table(("Option", "What it does"), rows))
     for module in [entry] + [module for module in scan.python.modules if module.options and not is_test_path(module.path)]:
         examples = module.sections.get("Examples", "").strip("\n") if module else ""
         if examples:
             out.append("Examples:")
             out.append(section_blocks(examples))
             break
+    options = scan.python.options
+    if options:
+        rows = [(", ".join(code(flag) for flag in option.flags),
+                 option.help or (DYNAMIC_HELP if option.help_dynamic else "")) for option in options]
+        listing = table(("Option", "What it does"), rows)
+        if words < 100:     # plainer drafts keep the full list one click away instead of in the reader's path
+            out.append(f"<details>\n<summary>{say('options_summary', words, count=plural(len(options), 'option'))}</summary>\n\n"
+                       + listing + "\n\n</details>")
+        else:
+            out.append("Command-line options:")
+            out.append(listing)
     if scan.metadata.npm_scripts:
         out.append("npm scripts: " + ", ".join(code(f"npm run {name}") for name in scan.metadata.npm_scripts))
     return out
@@ -441,7 +469,14 @@ def _navigation(scan: ProjectScan) -> str:
     return "### Where to go next\n\n" + table(("Where", "Why"), rows)
 
 
+def _license_unverified(scan: ProjectScan) -> bool:
+    """No license was found, but the project names a repository this copy is not inside, so its license could not be read."""
+    return not scan.license_file and bool(scan.metadata.repository_url) and scan.repository_path is None
+
+
 def _license(scan: ProjectScan, words: int) -> list[str]:
+    if _license_unverified(scan):
+        return [say("license_unverified", words, url=scan.metadata.repository_url)]
     if not scan.license_file:
         return [say("no_license", words)]
     if scan.license_inherited:

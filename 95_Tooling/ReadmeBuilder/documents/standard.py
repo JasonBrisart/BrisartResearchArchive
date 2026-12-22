@@ -77,12 +77,15 @@ PROJECT_SECTIONS: tuple[Section, ...] = (
     Section("Quick Start", ("getting started", "quickstart", "quick-start", "first steps"),
             "Numbered steps from nothing to a running program: Python, getting the code, dependencies, "
             "the first command, and how to check it works.",
-            "The required Python version, REPOSITORY_URL, the install file, the main entry point and its "
+            "The required Python version, REPOSITORY_URL and the project's folder inside that repository, "
+            "the install file, the main entry point and its "
             "Examples section, and the test command."),
     Section("Features", ("highlights", "capabilities", "what's inside"),
             "What the project does for its user.",
-            "What the scan can see (a window, a command line, standard library only, no network modules, "
-            "tests) and one line per top-level part, from its folder README or its modules' Purpose."),
+            "One line per on/off command-line option, from its own help text, then what the scan can see (a "
+            "window, a command line, standard library only, no network modules, tests). A project with fewer "
+            "than three such options gets one line per top-level part instead, from its folder README or its "
+            "modules' Purpose."),
     Section("Requirements", ("prerequisites", "dependencies", "system requirements"),
             "What must be present to run it.",
             "A sys.version_info check or requires-python, plus requirements.txt, pyproject.toml, or the "
@@ -93,8 +96,9 @@ PROJECT_SECTIONS: tuple[Section, ...] = (
             "nothing beyond Python."),
     Section("Usage", ("how to use", "running", "examples", "commands"),
             "How to run it, with its options and examples.",
-            "The main entry point, the options declared with argparse and their help text, the entry "
-            "point's Examples section, and npm scripts."),
+            "The main entry point, the entry point's Examples section, the options declared with argparse "
+            "and their help text (help built from the project's own constants is worked out), and npm "
+            "scripts. Examples come before the options table; below wording 100 the table is folded."),
     Section("Configuration", ("settings", "options", "environment variables", "environment"),
             "Environment variables and settings files.",
             "os.environ and os.getenv lookups with literal names, configuration files in the root, and settings "
@@ -121,8 +125,9 @@ PROJECT_SECTIONS: tuple[Section, ...] = (
             "AUTHOR, AFFILIATION, and REPOSITORY_URL, then pyproject.toml or package.json."),
     Section("License", ("licence", "licensing", "copyright"),
             "The license file or the terms.",
-            "LICENSE, LICENSE.md, LICENSE.txt, or COPYING in the root; when there is none, the README "
-            "says so."),
+            "LICENSE, LICENSE.md, LICENSE.txt, or COPYING in the root, else the Git repository root's; when "
+            "there is none, the README says so, and a copy outside its repository says the license could "
+            "not be checked and names REPOSITORY_URL."),
 )
 
 README_SECTIONS: tuple[tuple[str, tuple[str, ...]], ...] = tuple(

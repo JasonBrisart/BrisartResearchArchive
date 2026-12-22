@@ -1,3 +1,5 @@
+<!-- Draft written by ReadmeBuilder v3.2.0 on 2026-12-22 06:09:00 PM Eastern Standard Time. Fill in every To do, then save it as README.md in this folder. -->
+
 # project/
 
 The scanning half of ReadmeBuilder. These modules read a project and hold the facts every document is written from: which files exist, what each Python module declares, and what the project already says about itself. Nothing here writes a file, so the scan can be reused and tested without producing output, and `documents/` never reads the project directly.
@@ -6,21 +8,19 @@ The scanning half of ReadmeBuilder. These modules read a project and hold the fa
 
 | Path | What it is |
 |---|---|
-| `files.py` | Walks the project once: lists the files to describe and draws the folder tree, skipping excluded folders, secret and generated files, symbolic links, and, when asked, what `.gitignore` ignores. Also lists the folders inside a folder and discovers every project inside a monorepo. |
-| `git.py` | Reads Git's files as text, without running Git: finds the repository root and applies `.gitignore` rules (the repository's, each folder's, and `.git/info/exclude`) as gitignore(5) describes. |
-| `bcc_code.py` | Reads Brisart Custom Code (`.bcc`) files for their `##` header (Purpose and the other sections) and their `job` declarations, so BCC sources get summaries and appear in the code guide. |
-| `kinds.py` | Names what a file is from its name or extension (about 100 entries: build files, configuration, data, scripts, sources in other languages, BCC test files, assets, archives), so files without headers still get a description. |
-| `python_code.py` | Reads each Python module through the `ast` module: its header sections, classes and functions, imports, argparse options with help text worked out without running the code, environment variables, settings files named in `SETTINGS`/`CONFIG` constants, required Python version, identity constants, and test count. `shorten` fits a summary to a length on a whole clause, so tables do not end mid-list. |
-| `metadata.py` | Finds the project's own name, version, author, affiliation, repository, description, Python requirement, install file, test command, changelog and its recent entries, and existing README lead, recording where each came from. A root README whose opening paragraph repeats a folder README's is not used as the overview, and neither is kept text or a paragraph from a later section. |
-| `scan.py` | Runs `files.py`, `python_code.py`, `bcc_code.py`, and `metadata.py` once and holds the result as `ProjectScan`, adding file-type counts, components, the project kind, and the description the README opens with. A project with no license file of its own, inside a Git repository, uses the repository root's license. |
-
-The modules depend on each other in one direction: `scan.py` uses `files.py`, `git.py`, `python_code.py`, `bcc_code.py`, and `metadata.py`; `files.py` uses `git.py`; `metadata.py` and `bcc_code.py` use `python_code.py`; `git.py`, `kinds.py`, and `python_code.py` use no other module in this folder.
+| `bcc_code.py` | Read Brisart Custom Code (.bcc) source files for the two things a README needs and that BCC files are known to contain. |
+| `files.py` | Decide which files of a project ReadmeBuilder looks at, and draw the project's folder tree, in one walk of the folder. |
+| `git.py` | Answer the two questions ReadmeBuilder asks about Git without running Git: which folder at or above a project is the repository root, and which files the project's .gitignore rules leave out. |
+| `kinds.py` | Name what a file is from its name and extension alone, so README tables can describe files that have no docstring or heading (configuration, data, scripts, assets, build files, and BCC sources). |
+| `metadata.py` | Find what a project already says about itself, so the README repeats the project's own facts instead of guessing: its name, version, author, and one-line description. |
+| `python_code.py` | Read a project's Python files the way Python itself does, through the ast module, and report what a README needs from each one. |
+| `scan.py` | Scan a project once and hold everything the documents describe (ProjectScan). |
 
 ## How It Connects
 
-- Uses: `version.py` (the output and settings file names, so ReadmeBuilder's own files are never scanned)
-- Used by: `cli.py`, `documents/build.py`, `documents/readme.py`, `documents/collection.py`, `documents/folders.py`, `documents/check.py`, `documents/analysis.py`, `documents/manifest.py`, `gui/window.py`
+- Uses: `version.py`
+- Used by: `cli.py`, `documents/analysis.py`, `documents/build.py`, `documents/check.py`, `documents/collection.py`, `documents/folders.py`, `documents/guide.py`, `documents/manifest.py`, `documents/purpose.py`, `documents/readme.py`, `documents/wording.py`, `gui/window.py`
 
 ## Tests
 
-Exercised by `tests/test_files.py`, `tests/test_git.py`, `tests/test_kinds.py`, `tests/test_python_code.py`, `tests/test_bcc_code.py`, `tests/test_metadata.py`, and `tests/test_documents.py`.
+Exercised by `tests/test_bcc_code.py`, `tests/test_documents.py`, `tests/test_files.py`, `tests/test_git.py`, `tests/test_guide.py`, `tests/test_kinds.py`, `tests/test_metadata.py`, `tests/test_purpose.py`, `tests/test_python_code.py`, `tests/test_wording.py`.

@@ -29,7 +29,10 @@ say(key, level, **values) returns the PHRASES entry for that key in the level's 
   test_count says the tests were counted, not run). An empty string adds nothing.
 glossary(text, level) returns a "Words used in this README" table, or "" at 100 and above. It
   lists, alphabetically, every TERMS entry whose rank is at or above the level and whose pattern
-  occurs in text, so sliding left explains more words, the most technical ones first. Ranks run
+  occurs in the prose of text (fenced code blocks are left out, since a word that only appears in a
+  command or the folder tree is not one the reader has to understand), so sliding left explains
+  more words, the most technical ones first. The table sits in a collapsed <details> block under
+  its heading, so it does not push Quick Start down the page. Ranks run
   from 10 to 98.
 technical_notes(scan, level) returns a "Technical notes" list, or "" at 100 and below. It holds
   every NOTES entry whose threshold is at or below the level and that has something to say for
@@ -39,8 +42,7 @@ describe_level(level) is the line the window shows under the slider.
 Edge cases
 ----------
 A level outside 0-200 raises ValueError. Terms are matched case-insensitively as whole words in
-  the finished draft, code blocks included, so a word that only appears in the folder tree still
-  counts. A note with nothing to report for a project (no environment variables, no changelog) is
+  the finished draft outside fenced code blocks; inline code and tables count. A note with nothing to report for a project (no environment variables, no changelog) is
   left out, so neighbouring positions can give the same draft. Crossing into a plainer voice can
   shorten the word list by a word or two, because the plainer sentences stop using those words.
 
@@ -71,6 +73,7 @@ from project.scan import ProjectScan
 from version import APP_NAME, APP_VERSION
 
 MAX_LEVEL = 200
+FENCE = re.compile(r"^(`{3,})[^\n]*\n.*?^\1[ \t]*$", re.MULTILINE | re.DOTALL)
 BAND = 40
 DEFAULT = 100
 
@@ -160,6 +163,27 @@ PHRASES = {
         "{count}, counted from the source, not run here.",
         "{count}, counted from test functions in the source; this README does not record a run.",
         "{count} (functions named test* in test files, counted from the syntax tree; no run is recorded).",
+    ),
+    "license_unverified": (
+        "No license file was found in this copy of the project. The license may be in the main repository at {url}.",
+        "No license file was found in this copy; the repository at {url} may hold one.",
+        "No license file was found in this copy, which is not inside its repository; see {url}.",
+        "No license file found, and this copy is not inside a Git repository, so the repository root's license could not be read; see {url}.",
+        "No license file (LICENSE, LICENSE.md, LICENSE.txt, COPYING, COPYING.txt) in the project folder, and no .git above it, so the repository root's license was not checked; see {url}.",
+    ),
+    "options_summary": (
+        "All {count} (click to show)",
+        "All {count}",
+        "All {count}",
+        "All {count}",
+        "All {count}",
+    ),
+    "glossary_summary": (
+        "Show the {count} words this README explains",
+        "Show {count} explained words",
+        "{count} words",
+        "{count} words",
+        "{count} words",
     ),
     "usage_intro": (
         "Open a terminal (the window where you type commands) in the project folder, then type:",
@@ -252,11 +276,13 @@ def glossary(text: str, level: int) -> str:
     _check(level)
     if level >= DEFAULT:
         return ""
+    prose = FENCE.sub("", text)     # words only inside code blocks are commands, not reading the draft asks of anyone
     rows = sorted(((word, meaning) for rank, word, pattern, meaning in TERMS
-                   if rank >= level and re.search(pattern, text, flags=re.IGNORECASE)), key=lambda row: row[0].lower())
+                   if rank >= level and re.search(pattern, prose, flags=re.IGNORECASE)), key=lambda row: row[0].lower())
     if not rows:
         return ""
-    return "### Words used in this README\n\n" + table(("Word", "What it means"), rows)
+    return ("### Words used in this README\n\n<details>\n<summary>" + say("glossary_summary", level, count=len(rows))
+            + "</summary>\n\n" + table(("Word", "What it means"), rows) + "\n\n</details>")
 
 
 def _list(names) -> str:

@@ -84,7 +84,7 @@ import argparse
 import json
 import sys
 
-from documents.build import create_drafts, plan_drafts, save_settings, target_folder
+from documents.build import create_drafts, plan_drafts, save_settings, target_folder, publication_plan, publish_readmes
 from documents.check import check_readmes, draft_diff
 from documents.preferences import (AUDIENCES, MAX_LEVEL, ReadmeOptions, TITLES, arrange, audience_levels, read_settings,
                                    with_levels)
@@ -120,6 +120,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--output-dir", metavar="DIR", help="Write the files here instead of into the project folder.")
     parser.add_argument("--folders", dest="folder_drafts", action="store_true", default=None,
                         help="Also write a README_DRAFT.md for every folder, describing only that folder.")
+    parser.add_argument("--publish", action="store_true", help="Publish a single README.md instead of three draft artifacts.")
+    parser.add_argument("--overwrite-readme", action="store_true", help="Allow replacing existing README.md files when publishing.")
+    parser.add_argument("--folder-artifacts", action="store_true", help="With --publish --folders, include draft artifacts too.")
     parser.add_argument("--title", metavar="TEXT", help="Heading of a collection README. Default: the shared folder's name.")
     parser.add_argument("--audience", choices=[name.lower() for name, *_rest in AUDIENCES], type=str.lower,
                         help=AUDIENCE_HELP)
@@ -283,11 +286,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.diff:
             return run_diff(folders, output, folder_drafts, args.title, options)
         if args.preview:
-            plan = plan_drafts(folders, output, folder_drafts, args.title, options)
+            plan = (publication_plan(folders, output, folder_drafts, args.title, options, args.folder_artifacts) if args.publish else plan_drafts(folders, output, folder_drafts, args.title, options))
             sys.stdout.write(plan[0][1] + "\n")
             print("Would write (nothing was written):", *(path for path, _text in plan), sep="\n", file=sys.stderr)
             return 0
-        paths = create_drafts(folders, output, folder_drafts, args.title, options)
+        paths = (publish_readmes(folders, output, folder_drafts, args.title, options, args.overwrite_readme, args.folder_artifacts) if args.publish else create_drafts(folders, output, folder_drafts, args.title, options))
     except (OSError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1

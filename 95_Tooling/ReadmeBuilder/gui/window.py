@@ -91,7 +91,7 @@ import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from documents.build import create_drafts, plan_drafts, save_settings, target_folder
+from documents.build import create_drafts, plan_drafts, save_settings, target_folder, publication_plan, publish_readmes
 from documents.check import draft_diff
 from documents.guide import describe_level as detail_line
 from documents.preferences import AUDIENCES, CUSTOM, DEFAULT_LEVEL, MAX_LEVEL, ReadmeOptions, TITLES, audience_levels, \
@@ -210,6 +210,9 @@ def run_gui() -> None:
     output_var = tk.StringVar(value="")
     title_var = tk.StringVar(value="")
     folders_var = tk.BooleanVar(value=False)
+    publish_var = tk.BooleanVar(value=True)
+    overwrite_var = tk.BooleanVar(value=False)
+    artifacts_var = tk.BooleanVar(value=False)
     ask_var = tk.BooleanVar(value=True)
     tell_var = tk.BooleanVar(value=True)
     detail_var = tk.IntVar(value=DEFAULT_LEVEL)
@@ -303,6 +306,9 @@ def run_gui() -> None:
     fields.columnconfigure(1, weight=1)
     tk.Checkbutton(projects_tab, text="Also write a README draft for every folder", variable=folders_var).pack(anchor="w", padx=20)
 
+    tk.Checkbutton(projects_tab, text="Publish README.md (one file by default)", variable=publish_var).pack(anchor="w", padx=20)
+    tk.Checkbutton(projects_tab, text="Overwrite your previous README? Yes / No (default No)", variable=overwrite_var).pack(anchor="w", padx=20)
+    tk.Checkbutton(projects_tab, text="Also save draft, analysis and manifest files", variable=artifacts_var).pack(anchor="w", padx=20)
     actions = tk.Frame(projects_tab)
     actions.pack(pady=8)
     preview_button = tk.Button(actions, text="Preview", width=16, height=2)
@@ -496,7 +502,7 @@ def run_gui() -> None:
             roots, output, title, folders, options = chosen
             status_var.set(f"Preparing a preview of {len(roots)} project{'s' if len(roots) != 1 else ''}; nothing is written...")
             preview_roots[:] = roots
-            start("preview", lambda: plan_drafts(roots, output, folders, title, options))
+            start("preview", lambda: publication_plan(roots, output, folders, title, options, artifacts_var.get()) if publish_var.get() else plan_drafts(roots, output, folders, title, options))
 
     def build() -> None:
         if busy[0]:
@@ -516,11 +522,11 @@ def run_gui() -> None:
                 status_var.set("Cancelled; nothing was written.")
                 return
         status_var.set(f"Scanning {len(roots)} project{'s' if len(roots) != 1 else ''}...")
-        start("done", lambda: create_drafts(roots, output, folders, title, options))
+        start("done", lambda: publish_readmes(roots, output, folders, title, options, overwrite_var.get(), artifacts_var.get()) if publish_var.get() else create_drafts(roots, output, folders, title, options))
 
     def show_preview(plan, roots) -> None:
         main, folder_pages = plan[:3], plan[3:]
-        pages = [(path.name, text) for path, text in main]
+        pages = [(path.name, text) for path, text in plan]
         try:
             readme = target_folder(roots) / "README.md"
             exists = readme.is_file()

@@ -208,6 +208,42 @@ def create_drafts(roots, output_dir: Path | None = None, folders: bool = False, 
     return _write_all(plan_drafts(roots, output_dir, folders, title, options))
 
 
+def publication_plan(roots, output_dir=None, folders=False, title=None, options=None,
+                     folder_artifacts=False):
+    """Plan publication as README.md, optionally for every subfolder.
+
+    The default publication contains only README.md. Supporting artifacts are
+    opt-in and never replace the published README.
+    """
+    plan = plan_drafts(roots, output_dir, folders, title, options)
+    root = plan[0][0].parent
+    result = [(root / "README.md", plan[0][1])]
+    if folders:
+        for path, text in plan[3:]:
+            result.append((path.with_name("README.md"), text))
+            if folder_artifacts:
+                result.append((path, text))
+                result.append((path.with_name(ANALYSIS_FILENAME),
+                               "# Folder README analysis\n\nGenerated from the folder's scanned project files.\n"))
+                result.append((path.with_name(MANIFEST_FILENAME), _json({
+                    "readme": str(path.with_name("README.md")),
+                    "source": "folder scan", "draft": str(path)})))
+    if folder_artifacts:
+        result.extend(plan[1:3])
+    return result
+
+
+def publish_readmes(roots, output_dir=None, folders=False, title=None, options=None,
+                    overwrite=False, folder_artifacts=False):
+    """Publish atomically per file; refuse to touch existing README.md by default."""
+    plan = publication_plan(roots, output_dir, folders, title, options, folder_artifacts)
+    existing = [path for path, _ in plan if path.exists()]
+    if existing and not overwrite:
+        raise FileExistsError("Existing files would be replaced; enable overwrite: " +
+                              ", ".join(str(path) for path in existing))
+    return _write_all(plan)
+
+
 def target_folder(roots, output_dir: Path | None = None) -> Path:
     """Where the three main files will go, without scanning; raises as a build would."""
     roots = _unique_roots(roots)

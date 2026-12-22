@@ -5,8 +5,11 @@ Purpose
 -------
 Verify the Python analysis (project/python_code.py). shorten keeps the longest whole leading
   clause that fits, never one that leaves a bracket open, and cuts at a word only when no clause
-  fits; settings files are read from SETTINGS or CONFIG constants naming a bare file, and not from
-  paths, other names, or test modules. Signals come from the syntax tree: the words
+  fits, using a phrase-ending comma before an ellipsis but never a comma inside a list; settings
+  files are read from SETTINGS or CONFIG constants naming a bare file, and not from paths, other
+  names, or test modules; help built from a constant imported from another project module is
+  worked out, a name no module defines stays dynamic, and only store_true/store_false options are
+  switches. Signals come from the syntax tree: the words
   "sys.argv", "tkinter", and "__main__" in strings do not count, so a module that only mentions them
   is never reported as the entry point, and a main block is found with either operand order. Only
   top-level classes and functions, async included, are listed. Imports are sorted into standard
@@ -181,6 +184,21 @@ class SummaryTests(ProjectCase):
         self.assertEqual((len(summary.modules), summary.not_analyzed), (3, 2))
 
 
+class ImportedHelpTests(ProjectCase):
+    def test_help_built_from_an_imported_project_constant_is_worked_out(self):
+        self.write({"version.py": 'SETTINGS_FILENAME = ".tool.json"\n',
+                    "cli.py": "import argparse\nfrom version import SETTINGS_FILENAME as NAME\np = argparse.ArgumentParser()\n"
+                              "p.add_argument('--no-settings', action='store_true', help=f'Ignore a saved {NAME}.')\n"
+                              "p.add_argument('--when', help=f'At {RUNTIME}.')\n"
+                              "p.add_argument('--version', action='version', version='1', help='Print the version.')\n"})
+        summary = analyze_python(self.root, [PurePosixPath("version.py"), PurePosixPath("cli.py")])
+        options = {option.flags[0]: option for option in summary.options}
+        self.assertEqual((options["--no-settings"].help, options["--no-settings"].help_dynamic), ("Ignore a saved .tool.json.", False))
+        self.assertTrue(options["--when"].help_dynamic, "a name no module defines stays dynamic")
+        self.assertEqual([flag for flag, option in options.items() if option.switch], ["--no-settings"],
+                         "store_true is a switch; version and value options are not")
+
+
 class ShortenAndSettingsTests(ProjectCase):
     def test_shorten_keeps_whole_clauses(self):
         self.assertEqual(shorten("Short enough.", 40), "Short enough.")
@@ -191,6 +209,12 @@ class ShortenAndSettingsTests(ProjectCase):
         self.assertEqual(shorten(check, 120), "Check every README.md against the project as it is now, so stale "
                                               "documentation is found before it misleads anyone.", "the longest clause that fits")
         self.assertEqual(shorten(check, 80), "Check every README.md against the project as it is now.")
+        self.assertEqual(shorten("ReadmeBuilder writes a finished README for a Python project from its own files, offline and "
+                                 "with the standard library only.", 100),
+                         "ReadmeBuilder writes a finished README for a Python project from its own files.", "a phrase-ending comma")
+        self.assertTrue(shorten("Define the standard, the one layout the tool writes, checks, documents, prints, and stores for every "
+                                "project in the archive", 80)
+                        .endswith("…"), "a comma inside a list is never an ending")
         words = "word " * 60
         self.assertTrue(shorten(words, 50).endswith("word…") and len(shorten(words, 50)) <= 50, "no clause: cut at a word")
 

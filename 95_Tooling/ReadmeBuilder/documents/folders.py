@@ -35,7 +35,8 @@ folder_readmes(scan) returns {folder: text} for every folder that holds at least
   - Kept text: every keep block in the folder's own README.md (documents/keep.py), unchanged, at
     the end of the draft.
 file_summary(scan, path) is a Python module's or a BCC file's summary, a Markdown file's title, or
-  the role project/kinds.py gives its name. folder_summary(scan, folder, counts=True) is the first
+  the role project/kinds.py gives its name; a README.md is "This README." at the root and its
+  kinds.py role in a folder, since its title only repeats a name. folder_summary(scan, folder, counts=True) is the first
   sentence of the folder's README.md lead, else the number of files and up to MAX_NAMED (4) of their
   names; with counts=False it is empty when there is no lead. folder_role(scan, folder) is what a
   top-level folder is for: its folder_summary without counts, else the summary of the first
@@ -92,6 +93,8 @@ def file_summary(scan: ProjectScan, path: PurePosixPath) -> str:
     module = scan.module(path.as_posix()) or scan.bcc_module(path.as_posix())
     if module and module.summary:
         return module.summary
+    if path.name.lower() == "readme.md":     # its title is the project's or folder's name, which says nothing
+        return "This README." if len(path.parts) == 1 else file_role(path)
     if path.suffix.lower() == ".md":
         text = read_text(scan.root.joinpath(*path.parts))
         return next((line[2:].strip() for line in text.splitlines() if line.startswith("# ")), "")

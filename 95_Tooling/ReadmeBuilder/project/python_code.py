@@ -30,8 +30,11 @@ analyze_python(root, files) returns PythonSummary for the .py files among files;
   shorten(text, limit) fits a summary into limit characters: the longest leading clause (ended by
   one of CLAUSE_BREAKS, at least three words, brackets closed) that fits, ending in a full stop;
   an opening bracket ends a clause only when its aside runs past limit, so "Code (.bcc) files"
-  is never cut to "Code.". Commas between list items are not clause breaks. Only when no clause
-  fits is the text cut at a word and marked with an ellipsis.
+  is never cut to "Code.". When no clause fits, a comma may end the text if the part before it is
+  at least half the limit, the phrase before the comma and the one after it are each at least
+  three words long, and the one after does not start with "and" or "or" (so a list such as
+  "writes, checks, and documents" is never split). Only when nothing fits is the text cut at a
+  word and marked with an ellipsis.
   STDLIB_MODULES is sys.stdlib_module_names plus __future__. ENTRY_FILENAMES ranks conventional
   entry-point names (run.py, main.py, app.py, cli.py, __main__.py, launcher.py). IDENTITY_NAMES are
   the top-level string constants kept as identity: __version__, VERSION, APP_VERSION, __author__,
@@ -53,8 +56,13 @@ Command-line options are the arguments of every <parser>.add_argument(...) call 
   expression always produces without running it: a string literal, + between texts, an f-string
   whose parts are all texts, "sep".join of a literal list or tuple of texts, or a name bound at
   module level to such a text (the last binding wins; a binding to anything else forgets the name).
-  Help that cannot be worked out leaves Option.help empty and sets Option.help_dynamic, so a README
-  can say it is built at run time instead of showing nothing. Environment variables are the literal
+  A module whose help uses a text imported from another project module (from version import
+  SETTINGS_FILENAME) is read a second time with those texts known (_resolve_imported_help), so
+  f"Ignore a saved {SETTINGS_FILENAME}." is worked out too. Help that still cannot be worked out
+  leaves Option.help empty and sets Option.help_dynamic, so a README can say it is built at run
+  time instead of showing nothing. Option.action keeps a literal action=, and Option.switch is
+  true for store_true and store_false options: things the program can do, which README Features
+  lists. Environment variables are the literal
   names in os.environ[...], os.environ.get(...), and os.getenv(...). A settings file is a
   module-level NAME = "file" whose NAME contains SETTINGS or CONFIG and whose text is a bare file
   name ending in one of SETTINGS_SUFFIXES (SETTINGS_FILENAME = ".readmebuilder.json");
@@ -124,6 +132,12 @@ class Option:
     flags: tuple[str, ...]      # ("root",) for a positional, ("-o", "--output-dir") for an option
     help: str = ""
     help_dynamic: bool = False  # help= was given but is built when the program runs
+    action: str = ""            # the literal action= given ("store_true", "version", ...), "" when none
+
+    @property
+    def switch(self) -> bool:
+        """An on/off option (store_true or store_false): something the program can do, not a value it takes."""
+        return self.action in ("store_true", "store_false")
 
     @property
     def positional(self) -> bool:
@@ -145,6 +159,8 @@ class ModuleInfo:
     python_requires: tuple[int, ...] = ()
     identity: dict[str, str] = field(default_factory=dict)
     settings_files: tuple[tuple[str, str], ...] = ()   # (constant, file name) for a settings file named in code
+    constants: dict[str, str] = field(default_factory=dict)   # module-level names bound to a static text
+    imported_names: tuple[tuple[str, str, str], ...] = ()     # (local name, module, name) from top-level from-imports
     test_count: int = 0
     has_main_block: bool = False
     uses_argparse: bool = False
@@ -311,6 +327,13 @@ def shorten(text: str, limit: int) -> str:
                 heads.append(head)
     if heads:
         return max(heads, key=len) + "."
+    pieces = text.split(", ")
+    for count in range(len(pieces) - 1, 0, -1):     # last resort before an ellipsis: a comma that ends a phrase
+        head, following = ", ".join(pieces[:count]), pieces[count]
+        if (len(head) < limit and len(head) >= limit // 2 and len(following.split()) >= 3
+                and not following.startswith(("and ", "or ")) and len(pieces[count - 1].split()) >= 3
+                and head.count("(") == head.count(")")):
+            return head.rstrip(" .,;:") + "."
     return text[: limit - 1].rsplit(" ", 1)[0].rstrip(" .,;:(") + "…"
 
 
@@ -422,10 +445,18 @@ def _option(node: ast.Call, names: dict[str, str]) -> Option | None:
         return None
     help_node = next((keyword.value for keyword in node.keywords if keyword.arg == "help"), None)
     help_text = static_text(help_node, names) if help_node is not None else ""
-    return Option(flags, " ".join((help_text or "").split()), help_node is not None and help_text is None)
+    action = next((_string(keyword.value) or "" for keyword in node.keywords if keyword.arg == "action"), "")
+    return Option(flags, " ".join((help_text or "").split()), help_node is not None and help_text is None, action)
 
 
-def analyze_module(root: Path, relative: PurePosixPath) -> ModuleInfo:
+def _imported_names(tree: ast.Module) -> tuple[tuple[str, str, str], ...]:
+    """(local name, module, name) for every top-level 'from module import name [as local]'."""
+    return tuple((alias.asname or alias.name, node.module, alias.name) for node in tree.body
+                 if isinstance(node, ast.ImportFrom) and node.level == 0 and node.module
+                 for alias in node.names if alias.name != "*")
+
+
+def analyze_module(root: Path, relative: PurePosixPath, imported: dict[str, str] | None = None) -> ModuleInfo:
     path = root.joinpath(*relative.parts)
     name = relative.as_posix()
     try:
@@ -444,6 +475,7 @@ def analyze_module(root: Path, relative: PurePosixPath) -> ModuleInfo:
         return ModuleInfo(name, error="nested too deeply to analyze")
     summary, purpose, sections = describe_docstring(ast.get_docstring(tree) or "")
     texts = _module_texts(tree)
+    names = {**(imported or {}), **texts}     # a module's own binding wins over an imported one
     imports: set[str] = set()
     dotted: set[str] = set()
     options: list[Option] = []
@@ -464,7 +496,7 @@ def analyze_module(root: Path, relative: PurePosixPath) -> ModuleInfo:
             uses_sys_argv = True
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
             if node.func.attr == "add_argument":
-                option = _option(node, texts)
+                option = _option(node, names)
                 if option:
                     options.append(option)
             elif node.args and (_is_dotted(node.func, "os", "getenv")
@@ -493,6 +525,7 @@ def analyze_module(root: Path, relative: PurePosixPath) -> ModuleInfo:
     return ModuleInfo(
         name, summary, purpose, tuple(classes[:MAX_LISTED]), tuple(functions[:MAX_LISTED]), frozenset(imports),
         frozenset(dotted), sections, tuple(options), frozenset(env_vars), requires, identity, tuple(settings),
+        texts, _imported_names(tree),
         test_count=tests if is_test_path(name) else 0,
         has_main_block=any(_is_main_block(node) for node in tree.body),
         uses_argparse="argparse" in imports, uses_sys_argv=uses_sys_argv, uses_tkinter="tkinter" in imports,
@@ -507,9 +540,23 @@ def _entry_rank(module: ModuleInfo) -> tuple:
     return (not module.has_main_block, named, len(path.parts), module.path.lower())
 
 
+def _resolve_imported_help(root: Path, modules: tuple[ModuleInfo, ...]) -> tuple[ModuleInfo, ...]:
+    """Read again, once, each module whose option help was left dynamic, with the texts it imports from the project."""
+    by_name = {".".join(PurePosixPath(module.path).with_suffix("").parts): module for module in modules if not module.error}
+    out = []
+    for module in modules:
+        imported = {local: by_name[source].constants[name] for local, source, name in module.imported_names
+                    if source in by_name and name in by_name[source].constants}
+        if imported and any(option.help_dynamic for option in module.options):
+            module = analyze_module(root, PurePosixPath(module.path), imported)
+        out.append(module)
+    return tuple(out)
+
+
 def analyze_python(root: Path, files: list[PurePosixPath] | tuple[PurePosixPath, ...]) -> PythonSummary:
     python_files = [path for path in files if path.suffix.lower() == ".py"]
     modules = tuple(analyze_module(root, path) for path in python_files[:MAX_MODULES])
+    modules = _resolve_imported_help(root, modules)
     # A project's own names: every module and every top-level folder that holds Python.
     internal_names = {path.stem for path in python_files} | {path.parts[0] for path in python_files if len(path.parts) > 1}
     imports = set().union(*(module.imports for module in modules)) if modules else set()

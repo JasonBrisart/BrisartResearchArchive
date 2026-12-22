@@ -8,7 +8,9 @@ Verify documents/guide.py, the 200-level reading guide: level 0 is empty, every 
   the within-band knobs (file roles, line numbers, docstrings) switch on at their steps, findings
   grow with the level, private names are hidden, out-of-range levels are refused, and the Tour opens
   with a "How it fits together" paragraph (start file, how it is used, each folder's role, where the
-  tests are) followed by one short bullet per finding, each ending on a whole clause.
+  tests are) followed by one short bullet per file, each ending on a whole clause, and the Tour,
+  Orientation, and Task map give one row or bullet per file with its classes and functions named
+  inside it.
 
 Communication / relationships
 -----------------------------
@@ -106,6 +108,16 @@ class GuideTests(ProjectCase):
         self.assertIn("- `lib/store.py`: Keep the notes on disk.", tour)
         bullets = [line for line in tour.splitlines() if line.startswith("- ")]
         self.assertTrue(bullets and all(len(line) < 140 for line in bullets), "one short line per finding")
+
+    def test_first_three_voices_give_one_row_per_file(self):
+        scan = self.big_project()
+        task_map = reading_guide(scan, 2 * BAND + 15)
+        rows = [line for line in task_map.splitlines() if line.startswith("| ") and "`mod" in line]
+        self.assertEqual(len(rows), 6, "one row per module, its functions named inside it")
+        self.assertIn("`f0_0`, `f0_1`", task_map)
+        orientation = reading_guide(scan, BAND + 25)
+        self.assertIn("| Open | What it is | Inside |", orientation)
+        self.assertIn("`f0_0` (2)", orientation, "line numbers appear in the Inside cell once that knob is on")
 
     def test_out_of_range(self):
         scan = self.big_project()

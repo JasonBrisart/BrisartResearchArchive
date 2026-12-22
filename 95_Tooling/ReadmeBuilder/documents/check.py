@@ -55,7 +55,9 @@ Text inside fenced code blocks is not checked for references or drifted facts (e
   signature written Path \\| None), and paths that would leave the project are ignored. So are
   bare file types (.bcc), paths inside a machine-local folder from project/files.py EXCLUDED_DIRS
   (.git/info/exclude), and ReadmeBuilder's own files (NOT_PROJECT_FILES: the three outputs and
-  .readmebuilder.json from version.py), which a project need not contain. A README
+  .readmebuilder.json from version.py), which a project need not contain, and the project's own
+  folder inside its repository (ProjectScan.repository_path, or any path ending in the project
+  folder's name when the copy checked is outside its repository), which Quick Start names. A README
   written by ReadmeBuilder and published unedited is recognised by its first-line comment. A
   project with no tests or no argparse options has nothing for those facts to drift from, so
   they are not compared.
@@ -249,6 +251,9 @@ def check_readmes(scan: ProjectScan) -> tuple[ReadmeCheck, ...]:
                                      if title.lower() not in headings and not headings & set(others))
         missing = []
         for reference in _candidates(_outside_fences(text)):
+            named = reference.rstrip("/")
+            if named == scan.repository_path or ("/" in named and PurePosixPath(named).name == root.name):
+                continue      # the project's own folder in its repository, as Quick Start names it, even from a copy
             if reference not in missing and not _exists(root, path.parent, reference):
                 missing.append(reference)
         current = scan.metadata.version

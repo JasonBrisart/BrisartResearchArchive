@@ -22,11 +22,15 @@ Settings / parameters
 reading_guide(scan, level): level 0 returns "" (broadest README, no guide); 1-200 return the guide.
   band = (level - 1) // 40 picks the voice in VOICES: 0 Tour (a "How it fits together" paragraph
   naming the start file, how it is used, and each top-level folder's role from folder_role in
-  documents/folders.py, then one short bullet per finding, each cut to a whole clause under
-  TOUR_CHARS (90) characters with shorten), 1 Orientation (what each file
-  is), 2 Task map (responsibility -> file), 3 Walkthrough (per-file public API), 4 Reference (symbol
-  index). step = (level - 1) % 40 adds, cumulatively: roles for non-Python files (step >= 10), line
-  numbers (>= 20), and first docstring sentences (>= 30). The guide shows the first `level` findings
+  documents/folders.py, then one bullet per file, its description cut to a whole clause under
+  TOUR_CHARS (90) characters with shorten), 1 Orientation (one table row per file: what it is and
+  what is inside), 2 Task map (one row per file: the responsibility, the file, and its main
+  parts), 3 Walkthrough (per-file public API), 4 Reference (symbol index). In the first three
+  voices the classes, functions, methods, and jobs found are named inside their file's bullet or
+  row (_by_file, _parts) rather than given rows of their own, so a README at the default level
+  has one row per file, and each step still adds one name. Row descriptions are cut to ROW_CHARS
+  (120). step = (level - 1) % 40 adds, cumulatively: roles for non-Python files (step >= 10), line
+  numbers (>= 20), and, in Walkthrough and Reference, first docstring sentences (>= 30). The guide shows the first `level` findings
   in a fixed order: entry point, other modules, their public classes, functions, and methods, then
   each BCC file with its jobs (project/bcc_code.py, kind "Job"), then other files. Parsing stops at
   MAX_PARSE_BYTES per file. describe_level(level) is the line the window shows under the detail
@@ -36,8 +40,8 @@ Edge cases
 ----------
 Files that fail to parse still appear as modules without symbols. The Tour's opening paragraph
   is the same at every Tour level and leaves out test folders' roles and folders with no README
-  lead or documented module; a project with no entry point and no folders gets no paragraph. Private names (leading underscore)
-  are skipped. With fewer findings than the level, extra steps change nothing until the next knob or
+  lead or documented module; a project with no entry point and no folders gets no paragraph.
+  Private names (leading underscore) are skipped. With fewer findings than the level, extra steps change nothing until the next knob or
   voice; small projects therefore have fewer distinct guides than large ones.
 
 Known limitations
@@ -72,6 +76,7 @@ MAX_LEVEL = 200
 BAND = 40
 MAX_PARSE_BYTES = 400_000
 TOUR_CHARS = 90
+ROW_CHARS = 120
 TEST_FOLDERS = ("tests", "test")
 VOICES = (
     ("Tour", "A short walk through the project in plain sentences, for someone deciding whether it is what they need."),
@@ -147,6 +152,22 @@ def _task(item: Finding) -> str:
     return item.doc.rstrip(".") if item.doc else f"Everything in {code(visible(item.path))}"
 
 
+def _by_file(items: list[Finding]) -> list[tuple[Finding, list[Finding]]]:
+    """Findings grouped under the module or file they belong to, in order; a symbol always follows its module."""
+    groups: dict[str, tuple[Finding, list[Finding]]] = {}
+    for item in items:
+        if item.kind in ("Module", "File"):
+            groups.setdefault(item.path, (item, []))
+        elif item.path in groups:
+            groups[item.path][1].append(item)
+    return list(groups.values())
+
+
+def _parts(parts: list[Finding], lines: bool) -> str:
+    """The classes, functions, methods, and jobs a grouped row names, with line numbers once that knob is on."""
+    return ", ".join(code(part.name) + (f" ({part.line})" if lines and part.line else "") for part in parts)
+
+
 def _fits_together(scan: ProjectScan) -> str:
     """The Tour's opening paragraph: where the program starts, how it is used, what each top-level folder does."""
     sentences = []
@@ -185,27 +206,22 @@ def reading_guide(scan: ProjectScan, level: int) -> str:
         return ""
     name, intent = VOICES[band]
     head = f"### Where to look in the code\n\n**{name}:** {intent}\n\n"
-    if band == 0:
-        bullets = []
-        for item in items:
-            what = item.doc if (item.doc and (docs or item.kind in ("Module", "File"))) else item.kind.lower()
-            what = shorten(what, TOUR_CHARS)
-            what += "" if what.endswith((".", "…", "!", "?")) else "."
-            subject = code(visible(item.path)) if item.kind in ("Module", "File") else f"{code(item.name)} in {_where(item, lines)}"
-            bullets.append(f"- {subject}: {what}")
-        overview = _fits_together(scan)
-        return head + (overview + "\n\n" if overview else "") + "\n".join(bullets)
-    if band == 1:
-        rows = [(_where(i, lines), i.kind, i.doc or "-") for i in items]
-        return head + table(("Open", "Kind", "What it is"), rows)
-    if band == 2:
-        rows = []
-        for i in items:
-            if i.kind in ("Module", "File"):
-                rows.append((_task(i), _where(i, lines)))
-            else:
-                rows.append((f"{i.kind} {code(i.name)}" + (f": {i.doc}" if docs and i.doc else ""), _where(i, lines)))
-        return head + table(("To work on", "Open"), rows)
+    if band <= 2:
+        groups = _by_file(items)
+        if band == 0:
+            bullets = []
+            for item, parts in groups:
+                what = shorten(item.doc or item.kind.lower(), TOUR_CHARS)
+                what += "" if what.endswith((".", "…", "!", "?")) else "."
+                bullets.append(f"- {code(visible(item.path))}: {what}" + (f" Includes {_parts(parts, lines)}." if parts else ""))
+            overview = _fits_together(scan)
+            return head + (overview + "\n\n" if overview else "") + "\n".join(bullets)
+        if band == 1:
+            rows = [(code(visible(item.path)), shorten(item.doc, ROW_CHARS) if item.doc else "-", _parts(parts, lines))
+                    for item, parts in groups]
+            return head + table(("Open", "What it is", "Inside"), rows)
+        rows = [(shorten(_task(item), ROW_CHARS).rstrip("."), code(visible(item.path)), _parts(parts, lines)) for item, parts in groups]
+        return head + table(("To work on", "Open", "Main parts"), rows)
     if band == 3:
         parts, current = [], None
         for i in items:
@@ -231,6 +247,7 @@ def describe_level(level: int) -> str:
         return "0: broadest README; no code guide."
     band, step = min((level - 1) // BAND, len(VOICES) - 1), (level - 1) % BAND
     name, intent = VOICES[band]
-    extras = [label for threshold, label in ((10, "file roles"), (20, "line numbers"), (30, "docstrings")) if step >= threshold]
+    extras = [label for threshold, label in ((10, "file roles"), (20, "line numbers"), (30, "docstrings")) if step >= threshold
+              and (label != "docstrings" or band >= 3)]
     return (f"{level}: {name}. {intent} Up to {level} finding" + ("s" if level != 1 else "")
             + (f", with {', '.join(extras)}." if extras else "."))
