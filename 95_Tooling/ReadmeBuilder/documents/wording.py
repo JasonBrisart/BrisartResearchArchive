@@ -15,7 +15,8 @@ Communication / relationships
 Imports version.py (APP_NAME, APP_VERSION), project/scan.py (ProjectScan), project/files.py
   (EXCLUDED_DIRS), project/python_code.py (limits and is_test_path), documents/purpose.py
   (detect_purposes), and documents/markdown.py (code, table). Imported by documents/readme.py
-  (say, glossary, technical_notes), gui/window.py (describe_level), and
+  (say, glossary, technical_notes, described), documents/folders.py and documents/guide.py
+  (described), gui/window.py (describe_level), and
   tests/test_wording.py.
 
 Settings / parameters
@@ -38,6 +39,10 @@ technical_notes(scan, level) returns a "Technical notes" list, or "" at 100 and 
   every NOTES entry whose threshold is at or below the level and that has something to say for
   this project; thresholds are 101, 105, 110, ... 200.
 describe_level(level) is the line the window shows under the slider.
+described(text) turns a summary written as an instruction, as module docstrings often are ("Run
+  ReadmeBuilder from the command line."), into a description ("Runs ReadmeBuilder from the command
+  line."), for tables that say what a file is. Only a first word in IMPERATIVES or IRREGULAR (be,
+  have, do, go) is changed, and not when "of" or "and" follows it ("Set of helpers").
 
 Edge cases
 ----------
@@ -368,3 +373,37 @@ def describe_level(level: int) -> str:
     else:
         extra = "Standard wording; no word list and no technical notes."
     return f"{level}: {name}. {intent} {extra}"
+
+
+IMPERATIVES = frozenset("""add answer apply build call carry check choose collect compare compute convert create decide define
+    describe draw emit fetch find generate give handle hold infer keep lay load make manage merge name open
+    parse print produce provide put read register remove render resolve return run save scan select send
+    serve set show split store track turn update validate verify watch wrap write""".split())
+IRREGULAR = {"be": "is", "have": "has", "do": "does", "go": "goes"}
+
+
+def _third_person(verb: str) -> str:
+    lowered = verb.lower()
+    if lowered in IRREGULAR:
+        word = IRREGULAR[lowered]
+    elif lowered.endswith(("s", "sh", "ch", "x", "z", "o")):
+        word = lowered + "es"
+    elif lowered.endswith("y") and lowered[-2:-1] not in "aeiou":
+        word = lowered[:-1] + "ies"
+    else:
+        word = lowered + "s"
+    return word[:1].upper() + word[1:] if verb[:1].isupper() else word
+
+
+def described(text: str) -> str:
+    """A summary written as an instruction ("Run the tool.") turned into a description ("Runs the tool.").
+
+    Only a first word in IMPERATIVES (or be, have, do, go) followed by something other than "of" or
+    "and" is changed, so a noun phrase such as "Set of helpers" or "Python source" is left alone.
+    """
+    words = text.split(" ", 2)
+    first = words[0]
+    if (len(words) < 2 or not first[:1].isupper() or first.lower() not in IMPERATIVES | set(IRREGULAR)
+            or words[1].lower().strip(",.;:") in ("of", "and")):
+        return text
+    return " ".join([_third_person(first)] + words[1:])

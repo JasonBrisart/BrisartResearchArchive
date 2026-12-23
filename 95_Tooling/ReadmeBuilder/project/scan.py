@@ -37,6 +37,9 @@ scan_project(root, gitignore=False) returns ProjectScan, applying .gitignore rul
   a copy. Components group the files by top-level folder (root files as "(root files)"), largest
   first; EXAMPLES_PER_COMPONENT (5) caps the example files listed for each. bcc holds every .bcc
   file read by project/bcc_code.py; bcc_module(path) finds one, as module(path) finds a Python one.
+  run_command is how the entry point is started (python run.py, quoted when the path has a space;
+  "" with no entry point), and example_command the first indented python command in the entry
+  point's Examples section that is more than run_command, or "".
 
 The description, first found wins, with its source in description_source: the lead paragraph of
   the existing README.md ("README.md"), the pyproject.toml or package.json description, the
@@ -154,6 +157,24 @@ class ProjectScan:
         if web:
             return "web project"
         return "project"
+
+    @property
+    def run_command(self) -> str:
+        """How the entry point is started: python PATH, quoted when the path has a space; "" without one."""
+        path = self.entry_point
+        if not path:
+            return ""
+        return f'python "{path}"' if " " in path else f"python {path}"
+
+    @property
+    def example_command(self) -> str:
+        """The first python command in the entry point's Examples that adds something to run_command; else ""."""
+        entry = self.module(self.entry_point) if self.entry_point else None
+        for line in (entry.sections.get("Examples", "") if entry else "").splitlines():
+            stripped = line.strip()
+            if line.startswith("    ") and stripped.startswith(("python ", "py ")) and stripped != self.run_command:
+                return stripped
+        return ""
 
     @property
     def description_and_source(self) -> tuple[str, str]:

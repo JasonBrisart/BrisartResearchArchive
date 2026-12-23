@@ -4,7 +4,9 @@ File: tests/test_window.py
 Purpose
 -------
 Verify the window in gui/window.py without a display: moving a section to a new position, the
-  Sections list lines, the question asked before a build, the audience line, the template line,
+  Sections list lines, the questions asked before writing and before an existing README.md is
+  replaced, the line under the Write choice, the Preview's summary page, the error message after a
+  failed scan or write, the audience line, the template line,
   the Preview's Changes page, the message shown after a build, and that run_gui builds the whole
   window, every tab, menu, and control, without an error. A stand-in tkinter is installed for
   the import, so these run on any Python.
@@ -12,7 +14,7 @@ Verify the window in gui/window.py without a display: moving a section to a new 
 Communication / relationships
 -----------------------------
 Imports tests/support.py (puts the application on sys.path), gui/window.py (run_gui, moved,
-  section_rows, confirm_text, audience_text, template_text, diff_text, finished_text), and
+  section_rows, confirm_text, replace_text, choice_text, plan_summary, error_text, audience_text, template_text, diff_text, finished_text), and
   documents/preferences.py (ReadmeOptions, TITLES).
 
 Settings / parameters
@@ -66,7 +68,8 @@ _STAND_IN["tkinter"].IntVar = _STAND_IN["tkinter"].StringVar = _STAND_IN["tkinte
 with mock.patch.dict(sys.modules, _STAND_IN):
     sys.modules.pop("gui.window", None)
     from gui import window
-    from gui.window import audience_text, confirm_text, diff_text, finished_text, moved, section_rows, template_text
+    from gui.window import (audience_text, choice_text, confirm_text, diff_text, error_text, finished_text, moved,
+                            plan_summary, replace_text, section_rows, template_text)
 
 
 class WindowHelperTests(unittest.TestCase):
@@ -82,13 +85,46 @@ class WindowHelperTests(unittest.TestCase):
         rows = section_rows(TITLES[:2], {"Quick Start"})
         self.assertEqual(rows, ["[ ]  1. Overview", "[x]  2. Quick Start"])
 
-    def test_confirmation_names_files_replacements_and_settings(self):
+    def test_confirmation_names_files_folders_and_settings(self):
         options = ReadmeOptions(TITLES[:-1], detail=40, wording=180)
-        text = confirm_text(Path("/out"), True, options, ["README_DRAFT.md"])
-        for expected in ("README_ANALYSIS.md", "in every folder", "already exist and will be replaced: README_DRAFT.md",
-                         "13 sections (1 left out), Custom audience (detail 40, wording 180)", "never changed"):
+        plan = [(Path("/out/README.md"), ""), (Path("/out/lib/README.md"), ""), (Path("/out/lib/deep/README.md"), "")]
+        text = confirm_text(plan, options)
+        for expected in ("Write these files into", "  README.md", "and 2 files in the folders inside it",
+                         "13 sections (1 left out), Custom audience (detail 40, wording 180)"):
             self.assertIn(expected, text)
-        self.assertNotIn("replaced", confirm_text(Path("/out"), False, ReadmeOptions(), []))
+        self.assertNotIn("folders inside", confirm_text(plan[:1], ReadmeOptions()))
+
+    def test_replacing_a_readme_is_asked_plainly(self):
+        one = replace_text([Path("/p/README.md")])
+        self.assertTrue(one.startswith("This README.md already exists:"))
+        self.assertIn("Replace it with the new version? Yes replaces; No cancels and writes nothing.", one)
+        many = replace_text([Path(f"/p/{n}/README.md") for n in range(10)])
+        self.assertIn("These 10 README.md files already exist", many)
+        self.assertIn("and 2 more", many)
+
+    def test_the_write_choice_says_what_will_happen(self):
+        self.assertEqual(choice_text(True, False, False), "Writes README.md into the project folder. "
+                         "You are asked before any existing README.md is replaced.")
+        self.assertIn("and every folder inside it, with README_DRAFT.md", choice_text(True, True, True))
+        self.assertIn("your README.md is not touched. Every folder also gets its own README_DRAFT.md.",
+                      choice_text(False, True, False))
+
+    def test_the_preview_summary_lists_new_and_replaced_files(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "README.md").write_text("old\n", encoding="utf-8")
+            summary = plan_summary([(root / "README.md", "# New\n\n> **To do:** Say more.\n"),
+                                    (root / "lib" / "README.md", "# lib/\n")])
+        self.assertIn("README.md       replaces your README.md (you are asked first); 3 lines, 1 To do", summary)
+        self.assertIn("lib/README.md   new; 1 line", summary)
+        self.assertIn("2 files: 1 new, 1 replacing an existing file.", summary)
+        self.assertIn("1 To do marker left to fill in.", summary)
+        self.assertEqual(plan_summary([]), "Nothing would be written.")
+
+    def test_errors_say_whether_anything_changed(self):
+        self.assertIn("Nothing was changed; every file is as it was before.", error_text("done", OSError("disk full")))
+        self.assertIn("Could not read the project: missing\n\nNothing was written.", error_text("preview", OSError("missing")))
 
     def test_audience_line_names_the_preset_or_custom(self):
         self.assertTrue(audience_text(20, 20).startswith("Newcomer (detail 20, wording 20): Someone who has never"))
@@ -108,7 +144,7 @@ class WindowHelperTests(unittest.TestCase):
     def test_finished_message_counts_folder_drafts(self):
         paths = [Path("/out/README_DRAFT.md"), Path("/out/a.md"), Path("/out/b.json"), Path("/out/x/README_DRAFT.md")]
         self.assertIn("Wrote 4 files", finished_text(paths))
-        self.assertIn("including 1 folder draft.", finished_text(paths))
+        self.assertIn("including 1 in the folders inside it.", finished_text(paths))
         self.assertNotIn("including", finished_text(paths[:3]))
 
 

@@ -48,6 +48,14 @@ from project.scan import scan_project
 
 
 class WordingTests(ProjectCase):
+    def test_instructions_become_descriptions_and_nouns_stay(self):
+        for given, expected in (("Run the tool.", "Runs the tool."), ("Be the one place.", "Is the one place."),
+                                ("Carry text over.", "Carries text over."), ("Verify the scan.", "Verifies the scan."),
+                                ("Set of helpers.", "Set of helpers."), ("Python source", "Python source"),
+                                ("The desktop window.", "The desktop window."), ("run lower case", "run lower case")):
+            with self.subTest(given=given):
+                self.assertEqual(wording.described(given), expected)
+
     def sample(self):
         self.write({
             "run.py": '"""\nPurpose\n-------\nSort lab notes into dated folders for a small team.\n"""\n'

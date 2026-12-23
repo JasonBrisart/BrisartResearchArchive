@@ -20,7 +20,7 @@ Imports version.py (attribution), project/scan.py (ProjectScan), project/files.p
   documents/wording.py (say, glossary, technical_notes), documents/purpose.py (detect_purposes),
   documents/keep.py (kept_blocks, place), documents/template.py (load_template, placed_sections,
   render), and documents/markdown.py. Imported by documents/build.py (build_readme),
-  documents/collection.py (build_readme, command, DraftReadme), documents/manifest.py and
+  documents/collection.py (build_readme, DraftReadme), documents/manifest.py and
   documents/analysis.py (DraftReadme), and the tests.
 
 Settings / parameters
@@ -45,12 +45,16 @@ build_readme(scan, options=None) returns DraftReadme: text, todo (the sections l
     the published folder; or, without a URL, the folder),
     dependencies, the first command (the window, or the first python command in the entry point's
     Examples), and the test command.
-  - Features: first what the program can do, one line per on/off option (Option.switch) with the
-    option and its own help text, cut to CAPABILITY_CHARS (110), at most MAX_CAPABILITIES (12);
-    then what the scan can see (window, command line, standard library only, no network modules
-    imported, tests). A project with fewer than MIN_FEATURES on/off options gets one line per
-    top-level folder instead, from folder_role. A To do is added only when fewer than MIN_FEATURES
-    lines were found.
+  - Features: first what the program can do, one line per on/off option (Option.switch), at most
+    MAX_CAPABILITIES (12): its own help text without a leading "Also", a closing bracketed note,
+    or its exit status (TRAILING_DETAIL), cut to CAPABILITY_CHARS (110), then the option in
+    brackets. Options whose help starts "With --" (a modifier of another option) or "Ignore",
+    "Do not", or "Disable" (an off switch) are not features (NOT_A_FEATURE). A project with fewer
+    than MIN_FEATURES such options gets one line per top-level folder instead, from folder_role.
+    Then what the scan can see (window, command line, standard library only, no network modules
+    imported, tests), except that these are left out when the Overview's at-a-glance table, which
+    already says them, is included and at least MIN_FEATURES lines were found without them. A To
+    do is added only when fewer than MIN_FEATURES lines were found.
   - Usage: the run command, the entry point's Examples section, then the options table; below
     wording 100 the table is folded into a <details> block so the examples stay in the reader's
     path. The README check reads the folded table like any other.
@@ -61,10 +65,18 @@ build_readme(scan, options=None) returns DraftReadme: text, todo (the sections l
     constant and module naming it. "No environment variables or configuration files were found"
     is written only when all three are empty, so a project that saves settings is never described
     as having none.
-  - How It Works: the entry point and the project modules it imports, a table of every non-test
-    module with its summary (up to MAX_MODULES_LISTED; left out at detail 40 and below), the
-    standard-library and third-party modules used, where to go next, the code guide, and, above
-    wording 100, the technical notes.
+  - How It Works: at detail 1-40, the Tour first (documents/guide.py, without "What it is" when the
+    Overview is included), then where to go next and the technical notes, and nothing else. From
+    detail 41: the entry point and the project modules it imports; from detail 41 to
+    MODULE_TABLE_FROM (120) a "How it fits together" paragraph (_fits_together: the start file,
+    how it is used, each top-level folder's role from folder_role, cut to FITS_CHARS (90), and
+    where the tests are, leaving out TEST_FOLDERS' own roles); above
+    MODULE_TABLE_FROM a table of every non-test module with its summary (up to
+    MAX_MODULES_LISTED), which the Orientation and Task map guides would only repeat; the
+    standard-library and third-party modules used (above detail 40); where to go next, each
+    document described by its own title or folder lead; the code guide; and, above wording 100,
+    the technical notes. At detail 0 there is no guide, and How It Works keeps the entry point
+    sentence.
   - Testing: the command, the counts (say "test_count", which states that the tests were counted
     from the source, not run), and the test files.
   - Known Limitations: the entry point's Known limitations section, one bullet per statement.
@@ -74,7 +86,7 @@ build_readme(scan, options=None) returns DraftReadme: text, todo (the sections l
     found, the project names a REPOSITORY_URL, and the copy scanned is not inside a Git repository,
     the draft says the license could not be checked from this copy instead of saying there is
     none (_license_unverified).
-  command(path) is the run command, quoted when the path has a space; plural(count, word) writes
+  plural(count, word) writes
   "1 test" and "2 tests". brief(text) shortens a summary for a table cell to under BRIEF_CHARS
   (120) characters with project/python_code.py shorten: the longest whole leading clause, and an
   ellipsis only when no clause fits.
@@ -115,11 +127,12 @@ From the folder containing run.py:
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 from pathlib import PurePosixPath
 
 from documents.preferences import ReadmeOptions
 from documents.guide import BAND, reading_guide
-from documents.wording import glossary, say, technical_notes
+from documents.wording import described, glossary, say, technical_notes
 from documents.purpose import detect_purposes
 from documents.folders import file_summary, folder_role, folder_summary, module_links
 from documents.markdown import code, fenced, section_blocks, table, todo
@@ -139,7 +152,12 @@ NETWORK_MODULES = frozenset({"socket", "ssl", "http", "urllib", "urllib3", "ftpl
                              "xmlrpc", "requests", "httpx", "aiohttp", "websocket", "websockets"})
 SKIPPED_FOLDERS = {"tests", "test", "docs", "doc"}
 MIN_FEATURES = 3
+TRAILING_DETAIL = re.compile(r"(?:\s*\([^()]*\)|[;,]?\s*(?:and |then )?exits?\b.*)$")
+NOT_A_FEATURE = re.compile(r"^(?:With\s+--|Ignore\b|Do not\b|Don't\b|Disable\b)")    # a modifier of another option, or an off switch
 MAX_MODULES_LISTED = 40
+FITS_CHARS = 90
+TEST_FOLDERS = ("tests", "test")
+MODULE_TABLE_FROM = 3 * BAND     # How It Works lists every module only above the Task map band
 BRIEF_CHARS = 120
 CAPABILITY_CHARS = 110
 MAX_CAPABILITIES = 12
@@ -167,10 +185,6 @@ def plural(count: int, word: str) -> str:
 def _test_count(scan: ProjectScan) -> str:
     meta = scan.metadata
     return f"{plural(meta.test_functions, 'test')} in {plural(meta.test_files, 'file')}"
-
-
-def command(path: str) -> str:
-    return f'python "{path}"' if " " in path else f"python {path}"
 
 
 def _python_line(scan: ProjectScan) -> str:
@@ -219,15 +233,6 @@ def _glance(scan: ProjectScan, words: int = 100) -> str:
     return table(("At a glance", ""), rows)
 
 
-def _first_example(scan: ProjectScan) -> str:
-    entry = scan.module(scan.entry_point) if scan.entry_point else None
-    for line in (entry.sections.get("Examples", "") if entry else "").splitlines():
-        stripped = line.strip()
-        if line.startswith("    ") and stripped.startswith(("python ", "py ")) and stripped != command(entry.path):
-            return stripped
-    return ""
-
-
 def _quick_start(scan: ProjectScan, words: int = 100) -> list[str]:
     meta = scan.metadata
     steps = []
@@ -248,13 +253,13 @@ def _quick_start(scan: ProjectScan, words: int = 100) -> list[str]:
         steps.append(say("install_nothing", words))
     entry = scan.module(scan.entry_point) if scan.entry_point else None
     if entry:
-        run = command(entry.path)
+        run = scan.run_command
         if scan.has_window and scan.has_command_line:
             steps.append(say("window_and_cli_step", words, command=code(run)))
         elif scan.has_window:
             steps.append(f"Run {code(run)}; the window opens.")
         else:
-            example = _first_example(scan)
+            example = scan.example_command
             steps.append(f"Run {code(example)}." if example else
                          f"Run {code(run + (' --help' if scan.python.options else ''))}.")
     if meta.test_command:
@@ -266,14 +271,34 @@ def _top_folders(scan: ProjectScan) -> list[str]:
     return sorted({path.parts[0] for path in scan.listing.files if len(path.parts) > 1}, key=str.lower)
 
 
+def _capability(help_text: str) -> str:
+    """An option's help text as a feature line: "Also write X" reads "Write X", without a closing bracketed note or
+    exit status; "" for a modifier or an off switch."""
+    text = help_text.strip().rstrip(".")
+    if not text or NOT_A_FEATURE.match(text):
+        return ""
+    text = re.sub(r"^Also\s+", "", text)
+    text = TRAILING_DETAIL.sub("", text).strip()     # "(README_DRAFT.md, or ...)", "; exit 1 if ...", ", then exit"
+    return text[:1].upper() + text[1:]
+
+
 def _capabilities(scan: ProjectScan) -> list[str]:
     """What the program can do, from its on/off options: their own help text, with the option that turns each on."""
-    return [f"{code(option.flags[-1])}: {shorten(option.help.rstrip('.'), CAPABILITY_CHARS).rstrip('.')}"
-            for option in scan.python.options if option.switch and option.help][:MAX_CAPABILITIES]
+    lines = []
+    for option in scan.python.options:
+        what = _capability(option.help) if option.switch and option.help else ""
+        if what:
+            lines.append(f"{shorten(what, CAPABILITY_CHARS).rstrip('.')} ({code(option.flags[-1])})")
+    return lines[:MAX_CAPABILITIES]
 
 
-def _features(scan: ProjectScan, words: int = 100) -> list[str]:
+def _features(scan: ProjectScan, words: int = 100, glance: bool = False) -> list[str]:
     capabilities = _capabilities(scan)
+    if glance:      # the at-a-glance table already gives the interface, dependencies, network, and tests
+        found = list(capabilities) if len(capabilities) >= MIN_FEATURES else _folder_features(scan)
+        found += _other_files(scan)
+        if len(found) >= MIN_FEATURES:
+            return found
     items = list(capabilities) if len(capabilities) >= MIN_FEATURES else []
     if scan.has_window:
         items.append("A desktop window (tkinter)")
@@ -284,18 +309,29 @@ def _features(scan: ProjectScan, words: int = 100) -> list[str]:
         items.append(say("stdlib_feature", words) if not scan.python.external_imports else "Written in Python")
     if _offline(scan):
         items.append(say("offline_feature", words))
-    for folder in ([] if len(capabilities) >= MIN_FEATURES else _top_folders(scan)):
+    items += [] if len(capabilities) >= MIN_FEATURES else _folder_features(scan)
+    items += _other_files(scan)
+    if scan.metadata.test_files:
+        items.append(f"Automated tests: {_test_count(scan)}")
+    return items
+
+
+def _folder_features(scan: ProjectScan) -> list[str]:
+    lines = []
+    for folder in _top_folders(scan):
         if folder.lower() in SKIPPED_FOLDERS:
             continue
         summary = folder_role(scan, folder)
         if summary:
-            items.append(f"**{visible(folder)}/**: {brief(summary)}")
+            lines.append(f"**{visible(folder)}/**: {brief(summary)}")
+    return lines
+
+
+def _other_files(scan: ProjectScan) -> list[str]:
     others = [suffix for suffix in scan.extension_counts if suffix not in (".py", ".md", ".txt", "(no extension)")]
-    if others:
-        items.append("Also contains " + ", ".join(code(suffix) for suffix in others[:8]) + (" and more" if len(others) > 8 else "") + " files")
-    if scan.metadata.test_files:
-        items.append(f"Automated tests: {_test_count(scan)}")
-    return items
+    if not others:
+        return []
+    return ["Also contains " + ", ".join(code(suffix) for suffix in others[:8]) + (" and more" if len(others) > 8 else "") + " files"]
 
 
 def _requirements(scan: ProjectScan) -> list[str]:
@@ -338,7 +374,7 @@ def _usage(scan: ProjectScan, words: int = 100) -> list[str]:
     entry = scan.module(scan.entry_point) if scan.entry_point else None
     if entry:
         out.append(say("usage_intro", words))
-        out.append(fenced(command(entry.path), "bash"))
+        out.append(fenced(scan.run_command, "bash"))
         if scan.has_window:
             out.append("Opens the window when run without arguments." if scan.has_command_line else "Opens the window.")
     for module in [entry] + [module for module in scan.python.modules if module.options and not is_test_path(module.path)]:
@@ -390,25 +426,57 @@ def _structure(scan: ProjectScan, words: int = 100) -> list[str]:
     return out
 
 
+def _fits_together(scan: ProjectScan) -> str:
+    """How It Works from detail 41 to 120: where the program starts, how it is used, what each top-level folder does."""
+    sentences = []
+    if scan.entry_point:
+        how = ("which opens a window, or works on the command line when given arguments"
+               if scan.has_window and scan.has_command_line else
+               "which opens a window" if scan.has_window else
+               "which you run from the command line" if scan.has_command_line else "")
+        sentences.append(f"You start the program with {code(visible(scan.entry_point))}" + (f", {how}." if how else "."))
+    folders = sorted({path.parts[0] for path in scan.listing.files if len(path.parts) > 1}, key=str.lower)
+    parts = []
+    for folder in folders:
+        if folder.lower() in TEST_FOLDERS:
+            continue
+        role = shorten(folder_role(scan, folder), FITS_CHARS).rstrip(".")
+        if role:
+            parts.append(f"{code(visible(folder) + '/')} ({role[:1].lower() + role[1:]})")
+    if parts:
+        joined = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+        sentences.append(f"The work is split between {joined}.")
+    tests = next((folder for folder in folders if folder.lower() in TEST_FOLDERS), "")
+    if tests:
+        sentences.append(f"The automated checks are in {code(visible(tests) + '/')}.")
+    return ("**How it fits together:** " + " ".join(sentences)) if sentences else ""
+
+
 def _how_it_works(scan: ProjectScan, detail: int = 100) -> list[str]:
     python = scan.python
     modules = [module for module in python.modules if not module.error and not is_test_path(module.path)]
     if not modules:
         return ["The project has no Python modules to describe; see Project Structure for its files."]
     out = []
+    listed = detail > MODULE_TABLE_FROM      # below it, the guide already gives one row or bullet per file
     entry = scan.module(scan.entry_point) if scan.entry_point else None
     if entry:
         uses = sorted(module_links(scan).get(entry.path, ()))
         sentence = f"The program starts in {code(entry.path)}"
         sentence += (", which imports " + ", ".join(code(path) for path in uses) + "." if uses else ".")
         out.append(sentence + (" The modules below do the work; each one's role comes from its own header."
-                               if len(modules) > 1 and detail > BAND else ""))
+                               if len(modules) > 1 and listed else ""))
+    if BAND < detail <= MODULE_TABLE_FROM:   # the Tour below it says only what, how, and what for
+        overview = _fits_together(scan)
+        if overview:
+            out.append(overview)
     if detail <= BAND:      # broad READMEs: the guide's tour replaces the module and library lists
         return out or [f"The project has {plural(len(modules), 'Python module')}; raise the detail level for a file-by-file guide."]
-    rows = [(code(visible(module.path)), brief(module.summary)) for module in modules[:MAX_MODULES_LISTED]]
-    out.append(table(("Module", "Role"), rows))
-    if len(modules) > MAX_MODULES_LISTED:
-        out.append(f"{len(modules) - MAX_MODULES_LISTED} more modules are listed in README_ANALYSIS.md.")
+    if listed:
+        rows = [(code(visible(module.path)), brief(described(module.summary))) for module in modules[:MAX_MODULES_LISTED]]
+        out.append(table(("Module", "Role"), rows))
+        if len(modules) > MAX_MODULES_LISTED:
+            out.append(f"{len(modules) - MAX_MODULES_LISTED} more modules are listed in README_ANALYSIS.md.")
     stdlib = sorted(name for name in python.app_imports if name in set(python.stdlib_imports) and name != "__future__")
     if stdlib:
         out.append("Standard-library modules used: " + ", ".join(code(name) for name in stdlib) + ".")
@@ -460,8 +528,12 @@ def _navigation(scan: ProjectScan) -> str:
         rows.append((code(scan.metadata.changelog), "Release history and changes."))
     for path in ("docs/README.md", "docs/README_STANDARD.md", "docs/CONTRIBUTING.md",
                  "CONTRIBUTING.md", "SECURITY.md", "docs/SECURITY.md"):
-        if any(item.as_posix() == path for item in scan.listing.files):
-            rows.append((code(path), "Project documentation or guidance."))
+        found = next((item for item in scan.listing.files if item.as_posix() == path), None)
+        if found is not None:
+            what = (folder_summary(scan, found.parent, counts=False) if found.name.lower() == "readme.md"
+                    else file_summary(scan, found))
+            what = brief(what) if what else "Project documentation or guidance."
+            rows.append((code(path), what if what.endswith((".", "…", "!", "?")) else what + "."))
     if scan.metadata.test_command:
         rows.append((code(scan.metadata.test_command), "Run the project's automated checks."))
     if not rows:
@@ -487,11 +559,11 @@ def _license(scan: ProjectScan, words: int) -> list[str]:
 def build_readme(scan: ProjectScan, options: ReadmeOptions | None = None) -> DraftReadme:
     options = options or ReadmeOptions()
     words = options.wording
-    guide = reading_guide(scan, options.detail)
+    guide = reading_guide(scan, options.detail, describe="Overview" not in options.selected)
     notes = technical_notes(scan, words)
     meta = scan.metadata
     description = scan.description
-    features = _features(scan, words)
+    features = _features(scan, words, glance="Overview" in options.selected)
     quick = _quick_start(scan, words)
     entry = scan.module(scan.entry_point) if scan.entry_point else None
     limits = statements(entry.sections.get("Known limitations", "")) if entry else []
@@ -514,7 +586,8 @@ def build_readme(scan: ProjectScan, options: ReadmeOptions | None = None) -> Dra
         "Usage": (usage, "" if usage else "Show how to run or use the project."),
         "Configuration": (_configuration(scan), ""),
         "Project Structure": (_structure(scan, words), ""),
-        "How It Works": (_how_it_works(scan, options.detail) + [navigation, guide, notes], ""),
+        "How It Works": (([guide, navigation, notes] if guide and options.detail <= BAND      # the Tour comes first
+                          else _how_it_works(scan, options.detail) + [navigation, guide, notes]), ""),
         "Testing": (_testing(scan, words), ""),
         "Known Limitations": (limits, "" if limits else "Record what the project does not do or does not handle."),
         "Version History": (_version_history(scan), ""),

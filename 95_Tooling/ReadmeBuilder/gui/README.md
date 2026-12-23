@@ -1,4 +1,4 @@
-<!-- Draft written by ReadmeBuilder v3.2.0 on 2026-12-22 06:09:00 PM Eastern Standard Time. Fill in every To do, then save it as README.md in this folder. -->
+<!-- Written by ReadmeBuilder v3.6.0 on 2026-12-22 08:09:32 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
 
 # gui/
 
@@ -12,7 +12,7 @@ The desktop window. It is a folder of its own so that tkinter is imported only w
 
 ## How It Connects
 
-- Uses: `documents/build.py`, `documents/check.py`, `documents/guide.py`, `documents/preferences.py`, `documents/standard.py`, `documents/template.py`, `documents/wording.py`, `project/files.py`, `project/metadata.py`, `version.py`
+- Uses: `documents/build.py`, `documents/check.py`, `documents/guide.py`, `documents/markdown.py`, `documents/preferences.py`, `documents/standard.py`, `documents/template.py`, `documents/wording.py`, `project/files.py`, `project/metadata.py`, `version.py`
 - Used by: `cli.py`
 
 ## Tests

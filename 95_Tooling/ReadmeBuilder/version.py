@@ -12,7 +12,7 @@ Communication / relationships
 -----------------------------
 Imports nothing. Imported by cli.py (--version, the help description, and SETTINGS_FILENAME),
   project/files.py (OUTPUT_FILENAMES and SETTINGS_FILENAME, so they are never scanned),
-  documents/build.py (the three output names and SETTINGS_FILENAME), documents/preferences.py
+  documents/build.py (the output names, PUBLISHED_FILENAME, and SETTINGS_FILENAME), documents/preferences.py
   (SETTINGS_FILENAME), documents/check.py (OUTPUT_FILENAMES and SETTINGS_FILENAME, never reported
   as missing), documents/readme.py and documents/folders.py (the name and version in
   each draft's first-line comment), documents/analysis.py (attribution), documents/manifest.py
@@ -36,6 +36,9 @@ The identity block follows the Brisart Research Archive baseline for version.py,
 Project-specific constants follow the identity block. Here they are the outputs:
   README_FILENAME (README_DRAFT.md), ANALYSIS_FILENAME (README_ANALYSIS.md), and
   MANIFEST_FILENAME (README_BUILDER_MANIFEST.json); OUTPUT_FILENAMES is the three together.
+  PUBLISHED_FILENAME (README.md) is the file written when publishing is asked for (--publish, or
+  the window's README.md choice); it is not in OUTPUT_FILENAMES, because a published README is
+  part of the project and is scanned like any other file.
   SETTINGS_FILENAME (.readmebuilder.json) is where a project keeps its saved settings
   (documents/preferences.py); it is written only when asked.
 
@@ -43,8 +46,9 @@ Edge cases
 ----------
 Every value is a plain string literal, because ReadmeBuilder, scanning a project, reads identity
   constants from the syntax tree without running the code; a computed or imported value would not
-  be found. The output names are fixed so a project's existing README.md is never overwritten:
-  every draft, for the project or for a folder, is README_DRAFT.md beside it.
+  be found. The output names are fixed: every draft, for the project or for a folder, is
+  README_DRAFT.md beside it, and an existing README.md is replaced only when publishing with
+  permission (documents/build.py write_plan).
 
 Known limitations
 -----------------
@@ -62,13 +66,14 @@ From the folder containing run.py:
 """
 
 APP_NAME = "ReadmeBuilder"
-APP_VERSION = "3.2.0"
+APP_VERSION = "3.6.0"
 AUTHOR = "Jason Brisart"
 AFFILIATION = "Brisart Research Archive"
 REPOSITORY_NAME = "github.com/JasonBrisart/BrisartResearchArchive"
 REPOSITORY_URL = "https://github.com/JasonBrisart/BrisartResearchArchive"
 
 README_FILENAME = "README_DRAFT.md"
+PUBLISHED_FILENAME = "README.md"
 ANALYSIS_FILENAME = "README_ANALYSIS.md"
 MANIFEST_FILENAME = "README_BUILDER_MANIFEST.json"
 OUTPUT_FILENAMES = (README_FILENAME, ANALYSIS_FILENAME, MANIFEST_FILENAME)

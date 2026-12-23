@@ -153,6 +153,24 @@ class CliTests(ProjectCase):
         self.assertEqual(self.run_tool(str(self.root / "notes"), "--discover", "--check").returncode, 1)
         self.assertEqual(self.run_tool(str(self.root), "--json").returncode, 2)
 
+    def test_publish_writes_readme_and_asks_before_replacing(self):
+        self.write({"run.py": "if __name__ == '__main__':\n    pass\n", "lib/a.py": '"""Helpers."""\n'})
+        done = self.run_tool(str(self.root), "--publish")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(done.stdout.splitlines(), ["Created:", str(self.root / "README.md")])
+        self.assertFalse((self.root / "README_DRAFT.md").exists())
+        refused = self.run_tool(str(self.root), "--publish", "--folders")
+        self.assertEqual(refused.returncode, 1, "a script is never asked, so an existing README.md stops it")
+        self.assertIn("--overwrite-readme", refused.stderr)
+        self.assertFalse((self.root / "lib" / "README.md").exists(), "nothing is written when one file is refused")
+        full = self.run_tool(str(self.root), "--publish", "--folders", "--folder-artifacts", "--overwrite-readme")
+        self.assertEqual(full.returncode, 0, full.stderr)
+        for name in ("README.md", "README_DRAFT.md", "README_ANALYSIS.md", "README_BUILDER_MANIFEST.json"):
+            self.assertTrue((self.root / "lib" / name).exists(), name)
+        for args in (("--overwrite-readme",), ("--folder-artifacts",), ("--publish", "--check"),
+                     ("--publish", "--folder-artifacts")):
+            self.assertEqual(self.run_tool(str(self.root), *args).returncode, 2, args)
+
     def test_diff_writes_nothing_and_reports_changes(self):
         self.write({"run.py": "if __name__ == '__main__':\n    pass\n"})
         missing = self.run_tool(str(self.root), "--diff")

@@ -1,5 +1,125 @@
 # ReadmeBuilder Changelog
 
+## [3.6.0] - 2026-12-22 - Writes that finish or undo, a clearer window, and descriptions that read naturally
+
+ReadmeBuilder 3.6.0 brings together several passes on reliability, the desktop window, and the wording of generated READMEs.
+
+A run now changes every file it planned or none of them. Every file is staged beside its target before any is moved into place. Each file it replaces is backed up. A journal records the run, so a failure undoes it immediately, and a crash or power cut is finished or undone the next time ReadmeBuilder writes into the same folder.
+
+In the window, the publishing choices sit in their own box. A line under that box says exactly what **Write** will do. Preview opens on a Summary page that lists every file as new or replacing an existing one, with any To do markers still left in it. Error messages now say whether anything was changed.
+
+Generated READMEs describe files instead of giving instructions. For example, "Run ReadmeBuilder from the command line" now reads "Runs ReadmeBuilder from the command line". Features lists only what the program does. It no longer repeats the at-a-glance table, and it leaves out options that only modify another option.
+
+The Brisart README Standard keeps its fourteen sections. Output file names, publishing, keep markers, settings files, the manifest and analysis keys, and every command-line option are unchanged. Drafts change in Features and in every table that describes files, and folder READMEs change in their Contents and overviews, so `--diff` against a README written by 3.5.0 reports those lines. `--check` results are unaffected. There are still no dependencies, no network access, and no code execution; Python 3.10 or newer is still required.
+
+### Added
+- **All-or-nothing writing** — new `documents/write.py`, which owns putting a plan on disk. `commit(plan)` stages every file as a hidden `.readmebuilder-*.tmp` beside its target, flushed and synced to disk. It copies each file it will replace to a `.readmebuilder-*.bak`, writes the journal `JOURNAL_NAME` (`.readmebuilder-journal.json`, phase `staged`), moves the files into place with `os.replace`, marks the journal `committed`, then removes the backups and the journal. Any error or interruption while staging or moving, including Ctrl+C, restores every replaced file from its backup and removes files that did not exist before. It also deletes every temporary file and backup, then re-raises. `recover(root)` runs at the start of every commit and finishes a committed run or undoes a staged one. An unreadable journal is renamed `….unreadable` rather than trusted. `atomic_write(path, text)` now syncs to disk before moving the file into place.
+- **Checks before writing** — `documents/write.py`: `preflight(plan)` refuses an empty plan, two entries for one path, text that is not a string, a symbolic link, a target that is a folder, and a parent path that is a file, before anything is written.
+- **Window: what Write will do** — `gui/window.py`: `choice_text(publishing, folders, artifacts)` is the grey line under the new **What to write** box. It names the files Write produces, and says that an existing README.md is replaced only after a Yes.
+- **Window: Preview summary** — `gui/window.py`: `plan_summary(plan)` is Preview's first page. It lists every file relative to the output folder as new, replacing your README.md (asked first), or replacing an earlier file, with its line count and To do markers, then the totals.
+- **Window: honest errors** — `gui/window.py`: `error_text(kind, exc)` says a failed write changed nothing, because it was undone, and a failed scan wrote nothing.
+- **Window: keys** — Ctrl+O adds a folder, Ctrl+P previews, Ctrl+Enter writes, Delete removes the selected folders, and Escape closes a Preview or Help window. The File and Build menus show the shortcuts.
+- **Descriptions instead of instructions** — `documents/wording.py`: `described(text)` turns a summary that starts with an instruction verb from `IMPERATIVES` (or be, have, do, go; `IRREGULAR`) into a description ("Be the one place…" reads "Is the one place…"). A noun phrase such as "Set of helpers" or "Python source" is left alone. Project Structure, the Orientation guide, the module table, folder READMEs' Contents and overviews, and the Tour's **What it is** use it. The Task map keeps the instruction form, because its column is "To work on".
+- Tests: new `tests/test_write.py` (6): a clean write, a failure part way (disk error and Ctrl+C) undone completely, an interrupted run undone or finished by the next write, an unreadable journal set aside, the checks before writing, and symbolic links. `tests/test_window.py` adds the Write line, the Preview summary, and the error messages (11, up from 8). `tests/test_wording.py` adds instructions turned into descriptions (10, up from 9). `tests/test_documents.py` adds modifiers, off switches, and exit statuses kept out of Features, and Features not repeating the at-a-glance table.
+
+### Changed
+- `documents/build.py`: `write_plan` runs `preflight`, then the README.md permission check, then `commit`. Every other write goes through `commit` too. `atomic_write` moves to `documents/write.py`.
+- `documents/readme.py`: Features drops options whose help starts "With --" (a modifier of another option) or "Ignore", "Do not", or "Disable" (an off switch) (`NOT_A_FEATURE`). It removes a leading "Also", a closing bracketed note, and an exit status from the rest (`TRAILING_DETAIL`). When the Overview's at-a-glance table is included and at least three such lines remain, Features leaves out the interface, standard-library, offline, and test lines the table already gives. "Where to go next" ends every description with a full stop.
+- `gui/window.py`: the Projects tab is grouped into the folder list, a **What to write** box, and a **Where (optional)** box for the output folder and collection title. Preview's "Changes vs README.md" page compares the draft with README.md in the folder the files will be written to, which is the output folder when one is chosen.
+- `cli.py`: a write that fails says that nothing was changed.
+- Documentation: the root README's `publish` block explains what happens when writing fails or is interrupted. The root `README.md` and folder READMEs are republished at the Newcomer audience (20/20). The six-section headers of `cli.py`, `gui/window.py`, `documents/build.py`, `documents/folders.py`, `documents/guide.py`, `documents/readme.py`, `documents/wording.py`, `project/files.py`, `tests/test_window.py`, and `tests/test_wording.py` are updated. `version.py` says 3.6.0.
+
+### Fixed
+- A write that failed part way no longer left some files new and others old.
+- The window's Preview compared the draft with the project's README.md even when an output folder was chosen.
+- Features listed "With --check, print the results as one JSON object…" and "Ignore a saved .readmebuilder.json" as things the program does, and repeated facts already in the at-a-glance table.
+
+### Removed
+- `documents/build.py`: `_write_all`, replaced by `documents/write.py` `commit`.
+- `tests/test_publication.py`: the checks before writing, which moved to `tests/test_write.py`.
+
+## [3.5.0] - 2026-12-22 - The Tour comes first, says what to keep in mind, and no longer repeats the Overview
+
+ReadmeBuilder 3.5.0 makes three changes to the Tour, the "In short" guide that drafts use at detail 1-40. It now opens How It Works instead of following the entry-point sentence and "Where to go next". It adds a fourth line, **Keep in mind**, taken from the project's own Known limitations. It no longer repeats the Overview's first sentence as **What it is** when the README already has an Overview.
+
+Detail 41 and above is unchanged. The Brisart README Standard keeps its fourteen sections. Output files, publishing, keep markers, settings files, the manifest and analysis keys, and every command-line option are unchanged. Drafts at detail 1-40 change in How It Works, so `--diff` against a README written by 3.4.0 at those levels reports it. `--check` results are unaffected.
+
+There are still no dependencies, no network access, and no code execution; Python 3.10 or newer is still required.
+
+### Added
+- **Keep in mind** — `documents/guide.py`: `_keep_in_mind(scan)` takes the entry point's first Known limitations statement that is not a Python version requirement (`VERSION_REQUIREMENT`; Requirements already states the version), cut to a whole clause under `KEEP_IN_MIND_CHARS` (160). The Tour adds it as its last line and leaves it out when the project records no limitation. For ReadmeBuilder it says that Python is read in depth and other languages appear only in file counts and the folder tree.
+- Tests: `tests/test_guide.py` checks the exact four-line Tour, including a version requirement being skipped, and a Tour without **What it is**. `tests/test_documents.py` checks that the Tour opens How It Works and that a README without an Overview keeps **What it is**. The suite still has 141 tests in 15 files.
+
+### Changed
+- `documents/guide.py`: `tour(scan, describe=True)` and `reading_guide(scan, level, describe=True)`. `describe=False` leaves out **What it is**; the other voices ignore it. The Tour's `VOICES` intent and `describe_level` name the fourth line.
+- `documents/readme.py`: `build_readme` passes `describe=False` when the Overview is among the selected sections. At detail 1-40 How It Works is the Tour, then "Where to go next" and any technical notes, and nothing else. The "program starts in run.py" sentence is left out, because **How to use it** already says how to start the program. Detail 0, which has no Tour, keeps that sentence.
+- `documents/preferences.py`: the Newcomer audience is described with the fourth line.
+- Documentation: the root `README.md` and the folder READMEs are republished at the Newcomer audience (20/20). The six-section headers of `documents/guide.py`, `documents/readme.py`, and `tests/test_guide.py` are updated. `version.py` says 3.5.0.
+
+## [3.4.0] - 2026-12-22 - The Tour says what the program is, how to use it, and what it is for
+
+ReadmeBuilder 3.4.0 rewrites the Tour, the code-guide voice that Newcomer drafts and every detail level from 1 to 40 use. The Tour used to open with a paragraph on how the folders split the work, followed by one bullet per source file. That is a walk through the code, and a reader deciding whether the program is what they need cannot use it. The Tour now has three lines under the heading "In short": what the program is, how to use it, and what it is for.
+
+The Tour is now the same at every level from 1 to 40, so moving the detail slider within that range no longer changes the guide. From 41 up, every level still gives a different guide, and Orientation, Task map, Walkthrough, and Reference are unchanged. The Brisart README Standard keeps its fourteen sections. Output files, publishing, keep markers, settings files, the manifest and analysis keys, and every command-line option are unchanged. Drafts at detail 1-40 change in How It Works, so `--diff` against a README written by 3.3.0 at those levels reports the guide. `--check` results are unaffected.
+
+There are still no dependencies, no network access, and no code execution; Python 3.10 or newer is still required.
+
+### Added
+- **The new Tour** — `documents/guide.py`: `tour(scan)` writes `### In short` and up to three lines. **What it is:** the first sentence of the project's description, else its project type. **How to use it:** the run command, whether it opens a window, takes arguments, or both, and, for a command line, the first example from the entry point's Examples; a project with modules but no entry point is to be imported. **What it is for:** the `documents/purpose.py` labels that describe a purpose (`MEANT_FOR`), joined into one sentence and left out when none is found. Window and command line are not repeated there, because How to use it already says them.
+- `project/scan.py`: `ProjectScan.run_command` (how the entry point is started, quoted when its path has a space) and `ProjectScan.example_command` (the first example command that adds something to it). The Tour, Quick Start, Usage, and a collection's **Start with** column all read them.
+- Tests: `tests/test_guide.py` checks the exact Tour of a program with a window, a command line, and an example, and the Tour of a library with no entry point (11, up from 10). The suite has 141 tests in 15 files.
+
+### Changed
+- `documents/guide.py`: `reading_guide` returns the Tour for levels 1-40 before any findings are gathered. The Tour's `VOICES` intent and `describe_level` now say what the Tour gives and that it is the same at every level from 1 to 40. Orientation and later voices are unchanged.
+- `documents/readme.py`: the "How it fits together" paragraph moves here from `documents/guide.py` as `_fits_together`, with `FITS_CHARS` (90) and `TEST_FOLDERS`, because How It Works between detail 41 and 120 is its only reader. Its text is unchanged.
+- `documents/preferences.py`: the Newcomer audience is described as "what it is, how to use it, and what it is for, in plain words, with a word list".
+- Documentation: the root `README.md` and the folder READMEs are republished at the Newcomer audience (20/20), the audience the 3.3.0 README was published at. The six-section headers of `documents/guide.py`, `documents/readme.py`, `documents/folders.py`, `documents/collection.py`, `project/scan.py`, and `tests/test_guide.py` are updated. `version.py` says 3.4.0.
+
+### Fixed
+- `documents/check.py`: a Windows path with a drive letter, such as the `C:\Path\To\Project` in an example command, is no longer reported as a missing path (`DRIVE_PATH`). The new Tour quotes the first example command outside a code fence, and `--check` flagged ReadmeBuilder's own README for it. `tests/test_documents.py` covers it.
+
+### Removed
+- `documents/readme.py`: `command` and `_first_example`, replaced by `ProjectScan.run_command` and `ProjectScan.example_command`.
+- `documents/guide.py`: the Tour's per-file bullets, `fits_together` (now `_fits_together` in `documents/readme.py`), `TOUR_CHARS`, and `TEST_FOLDERS`.
+
+## [3.3.0] - 2026-12-22 - Publishing README.md safely, folder READMEs that stand on their own, and user-level drafts without repeated tables
+
+ReadmeBuilder 3.3.0 finishes publishing. The 3.2.0 code already accepted `--publish`, `--overwrite-readme`, and `--folder-artifacts`, but they had no changelog entry, the folder analysis and manifest they wrote were placeholders, the overwrite check also refused to replace ReadmeBuilder's own draft files, and the window offered publishing as three loose checkboxes. This release makes publishing one documented path in the command line and the window: one `README.md` by default, a `README.md` in every folder when asked, the review files beside each one only when asked, and never a replaced `README.md` without a Yes.
+
+It is also a readability release for the User and Standard audiences. Their How It Works section listed every module twice, once in a module table and again in the code guide, while the "How it fits together" paragraph that explains the project in plain words appeared only in Newcomer drafts.
+
+Drafts are unchanged as a format: the Brisart README Standard keeps its fourteen sections, their order, and their names, and `README_DRAFT.md`, `README_ANALYSIS.md`, `README_BUILDER_MANIFEST.json`, `.readmebuilder.json`, templates, and keep markers work as before. The command line still writes drafts unless `--publish` is given, so scripts and CI jobs see no change. The window now writes `README.md` by default; choosing **Drafts to review first** gives the 3.2.0 behaviour. Manifest and analysis keys are unchanged. Drafts at detail 41-120 change in How It Works, every draft's Features lines are reworded, and folder drafts gain an overview where a module header supplies one, so `--diff` against a README written by 3.2.0 reports those lines. `--check` still passes a 3.2.0 README unless its facts have drifted.
+
+There are still no dependencies, no network access, and no code execution; Python 3.10 or newer is still required.
+
+### Added
+- **Publishing in the plan itself** — `documents/build.py`: `plan_drafts(..., publish=False, artifacts=False)` plans drafts, a published `README.md`, or both, for one project or a collection, through `_main_documents` and `_folder_documents`. `write_plan(plan, overwrite=False)` writes a plan and raises `ExistingReadme`, a `FileExistsError` whose `paths` lists the README.md files concerned, before writing anything when it would replace one without permission. `existing_readmes(plan)` lists them for the window's question. `published(text)` turns the draft's first-line comment into "Written by ReadmeBuilder v… on …", saying to regenerate rather than edit by hand. `create_drafts` takes the same `publish`, `artifacts`, and `overwrite` arguments.
+- **Folder analysis and manifest with real content** — `documents/folders.py`: `FolderDraft` holds a folder's draft with the facts it was written from (`lead_source`, `contents`, `uses`, `used_by`, `tests`, `kept`). `folder_analysis(scan, draft)` writes that folder's `README_ANALYSIS.md`: where the overview came from, the contents as scanned, connections, To do markers left, and files with no description. `folder_manifest(scan, draft)` gives the same facts as JSON. Both are written only with `--publish --folders --folder-artifacts`.
+- **Replacing a README asks first** — `cli.py`: `_confirm_replace` asks "Replace them? [y/N]" on an interactive terminal; a script or CI job is never asked and gets exit 1, nothing written, and a hint to add `--overwrite-readme`. After publishing, To do markers left in the README.md files written are counted on stderr. `gui/window.py`: `replace_text(paths)` is the question asked before an existing README.md is replaced, naming up to `MAX_LISTED` (8) of them. It is asked even with **Ask before building** turned off, and No writes nothing.
+- `version.py`: `PUBLISHED_FILENAME` (`README.md`), kept out of `OUTPUT_FILENAMES` because a published README is part of the project and is scanned like any other file.
+- `documents/check.py`: `WRITTEN_BY` recognises both first-line comments, `Draft written by ReadmeBuilder` and `Written by ReadmeBuilder`.
+- Tests: `tests/test_publication.py` covers one README.md by default, permission before replacing with nothing written on refusal, folder READMEs and their review files, a folder described from its code, a published README recognised by the check with a clean `--diff`, and a collection (6, up from 2). `tests/test_cli.py` adds `--publish`, the refusal in a script, `--folder-artifacts`, and the four invalid combinations (15, up from 14). `tests/test_window.py` adds the replace question (8, up from 7). The suite has 140 tests in 15 files.
+
+### Changed
+- `gui/window.py`: the Projects tab asks **Write**: "README.md, ready to publish" (the default) or "Drafts to review first". **Also write a README for every folder** follows it, and **Keep the draft, analysis, and manifest beside every README.md** is available only when publishing with folder READMEs. The button reads **Write README.md** or **Build README Drafts** to match, and the Build menu item is **Write…**. Write plans on the worker thread, then asks one question (`confirm_text(plan, options)`, which now names the files from the plan) or, when a README.md would be replaced, `replace_text` instead. **Write These Files…** in Preview writes exactly the previewed plan instead of scanning again. `finished_text` counts files written into folders below the output folder rather than assuming three main files.
+- `cli.py`: `--publish`, `--overwrite-readme`, and `--folder-artifacts` have plain help texts. `--folders` help says it writes `README_DRAFT.md`, or `README.md` with `--publish`. `--overwrite-readme` or `--folder-artifacts` without `--publish`, `--folder-artifacts` without folder READMEs, and `--publish` with `--check`, `--diff`, or `--save-settings` return 2. The module's Examples add two publishing commands.
+- `documents/check.py`: `draft_diff` leaves out ReadmeBuilder's first-line comment in the existing README as well as in the draft (`_without_comment`), so a published README that has not changed diffs as empty.
+- `documents/readme.py`: from detail 41 to `MODULE_TABLE_FROM` (120) How It Works opens with the "How it fits together" paragraph (`documents/guide.py` `fits_together`, renamed from `_fits_together`) and leaves out the module table, because the Orientation and Task map guides already give one row per file. Above 120 the table is kept. Features lines put what the option does first and the option after it in brackets ("Check existing README.md files without writing… (`--check`)"). Where to go next describes `docs/README.md` and other documents by their own lead or title instead of "Project documentation or guidance."
+- `documents/folders.py`: a folder whose README.md has no lead is described by the summary of the first documented module inside it (`folder_role`) before a To do is written.
+- Documentation: the root `README.md` is published at the User audience (60/60) with `--publish --folders` and keeps a new `publish` block on drafts, publishing, and overwriting next to the `ci` block. The folder READMEs are republished from the same run. The six-section headers of `version.py`, `cli.py`, `gui/window.py`, `documents/build.py`, `documents/check.py`, `documents/folders.py`, `documents/guide.py`, `documents/readme.py`, `tests/test_publication.py`, and `tests/test_window.py` are updated. `version.py` says 3.3.0.
+
+### Fixed
+- `--publish --folders --folder-artifacts` no longer writes placeholder `README_ANALYSIS.md` and manifest files into each folder; each folder gets its own analysis and manifest.
+- Publishing no longer refuses to run because `README_DRAFT.md`, `README_ANALYSIS.md`, or the manifest already exist; only README.md files need permission.
+- `--folder-artifacts` without `--folders` no longer writes the root review files silently; it is a usage error.
+- A published README.md no longer begins with "Draft written by … save it as README.md", and `--diff` no longer reports that first line as a change.
+- The window no longer says "Existing README.md files are never changed" in a confirmation that is about to replace one.
+
+### Removed
+- `documents/build.py`: `publication_plan` and `publish_readmes`, replaced by `plan_drafts(..., publish, artifacts)` and `write_plan`.
+- `documents/folders.py`: `folder_readmes`, replaced by `folder_drafts`.
+- `gui/window.py`: the **Publish README.md** and **Overwrite your previous README?** checkboxes, replaced by the Write choice and the question asked before replacing.
+
 ## [3.2.0] - 2026-12-22 - Readable defaults: features from what the program does, one row per file, and drafts that know where they belong
 
 ReadmeBuilder 3.2.0 is a readability release. Reviewing the Newcomer, Standard, and Maintainer drafts of ReadmeBuilder's own README showed that every audience got correct facts in a shape that made them hard to use. Features listed source folders instead of what the program does. At the default detail the code guide gave every function its own row, about a hundred in all. Newcomer drafts put a 25-word glossary and a 20-row options table in front of the examples. Two options showed "help text built when the program runs" although their help is a fixed sentence. A draft written from a copy of the project, such as an extracted export, told readers to open a folder named after the copy and said the project had no license. Each of these is fixed where it starts, so every project's drafts change, not only ReadmeBuilder's.

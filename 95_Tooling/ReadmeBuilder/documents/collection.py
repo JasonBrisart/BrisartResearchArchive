@@ -11,9 +11,9 @@ Describe several projects in one document. Given the scans of the chosen folders
 
 Communication / relationships
 -----------------------------
-Imports version.py (identity), project/scan.py (ProjectScan, readable_name), project/files.py
-  (visible), project/python_code.py (first_sentence), documents/readme.py (build_readme, command,
-  DraftReadme), documents/check.py (ReadmeCheck), documents/analysis.py (build_analysis),
+Imports version.py (identity), project/scan.py (ProjectScan and its run_command, for the Start
+  with column; readable_name), project/files.py (visible), project/python_code.py
+  (first_sentence), documents/readme.py (DraftReadme), documents/check.py (ReadmeCheck), documents/analysis.py (build_analysis),
   documents/manifest.py (build_manifest), documents/standard.py (slug), documents/preferences.py
   (ReadmeOptions), and documents/markdown.py (code, table). Imported by documents/build.py
   (build_collection); tests/test_documents.py reads what it writes.
@@ -64,7 +64,7 @@ from documents.check import ReadmeCheck
 from documents.manifest import build_manifest
 from documents.preferences import ReadmeOptions
 from documents.markdown import code, table
-from documents.readme import DraftReadme, command
+from documents.readme import DraftReadme
 from documents.standard import slug
 from project.files import visible
 from project.python_code import first_sentence
@@ -106,7 +106,7 @@ def build_collection(parts: list[ProjectPart], title: str, created: str, root: s
     rows = []
     for part in parts:
         scan = part.scan
-        start = code(command(scan.entry_point)) if scan.entry_point else "none"
+        start = code(scan.run_command) if scan.entry_point else "none"
         rows.append((f"[{scan.name}](#{slug(scan.name)})", code(scan.metadata.version) if scan.metadata.version else "",
                      first_sentence(scan.description) if scan.description else "", start))
     names = ", ".join(part.scan.name for part in parts)

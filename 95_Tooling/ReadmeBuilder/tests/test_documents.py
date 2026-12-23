@@ -121,7 +121,8 @@ class DocumentTests(ProjectCase):
         self.assertIn("- Third-party packages imported: `requests`", text)
         self.assertIn("See `LICENSE`.", text)
         self.assertIn("````text\nsample_project/", text, "the fence is longer than the backticks in odd```name.txt")
-        self.assertIn("| `helpers.py` |  |", text)
+        self.assertIn("| Python source | `helpers.py` | `tidy` |", text, "the Task map names every file once")
+        self.assertNotIn("| Module | Role |", text, "at the default detail the guide, not a module table, lists the files")
         self.assertIn("No automated tests were found.", text)
         self.assertIn("No changelog was found.", text)
         todo_sections = [block.split("\n")[0] for block in text.split("## ")[1:] if "> **To do:**" in block]
@@ -187,7 +188,7 @@ class DocumentTests(ProjectCase):
         lib = (self.root / "lib" / "README_DRAFT.md").read_text(encoding="utf-8")
         self.assertIn("# lib/\n\nThe engine room.\n", lib)
         self.assertIn("| `data/` | 1 file: table.csv |", lib)
-        self.assertIn("| `core.py` | Do the core work of the tool. |", lib)
+        self.assertIn("| `core.py` | Does the core work of the tool. |", lib)
         self.assertNotIn("README.md` |", lib, "the folder's own README is not a content row")
         self.assertIn("- Uses: `version.py`\n- Used by: `run.py`", lib)
         self.assertIn("Exercised by `tests/test_core.py`.", lib)
@@ -280,11 +281,14 @@ class DocumentTests(ProjectCase):
         self.assertIn("- Python 3.10 or newer", text)
         checked = {check["path"]: check for check in manifest["readme_check"]}
         self.assertEqual(checked["README.md"]["missing_sections"], [], "the root README is the project README")
-        self.assertTrue((APP_ROOT / "README.md").read_text(encoding="utf-8").startswith("# ReadmeBuilder\n"))
+        own = (APP_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertTrue(own.startswith("<!-- Written by ReadmeBuilder v") and "\n\n# ReadmeBuilder\n" in own,
+                        "the root README is published by ReadmeBuilder itself")
         for path, check in checked.items():
             self.assertEqual((check["missing_references"], check["other_versions"], check["todo_markers"],
                               check["drifted_facts"], check["keep_problems"]), ([], [], 0, [], []), path)
         self.assertIn("| `--audience` | Set detail and wording together for a reader:", text, "module-level help text is read")
+        self.assertIn("| `docs/README.md` | The documents about ReadmeBuilder", text, "documents are described by their own lead")
 
 
 class CustomizationTests(ProjectCase):
@@ -304,9 +308,15 @@ class CustomizationTests(ProjectCase):
                               'class Gamma: pass\nif __name__ == "__main__": pass\n'})
         scan = scan_project(self.root)
         low = build_readme(scan, ReadmeOptions(detail=0)).text
-        one = build_readme(scan, ReadmeOptions(detail=1)).text
-        two = build_readme(scan, ReadmeOptions(detail=2)).text
-        self.assertNotIn("### Where to look in the code", low)
+        tour = build_readme(scan, ReadmeOptions(detail=1)).text
+        one = build_readme(scan, ReadmeOptions(detail=41)).text
+        two = build_readme(scan, ReadmeOptions(detail=121)).text
+        self.assertNotIn("### In short", low)
+        self.assertIn("## How It Works\n\n### In short\n\n**How to use it:** Run `python run.py`.\n\n### Where to go next", tour,
+                      "the Tour comes first, and leaves what it is to the Overview")
+        alone = build_readme(scan, ReadmeOptions(sections=("How It Works",), detail=1)).text
+        self.assertIn("**What it is:** Start the tool.", alone, "without an Overview the Tour says what it is")
+        self.assertNotIn("### Where to look in the code", tour)
         self.assertIn("### Where to look in the code", one)
         self.assertNotEqual(one, two)
         self.assertIn("`run.py`", two)
@@ -418,7 +428,8 @@ class StandardTests(ProjectCase):
                       "`python -m unittest discover -s tests`.", text)
         self.assertIn("- **lib/**: Storage for the notebook.", text)
         self.assertIn("The program starts in `run.py`, which imports `lib/store.py`.", text)
-        self.assertIn("| `lib/store.py` | Read and write the daily files: one file per date, never overwritten. |", text)
+        self.assertIn("| Read and write the daily files: one file per date, never overwritten | `lib/store.py` |", text)
+        self.assertIn("**How it fits together:** You start the program with `run.py`", text.split("## How It Works", 1)[1])
         long = "Write the analysis file: " + "where every fact came from, " * 6 + "and more."
         self.assertEqual(brief(long), "Write the analysis file.", "a long summary is cut at its colon")
         self.assertTrue(brief("word, " * 40).endswith("…") and len(brief("word, " * 40)) <= 121)
@@ -536,7 +547,8 @@ class DriftTests(ProjectCase):
         from documents.check import check_readmes
         self.project()
         self.write({"README.md": "# P\n\nReads `.bcc` files, `.git/info/exclude`, `node_modules/x.js`, "
-                                 "`.readmebuilder.json`, and `README_DRAFT.md`, but `lib/gone.py` is gone.\n"})
+                                 "`.readmebuilder.json`, `README_DRAFT.md`, and `python run.py \"C:\\Path\\To\\Project\"`, "
+                                 "but `lib/gone.py` is gone.\n"})
         self.assertEqual(check_readmes(scan_project(self.root))[0].missing_references, ("lib/gone.py",))
 
     def test_the_diff_leaves_out_the_draft_comment(self):
@@ -581,10 +593,27 @@ class ReadabilityTests(ProjectCase):
         from documents.readme import build_readme
         self.write({"run.py": self.TOOL, "lib/store.py": '"""Keep the notes on disk in dated folders."""\n'})
         features = build_readme(scan_project(self.root)).text.split("## Features", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("- `--check`: Report notes without a date\n- `--merge`: Merge notes from the same day\n"
-                      "- `--archive`: Move old notes into archive/", features)
+        self.assertIn("- Report notes without a date (`--check`)\n- Merge notes from the same day (`--merge`)\n"
+                      "- Move old notes into archive/ (`--archive`)", features, "what it does first, then the option")
         self.assertNotIn("**lib/**", features, "folders are described under Project Structure, not as features")
         self.assertNotIn("--out", features, "an option that takes a value is not a feature by itself")
+        for repeated in ("A command line", "standard library", "network module", "Automated tests"):
+            self.assertNotIn(repeated, features, "the at-a-glance table already says it")
+
+    def test_modifiers_and_off_switches_are_not_features(self):
+        from documents.readme import build_readme
+        tool = self.TOOL.replace("p.add_argument('--out'", "p.add_argument('--folders', action='store_true', "
+                                 "help='Also write a README for every folder (README_DRAFT.md).')\n"
+                                 "p.add_argument('--verify', action='store_true', help='Check the notes; exit 1 if any are stale.')\n"
+                                 "p.add_argument('--json', action='store_true', help='With --check, print JSON.')\n"
+                                 "p.add_argument('--no-cache', action='store_true', help='Ignore the cache.')\n"
+                                 "p.add_argument('--out'")
+        self.write({"run.py": tool})
+        features = build_readme(scan_project(self.root)).text.split("## Features", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("- Write a README for every folder (`--folders`)", features)
+        self.assertIn("- Check the notes (`--verify`)", features, "exit statuses belong in the options table")
+        self.assertNotIn("--json", features)
+        self.assertNotIn("--no-cache", features)
 
     def test_usage_shows_examples_first_and_folds_options_for_plain_readers(self):
         from documents.preferences import ReadmeOptions
@@ -640,12 +669,13 @@ class ConfigurationTests(ProjectCase):
                          [{"file": ".tool.json", "constant": "SETTINGS_FILENAME", "module": "version.py"}])
 
     def test_table_cells_end_on_a_whole_clause(self):
+        from documents.preferences import ReadmeOptions
         from documents.readme import build_readme
         purpose = ("Check every README.md against the project as it is now, so stale documentation is found before it "
                    "misleads anyone: which sections are missing, which files are gone, and which facts drifted.")
         self.write({"run.py": APP, "lib/check.py": f'"""\nPurpose\n-------\n{purpose}\n"""\n'})
-        text = build_readme(scan_project(self.root)).text
-        self.assertIn("| `lib/check.py` | Check every README.md against the project as it is now, so stale documentation "
+        text = build_readme(scan_project(self.root), ReadmeOptions(detail=140)).text
+        self.assertIn("| `lib/check.py` | Checks every README.md against the project as it is now, so stale documentation "
                       "is found before it misleads anyone. |", text)
 
 

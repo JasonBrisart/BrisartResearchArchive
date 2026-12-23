@@ -44,8 +44,9 @@ check_readmes(scan) returns one ReadmeCheck per README.md, in tree order: path,
   missing_sections, missing_references, other_versions, todo_markers, written_by_readmebuilder,
   drifted_facts, and keep_problems; ReadmeCheck.clean is true when all but written_by_readmebuilder
   are empty, and as_dict() is the form --check --json prints. draft_diff(existing, draft, name) is
-  a unified diff from a README's text to a draft's, without the draft's first-line comment; it is
-  "" when they match.
+  a unified diff from a README's text to a draft's, leaving out the first-line comment
+  ReadmeBuilder writes in either one (WRITTEN_BY: "Draft written by" in a draft, "Written by" in
+  a published README.md), so a regeneration that changes nothing but the date is "".
 
 Edge cases
 ----------
@@ -53,12 +54,14 @@ Text inside fenced code blocks is not checked for references or drifted facts (e
   name files that are created later), but version mentions are. URLs, anchors, options (-x),
   placeholders (<...>, {...}, $VAR), wildcards, pipes (including a table's escaped \\|, as in a
   signature written Path \\| None), and paths that would leave the project are ignored. So are
-  bare file types (.bcc), paths inside a machine-local folder from project/files.py EXCLUDED_DIRS
-  (.git/info/exclude), and ReadmeBuilder's own files (NOT_PROJECT_FILES: the three outputs and
+  bare file types (.bcc), Windows paths with a drive letter (DRIVE_PATH, such as the
+  C:\\Path\\To\\Project in an example command, which no project can contain), paths inside a
+  machine-local folder from project/files.py EXCLUDED_DIRS (.git/info/exclude), and ReadmeBuilder's own files (NOT_PROJECT_FILES: the three outputs and
   .readmebuilder.json from version.py), which a project need not contain, and the project's own
   folder inside its repository (ProjectScan.repository_path, or any path ending in the project
   folder's name when the copy checked is outside its repository), which Quick Start names. A README
-  written by ReadmeBuilder and published unedited is recognised by its first-line comment. A
+  written by ReadmeBuilder, saved from a draft or published with --publish, is recognised by its
+  first-line comment. A
   project with no tests or no argparse options has nothing for those facts to drift from, so
   they are not compared.
 
@@ -159,8 +162,9 @@ def _candidates(text: str) -> list[str]:
                 or not ("/" in token or "\\" in token or lowered.endswith(FILE_SUFFIXES))):
             continue
         token = token.replace("\\", "/")
-        if lowered in FILE_SUFFIXES or token.split("/")[0] in EXCLUDED_DIRS or token in NOT_PROJECT_FILES:
-            continue      # a file type, a machine-local folder such as .git/, or ReadmeBuilder's own file
+        if (lowered in FILE_SUFFIXES or token.split("/")[0] in EXCLUDED_DIRS or token in NOT_PROJECT_FILES
+                or DRIVE_PATH.match(token)):
+            continue      # a file type, a machine-local folder such as .git/, ReadmeBuilder's own file, or C:/...
         out.append(token)
     return out
 
@@ -179,6 +183,8 @@ def _exists(root: Path, base: PurePosixPath, reference: str) -> bool:
 TEST_COUNT = re.compile(r"\b(\d+) tests? in (\d+) (?:test )?files?\b")
 TABLE_ROW = re.compile(r"^\|\s*`([^`|]+)`\s*\|\s*(\d+)\s*\|\s*$")
 PYTHON_LINE = re.compile(r"\bPython (\d+\.\d+) or newer\b")
+DRIVE_PATH = re.compile(r"^[A-Za-z]:/")
+WRITTEN_BY = re.compile(r"^<!-- (?:Draft written|Written) by ReadmeBuilder\b")
 
 
 def _options_cells(text: str) -> set[str] | None:
@@ -224,13 +230,18 @@ def drifted_facts(scan: ProjectScan, text: str) -> tuple[str, ...]:
     return tuple(out)
 
 
-def draft_diff(existing: str, draft: str, name: str = "README.md") -> str:
-    """A unified diff from existing to draft, leaving out the draft's first-line comment; "" when they match."""
-    lines = draft.split("\n")
-    if lines and lines[0].startswith("<!-- Draft written by"):
+def _without_comment(text: str) -> str:
+    lines = text.split("\n")
+    if lines and WRITTEN_BY.match(lines[0]):
         lines = lines[1:]
-    body = "\n".join(lines).strip("\n") + "\n"
-    before = existing.rstrip("\n") + "\n" if existing.strip() else ""
+    return "\n".join(lines).strip("\n")
+
+
+def draft_diff(existing: str, draft: str, name: str = "README.md") -> str:
+    """A unified diff from existing to draft, leaving out either one's ReadmeBuilder first-line comment; "" when they match."""
+    body = _without_comment(draft) + "\n"
+    kept = _without_comment(existing)
+    before = kept + "\n" if kept.strip() else ""
     return "".join(difflib.unified_diff(before.splitlines(keepends=True), body.splitlines(keepends=True),
                                         fromfile=name, tofile=f"{name} (draft)"))
 
@@ -261,7 +272,7 @@ def check_readmes(scan: ProjectScan) -> tuple[ReadmeCheck, ...]:
         results.append(ReadmeCheck(
             path=path.as_posix(), missing_sections=missing_sections, missing_references=tuple(missing[:MAX_REPORTED]),
             other_versions=tuple(versions), todo_markers=text.count(TODO_MARKER),
-            written_by_readmebuilder="Draft written by ReadmeBuilder" in text.split("\n", 1)[0],
+            written_by_readmebuilder=bool(WRITTEN_BY.match(text.split("\n", 1)[0])),
             drifted_facts=drifted_facts(scan, text) if len(path.parts) == 1 else (),
             keep_problems=kept_blocks(text)[1],
         ))

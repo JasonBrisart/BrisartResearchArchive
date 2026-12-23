@@ -90,7 +90,7 @@ MAX_LEVEL = 200
 DEFAULT_LEVEL = 100
 CUSTOM = "Custom"
 AUDIENCES = (
-    ("Newcomer", 20, 20, "Someone who has never used a terminal: a short tour in plain words, with a word list."),
+    ("Newcomer", 20, 20, "Someone who has never used a terminal: what it is, how to use it, what it is for, and what to keep in mind, in plain words, with a word list."),
     ("User", 60, 60, "Someone who wants to run it: what each file is, in everyday words."),
     ("Standard", 100, 100, "Most readers: the standard README, as written before the sliders existed."),
     ("Contributor", 140, 140, "Someone about to change the code: each file's public API, with technical notes."),

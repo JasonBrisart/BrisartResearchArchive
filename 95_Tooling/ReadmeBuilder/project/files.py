@@ -12,7 +12,7 @@ Communication / relationships
 -----------------------------
 Imports version.py (OUTPUT_FILENAMES and SETTINGS_FILENAME, so the tool's own files are never
   scanned) and project/git.py (IgnoreRules). Imported by project/scan.py (list_project,
-  ProjectFiles), documents/build.py (TEMPORARY_PREFIX), documents/manifest.py (EXCLUDED_DIRS,
+  ProjectFiles), documents/write.py (TEMPORARY_PREFIX), documents/manifest.py (EXCLUDED_DIRS,
   EXCLUDED_FILES, EXCLUDED_SUFFIXES, recorded in the manifest), documents/analysis.py,
   documents/readme.py, documents/folders.py, and documents/collection.py (visible, for names
   written into Markdown), cli.py (discover_projects, for --discover), gui/window.py (subfolders
@@ -26,8 +26,8 @@ EXCLUDED_DIRS: version-control, virtual-environment, cache, editor, build-output
   and its settings file (matched at any depth, so folder drafts are never scanned either) and
   files that hold secrets by convention (.env variants, credential stores, SSH private keys).
   EXCLUDED_SUFFIXES: key and certificate files and compiled Python. TEMPORARY_PREFIX
-  (.readmebuilder-) marks the temporary files documents/build.py writes before moving them into
-  place; one left by a crash is never described. is_excluded_file(name) applies the file rules.
+  (.readmebuilder-) marks the temporary files, backups, and journal documents/write.py keeps while
+  it writes; one left by a crash is never described. is_excluded_file(name) applies the file rules.
 list_project(root, gitignore=False) returns ProjectFiles: files (relative paths in tree order),
   tree (the drawn lines), tree_truncated, skipped_links, unreadable_folders, and gitignored (the
   files and folders the .gitignore rules left out; 0 when gitignore is False). With gitignore,
