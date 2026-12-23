@@ -42,7 +42,11 @@ describe_level(level) is the line the window shows under the slider.
 described(text) turns a summary written as an instruction, as module docstrings often are ("Run
   ReadmeBuilder from the command line."), into a description ("Runs ReadmeBuilder from the command
   line."), for tables that say what a file is. Only a first word in IMPERATIVES or IRREGULAR (be,
-  have, do, go) is changed, and not when "of" or "and" follows it ("Set of helpers").
+  have, do, go) is changed, and not when "of" or "and" follows it ("Set of helpers"). In a
+  summary whose first word changed, a verb from the same lists joined on by "and", "or", or
+  "then" (COORDINATED) changes with it, so "Decide which files ..., and draw the tree" reads
+  "Decides ..., and draws the tree", never half one voice and half the other. Such a verb needs a
+  word after it other than "of", "and", or "or", so nouns such as "its path and name." stay.
 
 Edge cases
 ----------
@@ -375,10 +379,12 @@ def describe_level(level: int) -> str:
     return f"{level}: {name}. {intent} {extra}"
 
 
-IMPERATIVES = frozenset("""add answer apply build call carry check choose collect compare compute convert create decide define
-    describe draw emit fetch find generate give handle hold infer keep lay load make manage merge name open
-    parse print produce provide put read register remove render resolve return run save scan select send
-    serve set show split store track turn update validate verify watch wrap write""".split())
+IMPERATIVES = frozenset("""add answer apply ask build call carry check choose collect compare compute convert
+    copy count create decide define describe draw emit explain extract fetch filter find format generate give
+    hand handle hold infer keep lay list load make manage mark match measure merge move name open parse pass
+    print produce provide put rank read record refuse register remove render replace report resolve restore
+    return run save scan select send serve set show sort split stage start stop store track turn update use
+    validate verify watch wrap write""".split())
 IRREGULAR = {"be": "is", "have": "has", "do": "does", "go": "goes"}
 
 
@@ -395,15 +401,31 @@ def _third_person(verb: str) -> str:
     return word[:1].upper() + word[1:] if verb[:1].isupper() else word
 
 
+COORDINATED = re.compile(r"(,? (?:and|or|then) )([A-Za-z]+)(?= [\w(\"'`])")
+
+
 def described(text: str) -> str:
     """A summary written as an instruction ("Run the tool.") turned into a description ("Runs the tool.").
 
     Only a first word in IMPERATIVES (or be, have, do, go) followed by something other than "of" or
     "and" is changed, so a noun phrase such as "Set of helpers" or "Python source" is left alone.
+    In a summary that was changed, a verb from the same lists joined on by "and", "or", or "then"
+    is changed too, so "Decide which files ..., and draw the tree" reads "Decides ..., and draws
+    the tree" instead of mixing the two voices. Only a word with another word after it is changed,
+    and not when that word is "of", "and", or "or", so the nouns in "its path and name." and "a
+    path and list of files" are left alone.
     """
     words = text.split(" ", 2)
     first = words[0]
     if (len(words) < 2 or not first[:1].isupper() or first.lower() not in IMPERATIVES | set(IRREGULAR)
             or words[1].lower().strip(",.;:") in ("of", "and")):
         return text
-    return " ".join([_third_person(first)] + words[1:])
+    changed = " ".join([_third_person(first)] + words[1:])
+
+    def coordinated(match: re.Match) -> str:
+        verb = match.group(2)
+        after = changed[match.end():].lstrip().split(" ", 1)[0].lower()
+        if verb.lower() not in IMPERATIVES | set(IRREGULAR) or after in ("of", "and", "or"):
+            return match.group(0)
+        return match.group(1) + _third_person(verb)
+    return COORDINATED.sub(coordinated, changed)

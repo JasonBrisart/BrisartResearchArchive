@@ -14,7 +14,10 @@ Read a project's Python files the way Python itself does, through the ast module
 
 Communication / relationships
 -----------------------------
-Imports nothing from the application. Imported by project/scan.py (analyze_python, PythonSummary,
+Imports project/parallel.py (ordered_map, so modules are read and parsed on several threads, in
+  file order). analyze_python takes a cache from project/cache.py through project/scan.py and uses
+  only its get, put, and save methods, so this module does not import it. Imported by
+  project/cache.py (ModuleInfo, Option, Symbol, which it stores), project/scan.py (analyze_python, PythonSummary,
   ModuleInfo), project/bcc_code.py (first_sentence, header_sections), project/metadata.py
   (PythonSummary, is_test_path, paragraphs), documents/readme.py (is_test_path, statements),
   documents/folders.py (first_sentence, is_test_path), documents/collection.py (first_sentence),
@@ -23,7 +26,10 @@ Imports nothing from the application. Imported by project/scan.py (analyze_pytho
 
 Settings / parameters
 ---------------------
-analyze_python(root, files) returns PythonSummary for the .py files among files;
+analyze_python(root, files, cache=None) returns PythonSummary for the .py files among files,
+  reading them on project/parallel.py threads and keeping them in file order; with a cache, a
+  module whose size and modification time match what was remembered is taken from it (_cached),
+  and the cache is saved once the scan is done;
   analyze_module(root, path) returns one ModuleInfo. MAX_SOURCE_BYTES (2,000,000) is the largest
   file parsed; MAX_MODULES (400) the most modules analyzed; MAX_LISTED (12) the most classes and
   functions kept per module; MAX_SUMMARY_CHARS (200) the longest one-sentence summary.
@@ -33,8 +39,11 @@ analyze_python(root, files) returns PythonSummary for the .py files among files;
   is never cut to "Code.". When no clause fits, a comma may end the text if the part before it is
   at least half the limit, the phrase before the comma and the one after it are each at least
   three words long, and the one after does not start with "and" or "or" (so a list such as
-  "writes, checks, and documents" is never split). Only when nothing fits is the text cut at a
-  word and marked with an ellipsis.
+  "writes, checks, and documents" is never split). Next, a text that closes a bracketed aside at
+  least two thirds of the way to limit ends after that aside, with a full stop ("... a house
+  layout (a journal's page, a department's format)."). Only when nothing fits is the text cut at a
+  word and marked with an ellipsis, and the cut never leaves a bracket open: it moves back to
+  before the opening bracket instead.
   STDLIB_MODULES is sys.stdlib_module_names plus __future__. ENTRY_FILENAMES ranks conventional
   entry-point names (run.py, main.py, app.py, cli.py, __main__.py, launcher.py). IDENTITY_NAMES are
   the top-level string constants kept as identity: __version__, VERSION, APP_VERSION, __author__,
@@ -73,6 +82,12 @@ Command-line options are the arguments of every <parser>.add_argument(...) call 
   *_test.py. In such a file, every function whose name starts with "test", at any depth and async
   included, counts as a test; other files report no tests.
 
+Each module is parsed once. _walk visits every node in the order ast.walk does (breadth first,
+  fields in order) but reads the fields directly and skips the Load, Store, and Del markers, and
+  the checks dispatch on the node's type, so a large module costs about half what it did. The
+  same parse gives ModuleInfo.symbols: Symbol(kind, name, line, signature, doc) for every public
+  top-level class and function and the public methods of those classes, which documents/guide.py
+  uses for the code guide instead of parsing the file again. is_test_path is memoised.
 Edge cases
 ----------
 Every signal comes from the syntax tree, not from text: a file that merely contains the words
@@ -106,10 +121,15 @@ From the folder containing run.py:
 
 from __future__ import annotations
 
+from collections import deque
+from functools import lru_cache
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 import ast
+import json
 import sys
+
+from project.parallel import ordered_map
 
 MAX_SOURCE_BYTES = 2_000_000
 MAX_MODULES = 400
@@ -145,6 +165,15 @@ class Option:
 
 
 @dataclass(frozen=True)
+class Symbol:
+    kind: str            # Class, Function, or Method
+    name: str            # "Class.method" for a method
+    line: int
+    signature: str       # name(arguments), or Class(bases)
+    doc: str = ""        # the first sentence of its docstring
+
+
+@dataclass(frozen=True)
 class ModuleInfo:
     path: str
     summary: str = ""
@@ -169,6 +198,7 @@ class ModuleInfo:
     uses_pytest: bool = False
     uses_unittest: bool = False
     error: str = ""
+    symbols: tuple[Symbol, ...] = ()    # public top-level classes and functions and the public methods of those classes
 
 
 @dataclass(frozen=True)
@@ -221,6 +251,7 @@ class PythonSummary:
         return max((module.python_requires for module in self._app_modules()), default=())
 
 
+@lru_cache(maxsize=65536)
 def is_test_path(path: str) -> bool:
     parts = PurePosixPath(path).parts
     name = parts[-1].lower() if parts else ""
@@ -314,7 +345,8 @@ def _docstring_paragraphs(docstring: str) -> list[tuple[str, str]]:
 
 
 def shorten(text: str, limit: int) -> str:
-    """text, or its longest leading clause that fits in limit and closes its brackets; else cut at a word with an ellipsis."""
+    """text, or its longest leading clause that fits in limit and closes its brackets; else the text up to a
+    closing bracket; else cut at a word, outside any bracket, with an ellipsis."""
     if len(text) <= limit:
         return text
     heads = []
@@ -334,7 +366,15 @@ def shorten(text: str, limit: int) -> str:
                 and not following.startswith(("and ", "or ")) and len(pieces[count - 1].split()) >= 3
                 and head.count("(") == head.count(")")):
             return head.rstrip(" .,;:") + "."
-    return text[: limit - 1].rsplit(" ", 1)[0].rstrip(" .,;:(") + "…"
+    closing = [index + 1 for index, char in enumerate(text[:limit - 1]) if char == ")"]
+    for end in reversed(closing):       # an aside that closes is a natural place to stop
+        head = text[:end]
+        if end >= 2 * limit // 3 and head.count("(") == head.count(")"):
+            return head + "."
+    head = text[: limit - 1].rsplit(" ", 1)[0]
+    if head.count("(") > head.count(")"):   # never leave a bracket open: stop before the aside instead
+        head = head[: head.rfind("(")]
+    return head.rstrip(" .,;:(") + "…"
 
 
 def first_sentence(text: str) -> str:
@@ -346,7 +386,9 @@ def first_sentence(text: str) -> str:
 
 def describe_docstring(docstring: str) -> tuple[str, str, dict[str, str]]:
     """(summary, purpose, sections) from a module docstring; see Settings / parameters above."""
-    clean = "".join(char if char.isprintable() or char in "\n\t" else " " for char in docstring)
+    clean = docstring
+    if not docstring.replace("\n", "").replace("\t", "").isprintable():   # the common case skips the per-character pass
+        clean = "".join(char if char.isprintable() or char in "\n\t" else " " for char in docstring)
     sections = header_sections(clean)
     purpose = as_paragraph(sections.get("Purpose", ""))
     if len(purpose.split()) < MIN_PURPOSE_WORDS:
@@ -456,6 +498,50 @@ def _imported_names(tree: ast.Module) -> tuple[tuple[str, str, str], ...]:
                  for alias in node.names if alias.name != "*")
 
 
+_CONTEXTS = (ast.Load, ast.Store, ast.Del)
+
+
+def _walk(tree: ast.AST):
+    """Every node of tree in the order ast.walk gives (breadth first, fields in order), skipping the Load, Store,
+    and Del markers that every name carries; faster than ast.walk because it reads the fields directly."""
+    todo = deque([tree])
+    AST = ast.AST
+    while todo:
+        node = todo.popleft()
+        yield node
+        for field_name in node._fields:
+            value = getattr(node, field_name, None)
+            if type(value) is list:
+                todo.extend(item for item in value if isinstance(item, AST) and not isinstance(item, _CONTEXTS))
+            elif isinstance(value, AST) and not isinstance(value, _CONTEXTS):
+                todo.append(value)
+
+
+def _symbols(tree: ast.Module) -> tuple[Symbol, ...]:
+    """The public classes and functions at the top of a module, and the public methods of those classes."""
+    out = []
+
+    def add(node, kind: str, prefix: str = "") -> None:
+        if node.name.startswith("_"):
+            return
+        if isinstance(node, ast.ClassDef):
+            arguments = ", ".join(ast.unparse(base) for base in node.bases)
+        else:
+            arguments = ast.unparse(node.args)
+        out.append(Symbol(kind, prefix + node.name, node.lineno, f"{prefix}{node.name}({arguments})",
+                          first_sentence(ast.get_docstring(node) or "")))
+
+    for node in tree.body:
+        if isinstance(node, ast.ClassDef):
+            add(node, "Class")
+            for child in node.body:
+                if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    add(child, "Method", node.name + ".")
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            add(node, "Function")
+    return tuple(out)
+
+
 def analyze_module(root: Path, relative: PurePosixPath, imported: dict[str, str] | None = None) -> ModuleInfo:
     path = root.joinpath(*relative.parts)
     name = relative.as_posix()
@@ -467,7 +553,7 @@ def analyze_module(root: Path, relative: PurePosixPath, imported: dict[str, str]
         return ModuleInfo(name, error=f"could not be read ({exc.strerror or exc})")
     try:
         tree = ast.parse(source, filename=name)
-        nodes = list(ast.walk(tree))
+        nodes = list(_walk(tree))
     except (SyntaxError, ValueError) as exc:
         line = getattr(exc, "lineno", None)
         return ModuleInfo(name, error=f"does not parse (line {line})" if line else "does not parse")
@@ -484,33 +570,41 @@ def analyze_module(root: Path, relative: PurePosixPath, imported: dict[str, str]
     uses_sys_argv = False
     tests = 0
     for node in nodes:
-        if isinstance(node, ast.Import):
+        kind = type(node)
+        if kind is ast.Import:
             for alias in node.names:
                 imports.add(alias.name.split(".")[0])
                 dotted.add(alias.name)
-        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
-            imports.add(node.module.split(".")[0])
-            dotted.add(node.module)
-            dotted.update(f"{node.module}.{alias.name}" for alias in node.names if alias.name != "*")
-        elif _is_dotted(node, "sys", "argv"):
-            uses_sys_argv = True
-        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-            if node.func.attr == "add_argument":
-                option = _option(node, names)
-                if option:
-                    options.append(option)
-            elif node.args and (_is_dotted(node.func, "os", "getenv")
-                                or (node.func.attr == "get" and _is_dotted(node.func.value, "os", "environ"))):
-                if _string(node.args[0]):
-                    env_vars.add(_string(node.args[0]))
-        elif isinstance(node, ast.Subscript) and _is_dotted(node.value, "os", "environ") and _string(node.slice):
-            env_vars.add(_string(node.slice))
-        elif isinstance(node, ast.Compare) and len(node.comparators) == 1:
-            sides = (node.left, node.comparators[0])
-            if any(_is_dotted(side, "sys", "version_info") for side in sides):
-                requires = max(requires, *(_version_tuple(side) for side in sides))
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test"):
-            tests += 1
+        elif kind is ast.ImportFrom:
+            if node.level == 0 and node.module:
+                imports.add(node.module.split(".")[0])
+                dotted.add(node.module)
+                dotted.update(f"{node.module}.{alias.name}" for alias in node.names if alias.name != "*")
+        elif kind is ast.Attribute:
+            if node.attr == "argv" and _is_dotted(node, "sys", "argv"):
+                uses_sys_argv = True
+        elif kind is ast.Call:
+            func = node.func
+            if type(func) is ast.Attribute:
+                if func.attr == "add_argument":
+                    option = _option(node, names)
+                    if option:
+                        options.append(option)
+                elif node.args and (_is_dotted(func, "os", "getenv")
+                                    or (func.attr == "get" and _is_dotted(func.value, "os", "environ"))):
+                    if _string(node.args[0]):
+                        env_vars.add(_string(node.args[0]))
+        elif kind is ast.Subscript:
+            if _is_dotted(node.value, "os", "environ") and _string(node.slice):
+                env_vars.add(_string(node.slice))
+        elif kind is ast.Compare:
+            if len(node.comparators) == 1:
+                sides = (node.left, node.comparators[0])
+                if any(_is_dotted(side, "sys", "version_info") for side in sides):
+                    requires = max(requires, *(_version_tuple(side) for side in sides))
+        elif kind is ast.FunctionDef or kind is ast.AsyncFunctionDef:
+            if node.name.startswith("test"):
+                tests += 1
     identity = {}
     settings = []
     for node in tree.body:
@@ -529,7 +623,7 @@ def analyze_module(root: Path, relative: PurePosixPath, imported: dict[str, str]
         test_count=tests if is_test_path(name) else 0,
         has_main_block=any(_is_main_block(node) for node in tree.body),
         uses_argparse="argparse" in imports, uses_sys_argv=uses_sys_argv, uses_tkinter="tkinter" in imports,
-        uses_pytest="pytest" in imports, uses_unittest="unittest" in imports,
+        uses_pytest="pytest" in imports, uses_unittest="unittest" in imports, symbols=_symbols(tree),
     )
 
 
@@ -540,23 +634,44 @@ def _entry_rank(module: ModuleInfo) -> tuple:
     return (not module.has_main_block, named, len(path.parts), module.path.lower())
 
 
-def _resolve_imported_help(root: Path, modules: tuple[ModuleInfo, ...]) -> tuple[ModuleInfo, ...]:
+def _cached(cache, root: Path, path: PurePosixPath, imported: dict[str, str] | None = None) -> ModuleInfo:
+    """analyze_module, or its remembered result (project/cache.py) while the file's size and modification time
+    match; a module read with imported texts is remembered under a key that also names those texts."""
+    if cache is None:
+        return analyze_module(root, path, imported)
+    try:
+        status = root.joinpath(*path.parts).stat()
+    except OSError:
+        return analyze_module(root, path, imported)
+    key = path.as_posix()
+    if imported:
+        key += "\0" + json.dumps(imported, sort_keys=True, ensure_ascii=False)
+    module = cache.get(key, status.st_size, status.st_mtime_ns)
+    if module is None:
+        module = analyze_module(root, path, imported)
+        cache.put(key, status.st_size, status.st_mtime_ns, module)
+    return module
+
+
+def _resolve_imported_help(root: Path, modules: tuple[ModuleInfo, ...], cache=None) -> tuple[ModuleInfo, ...]:
     """Read again, once, each module whose option help was left dynamic, with the texts it imports from the project."""
     by_name = {".".join(PurePosixPath(module.path).with_suffix("").parts): module for module in modules if not module.error}
-    out = []
-    for module in modules:
+
+    def resolved(module: ModuleInfo) -> ModuleInfo:
         imported = {local: by_name[source].constants[name] for local, source, name in module.imported_names
                     if source in by_name and name in by_name[source].constants}
         if imported and any(option.help_dynamic for option in module.options):
-            module = analyze_module(root, PurePosixPath(module.path), imported)
-        out.append(module)
-    return tuple(out)
+            return _cached(cache, root, PurePosixPath(module.path), imported)
+        return module
+    return tuple(ordered_map(resolved, modules))
 
 
-def analyze_python(root: Path, files: list[PurePosixPath] | tuple[PurePosixPath, ...]) -> PythonSummary:
+def analyze_python(root: Path, files: list[PurePosixPath] | tuple[PurePosixPath, ...], cache=None) -> PythonSummary:
     python_files = [path for path in files if path.suffix.lower() == ".py"]
-    modules = tuple(analyze_module(root, path) for path in python_files[:MAX_MODULES])
-    modules = _resolve_imported_help(root, modules)
+    modules = tuple(ordered_map(lambda path: _cached(cache, root, path), python_files[:MAX_MODULES]))
+    modules = _resolve_imported_help(root, modules, cache)
+    if cache is not None:
+        cache.save(path.as_posix() for path in python_files[:MAX_MODULES])
     # A project's own names: every module and every top-level folder that holds Python.
     internal_names = {path.stem for path in python_files} | {path.parts[0] for path in python_files if len(path.parts) > 1}
     imports = set().union(*(module.imports for module in modules)) if modules else set()

@@ -11,12 +11,14 @@ Decide which files of a project ReadmeBuilder looks at, and draw the project's f
 Communication / relationships
 -----------------------------
 Imports version.py (OUTPUT_FILENAMES and SETTINGS_FILENAME, so the tool's own files are never
-  scanned) and project/git.py (IgnoreRules). Imported by project/scan.py (list_project,
+  scanned), project/git.py (IgnoreRules), and project/parallel.py (ordered_map, so a project
+  search reads each level of folders on several threads; Progress; check_cancelled). Imported by project/scan.py (list_project,
   ProjectFiles), documents/write.py (TEMPORARY_PREFIX), documents/manifest.py (EXCLUDED_DIRS,
   EXCLUDED_FILES, EXCLUDED_SUFFIXES, recorded in the manifest), documents/analysis.py,
   documents/readme.py, documents/folders.py, and documents/collection.py (visible, for names
-  written into Markdown), cli.py (discover_projects, for --discover), gui/window.py (subfolders
-  and discover_projects), and tests/test_files.py and tests/test_git.py.
+  written into Markdown), cli.py (find_projects and found_row, for --discover), gui/window.py
+  (subfolders, find_projects, found_row, and FoundProject for Find Projects Inside), and
+  tests/test_files.py, tests/test_git.py, and tests/test_window.py.
 
 Settings / parameters
 ---------------------
@@ -37,12 +39,25 @@ list_project(root, gitignore=False) returns ProjectFiles: files (relative paths 
   sorted folders first, then case-insensitively.
 subfolders(folder) lists the folders directly inside one that a scan would enter, leaving out
   hidden folders (starting with a dot); the window uses it to add every folder at once.
-discover_projects(folder) returns every project at or below folder: a folder directly holding
-  one of PROJECT_MARKERS (version.py, pyproject.toml, package.json, setup.py, run.py, main.py,
-  app.py) is a project, and its own subfolders are not searched further. folder itself is
-  returned alone when it is a project. The search follows subfolders' rules, goes at most
-  MAX_DISCOVER_DEPTH (12) levels down, stops at MAX_DISCOVERED (500) projects, and returns them
-  sorted by path.
+find_projects(folder, nested=False) returns FoundProject(path, markers, inside) for every project
+  at or below folder, sorted by path; markers are the files that make the folder a project, and
+  found_row(base, project) writes one as "apps/tool   (run.py, version.py)" or, nested,
+  "apps/tool/plugin   (pyproject.toml; inside apps/tool)". A folder is a project when it directly
+  holds one of PROJECT_MARKERS: STRONG_MARKERS (version.py, pyproject.toml, setup.py, setup.cfg,
+  package.json) or run.py, main.py, app.py, __main__.py; a folder of .bcc files counts too
+  (BCC_MARKER). folder itself is returned when it is a project, and its subfolders are still
+  searched, so a monorepo root with its own pyproject.toml does not hide the projects in it.
+  Below any project, only strong markers and BCC sources count, because run.py or main.py there is
+  usually a helper script, not a project of its own; a project below another project the search
+  found is returned only with nested=True. NOT_PROJECT_DIRS (tests, test, examples, example,
+  samples, sample, fixtures, docs, doc, demo, demos) are never searched, so a sample project in a
+  test folder is not mistaken for a real one. The search follows subfolders' rules, reads one
+  level of folders at a time on project/parallel.py threads, goes at most MAX_DISCOVER_DEPTH (12)
+  levels down, and stops at MAX_DISCOVERED (500) projects. With progress, each level reports a
+  project/parallel.py Progress ("Looking for projects", the projects found so far, and how many
+  folders were searched). list_project checks project/parallel.py check_cancelled at every folder,
+  so a cancelled run stops in the middle of a large walk. project_markers(folder) and
+  is_project_folder(folder) test one folder.
 
 Edge cases
 ----------
@@ -57,9 +72,9 @@ Known limitations
 -----------------
 Exclusions are fixed; there is no setting to change them. A folder named like an excluded folder
   (a source folder called build, for example) is skipped too. .gitignore rules apply only when
-  asked for, with the limits listed in project/git.py. discover_projects recognises Python and
-  Node.js projects by their marker files; a project with none of them, such as a folder of BCC
-  sources, is not discovered and has to be given by its own folder.
+  asked for, with the limits listed in project/git.py. find_projects recognises Python, Node.js, and
+  BCC projects by their marker files; a project with none of them has to be added by its own
+  folder. A BCC project whose .bcc files are all in a subfolder is found at that subfolder.
 
 Examples
 --------
@@ -78,9 +93,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 import os
+import time
 import unicodedata
 
 from project.git import IgnoreRules
+from project.parallel import Progress, check_cancelled, ordered_map
 from version import OUTPUT_FILENAMES, SETTINGS_FILENAME
 
 EXCLUDED_DIRS = frozenset({
@@ -96,7 +113,11 @@ EXCLUDED_FILES = frozenset({
 })
 EXCLUDED_SUFFIXES = frozenset({".pem", ".key", ".crt", ".pfx", ".p12", ".ppk", ".kdbx", ".pyc", ".pyo"})
 MAX_TREE_ENTRIES = 500
-PROJECT_MARKERS = frozenset({"version.py", "pyproject.toml", "package.json", "setup.py", "run.py", "main.py", "app.py"})
+STRONG_MARKERS = frozenset({"version.py", "pyproject.toml", "setup.py", "setup.cfg", "package.json"})
+PROJECT_MARKERS = STRONG_MARKERS | {"run.py", "main.py", "app.py", "__main__.py"}
+BCC_MARKER = "*.bcc sources"
+NOT_PROJECT_DIRS = frozenset({"tests", "test", "examples", "example", "samples", "sample", "fixtures", "docs", "doc",
+                              "demo", "demos"})
 MAX_DISCOVER_DEPTH = 12
 MAX_DISCOVERED = 500
 
@@ -150,6 +171,7 @@ def list_project(root: Path, gitignore: bool = False) -> ProjectFiles:
     rules = IgnoreRules.for_project(root) if gitignore else None
 
     def children(folder: str, relative: PurePosixPath) -> list[os.DirEntry] | None:
+        check_cancelled()       # a long walk stops at the next folder once the run is cancelled
         try:
             with os.scandir(folder) as iterator:
                 entries = list(iterator)
@@ -207,30 +229,90 @@ def list_project(root: Path, gitignore: bool = False) -> ProjectFiles:
     return ProjectFiles(tuple(files), tuple(tree), truncated, counts["links"], counts["unreadable"], counts["ignored"])
 
 
-def is_project_folder(folder: Path) -> bool:
-    """True when folder directly holds one of PROJECT_MARKERS."""
+@dataclass(frozen=True)
+class FoundProject:
+    path: Path
+    markers: tuple[str, ...]     # the marker files (or "*.bcc sources") that make it a project, as named on disk
+    inside: Path | None = None   # the project it sits in, for a nested project; None at the top level
+
+    @property
+    def why(self) -> str:
+        return ", ".join(self.markers)
+
+
+def project_markers(folder: Path) -> tuple[str, ...]:
+    """The PROJECT_MARKERS folder directly holds, with "*.bcc sources" for BCC files; () when it is not a project."""
     try:
         with os.scandir(folder) as iterator:
-            names = {entry.name.lower() for entry in iterator if entry.is_file(follow_symlinks=False)}
+            names = sorted(entry.name for entry in iterator if entry.is_file(follow_symlinks=False))
     except OSError:
-        return False
-    return bool(names & PROJECT_MARKERS)
+        return ()
+    found = tuple(name for name in names if name.lower() in PROJECT_MARKERS)
+    if not found and any(name.lower().endswith(".bcc") for name in names):
+        found = (BCC_MARKER,)
+    return found
 
 
-def discover_projects(folder: Path) -> list[Path]:
-    """Every project at or below folder: a project's own subfolders are not searched for more projects."""
+def is_project_folder(folder: Path) -> bool:
+    """True when folder directly holds one of PROJECT_MARKERS or BCC sources."""
+    return bool(project_markers(folder))
+
+
+def _searched(folder: Path) -> list[Path]:
+    """The subfolders a project search looks into: what a scan enters, less tests, examples, and documentation."""
+    return [child for child in subfolders(folder) if child.name.lower() not in NOT_PROJECT_DIRS]
+
+
+def find_projects(folder: Path, nested: bool = False, progress=None) -> list[FoundProject]:
+    """Every project at or below folder, with the markers that make each one a project, sorted by path.
+
+    folder is the area searched: it is returned when it is a project itself, and its subfolders are
+    searched all the same, so a monorepo root with its own pyproject.toml does not hide the
+    projects inside it. Below any project, folder included, only strong markers (STRONG_MARKERS)
+    count, because run.py or main.py there is usually a helper script, not a project of its own.
+    A project below another project the search found is returned only with nested=True, with
+    inside naming the outer one; the projects directly in a searched folder that is itself a
+    project are returned as top-level projects. Folders are read level by level on
+    project/parallel.py threads; progress, when given, receives a Progress after each level.
+    """
     folder = Path(folder)
-    if is_project_folder(folder):
-        return [folder]
-    found: list[Path] = []
-    queue = [(folder, 0)]
-    while queue and len(found) < MAX_DISCOVERED:
-        current, depth = queue.pop(0)
-        for child in subfolders(current):
-            if len(found) >= MAX_DISCOVERED:
-                break
-            if is_project_folder(child):
-                found.append(child)
-            elif depth + 1 < MAX_DISCOVER_DEPTH:
-                queue.append((child, depth + 1))
-    return sorted(found, key=lambda path: str(path).lower())
+    found: list[FoundProject] = []
+    own = project_markers(folder)
+    if own:
+        found.append(FoundProject(folder, own))
+    # (folder to search, the project found by the search that holds it, whether only strong markers count)
+    level: list[tuple[Path, Path | None, bool]] = [(folder, None, bool(own))]
+    started, searched = time.monotonic(), 1
+    for _depth in range(MAX_DISCOVER_DEPTH):
+        if not level or len(found) >= MAX_DISCOVERED:
+            break
+        children = ordered_map(lambda entry: [(child, entry[1], entry[2]) for child in _searched(entry[0])], level)
+        entries = [entry for group in children for entry in group]
+        markers = ordered_map(lambda entry: project_markers(entry[0]), entries)
+        level = []
+        for (child, owner, strong_only), marks in zip(entries, markers):
+            if strong_only:
+                marks = tuple(mark for mark in marks if mark.lower() in STRONG_MARKERS or mark == BCC_MARKER)
+            if not marks:
+                level.append((child, owner, strong_only))
+                continue
+            if len(found) < MAX_DISCOVERED and (owner is None or nested):
+                found.append(FoundProject(child, marks, owner))
+            level.append((child, owner or child, True))
+        searched += len(entries)
+        if progress is not None:     # how many folders have been looked at and how many projects found so far
+            progress(Progress("Looking for projects", len(found), 0, (f"{searched} folders searched",), (),
+                              time.monotonic() - started))
+    return sorted(found, key=lambda project: (str(project.path).lower(), str(project.path)))
+
+
+def found_row(base: Path, project: FoundProject) -> str:
+    """One found project as a line: its path relative to base, then why it counts and the project it sits in."""
+    def relative(path: Path) -> str:
+        try:
+            text = path.relative_to(base).as_posix()
+        except ValueError:
+            return str(path)
+        return "." if text == "." else text
+    where = f"; inside {relative(project.inside)}" if project.inside is not None else ""
+    return f"{visible(relative(project.path))}   ({project.why}{where})"

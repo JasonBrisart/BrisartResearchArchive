@@ -4,8 +4,9 @@ File: tests/test_python_code.py
 Purpose
 -------
 Verify the Python analysis (project/python_code.py). shorten keeps the longest whole leading
-  clause that fits, never one that leaves a bracket open, and cuts at a word only when no clause
-  fits, using a phrase-ending comma before an ellipsis but never a comma inside a list; settings
+  clause that fits, never one that leaves a bracket open, ends after a closed aside rather than
+  cutting a word after it, and cuts at a word only when no clause fits, using a phrase-ending
+  comma before an ellipsis but never a comma inside a list, and never leaving a bracket open; settings
   files are read from SETTINGS or CONFIG constants naming a bare file, and not from paths, other
   names, or test modules; help built from a constant imported from another project module is
   worked out, a name no module defines stays dynamic, and only store_true/store_false options are
@@ -215,6 +216,13 @@ class ShortenAndSettingsTests(ProjectCase):
         self.assertTrue(shorten("Define the standard, the one layout the tool writes, checks, documents, prints, and stores for every "
                                 "project in the archive", 80)
                         .endswith("…"), "a comma inside a list is never an ending")
+        aside = ("Lay a draft out in a template the author supplies, for a project that must match a house layout "
+                 "(a journal's software page, a department's format) while keeping the content")
+        self.assertEqual(shorten(aside, 170), "Lay a draft out in a template the author supplies, for a project that must match "
+                                              "a house layout (a journal's software page, a department's format).",
+                         "a closed aside is a better ending than a word cut after it")
+        open_bracket = "alpha beta gamma delta epsilon(one two three four five six seven eight nine ten eleven"
+        self.assertEqual(shorten(open_bracket, 60), "alpha beta gamma delta epsilon…", "an ellipsis never leaves a bracket open")
         words = "word " * 60
         self.assertTrue(shorten(words, 50).endswith("word…") and len(shorten(words, 50)) <= 50, "no clause: cut at a word")
 

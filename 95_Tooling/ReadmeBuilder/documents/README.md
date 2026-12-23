@@ -1,8 +1,8 @@
-<!-- Written by ReadmeBuilder v3.6.0 on 2026-12-22 08:09:32 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
+<!-- Written by ReadmeBuilder v3.8.1 on 2026-12-22 11:37:28 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
 
 # documents/
 
-The writing half of ReadmeBuilder. Each module turns the `ProjectScan` from `project/` into one kind of output, `build.py` runs them for one project or a collection, and `write.py` puts the results on disk all-or-nothing. Keeping every output here means the command line and the window produce exactly the same files through one call.
+Writes README_ANALYSIS.md, the record behind the draft: where every fact in README_DRAFT.md came from.
 
 ## Contents
 
@@ -21,15 +21,15 @@ The writing half of ReadmeBuilder. Each module turns the `ProjectScan` from `pro
 | `purpose.py` | Infers what kind of project a scan describes. |
 | `readme.py` | Writes README_DRAFT.md for one project in the Brisart README Standard (documents/standard.py). |
 | `standard.py` | Defines the Brisart README Standard, the one README layout ReadmeBuilder writes, checks, and documents. |
-| `template.py` | Lays a project README draft out in a template the author supplies, for a project that must match a house layout (a journal's software-availability page, a department's README format) while keeping… |
+| `template.py` | Lays a project README draft out in a template the author supplies, for a project that must match a house layout (a journal's software-availability page, a department's README format). |
 | `wording.py` | Sets how technical a README draft sounds, at one of 201 positions from 0 (plain terms, for someone who has never used a terminal) to 200 (technical terms, for a developer). |
 | `write.py` | Puts a planned set of files on disk so that a run either changes every file it planned or none of them, even when a write fails part way or the program is stopped in the middle. |
 
 ## How It Connects
 
-- Uses: `project/files.py`, `project/kinds.py`, `project/metadata.py`, `project/python_code.py`, `project/scan.py`, `version.py`
+- Uses: `project/files.py`, `project/kinds.py`, `project/metadata.py`, `project/parallel.py`, `project/python_code.py`, `project/scan.py`, `version.py`
 - Used by: `cli.py`, `gui/window.py`
 
 ## Tests
 
-Exercised by `tests/test_bcc_code.py`, `tests/test_cli.py`, `tests/test_documents.py`, `tests/test_guide.py`, `tests/test_keep.py`, `tests/test_metadata.py`, `tests/test_publication.py`, `tests/test_purpose.py`, `tests/test_template.py`, `tests/test_window.py`, `tests/test_wording.py`, `tests/test_write.py`.
+Exercised by `tests/test_bcc_code.py`, `tests/test_cache.py`, `tests/test_cli.py`, `tests/test_documents.py`, `tests/test_guide.py`, `tests/test_keep.py`, `tests/test_metadata.py`, `tests/test_parallel.py`, `tests/test_publication.py`, `tests/test_purpose.py`, `tests/test_template.py`, `tests/test_window.py`, `tests/test_wording.py`, `tests/test_write.py`.

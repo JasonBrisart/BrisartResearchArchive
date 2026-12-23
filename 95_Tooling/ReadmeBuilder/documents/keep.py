@@ -11,7 +11,8 @@ Communication / relationships
 -----------------------------
 Imports nothing from the application. Imported by documents/readme.py (kept_blocks and place,
   for the project draft), documents/folders.py (kept_blocks, for folder drafts), and
-  documents/check.py (kept_blocks, whose problems the README check reports).
+  documents/check.py (kept_blocks, whose problems the README check reports), and documents/build.py
+  (dropped, for the warning before a run would lose kept text).
   tests/test_keep.py exercises it directly and through create_readme_draft.
 
 Settings / parameters
@@ -22,8 +23,10 @@ A block starts with a line holding only <!-- readmebuilder:keep --> or
   finds the block again. kept_blocks(text) returns (blocks, problems): KeptBlock(name, section,
   text, line) for every closed block, in order, where section is the title of the nearest level-2
   heading above it ("" before the first one), and problems as sentences. place(sections, blocks)
-  appends each block to the end of the section with the same title and returns the names of
-  the blocks it could not place, with the reason.
+  appends each block to the end of the section with the same title and returns the blocks it
+  could not place. dropped(old_text, new_text) names the closed blocks of old_text whose text
+  new_text does not carry unchanged; documents/build.py uses it to warn before a run would lose
+  one.
 
 Edge cases
 ----------
@@ -120,3 +123,9 @@ def place(sections: list[tuple[str, list[str]]], blocks) -> tuple[str, ...]:
         else:
             unplaced.append(block)
     return tuple(unplaced)
+
+
+def dropped(old_text: str, new_text: str) -> tuple[str, ...]:
+    """The names of the closed keep blocks in old_text whose text new_text does not carry unchanged."""
+    carried = {block.text for block in kept_blocks(new_text)[0]}
+    return tuple(block.name for block in kept_blocks(old_text)[0] if block.text not in carried)

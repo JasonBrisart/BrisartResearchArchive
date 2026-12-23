@@ -4,8 +4,9 @@ File: tests/support.py
 Purpose
 -------
 Hold the setup the test files share: put the application folder on sys.path so tests import
-  project/, documents/, cli.py, and version.py the way run.py does, and build small throwaway
-  projects.
+  project/, documents/, cli.py, and version.py the way run.py does, build small throwaway
+  projects, and keep remembered scans (project/cache.py) in a temporary folder through
+  XDG_CACHE_HOME and LOCALAPPDATA, which run.py processes started by tests inherit.
 
 Communication / relationships
 -----------------------------
@@ -43,6 +44,9 @@ Inside a test file:
 """
 
 from pathlib import Path
+import atexit
+import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -50,6 +54,12 @@ import unittest
 APP_ROOT = Path(__file__).resolve().parents[1]
 if str(APP_ROOT) not in sys.path:
     sys.path.insert(0, str(APP_ROOT))
+
+# Every test, and every run.py a test starts, keeps remembered scans (project/cache.py) in one
+# temporary folder, never in the real cache of the person running the tests.
+CACHE_HOME = tempfile.mkdtemp(prefix="readmebuilder-test-cache-")
+os.environ["XDG_CACHE_HOME"] = os.environ["LOCALAPPDATA"] = CACHE_HOME
+atexit.register(shutil.rmtree, CACHE_HOME, True)
 
 
 class ProjectCase(unittest.TestCase):

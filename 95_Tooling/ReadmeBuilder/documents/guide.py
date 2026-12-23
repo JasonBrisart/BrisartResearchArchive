@@ -5,19 +5,22 @@ Purpose
 -------
 Write the README's code guide at one of 200 detail levels. Levels 1-40 are the Tour: up to four
   lines saying what the program is, how to use it, what it is for, and what to keep in mind, the
-  same at every level, for someone deciding whether the project is what they need. From 41 the level picks both how the
-  guide is written (four voices, from a table of files to a line-numbered symbol reference) and
-  how much it shows (one more real finding per step), so each tick to the right gives a more
-  specific guide, and each 40-step band reads differently.
+  same at every level, for someone deciding whether the project is what they need. From 41 the
+  level picks both how the guide is written (four voices, from a table of files to a
+  line-numbered symbol reference) and how many names it shows inside the files (one more per
+  step), so each tick to the right gives a more specific guide, and each 40-step band reads
+  differently. Every file always has its row; the level only decides how much is named inside.
 
 Communication / relationships
 -----------------------------
-Imports ast, project/scan.py (ProjectScan, including its BCC files, run_command, and
-  example_command), project/files.py (visible), project/kinds.py (file_role), project/metadata.py
-  (read_text), project/python_code.py (first_sentence, is_test_path, shorten, statements),
-  documents/purpose.py (detect_purposes, for the Tour's "What it is for"), and
-  documents/markdown.py (code, table). Imported by documents/readme.py (How It Works:
-  reading_guide with describe, BAND), gui/window.py (describe_level, the line under the detail slider), and
+Imports project/scan.py (ProjectScan, including its BCC files, run_command, and
+  example_command, and each module's symbols from project/python_code.py, so no file is parsed a
+  second time), project/files.py (visible), project/kinds.py (file_role), project/python_code.py
+  (first_sentence, is_test_path, shorten, statements),
+  documents/purpose.py (detect_purposes, for the Tour's "What it is for"), documents/wording.py
+  (described, so every row reads as a description), and documents/markdown.py (code, table).
+  Imported by documents/readme.py (How It Works: reading_guide with describe, BAND, and
+  VERSION_REQUIREMENT, which Known Limitations also leaves to Requirements), gui/window.py (describe_level, the line under the detail slider), and
   tests/test_guide.py and tests/test_bcc_code.py.
 
 Settings / parameters
@@ -36,24 +39,28 @@ reading_guide(scan, level, describe=True): level 0 returns "" (broadest README, 
     which Requirements already states), cut to a whole clause under KEEP_IN_MIND_CHARS (160);
     left out when there is none. Files, folders, and code are left to the later voices.
   - 1 Orientation (one table row per file: what it is and what is inside), 2 Task map (one row per
-    file: the responsibility, the file, and its main parts), 3 Walkthrough (per-file public API),
-    4 Reference (symbol index), each under "### Where to look in the code".
-  In Orientation and Task map the classes, functions, methods, and jobs found are named inside
-  their file's row (_by_file, _parts) rather than given rows of their own, so a README at the
-  default level has one row per file, and each step still adds one name. Row descriptions are cut
-  to ROW_CHARS (120). step = (level - 1) % 40 adds, cumulatively: roles for non-Python files
-  (step >= 10), line numbers (>= 20), and, in Walkthrough and Reference, first docstring sentences
-  (>= 30). These voices show the first `level` findings in a fixed order: entry point, other
-  modules, their public classes, functions, and methods, then each BCC file with its jobs
-  (project/bcc_code.py, kind "Job"), then other files. Parsing stops at MAX_PARSE_BYTES per file.
+    file: what it does, the file, and its main parts), 3 Walkthrough (each file once, with its
+    public API under it), 4 Reference (symbol index), each under "### Where to look in the code".
+  Every voice from 41 lists every file, in a fixed order: entry point, other modules, each BCC
+  file, then other files (from step 10). The classes, functions, methods, and jobs found
+  (project/bcc_code.py, kind "Job") are named under their file, and `level` of them are shown,
+  shared out by _allotted one name per file in turn: every file shows its first part before any
+  file shows its second, so the last files never come up empty however many parts the first ones
+  have. A file with more parts than it shows says "and N more" (Reference counts them under its
+  table). Descriptions go through documents/wording.py described, so rows read "Runs ...", not a
+  mix of "Run ..." and "Runs ...". Row descriptions are cut to ROW_CHARS (120). step = (level - 1)
+  % 40 adds, cumulatively: roles for non-Python files (step >= 10), line numbers (>= 20), and, in
+  Walkthrough and Reference, first docstring sentences (>= 30). The symbols are the ones
+  project/python_code.py found while scanning, so a file too large to parse there has none.
   describe_level(level) is the line the window shows under the detail slider.
 
 Edge cases
 ----------
 Files that fail to parse still appear as modules without symbols. A project with no description
   is "A Python command-line tool." (or its other project type) in the Tour. Private names (leading
-  underscore) are skipped. With fewer findings than the level, extra steps change nothing until
-  the next knob or voice; small projects therefore have fewer distinct guides than large ones.
+  underscore) are skipped. With fewer parts than the level, extra steps change nothing until the
+  next knob or voice; small projects therefore have fewer distinct guides than large ones. A file
+  with no public names has an empty parts cell, never "and 0 more".
 
 Known limitations
 -----------------
@@ -75,7 +82,6 @@ Examples
 
 from __future__ import annotations
 
-import ast
 import re
 from dataclasses import dataclass
 from pathlib import PurePosixPath
@@ -85,20 +91,18 @@ from documents.markdown import code, table
 from documents.wording import described
 from project.files import visible
 from project.kinds import file_role
-from project.metadata import read_text
 from project.python_code import first_sentence, is_test_path, shorten, statements
 from project.scan import ProjectScan
 
 MAX_LEVEL = 200
 BAND = 40
-MAX_PARSE_BYTES = 400_000
 ROW_CHARS = 120
 KEEP_IN_MIND_CHARS = 160
 VERSION_REQUIREMENT = re.compile(r"\b(?:needs|requires)\b.*\bPython \d", re.IGNORECASE)
 VOICES = (
     ("Tour", "What the program is, how to use it, what it is for, and what to keep in mind, for someone deciding whether it is what they need."),
     ("Orientation", "What each file is, so you know which one to open first."),
-    ("Task map", "Each responsibility and the file that owns it, so a change starts in the right place."),
+    ("Task map", "What each file does and its main parts, so a change starts in the right place."),
     ("Walkthrough", "Each file's public classes and functions, for someone about to edit it."),
     ("Reference", "Every public symbol with its signature, for someone working in the code."),
 )
@@ -114,41 +118,12 @@ class Finding:
     doc: str = ""
 
 
-def _symbols(scan: ProjectScan, path: str) -> list[Finding]:
-    file = scan.root.joinpath(*PurePosixPath(path).parts)
-    try:
-        if file.stat().st_size > MAX_PARSE_BYTES:
-            return []
-        tree = ast.parse(read_text(file))
-    except (OSError, SyntaxError, ValueError):
-        return []
-    out = []
-
-    def add(node, kind, prefix=""):
-        if node.name.startswith("_"):
-            return
-        args = ast.unparse(node.args) if not isinstance(node, ast.ClassDef) else ", ".join(ast.unparse(b) for b in node.bases)
-        out.append(Finding(path, kind, prefix + node.name, node.lineno, f"{prefix}{node.name}({args})",
-                           first_sentence(ast.get_docstring(node) or "")))
-
-    for node in tree.body:
-        if isinstance(node, ast.ClassDef):
-            add(node, "Class")
-            for child in node.body:
-                if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    add(child, "Method", node.name + ".")
-        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            add(node, "Function")
-    return out
-
-
 def findings(scan: ProjectScan) -> list[Finding]:
     modules = [m for m in scan.python.modules if not is_test_path(m.path)]
     modules.sort(key=lambda m: (m.path != scan.entry_point, m.path.count("/"), m.path))
     items = [Finding(m.path, "Module", m.path, 0, "", m.summary or file_role(PurePosixPath(m.path))) for m in modules]
-    for m in modules:
-        if not m.error:
-            items += _symbols(scan, m.path)
+    for m in modules:       # the symbols come from the scan's own parse of each module; nothing is read again
+        items += [Finding(m.path, symbol.kind, symbol.name, symbol.line, symbol.signature, symbol.doc) for symbol in m.symbols]
     bcc = sorted((b for b in scan.bcc if not is_test_path(b.path) and not b.error), key=lambda b: (b.path.count("/"), b.path))
     for b in bcc:
         items.append(Finding(b.path, "Module", b.path, 0, "", b.summary or file_role(PurePosixPath(b.path))))
@@ -166,7 +141,7 @@ def _where(item: Finding, lines: bool) -> str:
 
 
 def _task(item: Finding) -> str:
-    return item.doc.rstrip(".") if item.doc else f"Everything in {code(visible(item.path))}"
+    return described(item.doc).rstrip(".") if item.doc else f"Everything in {code(visible(item.path))}"
 
 
 def _by_file(items: list[Finding]) -> list[tuple[Finding, list[Finding]]]:
@@ -180,9 +155,34 @@ def _by_file(items: list[Finding]) -> list[tuple[Finding, list[Finding]]]:
     return list(groups.values())
 
 
-def _parts(parts: list[Finding], lines: bool) -> str:
-    """The classes, functions, methods, and jobs a grouped row names, with line numbers once that knob is on."""
-    return ", ".join(code(part.name) + (f" ({part.line})" if lines and part.line else "") for part in parts)
+def _allotted(groups: list[tuple[Finding, list[Finding]]], budget: int) -> list[tuple[Finding, list[Finding], int]]:
+    """Each file with the parts shown at this budget and how many are left out.
+
+    The budget is shared out one name per file in turn, in file order, so every file shows its first
+    part before any file shows its second, and each extra step shows one more name somewhere.
+    """
+    shown: list[list[Finding]] = [[] for _group in groups]
+    depth, left = 0, budget
+    while left > 0:
+        added = False
+        for index, (_item, parts) in enumerate(groups):
+            if left > 0 and depth < len(parts):
+                shown[index].append(parts[depth])
+                left -= 1
+                added = True
+        if not added:
+            break
+        depth += 1
+    return [(item, shown[index], len(parts) - len(shown[index])) for index, (item, parts) in enumerate(groups)]
+
+
+def _parts(parts: list[Finding], lines: bool, hidden: int = 0) -> str:
+    """The classes, functions, methods, and jobs a grouped row names, with line numbers once that knob is on,
+    and how many more the file has."""
+    text = ", ".join(code(part.name) + (f" ({part.line})" if lines and part.line else "") for part in parts)
+    if hidden:
+        text += (", " if text else "") + f"and {hidden} more"
+    return text
 
 
 MEANT_FOR = {      # documents/purpose.py labels that say what a project is for; interfaces are said under "How to use it"
@@ -258,34 +258,40 @@ def reading_guide(scan: ProjectScan, level: int, describe: bool = True) -> str:
     if band == 0:
         return tour(scan, describe)
     roles, lines, docs = step >= 10, step >= 20, step >= 30
-    items = [i for i in findings(scan) if roles or i.kind != "File"][:level]
-    if not items:
+    groups = _allotted(_by_file([i for i in findings(scan) if roles or i.kind != "File"]), level)
+    if not groups:
         return ""
     name, intent = VOICES[band]
     head = f"### Where to look in the code\n\n**{name}:** {intent}\n\n"
-    if band <= 2:
-        groups = _by_file(items)
-        if band == 1:
-            rows = [(code(visible(item.path)), shorten(described(item.doc), ROW_CHARS) if item.doc else "-", _parts(parts, lines))
-                    for item, parts in groups]
-            return head + table(("Open", "What it is", "Inside"), rows)
-        rows = [(shorten(_task(item), ROW_CHARS).rstrip("."), code(visible(item.path)), _parts(parts, lines)) for item, parts in groups]
-        return head + table(("To work on", "Open", "Main parts"), rows)
+    if band == 1:
+        rows = [(code(visible(item.path)), shorten(described(item.doc), ROW_CHARS) if item.doc else "-",
+                 _parts(parts, lines, hidden)) for item, parts, hidden in groups]
+        return head + table(("Open", "What it is", "Inside"), rows)
+    if band == 2:
+        rows = [(shorten(_task(item), ROW_CHARS).rstrip("."), code(visible(item.path)), _parts(parts, lines, hidden))
+                for item, parts, hidden in groups]
+        return head + table(("What it does", "Open", "Main parts"), rows)
     if band == 3:
-        parts, current = [], None
-        for i in items:
-            if i.path != current:
-                current = i.path
-                parts.append(f"\n**{code(visible(i.path))}**" + (f": {i.doc}" if i.doc and i.kind in ("Module", "File") else ""))
-                if i.kind in ("Module", "File"):
-                    continue
-            label = code(i.signature or i.name) + (f" (line {i.line})" if lines and i.line else "")
-            parts.append(f"- {i.kind} {label}" + (f": {i.doc}" if docs and i.doc else ""))
-        return head + "\n".join(parts).lstrip("\n")
-    rows = [(code(visible(i.path)), str(i.line) if lines and i.line else "", i.kind,
-             code(i.signature) if i.signature else "", i.doc if docs or i.kind in ("Module", "File") else "")
-            for i in items]
-    return head + table(("File", "Line", "Kind", "Signature", "Description"), rows)
+        out = []
+        for item, parts, hidden in groups:
+            out.append(f"**{code(visible(item.path))}**" + (f": {described(item.doc)}" if item.doc else ""))
+            for part in parts:
+                label = code(part.signature or part.name) + (f" (line {part.line})" if lines and part.line else "")
+                out.append(f"- {part.kind} {label}" + (f": {described(part.doc)}" if docs and part.doc else ""))
+            if hidden:
+                out.append(f"- and {hidden} more")
+            out.append("")
+        return head + "\n".join(out).rstrip("\n")
+    rows, left_out = [], 0
+    for item, parts, hidden in groups:
+        left_out += hidden
+        for i in [item] + parts:
+            rows.append((code(visible(i.path)), str(i.line) if lines and i.line else "", i.kind,
+                         code(i.signature) if i.signature else "",
+                         described(i.doc) if docs or i.kind in ("Module", "File") else ""))
+    more = (f"\n\n{left_out} more public name{'s are' if left_out != 1 else ' is'} not listed at this level."
+            if left_out else "")
+    return head + table(("File", "Line", "Kind", "Signature", "Description"), rows) + more
 
 
 def describe_level(level: int) -> str:
@@ -300,5 +306,5 @@ def describe_level(level: int) -> str:
               and (label != "docstrings" or band >= 3)]
     if band == 0:
         return f"{level}: {name}. {intent} The same at every level from 1 to {BAND}."
-    return (f"{level}: {name}. {intent} Up to {level} finding" + ("s" if level != 1 else "")
-            + (f", with {', '.join(extras)}." if extras else "."))
+    return (f"{level}: {name}. {intent} Every file, with up to {level} names inside them"
+            + (f", and {', '.join(extras)}." if extras else "."))

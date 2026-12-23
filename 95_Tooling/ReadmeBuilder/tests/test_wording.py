@@ -10,7 +10,9 @@ Verify documents/wording.py, the 0-200 wording slider: position 100 writes the s
   describes each position; levels outside 0-200 are refused; and no voice states a fact more
   strongly than the scan found it (the offline phrases never say the code cannot reach a network,
   and every test_count phrase says the tests were counted, not run); and the word list is folded
-  in a <details> block and leaves out words that appear only in code blocks.
+  in a <details> block and leaves out words that appear only in code blocks. described turns an
+  instruction into a description, and a second verb joined by "and" with it, while nouns such as
+  "Set of helpers" and "its path and name." stay as they are.
 
 Communication / relationships
 -----------------------------
@@ -52,7 +54,12 @@ class WordingTests(ProjectCase):
         for given, expected in (("Run the tool.", "Runs the tool."), ("Be the one place.", "Is the one place."),
                                 ("Carry text over.", "Carries text over."), ("Verify the scan.", "Verifies the scan."),
                                 ("Set of helpers.", "Set of helpers."), ("Python source", "Python source"),
-                                ("The desktop window.", "The desktop window."), ("run lower case", "run lower case")):
+                                ("The desktop window.", "The desktop window."), ("run lower case", "run lower case"),
+                                ("Decide which files to read, and draw the tree.", "Decides which files to read, and draws the tree."),
+                                ("Scan it once and hold the result.", "Scans it once and holds the result."),
+                                ("Check the path and name.", "Checks the path and name."),
+                                ("Read a list and list of names.", "Reads a list and list of names."),
+                                ("Python source and run it", "Python source and run it")):
             with self.subTest(given=given):
                 self.assertEqual(wording.described(given), expected)
 

@@ -12,7 +12,8 @@ Read Brisart Custom Code (.bcc) source files for the two things a README needs a
 
 Communication / relationships
 -----------------------------
-Imports project/python_code.py (first_sentence, header_sections). Imported by
+Imports project/python_code.py (first_sentence, header_sections) and project/parallel.py
+  (ordered_map, so .bcc files are read on several threads, in file order). Imported by
   project/scan.py (analyze_bcc, BccModule, stored on ProjectScan.bcc), documents/guide.py (jobs
   in the code guide), documents/folders.py (a .bcc file's Purpose as its summary), and
   documents/manifest.py (bcc_analysis). tests/test_bcc_code.py exercises it.
@@ -58,6 +59,7 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 import re
 
+from project.parallel import ordered_map
 from project.python_code import first_sentence, header_sections
 
 MAX_BCC_FILES = 400
@@ -124,4 +126,4 @@ def analyze_bcc_file(root: Path, relative: PurePosixPath) -> BccModule:
 
 def analyze_bcc(root: Path, files) -> tuple[BccModule, ...]:
     paths = [path for path in files if path.suffix.lower() == ".bcc"][:MAX_BCC_FILES]
-    return tuple(analyze_bcc_file(root, path) for path in paths)
+    return tuple(ordered_map(lambda path: analyze_bcc_file(root, path), paths))

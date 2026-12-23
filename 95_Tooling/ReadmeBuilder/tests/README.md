@@ -1,15 +1,16 @@
-<!-- Written by ReadmeBuilder v3.6.0 on 2026-12-22 08:09:32 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
+<!-- Written by ReadmeBuilder v3.8.1 on 2026-12-22 11:37:28 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
 
 # tests/
 
-The automated test suite. Every test builds its own small project in a temporary folder, runs ReadmeBuilder's code against it, and removes it afterwards, so the suite never depends on or changes files outside that folder. It uses only the standard library's `unittest`.
+Holds the setup the test files share.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `support.py` | Holds the setup the test files share: put the application folder on sys.path so tests import project/, documents/, cli.py, and version.py the way run.py does, and build small throwaway projects. |
+| `support.py` | Holds the setup the test files share. |
 | `test_bcc_code.py` | Verifies project/bcc_code.py and where its results appear. |
+| `test_cache.py` | Verifies project/cache.py: a remembered module comes back exactly as it was parsed. |
 | `test_cli.py` | Verifies the command line end to end by running run.py as a separate process. |
 | `test_documents.py` | Verifies the files a run writes (documents/) from the scan (project/scan.py): readable project names. |
 | `test_files.py` | Verifies which files a scan describes and how the tree is drawn (project/files.py). |
@@ -18,6 +19,7 @@ The automated test suite. Every test builds its own small project in a temporary
 | `test_keep.py` | Verifies documents/keep.py and the drafts that use it: named and unnamed keep blocks are found with their section. |
 | `test_kinds.py` | Verifies project/kinds.py names every file type it lists. |
 | `test_metadata.py` | Verifies what project/metadata.py finds a project saying about itself: identity constants, including affiliation and repository, with a root version.py first. |
+| `test_parallel.py` | Verifies project/parallel.py and the promise it makes to every caller. |
 | `test_publication.py` | Verifies publishing in documents/build.py: by default one README.md and nothing else. |
 | `test_purpose.py` | Verifies documents/purpose.py: every rule in RULES is detected from an import, a file name, or a file type. |
 | `test_python_code.py` | Verifies the Python analysis (project/python_code.py). |
@@ -28,5 +30,5 @@ The automated test suite. Every test builds its own small project in a temporary
 
 ## How It Connects
 
-- Uses: `cli.py`, `documents/build.py`, `documents/check.py`, `documents/folders.py`, `documents/guide.py`, `documents/keep.py`, `documents/manifest.py`, `documents/preferences.py`, `documents/purpose.py`, `documents/readme.py`, `documents/standard.py`, `documents/template.py`, `documents/wording.py`, `documents/write.py`, `gui/window.py`, `project/bcc_code.py`, `project/files.py`, `project/git.py`, `project/kinds.py`, `project/metadata.py`, `project/python_code.py`, `project/scan.py`, `version.py`
+- Uses: `cli.py`, `documents/build.py`, `documents/check.py`, `documents/folders.py`, `documents/guide.py`, `documents/keep.py`, `documents/manifest.py`, `documents/preferences.py`, `documents/purpose.py`, `documents/readme.py`, `documents/standard.py`, `documents/template.py`, `documents/wording.py`, `documents/write.py`, `gui/window.py`, `project/bcc_code.py`, `project/cache.py`, `project/files.py`, `project/git.py`, `project/kinds.py`, `project/metadata.py`, `project/parallel.py`, `project/python_code.py`, `project/scan.py`, `version.py`
 - Used by: no other project modules

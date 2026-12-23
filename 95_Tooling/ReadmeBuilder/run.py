@@ -25,9 +25,10 @@ Imports sys and cli.py (main) only, so starting the program loads nothing else u
 Settings / parameters
 ---------------------
 Every argument is passed to cli.main; python run.py --help lists them. Without arguments, as
-  when run.py is opened from a file manager where .py files start Python, the window opens. The
-  project's existing README.md files are never changed: drafts are written as README_DRAFT.md,
-  with README_ANALYSIS.md and README_BUILDER_MANIFEST.json beside them. A project's
+  when run.py is opened from a file manager where .py files start Python, the window opens. From
+  the command line it writes drafts to review (README_DRAFT.md, with README_ANALYSIS.md and
+  README_BUILDER_MANIFEST.json beside them) unless --publish asks for README.md itself; an
+  existing README.md is replaced only after a Yes or with --overwrite-readme. A project's
   .readmebuilder.json, written only by --save-settings or the window's Save Settings, sets the
   starting options for that project.
 
@@ -41,13 +42,14 @@ On Python older than 3.10 it stops with a one-line message before importing anyt
 
 Known limitations
 -----------------
-Needs Python 3.10 or newer (the standard-library module list comes from sys.stdlib_module_names).
-Python is read in depth and BCC for its headers and jobs; other languages appear in the file
-  counts and folder tree only.
-What a program does for its user is partly inferred from its structure and module headers, so
-  the Features and How It Works sections should be read before publishing, and a project without
-  module documentation gets a thinner draft.
-Nothing runs the scanned project's code and nothing goes over the network.
+Only Python and BCC (.bcc) files are read for their content; files in other languages appear in
+  the file counts and folder tree but are not described.
+Features and How It Works are partly inferred from the code's structure and its module headers,
+  so read them before publishing; a project whose modules have no header gets a thinner draft.
+Facts that exist only when a program runs are not seen, because the scanned code is never run:
+  options added in a loop, files the program creates, and values it reads from the network.
+Projects are recognised by marker files (version.py, pyproject.toml, run.py, and similar); a
+  project with none of them must be added by its own folder.
 
 Examples
 --------

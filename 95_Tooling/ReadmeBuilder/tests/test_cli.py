@@ -9,7 +9,13 @@ Verify the command line end to end by running run.py as a separate process: it w
   Standard, a missing project or output folder prints "Error: ..." and exits 1 without a
   traceback, --version prints the version, an unknown option exits 2, no folder on a Python
   without tkinter explains itself instead of crashing, and a command-line run never loads tkinter
-  or a network module. Also --check with --json and --discover across a monorepo, --diff exit
+  or a network module. Also --check with --json and --discover across a monorepo, with the
+  projects found listed on stderr, --nested refused without --discover, the same draft from one
+  thread and sixteen (--workers), a --workers count of 0 refused, the warning before a run would
+  drop kept text and its absence when nothing is lost, the closing summary with reused files and
+  --no-cache, no progress line when stderr is not a terminal, --check reporting a project that
+  cannot be read while checking the rest, Ctrl+C stopping with exit 130 and nothing written,
+  --diff exit
   statuses and writing nothing, saved settings applying until a flag or --no-settings overrides
   them and a broken settings file reported, the option combinations refused with exit 2, and
   AUDIENCE_HELP naming every audience.
@@ -18,7 +24,8 @@ Communication / relationships
 -----------------------------
 Imports tests/support.py (APP_ROOT, ProjectCase), version.py (APP_VERSION), and, for the
   help-text test, cli.py (AUDIENCE_HELP) and documents/preferences.py (AUDIENCES). Starts run.py
-  with the same Python, so it exercises run.py, cli.py, and everything they call.
+  with the same Python, so it exercises run.py, cli.py, and everything they call; the failure and
+  Ctrl+C tests call cli.main in this process with scan_project or plan_drafts replaced.
 
 Settings / parameters
 ---------------------
@@ -41,6 +48,7 @@ From the folder containing run.py:
     python -m unittest discover -s tests -p test_cli.py -v
 """
 
+from unittest import mock
 import json
 import subprocess
 import sys
@@ -120,6 +128,54 @@ class CliTests(ProjectCase):
             self.assertEqual((draft["detail"], draft["wording"], draft["audience"]), wanted, args)
         self.assertEqual(self.run_tool(str(self.root), "--audience", "everyone").returncode, 2)
 
+    def test_runs_end_with_a_summary_and_the_cache_can_be_skipped(self):
+        import os
+        import time
+        self.write({"run.py": "print(1)\n", "lib/a.py": "x = 1\n"})
+        old = time.time() - 3600
+        for name in ("run.py", "lib/a.py"):
+            os.utime(self.root / name, (old, old))
+        first = self.run_tool(str(self.root), "--preview")
+        self.assertRegex(first.stderr, r"Scanned 1 project in 0:\d\d with up to \d+ threads?; 0 of 2 Python files reused")
+        self.assertIn("2 of 2 Python files reused", self.run_tool(str(self.root), "--preview").stderr)
+        self.assertIn("0 of 2 Python files reused", self.run_tool(str(self.root), "--preview", "--no-cache").stderr)
+        self.assertNotIn("\r", first.stderr, "no progress line is drawn when stderr is not a terminal")
+
+    def test_check_reports_a_project_that_fails_and_checks_the_rest(self):
+        import contextlib
+        import io
+        import cli
+        for name in ("good", "bad"):
+            (self.base / name).mkdir()
+            (self.base / name / "run.py").write_text("print(1)\n", encoding="utf-8")
+        real = cli.scan_project
+
+        def scan(root, gitignore=False):
+            if root.name == "bad":
+                raise UnicodeError("cannot decode a file name")
+            return real(root, gitignore)
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(cli, "scan_project", scan), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = cli.main([str(self.base / "bad"), str(self.base / "good"), "--check"])
+        self.assertEqual(code, 1)
+        self.assertIn(f"ERROR {(self.base / 'bad').resolve()}: could not be read (cannot decode a file name)", out.getvalue())
+        self.assertIn(f"STALE {(self.base / 'good').resolve() / 'README.md'}: missing root README", out.getvalue())
+        self.assertIn("Scanned 2 projects", err.getvalue())
+
+    def test_ctrl_c_stops_without_writing(self):
+        import contextlib
+        import io
+        import cli
+        self.write({"run.py": "print(1)\n"})
+
+        def interrupted(*_args, **_kwargs):
+            raise KeyboardInterrupt
+        err = io.StringIO()
+        with mock.patch.object(cli, "plan_drafts", interrupted), contextlib.redirect_stderr(err):
+            self.assertEqual(cli.main([str(self.root)]), 130)
+        self.assertRegex(err.getvalue(), r"Stopped after 0:\d\d\. Nothing was written\.")
+        self.assertFalse((self.root / "README_DRAFT.md").exists())
+
     def test_check_mode_is_read_only_and_ci_compatible(self):
         self.write({"run.py": "print(1)\n"})
         missing = self.run_tool(str(self.root), "--check")
@@ -150,7 +206,13 @@ class CliTests(ProjectCase):
         self.assertFalse(report["passed"])
         self.assertEqual(report["projects"][0]["readmes"][0]["path"], "README.md")
         self.assertIn("Quick Start", report["projects"][0]["readmes"][0]["missing_sections"])
+        self.assertIn(f"Found 2 projects in {self.root.resolve()}:\n  group/two   (version.py)\n  one   (run.py)\n", done.stderr)
         self.assertEqual(self.run_tool(str(self.root / "notes"), "--discover", "--check").returncode, 1)
+        self.assertEqual(self.run_tool(str(self.root), "--nested", "--check").returncode, 2)
+        one = self.run_tool(str(self.root / "one"), "--preview", "--workers", "1")
+        many = self.run_tool(str(self.root / "one"), "--preview", "--workers", "16")
+        self.assertEqual(one.stdout.split("\n", 1)[1], many.stdout.split("\n", 1)[1], "the thread count never changes the draft")
+        self.assertEqual(self.run_tool(str(self.root), "--workers", "0").returncode, 2)
         self.assertEqual(self.run_tool(str(self.root), "--json").returncode, 2)
 
     def test_publish_writes_readme_and_asks_before_replacing(self):
@@ -170,6 +232,14 @@ class CliTests(ProjectCase):
         for args in (("--overwrite-readme",), ("--folder-artifacts",), ("--publish", "--check"),
                      ("--publish", "--folder-artifacts")):
             self.assertEqual(self.run_tool(str(self.root), *args).returncode, 2, args)
+        readme = self.root / "README.md"
+        readme.write_text(readme.read_text(encoding="utf-8").replace(
+            "## Usage\n", "## Usage\n\n<!-- readmebuilder:keep ci -->\nRun nightly.\n<!-- readmebuilder:end -->\n", 1),
+            encoding="utf-8")
+        warned = self.run_tool(str(self.root), "--preview", "--exclude-section", "Usage")
+        self.assertIn("Warning: this run would drop text you marked to keep:", warned.stderr)
+        self.assertIn("kept block ci would be dropped", warned.stderr)
+        self.assertNotIn("Warning", self.run_tool(str(self.root), "--preview").stderr, "nothing is said when nothing is lost")
 
     def test_diff_writes_nothing_and_reports_changes(self):
         self.write({"run.py": "if __name__ == '__main__':\n    pass\n"})

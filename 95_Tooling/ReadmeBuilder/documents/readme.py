@@ -16,7 +16,8 @@ Communication / relationships
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
   project/python_code.py (statements, is_test_path, shorten), project/metadata.py (read_text),
   documents/folders.py (file_summary, folder_summary, folder_role, module_links), documents/standard.py (slug),
-  documents/preferences.py (ReadmeOptions, TITLES), documents/guide.py (reading_guide, BAND),
+  documents/preferences.py (ReadmeOptions, TITLES), documents/guide.py (reading_guide, BAND,
+  VERSION_REQUIREMENT),
   documents/wording.py (say, glossary, technical_notes), documents/purpose.py (detect_purposes),
   documents/keep.py (kept_blocks, place), documents/template.py (load_template, placed_sections,
   render), and documents/markdown.py. Imported by documents/build.py (build_readme),
@@ -79,7 +80,9 @@ build_readme(scan, options=None) returns DraftReadme: text, todo (the sections l
     sentence.
   - Testing: the command, the counts (say "test_count", which states that the tests were counted
     from the source, not run), and the test files.
-  - Known Limitations: the entry point's Known limitations section, one bullet per statement.
+  - Known Limitations: the entry point's Known limitations section, one bullet per statement,
+    leaving out a Python version requirement (documents/guide.py VERSION_REQUIREMENT) when
+    Requirements is included and states the version, so the README does not say it twice.
   - Version History: the version, the changelog's path, and its recent entries.
   - Author: author, affiliation, and repository. License: the license file, the repository root's
     license when the project has none of its own, or a statement that there is none. When nothing is
@@ -131,7 +134,7 @@ import re
 from pathlib import PurePosixPath
 
 from documents.preferences import ReadmeOptions
-from documents.guide import BAND, reading_guide
+from documents.guide import BAND, VERSION_REQUIREMENT, reading_guide
 from documents.wording import described, glossary, say, technical_notes
 from documents.purpose import detect_purposes
 from documents.folders import file_summary, folder_role, folder_summary, module_links
@@ -567,6 +570,8 @@ def build_readme(scan: ProjectScan, options: ReadmeOptions | None = None) -> Dra
     quick = _quick_start(scan, words)
     entry = scan.module(scan.entry_point) if scan.entry_point else None
     limits = statements(entry.sections.get("Known limitations", "")) if entry else []
+    if meta.python_requires and "Requirements" in options.selected:
+        limits = [limit for limit in limits if not VERSION_REQUIREMENT.search(limit)]     # Requirements says it
     if len(limits) > 1:
         limits = ["\n".join(f"- {item}" for item in limits)]
     installation = _installation(scan, words)

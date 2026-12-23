@@ -13,7 +13,9 @@ Communication / relationships
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
   project/python_code.py (is_test_path, first_sentence), project/metadata.py (readme_lead,
   read_text), project/kinds.py (file_role, for files with no header or title), documents/keep.py
-  (kept_blocks, for text kept from a folder's README.md), and documents/markdown.py. Imported by
+  (kept_blocks, for text kept from a folder's README.md), project/parallel.py (ordered_map, so
+  each folder's draft is written on its own thread and returned in folder order), and
+  documents/markdown.py. Imported by
   documents/build.py (folder_drafts, folder_analysis, folder_manifest), documents/readme.py
   (file_summary and folder_summary for Project Structure and Where to go next, folder_role for
   Features and How It Works, module_links for How It Works).
@@ -85,6 +87,7 @@ from documents.wording import described
 from project.files import visible
 from project.kinds import file_role
 from project.metadata import read_text, readme_lead
+from project.parallel import ordered_map
 from project.python_code import first_sentence, is_test_path
 from project.scan import ProjectScan
 from version import APP_NAME, APP_VERSION
@@ -177,8 +180,8 @@ def folder_drafts(scan: ProjectScan) -> dict[str, FolderDraft]:
     folders = sorted({str(parent) for path in scan.listing.files for parent in path.parents if str(parent) != "."},
                      key=lambda text: text.lower())
     links = module_links(scan)
-    drafts = {}
-    for name in folders:
+
+    def draft(name: str) -> FolderDraft:
         folder = PurePosixPath(name)
         inside = lambda path: folder in PurePosixPath(path).parents
         lead, source = _folder_lead(scan, folder), "README.md"
@@ -215,9 +218,9 @@ def folder_drafts(scan: ProjectScan) -> dict[str, FolderDraft]:
         own = next((path for path in scan.listing.files if path.parent == folder and path.name.lower() == "readme.md"), None)
         blocks = kept_blocks(read_text(scan.root.joinpath(*own.parts)))[0] if own is not None else ()
         out += [block.text + "\n" for block in blocks]
-        drafts[name] = FolderDraft(name, "\n".join(out), source, tuple(contents), tuple(uses), tuple(users),
-                                   tuple(tests), tuple(block.name for block in blocks))
-    return drafts
+        return FolderDraft(name, "\n".join(out), source, tuple(contents), tuple(uses), tuple(users),
+                           tuple(tests), tuple(block.name for block in blocks))
+    return dict(zip(folders, ordered_map(draft, folders)))      # each folder on its own thread, in folder order
 
 
 def folder_analysis(scan: ProjectScan, draft: FolderDraft) -> str:

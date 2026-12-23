@@ -8,12 +8,14 @@ Verify documents/keep.py and the drafts that use it: named and unnamed keep bloc
   are problems and keep nothing; a kept block reappears unchanged at the end of its section;
   regenerating from a README that already holds the block keeps it once; a block whose section
   is left out is reported, not placed; a block under a non-standard heading is kept under it;
-  folder drafts keep their folder README's blocks; and the README check reports bad markers.
+  folder drafts keep their folder README's blocks; the README check reports bad markers; and a
+  plan that would drop a kept block from an existing README.md records it (Plan.dropped) and says
+  so in words (lost_blocks_text), while a plan that keeps every block says nothing.
 
 Communication / relationships
 -----------------------------
-Imports tests/support.py (ProjectCase), documents/keep.py (kept_blocks), documents/build.py
-  (create_readme_draft), and documents/preferences.py (ReadmeOptions, TITLES).
+Imports tests/support.py (ProjectCase), documents/keep.py (kept_blocks, dropped), documents/build.py
+  (create_readme_draft, plan_drafts, lost_blocks_text), and documents/preferences.py (ReadmeOptions, TITLES).
 
 Settings / parameters
 ---------------------
@@ -85,6 +87,20 @@ class KeepTests(ProjectCase):
         self.assertEqual(draft["kept"], [])
         self.assertIn("left out of this draft", draft["keep_problems"][0])
         self.assertIn("Do not rename.", (self.root / "lib" / "README_DRAFT.md").read_text(encoding="utf-8"))
+
+    def test_a_run_that_would_drop_kept_text_says_so(self):
+        from documents.build import lost_blocks_text, plan_drafts
+        from documents.keep import dropped
+        self.assertEqual(dropped("## A\n\n" + keep("x", "One.") + "\n" + keep("y", "Two.") + "\n", keep("x", "One.") + "\n"), ("y",))
+        self.write({"run.py": RUN, "README.md": "# Notes\n\n## Usage\n\n" + keep("ci", "Run in CI.") + "\n"})
+        self.assertEqual(plan_drafts([self.root]).dropped, [])
+        options = ReadmeOptions(tuple(title for title in TITLES if title != "Usage"))
+        plan = plan_drafts([self.root], options=options, publish=True)
+        self.assertEqual(plan.dropped, [(self.root.resolve() / "README.md", ("ci",))])
+        warning = lost_blocks_text(plan)
+        self.assertTrue(warning.startswith("Warning: this run would drop text you marked to keep:"))
+        self.assertIn("kept block ci would be dropped", warning)
+        self.assertEqual(lost_blocks_text([]), "")
 
     def test_the_check_reports_unclosed_markers(self):
         self.write({"run.py": RUN, "README.md": "# Notes\n\n<!-- readmebuilder:keep x -->\nlost\n"})

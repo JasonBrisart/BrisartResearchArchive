@@ -14,7 +14,8 @@ Verify the files a run writes (documents/) from the scan (project/scan.py): read
   options rather than its folders; Usage putting examples before options and folding the options
   for plain readers while the check still reads them; Quick Start naming the project's folder in
   its repository and a copy outside its repository saying its license could not be checked; the
-  root README described as "This README."; a settings file the code names being
+  root README described as "This README."; Known Limitations leaving a Python version requirement
+  to Requirements when Requirements is included; a settings file the code names being
   described under Configuration (and in the manifest) instead of denied; table cells ending on a
   whole clause; repeat runs; failure handling; that
   docs/README_STANDARD.md is exactly what the program prints; and ReadmeBuilder describing
@@ -66,6 +67,7 @@ from support import APP_ROOT, ProjectCase
 
 from documents import build
 from documents.build import create_drafts, create_readme_draft
+from documents.preferences import ReadmeOptions, TITLES
 from documents.readme import brief
 from documents.standard import PROJECT_SECTIONS, README_SECTIONS, render_standard
 from project.scan import readable_name, scan_project
@@ -132,7 +134,7 @@ class DocumentTests(ProjectCase):
     def test_usage_configuration_limitations_tests_and_history(self):
         self.write({
             "run.py": '"""\nPurpose\n-------\nSort notes into folders for a small lab.\n\nKnown limitations\n-----------------\n'
-                      'Only plain text.\nNo network\n  access at all.\n\nExamples\n--------\nFrom here:\n\n    python run.py notes\n"""\n'
+                      'Needs Python 3.11 or newer.\nOnly plain text.\nNo network\n  access at all.\n\nExamples\n--------\nFrom here:\n\n    python run.py notes\n"""\n'
                       "import argparse, os, sys\nif sys.version_info < (3, 11):\n    raise SystemExit\n"
                       "APP_VERSION = '1.4.0'\nAUTHOR = 'Ada'\n"
                       "p = argparse.ArgumentParser()\np.add_argument('folder', help='Notes | folder.')\n"
@@ -148,7 +150,9 @@ class DocumentTests(ProjectCase):
         self.assertIn("Environment variables read by the code: `NOTES_HOME`", text)
         self.assertIn("Configuration files: `settings.ini`", text)
         self.assertIn("```bash\npython -m pytest\n```\n\n2 tests in 1 test file, counted from the source, not run here.", text)
-        self.assertIn("- Only plain text.\n- No network access at all.", text)
+        self.assertIn("## Known Limitations\n\n- Only plain text.\n- No network access at all.", text,
+                      "the version requirement is left to Requirements, which already states it")
+        self.assertIn("Needs Python 3.11", self.draft(options=ReadmeOptions(tuple(t for t in TITLES if t != "Requirements"))))
         self.assertIn("Current version: `1.4.0`. Changes are recorded in `CHANGELOG.md`, newest first.\n\n"
                       "Recent releases:\n\n- [1.4.0] - Folders\n", text)
         self.assertIn("## Author\n\nAda.\n", text)
@@ -315,7 +319,7 @@ class CustomizationTests(ProjectCase):
         self.assertIn("## How It Works\n\n### In short\n\n**How to use it:** Run `python run.py`.\n\n### Where to go next", tour,
                       "the Tour comes first, and leaves what it is to the Overview")
         alone = build_readme(scan, ReadmeOptions(sections=("How It Works",), detail=1)).text
-        self.assertIn("**What it is:** Start the tool.", alone, "without an Overview the Tour says what it is")
+        self.assertIn("**What it is:** Starts the tool.", alone, "without an Overview the Tour says what it is")
         self.assertNotIn("### Where to look in the code", tour)
         self.assertIn("### Where to look in the code", one)
         self.assertNotEqual(one, two)

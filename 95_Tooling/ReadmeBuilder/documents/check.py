@@ -15,7 +15,8 @@ Communication / relationships
 -----------------------------
 Imports project/scan.py (ProjectScan), project/files.py (EXCLUDED_DIRS), version.py
   (OUTPUT_FILENAMES, SETTINGS_FILENAME), project/metadata.py (read_text, readme_lead),
-  project/python_code.py (is_test_path), documents/standard.py (README_SECTIONS),
+  project/python_code.py (is_test_path), project/parallel.py (ordered_map, so every README.md is
+  checked on its own thread and reported in file order), documents/standard.py (README_SECTIONS),
   documents/keep.py (kept_blocks), and documents/markdown.py (TODO_MARKER). Imported by
   documents/build.py (check_readmes), documents/collection.py (ReadmeCheck), cli.py
   (check_readmes for --check, draft_diff for --diff), and gui/window.py (draft_diff, the Preview's
@@ -47,6 +48,9 @@ check_readmes(scan) returns one ReadmeCheck per README.md, in tree order: path,
   a unified diff from a README's text to a draft's, leaving out the first-line comment
   ReadmeBuilder writes in either one (WRITTEN_BY: "Draft written by" in a draft, "Written by" in
   a published README.md), so a regeneration that changes nothing but the date is "".
+A path a README names is first looked up among the files the scan listed and the folders above
+  them (_known), without touching the disk; only a path not found there (an excluded file, an
+  ignored one, or one outside the project) is checked on disk as before.
 
 Edge cases
 ----------
@@ -89,6 +93,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 import difflib
+import posixpath
 import re
 
 from documents.keep import kept_blocks
@@ -96,6 +101,7 @@ from documents.markdown import TODO_MARKER
 from documents.standard import README_SECTIONS
 from project.files import EXCLUDED_DIRS
 from project.metadata import read_text, readme_lead
+from project.parallel import ordered_map
 from project.python_code import is_test_path
 from version import OUTPUT_FILENAMES, SETTINGS_FILENAME
 from project.scan import ProjectScan
@@ -169,8 +175,30 @@ def _candidates(text: str) -> list[str]:
     return out
 
 
-def _exists(root: Path, base: PurePosixPath, reference: str) -> bool:
-    relative = PurePosixPath(reference.lstrip("/"))
+def _known(scan: ProjectScan) -> frozenset[str]:
+    """Every listed file and every folder above one, relative to the project root, with "." for the root."""
+    known = {"."}
+    for path in scan.listing.files:
+        text = path.as_posix()
+        known.add(text)
+        while "/" in text:
+            text = text.rsplit("/", 1)[0]
+            known.add(text)
+    return frozenset(known)
+
+
+def _exists(root: Path, base: PurePosixPath, reference: str, known: frozenset[str] = frozenset()) -> bool:
+    """Whether reference, read from a README in base, names something in or outside the project.
+
+    Paths the scan listed are answered from known without touching the disk; anything else (an
+    excluded or ignored file, or a path through a link) is checked on disk as before.
+    """
+    relative_text = reference.lstrip("/")
+    for start in (base.as_posix(), ""):
+        joined = posixpath.normpath(posixpath.join(start, relative_text) if start not in ("", ".") else relative_text)
+        if joined in known:
+            return True
+    relative = PurePosixPath(relative_text)
     for start in (base, PurePosixPath()):
         target = (root / start / relative).resolve()
         if target != root and root not in target.parents:
@@ -247,11 +275,10 @@ def draft_diff(existing: str, draft: str, name: str = "README.md") -> str:
 
 
 def check_readmes(scan: ProjectScan) -> tuple[ReadmeCheck, ...]:
-    results = []
     root = scan.root.resolve()
-    for path in scan.listing.files:
-        if path.name.lower() != "readme.md":
-            continue
+    known = _known(scan)
+
+    def check(path: PurePosixPath) -> ReadmeCheck:
         text = read_text(root.joinpath(*path.parts))
         missing_sections: tuple[str, ...] = ()
         if len(path.parts) == 1:
@@ -265,15 +292,15 @@ def check_readmes(scan: ProjectScan) -> tuple[ReadmeCheck, ...]:
             named = reference.rstrip("/")
             if named == scan.repository_path or ("/" in named and PurePosixPath(named).name == root.name):
                 continue      # the project's own folder in its repository, as Quick Start names it, even from a copy
-            if reference not in missing and not _exists(root, path.parent, reference):
+            if reference not in missing and not _exists(root, path.parent, reference, known):
                 missing.append(reference)
         current = scan.metadata.version
         versions = sorted({found for found in VERSION_PATTERN.findall(text) if current and found != current})
-        results.append(ReadmeCheck(
+        return ReadmeCheck(
             path=path.as_posix(), missing_sections=missing_sections, missing_references=tuple(missing[:MAX_REPORTED]),
             other_versions=tuple(versions), todo_markers=text.count(TODO_MARKER),
             written_by_readmebuilder=bool(WRITTEN_BY.match(text.split("\n", 1)[0])),
             drifted_facts=drifted_facts(scan, text) if len(path.parts) == 1 else (),
             keep_problems=kept_blocks(text)[1],
-        ))
-    return tuple(results)
+        )
+    return tuple(ordered_map(check, [path for path in scan.listing.files if path.name.lower() == "readme.md"]))

@@ -5,7 +5,8 @@ Purpose
 -------
 Verify documents/purpose.py: every rule in RULES is detected from an import, a file name, or a file
   type; desktop, command-line, library, and test-heavy projects are recognised; test files never
-  count as evidence; and the README's at-a-glance table names the detected type.
+  count as evidence; a general module (shutil, struct) never makes a purpose on its own but is
+  listed beside a real signal; and the README's at-a-glance table names the detected type.
 
 Communication / relationships
 -----------------------------
@@ -42,7 +43,7 @@ def labels(root):
 
 class PurposeTests(ProjectCase):
     def test_each_rule_has_a_working_signal(self):
-        for index, (label, modules, words, suffixes) in enumerate(RULES):
+        for index, (label, modules, _supporting, words, suffixes) in enumerate(RULES):
             with self.subTest(rule=label):
                 folder = self.root / f"rule{index}"
                 folder.mkdir()
@@ -67,6 +68,16 @@ class PurposeTests(ProjectCase):
     def test_test_files_are_not_evidence(self):
         self.write({"run.py": "print(1)\nif __name__ == '__main__': pass\n", "tests/test_net.py": "import urllib\ndef test_x(): pass\n"})
         self.assertNotIn("Web service or HTTP client", labels(self.root))
+
+    def test_a_general_module_alone_is_not_a_purpose(self):
+        self.write({"run.py": '"""Copy notes."""\nimport shutil, struct\nif __name__ == "__main__": pass\n'})
+        found = labels(self.root)
+        self.assertNotIn("Archiving, backup, or packaging", found, "shutil alone copies files; it does not archive")
+        self.assertNotIn("Operating-system or low-level tool", found, "struct alone packs bytes for any format")
+        self.write({"backup.py": '"""Make a backup."""\n'})
+        evidence = dict((p.label, p.evidence) for p in detect_purposes(scan_project(self.root)))
+        self.assertIn("run.py imports shutil", evidence["Archiving, backup, or packaging"],
+                      "beside a real signal, shutil is listed as supporting evidence")
 
     def test_readme_names_the_project_type(self):
         self.write({"run.py": '"""Pack files."""\nimport zipfile\nif __name__ == "__main__": pass\n'})

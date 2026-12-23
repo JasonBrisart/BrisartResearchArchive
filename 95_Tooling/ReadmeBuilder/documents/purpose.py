@@ -16,15 +16,18 @@ Imports project/scan.py (ProjectScan) and project/python_code.py (is_test_path).
 
 Settings / parameters
 ---------------------
-RULES is an ordered tuple of (label, modules, name words, suffixes). A rule matches when any listed
-  module is imported by non-test code, any word appears in a non-test file stem, or any suffix is
-  present. detect_purposes(scan) returns Purpose(label, evidence) items in RULES order; scans with a
+RULES is an ordered tuple of (label, modules, supporting modules, name words, suffixes). A rule
+  matches when any listed module is imported by non-test code, any word appears in a non-test file
+  stem, or any suffix is present. A supporting module (shutil for archiving, struct for low-level
+  work) never makes a rule match on its own, because nearly every tool copies files or packs bytes;
+  it is added to the evidence only when another signal already matched. detect_purposes(scan) returns Purpose(label, evidence) items in RULES order; scans with a
   window or command line add those interfaces first.
 
 Edge cases
 ----------
 Test files never count as evidence, so a project that only tests an HTTP client is not a web
-  service.
+  service. A project that copies files with shutil is not called an archiver unless it also imports
+  zipfile, tarfile, or a compression module, or has a file named for archiving.
   A project with Python modules but no entry point is reported as a library. No match returns ().
 
 Known limitations
@@ -48,16 +51,19 @@ from pathlib import PurePosixPath
 from project.python_code import is_test_path
 from project.scan import ProjectScan
 
+# (label, modules, supporting modules, name words, suffixes). A supporting module is too general to
+# say what a project is for on its own (shutil copies files for nearly every tool; struct packs
+# bytes for any binary format), so it is listed as evidence only beside a signal from another column.
 RULES = (
-    ("Web service or HTTP client", {"flask", "fastapi", "django", "aiohttp", "http", "urllib", "requests", "socketserver"}, {"server", "api", "routes"}, set()),
-    ("Data analysis", {"pandas", "numpy", "scipy", "statistics", "matplotlib"}, {"dataset", "stats", "plot"}, {".csv", ".tsv", ".ipynb", ".parquet"}),
-    ("Compiler, interpreter, or language tool", set(), {"lexer", "parser", "tokenizer", "compiler", "codegen", "interpreter", "ast"}, {".bcc", ".asm"}),
-    ("Archiving, backup, or packaging", {"zipfile", "tarfile", "shutil", "gzip", "lzma", "bz2"}, {"archive", "backup", "snapshot", "export", "pack"}, set()),
-    ("Security, hashing, or encryption", {"hashlib", "hmac", "secrets", "ssl", "cryptography"}, {"crypto", "encrypt", "security", "auth", "hash", "warden"}, {".sha256"}),
-    ("Database-backed application", {"sqlite3", "sqlalchemy"}, {"database", "db", "models", "schema"}, {".sqlite", ".db", ".sql"}),
-    ("Game or interactive simulation", {"pygame", "turtle"}, {"game", "simulation", "sim", "world", "engine", "npc"}, set()),
-    ("Documentation generator", set(), {"markdown", "manual", "docgen", "readmebuilder"}, set()),
-    ("Operating-system or low-level tool", {"ctypes", "mmap", "struct"}, {"kernel", "boot", "framebuffer", "driver"}, {".exe", ".dll"}),
+    ("Web service or HTTP client", {"flask", "fastapi", "django", "aiohttp", "http", "urllib", "requests", "socketserver"}, set(), {"server", "api", "routes"}, set()),
+    ("Data analysis", {"pandas", "numpy", "scipy", "statistics", "matplotlib"}, set(), {"dataset", "stats", "plot"}, {".csv", ".tsv", ".ipynb", ".parquet"}),
+    ("Compiler, interpreter, or language tool", set(), set(), {"lexer", "parser", "tokenizer", "compiler", "codegen", "interpreter", "ast"}, {".bcc", ".asm"}),
+    ("Archiving, backup, or packaging", {"zipfile", "tarfile", "gzip", "lzma", "bz2"}, {"shutil"}, {"archive", "backup", "snapshot", "export", "pack"}, set()),
+    ("Security, hashing, or encryption", {"hashlib", "hmac", "secrets", "ssl", "cryptography"}, set(), {"crypto", "encrypt", "security", "auth", "hash", "warden"}, {".sha256"}),
+    ("Database-backed application", {"sqlite3", "sqlalchemy"}, set(), {"database", "db", "models", "schema"}, {".sqlite", ".db", ".sql"}),
+    ("Game or interactive simulation", {"pygame", "turtle"}, set(), {"game", "simulation", "sim", "world", "engine", "npc"}, set()),
+    ("Documentation generator", set(), set(), {"markdown", "manual", "docgen", "readmebuilder"}, set()),
+    ("Operating-system or low-level tool", {"ctypes", "mmap"}, {"struct"}, {"kernel", "boot", "framebuffer", "driver"}, {".exe", ".dll"}),
 )
 
 
@@ -83,11 +89,12 @@ def detect_purposes(scan: ProjectScan) -> tuple[Purpose, ...]:
         found.append(Purpose("Desktop application", ("imports tkinter",)))
     if scan.has_command_line:
         found.append(Purpose("Command-line tool", ("parses command-line arguments",)))
-    for label, modules, words, suffixes in RULES:
+    for label, modules, supporting, words, suffixes in RULES:
         evidence = [f"{imports[m]} imports {m}" for m in sorted(modules) if m in imports]
         evidence += [f"file {stems[w]}" for w in sorted(words) if w in stems]
         evidence += [f"{scan.extension_counts[s]} {s} file(s)" for s in sorted(suffixes) if s in scan.extension_counts]
         if evidence:
+            evidence += [f"{imports[m]} imports {m}" for m in sorted(supporting) if m in imports]
             found.append(Purpose(label, tuple(evidence[:4])))
     if code and not scan.entry_point:
         found.append(Purpose("Reusable library", ("Python modules with no entry point",)))

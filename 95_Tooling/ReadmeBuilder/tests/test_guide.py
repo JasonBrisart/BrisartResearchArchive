@@ -9,8 +9,10 @@ Verify documents/guide.py, the 200-level reading guide: level 0 is empty, every 
   grow with the level, private names are hidden, out-of-range levels are refused, the Tour (levels
   1-40) says only what the program is, how to use it, what it is for, and what to keep in mind
   (never a Python version requirement), leaves out what it is when asked to, and is the same at
-  every level and for a library as well as a program, and Orientation and Task map give one row per file with
-  its classes and functions named inside it.
+  every level and for a library as well as a program, Orientation and Task map give one row per
+  file with its classes and functions named inside it, every file gets its first part before any
+  file gets more (the last files are never left empty) and says how many more it has, and the
+  Walkthrough names each file once.
 
 Communication / relationships
 -----------------------------
@@ -64,7 +66,7 @@ class GuideTests(ProjectCase):
         for band, (name, _intent) in list(enumerate(VOICES))[1:]:
             with self.subTest(voice=name):
                 self.assertIn(f"**{name}:**", reading_guide(scan, band * BAND + 1))
-        self.assertIn("| To work on | Open |", reading_guide(scan, 2 * BAND + 1))
+        self.assertIn("| What it does | Open |", reading_guide(scan, 2 * BAND + 1))
         self.assertIn("| File | Line | Kind | Signature | Description |", reading_guide(scan, MAX_LEVEL))
 
     def test_knobs_switch_on_in_order(self):
@@ -72,8 +74,8 @@ class GuideTests(ProjectCase):
         ref = 4 * BAND + 1                           # Reference voice, step 0
         self.assertIn("| `mod0.py` |  | Function |", reading_guide(scan, ref + 19))
         self.assertIn("| `mod0.py` | 2 | Function |", reading_guide(scan, ref + 20))
-        self.assertNotIn("Compute item", reading_guide(scan, ref + 29))
-        self.assertIn("Compute item", reading_guide(scan, ref + 30))
+        self.assertNotIn("Computes item", reading_guide(scan, ref + 29))
+        self.assertIn("Computes item", reading_guide(scan, ref + 30))
 
     def test_file_roles_switch_on_at_step_ten(self):
         self.write({"run.py": '"""Tiny."""\nif __name__ == "__main__": pass\n', "config.toml": "x = 1\n"})
@@ -97,8 +99,8 @@ class GuideTests(ProjectCase):
         self.assertEqual(describe_level(0), "0: broadest README; no code guide.")
         self.assertTrue(describe_level(1).startswith("1: Tour. What the program is, how to use it, what it is for, and what to keep in mind")
                         and describe_level(1).endswith("The same at every level from 1 to 40."))
-        self.assertTrue(describe_level(41).endswith("Up to 41 findings."))
-        self.assertIn("with file roles, line numbers, docstrings.", describe_level(200))
+        self.assertTrue(describe_level(41).endswith("Every file, with up to 41 names inside them."))
+        self.assertIn("and file roles, line numbers, docstrings.", describe_level(200))
         with self.assertRaises(ValueError):
             describe_level(201)
 
@@ -137,6 +139,22 @@ class GuideTests(ProjectCase):
         orientation = reading_guide(scan, BAND + 25)
         self.assertIn("| Open | What it is | Inside |", orientation)
         self.assertIn("`f0_0` (2)", orientation, "line numbers appear in the Inside cell once that knob is on")
+
+    def test_every_file_gets_its_main_parts_before_any_gets_more(self):
+        scan = self.big_project()
+        for level in (2 * BAND + 1, 2 * BAND + 20, BAND + 5):
+            rows = [line for line in reading_guide(scan, level).splitlines() if "`mod" in line]
+            for m in range(6):
+                with self.subTest(level=level, module=m):
+                    self.assertIn(f"`f{m}_0`", rows[m], "the last file gets its first part too")
+        task_map = reading_guide(scan, 2 * BAND + 20)
+        self.assertIn("`f0_16`, and 23 more |", task_map, "a file says how many names it has beyond the ones shown")
+        self.assertIn("| Module 5 does part 5 | `mod5.py` | `f5_0`", task_map)
+
+    def test_walkthrough_names_each_file_once(self):
+        walkthrough = reading_guide(self.big_project(), 3 * BAND + 1)
+        self.assertEqual(walkthrough.count("**`mod3.py`**"), 1)
+        self.assertIn("- Function `f3_0(a, b=1)`", walkthrough)
 
     def test_out_of_range(self):
         scan = self.big_project()

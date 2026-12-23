@@ -12,6 +12,7 @@ Scan a project once and hold everything the documents describe (ProjectScan): th
 Communication / relationships
 -----------------------------
 Imports project/files.py (list_project), project/python_code.py (analyze_python),
+  project/cache.py (for_root, the remembered modules of the folder being scanned),
   project/bcc_code.py (analyze_bcc, BccModule), project/git.py (repository_root), and
   project/metadata.py (read_metadata). Imported by documents/build.py and cli.py (scan_project,
   validate_root); by documents/readme.py, documents/folders.py, documents/check.py,
@@ -41,6 +42,8 @@ scan_project(root, gitignore=False) returns ProjectScan, applying .gitignore rul
   "" with no entry point), and example_command the first indented python command in the entry
   point's Examples section that is more than run_command, or "".
 
+  reused_files is how many Python files came from project/cache.py instead of being parsed again;
+  documents/build.py adds them up for the summary a run prints.
 The description, first found wins, with its source in description_source: the lead paragraph of
   the existing README.md ("README.md"), the pyproject.toml or package.json description, the
   Purpose of the main entry point, the Purpose of the first module that has one; else empty, and
@@ -80,6 +83,7 @@ import os
 import re
 
 from project.bcc_code import BccModule, analyze_bcc
+from project.cache import for_root
 from project.files import ProjectFiles, list_project
 from project.git import repository_root
 from project.metadata import ProjectMetadata, read_metadata
@@ -117,6 +121,7 @@ class ProjectScan:
     bcc: tuple[BccModule, ...] = ()     # every .bcc file read by project/bcc_code.py
     gitignore: bool = False             # the walk applied .gitignore rules
     repository_path: str | None = None  # the project folder relative to its Git repository root ("" at the root); None outside one
+    reused_files: int = 0               # Python files taken from project/cache.py instead of being parsed again
 
     @property
     def has_window(self) -> bool:
@@ -255,7 +260,8 @@ def _repository_path(root: Path) -> str | None:
 
 def scan_project(root: Path, gitignore: bool = False) -> ProjectScan:
     listing = list_project(root, gitignore)
-    python = analyze_python(root, listing.files)
+    cache = for_root(root)
+    python = analyze_python(root, listing.files, cache)
     metadata = read_metadata(root, listing.files, python)
     root_files = frozenset(path.name.lower() for path in listing.files if len(path.parts) == 1)
     original = {path.name.lower(): path.name for path in listing.files if len(path.parts) == 1}
@@ -277,4 +283,5 @@ def scan_project(root: Path, gitignore: bool = False) -> ProjectScan:
         bcc=analyze_bcc(root, listing.files),
         gitignore=gitignore,
         repository_path=_repository_path(root),
+        reused_files=cache.hits,
     )

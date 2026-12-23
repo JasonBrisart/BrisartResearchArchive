@@ -37,6 +37,7 @@ From the folder containing run.py:
 
 import json
 import unittest
+from pathlib import Path
 
 from support import ProjectCase
 
@@ -114,3 +115,22 @@ class PublicationTests(ProjectCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NestedProjectFolderTests(unittest.TestCase):
+    def test_nested_selected_project_owns_its_folder_readmes(self):
+        import tempfile
+        from documents.build import plan_drafts
+        with tempfile.TemporaryDirectory() as temp:
+            outer = Path(temp) / "outer"
+            inner = outer / "runtime" / "library"
+            for folder in (outer, outer / "runtime", inner, inner / "core"):
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder / "mod.py").write_text('"""A module."""\n', encoding="utf-8")
+            (outer / "run.py").write_text('"""Outer."""\n', encoding="utf-8")
+            (inner / "run.py").write_text('"""Inner."""\n', encoding="utf-8")
+            plan = plan_drafts([outer, inner], folders=True, publish=True)
+            paths = [str(path) for path, _ in plan]
+            self.assertEqual(len(paths), len(set(paths)))
+            self.assertIn(str(inner / "core" / "README.md"), paths)
+            self.assertIn(str(outer / "runtime" / "README.md"), paths)

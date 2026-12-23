@@ -9,7 +9,10 @@ Verify which files a scan describes and how the tree is drawn (project/files.py)
   while every file is still listed, names with control characters are escaped, an unreadable
   folder is marked, folders deeper than Python's recursion limit are walked, and subfolders
   lists the project folders inside a folder without hidden or excluded ones, and
-  discover_projects finds projects by their marker files without searching inside a project.
+  find_projects finds projects by their marker files: run.py or main.py below a project is a
+  helper, not a project; a monorepo root that is a project still has its projects found; tests and
+  docs folders are never searched; BCC folders count; and nested projects come only when asked
+  for, each naming the project it sits in.
 
 Communication / relationships
 -----------------------------
@@ -67,12 +70,32 @@ class ListingTests(ProjectCase):
         self.assertEqual(subfolders(self.root / "missing"), [])
 
     def test_discover_finds_projects_without_entering_them(self):
-        from project.files import discover_projects
+        from project.files import find_projects
+        discover_projects = lambda folder: [found.path for found in find_projects(folder)]
         self.write({"tools/a/run.py": "", "tools/a/sub/main.py": "", "tools/b/version.py": "", "tools/deep/x/y/pyproject.toml": "",
                     "docs/readme.txt": "", "node_modules/c/package.json": "", ".hidden/d/run.py": ""})
         found = [path.relative_to(self.root).as_posix() for path in discover_projects(self.root)]
         self.assertEqual(found, ["tools/a", "tools/b", "tools/deep/x/y"])
         self.assertEqual(discover_projects(self.root / "tools" / "a"), [self.root / "tools" / "a"])
+
+    def test_find_projects_in_a_monorepo(self):
+        from project.files import find_projects, found_row
+        self.write({"pyproject.toml": "", "apps/a/run.py": "", "apps/a/plugin/pyproject.toml": "", "apps/a/tools/main.py": "",
+                    "apps/b/version.py": "", "lang/x.bcc": "", "tests/fixture/run.py": "", "docs/demo/app.py": "",
+                    "shared/data.csv": ""})
+        relative = lambda found: [(p.path.relative_to(self.root).as_posix(), p.why) for p in found]
+        self.assertEqual(relative(find_projects(self.root)),
+                         [(".", "pyproject.toml"), ("apps/a/plugin", "pyproject.toml"), ("apps/b", "version.py"),
+                          ("lang", "*.bcc sources")],
+                         "a project root does not hide the projects in it; below a project run.py alone is a helper")
+        (self.root / "pyproject.toml").unlink()
+        top = find_projects(self.root)
+        self.assertEqual(relative(top), [("apps/a", "run.py"), ("apps/b", "version.py"), ("lang", "*.bcc sources")],
+                         "tests, docs, and folders with no marker are not projects")
+        nested = find_projects(self.root, nested=True)
+        self.assertEqual([p.path.relative_to(self.root).as_posix() for p in nested],
+                         ["apps/a", "apps/a/plugin", "apps/b", "lang"], "a helper main.py is never a project")
+        self.assertEqual(found_row(self.root, nested[1]), "apps/a/plugin   (pyproject.toml; inside apps/a)")
 
     def test_tree_lists_folders_first_and_draws_branches(self):
         self.write({"b.py": "", "A.md": "", "zeta/x.py": "", "Alpha/y.py": ""})
