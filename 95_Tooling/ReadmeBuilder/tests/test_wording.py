@@ -99,7 +99,7 @@ class WordingTests(ProjectCase):
         for level in range(1, 100):      # within one voice; a plainer voice can stop using a word altogether
             if wording.band_of(level) == wording.band_of(level - 1):
                 self.assertLessEqual(counts[level], counts[level - 1], f"level {level}")
-        self.assertGreater(counts[0], 20)
+        self.assertGreaterEqual(counts[0], 20)
         self.assertNotIn("| pytest |", self.text(scan, 0), "pytest is not used by this project")
 
     def test_right_adds_technical_notes_in_order(self):

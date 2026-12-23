@@ -147,15 +147,15 @@ class DocumentTests(ProjectCase):
         self.assertIn("- Python 3.11 or newer", text)
         self.assertIn("| `folder` | Notes \\| folder. |", text)
         self.assertIn("Examples:\n\nFrom here:\n\n```bash\npython run.py notes\n```", text)
-        self.assertIn("Environment variables read by the code: `NOTES_HOME`", text)
-        self.assertIn("Configuration files: `settings.ini`", text)
+        self.assertIn("It reads these environment variables: `NOTES_HOME`.", text)
+        self.assertIn("Configuration files in the project folder: `settings.ini`.", text)
         self.assertIn("```bash\npython -m pytest\n```\n\n2 tests in 1 test file, counted from the source, not run here.", text)
         self.assertIn("## Known Limitations\n\n- Only plain text.\n- No network access at all.", text,
                       "the version requirement is left to Requirements, which already states it")
         self.assertIn("Needs Python 3.11", self.draft(options=ReadmeOptions(tuple(t for t in TITLES if t != "Requirements"))))
-        self.assertIn("Current version: `1.4.0`. Changes are recorded in `CHANGELOG.md`, newest first.\n\n"
+        self.assertIn("This is version `1.4.0`. Every release is described in `CHANGELOG.md`, newest first.\n\n"
                       "Recent releases:\n\n- [1.4.0] - Folders\n", text)
-        self.assertIn("## Author\n\nAda.\n", text)
+        self.assertIn("## Author\n\nWritten by Ada.\n", text)
 
     def test_existing_readme_supplies_the_overview_and_is_checked(self):
         self.sample()
@@ -191,13 +191,14 @@ class DocumentTests(ProjectCase):
                          ["lib/README_DRAFT.md", "lib/data/README_DRAFT.md", "tests/README_DRAFT.md"])
         lib = (self.root / "lib" / "README_DRAFT.md").read_text(encoding="utf-8")
         self.assertIn("# lib/\n\nThe engine room.\n", lib)
-        self.assertIn("| `data/` | 1 file: table.csv |", lib)
+        self.assertIn("| `data/` | Holds `lib/data/table.csv` (tabular CSV data). |", lib)
         self.assertIn("| `core.py` | Does the core work of the tool. |", lib)
         self.assertNotIn("README.md` |", lib, "the folder's own README is not a content row")
         self.assertIn("- Uses: `version.py`\n- Used by: `run.py`", lib)
         self.assertIn("Exercised by `tests/test_core.py`.", lib)
         data = (self.root / "lib" / "data" / "README_DRAFT.md").read_text(encoding="utf-8")
-        self.assertIn("> **To do:**", data)
+        self.assertIn("<!-- readmebuilder:guessed-lead -->\nHolds `lib/data/table.csv` (tabular CSV data).", data,
+                      "a folder of data files is described from its files instead of left as a To do")
         self.assertNotIn("How It Connects", data, "no Python here and nothing imports it")
         self.assertEqual((self.root / "lib" / "README.md").read_text(encoding="utf-8"), "# lib\n\nThe engine room.\n")
         root_draft = paths[0].read_text(encoding="utf-8")
@@ -424,24 +425,24 @@ class StandardTests(ProjectCase):
         text = paths[0].read_text(encoding="utf-8")
         self.assertIn("# Notebook\n\nVersion 3.2.0 · Ada · Brisart Research Archive\n\n**Contents:** [Overview](#overview) · "
                       "[Quick Start](#quick-start)", text)
-        self.assertIn("| Version | 3.2.0 |\n| Python | 3 |\n| Dependencies | standard library only |\n| Project type | Command-line tool |\n| Interface | command line |\n"
-                      "| Network | none: no network module is imported |\n| Tests | 1 test in 1 file |\n| License | LICENSE |", text)
+        self.assertIn("| Version | 3.2.0 |\n| Python | 3 |\n| Dependencies | standard library only |\n| Kind of project | Command-line tool |\n| Interface | command line |\n"
+                      "| Network | works offline (imports no network module) |\n| Tests | 1 test in 1 file |\n| License | LICENSE |", text)
         self.assertIn("1. Install Python 3.\n2. Get the code from https://example.org/notebook and open the `sample_project` "
                       "folder.\n3. Nothing else to install: the code uses only the standard library.\n"
                       "4. Run `python run.py notes --today`.\n5. Check that everything works: "
                       "`python -m unittest discover -s tests`.", text)
         self.assertIn("- **lib/**: Storage for the notebook.", text)
         self.assertIn("The program starts in `run.py`, which imports `lib/store.py`.", text)
-        self.assertIn("| Read and write the daily files: one file per date, never overwritten | `lib/store.py` |", text)
+        self.assertIn("| Reads and writes the daily files: one file per date, never overwritten | `lib/store.py` |", text)
         self.assertIn("**How it fits together:** You start the program with `run.py`", text.split("## How It Works", 1)[1])
         long = "Write the analysis file: " + "where every fact came from, " * 6 + "and more."
         self.assertEqual(brief(long), "Write the analysis file.", "a long summary is cut at its colon")
         self.assertTrue(brief("word, " * 40).endswith("…") and len(brief("word, " * 40)) <= 121)
-        self.assertIn("Standard-library modules used: `argparse`, `json`.", text)
+        self.assertIn("From the standard library it uses `argparse` and `json`.", text)
         self.assertIn("| `tests/test_store.py` | 1 |", text)
         self.assertIn("- One notebook per folder.\n- No images.", text)
         self.assertIn("Recent releases:\n\n- [3.2.0] - Daily files\n- [3.1.0] - Search", text)
-        self.assertIn("## Author\n\nAda, Brisart Research Archive.\n\nRepository: https://example.org/notebook", text)
+        self.assertIn("## Author\n\nWritten by Ada at Brisart Research Archive. The source is at https://example.org/notebook.", text)
         manifest = json.loads(paths[2].read_text(encoding="utf-8"))
         self.assertEqual(manifest["kind"], "project")
         self.assertEqual(manifest["readme_draft"]["todo"], [])
@@ -597,8 +598,8 @@ class ReadabilityTests(ProjectCase):
         from documents.readme import build_readme
         self.write({"run.py": self.TOOL, "lib/store.py": '"""Keep the notes on disk in dated folders."""\n'})
         features = build_readme(scan_project(self.root)).text.split("## Features", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("- Report notes without a date (`--check`)\n- Merge notes from the same day (`--merge`)\n"
-                      "- Move old notes into archive/ (`--archive`)", features, "what it does first, then the option")
+        self.assertIn("- Reports notes without a date (`--check`)\n- Merges notes from the same day (`--merge`)\n"
+                      "- Moves old notes into archive/ (`--archive`)", features, "what it does first, then the option")
         self.assertNotIn("**lib/**", features, "folders are described under Project Structure, not as features")
         self.assertNotIn("--out", features, "an option that takes a value is not a feature by itself")
         for repeated in ("A command line", "standard library", "network module", "Automated tests"):
@@ -614,8 +615,8 @@ class ReadabilityTests(ProjectCase):
                                  "p.add_argument('--out'")
         self.write({"run.py": tool})
         features = build_readme(scan_project(self.root)).text.split("## Features", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("- Write a README for every folder (`--folders`)", features)
-        self.assertIn("- Check the notes (`--verify`)", features, "exit statuses belong in the options table")
+        self.assertIn("- Writes a README for every folder (`--folders`)", features)
+        self.assertIn("- Checks the notes (`--verify`)", features, "exit statuses belong in the options table")
         self.assertNotIn("--json", features)
         self.assertNotIn("--no-cache", features)
 
@@ -666,7 +667,7 @@ class ConfigurationTests(ProjectCase):
         self.write({"run.py": APP, "version.py": 'SETTINGS_FILENAME = ".tool.json"\n'})
         scan = scan_project(self.root)
         draft = build_readme(scan)
-        self.assertIn("Settings files the code names: `.tool.json` (`SETTINGS_FILENAME` in `version.py`).", draft.text)
+        self.assertIn("Saved settings go in `.tool.json` (`SETTINGS_FILENAME` in `version.py`) in the project folder.", draft.text)
         self.assertNotIn("No environment variables or configuration files were found", draft.text)
         manifest = build_manifest(scan, draft, (), ())
         self.assertEqual(manifest["python_analysis"]["settings_files"],

@@ -1,8 +1,8 @@
-<!-- Written by ReadmeBuilder v3.8.1 on 2026-12-22 11:37:28 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
+<!-- Written by ReadmeBuilder v3.9.0 on 2026-12-23 12:39:21 AM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
 
 # project/
 
-Reads Brisart Custom Code (.bcc) source files for the two things a README needs and that BCC files are known to contain.
+The scanning half of ReadmeBuilder: everything that reads a project's files and works out what they say, without running them.
 
 ## Contents
 

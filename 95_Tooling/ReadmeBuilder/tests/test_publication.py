@@ -92,7 +92,7 @@ class PublicationTests(ProjectCase):
     def test_a_folder_without_a_readme_is_described_from_its_code(self):
         self.write(TOOL)
         text = dict((path.parent.name, text) for path, text in plan_drafts([self.root], folders=True, publish=True))["lib"]
-        self.assertIn("# lib/\n\nKeeps the notes on disk in dated folders.\n", text)
+        self.assertIn("# lib/\n\n<!-- readmebuilder:guessed-lead -->\nKeeps the notes on disk in dated folders.\n", text)
         self.assertNotIn("To do", text)
 
     def test_published_readmes_are_recognised_and_diff_cleanly(self):

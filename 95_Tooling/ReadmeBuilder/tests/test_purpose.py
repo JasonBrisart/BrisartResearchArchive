@@ -74,6 +74,9 @@ class PurposeTests(ProjectCase):
         found = labels(self.root)
         self.assertNotIn("Archiving, backup, or packaging", found, "shutil alone copies files; it does not archive")
         self.assertNotIn("Operating-system or low-level tool", found, "struct alone packs bytes for any format")
+        self.write({"cache.py": '"""Remember files."""\nimport hashlib\n'})
+        self.assertNotIn("Security, hashing, or encryption", labels(self.root),
+                         "hashlib alone fingerprints files for a cache; it does not make a security tool")
         self.write({"backup.py": '"""Make a backup."""\n'})
         evidence = dict((p.label, p.evidence) for p in detect_purposes(scan_project(self.root)))
         self.assertIn("run.py imports shutil", evidence["Archiving, backup, or packaging"],
@@ -81,7 +84,16 @@ class PurposeTests(ProjectCase):
 
     def test_readme_names_the_project_type(self):
         self.write({"run.py": '"""Pack files."""\nimport zipfile\nif __name__ == "__main__": pass\n'})
-        self.assertIn("| Project type | Archiving, backup, or packaging |", build_readme(scan_project(self.root)).text)
+        self.assertIn("| Kind of project | Archiving, backup, or packaging |", build_readme(scan_project(self.root)).text)
+
+    def test_kind_of_project_leaves_the_interfaces_to_their_own_row(self):
+        from documents.purpose import kind_of_project
+        self.write({"run.py": '"""Write docs."""\nimport tkinter, argparse, hashlib\nargparse.ArgumentParser().parse_args()\n'
+                              'if __name__ == "__main__": pass\n', "markdown.py": "x = 1\n"})
+        self.assertEqual(kind_of_project(scan_project(self.root)), "Documentation generator")
+        (self.root / "markdown.py").unlink()
+        self.assertEqual(kind_of_project(scan_project(self.root)), "Desktop application and command-line tool",
+                         "with nothing else found, the interfaces are what it is")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,45 @@
 # ReadmeBuilder Changelog
 
+## [3.9.0] - 2026-12-22 - READMEs that read like writing, an accurate kind of project, and one shared Brisart folder
+
+This release changes how generated READMEs sound. ReadmeBuilder's own sentences are now written for a reader, not as a log of the scan. Every section says what is true of the project, and how each fact was found stays in the Technical notes and `README_ANALYSIS.md`. The Technical and Specialist wording levels still use exact terms but no longer read like evidence. Features say what the program does ("Writes a README for every folder"). Folders with no README of their own get a real one-sentence description instead of borrowing one module's summary or being left as a To do.
+
+The at-a-glance row "Project type" is now "Kind of project" and names what the project does. A project that only uses `hashlib` (ReadmeBuilder fingerprints files for its scan cache) is no longer called a security tool. Remembered scans move to the per-user Brisart Research Archive folder (`%APPDATA%\Brisart Research Archive\ReadmeBuilder\scans` on Windows). The scan files 3.8 kept in `%LOCALAPPDATA%\ReadmeBuilder` are deleted automatically.
+
+The Brisart README Standard, section order, command-line options, settings file, output file names, keep markers, manifest keys, and writing behaviour are unchanged. `--check` treats a README written by 3.8 as stale wherever ReadmeBuilder's fixed sentences changed, so publish once with 3.9.0 to bring existing READMEs up to date. The first scan after upgrading reads every file again, because the cache is in a new place and is tied to the version. There are still no dependencies and no network access; Python 3.10 or newer is still required.
+
+### Added
+
+- `documents/purpose.py`: `kind_of_project(scan)` turns the detected purposes into one phrase for the at-a-glance table, such as "Documentation generator". It leaves out the interfaces, because the Interface row already names them, and uses the interfaces only when nothing else was found.
+- `documents/folders.py`: `composed_lead(scan, folder)` writes one sentence for a folder that has no lead of its own. A folder with one documented module gets that module's summary. A folder with several gets how many it holds and the two the rest of the project imports most, with what each does. A folder with no modules gets the files it holds and what each one is, for example "Holds `docs/CHANGELOG.md` (ReadmeBuilder Changelog) and ...". Paths are written from the project root, the way the README check reads them.
+- `documents/folders.py`: a composed lead is written under a `<!-- readmebuilder:guessed-lead -->` comment (`GUESSED`), so the next run composes it again instead of quoting its own old guess as if a person wrote it. `_is_guess` also recognizes the module-summary leads that 3.8 and earlier wrote into folder READMEs, so they are replaced. A lead a person wrote is always kept.
+- `project/cache.py`: `data_folder()`, `legacy_folders()`, and `tidy_legacy()`.
+
+### Changed
+
+- `project/cache.py` `folder()`: remembered scans live in `data_folder() / "scans"`. That is `%APPDATA%\Brisart Research Archive\ReadmeBuilder\scans` on Windows, or `$XDG_DATA_HOME` (or `~/.local/share`)`/Brisart Research Archive/ReadmeBuilder/scans` elsewhere. The folder names come from `AFFILIATION` and `APP_NAME` in `version.py`. The first `for_root()` of a run, and `clear()`, call `tidy_legacy()`. It deletes only the `*.json` scan files in the 3.8 `scans` folders, then removes those folders if they are empty, so anything else there is left alone. In the window, **Forget Remembered Scans** now says which folder it cleared.
+- `documents/purpose.py`: `hashlib` is now supporting evidence for "Security, hashing, or encryption", like `shutil` for archiving. On its own it no longer makes a project a security tool; `hmac`, `secrets`, `ssl`, `cryptography`, or a file named for security still do.
+- `documents/readme.py`: the at-a-glance row is "Kind of project" (`kind_of_project`). Feature lines go through `described`, so they say what the program does, and argparse placeholders such as `FOLDER` are written in lower case (`METAVAR`). Configuration says "It reads these environment variables: ...", "Saved settings go in ...", or "There is nothing to configure ...". How It Works drops "each one's role comes from its own header" and lists modules as "From the standard library it uses ...". Version History opens "This is version X. Every release is described in ...". Author reads "Written by author at affiliation. The source is at URL." The window feature line no longer names tkinter, which Requirements already does.
+- `documents/wording.py`: the Technical and Specialist voices of `install_nothing`, `installation_none`, `stdlib_feature`, `offline_feature`, `network_glance`, `window_and_cli_step`, `check_works`, `no_tests`, `no_license`, `inherited_license`, `test_count`, and `license_unverified` are rewritten as ordinary sentences. They no longer mention `sys.stdlib_module_names`, argv, "non-test code", or what was searched for. Each still states its fact with the same certainty; for example, `test_count` still says the tests were counted, not run. The at-a-glance network line reads "works offline (imports no network module)" from Everyday up. The provenance these phrases carried is still in the Technical notes.
+- `documents/wording.py` `described`: converts "Read and parse X" to "Reads and parses X", and a verb opening the clause after a colon ("Treats each folder as a place to search: uses every project ..."). It still leaves noun pairs such as "Set and list of helpers" alone. `IMPERATIVES` gains `treat`, `read`, `search`, `skip`, `leave`, `omit`, `include`, `exclude`, `publish`, `discover`, and `reuse`.
+- `documents/folders.py`: `folder_summary` and `folder_role` use `composed_lead` before falling back to a file count. Folder analyses name the lead's source as "composed".
+
+### Fixed
+
+- The at-a-glance table called ReadmeBuilder "Security, hashing, or encryption" because `project/cache.py` imports `hashlib`.
+- Folder READMEs kept quoting the summary of whichever module sorted first as the folder's description (for example, `documents/` described as "Writes README_ANALYSIS.md ..."), because a published README's lead was read back as if a person had written it.
+- A folder holding only documents or data files, such as `docs/`, was published with a To do.
+
+### Tests
+
+- `tests/test_purpose.py`: `hashlib` alone is not a security signal, and `kind_of_project` leaves the interfaces to their own row unless nothing else was found (6 tests, up from 5).
+- `tests/test_cache.py`: scans live in the Brisart Research Archive folder, and `tidy_legacy` removes the 3.8 scan files and empty folders while leaving a folder with other files in place (8, up from 6). `tests/support.py` points `APPDATA` and `XDG_DATA_HOME`, as well as the 3.8 locations, at the temporary cache folder, so no test touches a real profile.
+- `tests/test_documents.py`, `tests/test_publication.py`, and `tests/test_wording.py` are updated for the new sentences, composed folder leads, and the described feature lines. A folder holding only a data file is now described instead of left as a To do. The suite has 185 tests in 18 files, up from 182, and all pass. The window was exercised only through the test suite's stand-in tkinter. The new cache location was exercised only through the non-Windows code path; the Windows `%APPDATA%` branch was not run.
+
+### Documentation
+
+- The six-section headers of `documents/folders.py`, `documents/purpose.py`, `documents/readme.py`, `documents/wording.py`, `project/cache.py`, `tests/support.py`, and `tests/test_cache.py` are updated. The folder READMEs of `docs/`, `documents/`, `gui/`, `project/`, and `tests/` get written leads again. The root README and folder READMEs are republished at the Maintainer audience (200/200). `version.py` says 3.9.0.
+
 ## [3.8.1] - 2026-12-22 - Nested projects no longer collide on folder READMEs
 
 A fix release. When a collection run with folder READMEs included one project nested inside another (for example a monorepo root and `runtime/library` below it), both projects planned the same folder `README.md`, and the transactional writer refused the whole run with "Two outputs target the same file". Nothing was written, so no files were damaged. Command-line options, file formats, the manifest, and the README layout are unchanged; no migration is needed.

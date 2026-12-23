@@ -9,7 +9,10 @@ Write README_DRAFT.md for one project in the Brisart README Standard (documents/
   standard layout or in the person's template. Text the author kept by hand in the existing
   README.md (documents/keep.py) is carried into the same section unchanged. Only what the files
   cannot answer is marked "To do"; a fact that is genuinely absent is stated instead. The author
-  reviews the draft and saves it as README.md.
+  reviews the draft and saves it as README.md. ReadmeBuilder's own sentences are written for a
+  reader, not as a log of the scan: a section says what is true of the project ("It reads these
+  environment variables", "Written by ..."), and how each fact was found is left to the technical
+  notes and README_ANALYSIS.md.
 
 Communication / relationships
 -----------------------------
@@ -18,7 +21,7 @@ Imports version.py (attribution), project/scan.py (ProjectScan), project/files.p
   documents/folders.py (file_summary, folder_summary, folder_role, module_links), documents/standard.py (slug),
   documents/preferences.py (ReadmeOptions, TITLES), documents/guide.py (reading_guide, BAND,
   VERSION_REQUIREMENT),
-  documents/wording.py (say, glossary, technical_notes), documents/purpose.py (detect_purposes),
+  documents/wording.py (say, glossary, technical_notes, described), documents/purpose.py (kind_of_project),
   documents/keep.py (kept_blocks, place), documents/template.py (load_template, placed_sections,
   render), and documents/markdown.py. Imported by documents/build.py (build_readme),
   documents/collection.py (build_readme, DraftReadme), documents/manifest.py and
@@ -38,7 +41,8 @@ build_readme(scan, options=None) returns DraftReadme: text, todo (the sections l
   naming the tool, the title, a byline (version, author, affiliation), and a contents line linking
   every included section in order. Where each section's content comes from:
   - Overview: the description (project/scan.py: existing README.md, package description, entry
-    point Purpose), an at-a-glance table of version, Python, dependencies, project type,
+    point Purpose), an at-a-glance table of version, Python, dependencies, kind of project
+    (documents/purpose.py kind_of_project: what it does, without the interfaces the next row names),
     interface, network, tests, and license, and, below wording 100, "Words used in this README"
     (placed before the first section when Overview is left out).
   - Quick Start: numbered steps: Python, getting the code (REPOSITORY_URL and the project's folder
@@ -48,8 +52,9 @@ build_readme(scan, options=None) returns DraftReadme: text, todo (the sections l
     Examples), and the test command.
   - Features: first what the program can do, one line per on/off option (Option.switch), at most
     MAX_CAPABILITIES (12): its own help text without a leading "Also", a closing bracketed note,
-    or its exit status (TRAILING_DETAIL), cut to CAPABILITY_CHARS (110), then the option in
-    brackets. Options whose help starts "With --" (a modifier of another option) or "Ignore",
+    or its exit status (TRAILING_DETAIL), with argparse placeholders such as FOLDER in lower case
+    (METAVAR), turned from an instruction into a description ("Writes a README ...", wording.py
+    described), cut to CAPABILITY_CHARS (110), then the option in brackets. Options whose help starts "With --" (a modifier of another option) or "Ignore",
     "Do not", or "Disable" (an off switch) are not features (NOT_A_FEATURE). A project with fewer
     than MIN_FEATURES such options gets one line per top-level folder instead, from folder_role.
     Then what the scan can see (window, command line, standard library only, no network modules
@@ -62,10 +67,10 @@ build_readme(scan, options=None) returns DraftReadme: text, todo (the sections l
   - Requirements, Installation, Project Structure: the Python version check or requires-python,
     the install file, and the folder tree; the root README.md is described as "This README.".
   - Configuration: environment variables the code reads, configuration files in the root, and
-    settings files the code names (project/python_code.py, settings_files), each with the
-    constant and module naming it. "No environment variables or configuration files were found"
-    is written only when all three are empty, so a project that saves settings is never described
-    as having none.
+    settings files the code names (project/python_code.py, settings_files: "Saved settings go in
+    ..."), each with the constant and module naming it. "There is nothing to configure" is written
+    only when all three are empty, so a project that saves settings is never described as having
+    none.
   - How It Works: at detail 1-40, the Tour first (documents/guide.py, without "What it is" when the
     Overview is included), then where to go next and the technical notes, and nothing else. From
     detail 41: the entry point and the project modules it imports; from detail 41 to
@@ -84,7 +89,7 @@ build_readme(scan, options=None) returns DraftReadme: text, todo (the sections l
     leaving out a Python version requirement (documents/guide.py VERSION_REQUIREMENT) when
     Requirements is included and states the version, so the README does not say it twice.
   - Version History: the version, the changelog's path, and its recent entries.
-  - Author: author, affiliation, and repository. License: the license file, the repository root's
+  - Author: one sentence, "Written by author at affiliation. The source is at URL." License: the license file, the repository root's
     license when the project has none of its own, or a statement that there is none. When nothing is
     found, the project names a REPOSITORY_URL, and the copy scanned is not inside a Git repository,
     the draft says the license could not be checked from this copy instead of saying there is
@@ -136,7 +141,7 @@ from pathlib import PurePosixPath
 from documents.preferences import ReadmeOptions
 from documents.guide import BAND, VERSION_REQUIREMENT, reading_guide
 from documents.wording import described, glossary, say, technical_notes
-from documents.purpose import detect_purposes
+from documents.purpose import kind_of_project
 from documents.folders import file_summary, folder_role, folder_summary, module_links
 from documents.markdown import code, fenced, section_blocks, table, todo
 from documents.keep import kept_blocks, place
@@ -156,6 +161,7 @@ NETWORK_MODULES = frozenset({"socket", "ssl", "http", "urllib", "urllib3", "ftpl
 SKIPPED_FOLDERS = {"tests", "test", "docs", "doc"}
 MIN_FEATURES = 3
 TRAILING_DETAIL = re.compile(r"(?:\s*\([^()]*\)|[;,]?\s*(?:and |then )?exits?\b.*)$")
+METAVAR = re.compile(r"\b(?:FOLDERS?|PATHS?|FILES?|DIR|NAMES?)\b")    # argparse placeholders written in help text
 NOT_A_FEATURE = re.compile(r"^(?:With\s+--|Ignore\b|Do not\b|Don't\b|Disable\b)")    # a modifier of another option, or an off switch
 MAX_MODULES_LISTED = 40
 FITS_CHARS = 90
@@ -227,7 +233,7 @@ def _glance(scan: ProjectScan, words: int = 100) -> str:
         ("Version", meta.version),
         ("Python", _python_line(scan)),
         ("Dependencies", _dependencies(scan)),
-        ("Project type", ", ".join(p.label for p in detect_purposes(scan))),
+        ("Kind of project", kind_of_project(scan)),
         ("Interface", _interface(scan)),
         ("Network", say("network_glance", words) if _offline(scan) else ""),
         ("Tests", _test_count(scan) if meta.test_files else "none found"),
@@ -270,6 +276,11 @@ def _quick_start(scan: ProjectScan, words: int = 100) -> list[str]:
     return ["\n".join(f"{index}. {step}" for index, step in enumerate(steps, 1))] if entry or meta.test_command else []
 
 
+def _and(items) -> str:
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + (", and " if len(items) > 2 else " and ") + items[-1]
+
+
 def _top_folders(scan: ProjectScan) -> list[str]:
     return sorted({path.parts[0] for path in scan.listing.files if len(path.parts) > 1}, key=str.lower)
 
@@ -282,7 +293,9 @@ def _capability(help_text: str) -> str:
         return ""
     text = re.sub(r"^Also\s+", "", text)
     text = TRAILING_DETAIL.sub("", text).strip()     # "(README_DRAFT.md, or ...)", "; exit 1 if ...", ", then exit"
-    return text[:1].upper() + text[1:]
+    text = METAVAR.sub(lambda match: match.group(0).lower(), text)     # "each FOLDER" reads "each folder"
+    text = text[:1].upper() + text[1:]
+    return described(text)      # "Write a README ..." reads "Writes a README ...": a feature says what the program does
 
 
 def _capabilities(scan: ProjectScan) -> list[str]:
@@ -304,7 +317,7 @@ def _features(scan: ProjectScan, words: int = 100, glance: bool = False) -> list
             return found
     items = list(capabilities) if len(capabilities) >= MIN_FEATURES else []
     if scan.has_window:
-        items.append("A desktop window (tkinter)")
+        items.append("A desktop window")
     if scan.has_command_line:
         count = len(scan.python.options)
         items.append("A command line" + (f" with {plural(count, 'option')}" if count else ""))
@@ -315,7 +328,7 @@ def _features(scan: ProjectScan, words: int = 100, glance: bool = False) -> list
     items += [] if len(capabilities) >= MIN_FEATURES else _folder_features(scan)
     items += _other_files(scan)
     if scan.metadata.test_files:
-        items.append(f"Automated tests: {_test_count(scan)}")
+        items.append(f"{_test_count(scan)[:1].upper() + _test_count(scan)[1:]} that check it still works")
     return items
 
 
@@ -405,19 +418,20 @@ def _usage(scan: ProjectScan, words: int = 100) -> list[str]:
 def _configuration(scan: ProjectScan) -> list[str]:
     out = []
     if scan.python.env_vars:
-        out.append("Environment variables read by the code: " + ", ".join(code(name) for name in scan.python.env_vars))
+        out.append("It reads these environment variables: " + ", ".join(code(name) for name in scan.python.env_vars) + ".")
     files = sorted(path.name for path in scan.listing.files
                    if len(path.parts) == 1 and path.name.lower() not in NOT_CONFIG and path.name.lower().endswith(CONFIG_SUFFIXES))
     if files:
-        out.append("Configuration files: " + ", ".join(code(name) for name in files))
+        out.append("Configuration files in the project folder: " + ", ".join(code(name) for name in files) + ".")
     named = [(name, constant, path) for name, constant, path in scan.python.settings_files if name not in files]
     if named:
-        out.append("Settings files the code names: " + "; ".join(
+        out.append("Saved settings go in " + "; ".join(
             f"{code(name)} ({code(constant)} in {code(path)})" for name, constant, path in named)
-            + ". The file is in the project folder only once it has been written.")
+            + " in the project folder. " + ("The file appears" if len(named) == 1 else "Each file appears")
+            + " only once settings have been saved.")
     if not out:
-        out.append("No environment variables or configuration files were found"
-                   + ("; the program is configured through the command-line options under Usage." if scan.python.options else "."))
+        out.append("There is nothing to configure" + (" beyond the command-line options under Usage." if scan.python.options
+                                                      else ": no environment variables or configuration files."))
     return out
 
 
@@ -467,8 +481,7 @@ def _how_it_works(scan: ProjectScan, detail: int = 100) -> list[str]:
         uses = sorted(module_links(scan).get(entry.path, ()))
         sentence = f"The program starts in {code(entry.path)}"
         sentence += (", which imports " + ", ".join(code(path) for path in uses) + "." if uses else ".")
-        out.append(sentence + (" The modules below do the work; each one's role comes from its own header."
-                               if len(modules) > 1 and listed else ""))
+        out.append(sentence + (" The modules below do the rest of the work." if len(modules) > 1 and listed else ""))
     if BAND < detail <= MODULE_TABLE_FROM:   # the Tour below it says only what, how, and what for
         overview = _fits_together(scan)
         if overview:
@@ -482,9 +495,9 @@ def _how_it_works(scan: ProjectScan, detail: int = 100) -> list[str]:
             out.append(f"{len(modules) - MAX_MODULES_LISTED} more modules are listed in README_ANALYSIS.md.")
     stdlib = sorted(name for name in python.app_imports if name in set(python.stdlib_imports) and name != "__future__")
     if stdlib:
-        out.append("Standard-library modules used: " + ", ".join(code(name) for name in stdlib) + ".")
+        out.append("From the standard library it uses " + _and(code(name) for name in stdlib) + ".")
     if python.external_imports:
-        out.append("Third-party modules imported: " + ", ".join(code(name) for name in python.external_imports) + ".")
+        out.append("Outside the standard library it imports " + _and(code(name) for name in python.external_imports) + ".")
     return out
 
 
@@ -504,8 +517,8 @@ def _version_history(scan: ProjectScan) -> list[str]:
     meta = scan.metadata
     first = []
     if meta.version:
-        first.append(f"Current version: {code(meta.version)}.")
-    first.append(f"Changes are recorded in {code(meta.changelog)}, newest first." if meta.changelog else "No changelog was found.")
+        first.append(f"This is version {code(meta.version)}.")
+    first.append(f"Every release is described in {code(meta.changelog)}, newest first." if meta.changelog else "No changelog was found.")
     out = [" ".join(first)]
     if meta.changelog_recent:
         out.append("Recent releases:\n\n" + "\n".join(f"- {entry}" for entry in meta.changelog_recent))
@@ -516,10 +529,10 @@ def _author(scan: ProjectScan) -> list[str]:
     meta = scan.metadata
     if not meta.author:
         return []
-    lines = [meta.author + (f", {meta.affiliation}" if meta.affiliation else "") + "."]
+    line = "Written by " + meta.author + (f" at {meta.affiliation}" if meta.affiliation else "") + "."
     if meta.repository_url:
-        lines.append(f"Repository: {meta.repository_url}")
-    return ["\n\n".join(lines)]
+        line += f" The source is at {meta.repository_url}."
+    return [line]
 
 
 def _navigation(scan: ProjectScan) -> str:

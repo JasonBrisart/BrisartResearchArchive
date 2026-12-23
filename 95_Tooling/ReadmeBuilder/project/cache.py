@@ -9,7 +9,7 @@ Remember what ReadmeBuilder learned from each Python file, so a file that has no
 
 Communication / relationships
 -----------------------------
-Imports version.py (APP_VERSION, part of every key) and project/python_code.py (ModuleInfo,
+Imports version.py (APP_VERSION, part of every key; AFFILIATION and APP_NAME, the folder names) and project/python_code.py (ModuleInfo,
   Option, Symbol, which it turns into JSON and back). Imported by project/scan.py: scan_project
   asks for_root(root) and hands the cache to project/python_code.py analyze_python, which knows
   only its get, put, and save methods. cli.py (--no-cache, set_enabled) and gui/window.py (Remember
@@ -22,9 +22,14 @@ An entry is reused only when the file's relative path, size, and modification ti
   all match what was stored, and the cache was written by this ReadmeBuilder version
   (APP_VERSION) in this format (FORMAT). Entries live in memory for the whole process, so the
   window reuses them between Preview and Write without touching the disk, and on disk in one JSON
-  file per project folder, named from a SHA-256 of the folder's full path, under folder():
-  %LOCALAPPDATA%\\ReadmeBuilder\\scans on Windows, else $XDG_CACHE_HOME/readmebuilder/scans, else
-  ~/.cache/readmebuilder/scans. save(current) rewrites a project's file only when something
+  file per project folder, named from a SHA-256 of the folder's full path, under folder(): the
+  scans folder inside data_folder(), ReadmeBuilder's folder in the Brisart Research Archive folder
+  every Brisart tool shares: %APPDATA%\\Brisart Research Archive\\ReadmeBuilder\\scans on Windows,
+  else $XDG_DATA_HOME (or ~/.local/share)/Brisart Research Archive/ReadmeBuilder/scans. The folder
+  names come from AFFILIATION and APP_NAME in version.py. The first for_root() of a process, and
+  clear(), call tidy_legacy(), which deletes the scan files 3.8.0 and 3.8.1 kept in
+  %LOCALAPPDATA%\\ReadmeBuilder\\scans (or $XDG_CACHE_HOME/readmebuilder/scans) and removes those
+  folders once they are empty. save(current) rewrites a project's file only when something
   changed, keeps only the files still in the project, and writes through a temporary file and
   os.replace, so a crash leaves the old file or the new one, never half of one.
   set_enabled(False) turns both layers off for the rest of the process; clear() forgets everything
@@ -71,7 +76,7 @@ import threading
 import time
 
 from project.python_code import ModuleInfo, Option, Symbol
-from version import APP_VERSION
+from version import AFFILIATION, APP_NAME, APP_VERSION
 
 FORMAT = 1
 SETTLE_NS = 2_000_000_000     # files modified less than this long ago are read every time
@@ -93,12 +98,47 @@ def enabled() -> bool:
     return _state["enabled"]
 
 
+def data_folder() -> Path:
+    """ReadmeBuilder's own folder in the shared Brisart Research Archive folder of this user's profile:
+    %APPDATA%\\Brisart Research Archive\\ReadmeBuilder on Windows, else $XDG_DATA_HOME (or ~/.local/share)
+    /Brisart Research Archive/ReadmeBuilder."""
+    if sys.platform == "win32" and os.environ.get("APPDATA"):
+        base = Path(os.environ["APPDATA"])
+    else:
+        base = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
+    return base / AFFILIATION / APP_NAME
+
+
 def folder() -> Path:
     """Where the scan files are kept on this computer."""
-    if sys.platform == "win32" and os.environ.get("LOCALAPPDATA"):
-        return Path(os.environ["LOCALAPPDATA"]) / "ReadmeBuilder" / "scans"
-    base = os.environ.get("XDG_CACHE_HOME") or str(Path.home() / ".cache")
-    return Path(base) / "readmebuilder" / "scans"
+    return data_folder() / "scans"
+
+
+def legacy_folders() -> tuple[Path, ...]:
+    """Where 3.8.0 and 3.8.1 kept scan files; tidy_legacy() removes them."""
+    found = []
+    if os.environ.get("LOCALAPPDATA"):
+        found.append(Path(os.environ["LOCALAPPDATA"]) / APP_NAME)
+    found.append(Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / APP_NAME.lower())
+    return tuple(found)
+
+
+def tidy_legacy() -> None:
+    """Delete the scan files earlier versions left in the old cache folders, then those folders if they are
+    empty. Only *.json files directly in a scans folder are removed, so nothing else there is touched."""
+    for old in legacy_folders():
+        scans = old / "scans"
+        try:
+            for item in scans.glob("*.json"):
+                if item.is_file():
+                    item.unlink()
+        except OSError:
+            pass            # locked: left for the next run
+        for empty in (scans, old):
+            try:
+                empty.rmdir()
+            except OSError:
+                pass        # missing, not empty, or locked: left as it is
 
 
 def _file_for(root: str) -> Path:
@@ -253,6 +293,11 @@ def for_root(root: Path) -> ScanCache:
     key = str(Path(root).resolve())
     if not _state["enabled"]:
         return _Off(key)
+    with _lock:
+        tidy = not _state.get("tidied")
+        _state["tidied"] = True
+    if tidy:
+        tidy_legacy()
     _load(key)
     return ScanCache(key)
 
@@ -263,3 +308,4 @@ def clear() -> None:
         _memory.clear()
         _loaded.clear()
     shutil.rmtree(folder(), ignore_errors=True)
+    tidy_legacy()

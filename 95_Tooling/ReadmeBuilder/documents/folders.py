@@ -11,11 +11,11 @@ Write a README draft for each folder of a project, describing only that folder: 
 Communication / relationships
 -----------------------------
 Imports version.py (attribution), project/scan.py (ProjectScan), project/files.py (visible),
-  project/python_code.py (is_test_path, first_sentence), project/metadata.py (readme_lead,
+  project/python_code.py (is_test_path, first_sentence, shorten), project/metadata.py (readme_lead,
   read_text), project/kinds.py (file_role, for files with no header or title), documents/keep.py
   (kept_blocks, for text kept from a folder's README.md), project/parallel.py (ordered_map, so
   each folder's draft is written on its own thread and returned in folder order), and
-  documents/markdown.py. Imported by
+  documents/markdown.py, and documents/wording.py (described). Imported by
   documents/build.py (folder_drafts, folder_analysis, folder_manifest), documents/readme.py
   (file_summary and folder_summary for Project Structure and Where to go next, folder_role for
   Features and How It Works, module_links for How It Works).
@@ -27,8 +27,12 @@ folder_drafts(scan) returns {folder: FolderDraft} for every folder that holds at
   FolderDraft holds the text and the facts it was written from: lead_source, contents, uses,
   used_by, tests, and kept. Each draft has a title (the folder's path), an overview, and the
   sections Contents, How It Connects, and (when any exist) Tests.
-  - Overview: the lead paragraph of the folder's own README.md; else the summary of the first
-    documented module inside the folder (folder_role); else a To do.
+  - Overview: the lead paragraph of the folder's own README.md, unless ReadmeBuilder composed it;
+    else composed_lead; else a To do. A composed lead is written under the GUESSED comment
+    (<!-- readmebuilder:guessed-lead -->), so the next run composes it again from the code as it
+    is then instead of quoting its own old guess as if a person had written it (_is_guess). A lead
+    in a README.md an earlier version wrote counts as a guess too when it equals one of the
+    folder's module summaries, the fallback those versions used.
   - Contents: one row per subfolder (its folder_summary) and per file other than the folder's
     own README.md (file_summary).
   - How It Connects (only when the folder holds Python or is imported): Uses lists the project's
@@ -43,11 +47,15 @@ folder_analysis(scan, draft) is that folder's README_ANALYSIS.md (where each par
   README_BUILDER_MANIFEST.json data; both are written only when publishing with artifacts.
 file_summary(scan, path) is a Python module's or a BCC file's summary, a Markdown file's title, or
   the role project/kinds.py gives its name; a README.md is "This README." at the root and its
-  kinds.py role in a folder, since its title only repeats a name. folder_summary(scan, folder, counts=True) is the first
-  sentence of the folder's README.md lead, else the number of files and up to MAX_NAMED (4) of their
-  names; with counts=False it is empty when there is no lead. folder_role(scan, folder) is what a
-  top-level folder is for: its folder_summary without counts, else the summary of the first
-  documented module inside it, else "". module_links(scan) maps each Python file to the project
+  kinds.py role in a folder, since its title only repeats a name. composed_lead(scan, folder) is
+  one sentence for a folder with no lead of its own: the summary of its one documented module;
+  with several, how many it holds and the MAIN_MODULES (2) the rest of the project imports most,
+  each with its summary in brackets cut to LEAD_PART_CHARS (90); with no modules, up to
+  MAX_NAMED (4) of its files with what each is ("Holds `docs/CHANGELOG.md` (ReadmeBuilder
+  Changelog) and ..."), every path written from the project root, as the README check reads them. folder_summary(scan, folder, counts=True) is the first sentence of the folder's own
+  lead, else composed_lead, else the number of files and up to MAX_NAMED of their names; with
+  counts=False it is empty when there is no lead. folder_role(scan, folder) is what a top-level
+  folder is for: its own lead, else composed_lead, else "". module_links(scan) maps each Python file to the project
   files it imports.
 
 Edge cases
@@ -58,8 +66,10 @@ A folder with only subfolders still gets a draft listing them. Imports of a name
 
 Known limitations
 -----------------
-A folder described from a module summary reads as that module's purpose, which is close to, but
-  not always the same as, why the folder exists; its own README.md lead always wins.
+A composed lead says what a folder holds and which of its modules matter most, which is close to,
+  but not always the same as, why the folder exists; a lead a person writes in the folder's own
+  README.md always wins. A person who edits a composed lead must also delete the GUESSED comment
+  above it, or the next run replaces the edit.
   Connections are only those visible in import statements; files loaded by path, run as
   subprocesses, or reached through plug-in registries are not seen. Non-Python files are listed
   without a description, except Markdown files, which show their title.
@@ -88,16 +98,74 @@ from project.files import visible
 from project.kinds import file_role
 from project.metadata import read_text, readme_lead
 from project.parallel import ordered_map
-from project.python_code import first_sentence, is_test_path
+from project.python_code import first_sentence, is_test_path, shorten
 from project.scan import ProjectScan
 from version import APP_NAME, APP_VERSION
 
 MAX_NAMED = 4
 
 
+GUESSED = "<!-- readmebuilder:guessed-lead -->"      # marks a lead ReadmeBuilder composed, so the next run composes it again
+WRITTEN_BY = ("<!-- Written by " + APP_NAME + " ", "<!-- Draft written by " + APP_NAME + " ")
+MAIN_MODULES = 2        # modules named in a composed folder lead
+LEAD_PART_CHARS = 90    # each module's or file's part of a composed lead
+
+
 def _folder_lead(scan: ProjectScan, folder: PurePosixPath) -> str:
+    """The lead of the folder's own README.md, unless ReadmeBuilder composed it (see _is_guess)."""
     readme = next((path for path in scan.listing.files if path.parent == folder and path.name.lower() == "readme.md"), None)
-    return readme_lead(read_text(scan.root.joinpath(*readme.parts))) if readme else ""
+    if readme is None:
+        return ""
+    text = read_text(scan.root.joinpath(*readme.parts))
+    lead = readme_lead(text)
+    return "" if lead and _is_guess(scan, folder, text, lead) else lead
+
+
+def _is_guess(scan: ProjectScan, folder: PurePosixPath, text: str, lead: str) -> bool:
+    """True when lead is one ReadmeBuilder composed rather than one a person wrote: marked GUESSED, or, in a README
+    an earlier version wrote, one of the folder's module summaries (the fallback before 3.9.0)."""
+    if GUESSED in text:
+        return True
+    if not text.lstrip().startswith(WRITTEN_BY):
+        return False
+    own = {described(module.summary) for module in scan.python.modules
+           if module.summary and folder in PurePosixPath(module.path).parents}
+    return lead in own or lead in {first_sentence(summary) for summary in own}
+
+
+def _part(name: str, summary: str) -> str:
+    """One file in a composed lead: its name, with what it is in brackets when known."""
+    summary = shorten(summary.rstrip("."), LEAD_PART_CHARS).rstrip(".") if summary else ""
+    return code(name) + (f" ({summary[:1].lower() + summary[1:] if not summary[:2].isupper() else summary})" if summary else "")
+
+
+def _joined(parts: list[str]) -> str:
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + (", and " if len(parts) > 2 else " and ") + parts[-1]
+
+
+def composed_lead(scan: ProjectScan, folder: PurePosixPath) -> str:
+    """A one-sentence lead for a folder with no README of its own to quote: its one documented module's summary;
+    else how many modules it holds and the ones the rest of the project imports most; else the files it holds."""
+    modules = [module for module in scan.python.modules
+               if folder in PurePosixPath(module.path).parents and module.summary and not module.error]
+    if len(modules) == 1:
+        return first_sentence(described(modules[0].summary))
+    if modules:
+        used = {}
+        for path, targets in module_links(scan).items():
+            for target in targets:
+                used[target] = used.get(target, 0) + (path != target)
+        main = sorted(modules, key=lambda module: (-used.get(module.path, 0), module.path))[:MAIN_MODULES]
+        parts = [_part(module.path, described(module.summary))
+                 for module in main]
+        return (f"Holds {len(modules)} Python modules; the ones the rest of the project relies on most are "
+                + _joined(parts) + ".")
+    files = [path for path in scan.listing.files if path.parent == folder and path.name.lower() != "readme.md"]
+    if not files:
+        return ""
+    parts = [_part(path.as_posix(), file_summary(scan, path)) for path in files[:MAX_NAMED]]
+    more = len(files) - MAX_NAMED
+    return "Holds " + _joined(parts + ([f"{more} more file{'s' if more != 1 else ''}"] if more > 0 else [])) + "."
 
 
 def file_summary(scan: ProjectScan, path: PurePosixPath) -> str:
@@ -119,6 +187,9 @@ def folder_summary(scan: ProjectScan, folder: PurePosixPath, counts: bool = True
         return first_sentence(lead)
     if not counts:
         return ""
+    composed = composed_lead(scan, folder)
+    if composed:
+        return composed
     inside = [path for path in scan.listing.files if folder in path.parents]
     names = [path.name for path in inside if path.parent == folder][:MAX_NAMED]
     more = len(inside) - len(names)
@@ -129,11 +200,7 @@ def folder_summary(scan: ProjectScan, folder: PurePosixPath, counts: bool = True
 def folder_role(scan: ProjectScan, folder: str) -> str:
     """What a top-level folder is for: its README lead, else the summary of its first documented module; "" when neither exists."""
     summary = folder_summary(scan, PurePosixPath(folder), counts=False)
-    if summary:
-        return summary
-    module = next((module for module in scan.python.modules
-                   if module.path.startswith(folder + "/") and module.summary and not module.error), None)
-    return described(module.summary) if module else ""
+    return summary or composed_lead(scan, PurePosixPath(folder))
 
 
 def _module_index(scan: ProjectScan) -> dict[str, str]:
@@ -168,7 +235,7 @@ class FolderDraft:
     """One folder's draft and the facts it was written from, for the folder's analysis and manifest."""
     folder: str
     text: str
-    lead_source: str                          # "README.md", "module header", or "" (a To do)
+    lead_source: str                          # "README.md", "composed" (composed_lead), or "" (a To do)
     contents: tuple[tuple[str, str], ...]     # (path inside the folder, what it is)
     uses: tuple[str, ...]
     used_by: tuple[str, ...]
@@ -186,13 +253,16 @@ def folder_drafts(scan: ProjectScan) -> dict[str, FolderDraft]:
         inside = lambda path: folder in PurePosixPath(path).parents
         lead, source = _folder_lead(scan, folder), "README.md"
         if not lead:
-            lead, source = folder_role(scan, name), "module header"
+            lead, source = composed_lead(scan, folder), "composed"
         if not lead:
             source = ""
         out = [f"<!-- Draft written by {APP_NAME} v{APP_VERSION} on {scan.created}. "
                "Fill in every To do, then save it as README.md in this folder. -->", "",
                f"# {visible(name)}/", ""]
-        out += [lead, ""] if lead else [todo("Say what this folder holds and why it is a folder of its own."), ""]
+        if lead:
+            out += ([GUESSED] if source == "composed" else []) + [lead, ""]
+        else:
+            out += [todo("Say what this folder holds and why it is a folder of its own."), ""]
         contents = []
         children = sorted({path.relative_to(folder).parts[0] for path in scan.listing.files
                            if inside(path) and path.parent != folder}, key=str.lower)
@@ -226,7 +296,8 @@ def folder_drafts(scan: ProjectScan) -> dict[str, FolderDraft]:
 def folder_analysis(scan: ProjectScan, draft: FolderDraft) -> str:
     """README_ANALYSIS.md for one folder: where each part of that folder's README came from."""
     lead = {"README.md": "the lead paragraph of this folder's existing README.md",
-            "module header": "the summary of the first documented module inside this folder"}.get(
+            "composed": ("composed by ReadmeBuilder from this folder's module summaries and the imports between "
+                         "modules (or, with no modules, its files); write a README lead to replace it")}.get(
         draft.lead_source, "nothing; the overview is a To do")
     out = [f"# README analysis: {visible(draft.folder)}/", "",
            f"Written by {APP_NAME} v{APP_VERSION} on {scan.created} for the folder `{visible(draft.folder)}` "

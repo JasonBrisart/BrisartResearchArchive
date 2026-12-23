@@ -66,7 +66,7 @@ From the folder containing run.py:
 """
 
 APP_NAME = "ReadmeBuilder"
-APP_VERSION = "3.8.1"
+APP_VERSION = "3.9.0"
 AUTHOR = "Jason Brisart"
 AFFILIATION = "Brisart Research Archive"
 REPOSITORY_NAME = "github.com/JasonBrisart/BrisartResearchArchive"

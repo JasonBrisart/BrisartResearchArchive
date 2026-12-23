@@ -6,8 +6,10 @@ Purpose
 Verify project/cache.py: a remembered module comes back exactly as it was parsed; an unchanged
   file is reused and a changed one is read again; a file changed moments ago is never stored; a
   cache from another version, a broken cache file, or a broken entry is ignored rather than
-  trusted; turning the cache off reads every file; clear() forgets everything; and a README built
-  from remembered scans is the same as one built from fresh ones.
+  trusted; turning the cache off reads every file; clear() forgets everything; a README built
+  from remembered scans is the same as one built from fresh ones; scans are kept in the shared
+  Brisart Research Archive folder; and the scan files 3.8 left in the old cache folder are removed
+  without touching anything else there.
 
 Communication / relationships
 -----------------------------
@@ -26,7 +28,7 @@ Every test clears the cache and turns it back on when it finishes, so no test se
 Known limitations
 -----------------
 The disk layer is checked through the files it writes in the temporary cache folder; the
-  Windows LOCALAPPDATA location is chosen by the same code but only exercised on Windows.
+  Windows APPDATA location is chosen by the same code but only exercised on Windows.
 
 Examples
 --------
@@ -129,6 +131,25 @@ class CacheTests(ProjectCase):
         self.assertEqual(remembered.reused_files, len(files))
         self.assertEqual(build_readme(remembered).text.split("\n", 1)[1], fresh)
         self.assertIn("Version 1.2.0", fresh, "help built from an imported constant is remembered too")
+
+    def test_scans_live_in_the_brisart_research_archive_folder(self):
+        from version import AFFILIATION, APP_NAME
+        self.assertEqual(cache.folder().parts[-3:], (AFFILIATION, APP_NAME, "scans"))
+        self.assertEqual(cache.folder().parent, cache.data_folder())
+
+    def test_old_scan_files_are_tidied_away_and_nothing_else(self):
+        for old in cache.legacy_folders():
+            (old / "scans").mkdir(parents=True, exist_ok=True)
+            (old / "scans" / "abc.json").write_text("{}", encoding="utf-8")
+        mine = cache.legacy_folders()[-1] / "keep.txt"
+        mine.write_text("not a scan", encoding="utf-8")
+        cache.tidy_legacy()
+        for old in cache.legacy_folders():
+            self.assertFalse((old / "scans").exists())
+        self.assertTrue(mine.exists(), "a folder with other files in it is left alone")
+        mine.unlink()
+        cache.tidy_legacy()
+        self.assertFalse(cache.legacy_folders()[-1].exists())
 
 
 if __name__ == "__main__":

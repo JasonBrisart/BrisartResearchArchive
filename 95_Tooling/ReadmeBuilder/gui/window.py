@@ -1062,7 +1062,7 @@ def run_gui() -> None:
 
     def forget_scans() -> None:
         cache.clear()
-        status_var.set("Forgot every remembered scan; the next scan reads every file again.")
+        status_var.set(f"Forgot every remembered scan in {cache.folder()}; the next scan reads every file again.")
     settings_menu.add_command(label="Forget Remembered Scans", command=forget_scans)
     settings_menu.add_separator()
     settings_menu.add_command(label="Choose Template...", command=choose_template)

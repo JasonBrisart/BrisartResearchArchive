@@ -24,8 +24,11 @@ Settings / parameters
 band_of(level): (level - 1) // BAND for 1-200, capped at 4; level 0 counts as the first band.
   VOICES: 0 Plain, 1 Everyday, 2 Balanced, 3 Technical, 4 Specialist.
 say(key, level, **values) returns the PHRASES entry for that key in the level's voice, with the
-  values filled in. Every voice states the same fact with the same certainty: a plainer voice may
-  drop how a fact was found, but never makes a claim stronger than the scan supports (the offline
+  values filled in. Every voice is written as ordinary sentences for a reader; how a fact was found
+  (which file, which syntax-tree rule) belongs in the Technical notes and README_ANALYSIS.md, never in
+  the sections themselves, so the Technical and Specialist voices use exact terms without reading
+  like a scan log. Every voice states the same fact with the same certainty: a plainer voice may
+  drop a detail, but never makes a claim stronger than the scan supports (the offline
   phrases say the code is made to work without a network, not that it cannot reach one, and
   test_count says the tests were counted, not run). An empty string adds nothing.
 glossary(text, level) returns a "Words used in this README" table, or "" at 100 and above. It
@@ -45,7 +48,8 @@ described(text) turns a summary written as an instruction, as module docstrings 
   have, do, go) is changed, and not when "of" or "and" follows it ("Set of helpers"). In a
   summary whose first word changed, a verb from the same lists joined on by "and", "or", or
   "then" (COORDINATED) changes with it, so "Decide which files ..., and draw the tree" reads
-  "Decides ..., and draws the tree", never half one voice and half the other. Such a verb needs a
+  "Decides ..., and draws the tree", never half one voice and half the other; so does a verb opening
+  the clause after a colon. Such a verb needs a
   word after it other than "of", "and", or "or", so nouns such as "its path and name." stay.
 
 Edge cases
@@ -90,8 +94,8 @@ VOICES = (
     ("Plain", "Everyday words with explanations, for someone who has never used a terminal."),
     ("Everyday", "Plain sentences with the common technical words kept and explained."),
     ("Balanced", "The standard wording: short, exact, and readable by most people."),
-    ("Technical", "Exact terms and how each fact was found, for a developer."),
-    ("Specialist", "Every method and limit spelled out, for someone auditing the project."),
+    ("Technical", "Exact terms in ordinary sentences, with technical notes on how each fact was found, for a developer."),
+    ("Specialist", "Every detail and limit spelled out, for someone auditing the project."),
 )
 
 # key: (Plain, Everyday, Balanced, Technical, Specialist). Balanced is the original wording.
@@ -100,85 +104,85 @@ PHRASES = {
         "There is nothing else to download: everything it needs comes with Python.",
         "Nothing else to install: it only uses what comes with Python.",
         "Nothing else to install: the code uses only the standard library.",
-        "No packages to install: every import is from the Python standard library.",
-        "No packages to install: every import in non-test code resolves to sys.stdlib_module_names or the project itself.",
+        "Nothing else to install: it uses only the Python standard library.",
+        "Nothing else to install: it uses only the Python standard library, with no third-party packages.",
     ),
     "installation_none": (
         "There is nothing to set up beyond Python itself. Copy the project folder anywhere on your computer and start it from there.",
         "Nothing to install beyond Python. Copy the project folder anywhere and run it from there.",
         "Nothing to install beyond Python. Copy the project folder and run it from there.",
-        "No installation step: the project imports only the standard library. Run it from a copy of the folder.",
-        "No installation step: no requirements file, no pyproject.toml, and no third-party imports were found. Run it in place.",
+        "There is no install step. It uses only the standard library, so it runs from wherever the folder is.",
+        "There is no install step and nothing to pip install. It uses only the standard library, so it runs from wherever the folder is.",
     ),
     "stdlib_feature": (
         "Needs only Python itself; there is nothing extra to download",
         "Written in Python, using only what comes with Python; nothing extra to install",
         "Written in Python with the standard library only; nothing to install",
-        "Pure Python, standard library only; no third-party packages",
-        "Pure Python: every non-test import is standard library or internal",
+        "Pure Python on the standard library; no third-party packages",
+        "Pure Python on the standard library, with no third-party packages to install or audit",
     ),
     "offline_feature": (
         "Made to work without the internet: none of its code brings in Python's networking tools by name",
         "Made to work without an internet connection: none of its code imports a network module by name",
         "Works offline: none of its code imports a network module",
-        "No network access in its code: no network module is imported by non-test modules",
-        "No network module (socket, ssl, http, urllib, requests, and similar) is imported by name in non-test code",
+        "Works offline: its code imports no network modules",
+        "Works offline: its code imports no network modules (socket, ssl, http, urllib, and the like)",
     ),
     "network_glance": (
         "made to work offline (no networking tools named in its code)",
-        "made to work offline (no network module imported by name)",
-        "none: no network module is imported",
-        "none: no network module imported by non-test code",
-        "none imported by name in non-test code",
+        "works offline (imports no network module)",
+        "works offline (imports no network module)",
+        "works offline (imports no network module)",
+        "works offline (imports no network module)",
     ),
     "window_and_cli_step": (
         "Start it with {command}. A window opens; or, to skip the window, type the extra words shown under Usage after the command.",
         "Run {command} to open the window, or add the options under Usage to use it without the window.",
         "Run {command} to open the window, or give it arguments to use the command line (see Usage).",
-        "Run {command}: with no arguments it opens the window; with arguments it runs on the command line (see Usage).",
-        "Run {command}: argv empty opens the Tk window; otherwise the arguments are parsed and it runs headless (see Usage).",
+        "Run {command} with no arguments to open the window, or pass arguments to use it from the command line (see Usage).",
+        "Run {command} with no arguments to open the window, or pass arguments to use it from the command line (see Usage).",
     ),
     "check_works": (
         "To make sure everything works, type {command}. It runs the project's own checks and reports any problems.",
         "Check that everything works by running {command}.",
         "Check that everything works: {command}.",
-        "Run the test suite: {command}.",
-        "Run the test suite: {command} (exit status 0 on success).",
+        "Run the test suite with {command}.",
+        "Run the test suite with {command}; it exits with status 0 when every test passes.",
     ),
     "no_tests": (
         "This project does not come with automatic checks of its own.",
         "No automated tests come with this project.",
         "No automated tests were found.",
-        "No test files were found (tests/, test/, test_*.py, or *_test.py).",
-        "No test modules found: no file under tests/ or test/ and none named test_*.py or *_test.py.",
+        "No test files were found.",
+        "No test files were found (nothing under tests/ or test/, and no test_*.py or *_test.py).",
     ),
     "no_license": (
         "This project does not include a license, which is the document saying how you may use and share it.",
         "No license file is included with this project, so the terms of use are not stated here.",
         "No license file is included with this project.",
-        "No license file (LICENSE, LICENSE.md, LICENSE.txt, COPYING) was found.",
-        "No license file (LICENSE, LICENSE.md, LICENSE.txt, COPYING, COPYING.txt) was found in the project or its repository root.",
+        "No license file is included with this project, so its terms of use are not stated.",
+        "No license file is included with this project or its repository, so its terms of use are not stated.",
     ),
     "inherited_license": (
         "See {path}. That license covers the whole collection of projects this one belongs to.",
         "See {path}, the license for the repository this project is part of.",
         "See {path}, the license of the repository this project is part of.",
-        "See {path} (inherited from the repository root).",
-        "See {path}: no license in the project folder, so the repository root's license applies.",
+        "The project has no license file of its own; the repository's license, {path}, covers it.",
+        "The project has no license file of its own; the repository's license, {path}, covers it.",
     ),
     "test_count": (
         "The project comes with {count}. They were counted by reading the files, not run; the command above runs them and shows whether they pass.",
         "{count}, counted from the source and not run; the command above runs them and reports whether they pass.",
         "{count}, counted from the source, not run here.",
-        "{count}, counted from test functions in the source; this README does not record a run.",
-        "{count} (functions named test* in test files, counted from the syntax tree; no run is recorded).",
+        "{count}. This README counts them but does not record a run; the command above runs them.",
+        "{count}. This README counts them but does not record a run; the command above runs them.",
     ),
     "license_unverified": (
         "No license file was found in this copy of the project. The license may be in the main repository at {url}.",
         "No license file was found in this copy; the repository at {url} may hold one.",
         "No license file was found in this copy, which is not inside its repository; see {url}.",
-        "No license file found, and this copy is not inside a Git repository, so the repository root's license could not be read; see {url}.",
-        "No license file (LICENSE, LICENSE.md, LICENSE.txt, COPYING, COPYING.txt) in the project folder, and no .git above it, so the repository root's license was not checked; see {url}.",
+        "This copy has no license file and is not inside its repository, so the repository's license could not be checked; see {url}.",
+        "This copy has no license file and is not inside its repository, so the repository's license could not be checked; see {url}.",
     ),
     "options_summary": (
         "All {count} (click to show)",
@@ -384,7 +388,8 @@ IMPERATIVES = frozenset("""add answer apply ask build call carry check choose co
     hand handle hold infer keep lay list load make manage mark match measure merge move name open parse pass
     print produce provide put rank read record refuse register remove render replace report resolve restore
     return run save scan select send serve set show sort split stage start stop store track turn update use
-    validate verify watch wrap write""".split())
+    validate verify watch wrap write treat read search skip leave omit include exclude publish discover
+    reuse""".split())
 IRREGULAR = {"be": "is", "have": "has", "do": "does", "go": "goes"}
 
 
@@ -401,25 +406,31 @@ def _third_person(verb: str) -> str:
     return word[:1].upper() + word[1:] if verb[:1].isupper() else word
 
 
-COORDINATED = re.compile(r"(,? (?:and|or|then) )([A-Za-z]+)(?= [\w(\"'`])")
+COORDINATED = re.compile(r"(,? (?:and|or|then) |: )([A-Za-z]+)(?= [\w(\"'`])")
 
 
 def described(text: str) -> str:
     """A summary written as an instruction ("Run the tool.") turned into a description ("Runs the tool.").
 
     Only a first word in IMPERATIVES (or be, have, do, go) followed by something other than "of" or
-    "and" is changed, so a noun phrase such as "Set of helpers" or "Python source" is left alone.
-    In a summary that was changed, a verb from the same lists joined on by "and", "or", or "then"
-    is changed too, so "Decide which files ..., and draw the tree" reads "Decides ..., and draws
+    "and" is changed (or by "and" and a second such verb: "Read and parse X" reads "Reads and parses X"), so a noun phrase such as "Set of helpers" or "Python source" is left alone.
+    In a summary that was changed, a verb from the same lists joined on by "and", "or", or "then",
+    or opening the clause after a colon ("Treat X as Y: use every Z"), is changed too, so "Decide which files ..., and draw the tree" reads "Decides ..., and draws
     the tree" instead of mixing the two voices. Only a word with another word after it is changed,
     and not when that word is "of", "and", or "or", so the nouns in "its path and name." and "a
     path and list of files" are left alone.
     """
     words = text.split(" ", 2)
     first = words[0]
+    paired = (len(words) == 3 and words[1] == "and"      # "Read and parse X": two verbs, not a noun pair
+              and words[2].split(" ", 1)[0].lower() in IMPERATIVES and " " in words[2]
+              and words[2].split(" ", 2)[1].lower().strip(",.;:") not in ("of", "and", "or"))
     if (len(words) < 2 or not first[:1].isupper() or first.lower() not in IMPERATIVES | set(IRREGULAR)
-            or words[1].lower().strip(",.;:") in ("of", "and")):
+            or (words[1].lower().strip(",.;:") in ("of", "and") and not paired)):
         return text
+    if paired:
+        second, rest = words[2].split(" ", 1)
+        words = [first, "and", _third_person(second) + " " + rest]
     changed = " ".join([_third_person(first)] + words[1:])
 
     def coordinated(match: re.Match) -> str:

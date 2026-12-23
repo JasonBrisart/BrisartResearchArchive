@@ -1,8 +1,8 @@
-<!-- Written by ReadmeBuilder v3.8.1 on 2026-12-22 11:37:28 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
+<!-- Written by ReadmeBuilder v3.9.0 on 2026-12-23 12:39:21 AM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
 
 # documents/
 
-Writes README_ANALYSIS.md, the record behind the draft: where every fact in README_DRAFT.md came from.
+The writing half of ReadmeBuilder: everything that turns a scan into README files, checks, and the files that record how they were made.
 
 ## Contents
 

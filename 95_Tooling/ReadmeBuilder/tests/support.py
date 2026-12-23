@@ -6,7 +6,8 @@ Purpose
 Hold the setup the test files share: put the application folder on sys.path so tests import
   project/, documents/, cli.py, and version.py the way run.py does, build small throwaway
   projects, and keep remembered scans (project/cache.py) in a temporary folder through
-  XDG_CACHE_HOME and LOCALAPPDATA, which run.py processes started by tests inherit.
+  APPDATA and XDG_DATA_HOME (and the 3.8 locations, LOCALAPPDATA and XDG_CACHE_HOME, so tidying them
+  never touches a real profile), which run.py processes started by tests inherit.
 
 Communication / relationships
 -----------------------------
@@ -58,7 +59,8 @@ if str(APP_ROOT) not in sys.path:
 # Every test, and every run.py a test starts, keeps remembered scans (project/cache.py) in one
 # temporary folder, never in the real cache of the person running the tests.
 CACHE_HOME = tempfile.mkdtemp(prefix="readmebuilder-test-cache-")
-os.environ["XDG_CACHE_HOME"] = os.environ["LOCALAPPDATA"] = CACHE_HOME
+for name in ("APPDATA", "XDG_DATA_HOME", "LOCALAPPDATA", "XDG_CACHE_HOME"):    # current and earlier cache folders
+    os.environ[name] = CACHE_HOME
 atexit.register(shutil.rmtree, CACHE_HOME, True)
 
 
