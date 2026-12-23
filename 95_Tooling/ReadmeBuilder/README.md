@@ -1,14 +1,14 @@
-<!-- Written by ReadmeBuilder v3.6.0 on 2026-12-22 08:11:44 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
+<!-- Written by ReadmeBuilder v3.6.0 on 2026-12-22 08:32:22 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
 
 # ReadmeBuilder
 
 Version 3.6.0 · Jason Brisart · Brisart Research Archive
 
-**Contents:** [Overview](#overview) · [Quick Start](#quick-start) · [Features](#features) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Configuration](#configuration) · [Project Structure](#project-structure) · [How It Works](#how-it-works) · [Testing](#testing) · [Known Limitations](#known-limitations) · [Version History](#version-history) · [Author](#author) · [License](#license) · [ReadmeBuilder](#readmebuilder) · [ReadmeBuilder](#readmebuilder)
+**Contents:** [Overview](#overview) · [Quick Start](#quick-start) · [Features](#features) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Configuration](#configuration) · [Project Structure](#project-structure) · [How It Works](#how-it-works) · [Testing](#testing) · [Known Limitations](#known-limitations) · [Version History](#version-history) · [Author](#author) · [License](#license)
 
 ## Overview
 
-6 projects
+ReadmeBuilder writes a finished-looking README for a Python project from the project's own files, offline and with the standard library only. It reads the code the way Python does, takes the project's name, version, author, purpose, options, examples, tests, and limitations from what the files already say, and lays them out in the Brisart README Standard: the same fourteen sections every time, from Overview and Quick Start to How It Works and License, or in a template of your own. Text you mark to keep survives every regeneration. It checks the READMEs a project already has, including facts that have drifted from the code, can run that check in CI across every project in a monorepo, shows how a new draft differs from the current README, and can draft a README for every folder or one collection README for several projects. Start it with run.py: with project folders it runs from the command line, and without them it opens the desktop window.
 
 | At a glance |  |
 |---|---|
@@ -115,7 +115,6 @@ Settings files the code names: `.readmebuilder.json` (`SETTINGS_FILENAME` in `ve
 | `project/` | The scanning half of ReadmeBuilder. |
 | `tests/` | The automated test suite. |
 | `cli.py` | Runs ReadmeBuilder from the command line. |
-| `README.md` | This README. |
 | `run.py` | ReadmeBuilder writes a finished-looking README for a Python project from the project's own files. |
 | `version.py` | Is the one place where ReadmeBuilder's identity and version are written. |
 
@@ -175,7 +174,6 @@ ReadmeBuilder/
 │   ├── test_wording.py
 │   └── test_write.py
 ├── cli.py
-├── README.md
 ├── run.py
 └── version.py
 ```
@@ -429,16 +427,15 @@ Standard-library modules used: `argparse`, `ast`, `collections`, `dataclasses`, 
 | `documents/README.md` |  | File |  | Documentation for this folder |
 | `gui/README.md` |  | File |  | Documentation for this folder |
 | `project/README.md` |  | File |  | Documentation for this folder |
-| `README.md` |  | File |  | Documentation for this folder |
 
 ### Technical notes
 
 - Nothing was run: every statement here comes from reading the project's files.
-- The overview comes from `README.md`.
+- The overview comes from `run.py`.
 - Entry point: `run.py`, chosen because it has a main block; other candidates: `cli.py`.
 - The window is detected from a tkinter import in non-test code, the command line from argparse or sys.argv; a main block alone does not count.
 - The Python requirement (3.10) comes from a sys.version_info check.
-- 52 files were described; folders named `.git`, `.hg`, `.idea`, `.mypy_cache`, `.pytest_cache`, `.ruff_cache` and similar were not entered.
+- 51 files were described; folders named `.git`, `.hg`, `.idea`, `.mypy_cache`, `.pytest_cache`, `.ruff_cache` and similar were not entered.
 - 44 Python modules were parsed; none were past the limit.
 - Standard-library modules imported by non-test code: `argparse`, `ast`, `collections`, `dataclasses`, `datetime`, `difflib`, `json`, `os`, `pathlib`, `queue`, `re`, `shutil`, `subprocess`, `sys`, `tempfile`, `textwrap`, `threading`, `tkinter`, `tomllib`, `unicodedata`.
 - Internal imports (the project's own modules and folders): `cli`, `documents`, `gui`, `project`, `support`, `version`.
@@ -451,7 +448,7 @@ Standard-library modules used: `argparse`, `ast`, `collections`, `dataclasses`, 
 - Module roles come from the Purpose section of each module's header, else its docstring's first paragraph.
 - Limits: files over 2,000,000 bytes are not parsed, at most 400 modules are analyzed, and files are read as UTF-8 with invalid bytes replaced.
 - Project type evidence: Desktop application (imports tkinter); Command-line tool (parses command-line arguments); Archiving, backup, or packaging (documents/write.py imports shutil); Documentation generator (file documents/markdown.py).
-- Scanned 2026-12-22 08:11:44 PM Eastern Standard Time by ReadmeBuilder 3.6.0.
+- Scanned 2026-12-22 08:32:22 PM Eastern Standard Time by ReadmeBuilder 3.6.0.
 
 ## Testing
 
@@ -508,19 +505,3 @@ Repository: https://github.com/JasonBrisart/BrisartResearchArchive
 ## License
 
 See `../../LICENSE.md`: no license in the project folder, so the repository root's license applies.
-
-## ReadmeBuilder
-
-<!-- readmebuilder:keep ci -->
-**Keeping it current.** `python run.py . --check` checks existing READMEs without writing anything and exits 1 when a root README is missing or any README is stale, including facts the code no longer matches (test counts, the options table, the required Python version), so it can run in CI. Add `--json` for one machine-readable object, or `--discover` to check every project inside a monorepo. Before regenerating, `python run.py . --diff` shows what would change.
-
-Hand-written text survives regeneration when it is wrapped in `<!-- readmebuilder:keep -->` and `<!-- readmebuilder:end -->` lines, as this paragraph is. Settings saved with `--save-settings` live in `.readmebuilder.json` and are used on every run until `--no-settings` or an explicit flag overrides them.
-<!-- readmebuilder:end -->
-
-## ReadmeBuilder
-
-<!-- readmebuilder:keep ci -->
-**Keeping it current.** `python run.py . --check` checks existing READMEs without writing anything and exits 1 when a root README is missing or any README is stale, including facts the code no longer matches (test counts, the options table, the required Python version), so it can run in CI. Add `--json` for one machine-readable object, or `--discover` to check every project inside a monorepo. Before regenerating, `python run.py . --diff` shows what would change.
-
-Hand-written text survives regeneration when it is wrapped in `<!-- readmebuilder:keep -->` and `<!-- readmebuilder:end -->` lines, as this paragraph is. Settings saved with `--save-settings` live in `.readmebuilder.json` and are used on every run until `--no-settings` or an explicit flag overrides them.
-<!-- readmebuilder:end -->
