@@ -1,4 +1,4 @@
-<!-- Written by ReadmeBuilder v3.10.0 on 2026-12-25 04:11:45 AM UTC. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
+<!-- Written by ReadmeBuilder v3.10.0 on 2026-12-24 11:45:00 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
 
 # ReadmeBuilder
 
@@ -8,7 +8,7 @@ Version 3.10.0 · Jason Brisart · Brisart Research Archive
 
 ## Overview
 
-ReadmeBuilder writes a finished-looking README for a Python project from the project's own files, offline and with the standard library only. It reads the code the way Python does, takes the project's name, version, author, purpose, options, examples, tests, and limitations from what the files already say, and lays them out in the Brisart README Standard: the same fourteen sections every time, from Overview and Quick Start to How It Works and License, or in a template of your own. Text you mark to keep survives every regeneration. It checks the READMEs a project already has, including facts that have drifted from the code, can run that check in CI across every project in a monorepo, shows how a new draft differs from the current README, and can draft a README for every folder or one collection README for several projects. Start it with run.py: with project folders it runs from the command line, and without them it opens the desktop window.
+6 projects It resolves options and writes a plan, and can also print the Brisart README Standard, save these settings to .readmebuilder.json in the first project folder, and check existing README.md files without writing.
 
 | At a glance |  |
 |---|---|
@@ -540,7 +540,7 @@ From the standard library it uses `argparse`, `ast`, `bisect`, `collections`, `c
 - Module roles come from the Purpose section of each module's header, else its docstring's first paragraph.
 - Limits: files over 2,000,000 bytes are not parsed, at most 400 modules are analyzed, and files are read as UTF-8 with invalid bytes replaced.
 - Project type evidence: Desktop application (imports tkinter); Command-line tool (parses command-line arguments); Documentation generator (file documents/markdown.py).
-- Scanned 2026-12-25 04:11:45 AM UTC by ReadmeBuilder 3.10.0.
+- Scanned 2026-12-24 11:45:00 PM Eastern Standard Time by ReadmeBuilder 3.10.0.
 
 ## Testing
 
