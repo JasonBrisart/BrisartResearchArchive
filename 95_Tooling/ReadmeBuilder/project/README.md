@@ -1,8 +1,9 @@
-<!-- Written by ReadmeBuilder v3.10.0 on 2026-12-24 11:45:00 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
+<!-- Written by ReadmeBuilder v3.10.0 on 2026-12-24 11:53:24 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
 
 # project/
 
-The scanning half of ReadmeBuilder: everything that reads a project's files and works out what they say, without running them.
+<!-- readmebuilder:guessed-lead -->
+Holds the code that scans a project once, decides which files of a project ReadmeBuilder looks at, and more.
 
 ## Contents
 
