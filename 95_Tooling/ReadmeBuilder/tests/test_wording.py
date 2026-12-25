@@ -22,7 +22,9 @@ Imports tests/support.py (ProjectCase), documents/wording.py, documents/readme.p
 Settings / parameters
 ---------------------
 sample() writes a small documented command-line project with a test, a changelog, and no network
-  imports, so most phrases, terms, and notes have something to show.
+  imports, so most phrases, terms, and notes have something to show. The test that counts the
+  explained words at position 0 adds a lib/ folder of two modules, so "module" is among the words
+  used whatever the tests folder's own summary says.
 
 Edge cases
 ----------
@@ -85,7 +87,10 @@ class WordingTests(ProjectCase):
         self.assertIn("Works offline: none of its code imports a network module", text)
 
     def test_left_explains_more_words_and_only_words_used(self):
-        scan = self.sample()
+        self.sample()
+        self.write({"lib/helpers.py": '"""\nPurpose\n-------\nNote sorting helpers for the lab.\n"""\n',
+                    "lib/dates.py": '"""\nPurpose\n-------\nDate parsing helpers for the lab.\n"""\n'})
+        scan = scan_project(self.root)      # a folder of two modules, so the README speaks of Python modules
         counts = []
         for level in range(0, 100):
             text = self.text(scan, level)

@@ -22,7 +22,10 @@ Verify the files a run writes (documents/) from the scan (project/scan.py): read
   itself, including that its root README.md is the project README, needs no To do, and that none
   of its README.md files mentions a missing path, a version other than the current one, a fact
   the code no longer matches, or a broken keep marker, and that an option's help text bound to a
-  module-level name reaches its README. DriftTests check every drifted fact a published draft can
+  module-level name reaches its README, and composed folder leads that read the way a person would
+  write them (a test folder counted, a bare "Holds ..." summary skipped, a name's capital kept),
+  with ReadmeBuilder's own draft checked against a copy whose folder READMEs are set up inside
+  the test, so what a person last published does not decide the result. DriftTests check every drifted fact a published draft can
   develop and the diff of a draft against README.md; SettingsTests check that saved settings
   round-trip, stay out of the scan, and refuse bad files and templates from outside the project.
 
@@ -61,6 +64,7 @@ From the folder containing run.py:
 from unittest import mock
 import json
 import os
+import shutil
 import unittest
 
 from support import APP_ROOT, ProjectCase
@@ -208,6 +212,31 @@ class DocumentTests(ProjectCase):
         second = create_readme_draft(self.root, folders=True)
         self.assertEqual(len(second), len(paths), "folder drafts are not scanned as project files")
 
+    def test_composed_leads_read_the_way_a_person_would_write_them(self):
+        from pathlib import PurePosixPath
+        from documents.folders import composed_lead
+        self.write({
+            "docs/CHANGELOG.md": "# ReadmeBuilder Changelog\n", "docs/STANDARD.md": "# The Brisart README Standard\n",
+            "lib/a.py": '"""Holds the setup the others share."""\n',
+            "lib/b.py": '"""Collect readings from files."""\nimport lib.a\n',
+            "lib/c.py": '"""Decide which files count."""\nimport lib.a\n',
+            "lib/d.py": '"""Find the newest file."""\n', "lib/e.py": '"""Count the lines in a file."""\n',
+            "tests/support.py": '"""Holds the setup the test files share."""\n',
+            "tests/test_a.py": "import tests.support\n", "tests/test_b.py": "import tests.support\n",
+            "pkg/tests/test_only.py": "import unittest\n",
+        })
+        scan = scan_project(self.root)
+        docs = composed_lead(scan, PurePosixPath("docs"))
+        self.assertIn("(ReadmeBuilder Changelog)", docs, "a name keeps its capital letter")
+        self.assertIn("(the Brisart README Standard)", docs, "an ordinary first word is lower-cased")
+        lib = composed_lead(scan, PurePosixPath("lib"))
+        self.assertTrue(lib.startswith("Holds the code that collects readings from files, decides which files count"), lib)
+        self.assertNotIn("holds the setup", lib, "a summary that only says it holds something adds nothing")
+        self.assertRegex(lib, r", and more\.$", "what was left out is said once, after a comma")
+        self.assertEqual(composed_lead(scan, PurePosixPath("tests")),
+                         "Holds the automated tests: 2 test files and the setup they share.")
+        self.assertEqual(composed_lead(scan, PurePosixPath("pkg/tests")), "Holds the automated tests: 1 test file.")
+
     def test_folder_drafts_under_an_output_folder_leave_the_project_alone(self):
         self.write({"a/b/c.py": ""})
         out = self.base / "out"
@@ -274,6 +303,14 @@ class DocumentTests(ProjectCase):
         out = self.base / "self"
         out.mkdir()
         paths = create_readme_draft(APP_ROOT, out, folders=True)
+        copy = self.base / "copy"
+        shutil.copytree(APP_ROOT, copy, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+        (copy / "docs" / "README.md").write_text(
+            "# docs/\n\nThe documents about ReadmeBuilder that are not tied to a single source file.\n", encoding="utf-8")
+        (copy / "documents" / "README.md").write_text("# documents/\n\n<!-- readmebuilder:guessed-lead -->\nHolds code.\n",
+                                                      encoding="utf-8")
+        (self.base / "described").mkdir()
+        described = create_readme_draft(copy, self.base / "described")[0].read_text(encoding="utf-8")
         manifest = json.loads(paths[2].read_text(encoding="utf-8"))
         self.assertEqual((manifest["entry_point"], manifest["metadata"]["name"], manifest["metadata"]["version"]),
                          ("run.py", "ReadmeBuilder", APP_VERSION))
@@ -293,7 +330,8 @@ class DocumentTests(ProjectCase):
             self.assertEqual((check["missing_references"], check["other_versions"], check["todo_markers"],
                               check["drifted_facts"], check["keep_problems"]), ([], [], 0, [], []), path)
         self.assertIn("| `--audience` | Set detail and wording together for a reader:", text, "module-level help text is read")
-        self.assertIn("| `docs/README.md` | The documents about ReadmeBuilder", text, "documents are described by their own lead")
+        self.assertIn("| `docs/README.md` | The documents about ReadmeBuilder", described, "documents are described by their own lead")
+        self.assertNotIn("Holds code.", described, "a lead ReadmeBuilder composed is composed again, not quoted")
 
 
 class CustomizationTests(ProjectCase):

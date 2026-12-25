@@ -1,5 +1,29 @@
 # ReadmeBuilder Changelog
 
+## [3.10.1] - 2026-12-25 - Folder summaries that read like a person wrote them, and a self-check that does not depend on the last published README
+
+This release fixes how ReadmeBuilder summarizes a folder that has no README lead of its own, and makes its own self-check independent of which folder READMEs happen to be committed. It does not change what a run writes for a project whose folders already have a lead, and it adds no option, section, file, or manifest key.
+
+A folder with no lead gets one composed from its files, and the sentences 3.10.0 composed read badly in ReadmeBuilder's own repository: "Holds the code that holds the choices a person makes for one draft and more", "Holds the code that holds the setup the test files share and more", and "(readmeBuilder Changelog)" with a lower-case name. All three come from the composing rules, which this release corrects. A lead a person wrote is still always kept, and a composed lead is still marked and composed again on the next run.
+
+The Brisart README Standard, section order, command-line options, settings file, output file names, keep markers, and manifest keys are unchanged. Folder READMEs that ReadmeBuilder composed under 3.10.0 are replaced on the next run, because their leads are marked as composed; a lead you wrote or edited is not. There are still no dependencies and no network access; Python 3.10 or newer is still required. `tests/` holds 203 tests in 20 files (202 before).
+
+### Fixed
+
+- `documents/folders.py` `_part`: a name that begins with a capital letter and has another capital after it ("ReadmeBuilder Changelog", "README", "API") keeps its capital inside the brackets of a composed lead. Only an ordinary first word is lower-cased, so "(the Brisart README Standard)" is unchanged. Before this, a file's title such as "ReadmeBuilder Changelog" was written "readmeBuilder Changelog".
+- `documents/folders.py` `composed_lead`: a module summary that only says the module holds or is something (`WEAK_VERBS`: holds, is, has, contains) is no longer joined onto "Holds the code that", which produced "Holds the code that holds ...". Such a module is skipped; when every summary is skipped, the lead falls back to naming the modules the rest of the project imports most, as it did before 3.10.0.
+- `documents/folders.py` `composed_lead`: a folder of test files is summarized by what it is, "Holds the automated tests: 20 test files and the setup they share.", instead of by the first helper module the tests import. The count comes from the files, and test files with no docstring are counted too.
+- `documents/folders.py` `composed_lead`: when summaries are left out, the lead ends ", and more" ("Holds the code that scans a project once, and more.") instead of running the last clause into "and more" ("... consistently and more").
+- `tests/test_documents.py` `test_readmebuilder_describes_itself`: the check that a README quotes a folder README's own lead read `docs/README.md` from the committed project, so it failed whenever that file held a composed lead instead of a written one, for example after the folder READMEs were rebuilt from nothing. It now builds the draft from a copy of the project whose folder READMEs are set up inside the test: a written lead in `docs/` must be quoted, and a composed lead in `documents/` must be composed again, not quoted.
+
+### Added
+
+- `tests/test_documents.py`: `test_composed_leads_read_the_way_a_person_would_write_them` covers each fix above: a name keeps its capital, an ordinary first word is lower-cased, a bare "Holds ..." summary is skipped, the lead ends ", and more", and a test folder is counted with and without helper modules or docstrings. This is the 203rd test.
+
+### Changed
+
+- `documents/folders.py`: the header describes `composed_lead` as it now behaves, including `WEAK_VERBS`. `docs/CHANGELOG.md`, `version.py`, and the published README.md files are updated to 3.10.1.
+
 ## [3.10.0] - 2026-12-24 - READMEs written from what the code does, not only from what its documentation says
 
 This release changes where a README's facts come from. Until 3.9.0, ReadmeBuilder took nearly everything from what a project's files say about themselves: the README's opening paragraph, module docstrings, option help text. A project with thin or missing documentation got a thin draft full of To do markers, and a README lead such as "TODO: write docs" was quoted as the project's description. ReadmeBuilder now also reads what the code does, from the syntax tree and without running it: the files it reads and writes, the SQLite databases and tables it uses, the web addresses it calls, the servers and routes it answers, the programs it starts, the environment variables it reads and their defaults, which functions call which, and which command-line option turns each step on. Both sources are used together. The author's own words still come first wherever they say something; the code fills the gaps and adds the concrete details documentation usually leaves out.

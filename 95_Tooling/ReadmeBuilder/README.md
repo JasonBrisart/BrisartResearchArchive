@@ -1,8 +1,8 @@
-<!-- Written by ReadmeBuilder v3.10.0 on 2026-12-24 11:53:24 PM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
+<!-- Written by ReadmeBuilder v3.10.1 on 2026-12-25 05:47:46 AM UTC. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
 
 # ReadmeBuilder
 
-Version 3.10.0 · Jason Brisart · Brisart Research Archive
+Version 3.10.1 · Jason Brisart · Brisart Research Archive
 
 **Contents:** [Overview](#overview) · [Quick Start](#quick-start) · [Features](#features) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Configuration](#configuration) · [Project Structure](#project-structure) · [How It Works](#how-it-works) · [Testing](#testing) · [Known Limitations](#known-limitations) · [Version History](#version-history) · [Author](#author) · [License](#license)
 
@@ -12,13 +12,13 @@ ReadmeBuilder writes a finished-looking README for a Python project from the pro
 
 | At a glance |  |
 |---|---|
-| Version | 3.10.0 |
+| Version | 3.10.1 |
 | Python | 3.10 or newer |
 | Dependencies | standard library only |
 | Kind of project | Documentation generator |
 | Interface | desktop window and command line |
 | Network | works offline (imports no network module) |
-| Tests | 202 tests in 20 files |
+| Tests | 203 tests in 20 files |
 | License | ../../LICENSE.md |
 
 ## Quick Start
@@ -115,11 +115,11 @@ Saved settings go in `.readmebuilder.json` (`SETTINGS_FILENAME` in `version.py`)
 
 | Path | What it is |
 |---|---|
-| `docs/` | Holds `docs/CHANGELOG.md` (readmeBuilder Changelog) and `docs/README_STANDARD.md` (the Brisart README Standard). |
-| `documents/` | Holds the code that holds the choices a person makes for one draft and more. |
+| `docs/` | The documents about ReadmeBuilder that are not tied to a single source file. |
+| `documents/` | The writing half of ReadmeBuilder. |
 | `gui/` | The desktop window. |
-| `project/` | Holds the code that scans a project once, decides which files of a project ReadmeBuilder looks at, and more. |
-| `tests/` | Holds the code that holds the setup the test files share and more. |
+| `project/` | The scanning half of ReadmeBuilder. |
+| `tests/` | The automated test suite. |
 | `cli.py` | Runs ReadmeBuilder from the command line. |
 | `README.md` | This README. |
 | `run.py` | ReadmeBuilder writes a finished-looking README for a Python project from the project's own files. |
@@ -267,7 +267,7 @@ From the standard library it uses `argparse`, `ast`, `bisect`, `collections`, `c
 |---|---|
 | `run.py` | Start here to run the program; see Usage for arguments. |
 | `docs/CHANGELOG.md` | Release history and changes. |
-| `docs/README.md` | Project documentation or guidance. |
+| `docs/README.md` | The documents about ReadmeBuilder that are not tied to a single source file. |
 | `docs/README_STANDARD.md` | The Brisart README Standard. |
 | `python -m unittest discover -s tests` | Run the project's automated checks. |
 
@@ -318,15 +318,15 @@ From the standard library it uses `argparse`, `ast`, `bisect`, `collections`, `c
 | `documents/collection.py` | 101 | Function | `collection_title(common_folder: str)` |  |
 | `documents/collection.py` | 105 | Function | `build_collection(parts: list[ProjectPart], title: str, created: str, root: str \| None, options: ReadmeOptions \| None=None)` |  |
 | `documents/folders.py` |  | Module |  | Writes a README draft for each folder of a project, describing only that folder: what it holds, one line per file, and how it connects to the rest of the project. |
-| `documents/folders.py` | 155 | Function | `composed_lead(scan: ProjectScan, folder: PurePosixPath)` | A one-sentence lead for a folder with no README of its own to quote: its one documented module's summary; else how many modules it holds and the ones the rest of the project imports most. |
-| `documents/folders.py` | 189 | Function | `file_summary(scan: ProjectScan, path: PurePosixPath)` | A Python module's summary, a Markdown title, or the role its name implies (project/kinds.py). |
-| `documents/folders.py` | 206 | Function | `folder_summary(scan: ProjectScan, folder: PurePosixPath, counts: bool=True)` |  |
-| `documents/folders.py` | 222 | Function | `folder_role(scan: ProjectScan, folder: str)` | What a top-level folder is for: its README lead, else the summary of its first documented module; "" when neither exists. |
-| `documents/folders.py` | 247 | Function | `module_links(scan: ProjectScan)` | File path to the set of project files it imports. |
-| `documents/folders.py` | 256 | Class | `FolderDraft()` | One folder's draft and the facts it was written from, for the folder's analysis and manifest. |
-| `documents/folders.py` | 268 | Function | `folder_drafts(scan: ProjectScan)` |  |
-| `documents/folders.py` | 318 | Function | `folder_analysis(scan: ProjectScan, draft: FolderDraft)` | README_ANALYSIS.md for one folder: where each part of that folder's README came from. |
-| `documents/folders.py` | 349 | Function | `folder_manifest(scan: ProjectScan, draft: FolderDraft)` | README_BUILDER_MANIFEST.json for one folder: the same facts as data. |
+| `documents/folders.py` | 163 | Function | `composed_lead(scan: ProjectScan, folder: PurePosixPath)` | A one-sentence lead for a folder with no README of its own to quote: its one documented module's summary; else how many modules it holds and the ones the rest of the project imports most. |
+| `documents/folders.py` | 205 | Function | `file_summary(scan: ProjectScan, path: PurePosixPath)` | A Python module's summary, a Markdown title, or the role its name implies (project/kinds.py). |
+| `documents/folders.py` | 222 | Function | `folder_summary(scan: ProjectScan, folder: PurePosixPath, counts: bool=True)` |  |
+| `documents/folders.py` | 238 | Function | `folder_role(scan: ProjectScan, folder: str)` | What a top-level folder is for: its README lead, else the summary of its first documented module; "" when neither exists. |
+| `documents/folders.py` | 263 | Function | `module_links(scan: ProjectScan)` | File path to the set of project files it imports. |
+| `documents/folders.py` | 272 | Class | `FolderDraft()` | One folder's draft and the facts it was written from, for the folder's analysis and manifest. |
+| `documents/folders.py` | 284 | Function | `folder_drafts(scan: ProjectScan)` |  |
+| `documents/folders.py` | 334 | Function | `folder_analysis(scan: ProjectScan, draft: FolderDraft)` | README_ANALYSIS.md for one folder: where each part of that folder's README came from. |
+| `documents/folders.py` | 365 | Function | `folder_manifest(scan: ProjectScan, draft: FolderDraft)` | README_BUILDER_MANIFEST.json for one folder: the same facts as data. |
 | `documents/guide.py` |  | Module |  | Writes the README's code guide at one of 200 detail levels. |
 | `documents/guide.py` | 118 | Class | `Finding()` |  |
 | `documents/guide.py` | 127 | Function | `findings(scan: ProjectScan)` |  |
@@ -531,7 +531,7 @@ From the standard library it uses `argparse`, `ast`, `bisect`, `collections`, `c
 - Standard-library modules imported by non-test code: `argparse`, `ast`, `bisect`, `collections`, `concurrent`, `dataclasses`, `datetime`, `difflib`, `functools`, `hashlib`, `io`, `json`, `os`, `pathlib`, `posixpath`, `queue`, `re`, `shutil`, `subprocess`, `sys`, `tempfile`, `textwrap`, `threading`, `time`, `tkinter`, `tokenize`, `tomllib`, `unicodedata`.
 - Internal imports (the project's own modules and folders): `cli`, `documents`, `gui`, `project`, `support`, `test_behaviour`, `version`.
 - Third-party imports are a guess: anything neither standard library nor internal; none were found.
-- Tests are functions whose names start with test in test files: 202 in 20 files.
+- Tests are functions whose names start with test in test files: 203 in 20 files.
 - Identity: affiliation from `version.py`, author from `version.py`, name from `version.py`, repository_url from `version.py`, version from `version.py`.
 - Version history is read from the level-2 headings of `docs/CHANGELOG.md` (5 shown).
 - 26 command-line options were read from literal add_argument calls in `cli.py`.
@@ -540,7 +540,7 @@ From the standard library it uses `argparse`, `ast`, `bisect`, `collections`, `c
 - Module roles come from the Purpose section of each module's header, else its docstring's first paragraph.
 - Limits: files over 2,000,000 bytes are not parsed, at most 400 modules are analyzed, and files are read as UTF-8 with invalid bytes replaced.
 - Project type evidence: Desktop application (imports tkinter); Command-line tool (parses command-line arguments); Documentation generator (file documents/markdown.py).
-- Scanned 2026-12-24 11:53:24 PM Eastern Standard Time by ReadmeBuilder 3.10.0.
+- Scanned 2026-12-25 05:47:46 AM UTC by ReadmeBuilder 3.10.1.
 
 ## Testing
 
@@ -548,7 +548,7 @@ From the standard library it uses `argparse`, `ast`, `bisect`, `collections`, `c
 python -m unittest discover -s tests
 ```
 
-202 tests in 20 test files. This README counts them but does not record a run; the command above runs them.
+203 tests in 20 test files. This README counts them but does not record a run; the command above runs them.
 
 | Test file | Tests |
 |---|---|
@@ -556,7 +556,7 @@ python -m unittest discover -s tests
 | `tests/test_behaviour.py` | 5 |
 | `tests/test_cache.py` | 8 |
 | `tests/test_cli.py` | 18 |
-| `tests/test_documents.py` | 38 |
+| `tests/test_documents.py` | 39 |
 | `tests/test_files.py` | 10 |
 | `tests/test_git.py` | 5 |
 | `tests/test_guide.py` | 13 |
@@ -582,15 +582,15 @@ python -m unittest discover -s tests
 
 ## Version History
 
-This is version `3.10.0`. Every release is described in `docs/CHANGELOG.md`, newest first.
+This is version `3.10.1`. Every release is described in `docs/CHANGELOG.md`, newest first.
 
 Recent releases:
 
+- [3.10.1] - 2026-12-25 - Folder summaries that read like a person wrote them, and a self-check that does not depend on the last published README
 - [3.10.0] - 2026-12-24 - READMEs written from what the code does, not only from what its documentation says
 - [3.9.0] - 2026-12-22 - READMEs that read like writing, an accurate kind of project, and one shared Brisart folder
 - [3.8.1] - 2026-12-22 - Nested projects no longer collide on folder READMEs
 - [3.8.0] - 2026-12-22 - Faster scans, remembered results, progress you can see, and Cancel
-- [3.7.0] - 2026-12-22 - Every file in the code guide, kept text that cannot vanish silently, accurate monorepo discovery, and threads
 
 ## Author
 

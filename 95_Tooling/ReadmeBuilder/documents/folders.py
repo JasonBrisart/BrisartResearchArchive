@@ -51,14 +51,19 @@ file_summary(scan, path) is a Python module's or a BCC file's summary, a Markdow
   the role project/kinds.py gives its name; a README.md is "This README." at the root and its
   kinds.py role in a folder, since its title only repeats a name; a module's summary is
   documents/narrative.py module_summary, its docstring or, without one, what its code does.
-  composed_lead(scan, folder) is one sentence for a folder with no lead of its own: the summary of
-  its one described module; with several, "Holds the code that" and the first clauses of up to
-  SAID_MODULES (3) verb-led summaries ("collects readings from `*.log` files, ..."), the modules the
-  rest of the project imports most first, kept under LEAD_CHARS (115), with "and more" when some
-  are left out; when none of them starts with a verb, how many it holds and the MAIN_MODULES (2)
+  composed_lead(scan, folder) is one sentence for a folder with no lead of its own: for a folder of
+  test files, how many there are ("Holds the automated tests: 20 test files and the setup they
+  share."); else the summary of its one described module; with several, "Holds the code that" and
+  the first clauses of up to SAID_MODULES (3) verb-led summaries ("collects readings from `*.log`
+  files, ..."), the modules the rest of the project imports most first, kept under LEAD_CHARS
+  (115), ending ", and more" when some are left out. A summary that only says the module holds or
+  is something (WEAK_VERBS: "Holds the setup the files share") adds nothing to "Holds the code
+  that" and is skipped. When no summary is left, how many modules it holds and the MAIN_MODULES (2)
   imported most, each with its summary in brackets cut to LEAD_PART_CHARS (90); with no modules, up to
   MAX_NAMED (4) of its files with what each is ("Holds `docs/CHANGELOG.md` (ReadmeBuilder
-  Changelog) and ..."), every path written from the project root, as the README check reads them. folder_summary(scan, folder, counts=True) is the first sentence of the folder's own
+  Changelog) and ..."), every path written from the project root, as the README check reads them.
+  A name keeps its capital letter in brackets ("ReadmeBuilder Changelog"), and an ordinary first
+  word is lower-cased ("the Brisart README Standard"). folder_summary(scan, folder, counts=True) is the first sentence of the folder's own
   lead, else composed_lead, else the number of files and up to MAX_NAMED of their names; with
   counts=False it is empty when there is no lead. folder_role(scan, folder) is what a top-level
   folder is for: its own lead, else composed_lead, else "". module_links(scan) maps each Python file to the project
@@ -118,6 +123,7 @@ MAIN_MODULES = 2        # modules named in a composed folder lead
 LEAD_CHARS = 115        # the longest composed lead, so a table cell (documents/readme.py brief) keeps it whole
 SAID_MODULES = 3        # modules whose verb-led summaries make up a composed lead ("Holds the code that ...")
 LEAD_PART_CHARS = 90    # each module's or file's part of a composed lead
+WEAK_VERBS = frozenset({"holds", "is", "has", "contains"})    # "Holds the code that holds ..." says nothing; skipped
 
 
 def _folder_lead(scan: ProjectScan, folder: PurePosixPath) -> str:
@@ -145,7 +151,9 @@ def _is_guess(scan: ProjectScan, folder: PurePosixPath, text: str, lead: str) ->
 def _part(name: str, summary: str) -> str:
     """One file in a composed lead: its name, with what it is in brackets when known."""
     summary = shorten(summary.rstrip("."), LEAD_PART_CHARS).rstrip(".") if summary else ""
-    return code(name) + (f" ({summary[:1].lower() + summary[1:] if not summary[:2].isupper() else summary})" if summary else "")
+    first = summary.split(" ", 1)[0]
+    keep = first[1:].lower() != first[1:]       # ReadmeBuilder, README, API: a name or acronym keeps its capital
+    return code(name) + (f" ({summary if keep else summary[:1].lower() + summary[1:]})" if summary else "")
 
 
 def _joined(parts: list[str]) -> str:
@@ -157,6 +165,13 @@ def composed_lead(scan: ProjectScan, folder: PurePosixPath) -> str:
     else how many modules it holds and the ones the rest of the project imports most; else the files it holds."""
     summaries = {module.path: module_summary(scan, module) for module in scan.python.modules
                  if folder in PurePosixPath(module.path).parents and not module.error}
+    here = [module for module in scan.python.modules if module.path in summaries or
+            (folder in PurePosixPath(module.path).parents and not module.error)]
+    tests = [module for module in here if PurePosixPath(module.path).name.startswith("test_")
+             or PurePosixPath(module.path).name.endswith("_test.py")]
+    if tests and all(is_test_path(module.path) for module in here):     # a test folder: say so, with how many
+        return (f"Holds the automated tests: {len(tests)} test file{'s' if len(tests) != 1 else ''}"
+                + (" and the setup they share" if len(here) > len(tests) else "") + ".")
     modules = [module for module in scan.python.modules if summaries.get(module.path)]
     if len(modules) == 1:
         return first_sentence(summaries[modules[0].path])
@@ -166,15 +181,16 @@ def composed_lead(scan: ProjectScan, folder: PurePosixPath) -> str:
             for target in targets:
                 used[target] = used.get(target, 0) + (path != target)
         ranked = sorted(modules, key=lambda module: (-used.get(module.path, 0), module.path))
-        said = [summaries[module.path] for module in ranked if verb_led(summaries[module.path])][:SAID_MODULES]
+        said = [summaries[module.path] for module in ranked if verb_led(summaries[module.path])
+                and summaries[module.path].split(" ", 1)[0].lower() not in WEAK_VERBS][:SAID_MODULES]
         if said:      # what the code does, as one sentence a person would write
             clauses = []
             for clause in dict.fromkeys(first_clause(text) for text in said):
-                if clauses and len("Holds the code that " + _joined(clauses + [clause, "more"])) > LEAD_CHARS:
+                if clauses and len("Holds the code that " + ", ".join(clauses + [clause, "and more"])) > LEAD_CHARS:
                     break
                 clauses.append(clause)
-            more = ["more"] if len(modules) > len(clauses) else []
-            return "Holds the code that " + _joined(clauses + more) + "."
+            more = ["and more"] if len(modules) > len(clauses) else []
+            return "Holds the code that " + (", ".join(clauses + more) if more else _joined(clauses)) + "."
         parts = [_part(module.path, summaries[module.path]) for module in ranked[:MAIN_MODULES]]
         return (f"Holds {len(modules)} Python modules; the ones the rest of the project relies on most are "
                 + _joined(parts) + ".")
