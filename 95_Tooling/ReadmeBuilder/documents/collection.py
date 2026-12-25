@@ -13,7 +13,8 @@ Communication / relationships
 -----------------------------
 Imports version.py (identity), project/scan.py (ProjectScan and its run_command, for the Start
   with column; readable_name), project/files.py (visible), project/python_code.py
-  (first_sentence), documents/readme.py (DraftReadme), documents/check.py (ReadmeCheck), documents/analysis.py (build_analysis),
+  (first_sentence), documents/narrative.py (description, for each project's "what it is"),
+  documents/readme.py (DraftReadme), documents/check.py (ReadmeCheck), documents/analysis.py (build_analysis),
   documents/manifest.py (build_manifest), documents/standard.py (slug), documents/preferences.py
   (ReadmeOptions), and documents/markdown.py (code, table). Imported by documents/build.py
   (build_collection); tests/test_documents.py reads what it writes.
@@ -64,6 +65,7 @@ from documents.check import ReadmeCheck
 from documents.manifest import build_manifest
 from documents.preferences import ReadmeOptions
 from documents.markdown import code, table
+from documents.narrative import description as describe
 from documents.readme import DraftReadme
 from documents.standard import slug
 from project.files import visible
@@ -108,7 +110,7 @@ def build_collection(parts: list[ProjectPart], title: str, created: str, root: s
         scan = part.scan
         start = code(scan.run_command) if scan.entry_point else "none"
         rows.append((f"[{scan.name}](#{slug(scan.name)})", code(scan.metadata.version) if scan.metadata.version else "",
-                     first_sentence(scan.description) if scan.description else "", start))
+                     first_sentence(describe(scan)[0]) if describe(scan)[0] else "", start))
     names = ", ".join(part.scan.name for part in parts)
     readme = [f"<!-- Draft written by {APP_NAME} v{APP_VERSION} on {created}. "
               "Review it, fill in any To do, then save it as README.md. -->", "", f"# {title}", "",

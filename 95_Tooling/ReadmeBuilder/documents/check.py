@@ -8,12 +8,15 @@ Check every README.md already in the project against the project as it is now, s
   which files and paths it mentions that no longer exist, which version numbers it gives that
   differ from the project's current version, which facts it states that the code no longer
   matches (test counts, the options table, the required Python version), which keep markers are
-  broken, and how many To do markers were never filled in. Also show how a new draft differs
+  broken, how many To do markers were never filled in, and which claims about the code the code
+  itself contradicts (that it works offline, that it needs only the standard library, or an
+  environment variable or option the code does not have). Also show how a new draft differs
   from the README it would replace.
 
 Communication / relationships
 -----------------------------
-Imports project/scan.py (ProjectScan), project/files.py (EXCLUDED_DIRS), version.py
+Imports project/scan.py (ProjectScan), documents/claims.py (code_claims: what the README claims
+  about the code that the code contradicts), project/files.py (EXCLUDED_DIRS), version.py
   (OUTPUT_FILENAMES, SETTINGS_FILENAME), project/metadata.py (read_text, readme_lead),
   project/python_code.py (is_test_path), project/parallel.py (ordered_map, so every README.md is
   checked on its own thread and reported in file order), documents/standard.py (README_SECTIONS),
@@ -40,7 +43,10 @@ drifted_facts(scan, text), for the root README only, compares what the README st
   scan: every "N tests in M files" (TEST_COUNT), every table row naming a test file and a count
   (TABLE_ROW), the flags in any table whose first column is headed Option against the argparse
   options the code declares, and every "Python X.Y or newer" (PYTHON_LINE) against the required
-  version. Each mismatch is one sentence saying what the README says and what is true.
+  version. It then passes the prose, and the commands in fenced blocks that start the program
+  (_commands), to documents/claims.py code_claims, which reports what the README claims about the
+  code that the code contradicts. Each mismatch is one sentence saying what the README says and
+  what is true.
 check_readmes(scan) returns one ReadmeCheck per README.md, in tree order: path,
   missing_sections, missing_references, other_versions, todo_markers, written_by_readmebuilder,
   drifted_facts, and keep_problems; ReadmeCheck.clean is true when all but written_by_readmebuilder
@@ -58,7 +64,8 @@ Text inside fenced code blocks is not checked for references or drifted facts (e
   name files that are created later), but version mentions are. URLs, anchors, options (-x),
   placeholders (<...>, {...}, $VAR), wildcards, pipes (including a table's escaped \\|, as in a
   signature written Path \\| None), and paths that would leave the project are ignored. So are
-  bare file types (.bcc), Windows paths with a drive letter (DRIVE_PATH, such as the
+  bare file types (.bcc), a line number after a path (run.py:12 is checked as run.py,
+  LINE_SUFFIX), Windows paths with a drive letter (DRIVE_PATH, such as the
   C:\\Path\\To\\Project in an example command, which no project can contain), paths inside a
   machine-local folder from project/files.py EXCLUDED_DIRS (.git/info/exclude), and ReadmeBuilder's own files (NOT_PROJECT_FILES: the three outputs and
   .readmebuilder.json from version.py), which a project need not contain, and the project's own
@@ -75,7 +82,8 @@ A file mentioned by name alone, without a path, is looked for only where the REA
   the root, so a README that names a deep file by bare name is reported even when the file exists.
   Older version numbers mentioned on purpose (in a history section) are reported too; they are
   for a person to judge. Drift is found only for facts written in the shapes ReadmeBuilder writes
-  them; "ninety-three tests" or a hand-made options list is not compared.
+  them; "ninety-three tests" or a hand-made options list is not compared. See documents/claims.py
+  for the limits of the claim checks.
 
 Examples
 --------
@@ -98,6 +106,7 @@ import re
 
 from documents.keep import kept_blocks
 from documents.markdown import TODO_MARKER
+from documents.claims import code_claims
 from documents.standard import README_SECTIONS
 from project.files import EXCLUDED_DIRS
 from project.metadata import read_text, readme_lead
@@ -163,6 +172,7 @@ def _candidates(text: str) -> list[str]:
     for raw in found:
         token = raw.strip("'\"(),;:")
         token = token.split("#")[0]
+        token = LINE_SUFFIX.sub("", token)      # run.py:12, as "where in the code" writes it, names run.py
         lowered = token.lower()
         if (not token or "://" in token or token.startswith(("-", "mailto:", "#", "~")) or any(char in token for char in "<>{}$*?%=|")
                 or not ("/" in token or "\\" in token or lowered.endswith(FILE_SUFFIXES))):
@@ -212,7 +222,18 @@ TEST_COUNT = re.compile(r"\b(\d+) tests? in (\d+) (?:test )?files?\b")
 TABLE_ROW = re.compile(r"^\|\s*`([^`|]+)`\s*\|\s*(\d+)\s*\|\s*$")
 PYTHON_LINE = re.compile(r"\bPython (\d+\.\d+) or newer\b")
 DRIVE_PATH = re.compile(r"^[A-Za-z]:/")
+LINE_SUFFIX = re.compile(r":\d+$")
 WRITTEN_BY = re.compile(r"^<!-- (?:Draft written|Written) by ReadmeBuilder\b")
+def _commands(text: str, run_command: str) -> str:
+    """The lines of fenced blocks that start the program, as code spans, so their options are checked too."""
+    out, inside = [], False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith(("```", "~~~")):
+            inside = not inside
+        elif inside and run_command and stripped.startswith(run_command + " "):
+            out.append(f"`{stripped}`")
+    return "\n".join(out)
 
 
 def _options_cells(text: str) -> set[str] | None:
@@ -255,6 +276,7 @@ def drifted_facts(scan: ProjectScan, text: str) -> tuple[str, ...]:
         for stated in sorted(set(PYTHON_LINE.findall(prose))):
             if stated != meta.python_requires:
                 out.append(f"says Python {stated} or newer; the code requires {meta.python_requires}")
+    out += code_claims(scan, prose + "\n" + _commands(text, scan.run_command))
     return tuple(out)
 
 

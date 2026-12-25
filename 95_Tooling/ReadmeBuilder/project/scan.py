@@ -6,15 +6,17 @@ Purpose
 Scan a project once and hold everything the documents describe (ProjectScan): the files and tree
   from project/files.py, the Python analysis from project/python_code.py, the project's own facts
   from project/metadata.py, file-type counts, top-level components, license and version files,
-  whether it has a window or a command line, what kind of project it is, and the description the
-  README opens with. Every document in a run is built from this one scan.
+  whether it has a window or a command line, what kind of project it is, the description the
+  README opens with, and what the program does when it runs (steps and touches, from
+  project/behaviour.py). Every document in a run is built from this one scan.
 
 Communication / relationships
 -----------------------------
 Imports project/files.py (list_project), project/python_code.py (analyze_python),
   project/cache.py (for_root, the remembered modules of the folder being scanned),
-  project/bcc_code.py (analyze_bcc, BccModule), project/git.py (repository_root), and
-  project/metadata.py (read_metadata). Imported by documents/build.py and cli.py (scan_project,
+  project/bcc_code.py (analyze_bcc, BccModule), project/git.py (repository_root),
+  project/behaviour.py (trace, touches, Action, Step), and project/metadata.py (read_metadata,
+  is_placeholder). Imported by documents/build.py and cli.py (scan_project,
   validate_root); by documents/readme.py, documents/folders.py, documents/check.py,
   documents/analysis.py, documents/guide.py, and documents/manifest.py (ProjectScan); by
   documents/collection.py (ProjectScan, readable_name, for a collection's default title); and by
@@ -39,15 +41,19 @@ scan_project(root, gitignore=False) returns ProjectScan, applying .gitignore rul
   first; EXAMPLES_PER_COMPONENT (5) caps the example files listed for each. bcc holds every .bcc
   file read by project/bcc_code.py; bcc_module(path) finds one, as module(path) finds a Python one.
   run_command is how the entry point is started (python run.py, quoted when the path has a space;
-  "" with no entry point), and example_command the first indented python command in the entry
+  python -m package for a package's __main__.py; "" with no entry point), and example_command the first indented python command in the entry
   point's Examples section that is more than run_command, or "".
 
   reused_files is how many Python files came from project/cache.py instead of being parsed again;
   documents/build.py adds them up for the summary a run prints.
 The description, first found wins, with its source in description_source: the lead paragraph of
   the existing README.md ("README.md"), the pyproject.toml or package.json description, the
-  Purpose of the main entry point, the Purpose of the first module that has one; else empty, and
-  the README writes a To do.
+  Purpose of the main entry point, the Purpose of the first non-test module that has one; a
+  Purpose counts only when it is not a placeholder and has at least MIN_PURPOSE_WORDS words
+  (_says_something), so "Helpers." does not describe a project. Else empty, and
+  documents/narrative.py writes one from the code; short_description keeps the first shorter
+  Purpose as the last resort. steps (the trace from the entry point) and touches (everything the
+  non-test code reads, writes, and connects to) are worked out once per scan, on first use.
 
 Edge cases
 ----------
@@ -77,17 +83,19 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path, PurePosixPath
 import datetime
 import os
 import re
 
 from project.bcc_code import BccModule, analyze_bcc
+from project.behaviour import Action, Step, touches, trace
 from project.cache import for_root
 from project.files import ProjectFiles, list_project
 from project.git import repository_root
-from project.metadata import ProjectMetadata, read_metadata
-from project.python_code import ModuleInfo, PythonSummary, analyze_python
+from project.metadata import ProjectMetadata, is_placeholder, read_metadata
+from project.python_code import MIN_PURPOSE_WORDS, ModuleInfo, PythonSummary, analyze_python, is_test_path
 
 LICENSE_NAMES = ("license", "license.md", "license.txt", "copying", "copying.txt")
 VERSION_NAMES = ("version.py", "version.txt", "version", "pyproject.toml", "package.json")
@@ -122,6 +130,16 @@ class ProjectScan:
     gitignore: bool = False             # the walk applied .gitignore rules
     repository_path: str | None = None  # the project folder relative to its Git repository root ("" at the root); None outside one
     reused_files: int = 0               # Python files taken from project/cache.py instead of being parsed again
+
+    @cached_property
+    def steps(self) -> tuple[Step, ...]:
+        """The steps the program takes from its entry point (project/behaviour.py trace), worked out once per scan."""
+        return trace(self.python.modules, self.entry_point) if self.entry_point else ()
+
+    @cached_property
+    def touches(self) -> tuple[Action, ...]:
+        """Everything the non-test code reads, writes, and connects to (project/behaviour.py touches), once per scan."""
+        return touches(self.python.modules, self.entry_point, is_test_path)
 
     @property
     def has_window(self) -> bool:
@@ -169,6 +187,9 @@ class ProjectScan:
         path = self.entry_point
         if not path:
             return ""
+        parts = PurePosixPath(path).parts
+        if parts[-1] == "__main__.py" and len(parts) > 1 and " " not in path:     # a package run as python -m package
+            return "python -m " + ".".join(parts[:-1])
         return f'python "{path}"' if " " in path else f"python {path}"
 
     @property
@@ -188,14 +209,29 @@ class ProjectScan:
         if self.metadata.description:
             return self.metadata.description, self.metadata.sources.get("description", "")
         entry = self.module(self.entry_point) if self.entry_point else None
-        if entry and entry.purpose:
+        if entry and _says_something(entry.purpose):
             return entry.purpose, entry.path
-        module = next((module for module in self.python.modules if module.purpose and not module.error), None)
+        module = next((module for module in self.python.modules
+                       if not module.error and _says_something(module.purpose) and not is_test_path(module.path)), None)
+        return (module.purpose, module.path) if module else ("", "")
+
+    @property
+    def short_description(self) -> tuple[str, str]:
+        """A module Purpose too short to describe the project ("Helpers."), with its file: the last resort when neither
+        the project's documents nor its code say what it is."""
+        module = next((module for module in self.python.modules
+                       if not module.error and module.purpose and not is_placeholder(module.purpose)
+                       and not is_test_path(module.path)), None)
         return (module.purpose, module.path) if module else ("", "")
 
     @property
     def description(self) -> str:
         return self.description_and_source[0]
+
+
+def _says_something(purpose: str) -> bool:
+    """A module Purpose long enough to describe a project: not a placeholder, at least MIN_PURPOSE_WORDS words."""
+    return bool(purpose) and not is_placeholder(purpose) and len(purpose.split()) >= MIN_PURPOSE_WORDS
 
 
 def validate_root(root: Path) -> Path:

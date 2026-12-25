@@ -16,7 +16,9 @@ Communication / relationships
 Imports project/scan.py (ProjectScan, including its BCC files, run_command, and
   example_command, and each module's symbols from project/python_code.py, so no file is parsed a
   second time), project/files.py (visible), project/kinds.py (file_role), project/python_code.py
-  (first_sentence, is_test_path, shorten, statements),
+  (first_sentence, is_test_path, shorten, statements), documents/narrative.py (description,
+  example_from_options, module_summary: a module with no docstring is described from its code,
+  touched_line),
   documents/purpose.py (detect_purposes, for the Tour's "What it is for"), documents/wording.py
   (described, so every row reads as a description), and documents/markdown.py (code, table).
   Imported by documents/readme.py (How It Works: reading_guide with describe, BAND, and
@@ -28,12 +30,15 @@ Settings / parameters
 reading_guide(scan, level, describe=True): level 0 returns "" (broadest README, no guide); 1-200
   return the guide. describe is passed to the Tour and ignored by the other voices.
   band = (level - 1) // 40 picks the voice in VOICES:
-  - 0 Tour (tour(scan, describe)): a "### In short" heading and up to four lines. What it is: the
-    first sentence of the project's description, else its project type; left out with
+  - 0 Tour (tour(scan, describe)): a "### In short" heading and up to five lines. What it is: the
+    first sentence of the project's description (documents/narrative.py description, so a project
+    with none is described from its code), else its project type; left out with
     describe=False, which documents/readme.py passes when the README's Overview already says it. How to use it: the run command and
     whether it opens a window, takes arguments, or both, with the first example command from the
-    entry point's Examples when it has a command line; a project with modules but no entry point
-    is to be imported instead. What it is for: the documents/purpose.py labels found that say what
+    entry point's Examples when it has a command line, or a command built from its positional
+    options with what each one is; a project with modules but no entry point is to be imported
+    instead. What it touches: the files, databases, and addresses the code names
+    (documents/narrative.py touched_line), left out when it names none. What it is for: the documents/purpose.py labels found that say what
     a project is for (MEANT_FOR), left out when none is found. Keep in mind: the entry point's first
     Known limitations statement that is not a Python version requirement (VERSION_REQUIREMENT,
     which Requirements already states), cut to a whole clause under KEEP_IN_MIND_CHARS (160);
@@ -88,6 +93,7 @@ from pathlib import PurePosixPath
 
 from documents.purpose import detect_purposes
 from documents.markdown import code, table
+from documents.narrative import description, example_from_options, module_summary, touched_line
 from documents.wording import described
 from project.files import visible
 from project.kinds import file_role
@@ -121,7 +127,8 @@ class Finding:
 def findings(scan: ProjectScan) -> list[Finding]:
     modules = [m for m in scan.python.modules if not is_test_path(m.path)]
     modules.sort(key=lambda m: (m.path != scan.entry_point, m.path.count("/"), m.path))
-    items = [Finding(m.path, "Module", m.path, 0, "", m.summary or file_role(PurePosixPath(m.path))) for m in modules]
+    items = [Finding(m.path, "Module", m.path, 0, "", module_summary(scan, m) or file_role(PurePosixPath(m.path)))
+             for m in modules]
     for m in modules:       # the symbols come from the scan's own parse of each module; nothing is read again
         items += [Finding(m.path, symbol.kind, symbol.name, symbol.line, symbol.signature, symbol.doc) for symbol in m.symbols]
     bcc = sorted((b for b in scan.bcc if not is_test_path(b.path) and not b.error), key=lambda b: (b.path.count("/"), b.path))
@@ -208,6 +215,11 @@ def _how_to_use(scan: ProjectScan) -> str:
     if not run:
         return "Import it from your own Python code; it has no program of its own to start." if scan.python.modules else ""
     example = scan.example_command if scan.has_command_line else ""
+    built, placeholders = example_from_options(scan) if scan.has_command_line and not scan.has_window else ("", [])
+    if built:
+        explained = [f"{code(name)} is {what}" for name, what in placeholders if what]
+        return (f"Run {code(built)} in a terminal" + (", where " + _joined(explained) if explained else "")
+                + "; the other options are under Usage.")
     if scan.has_window and scan.has_command_line:
         text = f"Run {code(run)} to open its window, or add arguments to use it from the command line"
     elif scan.has_window:
@@ -236,13 +248,17 @@ def tour(scan: ProjectScan, describe: bool = True) -> str:
     """
     lines = []
     if describe:
-        lines.append(f"**What it is:** {described(first_sentence(scan.description)) if scan.description else f'A {scan.project_type}.'}")
+        text = description(scan)[0]
+        lines.append(f"**What it is:** {described(first_sentence(text)) if text else f'A {scan.project_type}.'}")
     how = _how_to_use(scan)
     if how:
         lines.append(f"**How to use it:** {how}")
     purposes = [MEANT_FOR[purpose.label] for purpose in detect_purposes(scan) if purpose.label in MEANT_FOR]
     if purposes:
         lines.append(f"**What it is for:** {_joined(purposes)[:1].upper() + _joined(purposes)[1:]}.")
+    touching = touched_line(scan)
+    if touching:
+        lines.append(f"**What it touches:** {touching}")
     caution = _keep_in_mind(scan)
     if caution:
         lines.append(f"**Keep in mind:** {caution}")

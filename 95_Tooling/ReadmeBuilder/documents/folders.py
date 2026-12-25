@@ -15,7 +15,9 @@ Imports version.py (attribution), project/scan.py (ProjectScan), project/files.p
   read_text), project/kinds.py (file_role, for files with no header or title), documents/keep.py
   (kept_blocks, for text kept from a folder's README.md), project/parallel.py (ordered_map, so
   each folder's draft is written on its own thread and returned in folder order), and
-  documents/markdown.py, and documents/wording.py (described). Imported by
+  documents/markdown.py, documents/wording.py (described), and documents/narrative.py
+  (module_summary, so a module with no docstring is described from its code; verb_led and
+  first_clause, for a composed lead). Imported by
   documents/build.py (folder_drafts, folder_analysis, folder_manifest), documents/readme.py
   (file_summary and folder_summary for Project Structure and Where to go next, folder_role for
   Features and How It Works, module_links for How It Works).
@@ -47,10 +49,14 @@ folder_analysis(scan, draft) is that folder's README_ANALYSIS.md (where each par
   README_BUILDER_MANIFEST.json data; both are written only when publishing with artifacts.
 file_summary(scan, path) is a Python module's or a BCC file's summary, a Markdown file's title, or
   the role project/kinds.py gives its name; a README.md is "This README." at the root and its
-  kinds.py role in a folder, since its title only repeats a name. composed_lead(scan, folder) is
-  one sentence for a folder with no lead of its own: the summary of its one documented module;
-  with several, how many it holds and the MAIN_MODULES (2) the rest of the project imports most,
-  each with its summary in brackets cut to LEAD_PART_CHARS (90); with no modules, up to
+  kinds.py role in a folder, since its title only repeats a name; a module's summary is
+  documents/narrative.py module_summary, its docstring or, without one, what its code does.
+  composed_lead(scan, folder) is one sentence for a folder with no lead of its own: the summary of
+  its one described module; with several, "Holds the code that" and the first clauses of up to
+  SAID_MODULES (3) verb-led summaries ("collects readings from `*.log` files, ..."), the modules the
+  rest of the project imports most first, kept under LEAD_CHARS (115), with "and more" when some
+  are left out; when none of them starts with a verb, how many it holds and the MAIN_MODULES (2)
+  imported most, each with its summary in brackets cut to LEAD_PART_CHARS (90); with no modules, up to
   MAX_NAMED (4) of its files with what each is ("Holds `docs/CHANGELOG.md` (ReadmeBuilder
   Changelog) and ..."), every path written from the project root, as the README check reads them. folder_summary(scan, folder, counts=True) is the first sentence of the folder's own
   lead, else composed_lead, else the number of files and up to MAX_NAMED of their names; with
@@ -93,6 +99,7 @@ from pathlib import PurePosixPath
 
 from documents.keep import kept_blocks
 from documents.markdown import TODO_MARKER, code, table, todo
+from documents.narrative import first_clause, module_summary, verb_led
 from documents.wording import described
 from project.files import visible
 from project.kinds import file_role
@@ -108,6 +115,8 @@ MAX_NAMED = 4
 GUESSED = "<!-- readmebuilder:guessed-lead -->"      # marks a lead ReadmeBuilder composed, so the next run composes it again
 WRITTEN_BY = ("<!-- Written by " + APP_NAME + " ", "<!-- Draft written by " + APP_NAME + " ")
 MAIN_MODULES = 2        # modules named in a composed folder lead
+LEAD_CHARS = 115        # the longest composed lead, so a table cell (documents/readme.py brief) keeps it whole
+SAID_MODULES = 3        # modules whose verb-led summaries make up a composed lead ("Holds the code that ...")
 LEAD_PART_CHARS = 90    # each module's or file's part of a composed lead
 
 
@@ -146,18 +155,27 @@ def _joined(parts: list[str]) -> str:
 def composed_lead(scan: ProjectScan, folder: PurePosixPath) -> str:
     """A one-sentence lead for a folder with no README of its own to quote: its one documented module's summary;
     else how many modules it holds and the ones the rest of the project imports most; else the files it holds."""
-    modules = [module for module in scan.python.modules
-               if folder in PurePosixPath(module.path).parents and module.summary and not module.error]
+    summaries = {module.path: module_summary(scan, module) for module in scan.python.modules
+                 if folder in PurePosixPath(module.path).parents and not module.error}
+    modules = [module for module in scan.python.modules if summaries.get(module.path)]
     if len(modules) == 1:
-        return first_sentence(described(modules[0].summary))
+        return first_sentence(summaries[modules[0].path])
     if modules:
         used = {}
         for path, targets in module_links(scan).items():
             for target in targets:
                 used[target] = used.get(target, 0) + (path != target)
-        main = sorted(modules, key=lambda module: (-used.get(module.path, 0), module.path))[:MAIN_MODULES]
-        parts = [_part(module.path, described(module.summary))
-                 for module in main]
+        ranked = sorted(modules, key=lambda module: (-used.get(module.path, 0), module.path))
+        said = [summaries[module.path] for module in ranked if verb_led(summaries[module.path])][:SAID_MODULES]
+        if said:      # what the code does, as one sentence a person would write
+            clauses = []
+            for clause in dict.fromkeys(first_clause(text) for text in said):
+                if clauses and len("Holds the code that " + _joined(clauses + [clause, "more"])) > LEAD_CHARS:
+                    break
+                clauses.append(clause)
+            more = ["more"] if len(modules) > len(clauses) else []
+            return "Holds the code that " + _joined(clauses + more) + "."
+        parts = [_part(module.path, summaries[module.path]) for module in ranked[:MAIN_MODULES]]
         return (f"Holds {len(modules)} Python modules; the ones the rest of the project relies on most are "
                 + _joined(parts) + ".")
     files = [path for path in scan.listing.files if path.parent == folder and path.name.lower() != "readme.md"]
@@ -170,9 +188,13 @@ def composed_lead(scan: ProjectScan, folder: PurePosixPath) -> str:
 
 def file_summary(scan: ProjectScan, path: PurePosixPath) -> str:
     """A Python module's summary, a Markdown title, or the role its name implies (project/kinds.py)."""
-    module = scan.module(path.as_posix()) or scan.bcc_module(path.as_posix())
-    if module and module.summary:
-        return described(module.summary)
+    module = scan.module(path.as_posix())
+    summary = module_summary(scan, module) if module else ""
+    if summary:
+        return summary
+    bcc = scan.bcc_module(path.as_posix())
+    if bcc and bcc.summary:
+        return described(bcc.summary)
     if path.name.lower() == "readme.md":     # its title is the project's or folder's name, which says nothing
         return "This README." if len(path.parts) == 1 else file_role(path)
     if path.suffix.lower() == ".md":

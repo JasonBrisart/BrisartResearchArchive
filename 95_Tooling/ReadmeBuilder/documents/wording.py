@@ -14,9 +14,12 @@ Communication / relationships
 -----------------------------
 Imports version.py (APP_NAME, APP_VERSION), project/scan.py (ProjectScan), project/files.py
   (EXCLUDED_DIRS), project/python_code.py (limits and is_test_path), documents/purpose.py
-  (detect_purposes), and documents/markdown.py (code, table). Imported by documents/readme.py
+  (detect_purposes), documents/markdown.py (code, table), and, when technical notes are written,
+  documents/narrative.py (description, imported at call time because narrative.py imports this
+  module). Imported by documents/readme.py
   (say, glossary, technical_notes, described), documents/folders.py and documents/guide.py
-  (described), gui/window.py (describe_level), and
+  (described), documents/narrative.py (described, third_person, IMPERATIVES, COORDINATED),
+  gui/window.py (describe_level), and
   tests/test_wording.py.
 
 Settings / parameters
@@ -305,7 +308,8 @@ def _list(names) -> str:
 def _notes(scan: ProjectScan) -> list[tuple[int, str]]:
     python, meta = scan.python, scan.metadata
     app = [module for module in python.modules if not module.error and not is_test_path(module.path)]
-    description, source = scan.description_and_source
+    from documents.narrative import description as describe     # narrative.py imports this module; read it at call time
+    description, source = describe(scan)
     entry = scan.module(scan.entry_point) if scan.entry_point else None
     stdlib = sorted(name for name in python.app_imports if name in set(python.stdlib_imports) and name != "__future__")
     declaring = sorted({module.path for module in app if module.options})
@@ -316,7 +320,8 @@ def _notes(scan: ProjectScan) -> list[tuple[int, str]]:
                   (["its name is a conventional entry-point name"] if not entry.has_main_block else [])
     return [
         (101, "Nothing was run: every statement here comes from reading the project's files."),
-        (105, f"The overview comes from {code(source)}." if description and source else ""),
+        (105, "The overview is written from what the code does: no file describes the project." if source == "code"
+              else f"The overview comes from {code(source)}." if description and source else ""),
         (110, f"Entry point: {code(scan.entry_point)}, chosen because {' and '.join(reasons)}"
               + (f"; other candidates: {_list(python.entry_points[1:])}." if len(python.entry_points) > 1 else ".")
               if entry else ""),
@@ -393,7 +398,8 @@ IMPERATIVES = frozenset("""add answer apply ask build call carry check choose co
 IRREGULAR = {"be": "is", "have": "has", "do": "does", "go": "goes"}
 
 
-def _third_person(verb: str) -> str:
+def third_person(verb: str) -> str:
+    """verb as it reads after \"it\": run -> runs, do -> does, copy -> copies; capitalised when verb was."""
     lowered = verb.lower()
     if lowered in IRREGULAR:
         word = IRREGULAR[lowered]
@@ -430,13 +436,13 @@ def described(text: str) -> str:
         return text
     if paired:
         second, rest = words[2].split(" ", 1)
-        words = [first, "and", _third_person(second) + " " + rest]
-    changed = " ".join([_third_person(first)] + words[1:])
+        words = [first, "and", third_person(second) + " " + rest]
+    changed = " ".join([third_person(first)] + words[1:])
 
     def coordinated(match: re.Match) -> str:
         verb = match.group(2)
         after = changed[match.end():].lstrip().split(" ", 1)[0].lower()
         if verb.lower() not in IMPERATIVES | set(IRREGULAR) or after in ("of", "and", "or"):
             return match.group(0)
-        return match.group(1) + _third_person(verb)
+        return match.group(1) + third_person(verb)
     return COORDINATED.sub(coordinated, changed)

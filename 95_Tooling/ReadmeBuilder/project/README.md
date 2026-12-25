@@ -1,4 +1,4 @@
-<!-- Written by ReadmeBuilder v3.9.0 on 2026-12-23 12:39:21 AM Eastern Standard Time. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
+<!-- Written by ReadmeBuilder v3.10.0 on 2026-12-25 04:11:45 AM UTC. Regenerate it with ReadmeBuilder instead of editing it by hand; text inside readmebuilder:keep blocks is carried into the next version. -->
 
 # project/
 
@@ -9,6 +9,7 @@ The scanning half of ReadmeBuilder: everything that reads a project's files and 
 | Path | What it is |
 |---|---|
 | `bcc_code.py` | Reads Brisart Custom Code (.bcc) source files for the two things a README needs and that BCC files are known to contain. |
+| `behaviour.py` | Reads what a project's Python code does when it runs, from the syntax tree and without running it. |
 | `cache.py` | Remember what ReadmeBuilder learned from each Python file, so a file that has not changed since the last scan is not read and parsed again. |
 | `files.py` | Decides which files of a project ReadmeBuilder looks at, and draws the project's folder tree, in one walk of the folder. |
 | `git.py` | Answers the two questions ReadmeBuilder asks about Git without running Git: which folder at or above a project is the repository root, and which files the project's .gitignore rules leave out. |
@@ -21,8 +22,8 @@ The scanning half of ReadmeBuilder: everything that reads a project's files and 
 ## How It Connects
 
 - Uses: `version.py`
-- Used by: `cli.py`, `documents/analysis.py`, `documents/build.py`, `documents/check.py`, `documents/collection.py`, `documents/folders.py`, `documents/guide.py`, `documents/manifest.py`, `documents/purpose.py`, `documents/readme.py`, `documents/wording.py`, `documents/write.py`, `gui/window.py`
+- Used by: `cli.py`, `documents/analysis.py`, `documents/build.py`, `documents/check.py`, `documents/claims.py`, `documents/collection.py`, `documents/folders.py`, `documents/guide.py`, `documents/manifest.py`, `documents/narrative.py`, `documents/purpose.py`, `documents/readme.py`, `documents/wording.py`, `documents/write.py`, `gui/window.py`
 
 ## Tests
 
-Exercised by `tests/test_bcc_code.py`, `tests/test_cache.py`, `tests/test_documents.py`, `tests/test_files.py`, `tests/test_git.py`, `tests/test_guide.py`, `tests/test_kinds.py`, `tests/test_metadata.py`, `tests/test_parallel.py`, `tests/test_publication.py`, `tests/test_purpose.py`, `tests/test_python_code.py`, `tests/test_window.py`, `tests/test_wording.py`.
+Exercised by `tests/test_bcc_code.py`, `tests/test_behaviour.py`, `tests/test_cache.py`, `tests/test_documents.py`, `tests/test_files.py`, `tests/test_git.py`, `tests/test_guide.py`, `tests/test_kinds.py`, `tests/test_metadata.py`, `tests/test_narrative.py`, `tests/test_parallel.py`, `tests/test_publication.py`, `tests/test_purpose.py`, `tests/test_python_code.py`, `tests/test_window.py`, `tests/test_wording.py`.

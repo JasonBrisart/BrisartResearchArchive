@@ -29,7 +29,8 @@ Section(title, alternatives, belongs, source): one project section. alternatives
   manifest use. FOLDER_SECTIONS and COLLECTION_PARTS describe the other two layouts.
   IDENTITY_BLOCK lists the version.py constants in order with what each holds.
 render_standard() also describes the keep markers (documents/keep.py), templates
-  (documents/template.py), and every rule of the README check (documents/check.py).
+  (documents/template.py), and every rule of the README check (documents/check.py and the claims
+  it checks against the code, documents/claims.py).
 slug(title) is the anchor a Markdown viewer gives a heading ("Quick Start" -> "quick-start").
   render_standard() returns the whole standard as Markdown.
 
@@ -73,7 +74,10 @@ PROJECT_SECTIONS: tuple[Section, ...] = (
             "Two or three sentences on what the project is for and who uses it, then an at-a-glance table: "
             "version, Python, dependencies, interface, tests, and license.",
             "The opening paragraph of the existing README.md, then the description in pyproject.toml or "
-            "package.json, then the Purpose section of the main entry point. The table comes from the scan."),
+            "package.json, then the Purpose section of the main entry point, leaving out any sentence the code "
+            "contradicts. A placeholder or one-word description gives way to one written from the code: what the "
+            "program does when it runs, what a web service answers, or what a library's functions do. A short "
+            "description is followed by one sentence of what the code does. The table comes from the scan."),
     Section("Quick Start", ("getting started", "quickstart", "quick-start", "first steps"),
             "Numbered steps from nothing to a running program: Python, getting the code, dependencies, "
             "the first command, and how to check it works.",
@@ -82,10 +86,11 @@ PROJECT_SECTIONS: tuple[Section, ...] = (
             "Examples section, and the test command."),
     Section("Features", ("highlights", "capabilities", "what's inside"),
             "What the project does for its user.",
-            "One line per on/off command-line option, from its own help text, then what the scan can see (a "
-            "window, a command line, standard library only, no network modules, tests). A project with fewer "
-            "than three such options gets one line per top-level part instead, from its folder README or its "
-            "modules' Purpose."),
+            "One line per on/off command-line option, from its own help text, then one line per thing the code "
+            "does when it runs (a web service's routes, a library's public functions), then what the scan can "
+            "see (a window, a command line, standard library only, no network access, tests). A project with "
+            "fewer than three such lines gets one line per top-level part as well, from its folder README or its "
+            "modules' Purpose, else from their code."),
     Section("Requirements", ("prerequisites", "dependencies", "system requirements"),
             "What must be present to run it.",
             "A sys.version_info check or requires-python, plus requirements.txt, pyproject.toml, or the "
@@ -96,27 +101,32 @@ PROJECT_SECTIONS: tuple[Section, ...] = (
             "nothing beyond Python."),
     Section("Usage", ("how to use", "running", "examples", "commands"),
             "How to run it, with its options and examples.",
-            "The main entry point, the entry point's Examples section, the options declared with argparse "
-            "and their help text (help built from the project's own constants is worked out), and npm "
-            "scripts. Examples come before the options table; below wording 100 the table is folded."),
+            "The main entry point (a package's `__main__.py` runs as `python -m`), the entry point's Examples "
+            "section, the options declared with argparse and their help text (help built from the project's own "
+            "constants is worked out; an option with none is described from how the code uses it, such as \"The "
+            "SQLite database it saves to\"), the import line for a library, and npm scripts. Examples come before "
+            "the options table; below wording 100 the table is folded."),
     Section("Configuration", ("settings", "options", "environment variables", "environment"),
             "Environment variables and settings files.",
-            "os.environ and os.getenv lookups with literal names, configuration files in the root, and settings "
-            "files the code names in a SETTINGS or CONFIG constant."),
+            "os.environ and os.getenv lookups with literal names and their defaults, configuration files in the "
+            "root, and settings files the code names in a SETTINGS or CONFIG constant."),
     Section("Project Structure", ("structure", "layout", "contents", "files", "folder structure"),
             "One line per root file and top-level folder, then the folder tree.",
             "Module summaries, Markdown titles, and folder READMEs."),
     Section("How It Works", ("architecture", "design", "internals", "how it is built"),
             "How the parts fit together: where the program starts and what each module does.",
-            "The entry point and the project modules it imports, each non-test module's Purpose, and the "
-            "standard-library and third-party modules used."),
+            "The entry point and the project modules it imports, each non-test module's Purpose (or, without one, "
+            "what its code does), the steps the program takes when it runs and the option each needs, what it "
+            "reads, writes, and connects to with the place in the code, and the standard-library and "
+            "third-party modules used. All of it is read from the code without running it."),
     Section("Testing", ("tests", "running tests", "running the tests"),
             "The command that runs the tests and how many there are.",
             "The test files and their test functions. pytest is used when any test imports it, otherwise "
             "unittest."),
     Section("Known Limitations", ("limitations", "known issues", "caveats"),
             "What the project does not do or does not handle.",
-            "The entry point's Known limitations section, one bullet per statement."),
+            "The entry point's Known limitations section, one bullet per statement, then the TODO, FIXME, and "
+            "similar notes left in the code, each with its file and line."),
     Section("Version History", ("changelog", "changes", "release notes", "history", "versions"),
             "The current version, where the changelog is, and its most recent entries.",
             "The version constants and the level-2 headings of CHANGELOG.md, in the root or in docs/."),
@@ -223,7 +233,10 @@ def render_standard() -> str:
         "- **Other versions:** mentions such as `v1.2.3` or `version 1.2.3` that differ from the project's "
         "current version.",
         "- **Drifted facts:** for the root README only, statements the project no longer matches: a test count, a "
-        "test file's count in a table, the flags in an options table, or the Python version.",
+        "test file's count in a table, the flags in an options table, or the Python version. Claims the code "
+        "contradicts count too: that the project works offline while its code makes or serves network requests, "
+        "that it needs only the standard library while it imports other packages, an environment variable the "
+        "code never reads, or a `--option` the command line does not declare.",
         "- **Keep markers:** a keep block that is never closed, opened inside another, or an end marker with none open.",
         "- **To do markers:** how many are left in the file.", "",
     ]

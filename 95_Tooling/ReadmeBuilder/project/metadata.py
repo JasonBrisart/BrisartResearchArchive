@@ -11,9 +11,10 @@ Find what a project already says about itself, so the README repeats the project
 Communication / relationships
 -----------------------------
 Imports project/python_code.py (PythonSummary, is_test_path, paragraphs). Imported by
-  project/scan.py (read_metadata, ProjectMetadata), which stores the result on ProjectScan for
+  project/scan.py (read_metadata, ProjectMetadata, is_placeholder), which stores the result on ProjectScan for
   every document; documents/folders.py and documents/check.py (read_text, readme_lead);
-  documents/readme.py, cli.py, and gui/window.py (read_text); and tests/test_metadata.py
+  documents/readme.py, cli.py, and gui/window.py (read_text); documents/narrative.py (is_placeholder,
+  so a placeholder docstring is described from the code); and tests/test_metadata.py
   (readme_lead, changelog_entries, changelog_latest, OVERVIEW_HEADINGS).
 
 Settings / parameters
@@ -46,7 +47,15 @@ read_metadata(root, files, python) returns ProjectMetadata. Sources, first found
     "Version 1.4.0" or a link to version.py, alone or followed by " · " and the author).
     When that lead is the same as the lead of a README.md in one of the project's folders, the
     root README is a copy of a folder README, not a description of the project: the lead is
-    dropped and sources["readme_lead"] names the folder README it matched.
+    dropped and sources["readme_lead"] names the folder README it matched. A lead that is a
+    placeholder (is_placeholder) is dropped the same way, and so is a placeholder description in
+    pyproject.toml or package.json.
+is_placeholder(text) is true for text that stands in for a description without being one
+  (PLACEHOLDER): it opens with TODO, TBD, FIXME, WIP, or XXX followed by punctuation or nothing,
+  says "lorem ipsum", "coming soon", "work in progress", or "description goes here", is an
+  instruction such as "Add a description" or "Write docs" and nothing more, or is only
+  punctuation, "N/A", or "none". "TODO list manager" and "Write a README for each
+  folder" are descriptions and are kept.
 read_text(path), readme_title(text), readme_lead(text), changelog_entries(text, limit), and
   changelog_latest(text) are the single-file readers behind these rules; read_text returns "" for
   a file it will not read. MAX_READ_BYTES (1,000,000) caps every file read here.
@@ -102,6 +111,14 @@ MAX_RECENT = 5
 OVERVIEW_HEADINGS = frozenset({"overview", "about", "introduction", "description", "what it does", "summary"})
 KEPT_TEXT = re.compile(r"^\s*<!--\s*readmebuilder:keep\b.*?<!--\s*readmebuilder:end\s*-->", re.S | re.M)
 BYLINE = re.compile(r"Version \S+( · .+)?$")      # the line under the title in the standard layout
+PLACEHOLDER = re.compile(
+    r"^\W*(?:(?:todo|tbd|tba|fixme|wip|xxx)\b\s*(?:[:\-\u2013\u2014!.]|$)"
+    r"|(?:lorem ipsum|placeholder|coming soon|under construction|work in progress)\b"
+    r"|(?:(?:short |brief )?description|summary|docs|documentation)(?: goes)? here\b"
+    r"|(?:add|write|insert|put)(?: a| the| some| your)?(?: short| brief| project)? (?:description|docs|documentation|readme|summary)"
+    r"(?: here| later| soon)?\W*$"
+    r"|(?:a |the )?(?:short |brief )?description of (?:the |this )?(?:project|module|file|package|program)\W*$"
+    r"|\.\.\.\W*$|(?:n/?a|none|empty|blank|description)\W*$)", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -176,6 +193,13 @@ def readme_lead(text: str) -> str:
     return ""
 
 
+def is_placeholder(text: str) -> bool:
+    """True for text that stands in for a description without being one: "TODO: write docs", "Description goes
+    here", "TBD", "...", or nothing but punctuation."""
+    stripped = text.strip()
+    return not any(char.isalnum() for char in stripped) or bool(PLACEHOLDER.match(stripped))
+
+
 def readme_title(text: str) -> str:
     body = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     return next((line[2:].strip() for line in body.splitlines() if line.startswith("# ")), "")
@@ -237,7 +261,7 @@ def read_metadata(root: Path, files: tuple[PurePosixPath, ...], python: PythonSu
     ):
         if key not in found:
             for source, value in candidates:
-                if isinstance(value, str) and value.strip():
+                if isinstance(value, str) and value.strip() and not (key == "description" and is_placeholder(value)):
                     found[key], sources[key] = " ".join(value.split()), source
                     break
 
@@ -280,6 +304,9 @@ def read_metadata(root: Path, files: tuple[PurePosixPath, ...], python: PythonSu
     if copied:
         lead = ""      # the root README repeats a folder README; it does not describe the project
         sources["readme_lead"] = f"ignored: same opening paragraph as {copied}"
+    elif lead and is_placeholder(lead):
+        sources["readme_lead"] = f"ignored: a placeholder, not a description ({lead[:60]})"
+        lead = ""
     if "name" not in found and readme_title(readme):
         found["name"], sources["name"] = readme_title(readme), "README.md"
     return ProjectMetadata(

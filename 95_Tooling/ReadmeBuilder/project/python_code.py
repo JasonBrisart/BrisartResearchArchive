@@ -7,15 +7,18 @@ Read a project's Python files the way Python itself does, through the ast module
   what a README needs from each one: its documented purpose and the other sections of its header,
   its top-level classes and functions, what it imports, whether it can be run, the command-line
   options it declares, the environment variables it reads, the settings files it names, the Python
-  version it insists on, its identity constants (version, author, name), and how many tests it
-  holds. Across the project it
+  version it insists on, its identity constants (version, author, name), how many tests it
+  holds, and, through project/behaviour.py on the same parse, what its code does when it runs.
+  Across the project it
   sorts the imports into standard library, internal, and possibly third-party, and ranks the
   likely entry points.
 
 Communication / relationships
 -----------------------------
 Imports project/parallel.py (ordered_map, so modules are read and parsed on several threads, in
-  file order). analyze_python takes a cache from project/cache.py through project/scan.py and uses
+  file order) and project/behaviour.py (read_behaviour, given the calls, assignments, ifs, imports,
+  and raises this module's own walk collects, so the tree is walked once; Action and Call, which
+  ModuleInfo holds; READ_KINDS). analyze_python takes a cache from project/cache.py through project/scan.py and uses
   only its get, put, and save methods, so this module does not import it. Imported by
   project/cache.py (ModuleInfo, Option, Symbol, which it stores), project/scan.py (analyze_python, PythonSummary,
   ModuleInfo), project/bcc_code.py (first_sentence, header_sections), project/metadata.py
@@ -71,7 +74,10 @@ Command-line options are the arguments of every <parser>.add_argument(...) call 
   leaves Option.help empty and sets Option.help_dynamic, so a README can say it is built at run
   time instead of showing nothing. Option.action keeps a literal action=, and Option.switch is
   true for store_true and store_false options: things the program can do, which README Features
-  lists. Environment variables are the literal
+  lists. Option.default is a literal default= (a text, or a number written as text), and
+  Option.dest the name argparse stores the value under (dest=, else the first long flag with
+  dashes as underscores), which project/behaviour.py uses to tie args.db back to --db and its
+  default. Environment variables are the literal
   names in os.environ[...], os.environ.get(...), and os.getenv(...). A settings file is a
   module-level NAME = "file" whose NAME contains SETTINGS or CONFIG and whose text is a bare file
   name ending in one of SETTINGS_SUFFIXES (SETTINGS_FILENAME = ".readmebuilder.json");
@@ -87,7 +93,9 @@ Each module is parsed once. _walk visits every node in the order ast.walk does (
   the checks dispatch on the node's type, so a large module costs about half what it did. The
   same parse gives ModuleInfo.symbols: Symbol(kind, name, line, signature, doc) for every public
   top-level class and function and the public methods of those classes, which documents/guide.py
-  uses for the code guide instead of parsing the file again. is_test_path is memoised.
+  uses for the code guide instead of parsing the file again. ModuleInfo.actions, calls, defs, and
+  notes are project/behaviour.py's reading of the same parse; a module nested too deeply for it
+  keeps everything else and has none of them. is_test_path is memoised.
 Edge cases
 ----------
 Every signal comes from the syntax tree, not from text: a file that merely contains the words
@@ -129,6 +137,7 @@ import ast
 import json
 import sys
 
+from project.behaviour import READ_KINDS, Action, Call, read_behaviour
 from project.parallel import ordered_map
 
 MAX_SOURCE_BYTES = 2_000_000
@@ -153,6 +162,17 @@ class Option:
     help: str = ""
     help_dynamic: bool = False  # help= was given but is built when the program runs
     action: str = ""            # the literal action= given ("store_true", "version", ...), "" when none
+    default: str = ""           # a literal default= (text or number), "" when none or built at run time
+    dest_given: str = ""        # a literal dest=, "" when argparse derives it from the flags
+
+    @property
+    def dest(self) -> str:
+        """The attribute argparse stores the value under: dest=, else the first long flag (or the positional's name)
+        with dashes turned into underscores."""
+        if self.dest_given:
+            return self.dest_given
+        long = next((flag for flag in self.flags if flag.startswith("--")), self.flags[0])
+        return long.lstrip("-").replace("-", "_")
 
     @property
     def switch(self) -> bool:
@@ -199,6 +219,10 @@ class ModuleInfo:
     uses_unittest: bool = False
     error: str = ""
     symbols: tuple[Symbol, ...] = ()    # public top-level classes and functions and the public methods of those classes
+    actions: tuple[Action, ...] = ()    # what the code does when it runs (project/behaviour.py)
+    calls: tuple[Call, ...] = ()        # calls to the project's own functions and to imported non-standard names
+    defs: tuple[tuple[str, tuple[str, ...]], ...] = ()     # (function or Class.method, parameter names)
+    notes: tuple[tuple[int, str, str], ...] = ()           # (line, TODO/FIXME/.../UNFINISHED, text)
 
 
 @dataclass(frozen=True)
@@ -488,7 +512,13 @@ def _option(node: ast.Call, names: dict[str, str]) -> Option | None:
     help_node = next((keyword.value for keyword in node.keywords if keyword.arg == "help"), None)
     help_text = static_text(help_node, names) if help_node is not None else ""
     action = next((_string(keyword.value) or "" for keyword in node.keywords if keyword.arg == "action"), "")
-    return Option(flags, " ".join((help_text or "").split()), help_node is not None and help_text is None, action)
+    default_node = next((keyword.value for keyword in node.keywords if keyword.arg == "default"), None)
+    default = static_text(default_node, names) if default_node is not None else None
+    if default is None and isinstance(default_node, ast.Constant) and type(default_node.value) in (int, float):
+        default = str(default_node.value)
+    dest = next((_string(keyword.value) or "" for keyword in node.keywords if keyword.arg == "dest"), "")
+    return Option(flags, " ".join((help_text or "").split()), help_node is not None and help_text is None, action,
+                  " ".join((default or "").split())[:160], dest)
 
 
 def _imported_names(tree: ast.Module) -> tuple[tuple[str, str, str], ...]:
@@ -569,8 +599,11 @@ def analyze_module(root: Path, relative: PurePosixPath, imported: dict[str, str]
     requires: tuple[int, ...] = ()
     uses_sys_argv = False
     tests = 0
+    behaviour_nodes = []
     for node in nodes:
         kind = type(node)
+        if kind in READ_KINDS:
+            behaviour_nodes.append(node)
         if kind is ast.Import:
             for alias in node.names:
                 imports.add(alias.name.split(".")[0])
@@ -616,6 +649,10 @@ def analyze_module(root: Path, relative: PurePosixPath, imported: dict[str, str]
                 settings.append((target, value))
     classes = [node.name for node in tree.body if isinstance(node, ast.ClassDef)]
     functions = [node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))]
+    try:
+        behaviour = read_behaviour(tree, source, names, behaviour_nodes)
+    except RecursionError:
+        behaviour = None
     return ModuleInfo(
         name, summary, purpose, tuple(classes[:MAX_LISTED]), tuple(functions[:MAX_LISTED]), frozenset(imports),
         frozenset(dotted), sections, tuple(options), frozenset(env_vars), requires, identity, tuple(settings),
@@ -624,6 +661,8 @@ def analyze_module(root: Path, relative: PurePosixPath, imported: dict[str, str]
         has_main_block=any(_is_main_block(node) for node in tree.body),
         uses_argparse="argparse" in imports, uses_sys_argv=uses_sys_argv, uses_tkinter="tkinter" in imports,
         uses_pytest="pytest" in imports, uses_unittest="unittest" in imports, symbols=_symbols(tree),
+        actions=behaviour.actions if behaviour else (), calls=behaviour.calls if behaviour else (),
+        defs=behaviour.defs if behaviour else (), notes=behaviour.notes if behaviour else (),
     )
 
 

@@ -12,8 +12,9 @@ Communication / relationships
 -----------------------------
 Imports version.py (identity and output names), project/files.py (the exclusion lists),
   project/scan.py (ProjectScan), documents/readme.py (DraftReadme), documents/standard.py
-  (README_SECTIONS), documents/preferences.py (ReadmeOptions), and documents/check.py
-  (ReadmeCheck). Imported by documents/build.py and documents/collection.py (build_manifest).
+  (README_SECTIONS), documents/preferences.py (ReadmeOptions), documents/check.py
+  (ReadmeCheck), and documents/narrative.py (description, code_summary, summary_source,
+  option_uses, touched_rows, code_notes). Imported by documents/build.py and documents/collection.py (build_manifest).
 
 Settings / parameters
 ---------------------
@@ -22,8 +23,8 @@ build_manifest(scan, draft, checks, folder_drafts, options=None) returns a dict;
   keys: created, kind ("project"), app_name, version, author, affiliation, repository_name,
   repository_url, root, output_readme, output_analysis, output_manifest, files_scanned,
   extension_counts, components, traits (including license_file and license_inherited), entry_point,
-  description, description_source, metadata, readme_draft, readme_check, folder_drafts,
-  python_analysis, skipped, bcc_analysis, excluded_dirs, excluded_files, excluded_suffixes.
+  description, description_source (a file, or "code" for one written from the code), metadata,
+  readme_draft, readme_check, folder_drafts, python_analysis, code_behaviour, skipped, bcc_analysis, excluded_dirs, excluded_files, excluded_suffixes.
   - metadata: name, version, author, affiliation, repository_url, description, python_requires,
     install, test_files, test_functions, test_command, changelog, changelog_latest,
     changelog_recent, npm_scripts, and sources (the file each fact came from).
@@ -37,9 +38,15 @@ build_manifest(scan, draft, checks, folder_drafts, options=None) returns a dict;
     other_versions, todo_markers, written_by_readmebuilder, drifted_facts, and keep_problems.
   - folder_drafts: the folder drafts written, relative to the output folder; empty unless asked.
   - python_analysis: modules_analyzed, modules_not_analyzed, the three import lists, entry_points,
-    options (flags, help, and help_dynamic), env_vars, settings_files (file, constant, module), and one object per module (path, summary,
-    classes, functions, has_main_block, uses_argparse, uses_sys_argv, uses_tkinter, test_count,
+    options (flags, help, help_dynamic, and used_as: what the code uses an option as, or null),
+    env_vars, settings_files (file, constant, module), and one object per module (path, summary,
+    summary_from_code (for a module with no docstring summary of its own, what its code does;
+    otherwise null), classes, functions, has_main_block, uses_argparse, uses_sys_argv, uses_tkinter, test_count,
     error).
+  - code_behaviour: what the code does, read without running it (project/behaviour.py): steps
+    (module, function, only_with: the options that guard it, and actions: kind, target, detail,
+    where, line), touches (what: one sentence, where: up to three file:line places), and notes
+    (the TODO and FIXME comments, as Known Limitations words them).
   - skipped: symbolic_links, unreadable_folders, tree_truncated, and gitignored.
   - bcc_analysis: modules, one object per .bcc file with path, summary, jobs (name, parameters,
     line), and error.
@@ -75,6 +82,8 @@ from __future__ import annotations
 from dataclasses import asdict
 
 from documents.check import ReadmeCheck
+from documents.narrative import code_notes, code_summary, option_uses, summary_source, touched_rows
+from documents.narrative import description as describe
 from documents.readme import DraftReadme
 from documents.preferences import ReadmeOptions
 from documents.standard import README_SECTIONS
@@ -84,6 +93,7 @@ from version import AFFILIATION, ANALYSIS_FILENAME, APP_NAME, APP_VERSION, AUTHO
 
 
 def build_manifest(scan: ProjectScan, draft: DraftReadme, checks, folder_drafts, options: ReadmeOptions | None = None) -> dict:
+    uses = option_uses(scan)
     meta = scan.metadata
     python = scan.python
     chosen = options or ReadmeOptions()
@@ -116,8 +126,8 @@ def build_manifest(scan: ProjectScan, draft: DraftReadme, checks, folder_drafts,
             "version_file": scan.version_file or None,
         },
         "entry_point": scan.entry_point or None,
-        "description": scan.description,
-        "description_source": scan.description_and_source[1] or None,
+        "description": describe(scan)[0],
+        "description_source": describe(scan)[1] or None,
         "metadata": {
             "name": scan.name, "version": meta.version or None, "author": meta.author or None,
             "affiliation": meta.affiliation or None, "repository_url": meta.repository_url or None,
@@ -148,14 +158,15 @@ def build_manifest(scan: ProjectScan, draft: DraftReadme, checks, folder_drafts,
             "internal_imports": list(python.internal_imports),
             "possible_external_imports": list(python.external_imports),
             "entry_points": list(python.entry_points),
-            "options": [{"flags": list(option.flags), "help": option.help, "help_dynamic": option.help_dynamic}
-                        for option in python.options],
+            "options": [{"flags": list(option.flags), "help": option.help, "help_dynamic": option.help_dynamic,
+                         "used_as": uses.get(option.dest)} for option in python.options],
             "env_vars": list(python.env_vars),
             "settings_files": [{"file": name, "constant": constant, "module": path}
                                for name, constant, path in python.settings_files],
             "modules": [
                 {
-                    "path": module.path, "summary": module.summary, "classes": list(module.classes),
+                    "path": module.path, "summary": module.summary, "summary_from_code": (code_summary(scan, module) if summary_source(scan, module) == "code" else None),
+                    "classes": list(module.classes),
                     "functions": list(module.functions), "has_main_block": module.has_main_block,
                     "uses_argparse": module.uses_argparse, "uses_sys_argv": module.uses_sys_argv,
                     "uses_tkinter": module.uses_tkinter,
@@ -163,6 +174,14 @@ def build_manifest(scan: ProjectScan, draft: DraftReadme, checks, folder_drafts,
                 }
                 for module in python.modules
             ],
+        },
+        "code_behaviour": {
+            "steps": [{"module": step.module, "function": step.function, "only_with": list(step.when),
+                       "actions": [{"kind": action.kind, "target": action.target, "detail": action.detail,
+                                    "where": action.function, "line": action.line} for action in step.actions]}
+                      for step in scan.steps],
+            "touches": [{"what": text, "where": list(where)} for text, where in touched_rows(scan)],
+            "notes": code_notes(scan),
         },
         "skipped": {
             "symbolic_links": scan.listing.skipped_links,

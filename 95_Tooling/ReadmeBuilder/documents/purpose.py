@@ -10,7 +10,8 @@ Infer what kind of project a scan describes (desktop app, command-line tool, web
 
 Communication / relationships
 -----------------------------
-Imports project/scan.py (ProjectScan) and project/python_code.py (is_test_path). Imported by
+Imports project/scan.py (ProjectScan, including touches: what the code reads, writes, and
+  connects to, from project/behaviour.py) and project/python_code.py (is_test_path). Imported by
   documents/readme.py (kind_of_project, the at-a-glance "Kind of project" row), documents/wording.py (the project-type
   evidence note), and tests/test_purpose.py.
 
@@ -22,9 +23,11 @@ RULES is an ordered tuple of (label, modules, supporting modules, name words, su
   work, hashlib for security) never makes a rule match on its own, because nearly every tool copies
   files, packs bytes, or fingerprints files for a cache;
   it is added to the evidence only when another signal already matched. detect_purposes(scan) returns Purpose(label, evidence) items in RULES order; scans with a
-  window or command line add those interfaces first. kind_of_project(scan) joins the labels
-  that are not interfaces into one phrase ("Documentation generator"), or the interfaces when
-  nothing else was found.
+  window or command line add those interfaces first. kind_of_project(scan) joins up to MAX_KINDS
+  (2) labels that are not interfaces into one phrase ("Documentation generator"), or the
+  interfaces when nothing else was found; labels the code's own actions back (BACKED_BY, from
+  ProjectScan.touches) come first, and the web label is narrowed to "Web service" when the code
+  serves or answers requests and to "HTTP client" when it only makes them.
 
 Edge cases
 ----------
@@ -114,12 +117,38 @@ def detect_purposes(scan: ProjectScan) -> tuple[Purpose, ...]:
 INTERFACES = ("Desktop application", "Command-line tool")
 
 
+# What the code itself does that backs a label (project/behaviour.py action kinds), so the kinds the
+# program demonstrably does come first and an import used once does not lead the description.
+BACKED_BY = {
+    "Web service or HTTP client": ("request", "serves", "route"), "Database-backed application": ("database", "table"),
+    "Archiving, backup, or packaging": ("archive",), "Security, hashing, or encryption": ("hashes",),
+}
+MAX_KINDS = 2
+
+
+def _label(scan: ProjectScan, label: str) -> str:
+    """A label narrowed by what the code does: the web label becomes "Web service" or "HTTP client"."""
+    if label != "Web service or HTTP client":
+        return label
+    kinds = {action.kind for action in scan.touches}
+    if kinds & {"serves", "route"}:
+        return "Web service"
+    return "HTTP client" if "request" in kinds else label
+
+
 def kind_of_project(scan: ProjectScan) -> str:
     """What the project is, as one phrase for the at-a-glance table: what it does, without the interfaces the
-    Interface row already names; the interfaces only when nothing else was found."""
+    Interface row already names; the interfaces only when nothing else was found. At most MAX_KINDS kinds, those
+    the code's own actions back first (BACKED_BY), so the phrase stays short and leads with what the program does."""
     labels = [purpose.label for purpose in detect_purposes(scan)]
     kinds = [label for label in labels if label not in INTERFACES] or labels
     if not kinds:
         return ""
-    words = [kinds[0]] + [label[:1].lower() + label[1:] for label in kinds[1:]]
+    counts: dict[str, int] = {}
+    for action in scan.touches:
+        for label, backing in BACKED_BY.items():
+            if action.kind in backing:
+                counts[label] = counts.get(label, 0) + 1
+    kinds = [_label(scan, label) for label in sorted(kinds, key=lambda label: -counts.get(label, 0))[:MAX_KINDS]]
+    words = [kinds[0]] + [label if label[1:2].isupper() else label[:1].lower() + label[1:] for label in kinds[1:]]
     return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]

@@ -6,10 +6,13 @@ Purpose
 ReadmeBuilder writes a finished-looking README for a Python project from the project's own files,
   offline and with the standard library only. It reads the code the way Python does, takes the
   project's name, version, author, purpose, options, examples, tests, and limitations from what
-  the files already say, and lays them out in the Brisart README Standard: the same fourteen
+  the files already say, reads what the code itself does (the files it reads and writes, the
+  databases, web addresses, and programs it uses, the steps it takes and the options that turn
+  them on) to fill the gaps the documentation leaves, and lays them out in the Brisart README Standard: the same fourteen
   sections every time, from Overview and Quick Start to How It Works and License, or in a
   template of your own. Text you mark to keep survives every regeneration. It checks the READMEs
-  a project already has, including facts that have drifted from the code, can run that check in
+  a project already has, including facts that have drifted from the code and claims the code
+  contradicts, can run that check in
   CI across every project in a monorepo, shows how a new draft differs from the current README,
   and can draft a README for every folder or one collection README for several projects. Start it
   with run.py: with project folders it runs from the command line, and without them it opens the
@@ -44,10 +47,12 @@ Known limitations
 -----------------
 Only Python and BCC (.bcc) files are read for their content; files in other languages appear in
   the file counts and folder tree but are not described.
-Features and How It Works are partly inferred from the code's structure and its module headers,
-  so read them before publishing; a project whose modules have no header gets a thinner draft.
+Features and How It Works are partly inferred from the code's structure, its function names, and
+  its module headers, so read them before publishing. Calls through self, callbacks, and plug-in
+  registries are not followed, so a program built that way gets fewer steps.
 Facts that exist only when a program runs are not seen, because the scanned code is never run:
-  options added in a loop, files the program creates, and values it reads from the network.
+  options added in a loop, file names built from user input, and values it reads from the
+  network.
 Projects are recognised by marker files (version.py, pyproject.toml, run.py, and similar); a
   project with none of them must be added by its own folder.
 

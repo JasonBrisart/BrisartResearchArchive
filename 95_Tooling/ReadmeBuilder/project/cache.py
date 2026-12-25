@@ -9,8 +9,9 @@ Remember what ReadmeBuilder learned from each Python file, so a file that has no
 
 Communication / relationships
 -----------------------------
-Imports version.py (APP_VERSION, part of every key; AFFILIATION and APP_NAME, the folder names) and project/python_code.py (ModuleInfo,
-  Option, Symbol, which it turns into JSON and back). Imported by project/scan.py: scan_project
+Imports version.py (APP_VERSION, part of every key; AFFILIATION and APP_NAME, the folder names),
+  project/python_code.py (ModuleInfo, Option, Symbol), and project/behaviour.py (Action, Call),
+  which it turns into JSON and back. Imported by project/scan.py: scan_project
   asks for_root(root) and hands the cache to project/python_code.py analyze_python, which knows
   only its get, put, and save methods. cli.py (--no-cache, set_enabled) and gui/window.py (Remember
   scans between runs, Clear Remembered Scans: set_enabled and clear) switch it, and tests/support.py
@@ -20,7 +21,7 @@ Settings / parameters
 ---------------------
 An entry is reused only when the file's relative path, size, and modification time (st_mtime_ns)
   all match what was stored, and the cache was written by this ReadmeBuilder version
-  (APP_VERSION) in this format (FORMAT). Entries live in memory for the whole process, so the
+  (APP_VERSION) in this format (FORMAT, 2 since modules carry what their code does). Entries live in memory for the whole process, so the
   window reuses them between Preview and Write without touching the disk, and on disk in one JSON
   file per project folder, named from a SHA-256 of the folder's full path, under folder(): the
   scans folder inside data_folder(), ReadmeBuilder's folder in the Brisart Research Archive folder
@@ -75,10 +76,11 @@ import tempfile
 import threading
 import time
 
+from project.behaviour import Action, Call
 from project.python_code import ModuleInfo, Option, Symbol
 from version import AFFILIATION, APP_NAME, APP_VERSION
 
-FORMAT = 1
+FORMAT = 2
 SETTLE_NS = 2_000_000_000     # files modified less than this long ago are read every time
 _FROZEN = {"imports", "imported_modules", "env_vars"}
 _PAIRS = {"settings_files", "imported_names"}
@@ -152,13 +154,39 @@ def encode(module: ModuleInfo) -> dict:
         if item.name in _FROZEN:
             value = sorted(value)
         elif item.name == "options":
-            value = [[list(option.flags), option.help, option.help_dynamic, option.action] for option in value]
+            value = [[list(option.flags), option.help, option.help_dynamic, option.action, option.default, option.dest_given]
+                     for option in value]
         elif item.name == "symbols":
             value = [[symbol.kind, symbol.name, symbol.line, symbol.signature, symbol.doc] for symbol in value]
+        elif item.name == "actions":
+            value = [[action.kind, action.target, action.detail, action.function, action.line] for action in value]
+        elif item.name == "calls":
+            value = [[call.function, call.callee, list(call.args), [list(pair) for pair in call.keywords], list(call.when), call.line]
+                     for call in value]
+        elif item.name == "defs":
+            value = [[name, list(params)] for name, params in value]
         elif isinstance(value, tuple):
             value = [list(part) if isinstance(part, tuple) else part for part in value]
         out[item.name] = value
     return out
+
+
+def _texts_checked(rows: list, count: int) -> list:
+    """rows unchanged when the first count parts of every row are strings; raises TypeError otherwise."""
+    for row in rows:
+        if not all(type(part) is str for part in row[:count]):
+            raise TypeError("text expected")
+    return rows
+
+
+def _calls_checked(rows: list) -> list:
+    """Encoded calls unchanged when every name, argument, keyword, and guard is a string; raises TypeError otherwise."""
+    for function, callee, args, keywords, when, _line in rows:
+        if (type(function) is not str or type(callee) is not str or not all(type(arg) is str for arg in args)
+                or not all(type(key) is str and type(text) is str for key, text in keywords)
+                or not all(type(name) is str for name in when)):
+            raise TypeError("text expected")
+    return rows
 
 
 def decode(data: dict) -> ModuleInfo:
@@ -169,11 +197,21 @@ def decode(data: dict) -> ModuleInfo:
         if item.name in _FROZEN:
             value = frozenset(str(part) for part in value)
         elif item.name == "options":
-            value = tuple(Option(tuple(flags), str(help_text), bool(dynamic), str(action))
-                          for flags, help_text, dynamic, action in value)
+            value = tuple(Option(tuple(flags), str(help_text), bool(dynamic), str(action), str(default), str(dest))
+                          for flags, help_text, dynamic, action, default, dest in value)
         elif item.name == "symbols":
             value = tuple(Symbol(str(kind), str(name), int(line), str(signature), str(doc))
                           for kind, name, line, signature, doc in value)
+        elif item.name == "actions":
+            value = tuple(Action(kind, target, detail, function, int(line))
+                          for kind, target, detail, function, line in _texts_checked(value, 4))
+        elif item.name == "calls":     # the largest field: checked in one pass, built without a generator per part
+            value = tuple(Call(function, callee, tuple(args), tuple(map(tuple, keywords)), tuple(when), int(line))
+                          for function, callee, args, keywords, when, line in _calls_checked(value))
+        elif item.name == "defs":
+            value = tuple((str(name), tuple(str(param) for param in params)) for name, params in value)
+        elif item.name == "notes":
+            value = tuple((int(line), str(tag), str(text)) for line, tag, text in value)
         elif item.name in _PAIRS:
             value = tuple(tuple(str(part) for part in pair) for pair in value)
         elif item.name in _TEXTS:
