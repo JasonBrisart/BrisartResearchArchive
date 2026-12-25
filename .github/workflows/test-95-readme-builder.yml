@@ -1,4 +1,4 @@
-# File: .github/workflows/test-98-readme-builder.yml
+# File: .github/workflows/test-95-readme-builder.yml
 #
 # Purpose
 # -------
@@ -30,7 +30,7 @@
 # Edit 95_Tooling/ReadmeBuilder/ or run this workflow manually from Actions.
 #
 
-name: 98 | README Builder | Python Tests
+name: 95 | README Builder | Python Tests
 
 'on':
   push:
@@ -60,7 +60,7 @@ jobs:
         working-directory: 95_Tooling/ReadmeBuilder
     env:
       PYTHONUNBUFFERED: '1'
-      PROJECT_LABEL: 98 | README Builder | Python Tests
+      PROJECT_LABEL: 95 | README Builder | Python Tests
     steps:
 
       - name: Check out repository
@@ -73,7 +73,7 @@ jobs:
 
       - name: Prepare reports and show Python environment
         run: |
-          REPORT_DIR="$RUNNER_TEMP/98-readme-builder-reports"
+          REPORT_DIR="$RUNNER_TEMP/95-readme-builder-reports"
           printf 'REPORT_DIR=%s\n' "$REPORT_DIR" >> "$GITHUB_ENV"
           mkdir -p "$REPORT_DIR"
           python --version
