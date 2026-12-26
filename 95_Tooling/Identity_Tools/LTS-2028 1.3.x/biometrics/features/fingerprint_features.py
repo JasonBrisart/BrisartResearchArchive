@@ -28,12 +28,7 @@ with the eight surrounding blocks to be robust to local noise. Each of the
 16 x 16 cells then stores two numbers, ``(cos 2t, sin 2t)`` of the dominant
 ridge orientation ``t``, scaled by how coherent the ridges are in that cell.
 A blank, smudged or noisy cell therefore has a short vector and carries little
-weight, while a clear cell carries a unit vector. After the 512 flow values
-come 256 ridge-spacing values, one per cell: the local ridge frequency in
-radians per pixel, measured on a more heavily smoothed copy of the image as
-the square root of mean squared gradient over mean squared intensity (zero
-where a cell has no measurable signal). Two fingers whose ridges run the same
-way but sit closer together or further apart are told apart by this map.
+weight, while a clear cell carries a unit vector.
 
 compare() looks for the rotation and shift that best align the probe's flow
 field with the enrolled one, and scores the aligned overlap as the
@@ -42,11 +37,9 @@ directions. The search runs in two stages: a coarse pass over a full circle in
 15-degree steps and one cell of shift on a 8 x 8 pooled field, then a fine
 pass (3-degree steps within 7.5 degrees, and two cells of shift) on the full
 field around the best few coarse candidates. The raw agreement is mapped
-through a power and multiplied by the agreement of the ridge-spacing maps
-under the same rotation and shift. On the synthetic benchmark of clean
-enrolments against noisy, shifted, re-exposed probes, the package's default
-fingerprint threshold (0.80, see biometrics/engine/modalities.py) then sits
-at about 4% impostor acceptance and 10% false rejection.
+through a power so that the package's default fingerprint threshold (0.80,
+see biometrics/engine/modalities.py) sits at roughly a 1% impostor-acceptance
+operating point on the development impressions the matcher was tuned on.
 
 Communication / relationships
 -----------------------------
@@ -70,15 +63,7 @@ Settings / parameters
 - SMOOTH_SIGMA = 1.0 -- Gaussian smoothing applied before taking gradients.
 - BLOCK_SIZE = 8 -- Block side in pixels; GRID_SIZE = 128 / 8 = 16 cells per
   side.
-- ORIENTATION_LENGTH = GRID_SIZE * GRID_SIZE * 2 = 512 -- Flow-field values.
-- FEATURE_VECTOR_LENGTH = GRID_SIZE * GRID_SIZE * 3 = 768 -- Flow field
-  followed by the 256-value ridge-spacing map.
-- FREQUENCY_SIGMA = 3.0 -- Gaussian smoothing of the copy ridge spacing is
-  measured on.
-- FREQUENCY_TOLERANCE = 0.04 / FREQUENCY_SCALE = 0.10 -- The coherence-weighted
-  mean relative spacing difference is reduced by the tolerance (cell-to-cell
-  estimation noise between impressions of one print is about 4-6%), and the
-  remainder multiplies the score by exp(-remainder / scale).
+- FEATURE_VECTOR_LENGTH = GRID_SIZE * GRID_SIZE * 2 = 512
 - MIN_CONTRAST = 8 -- Minimum gray-level range an image must span.
 - MIN_COHERENCE = 0.25 -- Mean coherence below which a template is treated
   as having no ridge evidence.
@@ -88,8 +73,9 @@ Settings / parameters
   coarse and the fine grid respectively.
 - COARSE_CANDIDATES = 3 -- Coarse alignments carried into the fine pass.
 - MIN_OVERLAP = 0.4 -- Fraction of cells that must overlap after alignment.
-- SCORE_POWER = 6.0 -- Exponent mapping raw flow-field agreement to the
-  reported similarity.
+- SCORE_POWER = 6.0 -- Exponent mapping raw agreement to the reported similarity;
+  chosen so that the default threshold sits at about 1% impostor acceptance on
+  the development impressions.
 
 Edge cases
 ----------
@@ -104,14 +90,12 @@ Edge cases
 - compare() raises FingerprintFeatureError: "feature vectors must be the same
   length." when the lengths differ, which is how a template created by an
   earlier extractor is detected; the owner must re-enrol. Templates of the
-  right length that contain non-finite or negative spacing values, or that
-  have too little ridge evidence or overlap, score 0.0. A 512-value template
-  made before the ridge-spacing map was added is refused with the length
-  error.
+  right length that contain non-finite values, or that have too little ridge
+  evidence or overlap, score 0.0.
 
 Known limitations
 -----------------
-- The template stores the ridge flow field and ridge spacing. It does not detect minutiae
+- The template stores the ridge flow field only. It does not detect minutiae
   (ridge endings and bifurcations), so it separates fingers by the overall
   pattern (loops, whorls, arches and where their cores sit) rather than by
   fine ridge detail. Fingers of the same pattern class that have similar
@@ -123,11 +107,7 @@ Known limitations
 - Resizing to a fixed square resolution assumes the sensor's pixel pitch is the
   same at enrolment and verification.
 - It does not detect a fake finger or a replayed image.
-- Ridge spacing is compared assuming the sensor's pixel pitch is the same at
-  enrolment and verification; a scanner with a different resolution changes
-  every spacing value by the same factor and lowers the score.
-- SCORE_POWER and FREQUENCY_SCALE were calibrated on synthetic development
-  impressions. It must be
+- SCORE_POWER was calibrated on synthetic development impressions. It must be
   re-checked against impressions from the real scanner before the default
   threshold is relied upon.
 
@@ -159,8 +139,7 @@ SMOOTH_SIGMA = 1.0
 BLOCK_SIZE = 8
 GRID_SIZE = TARGET_WIDTH // BLOCK_SIZE
 # (cos 2t, sin 2t) of the ridge orientation, scaled by coherence, per grid cell
-ORIENTATION_LENGTH = GRID_SIZE * GRID_SIZE * 2
-FEATURE_VECTOR_LENGTH = GRID_SIZE * GRID_SIZE * 3
+FEATURE_VECTOR_LENGTH = GRID_SIZE * GRID_SIZE * 2
 MIN_CONTRAST = 8
 MIN_COHERENCE = 0.25
 COARSE_ROTATION_STEP = 15.0
@@ -171,9 +150,6 @@ FINE_SHIFT = 2
 COARSE_CANDIDATES = 3
 MIN_OVERLAP = 0.4
 SCORE_POWER = 6.0
-FREQUENCY_SIGMA = 3.0
-FREQUENCY_SCALE = 0.10
-FREQUENCY_TOLERANCE = 0.04
 
 
 class FingerprintFeatureError(ValueError):
@@ -190,34 +166,17 @@ def _smooth_kernel(sigma: float) -> list:
 
 
 _SMOOTH = _smooth_kernel(SMOOTH_SIGMA)
-_FREQUENCY_SMOOTH = _smooth_kernel(FREQUENCY_SIGMA)
 
 
-def _smooth_line(line: list, kernel: list = _SMOOTH) -> list:
-    radius = len(kernel) // 2
+def _smooth_line(line: list) -> list:
+    radius = len(_SMOOTH) // 2
     size = len(line)
     padded = ([line[min(size - 1, radius - i)] for i in range(radius)] + line +
               [line[max(0, size - 2 - i)] for i in range(radius)])
     out = [0.0] * size
-    for tap, weight in enumerate(kernel):
+    for tap, weight in enumerate(_SMOOTH):
         out = [o + weight * v for o, v in zip(out, padded[tap:tap + size])]
     return out
-
-
-def _smoothed(rows: list, kernel: list) -> list:
-    horizontal = [_smooth_line(row, kernel) for row in rows]
-    columns = [_smooth_line(list(col), kernel) for col in zip(*horizontal)]
-    return [list(row) for row in zip(*columns)]
-
-
-def _gradients(image: list) -> tuple:
-    """Central-difference gradients, replicated at the borders."""
-    height, width = len(image), len(image[0])
-    gx = [[(row[min(c + 1, width - 1)] - row[max(c - 1, 0)]) * 0.5
-           for c in range(width)] for row in image]
-    gy = [[(image[min(r + 1, height - 1)][c] - image[max(r - 1, 0)][c]) * 0.5
-           for c in range(width)] for r in range(height)]
-    return gx, gy
 
 
 def _local_normalise(rows: list) -> list:
@@ -264,56 +223,50 @@ def extract_from_pixels(width: int, height: int, pixels: bytes) -> list:
     rows = [[float(v) for v in resized[r * TARGET_WIDTH:(r + 1) * TARGET_WIDTH]]
             for r in range(TARGET_HEIGHT)]
     rows = _local_normalise(rows)
-    gx, gy = _gradients(_smoothed(rows, _SMOOTH))
-    # Ridge spacing is measured on a more heavily smoothed copy: for a ridge
-    # pattern of one spacing, smoothing scales the gradient and the intensity
-    # by the same factor, so their ratio is kept while pixel noise is removed.
-    wide = _smoothed(rows, _FREQUENCY_SMOOTH)
-    wx, wy = _gradients(wide)
+    horizontal = [_smooth_line(row) for row in rows]
+    columns = [_smooth_line(list(col)) for col in zip(*horizontal)]
+    image = [list(row) for row in zip(*columns)]
+
+    # Central-difference gradients, replicated at the borders.
+    gx = [[(row[min(c + 1, TARGET_WIDTH - 1)] - row[max(c - 1, 0)]) * 0.5
+           for c in range(TARGET_WIDTH)] for row in image]
+    gy = [[(image[min(r + 1, TARGET_HEIGHT - 1)][c] - image[max(r - 1, 0)][c]) * 0.5
+           for c in range(TARGET_WIDTH)] for r in range(TARGET_HEIGHT)]
 
     tensor = []
     for block_row in range(GRID_SIZE):
         line = []
         for block_col in range(GRID_SIZE):
-            sxx = syy = sxy = swg = swi = 0.0
+            sxx = syy = sxy = 0.0
             for r in range(block_row * BLOCK_SIZE, (block_row + 1) * BLOCK_SIZE):
                 row_x, row_y = gx[r], gy[r]
-                wide_x, wide_y, wide_i = wx[r], wy[r], wide[r]
                 for c in range(block_col * BLOCK_SIZE, (block_col + 1) * BLOCK_SIZE):
                     dx, dy = row_x[c], row_y[c]
                     sxx += dx * dx
                     syy += dy * dy
                     sxy += dx * dy
-                    swg += wide_x[c] * wide_x[c] + wide_y[c] * wide_y[c]
-                    swi += wide_i[c] * wide_i[c]
-            line.append((sxx, syy, sxy, swg, swi))
+            line.append((sxx, syy, sxy))
         tensor.append(line)
 
     template = []
-    frequencies = []
     floor = 1e-6 * BLOCK_SIZE * BLOCK_SIZE
     coherence_total = 0.0
     for r in range(GRID_SIZE):
         for c in range(GRID_SIZE):
-            sxx = syy = sxy = swg = swi = 0.0
+            sxx = syy = sxy = 0.0
             for rr in range(max(0, r - 1), min(GRID_SIZE, r + 2)):
                 for cc in range(max(0, c - 1), min(GRID_SIZE, c + 2)):
-                    a, b, d, g, i = tensor[rr][cc]
+                    a, b, d = tensor[rr][cc]
                     sxx += a
                     syy += b
                     sxy += d
-                    swg += g
-                    swi += i
-            # For a sinusoidal ridge pattern the mean squared gradient is the
-            # squared angular frequency times the mean squared intensity.
-            frequencies.append(math.sqrt(swg / swi) if swi > floor else 0.0)
             total = sxx + syy + floor
             cos2, sin2 = (sxx - syy) / total, 2.0 * sxy / total
             template.extend((cos2, sin2))
             coherence_total += math.hypot(cos2, sin2)
     if coherence_total / (GRID_SIZE * GRID_SIZE) < MIN_COHERENCE:
         raise FingerprintFeatureError("fingerprint image contains no usable ridge pattern.")
-    return template + frequencies
+    return template
 
 
 def extract_from_image(path) -> list:
@@ -324,12 +277,13 @@ def extract_from_image(path) -> list:
 
 # ------------------------------------------------------------------ matching
 
-def _rotated_scalar(values: list, size: int, degrees: float) -> list:
-    """Rotate a scalar cell map about its centre by ``degrees``; zero-filled outside."""
+def _rotated(cos2: list, sin2: list, size: int, degrees: float) -> tuple:
+    """Rotate a flow field about its centre by ``degrees``; zero-filled outside."""
     phi = math.radians(degrees)
     co, si = math.cos(phi), math.sin(phi)
+    c2, s2 = math.cos(2 * phi), math.sin(2 * phi)
     centre = (size - 1) / 2.0
-    out = [0.0] * (size * size)
+    out_c, out_s = [0.0] * (size * size), [0.0] * (size * size)
     last = size - 1
     for r in range(size):
         y = r - centre
@@ -341,25 +295,13 @@ def _rotated_scalar(values: list, size: int, degrees: float) -> list:
             x0, y0 = int(sx), int(sy)
             x1, y1 = min(x0 + 1, last), min(y0 + 1, last)
             fx, fy = sx - x0, sy - y0
-            out[r * size + c] = ((1 - fx) * (1 - fy) * values[y0 * size + x0]
-                                 + fx * (1 - fy) * values[y0 * size + x1]
-                                 + (1 - fx) * fy * values[y1 * size + x0]
-                                 + fx * fy * values[y1 * size + x1])
-    return out
-
-
-def _rotated(cos2: list, sin2: list, size: int, degrees: float) -> tuple:
-    """Rotate a flow field about its centre by ``degrees``; zero-filled outside.
-
-    The cells move with the rotation and each doubled-angle vector is turned
-    by twice the angle, because the field stores orientation at angle 2t.
-    """
-    phi = math.radians(degrees)
-    c2, s2 = math.cos(2 * phi), math.sin(2 * phi)
-    moved_c = _rotated_scalar(cos2, size, degrees)
-    moved_s = _rotated_scalar(sin2, size, degrees)
-    return ([c2 * vc - s2 * vs for vc, vs in zip(moved_c, moved_s)],
-            [s2 * vc + c2 * vs for vc, vs in zip(moved_c, moved_s)])
+            w00, w10, w01, w11 = (1 - fx) * (1 - fy), fx * (1 - fy), (1 - fx) * fy, fx * fy
+            i00, i10, i01, i11 = y0 * size + x0, y0 * size + x1, y1 * size + x0, y1 * size + x1
+            vc = w00 * cos2[i00] + w10 * cos2[i10] + w01 * cos2[i01] + w11 * cos2[i11]
+            vs = w00 * sin2[i00] + w10 * sin2[i10] + w01 * sin2[i01] + w11 * sin2[i11]
+            out_c[r * size + c] = c2 * vc - s2 * vs
+            out_s[r * size + c] = s2 * vc + c2 * vs
+    return out_c, out_s
 
 
 def _pooled(cos2: list, sin2: list, size: int) -> tuple:
@@ -425,10 +367,6 @@ def compare(vector_a: list, vector_b: list) -> float:
     if not all(math.isfinite(v) for v in a + b):
         return 0.0
     cells = GRID_SIZE * GRID_SIZE
-    a_f, b_f = a[ORIENTATION_LENGTH:], b[ORIENTATION_LENGTH:]
-    a, b = a[:ORIENTATION_LENGTH], b[:ORIENTATION_LENGTH]
-    if any(v < 0.0 for v in a_f + b_f):
-        return 0.0
     a_c, a_s, b_c, b_s = a[0::2], a[1::2], b[0::2], b[1::2]
     if (sum(math.hypot(x, y) for x, y in zip(a_c, a_s)) / cells < MIN_COHERENCE or
             sum(math.hypot(x, y) for x, y in zip(b_c, b_s)) / cells < MIN_COHERENCE):
@@ -446,44 +384,15 @@ def compare(vector_a: list, vector_b: list) -> float:
         candidates.append((value, degrees, dx, dy))
     candidates.sort(reverse=True)
 
-    best, pose = -1.0, None
+    best = -1.0
     offsets = int(round(FINE_ROTATION_SPAN / FINE_ROTATION_STEP))
     for _, degrees, dx, dy in candidates[:COARSE_CANDIDATES]:
         for k in range(-offsets, offsets + 1):
             fine_degrees = degrees + k * FINE_ROTATION_STEP
             rotated = _rotated(b_c, b_s, GRID_SIZE, fine_degrees)
-            value, shift_x, shift_y = _best_shift((a_c, a_s), rotated, GRID_SIZE, FINE_SHIFT)
+            value, _, _ = _best_shift((a_c, a_s), rotated, GRID_SIZE, FINE_SHIFT)
             if value > best:
-                best, pose = value, (fine_degrees, shift_x, shift_y, rotated)
+                best = value
     if best <= 0.0:
         return 0.0
-    spacing = _spacing_agreement((a_c, a_s), a_f, b_f, pose)
-    return min(1.0, best) ** SCORE_POWER * spacing
-
-
-def _spacing_agreement(field_a: tuple, freq_a: list, freq_b: list, pose: tuple) -> float:
-    """Agreement of ridge spacing under the alignment found for the flow field.
-
-    The probe's spacing map is rotated and shifted exactly as its flow field
-    was, and the coherence-weighted mean relative spacing difference over the
-    cells both templates measured, less FREQUENCY_TOLERANCE, is mapped through
-    exp(-d / FREQUENCY_SCALE).
-    Identical maps give 1.0; no shared evidence gives 0.0.
-    """
-    degrees, dx, dy, (b_c, b_s) = pose
-    size = GRID_SIZE
-    moved = _rotated_scalar(freq_b, size, degrees)
-    a_c, a_s = field_a
-    weighted = total = 0.0
-    for r in range(max(0, dy), min(size, size + dy)):
-        for c in range(max(0, dx), min(size, size + dx)):
-            ia, ib = r * size + c, (r - dy) * size + (c - dx)
-            fa, fb = freq_a[ia], moved[ib]
-            if fa <= 0.0 or fb <= 0.0:
-                continue
-            weight = math.hypot(a_c[ia], a_s[ia]) * math.hypot(b_c[ib], b_s[ib])
-            weighted += weight * abs(fa - fb) / (0.5 * (fa + fb))
-            total += weight
-    if total <= 0.0:
-        return 0.0
-    return math.exp(-max(0.0, weighted / total - FREQUENCY_TOLERANCE) / FREQUENCY_SCALE)
+    return min(1.0, best) ** SCORE_POWER

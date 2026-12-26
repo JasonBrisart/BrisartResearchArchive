@@ -8,12 +8,9 @@ Atomic JSON/text file writes, the single canonical copy.
 Public interface:
 - class AtomicWriteError(Exception) -- Raised when a file could not be written
   atomically.
-- atomic_write_bytes(path, data, *, fsync_dir=True, make_parents=True,
-  file_mode=None) -- Write bytes to path atomically via a temp file and
-  os.replace.
 - atomic_write_text(path, text, *, fsync_dir=True, make_parents=True,
-  file_mode=None) -- Encode text as UTF-8 and write it with
-  atomic_write_bytes().
+  file_mode=None) -- Write text to path atomically via a temp file and
+  os.replace.
 - atomic_write_json(path, data, *, fsync_dir=True, make_parents=True,
   file_mode=None) -- Serialise data (indent=2, sort_keys=True,
   ensure_ascii=False) and write it atomically, matching every existing call
@@ -36,7 +33,6 @@ Communication / relationships
 Standard library: json, os, pathlib, secrets, stat, sys, typing.
 Imported by:
 - biometrics/app.py
-- biometrics/engine/attachments.py
 - biometrics/identity/identity_store.py
 - biometrics/identity/keyring_access.py
 - biometrics/reports/report_writer.py
@@ -46,7 +42,6 @@ Imported by:
 - packages/main.py
 - vault/reports/audit_log.py
 - vault/store/vault_file.py
-- vault/store/vault_service.py
 Covered by tests: common/tests/test_atomic_io_permissions.py,
 common/tests/test_common_utils.py.
 
@@ -56,8 +51,7 @@ Settings / parameters
 
 Edge cases
 ----------
-- atomic_write_bytes() (and so atomic_write_text()) raises AtomicWriteError:
-  "unable to write file: {...}"
+- atomic_write_text() raises AtomicWriteError: "unable to write file: {...}"
 - atomic_write_json() raises AtomicWriteError: "data to write must be a JSON
   object."
 - _create_exclusive(): raises OSError (FileExistsError) when anything is
@@ -67,10 +61,10 @@ Edge cases
   OSError from stat, but failures while printing its warning can propagate.
 - _flush_directory(): ignores OSError from opening or fsyncing the directory;
   an OSError from closing its descriptor can propagate.
-- atomic_write_bytes(): catches and ignores an OSError raised while
+- atomic_write_text(): catches and ignores an OSError raised while
   deleting its temporary file after a failed write, so cleanup never masks the
   original failure.
-- atomic_write_bytes(): translates OSError into AtomicWriteError; other
+- atomic_write_text(): translates OSError into AtomicWriteError; other
   exceptions may still propagate.
 
 Known limitations
@@ -186,15 +180,15 @@ def _create_exclusive(path: Path, file_mode: Optional[int]) -> int:
     return descriptor
 
 
-def atomic_write_bytes(
+def atomic_write_text(
     path: Union[str, Path],
-    data: bytes,
+    text: str,
     *,
     fsync_dir: bool = True,
     make_parents: bool = True,
     file_mode: Optional[int] = None,
 ) -> None:
-    """Write bytes to path atomically via a temp file and os.replace.
+    """Write text to path atomically via a temp file and os.replace.
 
     file_mode: optional. When given (e.g. SENSITIVE_FILE_MODE), the
     temporary file is created with that mode on POSIX, so the data is never
@@ -219,9 +213,10 @@ def atomic_write_bytes(
         # the rename, and an open() of a name another user had planted as a
         # link wrote through it. It is now created exclusively, with the
         # requested mode, before any byte is written.
-        handle = os.fdopen(_create_exclusive(temporary_path, file_mode), "wb")
+        handle = os.fdopen(_create_exclusive(temporary_path, file_mode),
+                           "w", encoding="utf-8", newline="\n")
         with handle:
-            handle.write(bytes(data))
+            handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(temporary_path, target)
@@ -234,24 +229,6 @@ def atomic_write_bytes(
         except OSError:
             pass
         raise AtomicWriteError(f"unable to write file: {target}") from exc
-
-
-def atomic_write_text(
-    path: Union[str, Path],
-    text: str,
-    *,
-    fsync_dir: bool = True,
-    make_parents: bool = True,
-    file_mode: Optional[int] = None,
-) -> None:
-    """Write text to path atomically, encoded as UTF-8 with no newline
-    translation. See atomic_write_bytes() for file_mode and the exclusive
-    temporary file.
-    """
-    atomic_write_bytes(
-        path, text.encode("utf-8"), fsync_dir=fsync_dir,
-        make_parents=make_parents, file_mode=file_mode,
-    )
 
 
 def atomic_write_json(

@@ -74,7 +74,7 @@ The binding/transport skeleton raises NotImplementedError when called.
         def post(self, url, body, headers):
             raise NotImplementedError("Provide a deployment implementation.")
 
-[[REDACTED POSSIBLE SECRET LINE]]
+        def get(self, url, headers, username=None, password=None):
             raise NotImplementedError("Provide a deployment implementation.")
 
     example = ExampleONVIFTransport()
@@ -108,7 +108,7 @@ class ONVIFTransport(ABC):
 
     @abstractmethod
     def get(self, url: str, headers: dict, username: str = None,
-[[REDACTED POSSIBLE SECRET LINE]]
+            password: str = None) -> bytes:
         """Retrieve `url` as an HTTP GET with the given headers and
         return the FULL raw response body as bytes. Raise
         ONVIFTransportError on any failure.

@@ -138,7 +138,7 @@ import secrets
 import sys
 from pathlib import Path
 
-from common.atomic_io import SENSITIVE_FILE_MODE, atomic_write_json
+from common.atomic_io import atomic_write_json
 from packages import package
 from packages.custody import CustodyError
 from packages.identity import RecipientIdentityError
@@ -166,8 +166,7 @@ def _load_state(path: Path) -> dict:
 
 
 def _save_state(path: Path, state: dict) -> None:
-    # Fix (2026-12-25, LTS-2028-1.3-SEC-12): owner-only, like a vault file.
-    atomic_write_json(path, state, file_mode=SENSITIVE_FILE_MODE)
+    atomic_write_json(path, state)
 
 
 def _prompt_master_key(identity_id: str) -> bytes:

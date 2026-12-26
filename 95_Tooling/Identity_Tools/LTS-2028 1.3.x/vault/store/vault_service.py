@@ -122,7 +122,6 @@ from pathlib import Path
 # carries; a JSON payload written over such a record must not keep it.
 _FILE_ONLY_FIELDS = ("original_filename", "file_size_bytes", "file_sha256")
 
-from common.atomic_io import SENSITIVE_FILE_MODE, atomic_write_bytes
 from common.hashing import sha256_bytes
 from crypto import attempt_store
 from crypto.context import record_context
@@ -420,11 +419,8 @@ class VaultService:
         """
         file_bytes = self.get_file_bytes(record_id)
         resolved_output = Path(output_path)
-        # Fix (2026-12-25, LTS-2028-1.3-SEC-9): the decrypted file was written
-        # with write_bytes(), so it got the umask default (0o644 under a
-        # common umask, readable by every local user) and an interruption
-        # left a partial file. It is now written atomically and owner-only.
-        atomic_write_bytes(resolved_output, file_bytes, file_mode=SENSITIVE_FILE_MODE)
+        resolved_output.parent.mkdir(parents=True, exist_ok=True)
+        resolved_output.write_bytes(file_bytes)
         return resolved_output
 
     def delete(self, record_id: str) -> bool:

@@ -196,14 +196,14 @@ _MAC_FIELD_COUNT = 4
 # Low-entropy secrets: expensive derivation
 # --------------------------------------------------------------------------
 
-[[REDACTED POSSIBLE SECRET LINE]]
+def hash_factor(secret: str, iterations: int = ITERATIONS) -> str:
     """Hash a low-entropy secret with a fresh random salt.
 
     Use for human-chosen passphrases and spoken phrases only. Expensive by
     design; see the module docstring for why that cost is the point here and
     wasted elsewhere.
     """
-[[REDACTED POSSIBLE SECRET LINE]]
+    if not isinstance(secret, str) or not secret:
         raise Bsr2IntegrationError("factor secret must be a non-empty string.")
     if type(iterations) is not int:
         raise Bsr2IntegrationError("iterations must be an integer.")
@@ -280,7 +280,7 @@ def verify_factor(secret, encoded: str) -> bool:
     Returns ``False`` for malformed input rather than raising, so a corrupted
     stored hash reads as "does not verify" instead of crashing an auth path.
     """
-[[REDACTED POSSIBLE SECRET LINE]]
+    if not isinstance(secret, str) or not secret:
         return False
     try:
         parsed = _parse_kdf(encoded)

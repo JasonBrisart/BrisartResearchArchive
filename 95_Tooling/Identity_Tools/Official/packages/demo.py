@@ -67,7 +67,7 @@ Examples
 import secrets
 from pathlib import Path
 
-from common.atomic_io import SENSITIVE_FILE_MODE, atomic_write_json, atomic_write_text
+from common.atomic_io import atomic_write_json, atomic_write_text
 from common.timestamps import filename_timestamp
 from crypto import encryption
 from packages import ciphers
@@ -183,12 +183,10 @@ def run_demo(save_to_disk: bool = False, output_root=None) -> dict:
         folder.mkdir(parents=True, exist_ok=True)
 
         package_path = folder / "package.json"
-        # Fix (2026-12-25, LTS-2028-1.3-SEC-12): the package and both
-        # passphrases are owner-only.
-        atomic_write_json(package_path, state, file_mode=SENSITIVE_FILE_MODE)
+        atomic_write_json(package_path, state)
 
-        atomic_write_text(folder / "alice_passphrase.txt", alice_passphrase, file_mode=SENSITIVE_FILE_MODE)
-        atomic_write_text(folder / "bob_passphrase.txt", bob_passphrase, file_mode=SENSITIVE_FILE_MODE)
+        atomic_write_text(folder / "alice_passphrase.txt", alice_passphrase)
+        atomic_write_text(folder / "bob_passphrase.txt", bob_passphrase)
 
         custody_lines = [
             f"{entry['recorded_at']}  {entry['action']:<20} {entry['actor_label']}"

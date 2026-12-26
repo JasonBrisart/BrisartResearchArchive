@@ -149,7 +149,7 @@ values the caller supplies.
 import json
 from pathlib import Path
 
-from common.atomic_io import SENSITIVE_FILE_MODE, atomic_write_json
+from common.atomic_io import atomic_write_json
 from common.hashing import sha256_bytes, sha256_file
 from common.timestamps import utc_now_iso
 
@@ -205,8 +205,7 @@ def _load_state(ledger_path):
 
 
 def _save_state(ledger_path, state):
-    # Fix (2026-12-25, LTS-2028-1.3-SEC-13): owner-only; it lists every protected file.
-    atomic_write_json(Path(ledger_path), state, file_mode=SENSITIVE_FILE_MODE)
+    atomic_write_json(Path(ledger_path), state)
 
 
 def append_checkpoint(ledger_path, target_path, actor_label=""):

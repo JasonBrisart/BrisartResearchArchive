@@ -36,9 +36,10 @@ Edge cases
 
 Known limitations
 -----------------
-- An earlier extractor's template is recognised by its length or by its
-  stored template version (1 when none is stored). Both are covered; video
-  is still at version 1, so its version check is not exercised.
+- The tests cover a length mismatch, which is how an earlier extractor's
+  template is recognised. A template of the right length whose values mean
+  something different would not be detected; the extractors' lengths changed
+  so that this cannot happen for fingerprint, voice or video.
 
 Examples
 --------
@@ -68,12 +69,8 @@ def _record():
     return identity_record.new_record(IDENTITY, "Compatibility", "test-device")
 
 
-def _with_vector(record, master_key, modality, vector, version="current"):
+def _with_vector(record, master_key, modality, vector):
     payload = {"modality": modality, "vector": vector}
-    if version == "current":
-        payload["template_version"] = modalities.template_version(modality)
-    elif version is not None:
-        payload["template_version"] = version
     envelope = seal_json(master_key, payload, template_context(IDENTITY, modality),
                          new_generator("compat-test"))
     return identity_record.set_template(record, modality, envelope)
@@ -104,19 +101,6 @@ class StaleTemplateTests(unittest.TestCase):
                     verification.verify_modality(record, modality, self.probes[modality],
                                                  self.master_key, allow_static=True)
                 self.assertIn("enrol", str(caught.exception))
-
-    def test_a_right_length_template_of_an_earlier_version_asks_for_re_enrolment(self):
-        # Voice kept its 13-value length when its extractor changed, so only
-        # the stored template version can show that the values mean
-        # something else. A template sealed with no version counts as 1.
-        vector = modalities.extract_from_path("voice", self.probes["voice"])
-        for version in (None, 1):
-            with self.subTest(version=version):
-                record = _with_vector(_record(), self.master_key, "voice", vector, version)
-                with self.assertRaises(verification.VerificationError) as caught:
-                    verification.verify_modality(record, "voice", self.probes["voice"],
-                                                 self.master_key)
-                self.assertIn("enrol voice again", str(caught.exception))
 
     def test_a_current_template_for_the_same_probe_verifies(self):
         for modality in STALE_LENGTHS:

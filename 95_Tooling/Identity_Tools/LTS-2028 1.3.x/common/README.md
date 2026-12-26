@@ -10,7 +10,6 @@ confidentiality.
 
 `atomic_io.py` provides:
 
-- `atomic_write_bytes()`
 - `atomic_write_text()`
 - `atomic_write_json()`
 - `warn_if_permissive()`
@@ -46,23 +45,13 @@ The temporary file is created exclusively: an existing file, or a symbolic
 link, at its name makes the write fail instead of being written through. Before
 1.3.15 and 1.4.6 the temporary file used the process's normal creation
 permissions and was tightened only after replacement (`LTS-2028-1.3-SEC-7`).
-Vault files, keyrings, identity records, decrypted files, package files,
-audit entries, and biometric reports are written with `SENSITIVE_FILE_MODE`.
+Vault files, keyrings, and identity records are written with
+`SENSITIVE_FILE_MODE`.
 
 Windows POSIX-mode checks do not enforce Windows ACLs.
 
 `warn_if_permissive()` prints an advisory for permissive POSIX modes. It is not
 an access-control enforcement mechanism.
-
-## Bundle restore
-
-`bundle_extract.py` provides `extract_archive()` and `write_single_file()`,
-which the Vault and Biometrics restores use to write a decrypted bundle back
-to disk. Before anything is written, every entry is checked: an unsafe name,
-a target that already exists, or a path through a symbolic link or junction
-inside the output folder refuses the whole restore. Each file is then created
-exclusively and owner-only (`0o600`; folders `0o700`), and a failure partway
-removes everything the restore wrote.
 
 ## SHA-256 fingerprints
 

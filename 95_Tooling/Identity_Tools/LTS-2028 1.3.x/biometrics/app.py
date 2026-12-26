@@ -245,12 +245,7 @@ from biometrics.identity.identity_record import public_summary
 from biometrics.identity.identity_store import IdentityStore, IdentityStoreError
 from biometrics.reports import report_writer
 from biometrics.samples import sample_generator
-from common.atomic_io import (
-    SENSITIVE_FILE_MODE,
-    atomic_write_bytes,
-    atomic_write_json,
-    warn_if_permissive,
-)
+from common.atomic_io import SENSITIVE_FILE_MODE, atomic_write_json, warn_if_permissive
 from crypto.keyring import Keyring
 
 KEYRING_FILE_NAME = "keyring.json"
@@ -575,9 +570,8 @@ def command_extract_attachment(args) -> int:
     try:
         if has_bundle_manifest:
             data = bulk_attachments.restore_large_bytes(record, args.name, master_key)
-            # Fix (2026-12-25, LTS-2028-1.3-SEC-9): written atomically and
-            # owner-only instead of with write_bytes() and the umask default.
-            atomic_write_bytes(args.output_path, data, file_mode=SENSITIVE_FILE_MODE)
+            Path(args.output_path).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.output_path).write_bytes(data)
         else:
             attachment_engine.extract_attachment_to_file(
                 record, args.name, master_key, args.output_path

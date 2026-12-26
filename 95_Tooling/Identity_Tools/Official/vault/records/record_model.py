@@ -91,7 +91,7 @@ Run from the repository root.
     master_key = encryption.require().entropy.system_entropy(32)
     envelope = seal_json(
         master_key,
-[[REDACTED POSSIBLE SECRET LINE]]
+        {"secret": "hunter2"},
         record_context("rec-1", "credential", "Email password"),
         new_generator("example"),
     )

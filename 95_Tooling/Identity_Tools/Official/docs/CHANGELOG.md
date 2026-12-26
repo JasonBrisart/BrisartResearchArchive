@@ -4,45 +4,6 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
-## [1.10.8] - 2026-12-25 - Official Correctness, Security, and Biometric Recognition Update
-
-Five correctness fixes, five security fixes, and a voice and fingerprint recognition update, forward-ported from LTS-2028 1.3.17 and 1.4.8 with the same code and tests. Official keeps backward compatibility with both LTS lines and adds nothing of its own beyond applying the owner-only mode to the two Official-only writers, `packages/demo.py` and the integrity ledger.
-
-Nothing touches encryption or the vault, keyring, identity, bundle, or package formats. Every voice and fingerprint template must be enrolled again; verification says so. A restore now refuses to replace existing files.
-
-On a synthetic benchmark of 10 subjects per modality with degraded probes, the mean equal-error rate across voice, fingerprint, and video falls from 21.7% to 6.1% (voice 40.0% → 7.8%, fingerprint 20.0% → 5.6%, video unchanged at 5.0%), and the mean half-total error rate at the default thresholds from 39.4% to 12.4%. Full numbers and method are in the LTS-2028 1.3.17 entry.
-
-### Added
-
-- **`common/bundle_extract.py`** — `extract_archive()` and `write_single_file()`. Every bundle restore now checks all targets first and refuses unsafe names, existing files, and paths through a symbolic link or junction, with nothing written; it creates files exclusively at `0o600` and folders at `0o700`, and removes what it wrote if it fails partway.
-- **`atomic_write_bytes()`** in `common/atomic_io.py`. `atomic_write_text()` now calls it; behaviour unchanged.
-- **`modalities.template_version()`** and `TEMPLATE_VERSIONS` (voice 2, fingerprint 2, video 1). Enrolment stores `template_version` with each template.
-- Tests: `common/tests/test_bundle_extract.py` (11), `vault/tests/test_restore_safety.py` (4), `biometrics/tests/test_bundle_restore.py` (4), `tests/test_owner_only_outputs.py` (4), `biometrics/tests/test_recognition_accuracy.py` (9), and 1 in `biometrics/tests/test_template_compatibility.py`.
-
-### Changed
-
-- **Voice** (`biometrics/features/voice_features.py`): broadband noise is measured between harmonics and removed from every frame (`_remove_harmonic_floor()`), each frame's bands are floored 15 dB below its loudest band, and `DISTANCE_SCALE` is 7.0 (was 25.0). Template length stays 13; template version 2.
-- **Fingerprint** (`biometrics/features/fingerprint_features.py`): the template adds a 256-value ridge-spacing map (768 values), and `compare()` multiplies the flow score by the spacing agreement under the same alignment. Template version 2.
-- **Verification** (`biometrics/engine/verification.py`) refuses a template whose version is not the current extractor's, with the existing "enrol again" message (`LTS-2028-1.3-COR-27`).
-- **Owner-only writes** (`SENSITIVE_FILE_MODE`): decrypted files from `VaultService.get_file()`, `extract_attachment_to_file()`, and `extract-attachment` (`LTS-2028-1.3-SEC-9`); package files from `packages/main.py`, `gui/tabs/tab_packages.py`, and `packages/demo.py` with both demo passphrases (`LTS-2028-1.3-SEC-12`); Vault and package audit entries, biometric reports, and the integrity ledger (`LTS-2028-1.3-SEC-13`).
-
-### Fixed
-
-- Restoring a bundle replaced existing files (KI-017, `LTS-2028-1.3-COR-22`).
-- A restore that failed partway left a partial tree (`LTS-2028-1.3-COR-23`).
-- Names differing only in case lost a file when restored on Windows or macOS; `_unique_arcname()` compares casefolded (`LTS-2028-1.3-COR-24`).
-- A single file larger than one chunk attached with `attach` could not be extracted from the desktop or with `restore-paths` (uncaught `BadZipFile`); it is now restored as one file (`LTS-2028-1.3-COR-25`).
-- A sample rate below 4000 Hz was reported as "must be a positive integer" (`LTS-2028-1.3-COR-26`).
-- Decrypted and restored files were readable by every local user (KI-016, `LTS-2028-1.3-SEC-9`, `LTS-2028-1.3-SEC-10`), and a restore wrote through a link inside the output folder (`LTS-2028-1.3-SEC-11`).
-
-### Removed
-
-- `biometrics/features/similarity.py`: nothing has imported it since 1.10.5.
-
-Full 1.3.x suite: second run did not complete in the session. Targeted: 62 biometric, restore and atomic-write tests passed on each of 1.3.x, 1.4.x and Official. KI-016 and KI-017 are resolved; KI-018 (single-file decrypt replaces an existing output), KI-019 (voice leans on pitch), and KI-020 (owner-only modes on Windows and on older files) are recorded. Templates enrolled by this release carry `template_version`, which 1.10.7 ignores; do not verify with 1.10.7 after re-enrolling.
-
----
-
 ## [1.10.7] - 2026-12-19 - Official Desktop Launcher Fix
 
 A one-file correction to 1.10.6. In 1.10.6 the root `app.py`, the desktop shell,

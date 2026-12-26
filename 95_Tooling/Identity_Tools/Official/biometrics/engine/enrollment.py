@@ -175,11 +175,7 @@ def enroll_modality(
         raise EnrollmentError(
             f"failed to extract {modality} features from {source_path!r}: {exc}"
         ) from exc
-    payload = {
-        "modality": modality,
-        "vector": vector,
-        "template_version": modalities.template_version(modality),
-    }
+    payload = {"modality": modality, "vector": vector}
     context = template_context(record["identity_id"], modality)
     rng = new_generator(f"enrollment-{modality}")
     envelope = seal_json(master_key, payload, context, rng)
