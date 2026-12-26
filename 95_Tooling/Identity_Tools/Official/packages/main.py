@@ -157,7 +157,7 @@ import json
 import sys
 from pathlib import Path
 
-from common.atomic_io import atomic_write_json
+from common.atomic_io import SENSITIVE_FILE_MODE, atomic_write_json
 from crypto import encryption
 from crypto.errors import EncryptionNotFoundError
 from packages import ciphers, demo, package
@@ -187,7 +187,8 @@ def _load_state(path: Path) -> dict:
 
 
 def _save_state(path: Path, state: dict) -> None:
-    atomic_write_json(path, state)
+    # Fix (2026-12-25, LTS-2028-1.3-SEC-12): owner-only, like a vault file.
+    atomic_write_json(path, state, file_mode=SENSITIVE_FILE_MODE)
 
 
 def _prompt_text(identity_id: str) -> str:

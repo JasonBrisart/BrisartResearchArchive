@@ -92,7 +92,7 @@ Run from the repository root.
     master_key = secrets.token_bytes(32)
     envelope = seal_json(
         master_key,
-        {"secret": "hunter2"},
+[[REDACTED POSSIBLE SECRET LINE]]
         record_context("rec-1", "credential", "Email password"),
         new_generator("example"),
     )

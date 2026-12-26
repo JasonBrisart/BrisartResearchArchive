@@ -126,6 +126,7 @@ import io
 import zipfile
 from pathlib import Path
 
+from common.bundle_extract import BundleExtractError, extract_archive
 from common.hashing import sha256_bytes
 
 BUNDLE_MANIFEST_KIND = "bundle-manifest"
@@ -176,16 +177,20 @@ def _unique_arcname(candidate: str, used_names: set) -> str:
     (Deliberately duplicated in biometrics.engine.bulk_attachments rather than
     shared, so the two tools keep no import dependency on each other.)
     """
-    if candidate not in used_names:
-        used_names.add(candidate)
+    # Fix (2026-12-25, LTS-2028-1.3-COR-24): names were compared exactly, so
+    # "Report.txt" and "report.txt" from two selected folders were both
+    # kept, and restoring on Windows or macOS (case-insensitive file
+    # systems) put both in one file. Names are now compared casefolded.
+    if candidate.casefold() not in used_names:
+        used_names.add(candidate.casefold())
         return candidate
     candidate_path = Path(candidate)
     stem, suffix, parent = candidate_path.stem, candidate_path.suffix, candidate_path.parent
     counter = 2
     while True:
         disambiguated = str(parent / f"{stem} ({counter}){suffix}")
-        if disambiguated not in used_names:
-            used_names.add(disambiguated)
+        if disambiguated.casefold() not in used_names:
+            used_names.add(disambiguated.casefold())
             return disambiguated
         counter += 1
 
@@ -455,16 +460,21 @@ class BulkFileService:
         originally selected, with their relative structure intact.
         """
         zip_bytes = self.restore_bytes(manifest_record_id)
-        output_dir = Path(output_dir)
-        output_dir.mkdir(parents=True, exist_ok=True)
         # Fix (2026-12-19, LTS-2028-1.3-SEC-8): the decrypted archive was
         # written to the system temporary folder as restore.zip before it was
         # extracted. It is now read from memory, so the only plaintext written
         # is the files the user asked for, in the folder they chose.
-        with zipfile.ZipFile(io.BytesIO(zip_bytes), "r") as archive:
-            archive.extractall(output_dir)
-            extracted_names = archive.namelist()
-        return {"output_dir": str(output_dir), "files_restored": len(extracted_names)}
+        # Fix (2026-12-25, LTS-2028-1.3-COR-22, LTS-2028-1.3-COR-23,
+        # LTS-2028-1.3-SEC-10, LTS-2028-1.3-SEC-11): extractall() replaced files
+        # that already existed (KI-017), left a partial tree when it failed
+        # partway, wrote files with the umask default (KI-016), and followed a
+        # link already inside the output folder. common.bundle_extract refuses
+        # existing files and links before writing, creates each file
+        # exclusively and owner-only, and removes what it wrote on failure.
+        try:
+            return extract_archive(zip_bytes, output_dir)
+        except BundleExtractError as exc:
+            raise BulkFileServiceError(str(exc)) from exc
 
 
 

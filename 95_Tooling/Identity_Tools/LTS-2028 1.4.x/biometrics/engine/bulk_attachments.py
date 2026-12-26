@@ -161,6 +161,7 @@ import re
 import zipfile
 from pathlib import Path
 
+from common.bundle_extract import BundleExtractError, extract_archive, write_single_file
 from common.hashing import sha256_bytes
 from biometrics.engine.attachments import (
     AttachmentError, attach_bytes, extract_attachment_bytes, remove_identity_attachment,
@@ -246,16 +247,20 @@ def _unique_arcname(candidate: str, used_names: set) -> str:
     vault.store.bulk_file_service rather than shared, so biometrics/ keeps no
     import dependency on vault/.)
     """
-    if candidate not in used_names:
-        used_names.add(candidate)
+    # Fix (2026-12-25, LTS-2028-1.3-COR-24): names were compared exactly, so
+    # "Report.txt" and "report.txt" from two selected folders were both
+    # kept, and restoring on Windows or macOS (case-insensitive file
+    # systems) put both in one file. Names are now compared casefolded.
+    if candidate.casefold() not in used_names:
+        used_names.add(candidate.casefold())
         return candidate
     candidate_path = Path(candidate)
     stem, suffix, parent = candidate_path.stem, candidate_path.suffix, candidate_path.parent
     counter = 2
     while True:
         disambiguated = str(parent / f"{stem} ({counter}){suffix}")
-        if disambiguated not in used_names:
-            used_names.add(disambiguated)
+        if disambiguated.casefold() not in used_names:
+            used_names.add(disambiguated.casefold())
             return disambiguated
         counter += 1
 
@@ -404,17 +409,30 @@ def attach_paths(record: dict, name: str, paths, master_key: bytes,
 
 
 def restore_paths(record: dict, name: str, master_key: bytes, output_dir) -> dict:
-    """Reassemble an attach_paths() bundle and unzip it back into a real
-    directory tree at `output_dir`."""
-    zip_bytes = restore_large_bytes(record, name, master_key)
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
+    """Reassemble a bundle into `output_dir`: an attach_paths() bundle is
+    unzipped back into its directory tree, and a single large file stored by
+    attach_large_bytes() is written as `output_dir/<name>`."""
+    data = restore_large_bytes(record, name, master_key)
     # Fix (2026-12-19, LTS-2028-1.3-SEC-8): read from memory, not from a
     # decrypted restore.zip in the system temporary folder.
-    with zipfile.ZipFile(io.BytesIO(zip_bytes), "r") as archive:
-        archive.extractall(output_dir)
-        extracted_names = archive.namelist()
-    return {"output_dir": str(output_dir), "files_restored": len(extracted_names)}
+    # Fix (2026-12-25, LTS-2028-1.3-COR-22, LTS-2028-1.3-COR-23,
+    # LTS-2028-1.3-SEC-10, LTS-2028-1.3-SEC-11): extractall() replaced files
+    # that already existed (KI-017), left a partial tree when it failed
+    # partway, wrote files with the umask default (KI-016), and followed a
+    # link already inside the output folder. common.bundle_extract refuses
+    # existing files and links before writing, creates each file
+    # exclusively and owner-only, and removes what it wrote on failure.
+    # Fix (2026-12-25, LTS-2028-1.3-COR-25): a single file larger than one
+    # chunk, attached with `attach`, is also stored as a bundle, but it is not
+    # a ZIP archive, so restoring it here (the desktop Extract action and
+    # `restore-paths`) failed with an uncaught BadZipFile. It is now written
+    # as one file named after the bundle.
+    try:
+        if zipfile.is_zipfile(io.BytesIO(data)):
+            return extract_archive(data, output_dir)
+        return write_single_file(data, output_dir, name)
+    except BundleExtractError as exc:
+        raise BulkAttachmentError(str(exc)) from exc
 
 
 def remove_bulk_attachment(record: dict, name: str, master_key: bytes) -> dict:

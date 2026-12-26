@@ -115,6 +115,7 @@ master_key, source_path stand for values the caller supplies.
 
 from pathlib import Path
 
+from common.atomic_io import SENSITIVE_FILE_MODE, atomic_write_bytes
 from common.hashing import sha256_bytes
 from crypto.context import attachment_context
 from crypto.envelope import open_bytes, seal_bytes
@@ -195,8 +196,11 @@ def extract_attachment_to_file(record: dict, filename: str, master_key: bytes, o
     """
     file_bytes = extract_attachment_bytes(record, filename, master_key)
     resolved_output = Path(output_path)
-    resolved_output.parent.mkdir(parents=True, exist_ok=True)
-    resolved_output.write_bytes(file_bytes)
+    # Fix (2026-12-25, LTS-2028-1.3-SEC-9): the decrypted file was written
+    # with write_bytes(), so it got the umask default (0o644 under a
+    # common umask, readable by every local user) and an interruption
+    # left a partial file. It is now written atomically and owner-only.
+    atomic_write_bytes(resolved_output, file_bytes, file_mode=SENSITIVE_FILE_MODE)
     return resolved_output
 
 

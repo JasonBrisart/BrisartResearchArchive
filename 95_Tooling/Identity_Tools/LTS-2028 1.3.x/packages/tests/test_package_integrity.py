@@ -92,7 +92,7 @@ class PackageCreationTests(unittest.TestCase):
         import json
 
         state = package.create_package(
-            "pkg-1", "Alice", {"secret": "do-not-leak-me"}, {"alice": ("Alice", self.alice_key)}
+[[REDACTED POSSIBLE SECRET LINE]]
         )
         raw_text = json.dumps(state)
         self.assertNotIn("do-not-leak-me", raw_text)

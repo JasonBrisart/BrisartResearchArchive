@@ -103,7 +103,7 @@ _PASSPHRASE = "correct horse battery staple"
 def _write_legacy_vault(path, keyring_state, master_key):
     records = {}
     for record_id, label, kind, payload in (
-        ("rec-json-1", "email password", "credential", {"secret": "hunter2"}),
+[[REDACTED POSSIBLE SECRET LINE]]
         ("rec-json-2", "note", "note", {"text": "line one\nline two"}),
     ):
         envelope = seal_legacy_json(master_key, payload, record_context(record_id, kind, label))
@@ -137,7 +137,7 @@ class VaultMigrationTests(unittest.TestCase):
         self.assertTrue(needs_encryption_migration(self.path))
         service = VaultService(self.path)
         service.unlock(_PASSPHRASE)
-        self.assertEqual(service.get("rec-json-1"), {"secret": "hunter2"})
+[[REDACTED POSSIBLE SECRET LINE]]
         self.assertEqual(service.get_file_bytes("rec-file"), b"\x00binary\xffcontent")
 
     def test_migration_reencrypts_everything_and_keeps_content(self):
@@ -150,7 +150,7 @@ class VaultMigrationTests(unittest.TestCase):
         self.assertFalse(any(is_legacy(record["payload"]) for record in state["records"].values()))
         service = VaultService(self.path)
         self.assertEqual(service.unlock(_PASSPHRASE), self.master_key)
-        self.assertEqual(service.get("rec-json-1"), {"secret": "hunter2"})
+[[REDACTED POSSIBLE SECRET LINE]]
         self.assertEqual(service.get("rec-json-2"), {"text": "line one\nline two"})
         self.assertEqual(service.get_file_bytes("rec-file"), b"\x00binary\xffcontent")
 
@@ -187,7 +187,7 @@ class LegacyKeyringVaultMigrationTests(unittest.TestCase):
             before = json.loads(path.read_text())
             service = VaultService(path)
             service.unlock(LEGACY_PASSPHRASE)
-            self.assertEqual(service.get("rec-json-1"), {"secret": "hunter2"})
+[[REDACTED POSSIBLE SECRET LINE]]
             after = json.loads(path.read_text())
             after.pop("unlock_attempts", None)
             before.pop("unlock_attempts", None)
@@ -204,7 +204,7 @@ class LegacyKeyringVaultMigrationTests(unittest.TestCase):
             self.assertFalse(needs_encryption_migration(path))
             service = VaultService(path)
             self.assertEqual(service.unlock_with_recovery_code(result["recovery_code"]), LEGACY_MASTER_KEY)
-            self.assertEqual(service.get("rec-json-1"), {"secret": "hunter2"})
+[[REDACTED POSSIBLE SECRET LINE]]
             with self.assertRaises(VaultServiceError):
                 VaultService(path).unlock_with_recovery_code(LEGACY_RECOVERY_CODE)
 

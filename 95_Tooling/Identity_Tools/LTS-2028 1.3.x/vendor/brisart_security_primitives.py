@@ -155,8 +155,8 @@ def keyed_mac(key: bytes, message: bytes, output_bytes: int = 32) -> bytes:
     return sponge_hash(frame(key) + frame(inner) + frame(message), output_bytes, b"BSR2/mac/outer")
 
 
-def derive_password_key(password: str, salt: bytes, iterations: int = 120_000, output_bytes: int = 32) -> bytes:
-    if not isinstance(password, str) or not password:
+[[REDACTED POSSIBLE SECRET LINE]]
+[[REDACTED POSSIBLE SECRET LINE]]
         raise BrisartPrimitiveError("password must be a non-empty string")
     if not isinstance(salt, bytes) or len(salt) < 16:
         raise BrisartPrimitiveError("salt must contain at least sixteen bytes")

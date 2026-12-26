@@ -120,7 +120,7 @@ for _prefix, _uri in _SOAP_NAMESPACES.items():
     ElementTree.register_namespace(_prefix, _uri)
 
 
-def _ws_security_header(username: str, password: str) -> str:
+[[REDACTED POSSIBLE SECRET LINE]]
     """Build a WS-Security UsernameToken header using PasswordDigest,
     per the ONVIF/WS-Security spec: digest = Base64(SHA1(nonce +
     created + password)). A fresh nonce and timestamp are generated on
@@ -149,7 +149,7 @@ oasis-200401-wss-soap-message-security-1.0#Base64Binary">
     """
 
 
-def _soap_envelope(body_xml: str, username=None, password=None) -> bytes:
+[[REDACTED POSSIBLE SECRET LINE]]
     header = (
         _ws_security_header(username, password)
         if username is not None else ""
@@ -187,7 +187,7 @@ class ONVIFCamera(CameraBase):
         self._transport = transport
         self._host = host
         self._username = username
-        self._password = password
+[[REDACTED POSSIBLE SECRET LINE]]
         self._port = port
         self._device_service_url = f"http://{host}:{port}/onvif/device_service"
         self._media_service_url = None
@@ -199,7 +199,7 @@ class ONVIFCamera(CameraBase):
         return f"ONVIF Camera ({self._host}:{self._port})"
 
     def _post_soap(self, url: str, body_xml: str,
-                    username=None, password=None) -> ElementTree.Element:
+[[REDACTED POSSIBLE SECRET LINE]]
         payload = _soap_envelope(body_xml, username, password)
         headers = {"Content-Type": "application/soap+xml; charset=utf-8"}
         try:
@@ -218,7 +218,7 @@ class ONVIFCamera(CameraBase):
     def connect(self) -> bool:
         try:
             self._media_service_url = self._discover_media_service_url()
-            token = self._get_first_profile_token()
+[[REDACTED POSSIBLE SECRET LINE]]
             self._snapshot_uri = self._get_snapshot_uri(token)
             self.last_error = None
             return True
@@ -253,7 +253,7 @@ class ONVIFCamera(CameraBase):
             )
         return profile.attrib["token"]
 
-    def _get_snapshot_uri(self, token: str) -> str:
+[[REDACTED POSSIBLE SECRET LINE]]
         body = (
             f'<trt:GetSnapshotUri><trt:ProfileToken>{token}'
             f'</trt:ProfileToken></trt:GetSnapshotUri>'
@@ -293,7 +293,7 @@ class ONVIFCamera(CameraBase):
         try:
             return self._transport.get(
                 self._snapshot_uri, headers,
-                username=self._username, password=self._password,
+[[REDACTED POSSIBLE SECRET LINE]]
             )
         except ONVIFTransportError as exc:
             raise DeviceConnectionError(

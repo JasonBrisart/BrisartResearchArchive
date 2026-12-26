@@ -81,7 +81,7 @@ class SealedVaultTests(unittest.TestCase):
         self._tmp_dir.cleanup()
 
     def test_stored_record_is_not_plaintext(self):
-        self.service.upsert("Email password", "credential", {"secret": "hunter2"})
+[[REDACTED POSSIBLE SECRET LINE]]
         raw_text = self.vault_path.read_text()
         self.assertNotIn("hunter2", raw_text)
         parsed = json.loads(raw_text)
@@ -92,9 +92,9 @@ class SealedVaultTests(unittest.TestCase):
         self.assertIn("data", envelope)
 
     def test_get_returns_the_original_payload(self):
-        summary = self.service.upsert("Email password", "credential", {"secret": "hunter2"})
+[[REDACTED POSSIBLE SECRET LINE]]
         payload = self.service.get(summary["record_id"])
-        self.assertEqual(payload, {"secret": "hunter2"})
+[[REDACTED POSSIBLE SECRET LINE]]
 
     def test_unlock_with_wrong_passphrase_fails(self):
         service = VaultService(self.vault_path)

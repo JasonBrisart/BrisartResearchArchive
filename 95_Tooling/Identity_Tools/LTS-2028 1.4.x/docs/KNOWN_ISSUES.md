@@ -25,8 +25,9 @@ shows only what is still outstanding.
 | [KI-013](#ki-013-biometric-match-thresholds-are-calibrated-on-synthetic-data-only) | Biometric match thresholds are calibrated on synthetic data only | Medium | Open: needs real-device captures |
 | [KI-014](#ki-014-desktop-interface-cannot-delete-a-vault-bundle) | Desktop interface cannot delete a Vault bundle | Low | Open: Official-only feature |
 | [KI-015](#ki-015-vault-chunk-records-left-by-earlier-releases-are-not-found-automatically) | Vault chunk records left by earlier releases are not found automatically | Medium | Open |
-| [KI-016](#ki-016-decrypted-output-files-are-written-with-default-permissions) | Decrypted output files are written with default permissions | Medium | Open |
-| [KI-017](#ki-017-restoring-a-bundle-replaces-existing-files-without-asking) | Restoring a bundle replaces existing files without asking | Medium | Open |
+| [KI-018](#ki-018-decrypting-a-single-file-replaces-an-existing-output-file) | Decrypting a single file replaces an existing output file | Low | Open |
+| [KI-019](#ki-019-voice-matching-leans-on-pitch-after-the-noise-hardening) | Voice matching leans on pitch after the noise hardening | Medium | Open: needs real-device captures |
+| [KI-020](#ki-020-owner-only-file-modes-do-not-apply-on-windows-or-to-files-written-earlier) | Owner-only file modes do not apply on Windows or to files written earlier | Medium | Open |
 
 Resolved issues are listed at the end of this file.
 
@@ -206,58 +207,85 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 
 ---
 
-## KI-016: Decrypted output files are written with default permissions
+## KI-018: Decrypting a single file replaces an existing output file
 
-- **Reported date:** 2026-12-19
-- **Severity:** Medium (confidentiality on a shared machine)
-- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all
-  platforms. Permissions matter on POSIX; on Windows the
-  folder's ACLs apply.
+- **Reported date:** 2026-12-25
+- **Severity:** Low (data loss when the wrong output name is chosen)
+- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all platforms. `vault decrypt-file`, the
+  Biometrics `extract-attachment` command, and the desktop decrypt and
+  extract actions for single files.
 - **Component:** `vault/store/vault_service.py` (`get_file`),
   `biometrics/engine/attachments.py` (`extract_attachment_to_file`),
-  `biometrics/app.py` (`command_extract_attachment`),
-  `vault/store/bulk_file_service.py` and `biometrics/engine/bulk_attachments.py`
-  (`restore_paths`)
+  `biometrics/app.py` (`command_extract_attachment`)
 - **Steps to Reproduce:**
-  1. With a umask of 022, store a file in the vault and run
-     `python cli.py vault decrypt-file <id> out.txt`.
-  2. Check the mode of `out.txt`.
-- **Expected behavior:** A decrypted file is no more readable than the vault
-  it came from (owner-only), or the documentation says it is not.
-- **Actual behavior:** `out.txt` is `0o644`: readable by every local user.
-  Restored bundle files are the same. The write is also not atomic, so an
-  interruption can leave a partial file. Reproduced through
-  `VaultService.get_file()` and `restore_paths()` on Official.
-- **Tried / Ruled out:** Not a regression: decrypted output has always been
-  written this way. The vault file, the keyrings, and (from this release) the
-  identity records are owner-only.
-- **Next step:** Decide whether decrypted output should be owner-only by
-  default. Until then restore into a folder only you can read.
+  1. Store a file in the vault.
+  2. Create `out.txt` with other content.
+  3. Run `python cli.py vault decrypt-file <id> out.txt`.
+- **Expected behavior:** An existing file is not replaced without the user
+  agreeing, as a bundle restore now refuses (`LTS-2028-1.4-COR-22`).
+- **Actual behavior:** `out.txt` is replaced atomically by the decrypted file.
+  The desktop save dialog asks the operating system's own overwrite question;
+  the two command lines do not ask.
+- **Tried / Ruled out:** Found while moving these writes to
+  `atomic_write_bytes()` for `LTS-2028-1.4-SEC-9`. Replacing a named output is how
+  copy commands behave, so it was left as it was rather than changed without
+  a decision.
+- **Next step:** Decide between refusing an existing output and adding an
+  explicit overwrite option; the option would be a new feature and belongs in
+  Official. Until then check the output name before decrypting.
 
 ---
 
-## KI-017: Restoring a bundle replaces existing files without asking
+## KI-019: Voice matching leans on pitch after the noise hardening
 
-- **Reported date:** 2026-12-19
-- **Severity:** Medium (data loss)
-- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all
-  platforms. `vault restore-paths`, Biometrics bundle
-  restore, and the desktop restore actions.
-- **Component:** `vault/store/bulk_file_service.py`,
-  `biometrics/engine/bulk_attachments.py` (`restore_paths`)
+- **Reported date:** 2026-12-25
+- **Severity:** Medium (false acceptance between similar voices)
+- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all platforms. Voice modality.
+- **Component:** `biometrics/features/voice_features.py`
 - **Steps to Reproduce:**
-  1. Bundle a folder `src` holding `a.txt`.
-  2. In the output folder, create `src/a.txt` with different content.
-  3. Restore the bundle into that output folder.
-- **Expected behavior:** An existing file is not replaced without the user
-  agreeing, or the restore refuses a folder that is not empty.
-- **Actual behavior:** `zipfile.extractall()` replaces `src/a.txt` with the
-  bundled copy and reports success. Reproduced through `restore_paths()` on
-  Official.
-- **Tried / Ruled out:** Entry names that climb out of the output folder are
-  already neutralised by `zipfile`; this is about files inside it.
-- **Next step:** Refuse, or rename, a name that already exists. Until then
-  restore into an empty folder.
+  1. Generate synthetic voices for seeds `dara` and `hana` (both 108 Hz).
+  2. Enrol one and verify the other with broadband noise added.
+- **Expected behavior:** Two different speakers are rejected.
+- **Actual behavior:** On the 10-speaker synthetic benchmark recorded in the
+  changelog, about 10% of impostor attempts are accepted at the default 0.85
+  threshold, all of them voices whose pitch is within a few hertz of the
+  enrolled one. The 15 dB per-frame dynamic range that keeps a noisy and a
+  clean recording of one speaker together also removes weak spectral detail
+  that separates speakers, so pitch carries more of the decision.
+- **Tried / Ruled out:** A long-term average spectrum instead of averaged
+  per-frame cepstra, and wider dynamic ranges (20 and 30 dB), gave a higher
+  equal-error rate on the same benchmark. The synthetic voices share one
+  harmonic recipe, so they understate how much timbre separates real
+  speakers. Related to KI-013.
+- **Next step:** Re-measure on real recordings from the capture device and
+  revisit the dynamic range and `DISTANCE_SCALE` with that data.
+
+---
+
+## KI-020: Owner-only file modes do not apply on Windows or to files written earlier
+
+- **Reported date:** 2026-12-25
+- **Severity:** Medium (confidentiality on a shared machine)
+- **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official. Windows for the first part; all platforms for the
+  second.
+- **Component:** `common/atomic_io.py`, `common/bundle_extract.py`
+- **Steps to Reproduce:**
+  1. On Windows, restore a bundle into a folder other users can read.
+  2. On POSIX, look at the mode of an audit entry or package file written by
+     an earlier release.
+- **Expected behavior:** Decrypted and sensitive files are readable only by
+  their owner, wherever they were written.
+- **Actual behavior:** On Windows, POSIX modes are not applied and files take
+  the ACLs of the folder they are written into. On every platform, files
+  written before `LTS-2028-1.4-SEC-9` to `LTS-2028-1.4-SEC-13` keep the mode they were written
+  with; only new writes are owner-only. `warn_if_permissive()` covers vault
+  files and keyrings only.
+- **Tried / Ruled out:** Setting Windows ACLs needs Win32 security calls that
+  the standard library does not expose; not attempted.
+- **Next step:** Document folder choice on Windows in the user guide, and
+  decide whether loading a package or listing audit entries should warn about
+  wider modes. Until then restore into a folder only you can read, and run
+  `chmod 600` on older audit, report, and package files.
 
 ---
 
@@ -298,3 +326,5 @@ the changelog.
 | KI-011 | Deleting or replacing a Vault bulk bundle leaves its old chunk records behind | Fixed in 1.4.6 (`LTS-2028-1.3-COR-19`). A replacement removes the previous bundle's chunks after the new bundle is stored, and `vault delete <manifest id>` deletes the chunks and then the manifest. Chunks left by earlier releases: KI-015. No desktop delete: KI-014. |
 | KI-012 | Replacing a Biometrics bulk attachment with a smaller one leaves stale chunks behind | Fixed in 1.4.6 (`LTS-2028-1.3-COR-20`). Attaching under an existing name removes every `<name>.chunkN` the new manifest does not list, and removing a bundle removes every `<name>.chunkN`, including those left by earlier releases. |
 | KI-008 to KI-010 | Keyring KDF not memory-hard; v2 envelope not nonce-misuse resistant; randomness without BSR2 Alpha 4 hardening | Not present since 1.4.0, which takes its encryption from BSR2 Alpha 4 (`LTS-2028-SEC-4` to `LTS-2028-SEC-6`); they remain open in LTS-2028 1.3.x. |
+| KI-016 | Decrypted output files are written with default permissions | Fixed in 1.4.8 (`LTS-2028-1.4-SEC-9`, `LTS-2028-1.4-SEC-10`). Decrypted files are written atomically and owner-only, and restored bundle files are created exclusively and owner-only. Windows and files written earlier: KI-020. |
+| KI-017 | Restoring a bundle replaces existing files without asking | Fixed in 1.4.8 (`LTS-2028-1.4-COR-22`). A restore that would replace any existing file is refused before anything is written. Single-file decrypts: KI-018. |
