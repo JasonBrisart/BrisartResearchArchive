@@ -347,8 +347,3 @@ established LTS line.
 An established LTS line may remain associated with its compatible cryptography
 implementation until the replacement architecture has been completed, tested,
 and is appropriate for adoption by a future LTS baseline.
-
-### Adoption Status
-
-Current adoption status is kept at the top of this changelog, under
-[Cryptography migration status](#cryptography-migration-status).
