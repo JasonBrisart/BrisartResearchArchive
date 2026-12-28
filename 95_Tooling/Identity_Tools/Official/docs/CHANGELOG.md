@@ -4,6 +4,20 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.10.10] - 2026-12-27 - Official Desktop Test Value Type Fix
+
+A one-fix release to the test suite, forward-ported from LTS-2028 1.3.19 and 1.4.10 with the same change. With the desktop tests now running under a virtual display on GitHub Actions, `test_refresh_attachment_list_shows_plain_attachment` failed because it expected the attachment size read back from the list as the number `11`, and the Tk on the runner returns the text `'11'`. The desktop already showed `11` on every Tk; no product code, stored format, command, or dependency changes, and nothing needs to be migrated.
+
+### Fixed
+
+- **`gui/tests/test_tab_biometrics.py`: the attachment-list test no longer depends on how Tk returns values.** Tk hands Treeview values back as text on some builds and as numbers on others. The test now turns each value into text and compares with `[("notes.txt", "11")]`, which is what the list shows, so it passes on either.
+
+### Tests
+
+1 test changed; the test count is unchanged. `python tests/run_tests.py --fast`: 602 tests, OK, 44 skipped, on Python 3.12 without Tk, so the desktop tests, including this one, did not run there. GitHub Actions, which runs them under a virtual display, is where the changed test is verified.
+
+---
+
 ## [1.10.9] - 2026-12-27 - Official Desktop Test Hang Fix
 
 Two fixes in the desktop's shared busy dialog, `gui/core/busy.py`, and its tests, forward-ported from LTS-2028 1.3.18 and 1.4.9 with the same code and tests. On GitHub Actions the desktop tests ran under a virtual display for the first time and stopped in `gui/tests/test_busy.py`, where one test opened a real error message box and waited for a click. Official adds nothing of its own in this release.

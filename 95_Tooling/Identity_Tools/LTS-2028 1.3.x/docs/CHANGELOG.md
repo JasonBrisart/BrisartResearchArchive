@@ -36,6 +36,58 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.3.19] - 2026-12-27 — LTS-2028 Desktop Test Value Type Fix
+
+A one-fix release to the test suite. With the desktop tests now running under a virtual display on GitHub Actions, `test_refresh_attachment_list_shows_plain_attachment` in `gui/tests/test_tab_biometrics.py` failed because it expected the attachment size read back from the list as the number `11`, and the Tk on the runner returns the text `'11'`. Under the LTS-2028 release model the fix starts here and is forward-ported to LTS-2028 1.4.10 and Official 1.10.10 with the same change.
+
+The desktop is unchanged: it already showed the size as `11` on every Tk. No product code, stored format, cryptographic primitive, command, option, or dependency changes, and nothing needs to be migrated.
+
+### Why these corrections were necessary
+
+Tk hands Treeview values back as text on some builds and as numbers on others. The test assumed one of them, so it passed on one Tk and failed on another while the window showed the same thing.
+
+---
+
+### Fix 1 of 1 — A desktop test assumed Tk returns list values as numbers
+
+| Field | Details |
+|---|---|
+| ID | `LTS-2028-1.3-COR-30` |
+| Severity | Low |
+| Component | `gui/tests/test_tab_biometrics.py` |
+| Affected versions | `1.3.18` and earlier; the first affected release was not determined |
+| Files changed | `gui/tests/test_tab_biometrics.py`; `version.py`; `docs/CHANGELOG.md` |
+
+**Gap.** The test compared the row read back from the attachment list with `[("notes.txt", 11)]`. On the GitHub runner Tk returned `[("notes.txt", "11")]`, and the assertion failed although the list was correct.
+
+**Fix.** The test turns every value in the row into text before comparing it with `[("notes.txt", "11")]`, which is what the list shows on screen. It passes whether Tk returns text or numbers.
+
+**Verification.** GitHub Actions run for 1.3.18: this was the suite's only failure. The corrected comparison holds for both forms of the value, `("notes.txt", "11")` and `("notes.txt", 11)`.
+
+---
+
+### Tests
+
+1 test changed, none added or removed. The suite's test count is unchanged. `python tests/run_tests.py --fast`: 553 tests, OK, 48 skipped, on Python 3.12 without Tk, so the desktop tests, including this one, did not run there. GitHub Actions, which runs them under a virtual display, is where the changed test is verified.
+
+### Documentation
+
+`version.py` is 1.3.19.
+
+### Known issues recorded
+
+None.
+
+### Limits of this release
+
+**Not run.** The changed desktop test was not run against real Tk before release. The desktop window, Windows, and macOS were not exercised, and the slow real-KDF suite was not run.
+
+### Compatibility
+
+Nothing a user sees changes, and no data needs to be migrated. Stored formats, cryptographic primitives, KDF parameters, commands, options, and dependencies are as 1.3.18 left them.
+
+---
+
 ## [1.3.18] - 2026-12-27 — LTS-2028 Desktop Test Hang Fix
 
 Two fixes in the desktop's shared busy dialog, `gui/core/busy.py`, and its tests. On GitHub Actions the Identity Tools suite ran its desktop tests for the first time under a virtual display and stopped partway through `gui/tests/test_busy.py`: one test opened a real error message box and waited for someone to click OK. This release makes that test record the message box instead of showing it, and stops the busy dialog's progress bar when the dialog closes so no stray timer is left behind. Under the LTS-2028 release model both fixes start here and are forward-ported to LTS-2028 1.4.9 and Official 1.10.9 with the same code and tests.

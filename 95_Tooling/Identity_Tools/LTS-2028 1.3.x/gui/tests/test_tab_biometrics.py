@@ -213,7 +213,12 @@ class BiometricsTabTests(unittest.TestCase):
         self.tab._attach_identity_var.set("alice")
         self.tab._refresh_attachment_list()
         rows = [self.tab.attachment_tree.item(i, "values") for i in self.tab.attachment_tree.get_children()]
-        self.assertEqual(rows, [("notes.txt", 11)])
+        # Tk returns Treeview values as text on some builds and as numbers
+        # on others; compare what the list shows.
+        self.assertEqual(
+            [tuple(str(value) for value in row) for row in rows],
+            [("notes.txt", "11")],
+        )
 
     def test_refresh_attachment_list_strips_manifest_suffix_and_hides_chunks(self):
         from biometrics.engine import bulk_attachments
