@@ -4,6 +4,27 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.10.9] - 2026-12-27 - Official Desktop Test Hang Fix
+
+Two fixes in the desktop's shared busy dialog, `gui/core/busy.py`, and its tests, forward-ported from LTS-2028 1.3.18 and 1.4.9 with the same code and tests. On GitHub Actions the desktop tests ran under a virtual display for the first time and stopped in `gui/tests/test_busy.py`, where one test opened a real error message box and waited for a click. Official adds nothing of its own in this release.
+
+The desktop behaves as before: a failed background task with no error handler still shows its error in a message box. No stored format, cryptographic primitive, command, option, or dependency changes, and nothing needs to be migrated.
+
+### Fixed
+
+- **`gui/tests/test_busy.py`: the error-path test no longer waits on a real message box.** `test_failing_work_without_on_error_does_not_raise_out_of_the_poll` let `run_in_background()` call `messagebox.showerror()`, which is modal and returns only when dismissed, so under a virtual display the suite never finished. Renamed `test_failing_work_without_on_error_shows_the_error_in_a_message_box`, it replaces `gui.core.busy.messagebox.showerror` with a recorder and checks it was called once with the application title, the error text, and the root window as parent.
+- **`gui/core/busy.py`: `BusyDialog` stops its progress bar when it closes.** The indeterminate `ttk.Progressbar` re-arms a Tcl `after` timer every 12 ms and was never stopped, so a destroyed dialog left a timer queued. When the Tk root went first, Tcl printed `can't invoke "winfo" command: application has been destroyed`. `BusyDialog` keeps the bar as `self._bar` and overrides `destroy()` to call `stop()` first, ignoring a `TclError` from a bar that is already gone.
+
+### Added
+
+- **`gui/tests/test_busy.py::test_destroying_the_dialog_stops_the_progress_animation`.** Lists Tcl's pending `after` timers after the dialog is destroyed and fails if a progress-bar timer remains. The file now has 6 tests (previously 5).
+
+### Tests
+
+`python tests/run_tests.py --fast`: 602 tests, OK, 44 skipped (41 need a Tk display, 3 need Tkinter), on Python 3.12 in an environment without Tk, so the desktop tests skipped. `gui/tests/test_busy.py` was checked against a minimal Tk stand-in that models Tcl timers and a blocking message box: the 1.10.8 file stops at `showerror`, the new test fails against the 1.10.8 `busy.py`, and all 6 pass on this release. It has not been run against real Tk, and the other desktop test files have not yet completed a run under a virtual display.
+
+---
+
 ## [1.10.8] - 2026-12-25 - Official Correctness, Security, and Biometric Recognition Update
 
 Five correctness fixes, five security fixes, and a voice and fingerprint recognition update, forward-ported from LTS-2028 1.3.17 and 1.4.8 with the same code and tests. Official keeps backward compatibility with both LTS lines and adds nothing of its own beyond applying the owner-only mode to the two Official-only writers, `packages/demo.py` and the integrity ledger.

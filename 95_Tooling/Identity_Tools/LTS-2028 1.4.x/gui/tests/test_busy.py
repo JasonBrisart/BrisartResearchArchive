@@ -8,21 +8,25 @@ background-thread/queue contract every slow (BSR2 KDF-touching) GUI action goes
 through.
 
 Verifies: gui/core/busy.py.
-Contains 5 test case(s) across 2 TestCase class(es).
+Contains 6 test case(s) across 2 TestCase class(es).
 
 Design notes:
 
 On a machine with a working Tk/display (any normal desktop, including Windows,
-which is this project's primary target) these run for real. On a headless CI
-runner with no display, the whole class skips cleanly rather than failing the
-suite -- consistent with how GUI tests are conventionally handled when a
-project's CI doesn't provision a display.
+which is this project's primary target) these run for real. GitHub Actions runs
+them under a virtual display (Xvfb). Where Tk has no display at all, both
+classes skip rather than fail.
+
+Nothing here may open a modal dialog. A message box waits for a click that
+never comes under a virtual display, and the run hangs until the job times
+out; the error-path test records messagebox.showerror instead of showing it.
 
 Communication / relationships
 -----------------------------
 Depends on (project modules):
 - gui.core.busy (gui/core/busy.py)
-Standard library: threading, time, tkinter, unittest.
+- gui.core.constants (gui/core/constants.py)
+Standard library: threading, time, tkinter, unittest, unittest.mock.
 Discovered and run by tests/run_tests.py (and by ``python -m unittest``);
 nothing imports it.
 
@@ -35,10 +39,13 @@ Edge cases
 RunInBackgroundTests:
 - Successful work calls on success with the return value.
 - Failing work calls on error with the exception.
-- Failing work without on error does not raise out of the poll.
+- Failing work without on error shows the error in a message box (recorded,
+  not shown).
 - Work runs off the main thread.
 BusyDialogTests:
 - Busy dialog constructs and is not user closable.
+- Destroying the dialog stops the progress animation (no progress-bar timer is
+  left queued in Tcl).
 - Skips (rather than fails) when a prerequisite is missing: "requires a
   Tk-capable display"
 
@@ -47,7 +54,7 @@ Known limitations
 - These need a real Tk root to construct a BusyDialog and pump the event loop
   (run_in_background schedules its poll via root.after(), which only fires
   inside Tk's own event loop).
-- Passing proves only the 5 scenario(s) listed under Edge cases; behaviour
+- Passing proves only the 6 scenario(s) listed under Edge cases; behaviour
   outside them is not asserted here.
 
 Examples
@@ -140,32 +147,29 @@ class RunInBackgroundTests(unittest.TestCase):
         self.assertTrue(ok, "on_error was never called")
         self.assertIsInstance(result["error"], ValueError)
 
-    def test_failing_work_without_on_error_does_not_raise_out_of_the_poll(self):
-        # No on_error supplied: run_in_background falls back to a message
-        # box (gui.core.busy imports tkinter.messagebox for this). We only
-        # assert that the poll loop itself completes without an unhandled
-        # exception escaping the Tk main loop; the message box popping up
-        # briefly during a headless-but-Tk-capable test run is expected.
+    def test_failing_work_without_on_error_shows_the_error_in_a_message_box(self):
+        # With no on_error, run_in_background reports the failure through
+        # messagebox.showerror. A real message box is modal and waits for a
+        # click; under a virtual display nobody clicks, so the suite would
+        # hang here. The call is replaced by a recorder, which also lets the
+        # test check what the user would have been shown.
+        from unittest import mock
+
+        from gui.core.constants import APP_TITLE
+
         def work():
             raise RuntimeError("boom without handler")
 
         def on_success(_value):
             self.fail("on_success should not be called when work() raises")
 
-        called = {"done": False}
-        original_destroy = self.tk.Toplevel.destroy
-
-        def patched_destroy(self_widget):
-            called["done"] = True
-            return original_destroy(self_widget)
-
-        self.tk.Toplevel.destroy = patched_destroy
-        try:
+        with mock.patch("gui.core.busy.messagebox.showerror") as showerror:
             self.run_in_background(self.root, work, on_success)
-            _pump_until(self.root, lambda: called["done"])
-        finally:
-            self.tk.Toplevel.destroy = original_destroy
-        self.assertTrue(called["done"], "busy dialog was never torn down")
+            ok = _pump_until(self.root, lambda: showerror.called)
+        self.assertTrue(ok, "the error was never reported")
+        showerror.assert_called_once_with(
+            APP_TITLE, "boom without handler", parent=self.root
+        )
 
     def test_work_runs_off_the_main_thread(self):
         import threading
@@ -206,6 +210,23 @@ class BusyDialogTests(unittest.TestCase):
             self.assertEqual(dialog.master, self.root)
         finally:
             dialog.destroy()
+
+    def test_destroying_the_dialog_stops_the_progress_animation(self):
+        # The indeterminate bar re-arms a Tcl "after" timer while it animates.
+        # Left queued after the dialog is gone, it fires against a destroyed
+        # application and Tcl prints "can't invoke "winfo" command".
+        from gui.core.busy import BusyDialog
+
+        dialog = BusyDialog(self.root, "Working...")
+        dialog.destroy()
+        pending = [
+            str(self.root.tk.call("after", "info", timer))
+            for timer in self.root.tk.splitlist(self.root.tk.call("after", "info"))
+        ]
+        self.assertFalse(
+            [script for script in pending if "progressbar" in script.lower()],
+            f"progress bar timer still queued: {pending}",
+        )
 
 
 if __name__ == "__main__":

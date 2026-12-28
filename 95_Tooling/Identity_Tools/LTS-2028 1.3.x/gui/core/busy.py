@@ -7,7 +7,8 @@ The threading core shared by all three tabs.
 
 Public interface:
 - class BusyDialog(tk.Toplevel) -- A small, non-closable modal dialog with an
-  indeterminate progress bar.
+  indeterminate progress bar. Its destroy() stops the bar's animation timer
+  before the window goes away.
 - run_in_background(parent, work, on_success, on_error=None,
   message="Working...") -- Run ``work()`` on a background thread behind a modal
   busy dialog.
@@ -47,6 +48,12 @@ Edge cases
   the caller.
 - Broad ``except Exception`` boundary in runner: failures are reported to the
   user/caller rather than crashing.
+- BusyDialog.destroy(): an indeterminate ttk.Progressbar re-arms a Tcl
+  ``after`` timer every 12 ms. Destroying the dialog without stopping the bar
+  left that timer queued, and when the Tk root was destroyed before it fired,
+  Tcl printed "can't invoke "winfo" command: application has been destroyed".
+  destroy() now stops the bar first; a bar whose widget is already gone
+  (TclError) is ignored.
 
 Known limitations
 -----------------
@@ -92,14 +99,24 @@ class BusyDialog(tk.Toplevel):
         self.transient(parent)
         self.protocol("WM_DELETE_WINDOW", lambda: None)  # not user-closable
         ttk.Label(self, text=message, padding=(16, 12, 16, 4)).pack()
-        bar = ttk.Progressbar(self, mode="indeterminate", length=280)
-        bar.pack(padx=16, pady=(0, 16))
-        bar.start(12)
+        self._bar = ttk.Progressbar(self, mode="indeterminate", length=280)
+        self._bar.pack(padx=16, pady=(0, 16))
+        self._bar.start(12)
         self.update_idletasks()
         x = parent.winfo_rootx() + (parent.winfo_width() - self.winfo_width()) // 2
         y = parent.winfo_rooty() + (parent.winfo_height() - self.winfo_height()) // 2
         self.geometry(f"+{max(x, 0)}+{max(y, 0)}")
         self.grab_set()
+
+    def destroy(self):
+        """Stop the progress bar's animation timer, then destroy the dialog."""
+        bar = getattr(self, "_bar", None)
+        if bar is not None:
+            try:
+                bar.stop()
+            except tk.TclError:
+                pass
+        super().destroy()
 
 
 def run_in_background(parent, work, on_success, on_error=None, message="Working..."):
@@ -140,7 +157,3 @@ def run_in_background(parent, work, on_success, on_error=None, message="Working.
             messagebox.showerror(APP_TITLE, str(payload), parent=parent)
 
     parent.after(100, poll)
-
-
-
-

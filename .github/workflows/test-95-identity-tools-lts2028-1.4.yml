@@ -1,4 +1,4 @@
-# File: .github/workflows/test-98-identity-tools-lts2028-1.4.yml
+# File: .github/workflows/test-95-identity-tools-lts2028-1.4.yml
 #
 # Purpose
 # -------
@@ -11,9 +11,9 @@
 # -----------------------------
 # Independent GitHub Actions workflow; reports results to commits and PRs.
 # One of three Identity Tools workflows, one per supported line:
-#   LTS-2028 1.3.x  test-98-identity-tools-lts2028-1.3.yml
-#   LTS-2028 1.4.x  test-98-identity-tools-lts2028-1.4.yml (this file)
-#   Official        test-98-identity-tools-official.yml
+#   LTS-2028 1.3.x  test-95-identity-tools-lts2028-1.3.yml
+#   LTS-2028 1.4.x  test-95-identity-tools-lts2028-1.4.yml (this file)
+#   Official        test-95-identity-tools-official.yml
 # Saves diagnostic logs and reports as a seven-day workflow artifact.
 #
 # Settings / parameters
@@ -33,6 +33,9 @@
 #
 # Known limitations
 # -----------------
+# The job stops after 60 minutes. A test that waits on a modal dialog or
+# otherwise hangs fails the run then instead of holding the runner for the
+# six-hour GitHub default.
 # Uses the project's standard-library runner; no CI-only Python package is installed.
 # Fast CI excludes production-cost KDF tests. Run the slow or all suite manually
 # before a release that changes key derivation, keyring, or unlock behavior.
@@ -44,7 +47,7 @@
 # Edit 95_Tooling/Identity_Tools/LTS-2028 1.4.x/ or 97_Encryption/v4/, or run
 # this workflow manually from Actions.
 
-name: 98 | Identity Tools | LTS-2028 1.4 | Python Tests
+name: 95 | Identity Tools | LTS-2028 1.4 | Python Tests
 
 'on':
   push:
@@ -53,14 +56,14 @@ name: 98 | Identity Tools | LTS-2028 1.4 | Python Tests
     paths:
       - "95_Tooling/Identity_Tools/LTS-2028 1.4.x/**"
       - 97_Encryption/v4/**
-      - .github/workflows/test-98-identity-tools-lts2028-1.4.yml
+      - .github/workflows/test-95-identity-tools-lts2028-1.4.yml
   pull_request:
     branches:
       - main
     paths:
       - "95_Tooling/Identity_Tools/LTS-2028 1.4.x/**"
       - 97_Encryption/v4/**
-      - .github/workflows/test-98-identity-tools-lts2028-1.4.yml
+      - .github/workflows/test-95-identity-tools-lts2028-1.4.yml
   workflow_dispatch:
     inputs:
       suite:
@@ -80,13 +83,14 @@ jobs:
   test:
     name: Python 3.14 | Syntax and regression tests
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
         working-directory: "95_Tooling/Identity_Tools/LTS-2028 1.4.x"
     env:
       PYTHONUNBUFFERED: '1'
-      PROJECT_LABEL: 98 | Identity Tools | LTS-2028 1.4 | Python Tests
+      PROJECT_LABEL: 95 | Identity Tools | LTS-2028 1.4 | Python Tests
     steps:
 
       - name: Check out repository
@@ -99,7 +103,7 @@ jobs:
 
       - name: Prepare reports and show Python environment
         run: |
-          REPORT_DIR="$RUNNER_TEMP/98-identity-tools-lts2028-1.4-reports"
+          REPORT_DIR="$RUNNER_TEMP/95-identity-tools-lts2028-1.4-reports"
           printf 'REPORT_DIR=%s\n' "$REPORT_DIR" >> "$GITHUB_ENV"
           mkdir -p "$REPORT_DIR"
           python --version
@@ -228,7 +232,7 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: 98-identity-tools-lts2028-1.4-test-reports
+          name: 95-identity-tools-lts2028-1.4-test-reports
           path: ${{ env.REPORT_DIR }}
           if-no-files-found: warn
           retention-days: 7

@@ -36,6 +36,76 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.3.18] - 2026-12-27 — LTS-2028 Desktop Test Hang Fix
+
+Two fixes in the desktop's shared busy dialog, `gui/core/busy.py`, and its tests. On GitHub Actions the Identity Tools suite ran its desktop tests for the first time under a virtual display and stopped partway through `gui/tests/test_busy.py`: one test opened a real error message box and waited for someone to click OK. This release makes that test record the message box instead of showing it, and stops the busy dialog's progress bar when the dialog closes so no stray timer is left behind. Under the LTS-2028 release model both fixes start here and are forward-ported to LTS-2028 1.4.9 and Official 1.10.9 with the same code and tests.
+
+The desktop behaves as before. A failed background task with no error handler still shows its error in a message box, and the busy dialog looks and works the same. No stored format, cryptographic primitive, command, option, or dependency changes, and nothing needs to be migrated.
+
+### Why these corrections were necessary
+
+The desktop tests skip when Tk has no display, so a run without one passes without reaching them. GitHub Actions provides a virtual display, so these tests ran there, and the first one that triggered a modal dialog held the job with no further output; GitHub's default limit for a job is six hours. The progress-bar timer showed up in the same log as `can't invoke "winfo" command: application has been destroyed`.
+
+---
+
+### Fix 1 of 2 — A desktop test waited forever on a real message box
+
+| Field | Details |
+|---|---|
+| ID | `LTS-2028-1.3-COR-28` |
+| Severity | Medium |
+| Component | `gui/tests/test_busy.py` |
+| Affected versions | `1.3.17` and earlier; the first affected release was not determined |
+| Files changed | `gui/tests/test_busy.py` |
+
+**Gap.** `test_failing_work_without_on_error_does_not_raise_out_of_the_poll` ran a failing task with no `on_error`, so `run_in_background()` called `messagebox.showerror()`. Its comment expected the box to pop up briefly, but a Tk message box is modal and returns only when it is dismissed. With a display and nobody to click, the test never finished and neither did the suite.
+
+**Fix.** The test, now `test_failing_work_without_on_error_shows_the_error_in_a_message_box`, replaces `gui.core.busy.messagebox.showerror` with a recorder for its duration and checks that it was called once with the application title, the error text, and the root window as parent. It now checks what the user would see instead of only that the dialog was torn down.
+
+**Verification.** The test environment for this release has no Tk, so `gui/tests/test_busy.py` was run against a minimal Tk stand-in whose `showerror` fails the test instead of blocking. Against the 1.3.17 test file the error-path test stops at `showerror`; the new test file passes all 6 tests.
+
+---
+
+### Fix 2 of 2 — The busy dialog left its progress-bar timer running
+
+| Field | Details |
+|---|---|
+| ID | `LTS-2028-1.3-COR-29` |
+| Severity | Low |
+| Component | `gui/core/busy.py` |
+| Affected versions | `1.3.17` and earlier; the first affected release was not determined |
+| Files changed | `gui/core/busy.py`; `gui/tests/test_busy.py` |
+
+**Gap.** `BusyDialog` started its indeterminate `ttk.Progressbar` and never stopped it. The bar re-arms a Tcl `after` timer every 12 ms, so destroying the dialog left one timer queued. When the Tk root went away before it fired, Tcl printed `can't invoke "winfo" command: application has been destroyed`. In the desktop the bar's own check ends the loop quietly while the application is running; the message appeared where several Tk roots are created and destroyed in one process, as in the test suite.
+
+**Fix.** `BusyDialog` keeps the bar as `self._bar` and overrides `destroy()` to call `self._bar.stop()` before destroying the window. A `TclError` from a bar that is already gone is ignored.
+
+**Verification.** New test `test_destroying_the_dialog_stops_the_progress_animation` lists Tcl's pending `after` timers once the dialog is destroyed and fails if a progress-bar timer remains. Against the stand-in it fails on the 1.3.17 `busy.py`, reporting `ttk::progressbar::Autoincrement` still queued, and passes on this release.
+
+---
+
+### Tests
+
+1 new test in `gui/tests/test_busy.py`, and 1 rewritten and renamed (6 tests in the file, previously 5). `python tests/run_tests.py --fast`: 553 tests, OK, 48 skipped, all for a missing Tk display or Tkinter, on Python 3.12 in an environment without Tk, so the desktop tests did not run. `tests/test_bsr2_vendor_integrity.py` passes: `vendor/` is untouched.
+
+### Documentation
+
+The `gui/core/busy.py` header describes `destroy()` and the timer it stops. The `gui/tests/test_busy.py` header says the tests run under a virtual display on GitHub Actions and must not open a modal dialog, and lists the 6 scenarios. `version.py` is 1.3.18. The 1.3.x copies of `gui/core/busy.py` and `gui/tests/test_busy.py` lose four trailing blank lines and are now byte-identical to those in 1.4.x and Official.
+
+### Known issues recorded
+
+None.
+
+### Limits of this release
+
+**Not run.** The desktop tests were not run against real Tk in this release: the test environment has no Tk, so the two fixes were checked against a stand-in that models Tcl timers and a blocking message box, not against Tk itself. The remaining desktop test files (`test_constants.py`, `test_path_panel.py`, `test_tab_biometrics.py`, `test_tab_packages.py`, `test_tab_vault.py`) have not yet completed a run under a virtual display. The desktop window, Windows, and macOS were not exercised, and the slow real-KDF suite was not run.
+
+### Compatibility
+
+Nothing a user sees changes, and no data needs to be migrated. Stored formats, cryptographic primitives, KDF parameters, commands, options, and dependencies are as 1.3.17 left them. `BusyDialog` gains a `destroy()` override and a private `_bar` attribute; callers that create and destroy the dialog need no change.
+
+---
+
 ## [1.3.17] - 2026-12-25 — LTS-2028 Correctness, Security, and Biometric Recognition Update
 
 Five correctness fixes, five security fixes, and a voice and fingerprint recognition update. Two of the fixes close KI-016 and KI-017, and three new issues are recorded. Under the LTS-2028 release model everything starts here and is forward-ported to LTS-2028 1.4.8 and Official 1.10.8 with the same code and tests.
