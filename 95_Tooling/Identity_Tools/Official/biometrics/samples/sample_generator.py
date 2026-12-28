@@ -39,9 +39,27 @@ Public interface:
 - write_iris_capture(path, seed, capture=0) / write_face_capture(path, seed,
   capture=0) -- Repeat captures of an eye or face, varied the way a second
   sitting would be (capture 0 is the plain sample).
-- CAPTURE_FILES -- File suffix and writer(path, seed, capture) for the
-  fourteen modalities whose generators make varied repeat captures; used by
-  biometrics/engine/benchmark.py.
+- generate_fingerprint_capture_pixels(seed, capture=0) /
+  write_fingerprint_capture -- One impression of a synthetic finger with its
+  own core, delta, ridge spacing and ridge-flow bends; later impressions are
+  turned, shifted, pressed differently, noisy and partly dry.
+- generate_voice_capture(seed, capture=0) / write_voice_capture -- One
+  recording of a synthetic speaker with their own pitch, three formants and
+  harmonic tilt; later recordings move pitch and formants slightly, add
+  vibrato, change loudness and add hiss.
+- generate_video_capture_frames(seed, capture=0) / write_video_capture -- A
+  clip of the synthetic person's face moving slightly, as a live head does;
+  later clips are framed and lit differently.
+- CAPTURE_FILES -- File suffix and writer(path, seed, capture) for all
+  seventeen modalities; used by biometrics/engine/benchmark.py and
+  biometrics/samples/dataset.py.
+
+The capture generators for fingerprint, voice and video are separate from
+the single-sample generators above, which make-samples and older tests use
+and which stay byte-for-byte unchanged. Those older generators read a
+person's traits from a few digits of the seed, so seeds such as ``p-1`` and
+``p-2`` come out nearly alike; the capture generators draw every trait from
+a random generator seeded with the whole seed.
   The 1.12.0 and 1.13.0 modalities' writers live in body_samples.py (ear,
   palmprint, hand_geometry, gait, periocular, finger_vein, palm_vein) and
   record_samples.py (signature, keystroke, dna, saliva, breath); this module
@@ -76,8 +94,10 @@ Depends on (project modules):
 Standard library: math, pathlib, random.
 Imported by:
 - biometrics/app.py
+- biometrics/engine/benchmark.py, biometrics/samples/dataset.py (CAPTURE_FILES)
 - gui/tabs/tab_biometrics.py
-Covered by tests: biometrics/tests/test_enrollment_overwrite.py,
+Covered by tests: biometrics/tests/test_dataset.py,
+biometrics/tests/test_enrollment_overwrite.py,
 biometrics/tests/test_liveness.py, biometrics/tests/test_multimodal_flow.py,
 biometrics/tests/test_sealed_biometrics_flow.py,
 biometrics/tests/test_video_support.py, biometrics/tests/test_iris_features.py,
@@ -116,6 +136,9 @@ Known limitations
 -----------------
 - Tracked in docs/KNOWN_ISSUES.md: KI-001: Video liveness threshold is
   uncalibrated against real camera hardware
+- Fingerprint impressions turn at most 6 degrees and video framing moves at
+  most 1 pixel between captures, less than real sensors see, because the
+  matchers lose accuracy beyond that (KI-032, KI-033).
 
 Examples
 --------
@@ -491,11 +514,178 @@ def write_face_capture(path, seed: str, capture: int = 0) -> None:
         handle.write(generate_face_image(seed, **conditions))
 
 
+def _person_rng(seed: str, salt: str) -> random.Random:
+    return random.Random(f"{seed}|{salt}|person")
+
+
+# ---------------------------------------------------------------- fingerprint person model
+def _fingerprint_model(seed: str) -> dict:
+    rng = _person_rng(seed, "fingerprint")
+    size = DEFAULT_IMAGE_SIZE
+    return {
+        "core": (size * rng.uniform(0.4, 0.6), size * rng.uniform(0.35, 0.55)),
+        "delta": (size * rng.uniform(0.15, 0.85), size * rng.uniform(0.75, 0.95)),
+        "frequency": rng.uniform(0.55, 0.85),
+        "waves": [(rng.uniform(-0.6, 0.6), rng.uniform(0.01, 0.05), rng.uniform(0.01, 0.05),
+                   rng.uniform(0, 2 * math.pi)) for _ in range(4)],
+    }
+
+
+def generate_fingerprint_capture_pixels(seed: str, capture: int = 0) -> dict:
+    """Render one impression of a synthetic finger as a pixels dict.
+
+    The finger's traits come from the seed: where the core (loop centre) and
+    delta sit, the ridge spacing, and four slow waves that bend the ridge
+    flow. Capture 0 is a centred impression; later captures turn the finger
+    up to 6 degrees, place it up to 3 pixels off, press harder or lighter
+    (contrast) and add sensor noise and a dry patch.
+    """
+    model = _fingerprint_model(seed)
+    size = DEFAULT_IMAGE_SIZE
+    rng = _capture_conditions(seed, "fingerprint", capture)
+    if capture:
+        angle = math.radians(rng.uniform(-6, 6))
+        dx, dy = rng.uniform(-3, 3), rng.uniform(-3, 3)
+        contrast, noise = rng.uniform(0.8, 1.0), 8.0
+        dry = (rng.uniform(0, size), rng.uniform(0, size), rng.uniform(4, 9))
+    else:
+        angle, dx, dy, contrast, noise, dry = 0.0, 0.0, 0.0, 1.0, 0.0, None
+    cos_a, sin_a = math.cos(angle), math.sin(angle)
+    cx, cy = model["core"]
+    ex, ey = model["delta"]
+    centre = size / 2
+    out = bytearray(size * size)
+    for row in range(size):
+        for col in range(size):
+            # Undo the capture's turn and shift to find the point on the finger.
+            px, py = col - centre - dx, row - centre - dy
+            x = cos_a * px + sin_a * py + centre
+            y = -sin_a * px + cos_a * py + centre
+            theta = 0.5 * (math.atan2(y - cy, x - cx) - math.atan2(y - ey, x - ex))
+            for amp, fx, fy, ph in model["waves"]:
+                theta += amp * math.sin(fx * x + fy * y + ph)
+            r = math.hypot(x - cx, y - cy)
+            value = math.sin(model["frequency"] * (r + 6.0 * theta))
+            shade = 128 + 110 * contrast * value
+            if dry is not None and math.hypot(col - dry[0], row - dry[1]) < dry[2]:
+                shade = 128 + 0.35 * (shade - 128)
+            if noise:
+                shade += rng.gauss(0, noise)
+            out[row * size + col] = max(0, min(255, int(shade)))
+    return {"width": size, "height": size, "pixels": bytes(out)}
+
+
+def write_fingerprint_capture(path, seed: str, capture: int = 0) -> None:
+    """Write one impression of a synthetic finger as a PGM file."""
+    image = generate_fingerprint_capture_pixels(seed, capture)
+    with open(path, "wb") as handle:
+        handle.write(pgm.encode(image["width"], image["height"], image["pixels"]))
+
+
+# ---------------------------------------------------------------- voice person model
+def _voice_model(seed: str) -> dict:
+    rng = _person_rng(seed, "voice")
+    return {
+        "pitch": rng.uniform(85.0, 240.0),
+        "formants": [(rng.uniform(300, 850), rng.uniform(60, 120)),
+                     (rng.uniform(900, 2300), rng.uniform(80, 160)),
+                     (rng.uniform(2300, 3400), rng.uniform(120, 220))],
+        "tilt": rng.uniform(0.6, 1.4),
+    }
+
+
+def generate_voice_capture(seed: str, capture: int = 0) -> dict:
+    """One recording of a synthetic speaker as ``{"sample_rate", "samples"}``.
+
+    The speaker's pitch, three vocal-tract resonances (formants) and how fast
+    the harmonics fade come from the seed; the harmonics of the pitch are
+    shaped by the formants, as a voice's are. Later captures change pitch by
+    up to 2%, move the formants by up to 1.5%, add a slow vibrato, change the
+    loudness and add a low hiss. Two short pauses let the extractor measure
+    the noise.
+    """
+    model = _voice_model(seed)
+    rng = _capture_conditions(seed, "voice", capture)
+    rate, seconds = DEFAULT_SAMPLE_RATE, DEFAULT_AUDIO_SECONDS
+    pitch_scale = rng.uniform(0.98, 1.02) if capture else 1.0
+    formant_scale = rng.uniform(0.985, 1.015) if capture else 1.0
+    gain = rng.uniform(0.7, 1.3) if capture else 1.0
+    hiss = 60.0 if capture else 0.0
+    vibrato = rng.uniform(0.0, 0.006) if capture else 0.0
+    pitch = model["pitch"] * pitch_scale
+    harmonics = []
+    k = 1
+    while k * pitch < rate / 2 - 100:
+        f = k * pitch
+        amp = 0.0
+        for centre, width in model["formants"]:
+            centre *= formant_scale
+            amp += 1.0 / (1.0 + ((f - centre) / width) ** 2)
+        harmonics.append((k, (amp + 0.02) / (k ** (0.5 * model["tilt"]))))
+        k += 1
+    peak = max(a for _k, a in harmonics)
+    harmonics = [(k, a / peak) for k, a in harmonics]
+    count = int(rate * seconds)
+    pauses = [(0.55, 0.7), (1.3, 1.45)]
+    samples = []
+    phase = 0.0
+    for index in range(count):
+        t = index / rate
+        speaking = not any(a <= t < b for a, b in pauses)
+        f0 = pitch * (1.0 + vibrato * math.sin(2 * math.pi * 5.0 * t))
+        phase += 2 * math.pi * f0 / rate
+        value = 0.0
+        if speaking:
+            for k, amp in harmonics:
+                value += amp * math.sin(k * phase)
+        envelope = 0.5 * (1.0 - math.cos(math.pi * min(t / 0.05, 1.0)))
+        noisy = value * envelope * 4000 * gain + (rng.gauss(0, hiss) if hiss else 0.0)
+        samples.append(max(-32768, min(32767, int(noisy))))
+    return {"sample_rate": rate, "samples": samples}
+
+
+def write_voice_capture(path, seed: str, capture: int = 0) -> None:
+    """Write one recording of a synthetic speaker as a WAV file."""
+    generated = generate_voice_capture(seed, capture)
+    wave_tools.write_wave(path, generated["sample_rate"], generated["samples"])
+
+
+# ---------------------------------------------------------------- video person model
+def generate_video_capture_frames(seed: str, capture: int = 0) -> list:
+    """Frames of a synthetic person in front of the camera.
+
+    Each frame is the person's face (generate_face_pixels with the same seed),
+    moving a little from frame to frame as a live head does, so the liveness
+    check sees motion. Later captures frame the face up to 1 pixel
+    differently, light one side by up to 15% and start the movement at a
+    different point.
+    """
+    rng = _capture_conditions(seed, "video", capture)
+    base = (rng.randint(-1, 1), rng.randint(-1, 1)) if capture else (0, 0)
+    light = rng.uniform(-0.15, 0.15) if capture else 0.0
+    start = rng.uniform(0, 2 * math.pi) if capture else 0.0
+    frames = []
+    for index in range(DEFAULT_VIDEO_FRAME_COUNT):
+        step = start + index * 2 * math.pi / DEFAULT_VIDEO_FRAME_COUNT
+        offset = (base[0] + int(round(math.sin(step))), base[1] + int(round(math.cos(step))))
+        frames.append(generate_face_pixels(seed, offset=offset, light=light)["pixels"])
+    return frames
+
+
+def write_video_capture(path, seed: str, capture: int = 0) -> None:
+    """Write one clip of a synthetic person as a BRVID file."""
+    frames = generate_video_capture_frames(seed, capture)
+    video.write_video(path, FACE_SIZE, FACE_SIZE, DEFAULT_VIDEO_FRAME_RATE, frames)
+
+
 # File suffix and writer(path, seed, capture) for every modality whose
 # generator can make repeat captures that differ like real ones; used by
-# biometrics/engine/benchmark.py. Voice, fingerprint and video generators make
-# the same sample every time, so they are not here.
+# biometrics/engine/benchmark.py and biometrics/samples/dataset.py. Every
+# modality is here; capture 0 of each is the plain sample SAMPLE_FILES writes.
 CAPTURE_FILES = {
+    "voice": (".wav", write_voice_capture),
+    "fingerprint": (".pgm", write_fingerprint_capture),
+    "video": (".brvid", write_video_capture),
     "iris": (".pgm", write_iris_capture),
     "face": (".pgm", write_face_capture),
     "ear": (".pgm", body_samples.write_ear_sample),

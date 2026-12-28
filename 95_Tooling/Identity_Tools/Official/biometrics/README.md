@@ -169,6 +169,43 @@ the whole report, and `--calibration-out` adds the modality's score models
 to a calibration file for `verify --calibration`. Use captures from separate
 sessions; frames from one sitting make the numbers look better than real use.
 
+## Making a synthetic test data set
+
+`python cli.py biometrics make-dataset <new folder>` writes synthetic people
+for all seventeen modalities, or the ones named with `--modalities`, in the
+layout `evaluate` reads:
+
+```
+<folder>/manifest.json
+<folder>/<modality>/person-001/capture-1.<ext>   capture 1 is the clean one
+<folder>/<modality>/person-001/capture-2.<ext>   later captures vary
+<folder>/attacks/<modality>/person-001/screen_replay-2.pgm
+<folder>/attacks/<modality>/person-001/halftone_print-2.pgm
+```
+
+`python cli.py biometrics evaluate face <folder>/face` then measures face on
+it. The attack images, for iris, face, ear, palmprint, periocular, finger vein
+and palm vein, sit in their own tree so they never count as genuine; pass
+them to `quality` or `verify` to test the attack screen. `--people` (default
+10, up to 1,000), `--captures` (3, from 2 to 20), `--seed` and `--no-attacks`
+set the size and content. The folder must be new or empty.
+
+Every person has their own traits, drawn from the seed: an eye's iris
+texture, a face's layout, a finger's core, delta and ridge flow, a voice's
+pitch and formants, and so on. Later captures vary the way a second sitting
+does: the head turns, the finger lands elsewhere, the light changes, the
+voice drifts slightly. The same tool version and seed write the same bytes,
+so a lab can share a seed instead of the files. `manifest.json` lists every
+file with its person, capture, kind, size and SHA-256, and
+`python cli.py biometrics check-dataset <folder>` re-checks them, exiting 1
+if anything is missing or changed.
+
+The data is synthetic. It is for testing software, settings and workflows,
+and for comparing one release with another; it says nothing about how the
+tool performs on real people. Fingerprint captures turn at most 6 degrees and
+video framing moves at most 1 pixel, less than real sensors see (KI-032,
+KI-033).
+
 ## Benchmarking on synthetic people
 
 `python cli.py biometrics benchmark` generates synthetic people with varied
@@ -185,9 +222,9 @@ repeat captures and measures, on people the calibration never saw:
 
 Every rate is shown as errors/attempts with a 95% upper bound, and the
 summary says when there are too few impostor attempts to show the target
-rate. `--modalities` picks from the fourteen modalities with a repeat-capture
-generator (voice, fingerprint and video have none); the default is the six
-fast record and hand modalities. Images and gait take about a second per
+rate. `--modalities` picks any of the seventeen; the default is the six fast
+record and hand modalities. The benchmark makes the same people as
+`make-dataset` with the same seed. Images and gait take about a second per
 capture. `--people` (20), `--captures` (3), `--seed`, `--no-attacks`,
 `--report-json` and `--calibration-out` are also available.
 

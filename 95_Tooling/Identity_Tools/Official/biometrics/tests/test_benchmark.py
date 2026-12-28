@@ -27,7 +27,7 @@ fastest generators -- so the run takes a few seconds.
 
 Edge cases
 ----------
-- Unknown and non-benchmarkable modalities, too few people and a capture
+- An unknown modality, no modality, too few people and a capture
   count out of range raise.
 - verify_identity is exercised with verify_modality patched out, because
   real verification needs the sealed store; the end-to-end path is covered
@@ -68,7 +68,7 @@ class BenchmarkTests(unittest.TestCase):
         cls.report = benchmark.run(FAST, people=6, captures=3, seed="test-benchmark")
 
     def test_bad_parameters_raise(self):
-        for kwargs in ({"modality_names": ["voice"]}, {"modality_names": ["nope"]},
+        for kwargs in ({"modality_names": ["nope"]},
                        {"modality_names": []}, {"modality_names": FAST, "people": 3},
                        {"modality_names": FAST, "captures": 1},
                        {"modality_names": FAST, "target_far": 0}):

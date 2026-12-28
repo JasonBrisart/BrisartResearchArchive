@@ -40,6 +40,8 @@ shows only what is still outstanding.
 | [KI-029](#ki-029-desktop-enrolment-takes-one-capture-per-modality-and-cannot-override-the-capture-checks) | Desktop enrolment takes one capture per modality and cannot override the capture checks | Low | Open: Official only |
 | [KI-030](#ki-030-calibrated-fusion-assumes-normal-score-models-and-the-shipped-workflow-fits-them-on-synthetic-people) | Calibrated fusion assumes normal score models, and the shipped workflow fits them on synthetic people | Medium | Open: Official only; needs real captures |
 | [KI-031](#ki-031-clearance-levels-and-calibrated-fusion-are-command-line-only) | Clearance levels and calibrated fusion are command-line only | Low | Open: Official only |
+| [KI-032](#ki-032-fingerprint-matching-drops-for-some-fingers-turned-more-than-about-5-degrees) | Fingerprint matching drops for some fingers turned more than about 5 degrees | Medium | Open |
+| [KI-033](#ki-033-video-matching-drops-when-the-face-is-framed-2-pixels-differently) | Video matching drops when the face is framed 2 pixels differently | Medium | Open |
 
 Resolved issues are listed at the end of this file.
 
@@ -671,6 +673,58 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   in the development environment without Tk.
 - **Next step:** Add a level choice and a calibration file picker to the
   verify dialog, with desktop tests on a machine with Tk.
+
+---
+
+## KI-032: Fingerprint matching drops for some fingers turned more than about 5 degrees
+
+- **Reported date:** 2026-12-28
+- **Severity:** Medium (false rejects when a finger is placed at an angle)
+- **Environment:** All releases with the ridge-flow fingerprint template;
+  found with the Official 1.15.0 synthetic finger generator.
+- **Component:** `biometrics/features/fingerprint_features.py` (`compare`)
+- **Steps to Reproduce:**
+  1. Render one synthetic finger with
+     `sample_generator.generate_fingerprint_capture_pixels` at 0 degrees and
+     again turned by -9 to +9 degrees, with no shift or noise.
+  2. Compare each turned impression with the first.
+- **Expected behavior:** Scores stay well above the 0.80 threshold across
+  this range; the header says compare() searches rotations.
+- **Actual behavior:** It depends on the finger. One synthetic finger scored
+  0.94 at 3 degrees, 0.69 to 0.74 at 6 degrees and about 0.53 at 9; others
+  stayed above 0.85 to 9 degrees. In a 20-person benchmark with turns up to
+  6 degrees, 2 of 20 genuine attempts were rejected at the default threshold.
+- **Tried / Ruled out:** Shift alone (1.6 pixels) scored 0.97, so placement
+  is not the cause; the turn is. Not yet traced inside the coarse 15-degree
+  rotation search.
+- **Next step:** Check whether the coarse rotation step misses the right
+  alignment for strongly curved flow fields, and whether a finer coarse step
+  or rotating about the core rather than the image centre fixes it.
+
+---
+
+## KI-033: Video matching drops when the face is framed 2 pixels differently
+
+- **Reported date:** 2026-12-28
+- **Severity:** Medium (false rejects when the camera or head shifts)
+- **Environment:** All releases with the appearance video template; found
+  with the Official 1.15.0 synthetic video generator.
+- **Component:** `biometrics/features/video_features.py` (`compare`)
+- **Steps to Reproduce:**
+  1. Render a synthetic person's clip, and the same clip with the face moved
+     2 pixels sideways.
+  2. Compare them.
+- **Expected behavior:** A shift of a few pixels in a 128-pixel frame costs
+  little; the header says compare() slides the templates to allow for it.
+- **Actual behavior:** A 2-pixel shift scored 0.72 and 0.74, under the 0.75
+  threshold, while a 15% side light scored 0.98. The template is pooled to
+  24 x 24 cells of about 5 pixels, so a shift of half a cell falls between the
+  whole-cell steps the comparison tries. Different people scored 0.56 and
+  0.69 in the same test, so the margin is small.
+- **Tried / Ruled out:** The generator keeps framing within 1 pixel so data
+  sets stay usable; that hides the problem rather than fixing it.
+- **Next step:** Add sub-cell alignment (interpolated half-cell shifts) to
+  compare(), then widen the generator's framing changes to match.
 
 ---
 

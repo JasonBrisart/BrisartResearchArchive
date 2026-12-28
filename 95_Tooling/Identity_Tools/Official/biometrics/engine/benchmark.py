@@ -26,8 +26,8 @@ rate is probably below 1%, not that it is zero.
 
 Public interface:
 - class BenchmarkError(ValueError) -- Raised on bad parameters.
-- BENCHMARK_MODALITIES -- Modalities that can be benchmarked (those with a
-  repeat-capture generator).
+- BENCHMARK_MODALITIES -- Modalities that can be benchmarked: all seventeen,
+  from sample_generator.CAPTURE_FILES.
 - upper_bound(errors, trials) -- 95% Wilson upper bound of an error rate.
 - run(modality_names, people=20, captures=3, seed="benchmark",
   target_far=0.001, attacks=True, workdir=None) -- The full report dict.
@@ -39,7 +39,7 @@ Depends on (project modules):
 - biometrics.codecs.pgm
 - biometrics.engine.fusion, modalities
 - biometrics.features.presentation_attack
-- biometrics.samples.attack_samples, sample_generator
+- biometrics.samples.attack_samples, dataset (person_seed), sample_generator
 Standard library: itertools, math, tempfile, pathlib.
 Imported by: biometrics/app.py (``benchmark`` command).
 Covered by tests: biometrics/tests/test_benchmark.py.
@@ -57,7 +57,7 @@ Settings / parameters
 
 Edge cases
 ----------
-- An unknown or non-benchmarkable modality, fewer than 4 people, or a
+- An unknown modality, fewer than 4 people, or a
   capture count outside 2 to 10 raises BenchmarkError.
 - A capture that fails to extract raises BenchmarkError naming it; synthetic
   captures should always extract, so this is a bug, not noise.
@@ -95,7 +95,7 @@ from pathlib import Path
 from biometrics.codecs import pgm
 from biometrics.engine import fusion, modalities
 from biometrics.features import presentation_attack
-from biometrics.samples import attack_samples, sample_generator
+from biometrics.samples import attack_samples, dataset, sample_generator
 
 BENCHMARK_MODALITIES = tuple(sorted(sample_generator.CAPTURE_FILES))
 MIN_PEOPLE = 4
@@ -146,7 +146,7 @@ def _make_captures(names, people, captures, seed, workdir) -> tuple:
     for modality in names:
         suffix, writer = sample_generator.CAPTURE_FILES[modality]
         for person in range(people):
-            person_seed = f"{seed}-person-{person}"
+            person_seed = dataset.person_seed(seed, person)
             for capture in range(captures):
                 path = Path(workdir) / f"{modality}_{person}_{capture}{suffix}"
                 writer(path, person_seed, capture)

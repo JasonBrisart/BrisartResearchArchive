@@ -12,6 +12,9 @@ Public interface:
 - class AppError(ValueError) -- Raised for user-facing CLI failures (bad
   arguments, missing files).
 - command_make_samples(args)
+- command_make_dataset(args) / command_check_dataset(args) -- Write a
+  synthetic data set, and check one against its manifest
+  (biometrics/samples/dataset.py).
 - command_enroll(args)
 - command_verify(args)
 - command_quality(args) -- Run the enrolment quality checks and attack
@@ -86,6 +89,7 @@ Depends on (project modules):
 - biometrics.config.settings (biometrics/config/settings.py)
 - biometrics.engine.enrollment (biometrics/engine/enrollment.py)
 - biometrics.engine.benchmark, evaluation, fusion (biometrics/engine/)
+- biometrics.samples.dataset, sample_generator (biometrics/samples/)
 - biometrics.features.capture_quality, presentation_attack
   (biometrics/features/)
 - biometrics.engine.modalities (biometrics/engine/modalities.py)
@@ -96,7 +100,6 @@ Depends on (project modules):
 - biometrics.identity.identity_record (biometrics/identity/identity_record.py)
 - biometrics.identity.identity_store (biometrics/identity/identity_store.py)
 - biometrics.reports.report_writer (biometrics/reports/report_writer.py)
-- biometrics.samples.sample_generator (biometrics/samples/sample_generator.py)
 - common.atomic_io (common/atomic_io.py)
 - crypto.keyring (crypto/keyring.py)
 - biometrics.codecs.video (biometrics/codecs/video.py)
@@ -196,9 +199,15 @@ Commands (each takes the options listed under it):
   - --curve-csv, --report-json: optional output files.
   - --calibration-out FILE: add the modality's score model to a fusion
     calibration file.
+- make-dataset -- write a synthetic data set in the evaluate layout.
+  - output_dir (positional; must be new or empty), --modalities (default
+    all seventeen), --people (10), --captures (3), --seed, --no-attacks.
+- check-dataset -- re-hash a data set against its manifest; exits 1 on any
+  missing or changed file.
 - benchmark -- error rates on synthetic people: each modality alone, every
   decision rule and clearance level together, and the attack screen.
-  - --modalities (default BENCHMARK_DEFAULT_MODALITIES, the six fast ones),
+  - --modalities (any of the seventeen; default BENCHMARK_DEFAULT_MODALITIES,
+    the six fast ones),
     --people (20), --captures (3), --seed, --target-far (0.001),
     --no-attacks, --report-json, --calibration-out.
 - inspect -- show a non-secret summary of one identity.
@@ -325,7 +334,7 @@ from biometrics.identity import encryption_migration, keyring_access
 from biometrics.identity.identity_record import public_summary
 from biometrics.identity.identity_store import IdentityStore, IdentityStoreError
 from biometrics.reports import report_writer
-from biometrics.samples import sample_generator
+from biometrics.samples import dataset, sample_generator
 from common.atomic_io import (
     SENSITIVE_FILE_MODE,
     atomic_write_bytes,
@@ -507,6 +516,39 @@ def _modality_sources(args) -> dict:
     if not sources:
         raise AppError(f"at least one of {_OPTION_LIST} is required.")
     return sources
+
+
+def command_make_dataset(args) -> int:
+    """Write a synthetic data set in the layout evaluate reads."""
+    def progress(modality, done, total):
+        if done == total or done % 10 == 0:
+            print(f"  {modality}: {done}/{total} people", flush=True)
+
+    names = args.modalities or None
+    print(f"writing {args.people} synthetic people x {args.captures} captures of "
+          f"{', '.join(names) if names else 'all modalities'} to {args.output_dir} ...", flush=True)
+    try:
+        manifest = dataset.write_dataset(
+            args.output_dir, modalities=names, people=args.people, captures=args.captures,
+            seed=args.seed, attacks=not args.no_attacks, progress=progress)
+    except dataset.DatasetError as exc:
+        raise AppError(str(exc)) from exc
+    attacks = sum(1 for f in manifest["files"] if f["kind"] != "capture")
+    print(f"wrote {len(manifest['files']) - attacks} captures and {attacks} attack images; "
+          f"manifest {Path(args.output_dir) / dataset.MANIFEST_NAME}")
+    first = manifest["modalities"][0]
+    print(f"measure one with: python cli.py biometrics evaluate {first} "
+          f"{Path(args.output_dir) / first}")
+    return 0
+
+
+def command_check_dataset(args) -> int:
+    """Re-hash every file a data set's manifest lists."""
+    problems = dataset.verify_dataset(args.output_dir)
+    for problem in problems:
+        print(f"  - {problem}")
+    print("data set intact" if not problems else f"{len(problems)} problem(s) found")
+    return 0 if not problems else 1
 
 
 def command_enroll(args) -> int:
@@ -921,6 +963,28 @@ def build_parser() -> argparse.ArgumentParser:
     )
     make_samples.add_argument("--output-dir", default=None)
     make_samples.set_defaults(handler=command_make_samples)
+
+    make_dataset = subparsers.add_parser(
+        "make-dataset", help="write a synthetic test data set (people x captures, plus attacks).",
+    )
+    make_dataset.add_argument("output_dir", help="new or empty folder to write into.")
+    make_dataset.add_argument("--modalities", nargs="+", default=None,
+                              choices=sorted(sample_generator.CAPTURE_FILES),
+                              help="modalities to generate (default: all).")
+    make_dataset.add_argument("--people", type=int, default=10,
+                              help=f"synthetic people (default 10, at most {dataset.MAX_PEOPLE}).")
+    make_dataset.add_argument("--captures", type=int, default=3,
+                              help=f"captures per person (default 3, 2 to {dataset.MAX_CAPTURES}).")
+    make_dataset.add_argument("--seed", default="dataset", help="seed; the same seed makes the same data.")
+    make_dataset.add_argument("--no-attacks", action="store_true",
+                              help="skip the screen-replay and halftone-print attack images.")
+    make_dataset.set_defaults(handler=command_make_dataset)
+
+    check_dataset = subparsers.add_parser(
+        "check-dataset", help="check a synthetic data set against its manifest.",
+    )
+    check_dataset.add_argument("output_dir", help="folder holding manifest.json.")
+    check_dataset.set_defaults(handler=command_check_dataset)
 
     record_video = subparsers.add_parser(
         "record-video", help="generate a synthetic video capture file."

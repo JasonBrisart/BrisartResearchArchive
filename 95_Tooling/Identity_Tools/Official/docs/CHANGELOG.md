@@ -4,6 +4,43 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.15.0] - 2026-12-28 - Official Synthetic Test Data Sets for All Seventeen Modalities
+
+This release lets a lab make its own test data, in Official only. `make-dataset` writes synthetic people for any or all of the seventeen modalities, several varied captures of each, and screen-replay and halftone-print attacks of the camera captures, in the folder layout `evaluate` reads. A manifest records every file's SHA-256, and `check-dataset` confirms a copied data set is complete and unchanged. The same version and seed write the same bytes, so a seed can be shared instead of the files.
+
+To make this possible, fingerprint, voice and video gain repeat-capture generators with real per-person traits, so all seventeen modalities can now be generated and benchmarked; until now those three could not. Building them surfaced two matcher weaknesses, now recorded: some fingerprints lose their match when turned more than about 5 degrees (KI-032), and video loses it when the face is framed 2 pixels differently (KI-033).
+
+No stored format, template, matcher, threshold, cryptographic primitive or dependency changes, and nothing needs to be migrated. `make-samples` and the single-sample generators write exactly the same bytes as in 1.14.0 (checked for all seventeen modalities with one seed). `benchmark` now accepts voice, fingerprint and video, and its synthetic people are the ones `make-dataset` makes with the same seed.
+
+On 20 synthetic people (10 calibrating, 10 measured: 20 genuine and 180 impostor attempts), the three new generators gave:
+
+| Modality | False accepts at default threshold | False rejects at default threshold | Equal-error rate |
+| --- | --- | --- | --- |
+| Voice | 0/180 | 0/20 | 0% |
+| Fingerprint | 0/180 | 2/20 (KI-032) | 0% |
+| Video | 5/180 | 0/20 | 0.28% |
+
+Combined, the calibrated rule at every clearance level and the margin rule accepted none of the 180 impostors and rejected none of the 20 genuine attempts; any-one-may-match accepted 5. These are synthetic people; the numbers do not carry over to real people or devices (KI-013).
+
+### Added
+
+- **`biometrics/samples/dataset.py`.** `write_dataset(output_dir, modalities=None, people=10, captures=3, seed="dataset", attacks=True, progress=None)` writes `<modality>/person-NNN/capture-N.<ext>` for each person and capture, `attacks/<modality>/person-NNN/<attack>-N.pgm` for every later capture of iris, face, ear, palmprint, periocular, finger vein and palm vein, and `manifest.json` (format `brisart-identity-tools/synthetic-dataset/v1`, tool version, seed, counts, a synthetic-data note, and path, modality, person, capture, kind, size and SHA-256 for every file). It refuses an output folder that exists and is not empty, an unknown modality, fewer than 2 or more than 1,000 people, captures outside 2 to 20, and an empty seed, before writing anything. `verify_dataset(output_dir)` re-hashes every listed file and reports missing ones, changed ones, and manifest paths that leave the folder. `person_seed(seed, index)` is the one definition of a synthetic person's seed, shared with `benchmark.py`.
+- **`make-dataset` and `check-dataset` commands** in `biometrics/app.py` (`command_make_dataset`, `command_check_dataset`). `make-dataset` prints progress per modality and the `evaluate` command for the result; `check-dataset` exits 1 on any problem.
+- **Repeat-capture generators** in `biometrics/samples/sample_generator.py`: `generate_fingerprint_capture_pixels` / `write_fingerprint_capture` (each finger has its own core, delta, ridge spacing and four ridge-flow bends; later impressions turn up to 6 degrees, shift up to 3 pixels, press lighter, and add noise and a dry patch), `generate_voice_capture` / `write_voice_capture` (each speaker has their own pitch, three formants and harmonic tilt, with two pauses; later recordings move pitch up to 2% and formants up to 1.5%, add vibrato, change loudness up to 30% and add hiss), and `generate_video_capture_frames` / `write_video_capture` (the person's synthetic face moving slightly from frame to frame, enough to pass the liveness check; later clips are framed up to 1 pixel differently and lit up to 15% from one side). `CAPTURE_FILES` now covers all seventeen modalities.
+- **Tests.** `biometrics/tests/test_dataset.py` (8 tests): layout, manifest and attacks only for camera modalities; `evaluate` reads the result; same seed gives the same bytes and another seed different ones; the checker catches a missing file, a changed file and an escaping path; bad parameters and a used folder are refused; every modality has a capture writer; the fingerprint, voice and video generators keep each person's captures closer than other people's and below threshold for impostors; and both commands work end to end.
+
+### Changed
+
+- **`biometrics/engine/benchmark.py`** takes its person seeds from `dataset.person_seed`, so its people match `make-dataset`'s with the same seed; `BENCHMARK_MODALITIES` is now all seventeen. `test_benchmark.py` no longer expects voice to be refused.
+- **`biometrics/README.md`** adds "Making a synthetic test data set" and updates the benchmark section.
+- **`docs/KNOWN_ISSUES.md`** adds KI-032 (fingerprint rotation) and KI-033 (video framing). The generators keep fingerprint turns within 6 degrees and video framing within 1 pixel, less than real sensors see, so data sets stay usable; the entries record what this hides.
+
+### Tests
+
+The fast suite ran 738 tests in the development environment: 488 passed, 44 were skipped because Tk is unavailable, and 206 failed or errored because `97_Encryption` was not present beside `95_Tooling` there. They are the same 206 tests that fail on the unmodified 1.13.0 tree in that environment, and every one stops at `EncryptionNotFoundError` or the encryption-link check. All new and changed tests passed. A full `make-dataset` of all seventeen modalities (4 people x 2 captures, 136 captures and 56 attack images) was generated, checked with `check-dataset`, and evaluated for voice, fingerprint, video, face and DNA; `quality` passed the new voice, fingerprint and video captures and flagged the attack images. The sealed enrol-and-verify flow tests, the desktop tests and the slow real-KDF suite were **not run** for this release.
+
+---
+
 ## [1.14.0] - 2026-12-28 - Official Calibrated Fusion, Clearance Levels and Benchmarking
 
 This release is about deciding on several modalities at once, and about measuring how well that works, in Official only. `verify --calibration FILE` combines modalities as log-likelihood ratios fitted from measured genuine and impostor scores, instead of guessed weights. Modalities read from the same body part now count once. `verify --clearance standard|elevated|high` asks for more independent evidence before accepting. A new `benchmark` command measures every modality, every decision rule and the attack screen on synthetic people, with counts and 95% upper bounds on every rate. `evaluate --calibration-out` builds a calibration file from a lab's own captures.
