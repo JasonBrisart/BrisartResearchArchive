@@ -70,7 +70,8 @@ Known limitations
 - Real palmprint systems capture under controlled light, often near-infrared
   or with a contact plate; tuned and measured on synthetic palms only.
 - Extraction is pure Python: about a second per image.
-- No presentation-attack detection (KI-021).
+- Only the screen-and-print pattern screen in presentation_attack.py guards
+  against reproductions; a good photographic print can pass (KI-021).
 
 Examples
 --------

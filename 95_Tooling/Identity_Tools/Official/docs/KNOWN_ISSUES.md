@@ -29,12 +29,15 @@ shows only what is still outstanding.
 | [KI-018](#ki-018-decrypting-a-single-file-replaces-an-existing-output-file) | Decrypting a single file replaces an existing output file | Low | Open |
 | [KI-019](#ki-019-voice-matching-leans-on-pitch-after-the-noise-hardening) | Voice matching leans on pitch after the noise hardening | Medium | Open: needs real-device captures |
 | [KI-020](#ki-020-owner-only-file-modes-do-not-apply-on-windows-or-to-files-written-earlier) | Owner-only file modes do not apply on Windows or to files written earlier | Medium | Open |
-| [KI-021](#ki-021-camera-based-modalities-other-than-video-have-no-presentation-attack-detection) | Camera-based modalities other than video have no presentation-attack detection | High | Open: Official only; needs capture-device support |
+| [KI-021](#ki-021-camera-modalities-have-only-a-heuristic-screen-against-presentation-attacks) | Camera modalities have only a heuristic screen against presentation attacks | High | Open: Official only; needs capture-device support |
 | [KI-022](#ki-022-face-matching-needs-a-cropped-aligned-front-facing-face) | Face matching needs a cropped, aligned, front-facing face | Medium | Open: Official only |
 | [KI-023](#ki-023-identities-with-a-template-of-a-newer-modality-cannot-be-opened-by-older-releases) | Identities with a template of a newer modality cannot be opened by older releases | Medium | Open: needs a decision for LTS-2028 |
 | [KI-024](#ki-024-signature-keystroke-dna-saliva-and-breath-trust-their-input-files) | Signature, keystroke, DNA, saliva and breath trust their input files | High | Open: Official only; needs capture-device support |
 | [KI-025](#ki-025-saliva-and-breath-identification-are-unproven-and-breath-is-the-weakest-modality) | Saliva and breath identification are unproven, and breath is the weakest modality | Medium | Open: needs real samples |
 | [KI-026](#ki-026-dna-matching-counts-agreeing-loci-and-ignores-how-common-a-profile-is) | DNA matching counts agreeing loci and ignores how common a profile is | Medium | Open: Official only |
+| [KI-027](#ki-027-periocular-is-the-least-accurate-camera-modality) | Periocular is the least accurate camera modality | Medium | Open: Official only; needs real captures |
+| [KI-028](#ki-028-combined-score-weights-are-not-fitted-to-data-and-assume-independent-modalities) | Combined-score weights are not fitted to data and assume independent modalities | Medium | Open: Official only; needs real captures |
+| [KI-029](#ki-029-desktop-enrolment-takes-one-capture-per-modality-and-cannot-override-the-capture-checks) | Desktop enrolment takes one capture per modality and cannot override the capture checks | Low | Open: Official only |
 
 Resolved issues are listed at the end of this file.
 
@@ -158,7 +161,9 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   The `voice`, `fingerprint`, and `video` biometric modalities; in
   Official 1.11.0 and later also `iris` and `face`; in Official 1.12.0 and
   later also `ear`, `palmprint`, `hand_geometry`, `gait`, `signature`,
-  `keystroke`, `dna`, `saliva` and `breath`.
+  `keystroke`, `dna`, `saliva` and `breath`; in Official 1.13.0 and later
+  also `periocular`, `finger_vein` and `palm_vein`, and the capture-quality
+  and presentation-attack thresholds.
 - **Component:** `biometrics/features/voice_features.py`,
   `biometrics/features/fingerprint_features.py`,
   `biometrics/features/video_features.py`, `biometrics/engine/modalities.py`
@@ -170,8 +175,8 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   3. Compare the rates at which the right person is rejected and the wrong
      person is accepted with the intended operating point.
 - **Expected behavior:** The default thresholds (voice 0.85, fingerprint 0.80,
-  video 0.75; in Official also iris 0.72 and face 0.78, and from 1.12.0 the
-  nine thresholds listed in `biometrics/engine/modalities.py`) give a low
+  video 0.75; in Official also iris 0.72 and face 0.78, and from 1.12.0 and
+  1.13.0 the thresholds listed in `biometrics/engine/modalities.py`) give a low
   false-acceptance rate and an acceptable false-rejection rate on the capture
   devices actually in use.
 - **Actual behavior:** Unknown. The score mappings (`DISTANCE_SCALE` in the
@@ -185,13 +190,18 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   very short recordings, and a different microphone move it; the fingerprint
   template stores ridge flow only and has no minutiae, so it separates fingers
   by overall pattern; the video template is an appearance image, not a face
-  model, and needs consistent framing.
+  model, and needs consistent framing. The 1.13.0 sharpness minimums
+  (`biometrics/features/capture_quality.py`) and the attack-pattern
+  threshold (`biometrics/features/presentation_attack.py`) were also set on
+  synthetic captures.
 - **Tried / Ruled out:** The extractors and matchers are covered by
   deterministic tests (`test_voice_features.py`, `test_fingerprint_features.py`,
   `test_video_features.py`). They show the code behaves as designed on
   generated inputs. They say nothing about real-world error rates.
 - **Next step:** Collect real captures from the capture devices in use, from
-  several people over several sessions. Re-derive `DISTANCE_SCALE` and
+  several people over several sessions, and run
+  `python cli.py biometrics evaluate <modality> <folder>` on them (Official
+  1.13.0 and later) for the error rates and a suggested threshold. Re-derive `DISTANCE_SCALE` and
   `SCORE_POWER` from them, then set the thresholds in
   `biometrics/engine/modalities.py`. Until then treat biometric verification as
   a convenience check, not as strong authentication.
@@ -334,33 +344,41 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 
 ---
 
-## KI-021: Camera-based modalities other than video have no presentation-attack detection
+## KI-021: Camera modalities have only a heuristic screen against presentation attacks
 
 - **Reported date:** 2026-12-28
 - **Severity:** High (where a biometric decision controls access)
-- **Environment:** Official 1.11.0 and later (`iris`, `face`), and Official
-  1.12.0 and later (`ear`, `palmprint`, `hand_geometry`, `gait`); all
-  platforms. None of these modalities is in LTS-2028.
-- **Component:** `biometrics/features/iris_features.py`,
-  `biometrics/features/face_features.py`,
-  `biometrics/features/ear_features.py`,
-  `biometrics/features/palmprint_features.py`,
-  `biometrics/features/hand_geometry_features.py`,
-  `biometrics/features/gait_features.py`
+- **Environment:** Official 1.11.0 and later (`iris`, `face`), 1.12.0 and
+  later (`ear`, `palmprint`, `hand_geometry`, `gait`) and 1.13.0 and later
+  (`periocular`, `finger_vein`, `palm_vein`); all platforms. None of these
+  modalities is in LTS-2028.
+- **Component:** `biometrics/features/presentation_attack.py`, the feature
+  modules of the modalities above
 - **Steps to Reproduce:**
   1. Enrol one of these modalities from a capture of a person.
-  2. Verify with a printed photograph or a screen image of the same eye, face,
-     ear, palm or hand, or a replayed recording of them walking.
+  2. Verify with a high-resolution print of the same eye, face, ear, palm or
+     vein image, a silhouette cut-out of the hand, or a replayed recording of
+     the person walking.
 - **Expected behavior:** A reproduction is refused.
-- **Actual behavior:** It is processed like a live capture and can match. The
-  video modality has a motion check (KI-001); these have none. Gait needs
-  movement to be extracted at all, but a replayed clip moves.
-- **Tried / Ruled out:** Single still images carry little liveness evidence.
-  Pupil response to light, eye movement, texture, depth and blood-flow cues
-  need a controlled capture device, which the tools do not drive.
+- **Actual behavior:** Since 1.13.0, iris, face, ear, palmprint, periocular,
+  finger-vein and palm-vein captures are screened for the regular grid that a
+  screen or a halftone print leaves, at enrolment and at verification. A
+  reproduction without such a grid -- a photographic print, a screen too fine
+  for the camera to resolve, a mask, a prosthetic, a patterned contact lens --
+  is processed like a live capture and can match. Hand geometry and gait are
+  not screened. Before 1.13.0 there was no screen at all.
+- **Tried / Ruled out:** On synthetic captures (8 people, 4 captures each,
+  in each of the seven screened modalities), the 224 genuine images scored
+  at most 0.24 against the 0.45 threshold, and the 448 screen replays (grid
+  pitch 2 to 5 pixels) and halftone prints (cells of 3 to 6 pixels) made
+  from them at least 0.52. The synthetic attacks are
+  axis-aligned and strong; real ones vary. Single still images carry little
+  liveness evidence: pupil response to light, eye movement, depth and
+  blood-flow cues need a controlled capture device, which the tools do not
+  drive.
 - **Next step:** Do not use any of these as the only check for access.
-  Presentation-attack detection needs capture-device support and real
-  attack samples to evaluate against.
+  Evaluate the screen against real attack samples from the cameras in use,
+  and add device-based liveness checks when a capture device is supported.
 
 ---
 
@@ -392,11 +410,13 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 
 - **Reported date:** 2026-12-28
 - **Severity:** Medium (loss of access when moving back to an older release)
-- **Environment:** Official 1.11.0 and later writing `iris` or `face`, and
+- **Environment:** Official 1.11.0 and later writing `iris` or `face`,
   Official 1.12.0 and later writing `ear`, `palmprint`, `hand_geometry`,
-  `gait`, `signature`, `keystroke`, `dna`, `saliva` or `breath`; read by
-  LTS-2028 1.3.x, LTS-2028 1.4.x, Official 1.10.10 and earlier, and (for
-  the 1.12.0 modalities) Official 1.11.0. All platforms.
+  `gait`, `signature`, `keystroke`, `dna`, `saliva` or `breath`, and Official
+  1.13.0 and later writing `periocular`, `finger_vein` or `palm_vein`; read
+  by LTS-2028 1.3.x, LTS-2028 1.4.x, Official 1.10.10 and earlier, (for the
+  1.12.0 modalities) Official 1.11.0, and (for the 1.13.0 modalities)
+  Official 1.12.0. All platforms.
 - **Component:** `biometrics/identity/identity_record.py` (`validate_record`)
 - **Steps to Reproduce:**
   1. With Official 1.12.0, enrol an identity with `--iris` or `--ear`.
@@ -410,7 +430,10 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Tried / Ruled out:** Confirmed by enrolling with Official 1.11.0 and
   loading with LTS-2028 1.4.x. Official itself loads records from every
   earlier release. The 1.12.0 case follows from the same check and was not
-  run separately against a 1.11.0 tree.
+  run separately against a 1.11.0 tree. A 1.13.0 template holding several
+  captures of a modality the older release knows is not affected: Official
+  1.12.0 was run on one (palmprint, three captures) and verified against its
+  first capture.
 - **Next step:** Decide whether LTS-2028 should accept records with
   templates it does not know and ignore those templates, as a compatibility
   correction. Until then, keep identities that an older release must read
@@ -507,6 +530,90 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Next step:** If DNA matching is to be relied on, add frequency tables
   chosen for the population served and report a likelihood ratio, and
   raise the minimum loci compared.
+
+---
+
+## KI-027: Periocular is the least accurate camera modality
+
+- **Reported date:** 2026-12-28
+- **Severity:** Medium (wrong acceptances and rejections)
+- **Environment:** Official 1.13.0 and later; all platforms. The
+  `periocular` modality.
+- **Component:** `biometrics/features/periocular_features.py`
+- **Steps to Reproduce:**
+  1. Enrol 25 synthetic people from `body_samples.generate_periocular_pixels`
+     (capture 0) and verify each against re-captures 1-3 of themselves and of
+     everyone else.
+  2. Count rejected genuine and accepted impostor comparisons at the default
+     threshold of 0.77.
+- **Expected behavior:** Error rates comparable to the other camera
+  modalities.
+- **Actual behavior:** On the 25 held-out synthetic people (75 genuine and
+  1,800 impostor comparisons), periocular rejects 5.3% of genuine captures
+  and accepts 3.0% of impostors, with an equal-error rate of 4.0%. Every eye
+  region shares the same layout -- brow above lid above eye -- so the shape
+  descriptor separates people less than it does for ears or faces.
+- **Tried / Ruled out:** The threshold was chosen on a separate set of 25
+  synthetic people to balance the two error rates; no threshold separates
+  them cleanly.
+- **Next step:** Use periocular beside other modalities, for example with
+  `verify --fusion`, where its weight (1.5) is below face and iris. A
+  texture descriptor of the skin around the eye is the likely improvement;
+  measure it with `evaluate` on real crops first.
+
+---
+
+## KI-028: Combined-score weights are not fitted to data and assume independent modalities
+
+- **Reported date:** 2026-12-28
+- **Severity:** Medium (combined decisions may be wrong in either direction)
+- **Environment:** Official 1.13.0 and later; all platforms. `verify
+  --fusion` and the combined score shown by every `verify`.
+- **Component:** `biometrics/engine/fusion.py`
+- **Steps to Reproduce:**
+  1. Verify with `--fusion` and two modalities taken from one capture, such
+     as face and periocular from the same photo, or palmprint and palm vein
+     from the same hand.
+- **Expected behavior:** Correlated modalities count as one piece of
+  evidence, and weights reflect measured accuracy on the devices in use.
+- **Actual behavior:** Each modality counts in full, so two views of one
+  capture add up as if they were independent, and the weights (3.0 for iris,
+  fingerprint and DNA down to 0.5 for saliva and breath) rank modalities by
+  how they are generally reported to perform, not by measurement. Scores are
+  scaled linearly on each side of the threshold, which assumes evenly spread
+  scores.
+- **Tried / Ruled out:** On synthetic captures, fusion accepts a genuine
+  person whose breath capture failed and rejects an impostor whose only
+  match was breath (`test_enrolment_checks_flow.py`). These show the rule
+  works as designed, not that its weights suit real data.
+- **Next step:** Fit weights from real genuine and impostor scores per
+  modality (from `evaluate`), and group modalities read from one capture so
+  they count once.
+
+---
+
+## KI-029: Desktop enrolment takes one capture per modality and cannot override the capture checks
+
+- **Reported date:** 2026-12-28
+- **Severity:** Low (feature gap)
+- **Environment:** Official 1.13.0 and later; the desktop interface.
+- **Component:** `gui/widgets/dialogs.py` (`ModalityPathDialog`),
+  `gui/tabs/tab_biometrics.py`
+- **Steps to Reproduce:**
+  1. Open Biometrics, Enroll, and try to choose three face images.
+  2. Enrol a capture that the quality check refuses.
+- **Expected behavior:** Several captures per modality, and the same
+  overrides the command line has.
+- **Actual behavior:** Each modality has one path field, so one capture is
+  enrolled. A refused capture shows the reason and cannot be enrolled from
+  the desktop; `--allow-low-quality` and `--skip-attack-check` exist only on
+  the command line. Verification in the desktop does offer the combined-score
+  rule.
+- **Tried / Ruled out:** Not attempted in 1.13.0: the desktop tests cannot
+  run in the development environment without Tk, and the dialog change was
+  kept to the verification rule.
+- **Next step:** Let each enrolment field take several files and add the two
+  overrides as check boxes, with desktop tests run on a machine with Tk.
 
 ---
 

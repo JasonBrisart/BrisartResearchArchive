@@ -92,8 +92,9 @@ Known limitations
 - The outer boundary is assumed concentric with the pupil, eyelids are
   handled only by masking unusual brightness, and off-axis gaze is not
   corrected.
-- There is no presentation-attack detection: a good printed photograph or a
-  screen image of an eye is processed like a live eye (KI-021).
+- Presentation attacks are screened only for screen and print patterns
+  (presentation_attack.py, run by enrolment and verification, not here); a
+  good photographic print of an eye can pass (KI-021).
 
 Examples
 --------

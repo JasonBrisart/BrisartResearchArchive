@@ -1,9 +1,13 @@
 # Biometrics
 
-Research-grade, local enrollment and verification for fourteen modalities:
-voice, fingerprint, video, iris, face, ear, palmprint, hand geometry, gait,
-signature, keystroke rhythm, DNA profiles, saliva spectra and breath
-recordings.
+Research-grade, local enrollment and verification for seventeen modalities:
+voice, fingerprint, video, iris, face, periocular, ear, palmprint, finger
+vein, palm vein, hand geometry, gait, signature, keystroke rhythm, DNA
+profiles, saliva spectra and breath recordings. Enrolment checks each capture
+for quality and, for camera images, for screen and print patterns; several
+captures can be enrolled per modality; verification can decide on a weighted
+combination of modalities; and `evaluate` measures error rates on a lab's own
+captures.
 
 The implementation uses standard-library Python for decoding, feature
 extraction, matching, storage, and integration with BSR2. It does not use a
@@ -18,8 +22,11 @@ trained biometric model or a cloud recognition service.
 | Video | BRVID grayscale frame sequences | Illumination-normalised appearance image (24 x 24), temporal median over frames |
 | Iris | Supported PGM or PNG eye images | 2,048-bit iris code from the unwrapped iris ring, with a mask of the bits that can be trusted |
 | Face | Supported PGM or PNG front-facing face crops | Gradient-direction descriptors for five regions: eyebrows, left eye, right eye, nose, mouth |
+| Periocular | Supported PGM or PNG crops of one eye with its lids and brow | Gradient-direction descriptor on a 12 x 8 cell grid |
 | Ear | Supported PGM or PNG side-view ear crops | Gradient-direction descriptor of the whole ear on an 8 x 12 cell grid |
 | Palmprint | Supported PGM or PNG images of the centre of the palm | Competitive code: the dominant line direction at 32 x 32 points, with a mask |
+| Finger vein | Supported PGM or PNG near-infrared finger images | Binary vein map, 96 x 40 |
+| Palm vein | Supported PGM or PNG near-infrared images of the centre of the palm | Binary vein map, 64 x 64 |
 | Hand geometry | Supported PGM or PNG silhouettes of a flat right hand | Four finger lengths and sixteen widths, relative to palm width |
 | Gait | BRVID clips of a person walking past a still camera | Gait energy image (32 x 22 average silhouette) and stride time |
 | Signature | CSV pen-tablet recording: `t_ms,x,y,pressure` | 96 time-resampled points of position, velocity and pressure, plus duration and pen lifts |
@@ -55,8 +62,12 @@ templates have different shapes:
   shifts), and the overall score is their mean weighted by region importance
   and image quality, so a hidden or blurred region counts for less.
   `verify` prints the region scores under the face line.
-- Ear: the best correlation between the enrolled descriptor and the probe's
-  at shifts of up to 2 pixels.
+- Periocular and ear: the best correlation between the enrolled descriptor
+  and the probe's at shifts of up to 2 pixels.
+- Finger and palm vein: the maps are slid over each other (up to 5 pixels
+  along a finger and 3 across, 3 each way for a palm), and the score is the
+  mean of the two shares of vein pixels that land on or next to a vein of
+  the other map.
 - Palmprint: one minus the mean angular difference of line directions over
   points valid in both, relative to the 1.5 steps unrelated palms average,
   at the best of small shifts.
@@ -79,6 +90,58 @@ templates have different shapes:
 
 Scores are similarity measurements, not identity probabilities or confidence
 levels calibrated against a real-world population.
+
+A template can hold up to five captures (`enroll --face a.pgm b.pgm c.pgm`).
+Verification compares the probe with each and keeps the best score, and
+`verify` says which capture it was. Each capture must match at least one of
+the others at enrolment, so a capture of the wrong person is caught then.
+
+## Deciding on several modalities
+
+`verify` has three rules. By default every requested modality must match.
+`--any-match` accepts if any one does. `--fusion` decides on a combined
+score: each modality's score becomes its distance above or below its own
+threshold, scaled to -1 to +1, and the combined score is their weighted mean,
+accepted at 0 or above. Weights run from 3.0 (iris, fingerprint, DNA) down
+to 0.5 (saliva, breath), set by how distinctive each modality is generally
+reported to be, not fitted to data (KI-028). A failed video liveness check or
+a flagged presentation attack rejects the whole verification under fusion.
+The combined score is printed under every rule.
+
+## Capture checks at enrolment
+
+Before a template is made, each capture is checked:
+
+- Images: at least 32 pixels a side, a grey-level spread of at least 8,
+  at most 25% of pixels pure black or white, and, for iris, face, ear,
+  palmprint and periocular, enough sharpness (how much detail a further
+  5 x 5 blur would remove).
+- Voice: at least 0.5 s, loud enough, and almost no clipped samples.
+- Video and gait: at least 4 frames with visible contrast.
+
+Signature, keystroke, DNA, saliva and breath files are checked by their own
+readers instead. `--allow-low-quality` enrols a capture anyway, and
+`python cli.py biometrics quality --face f.pgm ...` runs the checks without
+enrolling.
+
+Camera images of the iris, face, ear, palmprint, periocular, finger vein and
+palm vein are also screened for the regular grid that a phone or monitor
+screen, or a halftone print, leaves in a photo of it. A flagged capture is
+refused at enrolment, and a flagged probe scores 0 at verification.
+`--skip-attack-check` turns the screen off. This is a heuristic: a
+high-resolution print, a mask or a patterned contact lens leaves no such
+grid and passes (KI-021).
+
+## Measuring error rates on your own captures
+
+`python cli.py biometrics evaluate <modality> <folder>` reads a folder with
+one sub-folder per person, each holding that person's captures. It compares
+every pair of captures, reports the false accept and false reject rates at
+the current threshold, the equal-error rate, and the lowest threshold that
+keeps false accepts at or below `--target-far` (default 1%).
+`--curve-csv` writes the rates at every 0.01 of threshold, and
+`--report-json` the whole report. Use captures from separate sessions;
+frames from one sitting make the numbers look better than real use.
 
 Default acceptance thresholds come from
 `biometrics/engine/modalities.py`. Each module's score mapping was calibrated
@@ -152,7 +215,7 @@ The default motion threshold has not been calibrated against representative
 real-camera data. Voice and fingerprint matching do not provide equivalent
 liveness checks.
 
-## Iris and face input
+## Iris, face and periocular input
 
 Iris images should show one open eye, roughly centred, with the pupil as the
 darkest region. Real iris systems photograph the eye in near-infrared light;
@@ -164,9 +227,24 @@ Face images must already be cropped to the face: front-facing, eyes level,
 the face filling the frame, as the synthetic samples are. There is no face
 detection or alignment step (KI-022).
 
-Neither modality has presentation-attack detection: a printed photo or a
-screen showing an eye or a face is processed like the real thing (KI-021).
-Match thresholds are calibrated on synthetic samples only (KI-013).
+Both are screened for screen and print patterns (above), which does not
+stop every reproduction (KI-021). Match thresholds are calibrated on
+synthetic samples only (KI-013).
+
+Periocular crops show one eye with its lids, crease, brow and the skin
+around it, upright, about twice as wide as tall, brow at the top. Left and
+right eyes are different templates. Periocular is the least accurate camera
+modality, even on synthetic data (KI-027), so use it beside others.
+
+## Finger and palm vein input
+
+- Finger vein: a near-infrared image of one finger lying left to right,
+  cropped inside the finger's outline, as a vein scanner's guide produces.
+- Palm vein: a near-infrared image of the square centre of the palm.
+
+Under ordinary light veins barely show, and the image is refused as having
+too little vein structure. There is no finger or hand detection, and
+rotation is not searched.
 
 ## Ear, palmprint, hand geometry and gait input
 
@@ -179,8 +257,9 @@ Match thresholds are calibrated on synthetic samples only (KI-013).
   across the frame for at least two full strides (16 or more frames at
   5 frames per second or more).
 
-None of these can tell a person from a photograph, cut-out or replayed clip
-(KI-021).
+Ear and palmprint captures are screened for screen and print patterns; hand
+geometry silhouettes and gait clips are not, and none of these can tell a
+person from a cut-out or a replayed clip (KI-021).
 
 ## Signature, keystroke, DNA, saliva and breath input
 
@@ -213,8 +292,11 @@ or hand-written file matches like a real one (KI-024).
 ## Compatibility and samples
 
 An identity that holds an iris or face template can no longer be opened by
-LTS-2028 or by Official 1.10.10 and earlier, and one that holds any of the
-nine 1.12.0 modalities cannot be opened by Official 1.11.0 either (KI-023).
+LTS-2028 or by Official 1.10.10 and earlier, one that holds any of the nine
+1.12.0 modalities cannot be opened by Official 1.11.0 either, and one that
+holds periocular, finger vein or palm vein cannot be opened by Official
+1.12.0 either (KI-023). A template with several captures can be read by
+1.12.0 and earlier, which use its first, best-agreeing capture only.
 
 `make-samples` writes one synthetic sample per modality, named
 `<seed>_<modality>` with `.wav`, `.pgm`, `.brvid` or `.csv`. Re-captures of

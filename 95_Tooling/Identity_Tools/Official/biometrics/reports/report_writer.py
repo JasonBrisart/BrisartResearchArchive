@@ -54,8 +54,10 @@ Edge cases
 Known limitations
 -----------------
 - Reports never contain sealed template bytes or feature vectors, only identity
-  ids, modality names, scores, and outcomes: enough to audit a decision without
-  re-exposing the biometric data the decision was made about.
+  ids, modality names, scores, outcomes, whether the attack screen flagged a
+  probe, and (from 1.13.0) the decision rule and combined score: enough to
+  audit a decision without re-exposing the biometric data the decision was
+  made about.
 
 Examples
 --------
@@ -129,8 +131,10 @@ def build_verification_report(verification_result: dict) -> dict:
     """Build a report from a ``biometrics.engine.verification.verify_identity``
     result.
 
-    Only the modality name, score, threshold, and matched flag are kept from
-    each per-modality result -- never the feature vectors that were compared.
+    Only the modality name, score, threshold, matched flag and whether the
+    presentation-attack screen flagged the probe are kept from each
+    per-modality result -- never the feature vectors that were compared. The
+    decision rule and the combined (fusion) score are kept when present.
     """
     if "identity_id" not in verification_result or "results" not in verification_result:
         raise ReportWriterError(
@@ -144,9 +148,15 @@ def build_verification_report(verification_result: dict) -> dict:
             "score": result["score"],
             "threshold": result["threshold"],
             "matched": result["matched"],
+            "presentation_attack": bool(
+                result.get("presentation_attack", {}).get("is_attack", False)),
         }
         for result in verification_result["results"]
     ]
+    if "decision" in verification_result:
+        report["decision"] = verification_result["decision"]
+    if "fusion" in verification_result:
+        report["combined_score"] = verification_result["fusion"]["score"]
     return report
 
 

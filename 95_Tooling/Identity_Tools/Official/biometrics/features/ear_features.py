@@ -70,8 +70,8 @@ Known limitations
 - Rotation is not searched; a tilt of more than a few degrees lowers the
   score.
 - Tuned and measured on synthetic ears only (see docs/CHANGELOG.md, 1.12.0).
-- No presentation-attack detection: a photograph is treated like a live ear
-  (KI-021).
+- Only the screen-and-print pattern screen in presentation_attack.py guards
+  against reproductions; a good photographic print can pass (KI-021).
 
 Examples
 --------

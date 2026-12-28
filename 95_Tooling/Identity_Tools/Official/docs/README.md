@@ -8,10 +8,12 @@ application areas:
 
 - **Vault:** local JSON records with sealed payloads, plus file and bundle
   storage.
-- **Biometrics:** research-grade matching for fourteen modalities -- voice,
-  fingerprint, video, iris, face regions, ear, palmprint, hand geometry,
-  gait, signature, keystroke rhythm, DNA profiles, saliva spectra and
-  breath recordings -- with sealed templates and file attachments.
+- **Biometrics:** research-grade matching for seventeen modalities -- voice,
+  fingerprint, video, iris, face regions, periocular, ear, palmprint, finger
+  vein, palm vein, hand geometry, gait, signature, keystroke rhythm, DNA
+  profiles, saliva spectra and breath recordings -- with sealed templates,
+  capture checks, several captures per template, combined-score decisions,
+  error-rate evaluation and file attachments.
 - **Packages:** symmetric, recipient-bound payload encryption with custody
   records and external audit files.
 - **Encryption toolkit:** BSR2's own key files, file

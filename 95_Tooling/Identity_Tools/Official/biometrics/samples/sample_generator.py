@@ -34,11 +34,12 @@ Public interface:
   A synthetic front-facing face crop, likewise.
 - SAMPLE_FILES / write_samples(output_dir, seed, modalities=None) -- File
   suffix and writer per modality, and one call that writes
-  ``<seed>_<modality><suffix>`` for each requested modality (all fourteen by
+  ``<seed>_<modality><suffix>`` for each requested modality (all seventeen by
   default); used by the CLI's make-samples and the desktop's Make Samples.
-  The 1.12.0 modalities' writers live in body_samples.py (ear, palmprint,
-  hand_geometry, gait) and record_samples.py (signature, keystroke, dna,
-  saliva, breath); this module only lists them.
+  The 1.12.0 and 1.13.0 modalities' writers live in body_samples.py (ear,
+  palmprint, hand_geometry, gait, periocular, finger_vein, palm_vein) and
+  record_samples.py (signature, keystroke, dna, saliva, breath); this module
+  only lists them.
 
 Design notes:
 
@@ -65,7 +66,7 @@ Depends on (project modules):
 - biometrics.codecs.video (biometrics/codecs/video.py)
 - biometrics.codecs.wave_tools (biometrics/codecs/wave_tools.py)
 - biometrics.samples.body_samples / record_samples (writers for the 1.12.0
-  modalities)
+  and 1.13.0 modalities)
 Standard library: math, pathlib, random.
 Imported by:
 - biometrics/app.py
@@ -447,6 +448,9 @@ SAMPLE_FILES = {
     "dna": (".csv", record_samples.write_dna_sample),
     "saliva": (".csv", record_samples.write_saliva_sample),
     "breath": (".csv", record_samples.write_breath_sample),
+    "periocular": (".pgm", body_samples.write_periocular_sample),
+    "finger_vein": (".pgm", body_samples.write_finger_vein_sample),
+    "palm_vein": (".pgm", body_samples.write_palm_vein_sample),
 }
 
 

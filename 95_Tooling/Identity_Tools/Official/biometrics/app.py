@@ -14,6 +14,10 @@ Public interface:
 - command_make_samples(args)
 - command_enroll(args)
 - command_verify(args)
+- command_quality(args) -- Run the enrolment quality checks and attack
+  screen on captures without enrolling.
+- command_evaluate(args) -- Error rates and a suggested threshold for one
+  modality on a folder of a lab's own captures.
 - command_inspect(args)
 - command_list(_args)
 - command_migrate(args) -- Re-encrypt the keyring and every identity record
@@ -79,6 +83,9 @@ Depends on (project modules):
   (biometrics/identity/encryption_migration.py)
 - biometrics.config.settings (biometrics/config/settings.py)
 - biometrics.engine.enrollment (biometrics/engine/enrollment.py)
+- biometrics.engine.evaluation (biometrics/engine/evaluation.py)
+- biometrics.features.capture_quality, presentation_attack
+  (biometrics/features/)
 - biometrics.engine.modalities (biometrics/engine/modalities.py)
 - biometrics.engine.verification (biometrics/engine/verification.py)
 - biometrics.engine.attachments (biometrics/engine/attachments.py)
@@ -95,23 +102,25 @@ Standard library: argparse, getpass, json, pathlib, sys.
 Imported by:
 - cli.py
 Covered by tests: biometrics/tests/test_video_support.py,
-tests/test_cli_dispatcher.py.
+tests/test_cli_dispatcher.py, biometrics/tests/test_new_modalities_flow.py,
+biometrics/tests/test_enrolment_checks_flow.py,
+biometrics/tests/test_evaluation.py.
 
 Settings / parameters
 ---------------------
 - KEYRING_FILE_NAME = "keyring.json"
 - MAX_CHUNK_MB = 15
-- MODALITY_OPTIONS -- (modality, help) for the fourteen modality options of
-  enroll and verify, in the order --help lists them. _flag() turns a name
+- MODALITY_OPTIONS -- (modality, help) for the seventeen modality options of
+  enroll, verify and quality, in the order --help lists them. _flag() turns a name
   into its option: an underscore becomes a hyphen, so hand_geometry is
   --hand-geometry (stored as args.hand_geometry).
 
 Commands (each takes the options listed under it):
 - make-samples -- generate synthetic test samples.
   - seed (positional): deterministic seed for generation.
-  - --modalities: one or more of breath, dna, ear, face, fingerprint, gait,
-    hand_geometry, iris, keystroke, palmprint, saliva, signature, video,
-    voice; default is all fourteen. Files are named <seed>_<modality> with
+  - --modalities: one or more of breath, dna, ear, face, finger_vein,
+    fingerprint, gait, hand_geometry, iris, keystroke, palm_vein, palmprint,
+    periocular, saliva, signature, video, voice; default is all seventeen. Files are named <seed>_<modality> with
     .wav, .pgm, .brvid or .csv.
   - --output-dir: optional; default is the samples folder from
     biometrics/config/settings.py (data/samples).
@@ -140,21 +149,45 @@ Commands (each takes the options listed under it):
     saliva spectrum (wavenumber,intensity) and electronic-nose recording
     (time_s then one column per sensor). Nothing here reads these from a
     device; see biometrics/README.md.
+  - --periocular, --finger-vein, --palm-vein: PGM/PNG eye-region crop and
+    near-infrared finger and palm images.
+  - Every modality option takes one to five paths (or can be repeated), all
+    captures of the same person, enrolled into one template.
   - --allow-static (flag, off by default): skip the video liveness gate and
     allow enrolling a static (no-motion) clip.
+  - --allow-low-quality (flag, off by default): enrol captures that fail the
+    quality check.
+  - --skip-attack-check (flag, off by default): do not screen camera
+    captures for screen or print patterns.
 - verify -- verify a probe against an enrolled identity.
   - identity_id: the identity's id.
   - --voice: path to a WAV file.
   - --fingerprint: path to a PGM/PNG image.
   - --video: path to a BRVID file.
   - --iris, --face, --ear, --palmprint, --hand-geometry, --gait,
-    --signature, --keystroke, --dna, --saliva, --breath: as for enroll.
-  - Prints one line per modality; face adds a line of per-region scores
-    (brows, left_eye, right_eye, nose, mouth).
+    --signature, --keystroke, --dna, --saliva, --breath, --periocular,
+    --finger-vein, --palm-vein: as for enroll, one path each.
+  - Prints one line per modality (with the winning capture when the template
+    holds several); face adds a line of per-region scores (brows, left_eye,
+    right_eye, nose, mouth); then the combined score and the overall result.
   - --any-match (flag, off by default): accept if any one requested modality
     matches, instead of requiring all.
+  - --fusion (flag, off by default; not with --any-match): decide on the
+    weighted combined score (biometrics/engine/fusion.py).
   - --allow-static (flag, off by default): skip the video liveness gate and
     score a static (no-motion) clip anyway.
+  - --skip-attack-check (flag, off by default): do not screen camera probes.
+- quality -- check captures without enrolling; the same modality options as
+  enroll. Prints OK or PROBLEM with the measures for each file; exits 1 if
+  any file has a problem.
+- evaluate -- measure error rates on a lab's own captures.
+  - modality, data_dir (positional): data_dir holds one sub-folder of
+    captures per person.
+  - --threshold: report rates here (default: the modality's).
+  - --target-far: false accept rate to suggest a threshold for (default
+    0.01).
+  - --max-impostor-pairs: sample impostor pairs down to this (default 20000).
+  - --curve-csv, --report-json: optional output files.
 - inspect -- show a non-secret summary of one identity.
   - identity_id: the identity's id.
 - delete -- delete an enrolled identity.
@@ -271,9 +304,10 @@ import sys
 from pathlib import Path
 
 from biometrics.config import settings
-from biometrics.engine import enrollment, modalities, verification
+from biometrics.engine import enrollment, evaluation, modalities, verification
 from biometrics.engine import attachments as attachment_engine
 from biometrics.engine import bulk_attachments
+from biometrics.features import capture_quality, presentation_attack
 from biometrics.identity import encryption_migration, keyring_access
 from biometrics.identity.identity_record import public_summary
 from biometrics.identity.identity_store import IdentityStore, IdentityStoreError
@@ -417,6 +451,9 @@ MODALITY_OPTIONS = (
     ("dna", "path to a locus,allele_1,allele_2 CSV STR profile."),
     ("saliva", "path to a wavenumber,intensity CSV saliva spectrum."),
     ("breath", "path to a time_s,<sensor>... CSV electronic-nose breath recording."),
+    ("periocular", "path to a PGM/PNG crop of one eye with its lids and brow."),
+    ("finger_vein", "path to a PGM/PNG near-infrared finger image, finger left to right."),
+    ("palm_vein", "path to a PGM/PNG near-infrared image of the centre of the palm."),
 )
 
 
@@ -444,12 +481,16 @@ def command_make_samples(args) -> int:
 
 
 def _modality_sources(args) -> dict:
-    """The --voice/--fingerprint/... paths given on the command line."""
+    """The --voice/--fingerprint/... values given on the command line.
+
+    For ``enroll`` and ``quality`` each value is a list of one or more paths;
+    for ``verify`` it is one path.
+    """
     sources = {}
     for modality, _help in MODALITY_OPTIONS:
-        path = getattr(args, modality)
-        if path:
-            sources[modality] = path
+        value = getattr(args, modality)
+        if value:
+            sources[modality] = value
     if not sources:
         raise AppError(f"at least one of {_OPTION_LIST} is required.")
     return sources
@@ -469,6 +510,8 @@ def command_enroll(args) -> int:
         record = enrollment.enroll_identity(
             args.identity_id, args.label, master_key, modality_sources,
             allow_static=args.allow_static,
+            allow_low_quality=args.allow_low_quality,
+            skip_attack_check=args.skip_attack_check,
         )
     except enrollment.EnrollmentError as exc:
         raise AppError(str(exc)) from exc
@@ -477,8 +520,9 @@ def command_enroll(args) -> int:
         args.identity_id, args.label, list(modality_sources.keys())
     )
     report_writer.write_report(settings.REPORT_DIR, report)
-    print(f"enrolled {args.identity_id!r} with modalities: "
-          f"{', '.join(sorted(modality_sources))}")
+    print(f"enrolled {args.identity_id!r} with modalities: " + ", ".join(
+        f"{name} ({len(paths)} captures)" if len(paths) > 1 else name
+        for name, paths in sorted(modality_sources.items())))
     return 0
 
 
@@ -494,7 +538,8 @@ def command_verify(args) -> int:
     try:
         result = verification.verify_identity(
             record, probe_sources, master_key, require_all=not args.any_match,
-            allow_static=args.allow_static,
+            allow_static=args.allow_static, use_fusion=args.fusion,
+            skip_attack_check=args.skip_attack_check,
         )
     except verification.VerificationError as exc:
         raise AppError(str(exc)) from exc
@@ -509,16 +554,93 @@ def command_verify(args) -> int:
                 f"threshold={liveness['threshold']:.4f})"
             )
             continue
+        attack = modality_result.get("presentation_attack")
+        if attack is not None and attack["is_attack"]:
+            print(
+                f"{modality_result['modality']}: PRESENTATION_ATTACK "
+                f"(pattern_score={attack['pattern_score']:.4f}, "
+                f"threshold={attack['threshold']:.4f})"
+            )
+            continue
         outcome = "MATCH" if modality_result["matched"] else "NO MATCH"
+        captures = modality_result.get("captures", 1)
+        best_of = (f" (best of {captures} captures: #{modality_result['best_capture']})"
+                   if captures > 1 else "")
         print(
             f"{modality_result['modality']}: score={modality_result['score']:.4f} "
-            f"threshold={modality_result['threshold']:.4f} -> {outcome}"
+            f"threshold={modality_result['threshold']:.4f} -> {outcome}{best_of}"
         )
         regions = modality_result.get("regions")
         if regions:
             print("  " + ", ".join(f"{name} {score:.4f}" for name, score in regions.items()))
-    print(f"overall: {'MATCH' if result['matched'] else 'NO MATCH'}")
+    combined = result["fusion"]
+    blocked = f", blocked by {', '.join(combined['blocked_by'])}" if combined["blocked_by"] else ""
+    print(f"combined: score={combined['score']:+.4f} threshold={combined['threshold']:+.4f} "
+          f"-> {'MATCH' if combined['matched'] else 'NO MATCH'}{blocked}")
+    rule = {"all": "every modality must match", "any": "any one modality may match",
+            "fusion": "combined score"}[result["decision"]]
+    print(f"overall ({rule}): {'MATCH' if result['matched'] else 'NO MATCH'}")
     return 0 if result["matched"] else 1
+
+
+def command_quality(args) -> int:
+    """Run the enrolment checks on captures without enrolling anything."""
+    all_good = True
+    for modality, paths in _modality_sources(args).items():
+        for path in paths:
+            try:
+                report = capture_quality.assess(modality, path)
+            except capture_quality.CaptureQualityError as exc:
+                raise AppError(str(exc)) from exc
+            problems = list(report["problems"])
+            measures = ", ".join(f"{k}={v}" for k, v in report["measures"].items())
+            if presentation_attack.applies_to(modality):
+                try:
+                    screen = presentation_attack.assess_image(path)
+                except (OSError, ValueError) as exc:
+                    raise AppError(f"cannot screen {path!r}: {exc}") from exc
+                measures += f", pattern_score={screen['pattern_score']}"
+                if screen["is_attack"]:
+                    problems.append("a regular screen or print pattern is visible.")
+            if not report["checked"]:
+                print(f"{modality}: {path}: not assessed (its reader validates the file)")
+                continue
+            all_good = all_good and not problems
+            print(f"{modality}: {path}: {'OK' if not problems else 'PROBLEM'} ({measures})")
+            for problem in problems:
+                print(f"  - {problem}")
+    return 0 if all_good else 1
+
+
+def command_evaluate(args) -> int:
+    """Error rates and a suggested threshold for one modality on a lab's own captures."""
+    try:
+        report = evaluation.evaluate(
+            args.modality, args.data_dir, threshold=args.threshold,
+            target_far=args.target_far, max_impostor_pairs=args.max_impostor_pairs,
+        )
+    except evaluation.EvaluationError as exc:
+        raise AppError(str(exc)) from exc
+    sampled = " (sampled)" if report["impostor_pairs_sampled"] else ""
+    print(f"{report['modality']}: {report['subjects']} people, {report['captures']} captures, "
+          f"{report['genuine_pairs']} genuine and {report['impostor_pairs']} impostor pairs{sampled}")
+    for failure in report["failed_captures"]:
+        print(f"  skipped {failure['path']}: {failure['reason']}")
+    print(f"at threshold {report['threshold']:.4f}: false accepts {report['far']:.4%}, "
+          f"false rejects {report['frr']:.4%}")
+    print(f"equal-error rate {report['eer']:.4%} at threshold {report['eer_threshold']:.4f}")
+    if report["suggested_threshold"] is None:
+        print(f"no threshold keeps false accepts at or below {report['target_far']:.4%}")
+    else:
+        print(f"for false accepts at or below {report['target_far']:.4%}: threshold "
+              f"{report['suggested_threshold']:.4f}, false rejects {report['frr_at_suggested']:.4%}")
+    if args.curve_csv:
+        atomic_write_bytes(args.curve_csv, evaluation.curve_csv(report).encode("utf-8"))
+        print(f"wrote {args.curve_csv}")
+    if args.report_json:
+        atomic_write_json(args.report_json, report)
+        print(f"wrote {args.report_json}")
+    return 0
 
 
 def command_inspect(args) -> int:
@@ -762,10 +884,20 @@ def build_parser() -> argparse.ArgumentParser:
     enroll.add_argument("identity_id")
     enroll.add_argument("--label", required=True)
     for modality, help_text in MODALITY_OPTIONS:
-        enroll.add_argument(_flag(modality), dest=modality, default=None, help=help_text)
+        enroll.add_argument(
+            _flag(modality), dest=modality, default=None, nargs="+", action="extend",
+            help=help_text + f" Give up to {enrollment.MAX_CAPTURES} captures to enrol them together.")
     enroll.add_argument(
         "--allow-static", action="store_true",
         help="skip the video liveness gate and allow enrolling a static (no-motion) clip.",
+    )
+    enroll.add_argument(
+        "--allow-low-quality", action="store_true",
+        help="enrol captures that fail the quality check (blur, contrast, exposure, level).",
+    )
+    enroll.add_argument(
+        "--skip-attack-check", action="store_true",
+        help="do not screen camera captures for screen-replay or print patterns.",
     )
     enroll.set_defaults(handler=command_enroll)
 
@@ -773,16 +905,49 @@ def build_parser() -> argparse.ArgumentParser:
     verify.add_argument("identity_id")
     for modality, help_text in MODALITY_OPTIONS:
         verify.add_argument(_flag(modality), dest=modality, default=None, help=help_text)
-    verify.add_argument(
+    rule = verify.add_mutually_exclusive_group()
+    rule.add_argument(
         "--any-match",
         action="store_true",
         help="accept if any one requested modality matches, instead of requiring all.",
+    )
+    rule.add_argument(
+        "--fusion",
+        action="store_true",
+        help="decide on the weighted combined score of all requested modalities.",
     )
     verify.add_argument(
         "--allow-static", action="store_true",
         help="skip the video liveness gate and score a static (no-motion) clip anyway.",
     )
+    verify.add_argument(
+        "--skip-attack-check", action="store_true",
+        help="do not screen camera probes for screen-replay or print patterns.",
+    )
     verify.set_defaults(handler=command_verify)
+
+    quality = subparsers.add_parser(
+        "quality", help="check captures for enrolment quality and attack patterns.",
+    )
+    for modality, help_text in MODALITY_OPTIONS:
+        quality.add_argument(_flag(modality), dest=modality, default=None, nargs="+",
+                             action="extend", help=help_text)
+    quality.set_defaults(handler=command_quality)
+
+    evaluate = subparsers.add_parser(
+        "evaluate", help="measure error rates and suggest a threshold on your own captures.",
+    )
+    evaluate.add_argument("modality", choices=modalities.supported_modalities())
+    evaluate.add_argument("data_dir", help="folder with one sub-folder of captures per person.")
+    evaluate.add_argument("--threshold", type=float, default=None,
+                          help="threshold to report rates at (default: the modality's).")
+    evaluate.add_argument("--target-far", type=float, default=0.01,
+                          help="false accept rate to suggest a threshold for (default 0.01).")
+    evaluate.add_argument("--max-impostor-pairs", type=int, default=20000,
+                          help="sample impostor pairs down to this many (default 20000).")
+    evaluate.add_argument("--curve-csv", default=None, help="write threshold,far,frr CSV here.")
+    evaluate.add_argument("--report-json", default=None, help="write the full report as JSON here.")
+    evaluate.set_defaults(handler=command_evaluate)
 
     inspect = subparsers.add_parser("inspect", help="show a non-secret summary of one identity.")
     inspect.add_argument("identity_id")

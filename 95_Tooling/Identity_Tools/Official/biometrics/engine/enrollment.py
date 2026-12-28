@@ -10,18 +10,29 @@ Public interface:
 - create_identity(identity_id, label, master_key) -- Create a fresh identity
   record bound to the current device.
 - enroll_modality(record, modality, source_path, master_key,
-  allow_static=False) -- Extract, seal, and attach a template for one modality.
+  allow_static=False, allow_low_quality=False, skip_attack_check=False) --
+  Check, extract, seal, and attach a template for one modality, from one
+  capture or up to MAX_CAPTURES.
 - enroll_identity(identity_id, label, master_key, modality_sources,
-  allow_static=False) -- Convenience wrapper: create an identity and enroll
-  several modalities at once.
+  allow_static=False, allow_low_quality=False, skip_attack_check=False) --
+  Convenience wrapper: create an identity and enroll several modalities at
+  once.
+- MAX_CAPTURES -- Most captures one template can hold (5).
 
 Design notes:
 
-The flow for enrolling one modality is: extract a feature vector from the input
-file (via ``biometrics.engine.modalities``), serialise it as JSON together with the extractor's template
-version (``modalities.template_version``), seal it as a BSR2 envelope bound to a context that names the identity and modality (via
-``crypto.context.template_context``), and attach the sealed envelope to the
-identity record. Persisting the record is the caller's responsibility
+The flow for enrolling one modality is, for each capture: check it
+(``biometrics.features.capture_quality``), screen camera images for screen
+and print patterns (``biometrics.features.presentation_attack``), and extract
+a feature vector (via ``biometrics.engine.modalities``). With several
+captures, each must match at least one other at the default threshold, and
+they are ordered by how well each agrees with the rest. The best-agreeing
+vector is stored as ``vector`` and the others as ``extra_vectors``, so a
+release that knows only ``vector`` still verifies against the best capture.
+The payload is serialised as JSON together with the extractor's template
+version (``modalities.template_version``), sealed as a BSR2 envelope bound to
+a context that names the identity and modality (via
+``crypto.context.template_context``), and attached to the identity record. Persisting the record is the caller's responsibility
 (typically ``biometrics.app``), so this module can be exercised in tests
 without touching the filesystem.
 
@@ -37,6 +48,8 @@ Communication / relationships
 Depends on (project modules):
 - biometrics.codecs.video (biometrics/codecs/video.py)
 - biometrics.engine.modalities (biometrics/engine/modalities.py)
+- biometrics.features.capture_quality, presentation_attack
+  (biometrics/features/)
 - biometrics.features.liveness (biometrics/features/liveness.py)
 - biometrics.identity.device_key (biometrics/identity/device_key.py)
 - biometrics.identity.identity_record (biometrics/identity/identity_record.py)
@@ -49,14 +62,15 @@ Imported by:
 - gui/tabs/tab_biometrics.py
 Covered by tests: biometrics/tests/test_enrollment_overwrite.py,
 biometrics/tests/test_liveness.py, biometrics/tests/test_multimodal_flow.py,
-biometrics/tests/test_sealed_biometrics_flow.py.
+biometrics/tests/test_sealed_biometrics_flow.py,
+biometrics/tests/test_enrolment_checks_flow.py.
 
 Settings / parameters
 ---------------------
-No module-level constants. Tunable defaults are exposed as
-keyword arguments:
-- enroll_modality(allow_static=False)
-- enroll_identity(allow_static=False)
+- MAX_CAPTURES = 5.
+- allow_static=False -- Video liveness gate on (CLI --allow-static).
+- allow_low_quality=False -- Quality check on (CLI --allow-low-quality).
+- skip_attack_check=False -- Attack screen on (CLI --skip-attack-check).
 
 Edge cases
 ----------
@@ -70,6 +84,12 @@ Edge cases
   this."
 - enroll_modality() raises EnrollmentError: "failed to extract {...} features
   from {...}: {...}"
+- enroll_modality() raises EnrollmentError for no captures or more than
+  MAX_CAPTURES; for a capture with quality problems ("... is not good enough
+  to enrol: ..."); for a flagged screen or print pattern; and for a capture
+  that matches none of the others ("... does not match any other capture
+  ..."). An unknown modality raises UnsupportedModalityError before any file
+  is read.
 - enroll_identity() raises EnrollmentError: "at least one modality source is
   required."
 - _require_video_liveness(): translates LivenessError into EnrollmentError;
@@ -84,7 +104,10 @@ Edge cases
 Known limitations
 -----------------
 - Tracked in docs/KNOWN_ISSUES.md: KI-001: Video liveness threshold is
-  uncalibrated against real camera hardware
+  uncalibrated against real camera hardware; KI-021: the attack screen is a
+  heuristic.
+- Several captures cost one comparison per pair at enrolment and one per
+  capture at every verification, and enlarge the sealed template.
 - Security rests on BSR2, a custom research construction that has not been
   independently audited (see docs/SECURITY.md); do not treat it as a
   replacement for vetted, audited cryptography.
@@ -109,6 +132,7 @@ supplies.
 
 from biometrics.codecs import video as video_codec
 from biometrics.engine import modalities
+from biometrics.features import capture_quality, presentation_attack
 from biometrics.features.liveness import LivenessError, assess_liveness
 from biometrics.identity import device_key
 from biometrics.identity.identity_record import new_record, set_template
@@ -151,35 +175,112 @@ def _require_video_liveness(source_path, allow_static: bool) -> None:
         )
 
 
+MAX_CAPTURES = 5
+
+
+def _capture_paths(source) -> list:
+    """One path, or a list/tuple of 1 to MAX_CAPTURES paths, as a list."""
+    paths = list(source) if isinstance(source, (list, tuple)) else [source]
+    if not paths:
+        raise EnrollmentError("at least one capture is required.")
+    if len(paths) > MAX_CAPTURES:
+        raise EnrollmentError(
+            f"{len(paths)} captures given; at most {MAX_CAPTURES} can be enrolled per modality.")
+    return paths
+
+
+def _screen_capture(modality: str, path, allow_low_quality: bool,
+                    skip_attack_check: bool) -> None:
+    """Refuse a capture that fails the quality check or the attack screen."""
+    if not allow_low_quality:
+        try:
+            report = capture_quality.assess(modality, path)
+        except capture_quality.CaptureQualityError as exc:
+            raise EnrollmentError(str(exc)) from exc
+        if not report["acceptable"]:
+            raise EnrollmentError(
+                f"{modality} capture {str(path)!r} is not good enough to enrol: "
+                + " ".join(report["problems"])
+                + " Capture it again, or pass --allow-low-quality to enrol it anyway.")
+    if not skip_attack_check and presentation_attack.applies_to(modality):
+        try:
+            screen = presentation_attack.assess_image(path)
+        except (OSError, ValueError) as exc:
+            raise EnrollmentError(f"cannot screen {str(path)!r} for attacks: {exc}") from exc
+        if screen["is_attack"]:
+            raise EnrollmentError(
+                f"{modality} capture {str(path)!r} shows a regular screen or print "
+                f"pattern (score {screen['pattern_score']:.2f}, limit "
+                f"{screen['threshold']:.2f}), as a photo of a screen or a printout "
+                f"would. Pass --skip-attack-check only if you know it is genuine.")
+
+
+def _order_captures(modality: str, paths: list, vectors: list) -> list:
+    """Captures ordered best-agreeing first; refuse any that matches none of the others."""
+    if len(vectors) == 1:
+        return vectors
+    threshold = modalities.default_threshold(modality)
+    scores = [[0.0] * len(vectors) for _ in vectors]
+    for i in range(len(vectors)):
+        for j in range(i + 1, len(vectors)):
+            scores[i][j] = scores[j][i] = modalities.compare(modality, vectors[i], vectors[j])
+    for i, row in enumerate(scores):
+        best = max(score for j, score in enumerate(row) if j != i)
+        if best < threshold:
+            raise EnrollmentError(
+                f"{modality} capture {str(paths[i])!r} does not match any other "
+                f"capture (best score {best:.3f}, threshold {threshold:.3f}); "
+                f"check that every capture is of the same person.")
+    order = sorted(range(len(vectors)),
+                   key=lambda i: -sum(s for j, s in enumerate(scores[i]) if j != i))
+    return [vectors[i] for i in order]
+
+
 def enroll_modality(
     record: dict,
     modality: str,
     source_path,
     master_key: bytes,
     allow_static: bool = False,
+    allow_low_quality: bool = False,
+    skip_attack_check: bool = False,
 ) -> dict:
-    """Extract, seal, and attach a template for one modality.
+    """Check, extract, seal, and attach a template for one modality.
+
+    ``source_path`` is one capture or a list of up to MAX_CAPTURES captures
+    of the same person. Every capture must pass the quality check (unless
+    ``allow_low_quality``) and, for camera modalities, the presentation-attack
+    screen (unless ``skip_attack_check``); with several captures each must
+    match at least one other. The capture that agrees best with the rest is
+    stored as ``vector`` and the others as ``extra_vectors``.
 
     Returns a new record with the template attached; the input ``record`` is
     not mutated (see ``identity_record.set_template``). ``allow_static`` only
-    affects the video modality's liveness gate; it is ignored for every
-    other modality.
+    affects the video modality's liveness gate.
     """
-    if modality == "video":
-        _require_video_liveness(source_path, allow_static)
-    try:
-        vector = modalities.extract_from_path(modality, source_path)
-    except modalities.UnsupportedModalityError:
-        raise
-    except (OSError, ValueError) as exc:
-        raise EnrollmentError(
-            f"failed to extract {modality} features from {source_path!r}: {exc}"
-        ) from exc
+    modalities.default_threshold(modality)  # unknown names fail before any file is read
+    paths = _capture_paths(source_path)
+    vectors = []
+    for path in paths:
+        if modality == "video":
+            _require_video_liveness(path, allow_static)
+        _screen_capture(modality, path, allow_low_quality, skip_attack_check)
+        try:
+            vectors.append(modalities.extract_from_path(modality, path))
+        except modalities.UnsupportedModalityError:
+            raise
+        except (OSError, ValueError) as exc:
+            raise EnrollmentError(
+                f"failed to extract {modality} features from {path!r}: {exc}"
+            ) from exc
+    vectors = _order_captures(modality, paths, vectors)
     payload = {
         "modality": modality,
-        "vector": vector,
+        "vector": vectors[0],
         "template_version": modalities.template_version(modality),
     }
+    if len(vectors) > 1:
+        payload["extra_vectors"] = vectors[1:]
     context = template_context(record["identity_id"], modality)
     rng = new_generator(f"enrollment-{modality}")
     envelope = seal_json(master_key, payload, context, rng)
@@ -192,19 +293,24 @@ def enroll_identity(
     master_key: bytes,
     modality_sources: dict,
     allow_static: bool = False,
+    allow_low_quality: bool = False,
+    skip_attack_check: bool = False,
 ) -> dict:
     """Convenience wrapper: create an identity and enroll several modalities
     at once.
 
-    ``modality_sources`` maps modality name to a source file path, e.g.
-    ``{"voice": "sample.wav", "fingerprint": "sample.png"}``. At least one
-    modality is required, since an identity record with zero templates
-    cannot ever be verified against. ``allow_static`` bypasses the video
-    liveness gate for this whole call, if a "video" source is included.
+    ``modality_sources`` maps modality name to a source file path or a list
+    of paths, e.g. ``{"voice": "sample.wav", "face": ["f1.pgm", "f2.pgm"]}``.
+    At least one modality is required, since an identity record with zero
+    templates cannot ever be verified against. The three flags apply to every
+    modality in the call (see :func:`enroll_modality`).
     """
     if not modality_sources:
         raise EnrollmentError("at least one modality source is required.")
     record = create_identity(identity_id, label, master_key)
     for modality, source_path in modality_sources.items():
-        record = enroll_modality(record, modality, source_path, master_key, allow_static=allow_static)
+        record = enroll_modality(record, modality, source_path, master_key,
+                                 allow_static=allow_static,
+                                 allow_low_quality=allow_low_quality,
+                                 skip_attack_check=skip_attack_check)
     return record

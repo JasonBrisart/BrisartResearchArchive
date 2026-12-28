@@ -86,8 +86,9 @@ Known limitations
   alignment, so an off-centre, tilted or turned face scores poorly.
 - Tuned and measured on synthetic faces only; real faces vary with
   expression, age, pose and lighting in ways the benchmark does not model.
-- There is no presentation-attack detection: a printed photograph of the
-  face is processed like a live face (KI-021).
+- Presentation attacks are screened only for screen and print patterns
+  (presentation_attack.py, run by enrolment and verification, not here); a
+  good photographic print of the face can pass (KI-021).
 
 Examples
 --------

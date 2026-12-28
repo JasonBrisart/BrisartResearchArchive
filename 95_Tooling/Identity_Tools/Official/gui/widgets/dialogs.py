@@ -17,7 +17,11 @@ Public interface:
   file path with a Browse button for every registered modality
   (biometrics.engine.modalities), so a new modality added there appears here
   automatically without editing the GUI. Labels replace underscores with
-  spaces ("Hand Geometry").
+  spaces ("Hand Geometry"). With include_any_match=True it adds the three
+  decision rules as radio buttons -- every modality must match, any may
+  match, or the combined score -- returned as fields["_any_match"] and
+  fields["_fusion"]. Each modality takes one path, so the desktop enrols a
+  single capture per modality.
 - migration_prompt(issues_recovery_code) -- The OK/Cancel question every tab
   shows before migrating: crypto.encryption.MIGRATION_NOTICE, the
   recovery-code note when the store has a keyring, and what OK and Cancel do.
@@ -276,14 +280,16 @@ class ModalityPathDialog(tk.Toplevel):
             ).grid(row=row, column=2, padx=(4, 0))
             self._path_entries[modality] = entry
             row += 1
-        self._any_match_var = tk.BooleanVar(value=False)
+        self._rule_var = tk.StringVar(value="all")
         if include_any_match:
-            ttk.Checkbutton(
-                body,
-                text="Accept if ANY selected modality matches (default: all must match)",
-                variable=self._any_match_var,
-            ).grid(row=row, column=0, columnspan=3, sticky="w", pady=(6, 0))
-            row += 1
+            for value, text in (
+                ("all", "Every selected modality must match"),
+                ("any", "Accept if ANY selected modality matches"),
+                ("fusion", "Decide on the combined (weighted) score of all selected modalities"),
+            ):
+                ttk.Radiobutton(body, text=text, value=value, variable=self._rule_var).grid(
+                    row=row, column=0, columnspan=3, sticky="w", pady=(2, 0))
+                row += 1
         body.columnconfigure(1, weight=1)
         button_row = ttk.Frame(self, padding=(16, 8, 16, 16))
         button_row.pack(fill="x")
@@ -303,7 +309,8 @@ class ModalityPathDialog(tk.Toplevel):
 
     def _on_ok(self):
         fields = {key: entry.get() for key, entry in self._field_entries.items()}
-        fields["_any_match"] = self._any_match_var.get()
+        fields["_any_match"] = self._rule_var.get() == "any"
+        fields["_fusion"] = self._rule_var.get() == "fusion"
         sources = {}
         for modality, entry in self._path_entries.items():
             value = entry.get().strip()

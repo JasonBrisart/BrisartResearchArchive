@@ -33,6 +33,13 @@ existing keyring.json runs warn_if_permissive(), also matching the CLI. Earlier
 versions wrote the new keyring with a plain open()/json.dump(), so a
 GUI-created keyring got neither the atomic replace nor the owner-only mode.
 
+VERIFICATION RESULT: the result window lists each modality (a flagged
+presentation attack in place of its score, and the winning capture when the
+template holds several), the combined score, and the overall result under
+the rule chosen in the dialog. Enrolment runs the quality check and attack
+screen with no override; a refused capture shows the reason, and the CLI's
+--allow-low-quality / --skip-attack-check are the way to enrol it anyway.
+
 ENCRYPTION MIGRATION: unlocking when the keyring or any identity record still
 uses the previous encryption first shows gui.widgets.dialogs.migration_prompt(). OK runs
 biometrics.identity.encryption_migration.migrate() in place of the unlock and
@@ -437,6 +444,7 @@ class BiometricsTab(ttk.Frame):
         fields, sources = dialog.result["fields"], dialog.result["sources"]
         identity_id = fields["identity_id"].strip()
         any_match = fields.get("_any_match", False)
+        use_fusion = fields.get("_fusion", False)
         if not identity_id:
             messagebox.showerror(APP_TITLE, "Identity id is required.", parent=self)
             return
@@ -456,20 +464,33 @@ class BiometricsTab(ttk.Frame):
             return
 
         def work():
-            return bio_verification.verify_identity(record, sources, master_key, require_all=not any_match)
+            return bio_verification.verify_identity(record, sources, master_key,
+                                                    require_all=not any_match, use_fusion=use_fusion)
 
         def on_success(result):
             lines = [f"Identity: {result['identity_id']}", ""]
             for modality_result in result["results"]:
+                attack = modality_result.get("presentation_attack")
+                if attack is not None and attack["is_attack"]:
+                    lines.append(f"{modality_result['modality']}: PRESENTATION ATTACK "
+                                 f"(pattern score {attack['pattern_score']:.4f})")
+                    continue
                 outcome = "MATCH" if modality_result["matched"] else "NO MATCH"
+                captures = modality_result.get("captures", 1)
+                best_of = f" (best of {captures} captures)" if captures > 1 else ""
                 lines.append(
                     f"{modality_result['modality']}: score={modality_result['score']:.4f} "
-                    f"threshold={modality_result['threshold']:.4f} -> {outcome}"
+                    f"threshold={modality_result['threshold']:.4f} -> {outcome}{best_of}"
                 )
                 for name, score in modality_result.get("regions", {}).items():
                     lines.append(f"    {name}: {score:.4f}")
+            combined = result["fusion"]
             lines.append("")
-            lines.append(f"Overall: {'MATCH' if result['matched'] else 'NO MATCH'}")
+            lines.append(f"Combined score: {combined['score']:+.4f} -> "
+                         f"{'MATCH' if combined['matched'] else 'NO MATCH'}")
+            rule = {"all": "every modality must match", "any": "any one modality may match",
+                    "fusion": "combined score"}[result["decision"]]
+            lines.append(f"Overall ({rule}): {'MATCH' if result['matched'] else 'NO MATCH'}")
             TextViewDialog(self, "Verification Result", "\n".join(lines))
 
         def on_error(exc):

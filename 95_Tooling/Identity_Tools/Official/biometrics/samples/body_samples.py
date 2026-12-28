@@ -3,9 +3,10 @@ File: biometrics/samples/body_samples.py
 
 Purpose
 -------
-Synthetic samples for the camera-captured body modalities added in 1.12.0 --
-ear, palmprint, hand geometry and gait -- so they can be enrolled, verified,
-tested and benchmarked without a camera.
+Synthetic samples for the camera-captured body modalities added in 1.12.0 and
+1.13.0 -- ear, palmprint, hand geometry, gait, finger vein, palm vein and
+periocular -- so they can be enrolled, verified, tested and benchmarked
+without a camera.
 
 Public interface:
 - class BodySampleError(ValueError) -- Raised on invalid parameters.
@@ -18,11 +19,18 @@ Public interface:
 - generate_gait_frames(seed, capture=0, frame_count=GAIT_FRAMES,
   frame_rate=GAIT_FRAME_RATE) / write_gait_sample(...) -- A figure walking
   left to right past a still camera (frames / BRVID file).
+- generate_finger_vein_pixels(seed, capture=0) / write_finger_vein_sample(...)
+  -- A near-infrared finger image: 3-4 veins running along the finger with
+  branches, on tissue that is brightest along the finger's middle.
+- generate_palm_vein_pixels(seed, capture=0) / write_palm_vein_sample(...) --
+  A near-infrared palm-centre image with a branching vein network.
+- generate_periocular_pixels(seed, capture=0) / write_periocular_sample(...)
+  -- One eye with lids, crease, lashes, brow, skin marks and corner lines.
 
 Design notes:
 
-The seed sets the person: ear folds, palm lines, finger proportions, or body
-proportions and walking style. ``capture`` 0 is a clean capture; any other
+The seed sets the person: ear folds, palm lines, finger proportions, body
+proportions and walking style, vein paths, or the shape of the eye region. ``capture`` 0 is a clean capture; any other
 whole number is a deterministic re-capture of the same person with the
 differences two real captures have -- a small shift, tilt, scale or lighting
 change, a different point in the stride, sensor noise. Tests and the
@@ -30,7 +38,12 @@ benchmark enrol capture 0 and verify captures 1, 2, 3. write_samples() in
 sample_generator.py writes capture 0. Seeds are hashed by
 ``random.Random(str)``, which is stable across Python runs.
 
-None of this resembles a real ear, palm, hand or walk in detail. Each is drawn
+Vein re-captures move up to 6 pixels along and 3 across, turn up to 3
+degrees and change vein contrast by -30% to +20%, as a finger or hand
+placed again on a scanner would.
+
+None of this resembles a real ear, palm, hand, walk, vein network or eye in
+detail. Each is drawn
 from simple shapes sized and arranged like the real thing, which is enough to
 exercise the extractors end to end.
 
@@ -43,7 +56,9 @@ Standard library: math, random.
 Imported by:
 - biometrics/samples/sample_generator.py (SAMPLE_FILES)
 Covered by tests: biometrics/tests/test_body_modalities.py,
-biometrics/tests/test_new_modalities_flow.py.
+biometrics/tests/test_new_modalities_flow.py,
+biometrics/tests/test_vein_and_periocular.py,
+biometrics/tests/test_enrolment_checks_flow.py.
 
 Settings / parameters
 ---------------------
@@ -52,6 +67,9 @@ Settings / parameters
 - HAND_WIDTH = 192 / HAND_HEIGHT = 240 -- Hand image size.
 - GAIT_WIDTH = 176 / GAIT_HEIGHT = 80 / GAIT_FRAMES = 30 / GAIT_FRAME_RATE
   = 15 -- Walking clip: two seconds, about two strides.
+- FINGER_VEIN_WIDTH = 192 / FINGER_VEIN_HEIGHT = 80 -- Finger image size.
+- PALM_VEIN_SIZE = 128 -- Palm-vein square side.
+- PERIOCULAR_WIDTH = 128 / PERIOCULAR_HEIGHT = 64 -- Eye-region crop size.
 
 Edge cases
 ----------
@@ -89,6 +107,11 @@ GAIT_WIDTH = 176
 GAIT_HEIGHT = 80
 GAIT_FRAMES = 30
 GAIT_FRAME_RATE = 15
+FINGER_VEIN_WIDTH = 192
+FINGER_VEIN_HEIGHT = 80
+PALM_VEIN_SIZE = 128
+PERIOCULAR_WIDTH = 128
+PERIOCULAR_HEIGHT = 64
 
 
 class BodySampleError(ValueError):
@@ -436,3 +459,212 @@ def write_gait_sample(path, seed: str, capture: int = 0) -> None:
     """Write a synthetic walking clip as a BRVID file."""
     frames = generate_gait_frames(seed, capture)
     video.write_video(path, GAIT_WIDTH, GAIT_HEIGHT, GAIT_FRAME_RATE, frames)
+
+
+# ---------------------------------------------------------------- veins
+def _vein_paths(rng: random.Random, starts: list, heading: float, steps: int,
+                step_len: float, wander: float, branch_chance: float) -> list:
+    """Random-walk vein centre lines in unit coordinates, with side branches."""
+    paths = []
+    pending = [(x, y, heading, steps) for x, y in starts]
+    while pending and len(paths) < 14:
+        x, y, angle, count = pending.pop()
+        width = rng.uniform(1.4, 2.6)
+        depth = rng.uniform(26, 44)
+        points = [(x, y)]
+        for _ in range(count):
+            angle += rng.uniform(-wander, wander)
+            x += step_len * math.cos(angle)
+            y += step_len * math.sin(angle)
+            points.append((x, y))
+            if rng.random() < branch_chance and count > 6:
+                side = rng.choice((-1, 1)) * rng.uniform(0.5, 1.1)
+                pending.append((x, y, angle + side, max(4, count // 2)))
+        paths.append((points, width, depth))
+    return paths
+
+
+def _vein_model(seed: str, kind: str) -> dict:
+    rng = _rng(seed, kind)
+    if kind == "finger_vein":
+        starts = [(rng.uniform(-0.05, 0.05), rng.uniform(0.2, 0.8)) for _ in range(rng.randint(3, 4))]
+        paths = _vein_paths(rng, starts, 0.0, 22, 0.05, 0.35, 0.10)
+    else:
+        starts = [(rng.uniform(0.1, 0.9), rng.uniform(-0.05, 0.05)) for _ in range(rng.randint(3, 4))]
+        paths = _vein_paths(rng, starts, math.pi / 2, 20, 0.055, 0.45, 0.14)
+    return {"paths": paths, "tissue": rng.uniform(175, 205),
+            "blobs": [(rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(0.15, 0.35),
+                       rng.uniform(-14, 14)) for _ in range(5)]}
+
+
+def _draw_veins(seed: str, kind: str, capture: int, width: int, height: int) -> dict:
+    m = _vein_model(seed, kind)
+    cap = _capture_rng(seed, kind, capture)
+    varied = capture > 0
+    shift = (cap.uniform(-6, 6), cap.uniform(-3, 3)) if varied else (0.0, 0.0)
+    turn = math.radians(cap.uniform(-3, 3)) if varied else 0.0
+    gain = cap.uniform(0.85, 1.15) if varied else 1.0
+    contrast = cap.uniform(0.7, 1.2) if varied else 1.0
+    tilt = cap.uniform(-12, 12) if varied else 0.0
+    cos_t, sin_t = math.cos(turn), math.sin(turn)
+    dark = [0.0] * (width * height)
+    for points, vein_width, depth in m["paths"]:
+        reach = int(math.ceil(vein_width * 2.5))
+        dense = []
+        for (u0, v0), (u1, v1) in zip(points, points[1:]):
+            for k in range(6):
+                t = k / 6
+                dense.append((u0 + (u1 - u0) * t, v0 + (v1 - v0) * t))
+        for u, v in dense:
+            px, py = (u - 0.5) * width, (v - 0.5) * height
+            x = cos_t * px - sin_t * py + width / 2 + shift[0]
+            y = sin_t * px + cos_t * py + height / 2 + shift[1]
+            for yy in range(max(0, int(y) - reach), min(height, int(y) + reach + 2)):
+                for xx in range(max(0, int(x) - reach), min(width, int(x) + reach + 2)):
+                    d2 = (xx - x) ** 2 + (yy - y) ** 2
+                    value = depth * contrast * math.exp(-d2 / (2 * vein_width * vein_width))
+                    if value > dark[yy * width + xx]:
+                        dark[yy * width + xx] = value
+    out = bytearray(width * height)
+    for y in range(height):
+        for x in range(width):
+            u, v = x / width, y / height
+            base = m["tissue"]
+            if kind == "finger_vein":
+                base -= 55 * (2 * v - 1) ** 2  # a finger is thinner, so brighter, in the middle
+            else:
+                base -= 40 * ((2 * u - 1) ** 2 + (2 * v - 1) ** 2) / 2
+            for bx, by, br, bd in m["blobs"]:
+                base += bd * math.exp(-((u - bx) ** 2 + (v - by) ** 2) / (2 * br * br))
+            val = (base + tilt * (u - 0.5) - dark[y * width + x]) * gain
+            if varied:
+                val += cap.gauss(0, 6)
+            out[y * width + x] = _clip(val)
+    return {"width": width, "height": height, "pixels": bytes(out)}
+
+
+def generate_finger_vein_pixels(seed: str, capture: int = 0) -> dict:
+    """A synthetic near-infrared finger image, finger lying left to right.
+
+    The seed sets 3-4 veins running along the finger and their branches;
+    ``capture`` > 0 adds a deterministic shift, slight rotation, lighting,
+    vein contrast and sensor noise.
+    """
+    return _draw_veins(seed, "finger_vein", capture, FINGER_VEIN_WIDTH, FINGER_VEIN_HEIGHT)
+
+
+def generate_palm_vein_pixels(seed: str, capture: int = 0) -> dict:
+    """A synthetic near-infrared image of the centre of the palm and its vein network."""
+    return _draw_veins(seed, "palm_vein", capture, PALM_VEIN_SIZE, PALM_VEIN_SIZE)
+
+
+def write_finger_vein_sample(path, seed: str, capture: int = 0) -> None:
+    """Write a synthetic finger-vein image as a PGM file."""
+    image = generate_finger_vein_pixels(seed, capture)
+    with open(path, "wb") as handle:
+        handle.write(pgm.encode(image["width"], image["height"], image["pixels"]))
+
+
+def write_palm_vein_sample(path, seed: str, capture: int = 0) -> None:
+    """Write a synthetic palm-vein image as a PGM file."""
+    image = generate_palm_vein_pixels(seed, capture)
+    with open(path, "wb") as handle:
+        handle.write(pgm.encode(image["width"], image["height"], image["pixels"]))
+
+
+# ---------------------------------------------------------------- periocular
+def _periocular_model(seed: str) -> dict:
+    rng = _rng(seed, "periocular")
+    j = rng.uniform
+    return {
+        "eye_x0": j(0.16, 0.26), "eye_x1": j(0.74, 0.84), "eye_y": j(0.58, 0.68),
+        "lid_up": j(0.13, 0.22), "lid_down": j(0.07, 0.12), "tilt": j(-0.06, 0.06),
+        "iris_r": j(0.12, 0.16), "iris_shade": j(50, 110),
+        "brow_y": j(0.20, 0.32), "brow_arch": j(0.04, 0.12), "brow_thick": j(0.035, 0.08),
+        "brow_x0": j(0.05, 0.18), "brow_x1": j(0.82, 0.97), "brow_shade": j(40, 90),
+        "crease": j(0.06, 0.12), "skin": j(140, 185),
+        "marks": [(j(0.02, 0.98), j(0.05, 0.95), j(0.012, 0.03), j(25, 55)) for _ in range(rng.randint(2, 6))],
+        "lines": [(j(0.82, 0.98), j(0.45, 0.85), j(-0.8, 0.8), j(0.06, 0.12)) for _ in range(rng.randint(1, 4))],
+        "lashes": rng.randint(14, 26),
+    }
+
+
+def generate_periocular_pixels(seed: str, capture: int = 0) -> dict:
+    """A synthetic periocular crop: one eye with its lids, brow and surrounding skin.
+
+    The seed sets the eye's shape and tilt, the brow's position, arch and
+    thickness, the lid crease, skin marks and lines at the outer corner;
+    ``capture`` > 0 adds a deterministic shift, lighting, lid opening and gaze
+    change and sensor noise.
+    """
+    m = _periocular_model(seed)
+    cap = _capture_rng(seed, "periocular", capture)
+    varied = capture > 0
+    w, h = PERIOCULAR_WIDTH, PERIOCULAR_HEIGHT
+    sx, sy = (cap.uniform(-3, 3), cap.uniform(-2, 2)) if varied else (0.0, 0.0)
+    gain = cap.uniform(0.88, 1.12) if varied else 1.0
+    opening = cap.uniform(0.88, 1.1) if varied else 1.0
+    gaze = cap.uniform(-0.03, 0.03) if varied else 0.0
+    out = bytearray(w * h)
+    mid = (m["eye_x0"] + m["eye_x1"]) / 2
+    half = (m["eye_x1"] - m["eye_x0"]) / 2
+    for y in range(h):
+        for x in range(w):
+            u, v = (x - sx) / w, (y - sy) / h
+            val = m["skin"] * (0.94 + 0.06 * math.sin(u * 5 + v * 3))
+            t = (u - mid) / half
+            centre_y = m["eye_y"] + m["tilt"] * t
+            if abs(t) < 1:
+                shape = 1 - t * t
+                top = centre_y - m["lid_up"] * opening * shape
+                bottom = centre_y + m["lid_down"] * opening * shape
+                crease_y = top - m["crease"] * shape ** 0.5
+                if abs(v - crease_y) < 0.012:
+                    val -= 30
+                if top <= v <= bottom:
+                    ix = mid + gaze
+                    d = math.hypot((u - ix) * w / h, v - centre_y)
+                    if d < m["iris_r"] * 0.4:
+                        val = 20
+                    elif d < m["iris_r"]:
+                        val = m["iris_shade"] + 12 * math.sin(math.atan2(v - centre_y, u - ix) * 9)
+                    else:
+                        val = 215
+                elif abs(v - top) < 0.018:
+                    val = 35
+            bt = (u - m["brow_x0"]) / (m["brow_x1"] - m["brow_x0"])
+            if 0 <= bt <= 1:
+                brow_centre = m["brow_y"] - m["brow_arch"] * math.sin(bt * math.pi)
+                thick = m["brow_thick"] * (1.2 - 0.6 * bt)
+                if abs(v - brow_centre) < thick:
+                    val = m["brow_shade"] + 18 * math.sin(x * 1.7 + y * 0.6)
+            for mx, my, mr, md in m["marks"]:
+                if (u - mx) ** 2 + ((v - my) * h / w) ** 2 < mr * mr:
+                    val -= md
+            for lx, ly, la, ll in m["lines"]:
+                du, dv = u - lx, (v - ly) * h / w
+                along = du * math.cos(la) + dv * math.sin(la)
+                across = -du * math.sin(la) + dv * math.cos(la)
+                if abs(along) < ll and abs(across) < 0.006:
+                    val -= 22
+            val *= gain
+            if varied:
+                val += cap.gauss(0, 4)
+            out[y * w + x] = _clip(val)
+    for k in range(m["lashes"]):
+        t = -0.9 + 1.8 * k / max(1, m["lashes"] - 1)
+        u0 = mid + t * half
+        v0 = m["eye_y"] + m["tilt"] * t - m["lid_up"] * opening * (1 - t * t)
+        for step in range(5):
+            x = int(round(u0 * w + sx + t * step * 0.8))
+            y = int(round(v0 * h + sy - step))
+            if 0 <= x < w and 0 <= y < h:
+                out[y * w + x] = _clip(out[y * w + x] * 0.3)
+    return {"width": w, "height": h, "pixels": bytes(out)}
+
+
+def write_periocular_sample(path, seed: str, capture: int = 0) -> None:
+    """Write a synthetic periocular crop as a PGM file."""
+    image = generate_periocular_pixels(seed, capture)
+    with open(path, "wb") as handle:
+        handle.write(pgm.encode(image["width"], image["height"], image["pixels"]))

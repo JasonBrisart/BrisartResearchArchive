@@ -48,7 +48,8 @@ ModalityListTests:
 CommandLineTests:
 - enroll and verify with no sample stop before the keyring is touched.
 - Every modality has an enrol and verify flag; hand_geometry's is
-  --hand-geometry.
+  --hand-geometry, and an enrolment flag collects several captures (given
+  after one flag or by repeating it).
 
 Known limitations
 -----------------
@@ -169,8 +170,9 @@ class ModalityListTests(unittest.TestCase):
             self.assertEqual(
                 sorted(path.name for path in written),
                 ["seed_breath.csv", "seed_dna.csv", "seed_ear.pgm", "seed_face.pgm",
-                 "seed_fingerprint.pgm", "seed_gait.brvid", "seed_hand_geometry.pgm",
-                 "seed_iris.pgm", "seed_keystroke.csv", "seed_palmprint.pgm",
+                 "seed_finger_vein.pgm", "seed_fingerprint.pgm", "seed_gait.brvid",
+                 "seed_hand_geometry.pgm", "seed_iris.pgm", "seed_keystroke.csv",
+                 "seed_palm_vein.pgm", "seed_palmprint.pgm", "seed_periocular.pgm",
                  "seed_saliva.csv", "seed_signature.csv", "seed_video.brvid", "seed_voice.wav"],
             )
             self.assertTrue(all(path.stat().st_size > 0 for path in written))
@@ -186,7 +188,9 @@ class CommandLineTests(unittest.TestCase):
             for command, extra in ((app.command_enroll, {"label": "X"}), (app.command_verify, {})):
                 with self.subTest(command=command.__name__):
                     args = argparse.Namespace(identity_id="x", allow_static=False,
-                                              any_match=False, **extra, **empty)
+                                              any_match=False, fusion=False,
+                                              allow_low_quality=False, skip_attack_check=False,
+                                              **extra, **empty)
                     with self.assertRaises(app.AppError) as caught:
                         command(args)
                     self.assertIn("--iris", str(caught.exception))
@@ -196,11 +200,15 @@ class CommandLineTests(unittest.TestCase):
         parser = app.build_parser()
         self.assertEqual([name for name, _help in app.MODALITY_OPTIONS], [
             "voice", "fingerprint", "video", "iris", "face", "ear", "palmprint", "hand_geometry",
-            "gait", "signature", "keystroke", "dna", "saliva", "breath"])
+            "gait", "signature", "keystroke", "dna", "saliva", "breath",
+            "periocular", "finger_vein", "palm_vein"])
         self.assertEqual(sorted(name for name, _help in app.MODALITY_OPTIONS),
                          modalities.supported_modalities())
         args = parser.parse_args(["verify", "x", "--hand-geometry", "h.pgm", "--dna", "d.csv"])
         self.assertEqual((args.hand_geometry, args.dna, args.breath), ("h.pgm", "d.csv", None))
+        args = parser.parse_args(["enroll", "x", "--label", "X", "--finger-vein", "a.pgm",
+                                  "b.pgm", "--finger-vein", "c.pgm", "--periocular", "p.pgm"])
+        self.assertEqual((args.finger_vein, args.periocular), (["a.pgm", "b.pgm", "c.pgm"], ["p.pgm"]))
 
 
 if __name__ == "__main__":

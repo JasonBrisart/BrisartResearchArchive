@@ -29,13 +29,15 @@ Design notes:
 name, how do I turn raw input into a template, and how do I compare two
 templates?" without hardcoding a chain of if/elif branches for each
 modality. This module is the single place that answers that question: each
-of the fourteen modalities is one entry in _MODALITIES, built by
+of the seventeen modalities is one entry in _MODALITIES, built by
 _entry_for() from its feature module's extractor, compare() and
-FEATURE_VECTOR_LENGTH.
+FEATURE_VECTOR_LENGTH; finger_vein and palm_vein, which share
+vein_features.py, are written out directly.
 
 The modalities fall into three groups by what they read:
-- Images, audio and video: voice (WAV); fingerprint, iris, face, ear,
-  palmprint and hand_geometry (PGM/PNG); video and gait (BRVID).
+- Images, audio and video: voice (WAV); fingerprint, iris, face,
+  periocular, ear, palmprint, finger_vein, palm_vein and hand_geometry
+  (PGM/PNG); video and gait (BRVID).
 - Behaviour recordings: signature (pen-tablet CSV) and keystroke (key-timing
   CSV).
 - Laboratory and sensor reports: dna (STR profile CSV), saliva (spectrum CSV)
@@ -52,8 +54,9 @@ Depends on (project modules):
 - biometrics.features.breath_features, dna_features, ear_features,
   face_features, fingerprint_features, gait_features,
   hand_geometry_features, iris_features, keystroke_features,
-  palmprint_features, saliva_features, signature_features, video_features,
-  voice_features (biometrics/features/<name>.py)
+  palmprint_features, periocular_features, saliva_features,
+  signature_features, vein_features, video_features, voice_features
+  (biometrics/features/<name>.py)
 Standard library: none.
 Imported by:
 - biometrics/app.py
@@ -69,10 +72,11 @@ Settings / parameters
 ---------------------
 - DEFAULT_THRESHOLDS -- voice 0.85, fingerprint 0.80, video 0.75, iris 0.72,
   face 0.78, ear 0.70, palmprint 0.42, hand_geometry 0.32, gait 0.56,
-  signature 0.45, keystroke 0.50, dna 0.95, saliva 0.92, breath 0.80. Scores
+  signature 0.45, keystroke 0.50, dna 0.95, saliva 0.92, breath 0.80,
+  periocular 0.77, finger_vein 0.83, palm_vein 0.70. Scores
   are on each module's own scale, so the numbers are not comparable across
-  modalities. The 1.12.0 thresholds were chosen on one set of synthetic
-  subjects and measured on another (see docs/CHANGELOG.md, 1.12.0); dna 0.95
+  modalities. The 1.12.0 and 1.13.0 thresholds were chosen on one set of
+  synthetic subjects and measured on another (see docs/CHANGELOG.md); dna 0.95
   tolerates one differing locus in twenty.
 - TEMPLATE_VERSIONS -- voice 2, fingerprint 2, every other modality 1.
   Raised whenever an extractor changes what its values mean. Enrolment
@@ -122,8 +126,10 @@ from biometrics.features import (
     iris_features,
     keystroke_features,
     palmprint_features,
+    periocular_features,
     saliva_features,
     signature_features,
+    vein_features,
     video_features,
     voice_features,
 )
@@ -143,6 +149,9 @@ DEFAULT_THRESHOLDS = {
     "dna": 0.95,
     "saliva": 0.92,
     "breath": 0.80,
+    "periocular": 0.77,
+    "finger_vein": 0.83,
+    "palm_vein": 0.70,
 }
 
 TEMPLATE_VERSIONS = {
@@ -160,6 +169,9 @@ TEMPLATE_VERSIONS = {
     "dna": 1,
     "saliva": 1,
     "breath": 1,
+    "periocular": 1,
+    "finger_vein": 1,
+    "palm_vein": 1,
 }
 
 
@@ -188,6 +200,13 @@ _MODALITIES = {
     "dna": _entry_for(dna_features, dna_features.extract_from_file),
     "saliva": _entry_for(saliva_features, saliva_features.extract_from_file),
     "breath": _entry_for(breath_features, breath_features.extract_from_file),
+    "periocular": _entry_for(periocular_features, periocular_features.extract_from_image),
+    "finger_vein": {"extract_from_path": vein_features.extract_finger_vein_from_image,
+                    "compare": vein_features.compare_finger_vein,
+                    "vector_length": vein_features.FINGER_VECTOR_LENGTH},
+    "palm_vein": {"extract_from_path": vein_features.extract_palm_vein_from_image,
+                  "compare": vein_features.compare_palm_vein,
+                  "vector_length": vein_features.PALM_VECTOR_LENGTH},
 }
 
 
