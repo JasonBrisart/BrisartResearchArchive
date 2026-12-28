@@ -55,7 +55,7 @@ import unittest
 from pathlib import Path
 
 from biometrics import app
-from biometrics.engine import evaluation
+from biometrics.engine import evaluation, fusion
 from biometrics.samples import record_samples
 
 
@@ -125,13 +125,14 @@ class EvaluationTests(unittest.TestCase):
         args = argparse.Namespace(
             modality="dna", data_dir=str(self.root), threshold=None, target_far=0.01,
             max_impostor_pairs=20000, curve_csv=str(out / "curve.csv"),
-            report_json=str(out / "report.json"))
+            report_json=str(out / "report.json"), calibration_out=str(out / "cal.json"))
         printed = io.StringIO()
         with contextlib.redirect_stdout(printed):
             self.assertEqual(app.command_evaluate(args), 0)
         self.assertIn("4 people, 12 captures", printed.getvalue())
         self.assertTrue((out / "curve.csv").read_text().startswith("threshold,far,frr"))
         self.assertEqual(json.loads((out / "report.json").read_text())["genuine_pairs"], 12)
+        self.assertEqual(list(fusion.load_calibration(out / "cal.json")), ["dna"])
 
 
 if __name__ == "__main__":

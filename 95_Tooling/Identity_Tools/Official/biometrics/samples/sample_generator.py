@@ -36,6 +36,12 @@ Public interface:
   suffix and writer per modality, and one call that writes
   ``<seed>_<modality><suffix>`` for each requested modality (all seventeen by
   default); used by the CLI's make-samples and the desktop's Make Samples.
+- write_iris_capture(path, seed, capture=0) / write_face_capture(path, seed,
+  capture=0) -- Repeat captures of an eye or face, varied the way a second
+  sitting would be (capture 0 is the plain sample).
+- CAPTURE_FILES -- File suffix and writer(path, seed, capture) for the
+  fourteen modalities whose generators make varied repeat captures; used by
+  biometrics/engine/benchmark.py.
   The 1.12.0 and 1.13.0 modalities' writers live in body_samples.py (ear,
   palmprint, hand_geometry, gait, periocular, finger_vein, palm_vein) and
   record_samples.py (signature, keystroke, dna, saliva, breath); this module
@@ -439,6 +445,59 @@ SAMPLE_FILES = {
     "video": (".brvid", write_video_sample),
     "iris": (".pgm", write_iris_sample),
     "face": (".pgm", write_face_sample),
+    "ear": (".pgm", body_samples.write_ear_sample),
+    "palmprint": (".pgm", body_samples.write_palm_sample),
+    "hand_geometry": (".pgm", body_samples.write_hand_sample),
+    "gait": (".brvid", body_samples.write_gait_sample),
+    "signature": (".csv", record_samples.write_signature_sample),
+    "keystroke": (".csv", record_samples.write_keystroke_sample),
+    "dna": (".csv", record_samples.write_dna_sample),
+    "saliva": (".csv", record_samples.write_saliva_sample),
+    "breath": (".csv", record_samples.write_breath_sample),
+    "periocular": (".pgm", body_samples.write_periocular_sample),
+    "finger_vein": (".pgm", body_samples.write_finger_vein_sample),
+    "palm_vein": (".pgm", body_samples.write_palm_vein_sample),
+}
+
+
+# ---------------------------------------------------------------- repeat captures
+def _capture_conditions(seed: str, salt: str, capture: int) -> random.Random:
+    return random.Random(f"{seed}|{salt}|capture|{int(capture)}")
+
+
+def write_iris_capture(path, seed: str, capture: int = 0) -> None:
+    """Write capture number ``capture`` of an eye: capture 0 is the plain image,
+    later ones turn the head up to 8 degrees, shift the eye up to 3 pixels and
+    dilate or constrict the pupil by up to 10%."""
+    conditions = {}
+    if capture:
+        rng = _capture_conditions(seed, "iris", capture)
+        conditions = {"rotation_degrees": rng.uniform(-8.0, 8.0),
+                      "offset": (rng.randint(-3, 3), rng.randint(-3, 3)),
+                      "pupil_scale": rng.uniform(0.9, 1.1)}
+    with open(path, "wb") as handle:
+        handle.write(generate_iris_image(seed, **conditions))
+
+
+def write_face_capture(path, seed: str, capture: int = 0) -> None:
+    """Write capture number ``capture`` of a face: later captures shift the face
+    up to 3 pixels and light one side by up to 30%."""
+    conditions = {}
+    if capture:
+        rng = _capture_conditions(seed, "face", capture)
+        conditions = {"offset": (rng.randint(-3, 3), rng.randint(-3, 3)),
+                      "light": rng.uniform(-0.3, 0.3)}
+    with open(path, "wb") as handle:
+        handle.write(generate_face_image(seed, **conditions))
+
+
+# File suffix and writer(path, seed, capture) for every modality whose
+# generator can make repeat captures that differ like real ones; used by
+# biometrics/engine/benchmark.py. Voice, fingerprint and video generators make
+# the same sample every time, so they are not here.
+CAPTURE_FILES = {
+    "iris": (".pgm", write_iris_capture),
+    "face": (".pgm", write_face_capture),
     "ear": (".pgm", body_samples.write_ear_sample),
     "palmprint": (".pgm", body_samples.write_palm_sample),
     "hand_geometry": (".pgm", body_samples.write_hand_sample),

@@ -36,8 +36,10 @@ shows only what is still outstanding.
 | [KI-025](#ki-025-saliva-and-breath-identification-are-unproven-and-breath-is-the-weakest-modality) | Saliva and breath identification are unproven, and breath is the weakest modality | Medium | Open: needs real samples |
 | [KI-026](#ki-026-dna-matching-counts-agreeing-loci-and-ignores-how-common-a-profile-is) | DNA matching counts agreeing loci and ignores how common a profile is | Medium | Open: Official only |
 | [KI-027](#ki-027-periocular-is-the-least-accurate-camera-modality) | Periocular is the least accurate camera modality | Medium | Open: Official only; needs real captures |
-| [KI-028](#ki-028-combined-score-weights-are-not-fitted-to-data-and-assume-independent-modalities) | Combined-score weights are not fitted to data and assume independent modalities | Medium | Open: Official only; needs real captures |
+| [KI-028](#ki-028-combined-score-weights-are-not-fitted-to-data-and-assume-independent-modalities) | Combined-score weights are not fitted to data and assume independent modalities | Medium | Partly fixed in Official 1.14.0; needs real captures |
 | [KI-029](#ki-029-desktop-enrolment-takes-one-capture-per-modality-and-cannot-override-the-capture-checks) | Desktop enrolment takes one capture per modality and cannot override the capture checks | Low | Open: Official only |
+| [KI-030](#ki-030-calibrated-fusion-assumes-normal-score-models-and-the-shipped-workflow-fits-them-on-synthetic-people) | Calibrated fusion assumes normal score models, and the shipped workflow fits them on synthetic people | Medium | Open: Official only; needs real captures |
+| [KI-031](#ki-031-clearance-levels-and-calibrated-fusion-are-command-line-only) | Clearance levels and calibrated fusion are command-line only | Low | Open: Official only |
 
 Resolved issues are listed at the end of this file.
 
@@ -589,6 +591,12 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Next step:** Fit weights from real genuine and impostor scores per
   modality (from `evaluate`), and group modalities read from one capture so
   they count once.
+- **Update (Official 1.14.0):** Face, periocular and video now count as one
+  source, as do palmprint, palm vein and hand geometry, and DNA and saliva
+  (`fusion.SOURCE_GROUPS`). `--calibration` replaces the guessed weights with
+  log-likelihood ratios fitted from measured scores (KI-030). Still open: the
+  uncalibrated rule keeps its guessed weights, and modalities in different
+  groups can still be correlated (iris and periocular from one eye image).
 
 ---
 
@@ -614,6 +622,55 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   kept to the verification rule.
 - **Next step:** Let each enrolment field take several files and add the two
   overrides as check boxes, with desktop tests run on a machine with Tk.
+
+---
+
+## KI-030: Calibrated fusion assumes normal score models, and the shipped workflow fits them on synthetic people
+
+- **Reported date:** 2026-12-28
+- **Severity:** Medium (calibrated decisions may be over- or under-confident)
+- **Environment:** Official 1.14.0 and later; all platforms. `verify
+  --calibration`, `benchmark`, `evaluate --calibration-out`.
+- **Component:** `biometrics/engine/fusion.py` (`fit_calibration`,
+  `log_likelihood_ratio`), `biometrics/engine/benchmark.py`
+- **Steps to Reproduce:**
+  1. Run `benchmark --calibration-out cal.json`.
+  2. Verify a real person with `--calibration cal.json`.
+- **Expected behavior:** Score models that describe the scanner and
+  population in use, so the combined ratio means what it says.
+- **Actual behavior:** Each modality's genuine and impostor scores are
+  modelled as two normal distributions after a logit transform, fitted on
+  whatever data made the file. A file from `benchmark` describes synthetic
+  people, whose captures vary less and differ more than real ones. Real
+  score distributions often have heavier tails than a normal model, which
+  makes a ratio more confident than it should be far from the threshold.
+- **Tried / Ruled out:** Each source's ratio is clipped to +/-8, the ratio is
+  forced to rise with the score, and spreads have a floor of 0.05, so one
+  tail cannot run away. `benchmark` fits on one half of its people and
+  reports on the other. These limit the damage; they do not make synthetic
+  models real.
+- **Next step:** Build calibration files from `evaluate --calibration-out`
+  on real, multi-session captures from the device in use, and compare a
+  non-parametric (histogram) model against the normal one on the same data.
+
+---
+
+## KI-031: Clearance levels and calibrated fusion are command-line only
+
+- **Reported date:** 2026-12-28
+- **Severity:** Low (feature gap)
+- **Environment:** Official 1.14.0 and later; the desktop interface.
+- **Component:** `gui/widgets/dialogs.py`, `gui/tabs/tab_biometrics.py`
+- **Steps to Reproduce:**
+  1. Open Biometrics, Verify, and look for a clearance level or a
+     calibration file.
+- **Expected behavior:** The same choices the command line has.
+- **Actual behavior:** The desktop offers the three rules and decides the
+  combined rule at the standard level without a calibration.
+- **Tried / Ruled out:** Not attempted in 1.14.0: the desktop tests cannot run
+  in the development environment without Tk.
+- **Next step:** Add a level choice and a calibration file picker to the
+  verify dialog, with desktop tests on a machine with Tk.
 
 ---
 

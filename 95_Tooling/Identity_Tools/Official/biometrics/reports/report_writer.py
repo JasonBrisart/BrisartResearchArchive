@@ -134,7 +134,8 @@ def build_verification_report(verification_result: dict) -> dict:
     Only the modality name, score, threshold, matched flag and whether the
     presentation-attack screen flagged the probe are kept from each
     per-modality result -- never the feature vectors that were compared. The
-    decision rule and the combined (fusion) score are kept when present.
+    decision rule and the combined (fusion) score are kept when present, with
+    the combined method, clearance level and unmet clearance requirements.
     """
     if "identity_id" not in verification_result or "results" not in verification_result:
         raise ReportWriterError(
@@ -156,7 +157,11 @@ def build_verification_report(verification_result: dict) -> dict:
     if "decision" in verification_result:
         report["decision"] = verification_result["decision"]
     if "fusion" in verification_result:
-        report["combined_score"] = verification_result["fusion"]["score"]
+        combined = verification_result["fusion"]
+        report["combined_score"] = combined["score"]
+        for key in ("method", "clearance", "policy_failures"):
+            if key in combined:
+                report[f"combined_{key}"] = combined[key]
     return report
 
 

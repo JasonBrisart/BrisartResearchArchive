@@ -46,7 +46,9 @@ without ``extra_vectors`` -- every template before 1.13.0 -- have one.
 
 verify_identity() always computes the combined score of
 ``biometrics.engine.fusion`` and returns it as ``"fusion"``; ``"decision"``
-names the rule that set ``"matched"``.
+names the rule that set ``"matched"``. Asking for a clearance level above
+``standard`` makes the combined decision decide, since the level's
+requirements live there.
 
 For face, the result also carries ``"regions"``: the eyebrow, eye, nose and
 mouth scores behind the overall score (from modalities.region_scores), so the
@@ -81,6 +83,9 @@ keyword arguments:
 - verify_identity(require_all=True)
 - verify_identity(allow_static=False)
 - verify_identity(use_fusion=False)
+- verify_identity(calibration=None) -- fusion.load_calibration() result.
+- verify_identity(clearance="standard") -- fusion.CLEARANCE_LEVELS name;
+  any other level makes the combined decision decide.
 - verify_modality / verify_identity(skip_attack_check=False)
 
 Edge cases
@@ -329,6 +334,8 @@ def verify_identity(
     allow_static: bool = False,
     use_fusion: bool = False,
     skip_attack_check: bool = False,
+    calibration: dict = None,
+    clearance: str = "standard",
 ) -> dict:
     """Verify several modalities at once, e.g. voice and fingerprint together.
 
@@ -341,7 +348,10 @@ def verify_identity(
 
     ``use_fusion`` replaces both rules with the weighted combined score of
     biometrics.engine.fusion. ``skip_attack_check`` turns off the camera
-    modalities' presentation-attack screen for this call.
+    modalities' presentation-attack screen for this call. ``calibration``
+    (from fusion.load_calibration) switches the combined score to summed
+    log-likelihood ratios; ``clearance`` other than ``"standard"`` makes the
+    combined decision, with that level's requirements, decide.
 
     Returns ``{"identity_id", "results", "matched", "decision", "fusion"}``
     where ``results`` is a list of the same per-modality dicts
@@ -365,8 +375,11 @@ def verify_identity(
                 skip_attack_check=skip_attack_check,
             )
         )
-    combined = fusion.fuse(results)
-    if use_fusion:
+    try:
+        combined = fusion.fuse(results, calibration=calibration, clearance=clearance)
+    except fusion.FusionError as exc:
+        raise VerificationError(str(exc)) from exc
+    if use_fusion or clearance != "standard":
         decision, matched = "fusion", combined["matched"]
     elif require_all:
         decision, matched = "all", all(result["matched"] for result in results)

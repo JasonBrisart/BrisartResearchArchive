@@ -5,10 +5,12 @@ Purpose
 -------
 Unit tests for biometrics/engine/fusion.py: margins are scaled per side of
 each threshold, the combined decision lets a strong modality carry a near
-miss and stops a lucky weak score, and a failed liveness or attack check
-blocks acceptance.
+miss and stops a lucky weak score, a failed liveness or attack check blocks
+acceptance, one face counts once, calibrated evidence adds up and stays
+monotonic, calibration files round-trip and reject bad numbers, and each
+clearance level enforces its source, strength and contradiction rules.
 
-Contains 7 test case(s) across 1 TestCase class(es).
+Contains 17 test case(s) across 3 TestCase class(es).
 
 Communication / relationships
 -----------------------------
@@ -30,10 +32,13 @@ Edge cases
   with a clearly failed iris is rejected.
 - A failed liveness or a flagged presentation attack blocks a high score.
 - An empty result list raises.
+- A calibration missing a modality, a zero spread in a file, and an unknown
+  clearance level raise.
 
 Known limitations
 -----------------
-- Checks the arithmetic, not whether the weights suit real data.
+- Checks the arithmetic and the policies, not whether the weights or
+  calibrations suit real data.
 
 Examples
 --------
@@ -97,6 +102,94 @@ class FusionTests(unittest.TestCase):
     def test_empty_results_raise(self):
         with self.assertRaises(ValueError):
             fusion.fuse([])
+
+    def test_one_face_counts_once(self):
+        # Three passing views of one face cannot outvote a clearly failed iris.
+        face_views = [_result("face", 0.95, 0.78), _result("periocular", 0.95, 0.70),
+                      _result("video", 0.95, 0.75)]
+        combined = fusion.fuse(face_views + [_result("iris", 0.10, 0.72)])
+        self.assertEqual(sorted(combined["sources"]), ["face", "iris"])
+        self.assertFalse(combined["matched"])
+
+
+def _calibration(*names):
+    # Genuine scores near 0.9, impostor scores near 0.3, for every name.
+    entry = fusion.fit_calibration([0.86, 0.9, 0.93, 0.88, 0.91], [0.25, 0.3, 0.35, 0.28, 0.32])
+    return {name: dict(entry) for name in names}
+
+
+class CalibratedFusionTests(unittest.TestCase):
+    def test_ratio_has_the_right_sign_and_is_clipped(self):
+        entry = _calibration("iris")["iris"]
+        self.assertGreater(fusion.log_likelihood_ratio(entry, 0.9), 0)
+        self.assertLess(fusion.log_likelihood_ratio(entry, 0.3), 0)
+        self.assertEqual(fusion.log_likelihood_ratio(entry, 1.0), fusion.LLR_CLIP)
+        self.assertEqual(fusion.log_likelihood_ratio(entry, 0.0), -fusion.LLR_CLIP)
+
+    def test_ratio_never_falls_as_the_score_rises(self):
+        entry = fusion.fit_calibration([0.9, 0.92, 0.94], [0.1, 0.5, 0.8])  # wide impostors
+        values = [fusion.log_likelihood_ratio(entry, i / 100) for i in range(101)]
+        self.assertEqual(values, sorted(values))
+
+    def test_independent_evidence_adds_up(self):
+        cal = _calibration("iris", "keystroke")
+        one = fusion.fuse([_result("iris", 0.75, 0.72)], cal)
+        two = fusion.fuse([_result("iris", 0.75, 0.72), _result("keystroke", 0.75, 0.5)], cal)
+        self.assertEqual(two["method"], "likelihood_ratio")
+        self.assertGreater(two["score"], one["score"])
+
+    def test_missing_modality_in_calibration_raises(self):
+        with self.assertRaises(fusion.FusionError):
+            fusion.fuse([_result("ear", 0.9, 0.7)], _calibration("iris"))
+
+    def test_calibration_file_round_trip_and_merge(self):
+        import tempfile, os, json
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "cal.json")
+            fusion.save_calibration(path, _calibration("iris"))
+            fusion.save_calibration(path, _calibration("ear"))
+            self.assertEqual(sorted(fusion.load_calibration(path)), ["ear", "iris"])
+            with open(path, "w") as handle:
+                json.dump({"format": fusion.CALIBRATION_FORMAT,
+                           "modalities": {"iris": {"genuine_mean": 1, "genuine_sd": 0,
+                                                   "impostor_mean": 0, "impostor_sd": 1}}}, handle)
+            with self.assertRaises(fusion.FusionError):
+                fusion.load_calibration(path)
+
+
+class ClearanceTests(unittest.TestCase):
+    def test_unknown_level_raises(self):
+        with self.assertRaises(fusion.FusionError):
+            fusion.fuse([_result("iris", 0.9, 0.72)], clearance="top-secret")
+
+    def test_elevated_needs_two_independent_sources(self):
+        alone = fusion.fuse([_result("iris", 0.99, 0.72)], clearance="elevated")
+        self.assertFalse(alone["matched"])
+        same_face = fusion.fuse([_result("face", 0.99, 0.78), _result("periocular", 0.99, 0.70)],
+                                clearance="elevated")
+        self.assertFalse(same_face["matched"])
+        pair = fusion.fuse([_result("iris", 0.95, 0.72), _result("voice", 0.95, 0.8)],
+                           clearance="elevated")
+        self.assertTrue(pair["matched"], pair["policy_failures"])
+
+    def test_high_needs_a_strong_modality_and_no_contradiction(self):
+        weak = [_result("keystroke", 0.95, 0.5), _result("signature", 0.95, 0.45),
+                _result("gait", 0.95, 0.6)]
+        self.assertFalse(fusion.fuse(weak, clearance="high")["matched"])
+        strong = weak[:2] + [_result("iris", 0.99, 0.72)]
+        self.assertTrue(fusion.fuse(strong, clearance="high")["matched"])
+        contradicted = strong + [_result("ear", 0.2, 0.7)]
+        result = fusion.fuse(contradicted, clearance="high")
+        self.assertFalse(result["matched"])
+        self.assertTrue(any("ear" in f for f in result["policy_failures"]))
+
+    def test_calibrated_high_needs_strong_combined_evidence(self):
+        cal = _calibration("iris", "keystroke", "signature")
+        borderline = [_result(m, 0.6, 0.5) for m in ("iris", "keystroke", "signature")]
+        clear = [_result(m, 0.92, 0.5) for m in ("iris", "keystroke", "signature")]
+        self.assertTrue(fusion.fuse(clear, cal, "high")["matched"])
+        self.assertLess(fusion.fuse(borderline, cal, "high")["score"],
+                        fusion.fuse(clear, cal, "high")["score"])
 
 
 if __name__ == "__main__":

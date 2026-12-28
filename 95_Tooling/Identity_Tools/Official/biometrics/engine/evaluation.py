@@ -34,11 +34,13 @@ extracted), ``genuine_pairs``, ``impostor_pairs`` (and whether they were
 sampled), ``threshold`` with ``far`` and ``frr`` there, ``eer`` and
 ``eer_threshold``, ``target_far`` with ``suggested_threshold`` (the lowest
 threshold keeping the false accept rate at or below the target) and ``frr``
-there, and ``curve``: false accept and reject rates at every 0.01 from 0 to 1.
+there, ``curve``: false accept and reject rates at every 0.01 from 0 to 1,
+and ``calibration``: the modality's fusion.fit_calibration() entry.
 
 Communication / relationships
 -----------------------------
 Depends on (project modules):
+- biometrics.engine.fusion (fit_calibration)
 - biometrics.engine.modalities (extract_from_path, compare, default_threshold)
 Standard library: itertools, pathlib, random.
 Imported by:
@@ -70,7 +72,9 @@ Known limitations
   of one sitting make genuine scores look better than real use.
 - Extraction is pure Python and runs once per capture; a few hundred images
   take minutes.
-- One modality at a time; combined (fusion) rates are not evaluated.
+- One modality at a time. Its ``calibration`` entry feeds the calibrated
+  combined score (``evaluate --calibration-out``); combined rates on synthetic
+  people come from biometrics/engine/benchmark.py.
 
 Examples
 --------
@@ -85,7 +89,7 @@ import itertools
 import random
 from pathlib import Path
 
-from biometrics.engine import modalities
+from biometrics.engine import fusion, modalities
 
 CURVE_STEPS = 100
 MAX_CAPTURES = 5000
@@ -201,6 +205,7 @@ def evaluate(modality: str, data_dir, threshold: float = None, target_far: float
         "genuine_scores": {"min": round(min(genuine), 4), "mean": round(sum(genuine) / len(genuine), 4)},
         "impostor_scores": {"max": round(max(impostor), 4), "mean": round(sum(impostor) / len(impostor), 4)},
         "curve": curve,
+        "calibration": fusion.fit_calibration(genuine, impostor, source=f"evaluate {str(data_dir)!r}"),
     }
 
 

@@ -18,6 +18,8 @@ Public interface:
   screen on captures without enrolling.
 - command_evaluate(args) -- Error rates and a suggested threshold for one
   modality on a folder of a lab's own captures.
+- command_benchmark(args) -- Single-modality, combined and attack-screen
+  error rates on synthetic people (biometrics/engine/benchmark.py).
 - command_inspect(args)
 - command_list(_args)
 - command_migrate(args) -- Re-encrypt the keyring and every identity record
@@ -83,7 +85,7 @@ Depends on (project modules):
   (biometrics/identity/encryption_migration.py)
 - biometrics.config.settings (biometrics/config/settings.py)
 - biometrics.engine.enrollment (biometrics/engine/enrollment.py)
-- biometrics.engine.evaluation (biometrics/engine/evaluation.py)
+- biometrics.engine.benchmark, evaluation, fusion (biometrics/engine/)
 - biometrics.features.capture_quality, presentation_attack
   (biometrics/features/)
 - biometrics.engine.modalities (biometrics/engine/modalities.py)
@@ -177,6 +179,10 @@ Commands (each takes the options listed under it):
   - --allow-static (flag, off by default): skip the video liveness gate and
     score a static (no-motion) clip anyway.
   - --skip-attack-check (flag, off by default): do not screen camera probes.
+  - --clearance standard|elevated|high (default standard; not with
+    --any-match): above standard, the combined decision decides and needs
+    several independent modalities (fusion.CLEARANCE_LEVELS).
+  - --calibration FILE: use calibrated likelihood-ratio fusion.
 - quality -- check captures without enrolling; the same modality options as
   enroll. Prints OK or PROBLEM with the measures for each file; exits 1 if
   any file has a problem.
@@ -188,6 +194,13 @@ Commands (each takes the options listed under it):
     0.01).
   - --max-impostor-pairs: sample impostor pairs down to this (default 20000).
   - --curve-csv, --report-json: optional output files.
+  - --calibration-out FILE: add the modality's score model to a fusion
+    calibration file.
+- benchmark -- error rates on synthetic people: each modality alone, every
+  decision rule and clearance level together, and the attack screen.
+  - --modalities (default BENCHMARK_DEFAULT_MODALITIES, the six fast ones),
+    --people (20), --captures (3), --seed, --target-far (0.001),
+    --no-attacks, --report-json, --calibration-out.
 - inspect -- show a non-secret summary of one identity.
   - identity_id: the identity's id.
 - delete -- delete an enrolled identity.
@@ -304,7 +317,7 @@ import sys
 from pathlib import Path
 
 from biometrics.config import settings
-from biometrics.engine import enrollment, evaluation, modalities, verification
+from biometrics.engine import benchmark, enrollment, evaluation, fusion, modalities, verification
 from biometrics.engine import attachments as attachment_engine
 from biometrics.engine import bulk_attachments
 from biometrics.features import capture_quality, presentation_attack
@@ -526,6 +539,11 @@ def command_enroll(args) -> int:
     return 0
 
 
+# Fast modalities a plain ``benchmark`` run uses; images and gait can be added
+# with --modalities at about a second per capture.
+BENCHMARK_DEFAULT_MODALITIES = ("keystroke", "signature", "hand_geometry", "breath", "saliva", "dna")
+
+
 def command_verify(args) -> int:
     probe_sources = _modality_sources(args)
     keyring = _load_or_create_keyring()
@@ -535,11 +553,20 @@ def command_verify(args) -> int:
         record = store.load(args.identity_id)
     except IdentityStoreError as exc:
         raise AppError(str(exc)) from exc
+    if args.any_match and args.clearance != "standard":
+        raise AppError("--clearance decides on the combined score; it cannot be used with --any-match.")
+    calibration = None
+    if args.calibration:
+        try:
+            calibration = fusion.load_calibration(args.calibration)
+        except fusion.FusionError as exc:
+            raise AppError(str(exc)) from exc
     try:
         result = verification.verify_identity(
             record, probe_sources, master_key, require_all=not args.any_match,
             allow_static=args.allow_static, use_fusion=args.fusion,
             skip_attack_check=args.skip_attack_check,
+            calibration=calibration, clearance=args.clearance,
         )
     except verification.VerificationError as exc:
         raise AppError(str(exc)) from exc
@@ -575,8 +602,14 @@ def command_verify(args) -> int:
             print("  " + ", ".join(f"{name} {score:.4f}" for name, score in regions.items()))
     combined = result["fusion"]
     blocked = f", blocked by {', '.join(combined['blocked_by'])}" if combined["blocked_by"] else ""
-    print(f"combined: score={combined['score']:+.4f} threshold={combined['threshold']:+.4f} "
+    method = "calibrated" if combined["method"] == "likelihood_ratio" else "margins"
+    print(f"combined ({method}, {combined['clearance']} clearance): "
+          f"score={combined['score']:+.4f} threshold={combined['threshold']:+.4f} "
           f"-> {'MATCH' if combined['matched'] else 'NO MATCH'}{blocked}")
+    if len(combined["sources"]) > 1 or len(combined["sources"]) < len(combined["weights"]):
+        print("  sources: " + ", ".join(f"{g} {v:+.4f}" for g, v in sorted(combined["sources"].items())))
+    for failure in combined["policy_failures"]:
+        print(f"  - {failure}")
     rule = {"all": "every modality must match", "any": "any one modality may match",
             "fusion": "combined score"}[result["decision"]]
     print(f"overall ({rule}): {'MATCH' if result['matched'] else 'NO MATCH'}")
@@ -640,6 +673,36 @@ def command_evaluate(args) -> int:
     if args.report_json:
         atomic_write_json(args.report_json, report)
         print(f"wrote {args.report_json}")
+    if args.calibration_out:
+        _save_calibration(args.calibration_out, {report["modality"]: report["calibration"]})
+    return 0
+
+
+def _save_calibration(path, entries: dict) -> None:
+    try:
+        fusion.save_calibration(path, entries)
+    except (OSError, fusion.FusionError) as exc:
+        raise AppError(f"cannot write calibration {path!r}: {exc}") from exc
+    print(f"wrote calibration for {', '.join(sorted(entries))} to {path}")
+
+
+def command_benchmark(args) -> int:
+    """Error rates of single modalities, decision rules and the attack screen on synthetic people."""
+    names = args.modalities or list(BENCHMARK_DEFAULT_MODALITIES)
+    print(f"generating {args.people} synthetic people x {args.captures} captures of "
+          f"{', '.join(names)} ...", flush=True)
+    try:
+        report = benchmark.run(names, people=args.people, captures=args.captures, seed=args.seed,
+                               target_far=args.target_far, attacks=not args.no_attacks)
+    except benchmark.BenchmarkError as exc:
+        raise AppError(str(exc)) from exc
+    for line in benchmark.summary_lines(report):
+        print(line)
+    if args.report_json:
+        atomic_write_json(args.report_json, report)
+        print(f"wrote {args.report_json}")
+    if args.calibration_out:
+        _save_calibration(args.calibration_out, report["calibration"])
     return 0
 
 
@@ -924,6 +987,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--skip-attack-check", action="store_true",
         help="do not screen camera probes for screen-replay or print patterns.",
     )
+    verify.add_argument(
+        "--clearance", default="standard", choices=list(fusion.CLEARANCE_LEVELS),
+        help="evidence level to require; above standard needs several independent modalities.",
+    )
+    verify.add_argument(
+        "--calibration", default=None,
+        help="fusion calibration file (from benchmark or evaluate --calibration-out).",
+    )
     verify.set_defaults(handler=command_verify)
 
     quality = subparsers.add_parser(
@@ -947,7 +1018,25 @@ def build_parser() -> argparse.ArgumentParser:
                           help="sample impostor pairs down to this many (default 20000).")
     evaluate.add_argument("--curve-csv", default=None, help="write threshold,far,frr CSV here.")
     evaluate.add_argument("--report-json", default=None, help="write the full report as JSON here.")
+    evaluate.add_argument("--calibration-out", default=None,
+                          help="add this modality's score model to a fusion calibration file.")
     evaluate.set_defaults(handler=command_evaluate)
+
+    bench = subparsers.add_parser(
+        "benchmark", help="measure single, combined and attack-screen error rates on synthetic people.",
+    )
+    bench.add_argument("--modalities", nargs="+", default=None, choices=benchmark.BENCHMARK_MODALITIES,
+                       help="modalities to test (default: " + ", ".join(BENCHMARK_DEFAULT_MODALITIES) + ").")
+    bench.add_argument("--people", type=int, default=20, help="synthetic people (default 20, at least 4).")
+    bench.add_argument("--captures", type=int, default=3, help="captures per person (default 3).")
+    bench.add_argument("--seed", default="benchmark", help="seed for the synthetic people.")
+    bench.add_argument("--target-far", type=float, default=0.001,
+                       help="false accept rate to quote acceptance at (default 0.001).")
+    bench.add_argument("--no-attacks", action="store_true", help="skip the attack-screen test.")
+    bench.add_argument("--report-json", default=None, help="write the full report as JSON here.")
+    bench.add_argument("--calibration-out", default=None,
+                       help="write the fitted fusion calibration here (merged with any already there).")
+    bench.set_defaults(handler=command_benchmark)
 
     inspect = subparsers.add_parser("inspect", help="show a non-secret summary of one identity.")
     inspect.add_argument("identity_id")

@@ -100,13 +100,38 @@ the others at enrolment, so a capture of the wrong person is caught then.
 
 `verify` has three rules. By default every requested modality must match.
 `--any-match` accepts if any one does. `--fusion` decides on a combined
-score: each modality's score becomes its distance above or below its own
-threshold, scaled to -1 to +1, and the combined score is their weighted mean,
-accepted at 0 or above. Weights run from 3.0 (iris, fingerprint, DNA) down
-to 0.5 (saliva, breath), set by how distinctive each modality is generally
-reported to be, not fitted to data (KI-028). A failed video liveness check or
-a flagged presentation attack rejects the whole verification under fusion.
-The combined score is printed under every rule.
+score, which is printed under every rule.
+
+Without a calibration, each modality's score becomes its distance above or
+below its own threshold, scaled to -1 to +1, and the combined score is their
+weighted mean, accepted at 0 or above. Weights run from 3.0 (iris,
+fingerprint, DNA) down to 0.5 (saliva, breath), set by how distinctive each
+modality is generally reported to be.
+
+With `--calibration FILE`, each score becomes a log-likelihood ratio: how
+much more likely that score is from the enrolled person than from someone
+else, using genuine and impostor score models measured by `benchmark` or
+`evaluate --calibration-out`. Independent ratios add, so two weak modalities
+that both agree can outweigh one borderline strong one. One modality can add
+or remove at most 8 (about 3,000 to 1), so a single over-confident model
+cannot decide alone.
+
+Modalities read from the same body part count once: face, periocular and a
+face video are one source; palmprint, palm vein and hand geometry another;
+DNA and saliva a third. Their evidence is averaged before it is combined.
+
+`--clearance` asks for more evidence, and makes the combined decision decide:
+
+| Level | Independent sources | Combined score needed (margins / calibrated) | Also |
+| --- | --- | --- | --- |
+| `standard` | 1 | 0 / 4.6 (100 to 1) | |
+| `elevated` | 2 | 0.15 / 9.2 (10,000 to 1) | no source below -0.5 / -4 |
+| `high` | 3 | 0.30 / 13.8 (1,000,000 to 1) | one of iris, fingerprint, finger vein, palm vein, DNA or face; no source below -0.25 / -2 |
+
+Each unmet requirement is printed in words and kept in the report. These
+levels are this tool's policy, not an assurance level from any standard. A
+failed video liveness check or a flagged presentation attack rejects the
+whole verification under fusion at any level.
 
 ## Capture checks at enrolment
 
@@ -139,9 +164,36 @@ one sub-folder per person, each holding that person's captures. It compares
 every pair of captures, reports the false accept and false reject rates at
 the current threshold, the equal-error rate, and the lowest threshold that
 keeps false accepts at or below `--target-far` (default 1%).
-`--curve-csv` writes the rates at every 0.01 of threshold, and
-`--report-json` the whole report. Use captures from separate sessions;
-frames from one sitting make the numbers look better than real use.
+`--curve-csv` writes the rates at every 0.01 of threshold, `--report-json`
+the whole report, and `--calibration-out` adds the modality's score models
+to a calibration file for `verify --calibration`. Use captures from separate
+sessions; frames from one sitting make the numbers look better than real use.
+
+## Benchmarking on synthetic people
+
+`python cli.py biometrics benchmark` generates synthetic people with varied
+repeat captures and measures, on people the calibration never saw:
+
+- each modality alone: false accepts and rejects at the default threshold,
+  the equal-error rate, and the share of genuine attempts accepted at
+  `--target-far` (default 0.1%);
+- every decision rule together: all-must-match, any-may-match, the margin
+  score, the calibrated score at each clearance level, and the calibrated
+  score at a threshold picked for the target;
+- the attack screen, for camera modalities: the share of synthetic screen
+  replays and halftone prints it misses, and of genuine captures it flags.
+
+Every rate is shown as errors/attempts with a 95% upper bound, and the
+summary says when there are too few impostor attempts to show the target
+rate. `--modalities` picks from the fourteen modalities with a repeat-capture
+generator (voice, fingerprint and video have none); the default is the six
+fast record and hand modalities. Images and gait take about a second per
+capture. `--people` (20), `--captures` (3), `--seed`, `--no-attacks`,
+`--report-json` and `--calibration-out` are also available.
+
+The benchmark checks the software and compares settings. Synthetic people
+are not real people, so its rates are not the rates of a deployment; measure
+those with `evaluate` on real captures.
 
 Default acceptance thresholds come from
 `biometrics/engine/modalities.py`. Each module's score mapping was calibrated
