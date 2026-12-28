@@ -36,10 +36,11 @@ Settings / parameters
   that contains version.py. It is put at the front of sys.path the first time
   any gui module is imported, so every tool package resolves.
 - APP_TITLE = "BrisartIdentityTools"
-- _MODALITY_FILETYPES = {"voice": WAV audio (*.wav), "fingerprint": fingerprint
-  images (*.pgm *.png), "video": BRVID clips (*.brvid)} -- File-dialog filters
-  for the Biometrics enroll and verify pickers. A modality with no entry gets
-  no filter.
+- _MODALITY_FILETYPES -- File-dialog filters for the Biometrics enroll and
+  verify pickers, one per modality: WAV for voice; PGM/PNG for fingerprint,
+  iris, face, ear, palmprint and hand_geometry; BRVID for video and gait; CSV
+  for signature, keystroke, dna, saliva and breath. A modality with no entry
+  gets no filter.
 
 Edge cases
 ----------
@@ -95,6 +96,17 @@ _MODALITY_FILETYPES = {
     "voice": [("WAV audio", "*.wav")],
     "fingerprint": [("Fingerprint images", "*.pgm *.png")],
     "video": [("BRVID clips", "*.brvid")],
+    "iris": [("Eye images", "*.pgm *.png")],
+    "face": [("Face crops", "*.pgm *.png")],
+    "ear": [("Ear crops", "*.pgm *.png")],
+    "palmprint": [("Palm images", "*.pgm *.png")],
+    "hand_geometry": [("Hand silhouettes", "*.pgm *.png")],
+    "gait": [("BRVID walking clips", "*.brvid")],
+    "signature": [("Signature recordings", "*.csv")],
+    "keystroke": [("Keystroke timings", "*.csv")],
+    "dna": [("STR profiles", "*.csv")],
+    "saliva": [("Saliva spectra", "*.csv")],
+    "breath": [("Breath recordings", "*.csv")],
 }
 
 

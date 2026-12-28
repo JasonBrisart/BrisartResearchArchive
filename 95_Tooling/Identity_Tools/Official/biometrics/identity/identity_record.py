@@ -37,7 +37,7 @@ Design notes:
 
 An identity record is the persisted unit for one enrolled person: an id, a
 human-readable label, a device binding, zero or more sealed biometric templates
-keyed by modality (``"voice"``, ``"fingerprint"``, ``"video"``), and zero
+keyed by modality (the fourteen names in SUPPORTED_MODALITIES), and zero
 or more sealed FILE ATTACHMENTS keyed by filename -- an arbitrary raw file of
 any kind, any extension, or no extension at all, completely independent of the
 voice/fingerprint/video modality system. Template payloads AND attachment
@@ -70,7 +70,11 @@ biometrics/tests/test_multimodal_flow.py, gui/tests/test_tab_biometrics.py.
 
 Settings / parameters
 ---------------------
-- SUPPORTED_MODALITIES = ("voice", "fingerprint", "video")
+- SUPPORTED_MODALITIES -- voice, fingerprint, video, iris, face, ear,
+  palmprint, hand_geometry, gait, signature, keystroke, dna, saliva, breath.
+  validate_record() refuses a record holding any other name, which is why a
+  record with a 1.12.0 modality cannot be opened by earlier releases
+  (docs/KNOWN_ISSUES.md, KI-023).
 - RECORD_FORMAT = "brisart-identity-tools/biometrics-identity/v1"
 - MAX_ATTACHMENT_FILENAME_LENGTH = 256
 
@@ -129,7 +133,11 @@ modality, envelope stand for values the caller supplies.
 
 from crypto.envelope import is_envelope
 
-SUPPORTED_MODALITIES = ("voice", "fingerprint", "video")
+SUPPORTED_MODALITIES = (
+    "voice", "fingerprint", "video", "iris", "face",
+    "ear", "palmprint", "hand_geometry", "gait", "signature", "keystroke",
+    "dna", "saliva", "breath",
+)
 RECORD_FORMAT = "brisart-identity-tools/biometrics-identity/v1"
 
 # Attachment filenames are stored and used as literal dict keys, and also

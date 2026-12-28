@@ -11,7 +11,7 @@ Public interface:
 - class BiometricsTab(ttk.Frame) -- Create/unlock the biometrics keyring,
   enroll/verify/inspect/delete identities, and attach/extract arbitrary
   files, folders, or drives to/from an identity -- independent of the
-  voice/fingerprint/video modality system. Large content is stored as
+  biometric modality system. Large content is stored as
   chunks plus a manifest.
 
 Design notes:
@@ -141,8 +141,8 @@ def _save_new_keyring(path: Path, keyring) -> None:
 class BiometricsTab(ttk.Frame):
     """Create/unlock the biometrics keyring, enroll/verify/inspect/delete
     identities, and attach/extract arbitrary files, folders, or
-    drives to/from an identity -- independent of the voice/fingerprint/
-    video modality system. Large content is stored as chunks plus a
+    drives to/from an identity -- independent of the biometric
+    modality system. Large content is stored as chunks plus a
     manifest."""
 
     KEYRING_FILE_NAME = "keyring.json"
@@ -395,7 +395,7 @@ class BiometricsTab(ttk.Frame):
             return
         if not sources:
             messagebox.showerror(
-                APP_TITLE, "At least one of voice, fingerprint, or video is required.", parent=self
+                APP_TITLE, "Choose at least one sample file.", parent=self
             )
             return
         if self._store_ref().exists(identity_id):
@@ -442,7 +442,7 @@ class BiometricsTab(ttk.Frame):
             return
         if not sources:
             messagebox.showerror(
-                APP_TITLE, "At least one of voice, fingerprint, or video is required.", parent=self
+                APP_TITLE, "Choose at least one sample file.", parent=self
             )
             return
         if self._keyring is None or not self._keyring.is_unlocked:
@@ -466,6 +466,8 @@ class BiometricsTab(ttk.Frame):
                     f"{modality_result['modality']}: score={modality_result['score']:.4f} "
                     f"threshold={modality_result['threshold']:.4f} -> {outcome}"
                 )
+                for name, score in modality_result.get("regions", {}).items():
+                    lines.append(f"    {name}: {score:.4f}")
             lines.append("")
             lines.append(f"Overall: {'MATCH' if result['matched'] else 'NO MATCH'}")
             TextViewDialog(self, "Verification Result", "\n".join(lines))
@@ -486,9 +488,7 @@ class BiometricsTab(ttk.Frame):
         output_dir = biometrics_settings.SAMPLE_DIR
 
         def work():
-            sample_generator.write_fingerprint_sample(output_dir / f"{seed}_fingerprint.pgm", seed)
-            sample_generator.write_voice_sample(output_dir / f"{seed}_voice.wav", seed)
-            sample_generator.write_video_sample(output_dir / f"{seed}_video.brvid", seed)
+            sample_generator.write_samples(output_dir, seed)
             return output_dir
 
         def on_success(directory):

@@ -1,7 +1,9 @@
 # Biometrics
 
-Research-grade, local enrollment and verification for voice, fingerprint, and
-video samples.
+Research-grade, local enrollment and verification for fourteen modalities:
+voice, fingerprint, video, iris, face, ear, palmprint, hand geometry, gait,
+signature, keystroke rhythm, DNA profiles, saliva spectra and breath
+recordings.
 
 The implementation uses standard-library Python for decoding, feature
 extraction, matching, storage, and integration with BSR2. It does not use a
@@ -14,6 +16,17 @@ trained biometric model or a cloud recognition service.
 | Voice | Supported PCM WAV files | Mean mel-cepstral coefficients (noise-compensated, gain-independent) and median pitch |
 | Fingerprint | Supported PGM or PNG images | Coherence-weighted ridge-orientation field on a 16 x 16 grid |
 | Video | BRVID grayscale frame sequences | Illumination-normalised appearance image (24 x 24), temporal median over frames |
+| Iris | Supported PGM or PNG eye images | 2,048-bit iris code from the unwrapped iris ring, with a mask of the bits that can be trusted |
+| Face | Supported PGM or PNG front-facing face crops | Gradient-direction descriptors for five regions: eyebrows, left eye, right eye, nose, mouth |
+| Ear | Supported PGM or PNG side-view ear crops | Gradient-direction descriptor of the whole ear on an 8 x 12 cell grid |
+| Palmprint | Supported PGM or PNG images of the centre of the palm | Competitive code: the dominant line direction at 32 x 32 points, with a mask |
+| Hand geometry | Supported PGM or PNG silhouettes of a flat right hand | Four finger lengths and sixteen widths, relative to palm width |
+| Gait | BRVID clips of a person walking past a still camera | Gait energy image (32 x 22 average silhouette) and stride time |
+| Signature | CSV pen-tablet recording: `t_ms,x,y,pressure` | 96 time-resampled points of position, velocity and pressure, plus duration and pen lifts |
+| Keystroke | CSV key timings: `key,down_ms,up_ms` | Key, hold time and key-to-key time for each of up to 64 key presses |
+| DNA | CSV STR profile: `locus,allele_1,allele_2` | Allele pair at each of 23 STR loci plus Amelogenin |
+| Saliva | CSV spectrum: `wavenumber_cm1,intensity` | Background-removed, standardised spectrum from 450 to 1750 cm-1 |
+| Breath | CSV electronic-nose recording: `time_s` then one column per sensor | Shape of the response pattern across 4 to 32 sensors |
 
 Supported input formats are narrower than all possible WAV, PNG, or video
 encodings. The codec modules define the accepted variants.
@@ -24,7 +37,7 @@ recording durations, devices, or capture conditions.
 
 ## Matching
 
-Each modality owns its comparison in its feature module, because the three
+Each modality owns its comparison in its feature module, because the
 templates have different shapes:
 
 - Voice: Euclidean distance between the cepstral and pitch vectors, mapped
@@ -35,6 +48,34 @@ templates have different shapes:
 - Video: the two appearance images are slid over each other by a few cells and
   the smallest root-mean-square difference is mapped through
   `exp(-distance / scale)`.
+- Iris: one code is rotated against the other by up to about 34 degrees each
+  way, and the score is one minus the smallest share of differing bits among
+  the bits valid in both. Unrelated irises differ in about half their bits.
+- Face: each region is scored separately (the best correlation over small
+  shifts), and the overall score is their mean weighted by region importance
+  and image quality, so a hidden or blurred region counts for less.
+  `verify` prints the region scores under the face line.
+- Ear: the best correlation between the enrolled descriptor and the probe's
+  at shifts of up to 2 pixels.
+- Palmprint: one minus the mean angular difference of line directions over
+  points valid in both, relative to the 1.5 steps unrelated palms average,
+  at the best of small shifts.
+- Hand geometry: differences of each finger measurement, scaled by its
+  typical capture-to-capture spread, through `exp(-0.5 x mean)`.
+- Gait: mean difference of the energy images through `exp(-d / 0.05)`,
+  discounted by up to 30% for a different stride time.
+- Signature: dynamic time warping of the two point sequences, through
+  `exp(-cost / 0.35)`, discounted for a different duration or number of pen
+  lifts. Tracing a signature at your own pace does not pass.
+- Keystroke: 0 unless the same keys were typed in the same order; otherwise a
+  scaled Manhattan distance of hold and key-to-key times through `exp(-d)`.
+- DNA: the share of loci typed in both profiles whose genotypes agree
+  exactly, needing at least 8 in common; a sex-marker mismatch caps it at
+  0.5.
+- Saliva: the best correlation of the two spectra over shifts of up to
+  4 cm-1.
+- Breath: one minus the RMS difference of the two response patterns over
+  0.5; recordings from different sensor sets score 0.
 
 Scores are similarity measurements, not identity probabilities or confidence
 levels calibrated against a real-world population.
@@ -110,6 +151,76 @@ blinking or speaking, may be refused.
 The default motion threshold has not been calibrated against representative
 real-camera data. Voice and fingerprint matching do not provide equivalent
 liveness checks.
+
+## Iris and face input
+
+Iris images should show one open eye, roughly centred, with the pupil as the
+darkest region. Real iris systems photograph the eye in near-infrared light;
+under ordinary light, dark irises show little texture and matching will be
+weak. Eyelids, lashes and reflections are masked out, but an eye that is
+mostly closed is refused.
+
+Face images must already be cropped to the face: front-facing, eyes level,
+the face filling the frame, as the synthetic samples are. There is no face
+detection or alignment step (KI-022).
+
+Neither modality has presentation-attack detection: a printed photo or a
+screen showing an eye or a face is processed like the real thing (KI-021).
+Match thresholds are calibrated on synthetic samples only (KI-013).
+
+## Ear, palmprint, hand geometry and gait input
+
+- Ear: a side-view crop with the ear upright and filling the frame.
+- Palmprint: the square centre of the palm, upright, evenly lit.
+- Hand geometry: a right hand, palm flat on a darker background, fingers up
+  and slightly apart, thumb out to the left below the finger bases. Touching
+  fingers merge and the capture is refused.
+- Gait: a fixed camera, a still background, one person walking side-on
+  across the frame for at least two full strides (16 or more frames at
+  5 frames per second or more).
+
+None of these can tell a person from a photograph, cut-out or replayed clip
+(KI-021).
+
+## Signature, keystroke, DNA, saliva and breath input
+
+These five read CSV files. The tools do not drive a pen tablet, key logger,
+DNA analyser, spectrometer or electronic nose; another program or laboratory
+produces the file, and these modalities compare what it contains. A copied
+or hand-written file matches like a real one (KI-024).
+
+- Signature: `t_ms,x,y,pressure`, one row per pen sample; pressure 0 marks
+  the pen lifted. The pressure column may be left out.
+- Keystroke: `key,down_ms,up_ms`, one row per key press of a fixed phrase
+  (8 to 64 keys). Name keys by their character, or `space`, `shift` and so
+  on. The phrase typed at verification must match the enrolled one exactly.
+- DNA: `locus,allele_1,allele_2`, one row per locus, at least 8 autosomal
+  loci; leave `allele_2` empty for a single reported allele. Supported loci
+  are the 20 CODIS core loci, Penta D, Penta E, SE33 and Amelogenin (X/Y).
+  A saliva or cheek swab is the usual source of the DNA; the source does not
+  change the format. Matching counts agreeing loci; it is not a
+  random-match probability and cannot tell identical twins apart (KI-026).
+- Saliva: `wavenumber_cm1,intensity` covering at least 450 to 1750 cm-1,
+  exported from a Raman (or similar vibrational) spectrometer. This compares
+  saliva chemistry, which changes with food and time of day; it is not an
+  established biometric (KI-025).
+- Breath: `time_s` (optional) then one column per gas sensor, starting with
+  clean air for the first 15% of rows and then one exhalation. Enrol and
+  verify on the same sensor array. This is the weakest modality, even on
+  synthetic data (KI-025), and it is not a breathalyser: no alcohol or other
+  concentration is measured.
+
+## Compatibility and samples
+
+An identity that holds an iris or face template can no longer be opened by
+LTS-2028 or by Official 1.10.10 and earlier, and one that holds any of the
+nine 1.12.0 modalities cannot be opened by Official 1.11.0 either (KI-023).
+
+`make-samples` writes one synthetic sample per modality, named
+`<seed>_<modality>` with `.wav`, `.pgm`, `.brvid` or `.csv`. Re-captures of
+the same synthetic person, for trying verification with a different
+capture, come from `body_samples` and `record_samples` with `capture=1` or
+higher.
 
 ## BRVID and synthetic video
 

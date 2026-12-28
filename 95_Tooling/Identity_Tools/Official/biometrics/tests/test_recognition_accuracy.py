@@ -130,10 +130,12 @@ class TemplateVersionTests(unittest.TestCase):
         self.assertEqual(modalities.template_version("voice"), 2)
         self.assertEqual(modalities.template_version("fingerprint"), 2)
         self.assertEqual(modalities.template_version("video"), 1)
+        self.assertEqual(modalities.template_version("iris"), 1)
+        self.assertEqual(modalities.template_version("face"), 1)
 
     def test_an_unknown_modality_is_refused(self):
         with self.assertRaises(modalities.UnsupportedModalityError):
-            modalities.template_version("iris")
+            modalities.template_version("retina")
 
 
 if __name__ == "__main__":

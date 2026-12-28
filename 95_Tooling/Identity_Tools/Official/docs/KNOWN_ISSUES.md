@@ -29,6 +29,12 @@ shows only what is still outstanding.
 | [KI-018](#ki-018-decrypting-a-single-file-replaces-an-existing-output-file) | Decrypting a single file replaces an existing output file | Low | Open |
 | [KI-019](#ki-019-voice-matching-leans-on-pitch-after-the-noise-hardening) | Voice matching leans on pitch after the noise hardening | Medium | Open: needs real-device captures |
 | [KI-020](#ki-020-owner-only-file-modes-do-not-apply-on-windows-or-to-files-written-earlier) | Owner-only file modes do not apply on Windows or to files written earlier | Medium | Open |
+| [KI-021](#ki-021-camera-based-modalities-other-than-video-have-no-presentation-attack-detection) | Camera-based modalities other than video have no presentation-attack detection | High | Open: Official only; needs capture-device support |
+| [KI-022](#ki-022-face-matching-needs-a-cropped-aligned-front-facing-face) | Face matching needs a cropped, aligned, front-facing face | Medium | Open: Official only |
+| [KI-023](#ki-023-identities-with-a-template-of-a-newer-modality-cannot-be-opened-by-older-releases) | Identities with a template of a newer modality cannot be opened by older releases | Medium | Open: needs a decision for LTS-2028 |
+| [KI-024](#ki-024-signature-keystroke-dna-saliva-and-breath-trust-their-input-files) | Signature, keystroke, DNA, saliva and breath trust their input files | High | Open: Official only; needs capture-device support |
+| [KI-025](#ki-025-saliva-and-breath-identification-are-unproven-and-breath-is-the-weakest-modality) | Saliva and breath identification are unproven, and breath is the weakest modality | Medium | Open: needs real samples |
+| [KI-026](#ki-026-dna-matching-counts-agreeing-loci-and-ignores-how-common-a-profile-is) | DNA matching counts agreeing loci and ignores how common a profile is | Medium | Open: Official only |
 
 Resolved issues are listed at the end of this file.
 
@@ -149,7 +155,10 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Reported date:** 2026-11-26
 - **Severity:** Medium
 - **Environment:** LTS-2028 1.3.x, LTS-2028 1.4.x, and Official; all platforms.
-  The `voice`, `fingerprint`, and `video` biometric modalities.
+  The `voice`, `fingerprint`, and `video` biometric modalities; in
+  Official 1.11.0 and later also `iris` and `face`; in Official 1.12.0 and
+  later also `ear`, `palmprint`, `hand_geometry`, `gait`, `signature`,
+  `keystroke`, `dna`, `saliva` and `breath`.
 - **Component:** `biometrics/features/voice_features.py`,
   `biometrics/features/fingerprint_features.py`,
   `biometrics/features/video_features.py`, `biometrics/engine/modalities.py`
@@ -161,8 +170,10 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   3. Compare the rates at which the right person is rejected and the wrong
      person is accepted with the intended operating point.
 - **Expected behavior:** The default thresholds (voice 0.85, fingerprint 0.80,
-  video 0.75) give a low false-acceptance rate and an acceptable
-  false-rejection rate on the capture devices actually in use.
+  video 0.75; in Official also iris 0.72 and face 0.78, and from 1.12.0 the
+  nine thresholds listed in `biometrics/engine/modalities.py`) give a low
+  false-acceptance rate and an acceptable false-rejection rate on the capture
+  devices actually in use.
 - **Actual behavior:** Unknown. The score mappings (`DISTANCE_SCALE` in the
   voice and video modules, `SCORE_POWER` in the fingerprint module) were set so
   that each default threshold sits at about a 1% impostor-acceptance rate on
@@ -320,6 +331,182 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   decide whether loading a package or listing audit entries should warn about
   wider modes. Until then restore into a folder only you can read, and run
   `chmod 600` on older audit, report, and package files.
+
+---
+
+## KI-021: Camera-based modalities other than video have no presentation-attack detection
+
+- **Reported date:** 2026-12-28
+- **Severity:** High (where a biometric decision controls access)
+- **Environment:** Official 1.11.0 and later (`iris`, `face`), and Official
+  1.12.0 and later (`ear`, `palmprint`, `hand_geometry`, `gait`); all
+  platforms. None of these modalities is in LTS-2028.
+- **Component:** `biometrics/features/iris_features.py`,
+  `biometrics/features/face_features.py`,
+  `biometrics/features/ear_features.py`,
+  `biometrics/features/palmprint_features.py`,
+  `biometrics/features/hand_geometry_features.py`,
+  `biometrics/features/gait_features.py`
+- **Steps to Reproduce:**
+  1. Enrol one of these modalities from a capture of a person.
+  2. Verify with a printed photograph or a screen image of the same eye, face,
+     ear, palm or hand, or a replayed recording of them walking.
+- **Expected behavior:** A reproduction is refused.
+- **Actual behavior:** It is processed like a live capture and can match. The
+  video modality has a motion check (KI-001); these have none. Gait needs
+  movement to be extracted at all, but a replayed clip moves.
+- **Tried / Ruled out:** Single still images carry little liveness evidence.
+  Pupil response to light, eye movement, texture, depth and blood-flow cues
+  need a controlled capture device, which the tools do not drive.
+- **Next step:** Do not use any of these as the only check for access.
+  Presentation-attack detection needs capture-device support and real
+  attack samples to evaluate against.
+
+---
+
+## KI-022: Face matching needs a cropped, aligned, front-facing face
+
+- **Reported date:** 2026-12-28
+- **Severity:** Medium (false rejection)
+- **Environment:** Official 1.11.0 and later; all platforms. The `face`
+  modality.
+- **Component:** `biometrics/features/face_features.py`
+- **Steps to Reproduce:**
+  1. Enrol a face from a tight, front-facing crop.
+  2. Verify with a photo in which the face is smaller, off-centre, tilted, or
+     turned.
+- **Expected behavior:** The same face matches wherever it sits in the image.
+- **Actual behavior:** The five regions are fixed boxes in the crop, and the
+  matcher only tries shifts of up to 2 pixels at 96 x 96, so the regions land
+  on the wrong parts of the face and the score falls below the threshold.
+- **Tried / Ruled out:** On the synthetic benchmark, shift searches of 0 and
+  1 pixel rejected more genuine faces than 2 pixels. Larger searches were not
+  tried; they cost time and let unrelated features line up.
+- **Next step:** Add eye detection to place, scale and level the crop
+  before the regions are read. Until then, supply crops framed like the
+  enrolment image.
+
+---
+
+## KI-023: Identities with a template of a newer modality cannot be opened by older releases
+
+- **Reported date:** 2026-12-28
+- **Severity:** Medium (loss of access when moving back to an older release)
+- **Environment:** Official 1.11.0 and later writing `iris` or `face`, and
+  Official 1.12.0 and later writing `ear`, `palmprint`, `hand_geometry`,
+  `gait`, `signature`, `keystroke`, `dna`, `saliva` or `breath`; read by
+  LTS-2028 1.3.x, LTS-2028 1.4.x, Official 1.10.10 and earlier, and (for
+  the 1.12.0 modalities) Official 1.11.0. All platforms.
+- **Component:** `biometrics/identity/identity_record.py` (`validate_record`)
+- **Steps to Reproduce:**
+  1. With Official 1.12.0, enrol an identity with `--iris` or `--ear`.
+  2. Point LTS-2028 1.4.x (or, for `--ear`, Official 1.11.0) at the same data
+     folder and run `python cli.py biometrics inspect <id>`.
+- **Expected behavior:** The older release opens the identity and its
+  attachments and skips the templates it does not know.
+- **Actual behavior:** `validate_record()` refuses the whole record with
+  `unsupported modality: 'iris'` (or the newer name), so its other templates
+  and its attachments cannot be used from that release.
+- **Tried / Ruled out:** Confirmed by enrolling with Official 1.11.0 and
+  loading with LTS-2028 1.4.x. Official itself loads records from every
+  earlier release. The 1.12.0 case follows from the same check and was not
+  run separately against a 1.11.0 tree.
+- **Next step:** Decide whether LTS-2028 should accept records with
+  templates it does not know and ignore those templates, as a compatibility
+  correction. Until then, keep identities that an older release must read
+  free of templates that release does not know.
+
+---
+
+## KI-024: Signature, keystroke, DNA, saliva and breath trust their input files
+
+- **Reported date:** 2026-12-28
+- **Severity:** High (where a biometric decision controls access)
+- **Environment:** Official 1.12.0 and later; all platforms.
+- **Component:** `biometrics/features/signature_features.py`,
+  `biometrics/features/keystroke_features.py`,
+  `biometrics/features/dna_features.py`,
+  `biometrics/features/saliva_features.py`,
+  `biometrics/features/breath_features.py`
+- **Steps to Reproduce:**
+  1. Enrol a person with `--dna alice_dna.csv` (or any of the five).
+  2. Verify with a copy of that file, or with a CSV typed by hand to match.
+- **Expected behavior:** A verification proves that the person is present.
+- **Actual behavior:** The file matches. These modalities read CSV files that
+  a pen tablet, key logger, laboratory, spectrometer or electronic nose is
+  expected to have produced; the tools drive none of those devices and
+  cannot tell a fresh capture from a copied or fabricated file. For DNA the
+  input is a laboratory report that takes hours or days, so it cannot be a
+  live check in any case.
+- **Tried / Ruled out:** Signature verification refuses a traced copy written
+  at another pace (on the synthetic benchmark, none of 150 traced
+  forgeries scored above 0.34 against a 0.45 threshold), but a copied
+  recording file is identical to the original.
+- **Next step:** Use these modalities to compare records, not as the only
+  check for access. A trustworthy live check needs a capture device whose
+  output the tools can authenticate, such as a signed capture from a
+  driver.
+
+---
+
+## KI-025: Saliva and breath identification are unproven, and breath is the weakest modality
+
+- **Reported date:** 2026-12-28
+- **Severity:** Medium (wrong acceptances and rejections)
+- **Environment:** Official 1.12.0 and later; all platforms. The `saliva`
+  and `breath` modalities.
+- **Component:** `biometrics/features/saliva_features.py`,
+  `biometrics/features/breath_features.py`,
+  `biometrics/samples/record_samples.py`
+- **Steps to Reproduce:**
+  1. Record two saliva spectra or two electronic-nose breath recordings from
+     the same person, on different days, before and after a meal.
+  2. Verify one against the other, and against other people.
+- **Expected behavior:** Same-person samples match and other people's do
+  not.
+- **Actual behavior:** Unknown on real samples. The matchers assume each
+  person has a stable chemical pattern, and the synthetic generators are
+  built that way; real saliva and breath change with food, drink,
+  medication, illness and time of day, and electronic-nose sensors drift.
+  Even on the synthetic benchmark, breath accepts 2.1% of impostors at its
+  default threshold of 0.80, the most of any modality.
+- **Tried / Ruled out:** Breath was first compared by correlation of
+  normalised response, rise and area patterns; impostors scored as high as
+  the same person, because every person's pattern shares the array's
+  overall shape. The log-ratio pattern used now separates synthetic people
+  far better but not completely.
+- **Next step:** Collect real samples from several people over several days
+  with one instrument, measure how much a person varies against how much
+  people differ, and drop or re-tune the modalities from that. Until then,
+  do not rely on either.
+
+---
+
+## KI-026: DNA matching counts agreeing loci and ignores how common a profile is
+
+- **Reported date:** 2026-12-28
+- **Severity:** Medium (relatives can be confused)
+- **Environment:** Official 1.12.0 and later; all platforms. The `dna`
+  modality.
+- **Component:** `biometrics/features/dna_features.py`
+- **Steps to Reproduce:**
+  1. Enrol a profile, then verify with an identical twin's profile, or with a
+     sibling's.
+- **Expected behavior:** A twin matches (identical STR profiles are expected)
+  and is reported as indistinguishable; a sibling does not match.
+- **Actual behavior:** The twin matches with no warning. A sibling shares
+  both alleles at roughly a quarter or more of loci and does not reach the
+  0.95 threshold on a full profile, but with few loci in common (8 is the
+  minimum compared) chance agreement rises. The score is the share of
+  agreeing loci, not a random-match probability, so it says nothing about
+  how rare the profile is. Mixtures, allele drop-out and stutter are not
+  handled.
+- **Tried / Ruled out:** Weighting loci by allele frequency needs population
+  frequency tables, which the tools do not ship and which differ by
+  population.
+- **Next step:** If DNA matching is to be relied on, add frequency tables
+  chosen for the population served and report a likelihood ratio, and
+  raise the minimum loci compared.
 
 ---
 

@@ -32,6 +32,10 @@ similarity score is ever computed against the stored template. Pass
 allow_static=True (wired to the CLI's --allow-static flag) to skip this gate
 entirely, for example to inspect a raw similarity score during debugging.
 
+For face, the result also carries ``"regions"``: the eyebrow, eye, nose and
+mouth scores behind the overall score (from modalities.region_scores), so the
+CLI and desktop can show which parts of the face agreed.
+
 Communication / relationships
 -----------------------------
 Depends on (project modules):
@@ -171,6 +175,7 @@ def verify_modality(
     """Verify a probe file against a record's stored template for ``modality``.
 
     Returns ``{"modality", "score", "threshold", "matched"}``, plus a
+    ``"regions"`` key (per-region scores) for the face modality and a
     ``"liveness"`` key when the video modality's gate was actually evaluated
     (omitted for every other modality, and omitted for video when
     allow_static=True). Raises :class:`VerificationError` if the record has
@@ -252,6 +257,9 @@ def verify_modality(
         "threshold": threshold,
         "matched": score >= threshold,
     }
+    regions = modalities.region_scores(modality, stored_vector, probe_vector)
+    if regions is not None:
+        result["regions"] = regions
     if liveness_result is not None:
         result["liveness"] = liveness_result
     return result

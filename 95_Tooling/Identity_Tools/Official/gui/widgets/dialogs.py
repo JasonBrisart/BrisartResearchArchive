@@ -16,7 +16,8 @@ Public interface:
   enroll/verify: arbitrary extra text fields (identity id, label, ...) plus a
   file path with a Browse button for every registered modality
   (biometrics.engine.modalities), so a new modality added there appears here
-  automatically without editing the GUI.
+  automatically without editing the GUI. Labels replace underscores with
+  spaces ("Hand Geometry").
 - migration_prompt(issues_recovery_code) -- The OK/Cancel question every tab
   shows before migrating: crypto.encryption.MIGRATION_NOTICE, the
   recovery-code note when the store has a keyring, and what OK and Cancel do.
@@ -266,7 +267,7 @@ class ModalityPathDialog(tk.Toplevel):
         self._path_entries = {}
         for modality in bio_modalities.supported_modalities():
             filetypes = _MODALITY_FILETYPES.get(modality, [])
-            ttk.Label(body, text=modality.title()).grid(row=row, column=0, sticky="w", pady=4)
+            ttk.Label(body, text=modality.replace("_", " ").title()).grid(row=row, column=0, sticky="w", pady=4)
             entry = ttk.Entry(body, width=32)
             entry.grid(row=row, column=1, sticky="ew", pady=4)
             ttk.Button(

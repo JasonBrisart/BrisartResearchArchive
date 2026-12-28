@@ -6,7 +6,7 @@ Purpose
 Biometrics command-line interface: enroll, verify, inspect, and manage
 identities, plus attach/extract arbitrary files -- including whole folders and
 drives, stored as fixed-size sealed chunks -- on an identity,
-independent of the voice/fingerprint/video modality system.
+independent of the biometric modality system.
 
 Public interface:
 - class AppError(ValueError) -- Raised for user-facing CLI failures (bad
@@ -101,12 +101,18 @@ Settings / parameters
 ---------------------
 - KEYRING_FILE_NAME = "keyring.json"
 - MAX_CHUNK_MB = 15
+- MODALITY_OPTIONS -- (modality, help) for the fourteen modality options of
+  enroll and verify, in the order --help lists them. _flag() turns a name
+  into its option: an underscore becomes a hyphen, so hand_geometry is
+  --hand-geometry (stored as args.hand_geometry).
 
 Commands (each takes the options listed under it):
 - make-samples -- generate synthetic test samples.
   - seed (positional): deterministic seed for generation.
-  - --modalities: one or more of fingerprint, video, voice; default is all
-    three.
+  - --modalities: one or more of breath, dna, ear, face, fingerprint, gait,
+    hand_geometry, iris, keystroke, palmprint, saliva, signature, video,
+    voice; default is all fourteen. Files are named <seed>_<modality> with
+    .wav, .pgm, .brvid or .csv.
   - --output-dir: optional; default is the samples folder from
     biometrics/config/settings.py (data/samples).
 - record-video -- generate a synthetic video capture file.
@@ -123,6 +129,17 @@ Commands (each takes the options listed under it):
   - --voice: path to a WAV file.
   - --fingerprint: path to a PGM/PNG image.
   - --video: path to a BRVID file.
+  - --iris: path to a PGM/PNG eye image.
+  - --face: path to a PGM/PNG front-facing face crop.
+  - --ear, --palmprint, --hand-geometry: PGM/PNG side-view ear crop, centre
+    of the palm, flat right-hand silhouette.
+  - --gait: BRVID clip of the person walking past a still camera.
+  - --signature, --keystroke: CSV pen-tablet recording (t_ms,x,y,pressure)
+    and key timings (key,down_ms,up_ms).
+  - --dna, --saliva, --breath: CSV STR profile (locus,allele_1,allele_2),
+    saliva spectrum (wavenumber,intensity) and electronic-nose recording
+    (time_s then one column per sensor). Nothing here reads these from a
+    device; see biometrics/README.md.
   - --allow-static (flag, off by default): skip the video liveness gate and
     allow enrolling a static (no-motion) clip.
 - verify -- verify a probe against an enrolled identity.
@@ -130,6 +147,10 @@ Commands (each takes the options listed under it):
   - --voice: path to a WAV file.
   - --fingerprint: path to a PGM/PNG image.
   - --video: path to a BRVID file.
+  - --iris, --face, --ear, --palmprint, --hand-geometry, --gait,
+    --signature, --keystroke, --dna, --saliva, --breath: as for enroll.
+  - Prints one line per modality; face adds a line of per-region scores
+    (brows, left_eye, right_eye, nose, mouth).
   - --any-match (flag, off by default): accept if any one requested modality
     matches, instead of requiring all.
   - --allow-static (flag, off by default): skip the video liveness gate and
@@ -182,12 +203,11 @@ Edge cases
 - _unlock_keyring() raises AppError.
 - command_enroll() raises AppError: "identity {...} already exists; use
   'verify' or delete it first before re-enrolling."
-- command_enroll() raises AppError: "at least one of --voice, --fingerprint, or
-  --video is required."
+- command_enroll() and command_verify() raise AppError: "at least one of
+  --voice, --fingerprint, ... --breath is required." (every modality option
+  listed) before the keyring is loaded, so no passphrase is asked for first.
 - command_enroll() raises AppError.
 - command_verify() raises AppError.
-- command_verify() raises AppError: "at least one of --voice, --fingerprint, or
-  --video is required."
 - command_inspect() raises AppError.
 - command_probe_video() raises AppError when the file is missing, unreadable,
   or not a valid BRVID file.
@@ -381,6 +401,33 @@ def command_migrate(args) -> int:
     return 0
 
 
+# Command-line option for each modality, in the order they are listed.
+MODALITY_OPTIONS = (
+    ("voice", "path to a WAV file."),
+    ("fingerprint", "path to a PGM/PNG image."),
+    ("video", "path to a BRVID file."),
+    ("iris", "path to a PGM/PNG eye image."),
+    ("face", "path to a PGM/PNG front-facing face crop."),
+    ("ear", "path to a PGM/PNG side-view ear crop."),
+    ("palmprint", "path to a PGM/PNG image of the centre of the palm."),
+    ("hand_geometry", "path to a PGM/PNG silhouette of a flat right hand, fingers up."),
+    ("gait", "path to a BRVID clip of the person walking past a still camera."),
+    ("signature", "path to a t_ms,x,y,pressure CSV pen-tablet recording."),
+    ("keystroke", "path to a key,down_ms,up_ms CSV of typing one phrase."),
+    ("dna", "path to a locus,allele_1,allele_2 CSV STR profile."),
+    ("saliva", "path to a wavenumber,intensity CSV saliva spectrum."),
+    ("breath", "path to a time_s,<sensor>... CSV electronic-nose breath recording."),
+)
+
+
+def _flag(modality: str) -> str:
+    """Command-line flag for a modality: hand_geometry is --hand-geometry."""
+    return "--" + modality.replace("_", "-")
+
+
+_OPTION_LIST = ", ".join(_flag(name) for name, _help in MODALITY_OPTIONS)
+
+
 def _store() -> IdentityStore:
     settings.ensure_data_dirs()
     return IdentityStore(settings.IDENTITY_DIR)
@@ -391,25 +438,25 @@ def command_make_samples(args) -> int:
     settings.ensure_data_dirs()
     output_dir = Path(args.output_dir) if args.output_dir else settings.SAMPLE_DIR
     output_dir.mkdir(parents=True, exist_ok=True)
-    written = []
-    if "fingerprint" in args.modalities:
-        path = output_dir / f"{args.seed}_fingerprint.pgm"
-        sample_generator.write_fingerprint_sample(path, args.seed)
-        written.append(path)
-    if "voice" in args.modalities:
-        path = output_dir / f"{args.seed}_voice.wav"
-        sample_generator.write_voice_sample(path, args.seed)
-        written.append(path)
-    if "video" in args.modalities:
-        path = output_dir / f"{args.seed}_video.brvid"
-        sample_generator.write_video_sample(path, args.seed)
-        written.append(path)
-    for path in written:
+    for path in sample_generator.write_samples(output_dir, args.seed, args.modalities):
         print(f"wrote {path}")
     return 0
 
 
+def _modality_sources(args) -> dict:
+    """The --voice/--fingerprint/... paths given on the command line."""
+    sources = {}
+    for modality, _help in MODALITY_OPTIONS:
+        path = getattr(args, modality)
+        if path:
+            sources[modality] = path
+    if not sources:
+        raise AppError(f"at least one of {_OPTION_LIST} is required.")
+    return sources
+
+
 def command_enroll(args) -> int:
+    modality_sources = _modality_sources(args)
     keyring = _load_or_create_keyring()
     master_key = _unlock_keyring(keyring)
     store = _store()
@@ -417,17 +464,6 @@ def command_enroll(args) -> int:
         raise AppError(
             f"identity {args.identity_id!r} already exists; use 'verify' "
             "or delete it first before re-enrolling."
-        )
-    modality_sources = {}
-    if args.voice:
-        modality_sources["voice"] = args.voice
-    if args.fingerprint:
-        modality_sources["fingerprint"] = args.fingerprint
-    if args.video:
-        modality_sources["video"] = args.video
-    if not modality_sources:
-        raise AppError(
-            "at least one of --voice, --fingerprint, or --video is required."
         )
     try:
         record = enrollment.enroll_identity(
@@ -447,6 +483,7 @@ def command_enroll(args) -> int:
 
 
 def command_verify(args) -> int:
+    probe_sources = _modality_sources(args)
     keyring = _load_or_create_keyring()
     master_key = _unlock_keyring(keyring)
     store = _store()
@@ -454,17 +491,6 @@ def command_verify(args) -> int:
         record = store.load(args.identity_id)
     except IdentityStoreError as exc:
         raise AppError(str(exc)) from exc
-    probe_sources = {}
-    if args.voice:
-        probe_sources["voice"] = args.voice
-    if args.fingerprint:
-        probe_sources["fingerprint"] = args.fingerprint
-    if args.video:
-        probe_sources["video"] = args.video
-    if not probe_sources:
-        raise AppError(
-            "at least one of --voice, --fingerprint, or --video is required."
-        )
     try:
         result = verification.verify_identity(
             record, probe_sources, master_key, require_all=not args.any_match,
@@ -488,6 +514,9 @@ def command_verify(args) -> int:
             f"{modality_result['modality']}: score={modality_result['score']:.4f} "
             f"threshold={modality_result['threshold']:.4f} -> {outcome}"
         )
+        regions = modality_result.get("regions")
+        if regions:
+            print("  " + ", ".join(f"{name} {score:.4f}" for name, score in regions.items()))
     print(f"overall: {'MATCH' if result['matched'] else 'NO MATCH'}")
     return 0 if result["matched"] else 1
 
@@ -732,9 +761,8 @@ def build_parser() -> argparse.ArgumentParser:
     enroll = subparsers.add_parser("enroll", help="enroll a new identity.")
     enroll.add_argument("identity_id")
     enroll.add_argument("--label", required=True)
-    enroll.add_argument("--voice", default=None, help="path to a WAV file.")
-    enroll.add_argument("--fingerprint", default=None, help="path to a PGM/PNG image.")
-    enroll.add_argument("--video", default=None, help="path to a BRVID file.")
+    for modality, help_text in MODALITY_OPTIONS:
+        enroll.add_argument(_flag(modality), dest=modality, default=None, help=help_text)
     enroll.add_argument(
         "--allow-static", action="store_true",
         help="skip the video liveness gate and allow enrolling a static (no-motion) clip.",
@@ -743,9 +771,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     verify = subparsers.add_parser("verify", help="verify a probe against an enrolled identity.")
     verify.add_argument("identity_id")
-    verify.add_argument("--voice", default=None, help="path to a WAV file.")
-    verify.add_argument("--fingerprint", default=None, help="path to a PGM/PNG image.")
-    verify.add_argument("--video", default=None, help="path to a BRVID file.")
+    for modality, help_text in MODALITY_OPTIONS:
+        verify.add_argument(_flag(modality), dest=modality, default=None, help=help_text)
     verify.add_argument(
         "--any-match",
         action="store_true",

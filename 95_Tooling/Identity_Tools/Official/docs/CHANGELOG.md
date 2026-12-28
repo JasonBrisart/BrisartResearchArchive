@@ -4,6 +4,98 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.12.0] - 2026-12-28 - Official Body, Behaviour and Sample-Based Modalities
+
+Nine new biometric modalities, in Official only, bringing the total to fourteen. Four read camera captures: **ear** (a side-view ear crop), **palmprint** (the centre of the palm), **hand geometry** (a flat hand's silhouette) and **gait** (a BRVID clip of someone walking). Two read behaviour recordings: **signature** (a pen-tablet recording, checking how the signature was written as well as its shape) and **keystroke** (typing rhythm on a fixed phrase). Three read laboratory or sensor results: **DNA** (an STR profile, such as one typed from a saliva swab), **saliva** (a saliva spectrum) and **breath** (an electronic-nose recording of one exhalation). All nine use the existing enrol and verify commands, sealed templates, desktop dialogs and `make-samples`.
+
+The tools do not drive any new hardware. The camera modalities read PGM, PNG or BRVID files like iris and face. Signature, keystroke, DNA, saliva and breath read CSV files that a pen tablet, key logger, laboratory, spectrometer or electronic nose would produce; the software compares what is in the file and cannot tell a fresh capture from a copied or hand-written one (KI-024). Saliva and breath are not established ways to identify people: the matchers assume each person has a stable chemical pattern, which real samples may not have (KI-025). Breath is not a breathalyser and reports no alcohol reading.
+
+Nothing changes for voice, fingerprint, video, iris or face, and nothing needs to be migrated: no cryptographic primitive, stored format or dependency changes. Face templates are byte-for-byte the same as 1.11.0's, so enrolled faces keep verifying (a test pins this). Records with a 1.12.0 modality cannot be opened by Official 1.11.0, LTS-2028 or earlier releases (KI-023, widened).
+
+Thresholds were chosen on one set of synthetic people and then measured on 25 different ones, each enrolled from a clean capture and verified with 3 varied re-captures (75 genuine and 1,800 impostor comparisons per modality):
+
+| Modality | Threshold | Genuine rejected | Impostors accepted | Equal-error rate |
+| --- | --- | --- | --- | --- |
+| Ear | 0.70 | 0% | 1.61% | 1.14% |
+| Palmprint | 0.42 | 0% | 0% | 0% |
+| Hand geometry | 0.32 | 0% | 0% | 0% |
+| Gait | 0.56 | 0% | 0.06% | 0.03% |
+| Signature | 0.45 | 0% | 0% | 0% |
+| Keystroke | 0.50 | 0% | 0% | 0% |
+| DNA | 0.95 | 0% | 0% | 0% |
+| Saliva | 0.92 | 0% | 0% | 0% |
+| Breath | 0.80 | 0% | 2.11% | 0.22% |
+
+In addition, 150 traced signatures (one person's shape written at another's pace) all scored 0.34 or less against the 0.45 threshold. These are synthetic people whose variation was designed into the generators: zeros here mean the synthetic classes are well separated, not that the modality is error-free. Real hand geometry and keystroke rhythm, in particular, are known to be weak on their own. The numbers do not carry over to real people or devices (KI-013).
+
+### Added
+
+- **`biometrics/features/ear_features.py`.** Locally normalises a 48 x 72 copy of the crop and describes the whole ear with gradient-direction histograms on an 8 x 12 cell grid, stored at 25 offsets of up to 2 pixels. `compare()` is the best correlation of the enrolled ear with the shifted probe. Template version 1, 19,201 values.
+- **`biometrics/features/palmprint_features.py`.** Competitive code: six zero-mean Gabor filters at 32 x 32 points of a 64 x 64 copy; the most negative response names the dark line's direction, and points with weak responses are masked. `compare()` scores one minus the mean angular difference over the 1.5 steps unrelated palms average, at the best of shifts of up to 2 points. Template version 1, 2,048 values.
+- **`biometrics/features/hand_geometry_features.py`.** Separates hand from background, finds the palm and the row where the fingers join it, and measures the four fingers' lengths and widths at four heights relative to the palm width. `measure()` returns the raw measurements. `compare()` scales each difference by its typical capture-to-capture spread. Template version 1, 21 values.
+- **`biometrics/features/gait_features.py`.** Removes the background with a per-pixel median, normalises each frame's silhouette to 32 x 22 and averages them into a gait energy image, and finds the stride time from the silhouette's width over time. `compare()` combines the energy images' mean difference with the stride-time ratio. Template version 1, 706 values.
+- **`biometrics/features/signature_features.py`.** Centres and scales the pen-down path, resamples it at 96 moments, and keeps position, direction of movement and pressure at each, plus duration and pen lifts. `compare()` aligns the two with dynamic time warping. Template version 1, 483 values.
+- **`biometrics/features/keystroke_features.py`.** Hold time and key-to-key time for each key press of a fixed phrase. `compare()` returns 0 for different text and otherwise a scaled Manhattan distance through `exp()`. `key_code()` names keys by character or by a stable hash of names such as `space`. Template version 1, 193 values.
+- **`biometrics/features/dna_features.py`.** Reads `locus,allele_1,allele_2` profiles over the 20 CODIS core loci, Penta D, Penta E, SE33 and Amelogenin, with common aliases and microvariants such as `9.3`. `compare()` is the share of loci typed in both that agree exactly (at least 8 in common); a sex-marker mismatch caps it at 0.5. `locus_comparison()` lists the agreeing and differing loci. The 0.95 threshold tolerates one differing locus in twenty. Template version 1, 48 values.
+- **`biometrics/features/saliva_features.py`.** Resamples a spectrum every 2 cm-1 from 450 to 1750 cm-1, removes the fluorescence background with a smoothed rolling minimum, and standardises it. `compare()` is the best correlation over shifts of up to 4 cm-1. Template version 1, 651 values.
+- **`biometrics/features/breath_features.py`.** Measures each gas sensor's response to the exhalation against its clean-air baseline and keeps the pattern of log responses across the array, so a deeper or shallower breath does not matter. Recordings from a different sensor set (names or order) score 0. Template version 1, 34 values.
+- **`biometrics/features/gradient_histograms.py`.** The local normalisation, gradient field, cell histograms and correlation that `face_features.py` used privately, moved unchanged so ear recognition can share them.
+- **`biometrics/codecs/text_tables.py`.** One CSV reader for the five file-based modalities: size limit, UTF-8 check, byte-order mark, comments, ragged rows and non-numbers, with the line number in every error.
+- **`biometrics/samples/body_samples.py`** and **`biometrics/samples/record_samples.py`.** Synthetic ears, palms, hands, walkers, signatures, typing, STR profiles, saliva spectra and breath recordings. `capture=0` is the enrolment capture and higher values are varied re-captures of the same person; `generate_signature_rows(..., timing_seed=...)` makes a traced forgery.
+- **Command-line options** `--ear`, `--palmprint`, `--hand-geometry`, `--gait`, `--signature`, `--keystroke`, `--dna`, `--saliva` and `--breath` on `python cli.py biometrics enroll` and `verify`.
+- **`docs/KNOWN_ISSUES.md`:** KI-024 (the five file-based modalities trust their input files), KI-025 (saliva and breath are unproven; breath accepts the most impostors) and KI-026 (DNA matching ignores how common a profile is, and twins match).
+
+### Changed
+
+- **`biometrics/engine/modalities.py`:** registers the nine modalities with their thresholds and template versions. Every entry is now built by one `_entry_for()` helper from the feature module, replacing a wrapper function per modality.
+- **`biometrics/features/face_features.py`:** uses `gradient_histograms.py` instead of its own copies. Templates and scores are unchanged.
+- **`biometrics/identity/identity_record.py`:** `SUPPORTED_MODALITIES` adds the nine names.
+- **`biometrics/samples/sample_generator.py`:** `SAMPLE_FILES` lists the nine writers, so `make-samples` and the desktop's Make Samples write all fourteen samples (CSV for the file-based modalities). `write_samples()` checks the seed once before writing anything.
+- **`biometrics/app.py`:** a modality's option is its name with hyphens for underscores (`--hand-geometry`, stored as `hand_geometry`); the no-sample error lists every option.
+- **Desktop (`gui/core/constants.py`, `gui/widgets/dialogs.py`):** the enrol and verify dialogs list the nine modalities with file filters, and a label shows `Hand Geometry` rather than `Hand_Geometry`.
+- **KI-021** now covers ear, palmprint, hand geometry and gait as well as iris and face, and **KI-023** covers identities holding any modality an older release does not know. **KI-013** lists the new thresholds.
+- **Documentation:** `biometrics/README.md` describes each modality's input, matching and limits; `docs/README.md` names all fourteen. The iris module's example gave the default threshold as 0.67; it is 0.72. The face module's header said correlations were mapped from [-1, 1] to [0, 1]; they are clamped, so a negative correlation scores 0.
+
+### Tests
+
+58 new tests: `biometrics/tests/test_body_modalities.py` (23), `biometrics/tests/test_record_modalities.py` (30), 4 more in `biometrics/tests/test_new_modalities_flow.py` (end-to-end enrolment and verification of all nine with sealed templates, and the command-line flags), and 1 in `biometrics/tests/test_face_features.py` that pins a face template to the one 1.11.0 produced. `python tests/run_tests.py --fast`: 689 tests, OK, 44 skipped (desktop tests that need a Tk display or Tkinter), on Python 3.12 without Tk. The command line was run end to end: `make-samples`, then `enroll` and `verify` with ear, hand geometry, DNA and breath files, accepting a re-capture of the same synthetic person, rejecting another, and refusing a breath file given as `--dna`. The desktop dialogs were not opened, and the slow real-KDF suite was not run.
+
+---
+
+## [1.11.0] - 2026-12-28 - Official Iris and Face Recognition
+
+Two new biometric modalities, in Official only: **iris** and **face**. Iris turns an eye image into a 2,048-bit iris code and compares codes by the share of differing bits, allowing for head tilt and a larger or smaller pupil. Face scores five regions of a front-facing face crop separately -- eyebrows, left eye, right eye, nose and mouth -- and combines them, so a hidden or unclear region counts for less instead of failing the match; `verify` shows the region scores. Both work through the existing commands, sealed templates, desktop dialogs and `make-samples`.
+
+New modalities are new features, so LTS-2028 1.3.x and 1.4.x do not take them. Nothing changes for voice, fingerprint or video, and nothing needs to be migrated: no cryptographic primitive or dependency changes, and records enrolled by earlier releases keep loading and verifying here. The other direction does not hold. Once an identity has an iris or face template, LTS-2028 and Official 1.10.10 and earlier refuse to load that whole identity record, attachments included, with `unsupported modality: 'iris'` (or `'face'`). Keep identities that must stay readable by LTS-2028 free of iris and face templates (KI-023).
+
+On 20 held-out synthetic subjects per modality (3 degraded captures each, 60 genuine and 1,140 impostor comparisons), iris rejects no genuine captures and accepts no impostors at its default threshold of 0.72; face rejects no genuine captures and accepts 1.8% of impostors at 0.78, with an equal-error rate of 1.5%. Iris captures were turned up to 15 degrees, moved, re-exposed, given 8 gray levels of noise, a pupil between 0.75 and 1.3 times its enrolled size and up to a third of the iris under the eyelid; face captures were moved up to 3 pixels, lit unevenly, re-exposed and given the same noise. These are synthetic eyes and faces: the numbers do not carry over to real people or cameras (KI-013), and neither modality can tell a live eye or face from a photograph (KI-021).
+
+Breath and saliva identification are not included. Neither can be done from the inputs these tools read: saliva identification is DNA analysis, and breath identification is research that needs chemical sensors the tools do not drive.
+
+### Added
+
+- **`biometrics/features/iris_features.py`.** Finds the pupil as the largest round dark region and the iris edge as the circle where the sides of the eye brighten most steeply, unwraps the ring between them into an 8 x 128 strip, and filters it with Gabor filters at two wavelengths; the signs of the responses are the code, and bits on eyelids, lashes, reflections or weak responses are masked. `compare()` returns one minus the smallest fractional Hamming distance over rotations of up to 33.75 degrees. `locate_iris()` reports the circles it found. Template version 1, 4,096 values (code then mask).
+- **`biometrics/features/face_features.py`.** Locally normalises a 96 x 96 copy of the crop and describes each of the five regions with gradient-direction histograms on a 6 x 4 cell grid, stored at 25 offsets of up to 2 pixels so a slightly moved face still lines up. `region_scores()` gives each usable region's correlation; `compare()` weights them by region (eyes 0.25 each, mouth 0.20, eyebrows and nose 0.15) and by image quality, and needs at least two usable regions. Template version 1, 24,005 values.
+- **`iris` and `face` in `biometrics/engine/modalities.py`**, with default thresholds 0.72 and 0.78 and a new `region_scores(modality, a, b)` that returns per-region scores for face and `None` for every other modality.
+- **`--iris` and `--face`** on `python cli.py biometrics enroll` and `verify`. `verify` prints the face region scores on the line under the face result.
+- **Synthetic eyes and faces in `biometrics/samples/sample_generator.py`:** `generate_iris_pixels()` / `generate_iris_image()` / `write_iris_sample()` and `generate_face_pixels()` / `generate_face_image()` / `write_face_sample()`. The keyword conditions turn, move, dilate or cover the eye, and move or side-light the face, for repeatable degraded captures.
+- **`sample_generator.write_samples()` and `SAMPLE_FILES`.** One place now names and writes a sample for each modality; `make-samples` and the desktop's Make Samples both call it, so a new modality is added once. `make-samples` writes all five by default.
+- **`docs/KNOWN_ISSUES.md`:** KI-021 (no presentation-attack detection for iris and face), KI-022 (face needs a cropped, aligned, front-facing face) and KI-023 (identities with an iris or face template cannot be opened by LTS-2028 or earlier Official releases). KI-013 now covers the iris and face thresholds too.
+
+### Changed
+
+- **`biometrics/engine/verification.py`:** a face result carries `"regions"`, the per-region scores behind its overall score. Other results are unchanged.
+- **`biometrics/identity/identity_record.py`:** `SUPPORTED_MODALITIES` adds `iris` and `face`. A new test keeps it equal to the engine's registry.
+- **`biometrics/app.py`:** the enrol and verify options come from one `MODALITY_OPTIONS` table instead of a block of code per modality, and both commands now refuse a call with no sample file before they load the keyring, so no passphrase is asked for first.
+- **Desktop (`gui/tabs/tab_biometrics.py`, `gui/core/constants.py`):** the enrol and verify dialogs list Iris and Face with eye-image and face-crop file filters, the verification result shows the face region scores, Make Samples writes all five samples, and the missing-sample message no longer names only three modalities.
+- **Documentation:** `biometrics/README.md` describes both modalities, what input they need and what they cannot detect; the overview in `docs/README.md` names them. Source headers of every changed module are updated.
+
+### Tests
+
+29 new tests: `biometrics/tests/test_iris_features.py` (13), `biometrics/tests/test_face_features.py` (10) and `biometrics/tests/test_new_modalities_flow.py` (6). `biometrics/tests/test_recognition_accuracy.py` checks the two new template versions and uses `retina` as its unknown modality, since `iris` is now known. `python tests/run_tests.py --fast`: 631 tests, OK, 44 skipped (desktop tests that need a Tk display or Tkinter), on Python 3.12 without Tk. The desktop dialogs were not opened, and the slow real-KDF suite was not run.
+
+---
+
 ## [1.10.10] - 2026-12-27 - Official Desktop Test Value Type Fix
 
 A one-fix release to the test suite, forward-ported from LTS-2028 1.3.19 and 1.4.10 with the same change. With the desktop tests now running under a virtual display on GitHub Actions, `test_refresh_attachment_list_shows_plain_attachment` failed because it expected the attachment size read back from the list as the number `11`, and the Tk on the runner returns the text `'11'`. The desktop already showed `11` on every Tk; no product code, stored format, command, or dependency changes, and nothing needs to be migrated.
