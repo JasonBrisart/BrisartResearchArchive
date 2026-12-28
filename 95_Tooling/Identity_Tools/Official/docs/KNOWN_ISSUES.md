@@ -40,8 +40,8 @@ shows only what is still outstanding.
 | [KI-029](#ki-029-desktop-enrolment-takes-one-capture-per-modality-and-cannot-override-the-capture-checks) | Desktop enrolment takes one capture per modality and cannot override the capture checks | Low | Open: Official only |
 | [KI-030](#ki-030-calibrated-fusion-assumes-normal-score-models-and-the-shipped-workflow-fits-them-on-synthetic-people) | Calibrated fusion assumes normal score models, and the shipped workflow fits them on synthetic people | Medium | Open: Official only; needs real captures |
 | [KI-031](#ki-031-clearance-levels-and-calibrated-fusion-are-command-line-only) | Clearance levels and calibrated fusion are command-line only | Low | Open: Official only |
-| [KI-032](#ki-032-fingerprint-matching-drops-for-some-fingers-turned-more-than-about-5-degrees) | Fingerprint matching drops for some fingers turned more than about 5 degrees | Medium | Open |
-| [KI-033](#ki-033-video-matching-drops-when-the-face-is-framed-2-pixels-differently) | Video matching drops when the face is framed 2 pixels differently | Medium | Open |
+| [KI-032](#ki-032-fingerprint-matching-drops-for-some-fingers-turned-more-than-about-5-degrees) | Fingerprint matching drops for some fingers turned more than about 5 degrees | Medium | Partly fixed in Official 1.16.0 |
+| [KI-034](#ki-034-the-desktop-does-not-lock-out-repeated-failures-or-refuse-replayed-probes) | The desktop does not lock out repeated failures or refuse replayed probes | Medium | Open: Official only |
 
 Resolved issues are listed at the end of this file.
 
@@ -700,31 +700,43 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Next step:** Check whether the coarse rotation step misses the right
   alignment for strongly curved flow fields, and whether a finer coarse step
   or rotating about the core rather than the image centre fixes it.
+- **Update (Official 1.16.0):** Partly fixed. The cause was two problems.
+  A loop looks almost the same turned a few degrees, so the flow field picked
+  the wrong turn and the ridge-spacing map was then compared at that wrong
+  turn; compare() now scores the best flow poses on flow and spacing
+  together. The same finger now scores 1.00 at 3 degrees, 0.80 to 0.90 at 6
+  and 0.71 to 0.76 at 9 (was 0.69 to 0.74 at 6 and about 0.53 at 9). Still
+  open: even at the correct turn the spacing map of that finger agrees only
+  0.52 to 0.73, because the spacing is measured on an image smoothed so
+  heavily that the ridges themselves are mostly removed. Fixing that changes
+  what the template stores, so it needs a new template version and
+  re-enrolment of fingerprints.
 
 ---
 
-## KI-033: Video matching drops when the face is framed 2 pixels differently
+---
+
+## KI-034: The desktop does not lock out repeated failures or refuse replayed probes
 
 - **Reported date:** 2026-12-28
-- **Severity:** Medium (false rejects when the camera or head shifts)
-- **Environment:** All releases with the appearance video template; found
-  with the Official 1.15.0 synthetic video generator.
-- **Component:** `biometrics/features/video_features.py` (`compare`)
+- **Severity:** Medium (the command line's protection can be bypassed from
+  the desktop)
+- **Environment:** Official 1.16.0 and later; the desktop interface.
+- **Component:** `gui/tabs/tab_biometrics.py`
 - **Steps to Reproduce:**
-  1. Render a synthetic person's clip, and the same clip with the face moved
-     2 pixels sideways.
-  2. Compare them.
-- **Expected behavior:** A shift of a few pixels in a 128-pixel frame costs
-  little; the header says compare() slides the templates to allow for it.
-- **Actual behavior:** A 2-pixel shift scored 0.72 and 0.74, under the 0.75
-  threshold, while a 15% side light scored 0.98. The template is pooled to
-  24 x 24 cells of about 5 pixels, so a shift of half a cell falls between the
-  whole-cell steps the comparison tries. Different people scored 0.56 and
-  0.69 in the same test, so the margin is small.
-- **Tried / Ruled out:** The generator keeps framing within 1 pixel so data
-  sets stay usable; that hides the problem rather than fixing it.
-- **Next step:** Add sub-cell alignment (interpolated half-cell shifts) to
-  compare(), then widen the generator's framing changes to match.
+  1. Fail `verify` five times for one identity on the command line; it is
+     locked out.
+  2. Verify the same identity in the desktop.
+- **Expected behavior:** The same lockout, and the same replay refusal at
+  elevated and high clearance.
+- **Actual behavior:** The desktop calls verification directly and neither
+  checks nor records attempts. It does not offer clearance levels either
+  (KI-031).
+- **Tried / Ruled out:** Not attempted in 1.16.0: the desktop tests cannot
+  run in the development environment without Tk.
+- **Next step:** Call `attempt_guard.AttemptGuard` around the desktop's
+  verification as `command_verify` does, with desktop tests on a machine
+  with Tk.
 
 ---
 
@@ -759,6 +771,7 @@ the changelog.
 
 | ID | Issue | Resolution |
 | --- | --- | --- |
+| KI-033 | Video matching drops when the face is framed 2 pixels differently | Fixed in Official 1.16.0. compare() tries half-cell shifts around the best whole-cell one. The test clip moved 2 pixels now scores 0.81 to 0.84 (was 0.72 to 0.74, threshold 0.75), 3 pixels 0.83, and 2 pixels both ways 0.75; other people scored 0.54 to 0.69, as before. The synthetic video generator now frames captures up to 2 pixels apart again. |
 | KI-005 | Existing-record metadata changes can break payload authentication | Fixed in 1.10.6 (`LTS-2028-1.3-COR-17`). An update stores the supplied label and kind with the new payload; a JSON update over a file record also drops the file's plaintext name, size, and SHA-256. A record an earlier release left unreadable is not repaired. |
 | KI-006 | Bulk chunk size was never validated | Fixed in 1.10.3 (`LTS-2028-COR-10`). |
 | KI-007 | Biometrics GUI can hide legitimate attachment names | Fixed in 1.10.6 (`LTS-2028-1.3-COR-18`). The list hides `<bundle>.chunkN` only when `<bundle>.manifest` exists (`visible_attachment_names()` in `biometrics/engine/bulk_attachments.py`). |

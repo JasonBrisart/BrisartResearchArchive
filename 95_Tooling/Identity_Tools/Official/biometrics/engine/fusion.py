@@ -60,7 +60,8 @@ fuse() returns ``{"method", "score", "threshold", "matched", "weights",
 ``"margin"`` or ``"likelihood_ratio"``; ``sources`` maps each group to its
 evidence; ``policy_failures`` lists, in words, every clearance requirement
 that was not met. A result whose video liveness check or presentation-attack
-screen failed blocks acceptance outright (``blocked_by``).
+screen failed, or whose probe was refused as a replay of a stored capture,
+blocks acceptance outright (``blocked_by``).
 
 Communication / relationships
 -----------------------------
@@ -302,6 +303,8 @@ def save_calibration(path, entries: dict) -> None:
 
 
 def _blocked(result: dict) -> bool:
+    if result.get("replayed"):
+        return True
     liveness = result.get("liveness")
     if liveness is not None and not liveness.get("is_live", True):
         return True

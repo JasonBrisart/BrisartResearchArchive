@@ -133,6 +133,43 @@ levels are this tool's policy, not an assurance level from any standard. A
 failed video liveness check or a flagged presentation attack rejects the
 whole verification under fusion at any level.
 
+## Repeated attempts and replayed probes
+
+Every `verify` on the command line is counted per identity. Five failures
+within 15 minutes lock that identity out for 15 minutes; each further lockout
+before a successful verification doubles, up to a day. A successful
+verification clears the count. `python cli.py biometrics unlock <id>` clears
+a lockout and asks for the keyring passphrase. This limits guessing and
+hill-climbing (nudging a probe and keeping changes that raise the score).
+The count lives in `data/verification_attempts.json`; a damaged file locks
+every identity until `unlock` rather than silently starting over.
+
+`--reject-replays`, always on at `elevated` and `high` clearance, refuses:
+
+- a probe file presented before for that identity (the tool remembers a
+  keyed fingerprint of the last 200 probe files, never the files);
+- a probe whose features equal a stored enrolment capture's exactly, which
+  real captures never do. DNA is exempt: one person's allele calls repeat.
+
+Someone with write access to the data folder can delete the count; this
+protects the tool's own entry points, not the files. The desktop does not
+use either check yet (KI-034).
+
+## Fuzzing the readers and matchers
+
+`python cli.py biometrics fuzz` damages a valid synthetic capture of every
+modality in the ways files really get damaged or tampered with -- flipped
+bits, truncation, inserted and deleted bytes, overwritten blocks, huge or
+negative header sizes, NaN, infinity and text in CSV cells, random bytes --
+and feeds each to the reader, the capture checks and the attack screen. It
+also gives every `compare()` templates with NaN, infinity, huge values,
+text, `None` and the wrong length. Anything that fails other than with an
+ordinary refusal, returns non-finite numbers or the wrong length, lets a
+malformed template score above 0, or takes longer than `--time-limit`
+(5 s) is a finding, listed with its case number so `--seed` replays it.
+`--iterations` (default 200 per modality) and `--report-json` are also
+available; the command exits 1 when there are findings.
+
 ## Capture checks at enrolment
 
 Before a template is made, each capture is checked:
@@ -203,8 +240,7 @@ if anything is missing or changed.
 The data is synthetic. It is for testing software, settings and workflows,
 and for comparing one release with another; it says nothing about how the
 tool performs on real people. Fingerprint captures turn at most 6 degrees and
-video framing moves at most 1 pixel, less than real sensors see (KI-032,
-KI-033).
+video framing moves at most 2 pixels, less than real sensors see (KI-032).
 
 ## Benchmarking on synthetic people
 

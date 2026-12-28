@@ -82,8 +82,8 @@ Known limitations
   pose, illness, sensors) and less between people than these do; a data set
   from this module tests software and settings, not real-world accuracy.
 - Fingerprint and video captures use smaller placement changes than a real
-  sensor sees, because the matchers lose accuracy beyond them (KI-032,
-  KI-033).
+  sensor sees (fingerprint turns up to 6 degrees, video framing up to 2
+  pixels); fingerprint matching loses accuracy beyond that (KI-032).
 - Images and gait clips take about a second each in pure Python: all
   seventeen modalities for 10 people x 3 captures take a few minutes.
 - DNA, saliva and breath files are file formats this tool defines; they are

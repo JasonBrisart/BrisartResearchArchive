@@ -28,8 +28,9 @@ the sampled frames is the template. The median discards transient content: a
 blink, a hand passing in front of the lens, or a few corrupted frames.
 
 compare() slides one template over the other by up to SHIFT_CELLS cells in
-each direction so that a small change in head position or camera framing does
-not count against the match, takes the root-mean-square difference over the
+each direction, then by half a cell either way around the best whole-cell
+shift (sampling bilinearly), so that a small change in head position or
+camera framing does not count against the match, takes the root-mean-square difference over the
 overlapping area, and maps it through exp(-distance / DISTANCE_SCALE). The
 scale is chosen so that the package's default video threshold (0.75, see
 biometrics/engine/modalities.py) sits at roughly a 1% impostor-acceptance
@@ -250,7 +251,8 @@ def extract_from_video(path) -> list:
 def compare(vector_a: list, vector_b: list) -> float:
     """Similarity in (0.0, 1.0] between two video templates.
 
-    The templates are slid over each other by up to SHIFT_CELLS cells and the
+    The templates are slid over each other by up to SHIFT_CELLS cells, then by
+    half a cell either way around the best whole-cell shift, and the
     smallest root-mean-square difference over the overlap is mapped through
     exp(-d / DISTANCE_SCALE). Identical templates score exactly 1.0. Malformed
     or non-finite vectors score 0.0, so they can never produce a match.
@@ -271,18 +273,46 @@ def compare(vector_a: list, vector_b: list) -> float:
     size = TEMPLATE_SIZE
     rows_a = [a[r * size:(r + 1) * size] for r in range(size)]
     rows_b = [b[r * size:(r + 1) * size] for r in range(size)]
-    best = None
+    best, best_dx, best_dy = None, 0, 0
     for dy in range(-SHIFT_CELLS, SHIFT_CELLS + 1):
         for dx in range(-SHIFT_CELLS, SHIFT_CELLS + 1):
-            ax0, bx0 = max(0, dx), max(0, -dx)
-            width = size - abs(dx)
-            total = 0.0
-            for r in range(max(0, dy), size + min(0, dy)):
-                row_a = rows_a[r][ax0:ax0 + width]
-                row_b = rows_b[r - dy][bx0:bx0 + width]
-                total += sum((x - y) * (x - y) for x, y in zip(row_a, row_b))
-            area = width * (size - abs(dy))
-            distance = math.sqrt(total / area)
+            distance = _shifted_distance(rows_a, rows_b, dx, dy)
             if best is None or distance < best:
-                best = distance
+                best, best_dx, best_dy = distance, dx, dy
+    # A face framed half a cell (about 3 pixels) differently falls between
+    # whole-cell shifts; try the half-cell shifts around the best one.
+    for fy in (-0.5, 0.0, 0.5):
+        for fx in (-0.5, 0.0, 0.5):
+            if fx or fy:
+                best = min(best, _shifted_distance(rows_a, rows_b, best_dx + fx, best_dy + fy))
     return math.exp(-best / DISTANCE_SCALE)
+
+
+def _shifted_distance(rows_a: list, rows_b: list, dx: float, dy: float) -> float:
+    """RMS difference between ``a`` and ``b`` moved by (dx, dy) cells, over the overlap.
+
+    Fractional shifts sample ``b`` bilinearly; only cells of ``a`` whose
+    sample point lies inside ``b`` count.
+    """
+    size = len(rows_a)
+    last = size - 1
+    total, count = 0.0, 0
+    for r in range(size):
+        sy = r - dy
+        if sy < 0 or sy > last:
+            continue
+        y0 = int(sy)
+        y1, fy = min(y0 + 1, last), sy - y0
+        top, bottom, row_a = rows_b[y0], rows_b[y1], rows_a[r]
+        for c in range(size):
+            sx = c - dx
+            if sx < 0 or sx > last:
+                continue
+            x0 = int(sx)
+            x1, fx = min(x0 + 1, last), sx - x0
+            value = ((1 - fy) * ((1 - fx) * top[x0] + fx * top[x1])
+                     + fy * ((1 - fx) * bottom[x0] + fx * bottom[x1]))
+            diff = row_a[c] - value
+            total += diff * diff
+            count += 1
+    return math.sqrt(total / count) if count else float("inf")

@@ -43,7 +43,10 @@ directions. The search runs in two stages: a coarse pass over a full circle in
 pass (3-degree steps within 7.5 degrees, and two cells of shift) on the full
 field around the best few coarse candidates. The raw agreement is mapped
 through a power and multiplied by the agreement of the ridge-spacing maps
-under the same rotation and shift. On the synthetic benchmark of clean
+under the same rotation and shift. A loop or whorl looks almost the same
+turned a few degrees, so the flow alone can settle on the wrong turn; the
+POSE_CANDIDATES best flow poses within POSE_FLOW_MARGIN of the best are each
+scored on flow and spacing together, and the best of those is returned. On the synthetic benchmark of clean
 enrolments against noisy, shifted, re-exposed probes, the package's default
 fingerprint threshold (0.80, see biometrics/engine/modalities.py) then sits
 at about 4% impostor acceptance and 10% false rejection.
@@ -63,6 +66,8 @@ biometrics/tests/test_sealed_biometrics_flow.py.
 
 Settings / parameters
 ---------------------
+- POSE_CANDIDATES = 8, POSE_FLOW_MARGIN = 0.02 -- How many flow-aligned poses,
+  within how much of the best flow agreement, are also scored on spacing.
 - TARGET_WIDTH = TARGET_HEIGHT = 128 -- Resolution the image is resized to.
 - NORMALISE_WINDOW = 17 / NORMALISE_FLOOR = 4.0 -- Local-normalisation window
   and the minimum spread (in gray levels) so that flat regions are not
@@ -170,6 +175,8 @@ COARSE_SHIFT = 1
 FINE_SHIFT = 2
 COARSE_CANDIDATES = 3
 MIN_OVERLAP = 0.4
+POSE_CANDIDATES = 8
+POSE_FLOW_MARGIN = 0.02
 SCORE_POWER = 6.0
 FREQUENCY_SIGMA = 3.0
 FREQUENCY_SCALE = 0.10
@@ -446,19 +453,30 @@ def compare(vector_a: list, vector_b: list) -> float:
         candidates.append((value, degrees, dx, dy))
     candidates.sort(reverse=True)
 
-    best, pose = -1.0, None
+    poses = []
     offsets = int(round(FINE_ROTATION_SPAN / FINE_ROTATION_STEP))
     for _, degrees, dx, dy in candidates[:COARSE_CANDIDATES]:
         for k in range(-offsets, offsets + 1):
             fine_degrees = degrees + k * FINE_ROTATION_STEP
             rotated = _rotated(b_c, b_s, GRID_SIZE, fine_degrees)
             value, shift_x, shift_y = _best_shift((a_c, a_s), rotated, GRID_SIZE, FINE_SHIFT)
-            if value > best:
-                best, pose = value, (fine_degrees, shift_x, shift_y, rotated)
-    if best <= 0.0:
+            if value > 0.0:
+                poses.append((value, fine_degrees, shift_x, shift_y, rotated))
+    if not poses:
         return 0.0
-    spacing = _spacing_agreement((a_c, a_s), a_f, b_f, pose)
-    return min(1.0, best) ** SCORE_POWER * spacing
+    # A loop or whorl looks almost the same turned a few degrees, so the flow
+    # field alone can pick the wrong turn, and the spacing map, compared under
+    # that turn, then disagrees. The flow-best poses are scored on flow and
+    # spacing together and the best pair wins.
+    poses.sort(key=lambda p: p[0], reverse=True)
+    top_flow = poses[0][0]
+    best = 0.0
+    for value, degrees, shift_x, shift_y, rotated in poses[:POSE_CANDIDATES]:
+        if value < top_flow - POSE_FLOW_MARGIN:
+            break
+        spacing = _spacing_agreement((a_c, a_s), a_f, b_f, (degrees, shift_x, shift_y, rotated))
+        best = max(best, min(1.0, value) ** SCORE_POWER * spacing)
+    return best
 
 
 def _spacing_agreement(field_a: tuple, freq_a: list, freq_b: list, pose: tuple) -> float:

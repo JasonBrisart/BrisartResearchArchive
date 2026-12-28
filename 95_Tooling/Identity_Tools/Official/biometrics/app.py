@@ -12,6 +12,8 @@ Public interface:
 - class AppError(ValueError) -- Raised for user-facing CLI failures (bad
   arguments, missing files).
 - command_make_samples(args)
+- command_fuzz(args) -- Fuzz readers and matchers; exit 1 on findings.
+- command_unlock(args) -- Clear an identity's failed-attempt lockout.
 - command_make_dataset(args) / command_check_dataset(args) -- Write a
   synthetic data set, and check one against its manifest
   (biometrics/samples/dataset.py).
@@ -88,7 +90,8 @@ Depends on (project modules):
   (biometrics/identity/encryption_migration.py)
 - biometrics.config.settings (biometrics/config/settings.py)
 - biometrics.engine.enrollment (biometrics/engine/enrollment.py)
-- biometrics.engine.benchmark, evaluation, fusion (biometrics/engine/)
+- biometrics.engine.attempt_guard, benchmark, evaluation, fusion, fuzzing
+  (biometrics/engine/)
 - biometrics.samples.dataset, sample_generator (biometrics/samples/)
 - biometrics.features.capture_quality, presentation_attack
   (biometrics/features/)
@@ -186,6 +189,18 @@ Commands (each takes the options listed under it):
     --any-match): above standard, the combined decision decides and needs
     several independent modalities (fusion.CLEARANCE_LEVELS).
   - --calibration FILE: use calibrated likelihood-ratio fusion.
+  - --reject-replays (flag; always on above standard clearance): refuse a
+    probe file presented before for this identity, or one whose features
+    equal an enrolment capture's exactly.
+  Every verify is counted by biometrics/engine/attempt_guard.py: after 5
+  failures in 15 minutes the identity is locked out for 15 minutes, doubling
+  on each further lockout up to a day. The state is ATTEMPT_FILE_NAME in the
+  data folder.
+- unlock -- clear an identity's lockout; asks for the keyring passphrase.
+- fuzz -- feed damaged and random input to every reader, quality check,
+  attack screen and compare() (biometrics/engine/fuzzing.py); exits 1 if
+  anything fails the wrong way. --modalities, --iterations (200), --seed,
+  --time-limit (5 s), --report-json.
 - quality -- check captures without enrolling; the same modality options as
   enroll. Prints OK or PROBLEM with the measures for each file; exits 1 if
   any file has a problem.
@@ -326,7 +341,8 @@ import sys
 from pathlib import Path
 
 from biometrics.config import settings
-from biometrics.engine import benchmark, enrollment, evaluation, fusion, modalities, verification
+from biometrics.engine import (attempt_guard, benchmark, enrollment, evaluation, fusion, fuzzing,
+                               modalities, verification)
 from biometrics.engine import attachments as attachment_engine
 from biometrics.engine import bulk_attachments
 from biometrics.features import capture_quality, presentation_attack
@@ -551,6 +567,24 @@ def command_check_dataset(args) -> int:
     return 0 if not problems else 1
 
 
+def command_fuzz(args) -> int:
+    """Fuzz the readers, quality checks, attack screen and matchers; exit 1 on findings."""
+    names = args.modalities or None
+    print(f"fuzzing {', '.join(names) if names else 'all modalities'} with {args.iterations} "
+          f"damaged inputs each ...", flush=True)
+    try:
+        report = fuzzing.run(names, iterations=args.iterations, seed=args.seed,
+                             time_limit=args.time_limit)
+    except fuzzing.FuzzError as exc:
+        raise AppError(str(exc)) from exc
+    for line in fuzzing.summary_lines(report):
+        print(line)
+    if args.report_json:
+        atomic_write_json(args.report_json, report)
+        print(f"wrote {args.report_json}")
+    return 0 if not report["findings"] else 1
+
+
 def command_enroll(args) -> int:
     modality_sources = _modality_sources(args)
     keyring = _load_or_create_keyring()
@@ -581,9 +615,37 @@ def command_enroll(args) -> int:
     return 0
 
 
+ATTEMPT_FILE_NAME = "verification_attempts.json"
+
 # Fast modalities a plain ``benchmark`` run uses; images and gait can be added
 # with --modalities at about a second per capture.
 BENCHMARK_DEFAULT_MODALITIES = ("keystroke", "signature", "hand_geometry", "breath", "saliva", "dna")
+
+
+def _attempt_guard() -> attempt_guard.AttemptGuard:
+    return attempt_guard.AttemptGuard(settings.DATA_DIR / ATTEMPT_FILE_NAME)
+
+
+def _record_attempt(guard, identity_id: str, matched: bool, digests: dict) -> None:
+    try:
+        state = guard.record(identity_id, matched, digests)
+    except attempt_guard.LockedOut as exc:
+        raise AppError(str(exc)) from exc
+    if not matched:
+        left = attempt_guard.MAX_FAILURES - state["failures"]
+        if state["failures"] == 0:
+            print(f"too many failed attempts: {identity_id!r} is now locked out.")
+        elif left <= 2:
+            print(f"warning: {left} more failed attempt(s) will lock {identity_id!r} out.")
+
+
+def command_unlock(args) -> int:
+    """Clear an identity's failed-attempt lockout; needs the keyring passphrase."""
+    keyring = _load_or_create_keyring()
+    _unlock_keyring(keyring)
+    _attempt_guard().reset(args.identity_id)
+    print(f"unlocked {args.identity_id!r}")
+    return 0
 
 
 def command_verify(args) -> int:
@@ -603,15 +665,34 @@ def command_verify(args) -> int:
             calibration = fusion.load_calibration(args.calibration)
         except fusion.FusionError as exc:
             raise AppError(str(exc)) from exc
+    guard = _attempt_guard()
+    try:
+        guard.check(args.identity_id)
+        digests = guard.probe_digests(master_key, probe_sources)
+    except attempt_guard.LockedOut as exc:
+        raise AppError(str(exc)) from exc
+    except OSError as exc:
+        raise AppError(f"cannot read a probe: {exc}") from exc
+    reject_replays = args.reject_replays or args.clearance != "standard"
+    repeated = guard.repeated(args.identity_id, digests) if reject_replays else []
+    if repeated:
+        _record_attempt(guard, args.identity_id, False, digests)
+        print(f"REPLAYED PROBE: the same {', '.join(repeated)} file was presented before "
+              f"for {args.identity_id!r}; a new capture is needed.")
+        print("overall: NO MATCH")
+        return 1
     try:
         result = verification.verify_identity(
             record, probe_sources, master_key, require_all=not args.any_match,
             allow_static=args.allow_static, use_fusion=args.fusion,
             skip_attack_check=args.skip_attack_check,
             calibration=calibration, clearance=args.clearance,
+            reject_replays=reject_replays,
         )
     except verification.VerificationError as exc:
+        _record_attempt(guard, args.identity_id, False, digests)
         raise AppError(str(exc)) from exc
+    _record_attempt(guard, args.identity_id, result["matched"], digests)
     report = report_writer.build_verification_report(result)
     report_writer.write_report(settings.REPORT_DIR, report)
     for modality_result in result["results"]:
@@ -622,6 +703,10 @@ def command_verify(args) -> int:
                 f"(motion_energy={liveness['motion_energy']:.4f}, "
                 f"threshold={liveness['threshold']:.4f})"
             )
+            continue
+        if modality_result.get("replayed"):
+            print(f"{modality_result['modality']}: REPLAYED (the probe's features equal a "
+                  f"stored capture's exactly)")
             continue
         attack = modality_result.get("presentation_attack")
         if attack is not None and attack["is_attack"]:
@@ -986,6 +1071,24 @@ def build_parser() -> argparse.ArgumentParser:
     check_dataset.add_argument("output_dir", help="folder holding manifest.json.")
     check_dataset.set_defaults(handler=command_check_dataset)
 
+    fuzz = subparsers.add_parser(
+        "fuzz", help="feed damaged and random input to every reader and matcher; report bad failures.",
+    )
+    fuzz.add_argument("--modalities", nargs="+", default=None, choices=sorted(sample_generator.CAPTURE_FILES),
+                      help="modalities to fuzz (default: all).")
+    fuzz.add_argument("--iterations", type=int, default=200, help="damaged inputs per modality (default 200).")
+    fuzz.add_argument("--seed", default="fuzz", help="seed; a finding's case number replays it.")
+    fuzz.add_argument("--time-limit", type=float, default=5.0,
+                      help="seconds one read may take before it counts as a finding (default 5).")
+    fuzz.add_argument("--report-json", default=None, help="write every finding as JSON here.")
+    fuzz.set_defaults(handler=command_fuzz)
+
+    unlock = subparsers.add_parser(
+        "unlock", help="clear an identity's lockout after failed verifications (needs the passphrase).",
+    )
+    unlock.add_argument("identity_id")
+    unlock.set_defaults(handler=command_unlock)
+
     record_video = subparsers.add_parser(
         "record-video", help="generate a synthetic video capture file."
     )
@@ -1054,6 +1157,11 @@ def build_parser() -> argparse.ArgumentParser:
     verify.add_argument(
         "--clearance", default="standard", choices=list(fusion.CLEARANCE_LEVELS),
         help="evidence level to require; above standard needs several independent modalities.",
+    )
+    verify.add_argument(
+        "--reject-replays", action="store_true",
+        help="refuse a probe file presented before, or one identical to an enrolment capture "
+             "(always on above standard clearance).",
     )
     verify.add_argument(
         "--calibration", default=None,

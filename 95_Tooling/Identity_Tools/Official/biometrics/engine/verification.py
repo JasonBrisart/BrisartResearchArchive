@@ -87,6 +87,10 @@ keyword arguments:
 - verify_identity(clearance="standard") -- fusion.CLEARANCE_LEVELS name;
   any other level makes the combined decision decide.
 - verify_modality / verify_identity(skip_attack_check=False)
+- verify_modality / verify_identity(reject_replays=False) -- refuse a probe
+  whose features equal a stored capture's exactly (``"replayed": True``,
+  score 0). Always on above the standard clearance level. DNA is exempt
+  (REPLAY_EXEMPT): one person's allele calls repeat exactly.
 
 Edge cases
 ----------
@@ -192,6 +196,20 @@ def _check_video_liveness(probe_path, allow_static: bool) -> dict:
         raise VerificationError(f"liveness assessment failed: {exc}") from exc
 
 
+# DNA profiles are allele calls: the same person's profile is legitimately
+# identical from one sample to the next, so an exact match proves nothing.
+REPLAY_EXEMPT = ("dna",)
+
+
+def _same_vector(a: list, b: list) -> bool:
+    if len(a) != len(b):
+        return False
+    try:
+        return all(float(x) == float(y) for x, y in zip(a, b))
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+
 def verify_modality(
     record: dict,
     modality: str,
@@ -200,6 +218,7 @@ def verify_modality(
     threshold: float = None,
     allow_static: bool = False,
     skip_attack_check: bool = False,
+    reject_replays: bool = False,
 ) -> dict:
     """Verify a probe file against a record's stored template for ``modality``.
 
@@ -305,6 +324,12 @@ def verify_modality(
             f"compared with the current {modality} features ({exc}); it was "
             f"probably created by an earlier version, so enrol {modality} again."
         ) from exc
+    if (reject_replays and modality not in REPLAY_EXEMPT
+            and any(_same_vector(vector, probe_vector) for vector in stored_vectors)):
+        # Two real captures never extract to exactly the same numbers; a probe
+        # that does is the enrolment file (or a copy of it) presented again.
+        return {"modality": modality, "score": 0.0, "threshold": threshold,
+                "matched": False, "replayed": True, "captures": len(stored_vectors)}
     best = max(range(len(scores)), key=lambda i: scores[i])
     score = scores[best]
     result = {
@@ -336,6 +361,7 @@ def verify_identity(
     skip_attack_check: bool = False,
     calibration: dict = None,
     clearance: str = "standard",
+    reject_replays: bool = False,
 ) -> dict:
     """Verify several modalities at once, e.g. voice and fingerprint together.
 
@@ -351,7 +377,9 @@ def verify_identity(
     modalities' presentation-attack screen for this call. ``calibration``
     (from fusion.load_calibration) switches the combined score to summed
     log-likelihood ratios; ``clearance`` other than ``"standard"`` makes the
-    combined decision, with that level's requirements, decide.
+    combined decision, with that level's requirements, decide, and turns on
+    ``reject_replays``, which refuses a probe that extracts to exactly a
+    stored capture's numbers (see verify_modality).
 
     Returns ``{"identity_id", "results", "matched", "decision", "fusion"}``
     where ``results`` is a list of the same per-modality dicts
@@ -373,6 +401,7 @@ def verify_identity(
                 thresholds.get(modality),
                 allow_static=allow_static,
                 skip_attack_check=skip_attack_check,
+                reject_replays=reject_replays or clearance != "standard",
             )
         )
     try:

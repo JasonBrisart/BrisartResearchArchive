@@ -137,8 +137,8 @@ Known limitations
 - Tracked in docs/KNOWN_ISSUES.md: KI-001: Video liveness threshold is
   uncalibrated against real camera hardware
 - Fingerprint impressions turn at most 6 degrees and video framing moves at
-  most 1 pixel between captures, less than real sensors see, because the
-  matchers lose accuracy beyond that (KI-032, KI-033).
+  most 2 pixels between captures, less than real sensors see; fingerprint
+  matching loses accuracy beyond that (KI-032).
 
 Examples
 --------
@@ -656,12 +656,12 @@ def generate_video_capture_frames(seed: str, capture: int = 0) -> list:
 
     Each frame is the person's face (generate_face_pixels with the same seed),
     moving a little from frame to frame as a live head does, so the liveness
-    check sees motion. Later captures frame the face up to 1 pixel
+    check sees motion. Later captures frame the face up to 2 pixels
     differently, light one side by up to 15% and start the movement at a
     different point.
     """
     rng = _capture_conditions(seed, "video", capture)
-    base = (rng.randint(-1, 1), rng.randint(-1, 1)) if capture else (0, 0)
+    base = (rng.randint(-2, 2), rng.randint(-2, 2)) if capture else (0, 0)
     light = rng.uniform(-0.15, 0.15) if capture else 0.0
     start = rng.uniform(0, 2 * math.pi) if capture else 0.0
     frames = []
