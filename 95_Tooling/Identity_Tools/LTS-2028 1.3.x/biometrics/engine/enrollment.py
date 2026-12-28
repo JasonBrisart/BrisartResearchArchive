@@ -18,8 +18,8 @@ Public interface:
 Design notes:
 
 The flow for enrolling one modality is: extract a feature vector from the input
-file (via ``biometrics.engine.modalities``), serialise it as JSON, seal it as a
-BSR2 envelope bound to a context that names the identity and modality (via
+file (via ``biometrics.engine.modalities``), serialise it as JSON together with the extractor's template
+version (``modalities.template_version``), seal it as a BSR2 envelope bound to a context that names the identity and modality (via
 ``crypto.context.template_context``), and attach the sealed envelope to the
 identity record. Persisting the record is the caller's responsibility
 (typically ``biometrics.app``), so this module can be exercised in tests
@@ -175,7 +175,11 @@ def enroll_modality(
         raise EnrollmentError(
             f"failed to extract {modality} features from {source_path!r}: {exc}"
         ) from exc
-    payload = {"modality": modality, "vector": vector}
+    payload = {
+        "modality": modality,
+        "vector": vector,
+        "template_version": modalities.template_version(modality),
+    }
     context = template_context(record["identity_id"], modality)
     rng = new_generator(f"enrollment-{modality}")
     envelope = seal_json(master_key, payload, context, rng)

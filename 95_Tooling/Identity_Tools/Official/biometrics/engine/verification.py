@@ -84,6 +84,10 @@ Edge cases
   {...} cannot be compared with the current {...} features ({...}); it was
   probably created by an earlier version, so enrol {...} again." when the
   stored template and the probe have different lengths.
+- verify_modality() raises VerificationError: "the stored {...} template for
+  {...} is template version {...}, ... so enrol {...} again." when the stored
+  template's version (1 when none is stored) is not the current extractor's,
+  before any probe is read.
 - verify_identity() raises VerificationError: "at least one probe source is
   required."
 - _check_video_liveness(): translates LivenessError into VerificationError;
@@ -216,6 +220,18 @@ def verify_modality(
     stored_vector = payload.get("vector")
     if not isinstance(stored_vector, list):
         raise VerificationError("stored template payload has no feature vector.")
+    # Fix (2026-12-25, LTS-2028-1.3-COR-27): only a length difference showed
+    # that a template came from an earlier extractor, so a change that kept
+    # the length would have compared unlike values. The stored version must
+    # now match the current extractor's; templates without one are version 1.
+    stored_version = payload.get("template_version", 1)
+    if stored_version != modalities.template_version(modality):
+        raise VerificationError(
+            f"the stored {modality} template for {record['identity_id']!r} is "
+            f"template version {stored_version!r}, and the current {modality} "
+            f"extractor makes version {modalities.template_version(modality)}; "
+            f"it was created by an earlier version, so enrol {modality} again."
+        )
     try:
         probe_vector = modalities.extract_from_path(modality, probe_path)
     except (OSError, ValueError) as exc:

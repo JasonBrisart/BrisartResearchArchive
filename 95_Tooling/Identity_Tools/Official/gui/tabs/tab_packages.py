@@ -109,7 +109,7 @@ from tkinter import filedialog, messagebox, scrolledtext, ttk
 from gui.core.constants import APP_TITLE, _Cancelled
 from gui.core.busy import run_in_background
 from gui.widgets.dialogs import TextPromptDialog, TextViewDialog, migration_prompt
-from common.atomic_io import atomic_write_json
+from common.atomic_io import SENSITIVE_FILE_MODE, atomic_write_json
 from packages import ciphers
 from packages import package as ibp_package
 from packages.custody import CustodyError
@@ -180,7 +180,8 @@ class PackagesTab(ttk.Frame):
     def _save_state(self):
         if self.package_path is None or self.state is None:
             return
-        atomic_write_json(self.package_path, self.state)
+        # Fix (2026-12-25, LTS-2028-1.3-SEC-12): owner-only, like a vault file.
+        atomic_write_json(self.package_path, self.state, file_mode=SENSITIVE_FILE_MODE)
 
     def _refresh_recipients(self):
         for item in self.tree.get_children():

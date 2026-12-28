@@ -18,6 +18,8 @@ Public interface:
   ``modality``.
 - default_threshold(modality) -- Return the default match-acceptance threshold
   for ``modality``.
+- template_version(modality) -- Return the version of the template the
+  current extractor for ``modality`` produces.
 
 Design notes:
 
@@ -50,6 +52,11 @@ Covered by tests: no test file imports this module directly.
 Settings / parameters
 ---------------------
 - DEFAULT_THRESHOLDS = { "voice": 0.85, "fingerprint": 0.80, "video": 0.75, }
+- TEMPLATE_VERSIONS = { "voice": 2, "fingerprint": 2, "video": 1, } -- Raised
+  whenever an extractor changes what its values mean. Enrolment stores it with
+  the template; verification refuses a template of another version, which
+  catches a change that keeps the template length. Templates sealed before
+  versions were stored count as version 1.
 - _MODALITIES = {"voice", "fingerprint", "video"} -- Registry mapping each
   modality name to its extract_from_path function, its compare function, and
   its expected vector_length. supported_modalities() returns these keys,
@@ -88,6 +95,12 @@ DEFAULT_THRESHOLDS = {
     "voice": 0.85,
     "fingerprint": 0.80,
     "video": 0.75,
+}
+
+TEMPLATE_VERSIONS = {
+    "voice": 2,
+    "fingerprint": 2,
+    "video": 1,
 }
 
 
@@ -160,3 +173,9 @@ def default_threshold(modality: str) -> float:
     """Return the default match-acceptance threshold for ``modality``."""
     _entry(modality)  # validates the modality name
     return DEFAULT_THRESHOLDS[modality]
+
+
+def template_version(modality: str) -> int:
+    """Return the template version the current ``modality`` extractor produces."""
+    _entry(modality)  # validates the modality name
+    return TEMPLATE_VERSIONS[modality]

@@ -20,24 +20,31 @@ standard library. Each recording is pre-emphasised, cut into 32 ms Hamming
 windowed frames (50% overlap), and converted to a power spectrum with the FFT
 in ``biometrics.codecs.dsp``. Stationary background noise is estimated from
 the quietest frames and, when the recording contains pauses to measure it in,
-subtracted from every spectrum before the spectra are pooled into 24
-mel-scale filterbank bands. The log band energies are decorrelated
+subtracted from every spectrum. Broadband noise that runs under the voice
+without a pause is measured in the quiet bins between harmonics of each frame
+and removed as well. The spectra are then pooled into 24 mel-scale filterbank
+bands. The log band energies are decorrelated
 with a DCT, and cepstral coefficients 1 to 12 are averaged over the speech
 frames. Coefficient 0 (overall level) is discarded, so recording gain does
 not change the template. A thirteenth value carries the speaker's median
 fundamental frequency (pitch), measured on voiced frames by autocorrelation.
 
 Frames that fall below one tenth of the loudest noise-compensated frame are
-treated as pauses and ignored, and each band is floored at 3% of its own peak
-so that bands buried in noise take the same value in a clean and a noisy
-recording of the same speaker.
+treated as pauses and ignored. Each band is floored at 3% of its own peak and
+at 3% (about 15 dB below) the loudest band of the same frame, so that bands
+that carry no voice take the same value in a clean and a noisy recording of
+the same speaker instead of following the noise.
 
 compare() measures the Euclidean distance between two templates and maps it
 through exp(-distance / DISTANCE_SCALE), so identical templates score exactly
 1.0 and the score falls smoothly toward 0.0 as the voices diverge. The scale
 is chosen so that the package's default voice threshold (0.85, see
-biometrics/engine/modalities.py) sits at roughly a 1% impostor-acceptance
-operating point on the development recordings the front end was tuned on.
+biometrics/engine/modalities.py) sits just above the equal-error point of
+the synthetic benchmark of clean enrolments against probes with gain changes
+and added broadband noise (about 10% impostor acceptance and 5% false
+rejection; the impostors it accepts are synthetic voices whose pitch is within
+a few hertz of the enrolled one). Two recordings of one synthetic speaker
+saying different material are about 1.0 apart and score about 0.87.
 
 Communication / relationships
 -----------------------------
@@ -69,16 +76,23 @@ Settings / parameters
 - SPEECH_GATE = 0.1 -- Frames below this fraction of the loudest frame's
   energy are dropped.
 - BAND_FLOOR = 0.03 -- Per-band floor, as a fraction of the band's own peak.
+- DYNAMIC_RANGE = 0.03 -- Per-frame floor, as a fraction of the frame's
+  loudest band (about 15 dB of dynamic range).
+- FLOOR_RADIUS = 8 / FLOOR_PERCENTILE = 0.2 / FLOOR_OVER_SUBTRACTION = 2.5 /
+  FLOOR_RESIDUAL = 0.01 -- Between-harmonic noise floor: neighbourhood
+  half-width in FFT bins, the percentile taken in it, the factor the
+  bias-corrected floor is scaled by before subtraction, and the share of each
+  bin that is always kept.
 - PITCH_WEIGHT = 10.0 -- Weight of log2(pitch / 100 Hz) in the template.
-- DISTANCE_SCALE -- Distance that maps to a score of exp(-1).
+- DISTANCE_SCALE = 7.0 -- Distance that maps to a score of exp(-1).
 - MIN_VOICED_FRAMES = 3 / MIN_FRAMES = 4 -- Minimum evidence needed.
 - FEATURE_VECTOR_LENGTH = CEPSTRUM_COUNT + 1 = 13
 
 Edge cases
 ----------
-- extract_from_samples() raises VoiceFeatureError: "sample_rate must be a
-  positive integer." for a zero, negative, fractional or boolean rate, and
-  for a rate below 4000 Hz, which cannot carry usable speech detail.
+- extract_from_samples() raises VoiceFeatureError: "sample_rate must be an
+  integer of at least 4000 Hz." for a zero, negative, fractional or boolean
+  rate, and for a rate below 4000 Hz, which cannot carry usable speech detail.
 - extract_from_samples() raises VoiceFeatureError: "samples must not be
   empty." and "samples must contain finite numeric values." for empty input
   and for non-numeric, boolean, NaN or infinite samples.
@@ -98,10 +112,15 @@ Known limitations
   content shifts the average, and short recordings (about one second) are
   markedly less reliable than recordings of two seconds or more.
 - Pitch is informative but varies with emotion, health and speaking effort.
-- Spectral subtraction assumes stationary noise and at least a few quiet
-  frames. Music, crosstalk and continuous speech without pauses are not
-  compensated (the subtraction is skipped when there are no pauses, so a
-  sustained tone or unbroken speech is not erased).
+- Pause-based spectral subtraction assumes stationary noise and at least a
+  few quiet frames; without pauses it is skipped, so a sustained tone or
+  unbroken speech is not erased. The between-harmonic floor covers broadband
+  noise in that case, but music and crosstalk, which have harmonics of their
+  own, are not compensated.
+- The 15 dB per-frame dynamic range discards weak spectral detail. It is what
+  keeps noisy and clean recordings of one speaker together, but it also
+  removes some of the detail that separates speakers with similar voices, so
+  pitch carries more of the decision than before.
 - A convolutive channel (a different microphone or a telephone line) adds a
   constant to the cepstrum and moves the template. Enrol on the capture
   device that will be used for verification.
@@ -143,10 +162,16 @@ PAUSE_RATIO = 0.5
 SPEECH_GATE = 0.1
 BAND_FLOOR = 0.03
 PITCH_WEIGHT = 10.0
-DISTANCE_SCALE = 25.0
+DISTANCE_SCALE = 7.0
 MIN_SAMPLE_RATE = 4000
 MIN_VOICED_FRAMES = 3
 MIN_FRAMES = 4
+FLOOR_RADIUS = 8
+FLOOR_PERCENTILE = 0.2
+FLOOR_OVER_SUBTRACTION = 2.5
+FLOOR_RESIDUAL = 0.01
+DYNAMIC_RANGE = 0.03
+_FLOOR_BIAS = -math.log(1.0 - FLOOR_PERCENTILE)
 # cepstral coefficients 1..CEPSTRUM_COUNT + median pitch
 FEATURE_VECTOR_LENGTH = CEPSTRUM_COUNT + 1
 
@@ -158,7 +183,11 @@ class VoiceFeatureError(ValueError):
 def _validate(samples: list, sample_rate: int) -> None:
     if (isinstance(sample_rate, bool) or not isinstance(sample_rate, int)
             or sample_rate < MIN_SAMPLE_RATE):
-        raise VoiceFeatureError("sample_rate must be a positive integer.")
+        # Fix (2026-12-25, LTS-2028-1.3-COR-26): a rate such as 3000 Hz was
+        # refused as "must be a positive integer", which it is.
+        raise VoiceFeatureError(
+            f"sample_rate must be an integer of at least {MIN_SAMPLE_RATE} Hz."
+        )
     if len(samples) == 0:
         raise VoiceFeatureError("samples must not be empty.")
     for value in samples:
@@ -177,6 +206,29 @@ def _cepstrum(log_bands: list) -> list:
     scale = math.sqrt(2.0 / len(log_bands))
     return [scale * value
             for value in dsp.discrete_cosine_transform(log_bands, CEPSTRUM_COUNT + 1)[1:]]
+
+
+def _remove_harmonic_floor(power: list) -> list:
+    """Subtract the broadband noise measured between harmonics in one frame.
+
+    Voiced speech puts its energy into harmonics, so the quiet bins between
+    them measure the noise underneath the voice even when the recording has no
+    pauses. For each bin the floor is the FLOOR_PERCENTILE value of the bins
+    within FLOOR_RADIUS of it, divided by the matching percentile of an
+    exponential distribution so that it estimates the mean noise power rather
+    than its low tail. FLOOR_OVER_SUBTRACTION times that floor is removed, and
+    at least FLOOR_RESIDUAL of the original power is kept so no bin reaches
+    zero. On a clean recording the floor between harmonics is close to zero
+    and the spectrum is left almost unchanged.
+    """
+    bins = len(power)
+    cleaned = []
+    for index in range(bins):
+        window = sorted(power[max(0, index - FLOOR_RADIUS):min(bins, index + FLOOR_RADIUS + 1)])
+        floor = window[int(FLOOR_PERCENTILE * (len(window) - 1))] / _FLOOR_BIAS
+        cleaned.append(max(power[index] - FLOOR_OVER_SUBTRACTION * floor,
+                           FLOOR_RESIDUAL * power[index]))
+    return cleaned
 
 
 def extract_from_samples(samples: list, sample_rate: int) -> list:
@@ -208,8 +260,8 @@ def extract_from_samples(samples: list, sample_rate: int) -> list:
     median_energy = sorted(energies)[len(energies) // 2]
     if sum(energies[i] for i in quiet) / len(quiet) >= PAUSE_RATIO * median_energy:
         noise = [0.0] * bins   # no pauses, so there is nothing to measure noise in
-    cleaned = [[max(row[b] - NOISE_OVER_SUBTRACTION * noise[b], 0.0)
-                for b in range(bins)] for row in spectra]
+    cleaned = [_remove_harmonic_floor([max(row[b] - NOISE_OVER_SUBTRACTION * noise[b], 0.0)
+                                       for b in range(bins)]) for row in spectra]
     cleaned_energy = [sum(row) for row in cleaned]
     loudest = max(cleaned_energy)
     if loudest <= 0:
@@ -224,8 +276,11 @@ def extract_from_samples(samples: list, sample_rate: int) -> list:
     bands = [dsp.apply_filterbank(cleaned[i], bank) for i in keep]
     peaks = [max(frame[b] for frame in bands) for b in range(FILTER_COUNT)]
     floors = [max(BAND_FLOOR * peak, 1e-12) for peak in peaks]
-    cepstra = [_cepstrum([math.log(max(frame[b], floors[b]))
-                          for b in range(FILTER_COUNT)]) for frame in bands]
+    cepstra = []
+    for frame in bands:
+        frame_floor = DYNAMIC_RANGE * max(frame)
+        cepstra.append(_cepstrum([math.log(max(frame[b], floors[b], frame_floor, 1e-12))
+                                  for b in range(FILTER_COUNT)]))
     mean = [sum(frame[k] for frame in cepstra) / len(cepstra)
             for k in range(CEPSTRUM_COUNT)]
 

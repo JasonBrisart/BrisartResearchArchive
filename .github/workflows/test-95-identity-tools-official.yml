@@ -2,8 +2,8 @@
 #
 # Purpose
 # -------
-# Validate 98_Tooling/Identity_Tools/Official source syntax and run its discovered
-# regression tests against the linked BSR2 (97_Encryption/Official).
+# Validate 95_Tooling/Identity_Tools/Official source syntax and run its discovered
+# regression tests against the linked BSR2 (97_Encryption/v4).
 #
 # Communication / relationships
 # -----------------------------
@@ -20,7 +20,7 @@
 # Pushes and pull requests run the project's fast suite. Manual dispatch can
 # select fast, slow, or all tests.
 # Triggers on Identity Tools Official changes, BSR2
-# (97_Encryption/Official) changes (the linked dependency), this workflow, or manual dispatch.
+# (97_Encryption/v4) changes (the linked dependency), this workflow, or manual dispatch.
 #
 # Edge cases
 # ----------
@@ -38,7 +38,7 @@
 #
 # Examples
 # --------
-# Edit 98_Tooling/Identity_Tools/Official/ or 97_Encryption/Official/, or run this
+# Edit 95_Tooling/Identity_Tools/Official/ or 97_Encryption/v4/, or run this
 # workflow manually from Actions.
 #
 
@@ -49,15 +49,15 @@ name: 98 | Identity Tools | Official | Python Tests
     branches:
       - main
     paths:
-      - 98_Tooling/Identity_Tools/Official/**
-      - 97_Encryption/Official/**
+      - 95_Tooling/Identity_Tools/Official/**
+      - 97_Encryption/v4/**
       - .github/workflows/test-98-identity-tools-official.yml
   pull_request:
     branches:
       - main
     paths:
-      - 98_Tooling/Identity_Tools/Official/**
-      - 97_Encryption/Official/**
+      - 95_Tooling/Identity_Tools/Official/**
+      - 97_Encryption/v4/**
       - .github/workflows/test-98-identity-tools-official.yml
   workflow_dispatch:
     inputs:
@@ -81,7 +81,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: 98_Tooling/Identity_Tools/Official
+        working-directory: 95_Tooling/Identity_Tools/Official
     env:
       PYTHONUNBUFFERED: '1'
       PROJECT_LABEL: 98 | Identity Tools | Official | Python Tests
@@ -230,4 +230,5 @@ jobs:
           path: ${{ env.REPORT_DIR }}
           if-no-files-found: warn
           retention-days: 7
+
 

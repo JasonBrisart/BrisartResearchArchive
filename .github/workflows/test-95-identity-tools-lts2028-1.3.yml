@@ -1,34 +1,34 @@
-# File: .github/workflows/test-98-identity-tools-lts2028-1.4.yml
+# File: .github/workflows/test-98-identity-tools-lts2028-1.3.yml
 #
 # Purpose
 # -------
-# Validate 98_Tooling/Identity_Tools/LTS-2028 1.4.x source syntax and run its
-# discovered regression tests against the linked BSR2
-# (97_Encryption/Official). 1.4.x is the original LTS-2028 line plus the new
-# encryption and the migration to it.
+# Validate 95_Tooling/Identity_Tools/LTS-2028 1.3.x source syntax and run its
+# discovered regression tests. 1.3.x is the original LTS-2028 line: it carries
+# its own vendored BSR2 0.3.0-alpha in vendor/ and does not use BSR2 (97_Encryption).
 #
 # Communication / relationships
 # -----------------------------
 # Independent GitHub Actions workflow; reports results to commits and PRs.
 # One of three Identity Tools workflows, one per supported line:
-#   LTS-2028 1.3.x  test-98-identity-tools-lts2028-1.3.yml
-#   LTS-2028 1.4.x  test-98-identity-tools-lts2028-1.4.yml (this file)
+#   LTS-2028 1.3.x  test-98-identity-tools-lts2028-1.3.yml (this file)
+#   LTS-2028 1.4.x  test-98-identity-tools-lts2028-1.4.yml
 #   Official        test-98-identity-tools-official.yml
 # Saves diagnostic logs and reports as a seven-day workflow artifact.
 #
 # Settings / parameters
 # ---------------------
-# Python 3.14 on Ubuntu; working directory and PYTHONPATH are the 1.4.x root.
+# Python 3.14 on Ubuntu; working directory and PYTHONPATH are the 1.3.x root.
 # Pushes and pull requests run the project's fast suite. Manual dispatch can
 # select fast, slow, or all tests.
-# Triggers on LTS-2028 1.4.x changes, BSR2 (97_Encryption/Official) changes
-# (the linked dependency), this workflow, or manual dispatch.
+# Triggers on LTS-2028 1.3.x changes, this workflow, or manual dispatch.
+# 97_Encryption changes do not trigger it, because 1.3.x does not use it.
 #
 # Edge cases
 # ----------
 # Missing suites, collection errors, test failures, and all-skipped suites fail.
-# The checkout includes 97_Encryption, so the encryption link resolves in CI.
 # The directory name contains a space, so its paths are quoted.
+# tests/test_bsr2_vendor_integrity.py pins the raw bytes of vendor/*.py,
+# line endings included; a checkout that converts line endings fails it.
 # Individual conditional skips remain visible; no tests are filtered out.
 #
 # Known limitations
@@ -41,26 +41,24 @@
 #
 # Examples
 # --------
-# Edit 98_Tooling/Identity_Tools/LTS-2028 1.4.x/ or 97_Encryption/Official/, or run
-# this workflow manually from Actions.
+# Edit 95_Tooling/Identity_Tools/LTS-2028 1.3.x/, or run this workflow manually from
+# Actions.
 
-name: 98 | Identity Tools | LTS-2028 1.4 | Python Tests
+name: 98 | Identity Tools | LTS-2028 1.3 | Python Tests
 
 'on':
   push:
     branches:
       - main
     paths:
-      - "98_Tooling/Identity_Tools/LTS-2028 1.4.x/**"
-      - 97_Encryption/Official/**
-      - .github/workflows/test-98-identity-tools-lts2028-1.4.yml
+      - "95_Tooling/Identity_Tools/LTS-2028 1.3.x/**"
+      - .github/workflows/test-98-identity-tools-lts2028-1.3.yml
   pull_request:
     branches:
       - main
     paths:
-      - "98_Tooling/Identity_Tools/LTS-2028 1.4.x/**"
-      - 97_Encryption/Official/**
-      - .github/workflows/test-98-identity-tools-lts2028-1.4.yml
+      - "95_Tooling/Identity_Tools/LTS-2028 1.3.x/**"
+      - .github/workflows/test-98-identity-tools-lts2028-1.3.yml
   workflow_dispatch:
     inputs:
       suite:
@@ -83,10 +81,10 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: "98_Tooling/Identity_Tools/LTS-2028 1.4.x"
+        working-directory: "95_Tooling/Identity_Tools/LTS-2028 1.3.x"
     env:
       PYTHONUNBUFFERED: '1'
-      PROJECT_LABEL: 98 | Identity Tools | LTS-2028 1.4 | Python Tests
+      PROJECT_LABEL: 98 | Identity Tools | LTS-2028 1.3 | Python Tests
     steps:
 
       - name: Check out repository
@@ -99,7 +97,7 @@ jobs:
 
       - name: Prepare reports and show Python environment
         run: |
-          REPORT_DIR="$RUNNER_TEMP/98-identity-tools-lts2028-1.4-reports"
+          REPORT_DIR="$RUNNER_TEMP/98-identity-tools-lts2028-1.3-reports"
           printf 'REPORT_DIR=%s\n' "$REPORT_DIR" >> "$GITHUB_ENV"
           mkdir -p "$REPORT_DIR"
           python --version
@@ -228,8 +226,9 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: 98-identity-tools-lts2028-1.4-test-reports
+          name: 98-identity-tools-lts2028-1.3-test-reports
           path: ${{ env.REPORT_DIR }}
           if-no-files-found: warn
           retention-days: 7
+
 

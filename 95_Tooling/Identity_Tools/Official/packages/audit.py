@@ -158,7 +158,7 @@ Run from the repository root.
 import secrets
 from pathlib import Path
 
-from common.atomic_io import atomic_write_json
+from common.atomic_io import SENSITIVE_FILE_MODE, atomic_write_json
 from common.timestamps import microsecond_timestamp, utc_now_iso
 
 AUDIT_FORMAT = "brisart-identity-tools/package-audit/v1"
@@ -209,7 +209,8 @@ def write_entry(audit_dir, entry: dict) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
     filename = _entry_filename(entry["action"], entry["package_id"])
     path = directory / filename
-    atomic_write_json(path, entry)
+    # Fix (2026-12-25, LTS-2028-1.3-SEC-13): owner-only; it names records and identities.
+    atomic_write_json(path, entry, file_mode=SENSITIVE_FILE_MODE)
     return path
 
 
