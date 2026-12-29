@@ -1,0 +1,143 @@
+"""
+File: hardware/connectors/loader.py
+
+Purpose
+-------
+Finds and builds the connector a command names, so a lab's connector is used
+without editing Identity Tools. A connector is named by a spec:
+
+- a built-in name: ``keyboard`` (keyboard-wedge scanners on standard input),
+  ``synthetic-camera``, ``synthetic-scanner``, ``synthetic-card``,
+  ``synthetic-recorder`` (reference fakes for trying the commands), and the
+  optional connectors ``ffmpeg`` and ``serial``;
+- ``path/to/my_connector.py:ClassName`` -- a lab's own file;
+- ``package.module:ClassName`` -- an importable module.
+
+Arguments come as ``key=value`` strings; values that look like whole numbers
+or decimals become numbers (except those with a leading zero, such as
+``04``, which stay text), ``true``/``false`` become booleans.
+
+Public interface:
+- BUILT_IN -- built-in name -> (module, class).
+- parse_args(pairs) -- ``["source=test", "fps=10"]`` -> dict.
+- load(spec, args=None, kind=None) -- Construct the connector; check it is the
+  expected kind (``frame``, ``line``, ``card`` or ``samples``) when given.
+
+Communication / relationships
+-----------------------------
+Depends on: hardware.connectors.contracts. Standard library: importlib, pathlib.
+Imported by: biometrics/app.py (capture, scan, read-card, record, badge,
+verify, connector-check).
+Covered by tests: hardware/tests/test_connectors.py.
+
+Settings / parameters
+---------------------
+None.
+
+Edge cases
+----------
+- A spec without ``:`` that is not a built-in name is refused with the list of names.
+- A file path must end in ``.py`` and exist.
+- A class that is not a subclass of the expected contract is refused before
+  it is used.
+- Constructor errors are reported as ConnectorError with the class name.
+
+Known limitations
+-----------------
+- Loading a connector file runs it. Only load connectors you trust; Identity
+  Tools does not sandbox them.
+
+Examples
+--------
+::
+
+    camera = load("ffmpeg", {"source": "Integrated Camera"}, kind="frame")
+    scanner = load(r"C:\\lab\\acme_scanner.py:AcmeScanner", {"port": "COM4"}, kind="line")
+"""
+
+import importlib
+import importlib.util
+from pathlib import Path
+
+from hardware.connectors.contracts import KINDS, ConnectorError
+
+BUILT_IN = {
+    "keyboard": ("hardware.connectors.reference", "KeyboardLineSource"),
+    "synthetic-camera": ("hardware.connectors.reference", "SyntheticFrameSource"),
+    "synthetic-scanner": ("hardware.connectors.reference", "ScriptedLineSource"),
+    "synthetic-card": ("hardware.connectors.reference", "ScriptedCardSource"),
+    "synthetic-recorder": ("hardware.connectors.reference", "SyntheticSampleSource"),
+    "ffmpeg": ("hardware.connectors.optional.ffmpeg_camera", "FfmpegFrameSource"),
+    "serial": ("hardware.connectors.optional.serial_port", "SerialPortLineSource"),
+}
+
+
+def parse_args(pairs) -> dict:
+    result = {}
+    for pair in pairs or []:
+        if "=" not in pair:
+            raise ConnectorError(f"connector argument {pair!r} must be key=value.")
+        key, value = pair.split("=", 1)
+        key = key.strip()
+        if not key.isidentifier():
+            raise ConnectorError(f"connector argument name {key!r} is not a valid name.")
+        lowered = value.strip().lower()
+        if lowered in ("true", "false"):
+            result[key] = lowered == "true"
+            continue
+        digits = lowered.lstrip("-")
+        if len(digits) > 1 and digits[0] == "0" and digits[1] != ".":
+            result[key] = value      # keep leading zeros: hex prefixes, codes, device numbers
+            continue
+        try:
+            result[key] = int(value)
+        except ValueError:
+            try:
+                result[key] = float(value)
+            except ValueError:
+                result[key] = value
+    return result
+
+
+def _class_for(spec: str):
+    if spec in BUILT_IN:
+        module_name, class_name = BUILT_IN[spec]
+        return getattr(importlib.import_module(module_name), class_name)
+    if ":" not in spec:
+        raise ConnectorError(f"unknown connector {spec!r}; use one of {sorted(BUILT_IN)} or "
+                             f"path/to/file.py:ClassName.")
+    target, class_name = spec.rsplit(":", 1)
+    if target.lower().endswith(".py"):
+        path = Path(target)
+        if not path.is_file():
+            raise ConnectorError(f"connector file {path} does not exist.")
+        module_spec = importlib.util.spec_from_file_location(f"lab_connector_{path.stem}", path)
+        module = importlib.util.module_from_spec(module_spec)
+        try:
+            module_spec.loader.exec_module(module)
+        except Exception as exc:
+            raise ConnectorError(f"connector file {path.name} failed to load: {exc}") from exc
+    else:
+        try:
+            module = importlib.import_module(target)
+        except ImportError as exc:
+            raise ConnectorError(f"cannot import {target}: {exc}") from exc
+    cls = getattr(module, class_name, None)
+    if cls is None:
+        raise ConnectorError(f"{target} has no class {class_name}.")
+    return cls
+
+
+def load(spec: str, args: dict = None, kind: str = None):
+    """Build the connector named by ``spec`` with keyword ``args``."""
+    cls = _class_for(spec)
+    if not isinstance(cls, type) or not any(issubclass(cls, c) for c in KINDS.values()):
+        raise ConnectorError(f"{getattr(cls, '__name__', cls)} is not a FrameSource, LineSource, "
+                             f"CardSource or SampleSource.")
+    if kind is not None and not issubclass(cls, KINDS[kind]):
+        raise ConnectorError(f"{cls.__name__} is a {cls.kind} connector; this command needs a "
+                             f"{kind} connector.")
+    try:
+        return cls(**(args or {}))
+    except TypeError as exc:
+        raise ConnectorError(f"{cls.__name__} does not accept these arguments: {exc}") from exc

@@ -3,7 +3,8 @@ File: biometrics/codecs/jpeg.py
 
 Purpose
 -------
-A pure-Python baseline JPEG reader that returns 8-bit grayscale. Phones,
+A pure-Python baseline and progressive JPEG reader that returns 8-bit
+grayscale. Phones,
 webcams, IP cameras, document scanners and most capture software save JPEG,
 so a photo can be enrolled or verified as it comes off the device.
 
@@ -29,16 +30,18 @@ Covered by tests: biometrics/tests/test_photo_formats.py.
 Settings / parameters
 ---------------------
 - MAX_DIMENSION = 65500 -- JPEG's own limit; larger is refused.
-- MAX_SOURCE_PIXELS = 120_000_000 -- Refuses headers claiming more (a
+- MAX_SOURCE_PIXELS = 120_000_000 -- Refuses baseline headers claiming more (a
   108-megapixel phone photo fits).
+- MAX_PROGRESSIVE_PIXELS = 24_000_000 -- The same for progressive JPEG.
 - MAX_OUTPUT_PIXELS = 1_500_000 -- decode() picks the smallest reduction
   (1, 2, 4 or 8) that brings the output under this; pass a larger value for
   more detail at the cost of time.
 
 Edge cases
 ----------
-- Restart intervals (DRI/RSTn), byte stuffing, fill bytes and non-interleaved
-  baseline scans are handled.
+- Restart intervals (DRI/RSTn), byte stuffing, fill bytes, non-interleaved
+  scans, and progressive spectral selection and successive approximation
+  (including end-of-band runs) are handled.
 - Any sampling factors; if Y is subsampled relative to another channel the
   Y plane is enlarged to the image size.
 - Missing or truncated entropy data, undefined Huffman or quantisation
@@ -68,10 +71,12 @@ Examples
 
 import math
 import struct
+from array import array
 
 MAX_DIMENSION = 65500
 MAX_SOURCE_PIXELS = 120_000_000
 MAX_OUTPUT_PIXELS = 1_500_000
+MAX_PROGRESSIVE_PIXELS = 24_000_000   # every luminance coefficient is held until the last scan
 
 ZIGZAG = (0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48,
           41, 34, 27, 20, 13, 6, 7, 14, 21, 28, 35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15,
@@ -324,7 +329,7 @@ def decode(data: bytes, max_pixels: int = MAX_OUTPUT_PIXELS) -> dict:
             restart_interval = struct.unpack_from(">H", seg)[0]
         elif marker == 0xE1 and orientation == 1:
             orientation = _orientation(seg)
-        elif marker in (0xC0, 0xC1):
+        elif marker in (0xC0, 0xC1, 0xC2):
             if frame is not None:
                 raise JpegFormatError("more than one frame header.")
             if len(seg) < 6:
@@ -334,8 +339,10 @@ def decode(data: bytes, max_pixels: int = MAX_OUTPUT_PIXELS) -> dict:
                 raise JpegFormatError(f"{precision}-bit JPEG is not supported; only 8-bit.")
             if width == 0 or height == 0:
                 raise JpegFormatError("JPEG with zero or deferred (DNL) height is not supported.")
-            if width > MAX_DIMENSION or height > MAX_DIMENSION or width * height > MAX_SOURCE_PIXELS:
-                raise JpegFormatError("image is larger than the supported maximum.")
+            limit = MAX_PROGRESSIVE_PIXELS if marker == 0xC2 else MAX_SOURCE_PIXELS
+            if width > MAX_DIMENSION or height > MAX_DIMENSION or width * height > limit:
+                raise JpegFormatError("image is larger than the supported maximum"
+                                      + (" for progressive JPEG." if marker == 0xC2 else "."))
             if ncomp not in (1, 3, 4) or len(seg) < 6 + 3 * ncomp:
                 raise JpegFormatError("frame header has an unsupported component count.")
             comps = []
@@ -357,13 +364,17 @@ def decode(data: bytes, max_pixels: int = MAX_OUTPUT_PIXELS) -> dict:
             pw, ph = mcux * y["h"] * n, mcuy * y["v"] * n
             plane = bytearray(pw * ph)
             frame = {"width": width, "height": height, "comps": comps, "hmax": hmax, "vmax": vmax,
-                     "mcux": mcux, "mcuy": mcuy, "n": n, "scale": scale, "pw": pw, "ph": ph}
-        elif marker in (0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
-            kind = "progressive" if marker in (0xC2, 0xC6, 0xCA, 0xCE) else (
+                     "mcux": mcux, "mcuy": mcuy, "n": n, "scale": scale, "pw": pw, "ph": ph,
+                     "progressive": marker == 0xC2}
+            if frame["progressive"]:
+                frame["bw"], frame["bh"] = mcux * y["h"], mcuy * y["v"]
+                frame["coef"] = array("h", bytes(2 * 64 * frame["bw"] * frame["bh"]))
+        elif marker in (0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            kind = "differential or arithmetic progressive" if marker in (0xC6, 0xCA, 0xCE) else (
                 "lossless" if marker in (0xC3, 0xC7, 0xCB, 0xCF) else "hierarchical")
             coding = " arithmetic-coded" if marker >= 0xC9 else ""
             raise JpegFormatError(f"{kind}{coding} JPEG is not supported; save it as baseline "
-                                  f"JPEG or PNG.")
+                                  f"or progressive JPEG, or PNG.")
         elif marker == 0xDA:
             if frame is None:
                 raise JpegFormatError("scan before the frame header.")
@@ -376,15 +387,27 @@ def decode(data: bytes, max_pixels: int = MAX_OUTPUT_PIXELS) -> dict:
                 if comp is None:
                     raise JpegFormatError("scan names a component the frame does not have.")
                 td, ta = tables >> 4, tables & 15
+                if frame["progressive"]:
+                    scan_comps.append((comp, dc_tables.get(td), ac_tables.get(ta), None))
+                    continue
                 if td not in dc_tables or ta not in ac_tables or comp["tq"] not in qt:
                     raise JpegFormatError("scan uses a Huffman or quantisation table that was "
                                           "never defined.")
                 scan_comps.append((comp, dc_tables[td], ac_tables[ta], qt[comp["tq"]]))
-            pos = _decode_scan(data, pos, frame, scan_comps, restart_interval, plane)
+            if frame["progressive"]:
+                ss, se, a = seg[1 + 2 * seg[0]:4 + 2 * seg[0]]
+                pos = _decode_progressive_scan(data, pos, frame, scan_comps, restart_interval,
+                                               ss, se, a >> 4, a & 15)
+            else:
+                pos = _decode_scan(data, pos, frame, scan_comps, restart_interval, plane)
             scans += 1
         # APPn, COM and anything else: skipped
     if frame is None or scans == 0:
         raise JpegFormatError("JPEG has no frame or no scan.")
+    if frame["progressive"]:
+        if frame["comps"][0]["tq"] not in qt:
+            raise JpegFormatError("the luminance quantisation table was never defined.")
+        _progressive_idct(frame, qt[frame["comps"][0]["tq"]], plane)
     return _finish(frame, plane, orientation)
 
 
@@ -452,6 +475,153 @@ def _decode_scan(data, pos, frame, scan_comps, restart_interval, plane) -> int:
     # leave pos at the marker that ended the scan
     p = bits.pos
     return p
+
+
+def _skip_scan(data, pos) -> int:
+    """Position of the marker that ends the entropy-coded data starting at ``pos``."""
+    length = len(data)
+    while pos + 1 < length:
+        if data[pos] == 0xFF and data[pos + 1] not in (0x00, 0xFF) and not 0xD0 <= data[pos + 1] <= 0xD7:
+            return pos
+        pos += 1
+    return length
+
+
+def _decode_progressive_scan(data, pos, frame, scan_comps, restart_interval, ss, se, ah, al) -> int:
+    """One progressive scan; only luminance coefficients are kept (in frame["coef"])."""
+    luma = frame["comps"][0]
+    if ss == 0:
+        if se != 0:
+            raise JpegFormatError("a progressive DC scan must not include AC coefficients.")
+        if ah == 0 and any(dc is None for _, dc, _, _ in scan_comps):
+            raise JpegFormatError("a DC scan uses a Huffman table that was never defined.")
+    else:
+        if len(scan_comps) != 1 or se < ss or se > 63:
+            raise JpegFormatError("a progressive AC scan must cover one component and a valid band.")
+        if scan_comps[0][0] is not luma:
+            return _skip_scan(data, pos)          # colour detail is never used
+        if scan_comps[0][2] is None:
+            raise JpegFormatError("an AC scan uses a Huffman table that was never defined.")
+    if al > 13 or (ah and ah != al + 1):
+        raise JpegFormatError("progressive scan has invalid successive-approximation bits.")
+    for comp, _, _, _ in scan_comps:
+        comp["pred"] = 0
+    bits = _Bits(data, pos)
+    coef = frame["coef"]
+    bw = frame["bw"]
+    single = len(scan_comps) == 1
+    if single:
+        comp = scan_comps[0][0]
+        cw = -(-(-(-frame["width"] * comp["h"] // frame["hmax"])) // 8)
+        ch = -(-(-(-frame["height"] * comp["v"] // frame["vmax"])) // 8)
+        count = cw * ch
+    else:
+        count = frame["mcux"] * frame["mcuy"]
+    eobrun = 0
+    restart_index = 0
+    p1 = 1 << al
+    m1 = -1 << al
+    for unit in range(count):
+        if restart_interval and unit and unit % restart_interval == 0:
+            bits.restart(restart_index)
+            restart_index = (restart_index + 1) & 7
+            eobrun = 0
+            for c, _, _, _ in scan_comps:
+                c["pred"] = 0
+        for comp, dc, ac, _ in scan_comps:
+            if single:
+                blocks = ((unit % cw, unit // cw),)
+            else:
+                mx, my = unit % frame["mcux"], unit // frame["mcux"]
+                blocks = [(mx * comp["h"] + bx, my * comp["v"] + by)
+                          for by in range(comp["v"]) for bx in range(comp["h"])]
+            keep = comp is luma
+            for bx, by in blocks:
+                base = (by * bw + bx) * 64 if keep else -1
+                if ss == 0:
+                    if ah == 0:
+                        size = bits.decode(dc)
+                        if size > 11:
+                            raise JpegFormatError("DC coefficient size is out of range.")
+                        comp["pred"] += _extend(bits.bits(size), size)
+                        if keep:
+                            coef[base] = max(-32768, min(32767, comp["pred"] * p1))
+                    elif bits.bits(1) and keep:
+                        coef[base] |= p1
+                    continue
+                if ah == 0:
+                    if eobrun:
+                        eobrun -= 1
+                        continue
+                    k = ss
+                    while k <= se:
+                        rs = bits.decode(ac)
+                        r, s = rs >> 4, rs & 15
+                        if s == 0:
+                            if r < 15:
+                                eobrun = (1 << r) - 1 + (bits.bits(r) if r else 0)
+                                break
+                            k += 16
+                            continue
+                        k += r
+                        if k > 63 or s > 10:
+                            raise JpegFormatError("AC coefficient run or size is out of range.")
+                        coef[base + ZIGZAG[k]] = max(-32768, min(32767, _extend(bits.bits(s), s) * p1))
+                        k += 1
+                    continue
+                # AC successive-approximation refinement
+                k = ss
+                if eobrun == 0:
+                    while k <= se:
+                        rs = bits.decode(ac)
+                        r, s = rs >> 4, rs & 15
+                        if s:
+                            if s != 1:
+                                raise JpegFormatError("refinement scan has an invalid coefficient size.")
+                            s = p1 if bits.bits(1) else m1
+                        elif r != 15:
+                            eobrun = (1 << r) + (bits.bits(r) if r else 0)
+                            break
+                        while k <= se:
+                            z = base + ZIGZAG[k]
+                            c = coef[z]
+                            if c:
+                                if bits.bits(1) and not c & p1:
+                                    coef[z] = c + (p1 if c >= 0 else m1)
+                            else:
+                                if r == 0:
+                                    break
+                                r -= 1
+                            k += 1
+                        if s and k <= se:
+                            coef[base + ZIGZAG[k]] = s
+                        k += 1
+                if eobrun > 0:
+                    while k <= se:
+                        z = base + ZIGZAG[k]
+                        c = coef[z]
+                        if c and bits.bits(1) and not c & p1:
+                            coef[z] = c + (p1 if c >= 0 else m1)
+                        k += 1
+                    eobrun -= 1
+    return bits.pos
+
+
+def _progressive_idct(frame, q, plane) -> None:
+    n = frame["n"]
+    basis = _basis(n)
+    coef = frame["coef"]
+    pw = frame["pw"]
+    for by in range(frame["bh"]):
+        for bx in range(frame["bw"]):
+            base = (by * frame["bw"] + bx) * 64
+            block = [0] * 64
+            for v in range(n):
+                for u in range(n):
+                    value = coef[base + v * 8 + u]
+                    if value:
+                        block[v * 8 + u] = value * q[v * 8 + u]
+            _idct_into(block, n, basis, plane, pw, bx * n, by * n)
 
 
 def _idct_into(coef, n, basis, plane, pw, ox, oy):

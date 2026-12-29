@@ -8,10 +8,11 @@ application areas:
 
 - **Vault:** local JSON records with sealed payloads, plus file and bundle
   storage.
-- **Biometrics:** research-grade matching for seventeen modalities -- voice,
+- **Biometrics:** research-grade matching for nineteen modalities -- voice,
   fingerprint, video, iris, face regions, periocular, ear, palmprint, finger
-  vein, palm vein, hand geometry, gait, signature, keystroke rhythm, DNA
-  profiles, saliva spectra and breath recordings -- with sealed templates,
+  vein, palm vein, knuckle print, hand geometry, gait, signature, keystroke
+  rhythm, ECG heartbeat, DNA profiles, saliva spectra and breath
+  recordings -- with sealed templates,
   capture checks, several captures per template, combined-score decisions,
   error-rate evaluation and file attachments.
 - **Packages:** symmetric, recipient-bound payload encryption with custody
@@ -95,10 +96,13 @@ The documented Python minimum is 3.10.
 The desktop interface additionally requires a working Tkinter installation and
 a graphical display. No third-party Python GUI framework is used.
 
-The supplied hardware layer in `Official/` contains optional integration
-contracts and driver logic. Real device access requires caller-supplied
-bindings or transports; it is not automatically provided by installing the
-application.
+Devices are optional and Official only. Keyboard-mode barcode scanners work
+with nothing installed. Other cameras, scanners, card readers and sensors
+reach Identity Tools through a connector: a small class the lab writes around
+its device's SDK, checked with `biometrics connector-check`. FFmpeg, if
+installed, is one optional connector for webcams, IP cameras and video files;
+nothing in enrolment or verification needs it. See
+[hardware/README.md](../hardware/README.md).
 
 ## Launch the desktop interface
 
@@ -154,7 +158,7 @@ crypto/       the link to BSR2 and everything built on it: keyrings,
               sealing, contexts, factors, attempt limiting
 docs/         this documentation
 gui/          desktop tabs and shared widgets
-hardware/     optional device contracts and drivers (Official only)
+hardware/     optional device connectors and drivers (Official only)
 packages/     recipient-bound packages, custody chain, audit files
 tests/        dispatcher tests and the test runner (tests/run_tests.py)
 tools/        envinfo.py (environment report for bug reports) and

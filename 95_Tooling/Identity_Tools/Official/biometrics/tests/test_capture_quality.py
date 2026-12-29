@@ -81,7 +81,7 @@ class CaptureQualityTests(unittest.TestCase):
                 report = capture_quality.assess(modality, path)
                 self.assertTrue(report["acceptable"], report["problems"])
                 self.assertEqual(report["checked"], modality not in (
-                    "signature", "keystroke", "dna", "saliva", "breath"))
+                    "signature", "keystroke", "dna", "saliva", "breath", "ecg"))
 
     def test_a_blurred_face_fails_sharpness(self):
         face = sample_generator.generate_face_pixels("blurry")

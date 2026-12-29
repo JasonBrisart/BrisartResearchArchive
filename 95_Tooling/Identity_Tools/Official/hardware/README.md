@@ -1,57 +1,89 @@
 # Hardware Integration
 
-Optional device contracts and driver logic for the current application line.
+How Identity Tools receives data from cameras, scanners, card readers and
+sensors. None of it is needed for ordinary Vault, Biometrics or Packages
+work with files.
 
-The supplied hardware modules are not required for ordinary Vault,
-Biometrics, or Packages workflows.
+## Where Identity Tools stops and the lab begins
 
-## What works with real devices today
+Identity Tools does not talk to vendor hardware directly. It defines four
+small connector contracts in `connectors/contracts.py`, and a lab writes a
+connector -- usually a few dozen lines around its device's SDK -- that
+returns plain data:
 
-| Device | How it connects | Command |
+| Contract | Returns | Used by |
 | --- | --- | --- |
-| USB barcode/QR scanner in keyboard mode (the factory default for most) | Types the code and Enter; nothing to install | `scan`, `badge link ID --port stdin`, `verify --badge-port stdin` |
-| USB virtual-COM or RS-232 barcode scanner | `COM3` on Windows, `/dev/ttyACM0` or `/dev/ttyUSB0` on Linux/macOS; `serial_port.py` | same, with `--port COM3` |
-| Webcams, built-in cameras, capture cards, UVC infrared cameras | FFmpeg (installed separately); `ffmpeg_camera.py` | `devices`, `capture OUT --camera NAME` |
-| IP / CCTV cameras | RTSP, HTTP/MJPEG or RTMP URL through FFmpeg | `capture OUT --camera rtsp://...` |
-| Video files from phones, dashcams, bodycams, DSLRs | FFmpeg | `import-video IN OUT.brvid` |
-| Phone and camera photos, scanner images | Built-in readers: baseline JPEG, PNG, BMP, Netpbm; other formats through FFmpeg | `import-image IN OUT.pgm`, or pass the file straight to `enroll`/`verify` |
-| Fingerprint, vein, iris and document scanners whose own software saves files | Watched folder; `folder_watch.py` | `capture OUT --from-folder DIR` |
+| `FrameSource.read_frame()` | width, height, 8- or 16-bit samples, spectrum, timestamp | `capture` |
+| `LineSource.read_line()` | one scan line as bytes | `scan`, `badge link`, `verify --badge-*` |
+| `CardSource.read_card()` | UID, technology, data | `read-card`, badges |
+| `SampleSource.read_recording()` | modality, column names, numeric rows | `record` |
 
-Development testing used FFmpeg's test pattern, generated video and image
-files, and a Linux pseudo-terminal standing in for a serial scanner. No
-physical scanner or camera was connected; test with your own devices before
-relying on them.
+Everything after that line is Identity Tools: size, range, timestamp and
+repeat checks, optional HMAC tags, decoding, quality checks and matching.
+`connector-check` runs the conformance checks against a lab's connector
+before it is used for real. Pass a connector with
+`--connector path/to/my_connector.py:ClassName --connector-arg key=value`.
 
-Devices that need a vendor SDK or protocol library (PC/SC smart-card
-readers, ONVIF camera control, fingerprint sensors with live capture APIs)
-still need a caller-supplied binding, as described below.
+A connector file is ordinary Python run inside the Identity Tools process;
+load only connectors you trust.
+
+## Connectors that ship with Identity Tools
+
+| Name | What it is |
+| --- | --- |
+| `keyboard` | USB barcode/QR scanners in keyboard mode (the factory default for most); `--port stdin` |
+| `serial` | Virtual-COM or RS-232 scanners: `COM3` on Windows, `/dev/ttyACM0` or `/dev/ttyUSB0` elsewhere; `--port COM3` (optional, `connectors/optional/serial_port.py`) |
+| `ffmpeg` | Webcams, capture cards, UVC infrared cameras, RTSP/HTTP/RTMP cameras and video files through FFmpeg, installed separately; `--camera NAME` (optional, `connectors/optional/ffmpeg_camera.py`) |
+| `synthetic-camera`, `synthetic-scanner`, `synthetic-card`, `synthetic-recorder` | Fakes for trying every command and for testing a lab's setup; not hardware |
+
+FFmpeg is optional: it is a quick bridge to many cameras and video formats,
+and nothing in enrolment or verification calls it. Photos from phones and
+cameras (baseline and progressive JPEG, PNG, BMP, Netpbm) are read in pure
+Python; `import-image` falls back to FFmpeg only for other formats.
+Devices whose own software saves image files can also be used through a
+watched folder (`capture OUT --from-folder DIR`, `cameras/folder_watch.py`).
+
+Barcode support reads what a scanner sends; Identity Tools does not decode
+barcodes from photos or camera frames.
+
+Development testing used the synthetic connectors, FFmpeg's test pattern,
+generated video and image files, and a Linux pseudo-terminal standing in for
+a serial scanner. No physical scanner, camera or card reader was connected
+(KI-036); test with your own devices before relying on them.
 
 ## Architecture
 
 ```text
 hardware/
-├── base/
-│   ├── device_base.py, camera_base.py, biometric_base.py, reader_base.py, scanner_base.py
-│   ├── pcsc_binding.py, onvif_transport.py, biometric_binding.py, infrared_binding.py
+├── connectors/
+│   ├── contracts.py            # the four contracts, boundary checks, HMAC tags
+│   ├── loader.py               # builds a connector from a name or a lab file
+│   ├── reference.py            # keyboard source and synthetic fakes
+│   ├── conformance.py          # connector-check
+│   └── optional/
+│       ├── ffmpeg_camera.py    # FFmpeg FrameSource
+│       └── serial_port.py      # serial LineSource
 ├── barcode/
-│   ├── barcode_scanner.py      # parses and checks scans
-│   └── serial_port.py          # keyboard-wedge and serial connections
+│   └── barcode_scanner.py      # decode_scan: AIM identifier, GS1 check digits
+├── infrared/
+│   └── infrared_scanner.py     # IR frame checks on any FrameSource
 ├── cameras/
-│   ├── ffmpeg_camera.py        # webcams, IP cameras, video files via FFmpeg
 │   ├── folder_watch.py         # devices that save images to a folder
 │   ├── onvif_camera.py
 │   └── placeholder_camera.py
-├── infrared/
-│   └── infrared_scanner.py     # IR frame checks; FfmpegInfraredBinding feeds it
 ├── card_readers/
 │   ├── pcsc_reader.py
 │   └── placeholder_reader.py
 ├── biometric/
 │   ├── fingerprint_scanner.py
 │   └── placeholder_biometric.py
+├── base/
+│   ├── device_base.py, camera_base.py, biometric_base.py, reader_base.py
+│   └── pcsc_binding.py, onvif_transport.py, biometric_binding.py
 ├── drivers/
 │   └── placeholder_driver.py
 ├── tests/
+│   ├── test_connectors.py
 │   ├── test_scanners.py
 │   └── test_cameras.py
 ├── exceptions.py
@@ -147,12 +179,13 @@ there.
 
 ## Validation status
 
-`hardware/tests/test_scanners.py` and `hardware/tests/test_cameras.py` cover
-the barcode, serial, infrared, FFmpeg and folder paths with fake sources, a
-pseudo-terminal and FFmpeg's test pattern (FFmpeg tests are skipped when it
-is not installed).
+`hardware/tests/test_connectors.py`, `test_scanners.py` and
+`test_cameras.py` cover the connector contracts, loader and conformance kit,
+and the barcode, serial, infrared, FFmpeg and folder paths with synthetic
+sources, a pseudo-terminal and FFmpeg's test pattern (FFmpeg tests are
+skipped when it is not installed).
 
-The ONVIF, PC/SC, fingerprint-scanner and all camera/scanner paths have not
+The connectors, ONVIF, PC/SC, fingerprint-scanner and all camera/scanner paths have not
 been validated against physical devices as part of this repository's test suite.
 
 Protocol and contract documentation describes intended behavior. It does not

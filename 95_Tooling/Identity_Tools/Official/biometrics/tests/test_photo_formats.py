@@ -3,8 +3,9 @@ File: biometrics/tests/test_photo_formats.py
 
 Purpose
 -------
-Checks the photo readers added in 1.18.0 against reference output: baseline
-JPEG (grayscale, 4:2:0 with restart markers, 4:4:4, EXIF rotation) must match
+Checks the photo readers added in 1.18.0 and 1.19.0 against reference
+output: baseline JPEG (grayscale, 4:2:0 with restart markers, 4:4:4, EXIF
+rotation) and progressive JPEG must match
 libjpeg's float-IDCT grayscale decode exactly; colour and palette PNG and BMP
 must give BT.601 luma; damaged files must raise the codec's own error; and
 image_loader must pick the codec from the content, not the extension.
@@ -12,7 +13,7 @@ image_loader must pick the codec from the content, not the extension.
 Communication / relationships
 -----------------------------
 Depends on: biometrics.codecs.jpeg, png, bmp, image_loader, image_tools.
-Standard library: base64, os, struct, tempfile, unittest, zlib.
+Standard library: base64, hashlib, os, struct, tempfile, unittest, zlib.
 
 Settings / parameters
 ---------------------
@@ -21,7 +22,7 @@ came from ``djpeg -grayscale -dct float``. Neither tool is needed to run the tes
 
 Edge cases
 ----------
-Progressive JPEG must be refused with a message naming it.
+A progressive JPEG cut in half must be refused, like a baseline one.
 
 Known limitations
 -----------------
@@ -32,6 +33,7 @@ Examples
 python -m unittest biometrics.tests.test_photo_formats
 """
 import base64
+import hashlib
 import os
 import struct
 import tempfile
@@ -198,10 +200,17 @@ class JpegTests(unittest.TestCase):
         mean_small = sum(image["pixels"]) / len(image["pixels"])
         self.assertLess(abs(mean_full - mean_small), 4)
 
+    def test_progressive_matches_libjpeg(self):
+        # Since 1.19.0. The digest is of libjpeg's own grayscale output for
+        # this file (djpeg -grayscale -dct float).
+        image = jpeg.decode(JPEG_PROG)
+        self.assertEqual((image["width"], image["height"]), (24, 16))
+        self.assertEqual(hashlib.sha256(image["pixels"]).hexdigest(),
+                         "13244f5dfc4a80e0c73e3705581044d1d09b3dcfcf17d5249351774120c04897")
+
     def test_refusals(self):
-        with self.assertRaisesRegex(jpeg.JpegFormatError, "progressive"):
-            jpeg.decode(JPEG_PROG)
-        for bad in (JPEG_C420R[:len(JPEG_C420R) // 2], b"\xff\xd8\xff\xd9", b"nope"):
+        for bad in (JPEG_C420R[:len(JPEG_C420R) // 2], JPEG_PROG[:len(JPEG_PROG) // 2],
+                    b"\xff\xd8\xff\xd9", b"nope"):
             with self.assertRaises(jpeg.JpegFormatError):
                 jpeg.decode(bad)
 

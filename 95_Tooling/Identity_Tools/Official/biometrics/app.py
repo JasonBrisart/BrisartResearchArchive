@@ -118,7 +118,7 @@ Settings / parameters
 ---------------------
 - KEYRING_FILE_NAME = "keyring.json"
 - MAX_CHUNK_MB = 15
-- MODALITY_OPTIONS -- (modality, help) for the seventeen modality options of
+- MODALITY_OPTIONS -- (modality, help) for the nineteen modality options of
   enroll, verify and quality, in the order --help lists them. _flag() turns a name
   into its option: an underscore becomes a hyphen, so hand_geometry is
   --hand-geometry (stored as args.hand_geometry).
@@ -126,10 +126,10 @@ Settings / parameters
 Commands (each takes the options listed under it):
 - make-samples -- generate synthetic test samples.
   - seed (positional): deterministic seed for generation.
-  - --modalities: one or more of breath, dna, ear, face, finger_vein,
-    fingerprint, gait, hand_geometry, iris, keystroke, palm_vein, palmprint,
-    periocular, saliva, signature, video, voice; default is all seventeen. Files are named <seed>_<modality> with
-    .wav, .pgm, .brvid or .csv.
+  - --modalities: one or more of breath, dna, ear, ecg, face, finger_vein,
+    fingerprint, gait, hand_geometry, iris, keystroke, knuckle, palm_vein,
+    palmprint, periocular, saliva, signature, video, voice; default is all
+    nineteen. Files are named <seed>_<modality> with .wav, .pgm, .brvid or .csv.
   - --output-dir: optional; default is the samples folder from
     biometrics/config/settings.py (data/samples).
 - record-video -- generate a synthetic video capture file.
@@ -216,12 +216,12 @@ Commands (each takes the options listed under it):
     calibration file.
 - make-dataset -- write a synthetic data set in the evaluate layout.
   - output_dir (positional; must be new or empty), --modalities (default
-    all seventeen), --people (10), --captures (3), --seed, --no-attacks.
+    all nineteen), --people (10), --captures (3), --seed, --no-attacks.
 - check-dataset -- re-hash a data set against its manifest; exits 1 on any
   missing or changed file.
 - benchmark -- error rates on synthetic people: each modality alone, every
   decision rule and clearance level together, and the attack screen.
-  - --modalities (any of the seventeen; default BENCHMARK_DEFAULT_MODALITIES,
+  - --modalities (any of the nineteen; default BENCHMARK_DEFAULT_MODALITIES,
     the six fast ones),
     --people (20), --captures (3), --seed, --target-far (0.001),
     --no-attacks, --report-json, --calibration-out.
@@ -234,17 +234,33 @@ Commands (each takes the options listed under it):
   (1024, area-averaged), --max-decode-pixels (1,500,000).
 - import-video -- video file to BRVID002 through FFmpeg; --seconds (10),
   --fps (10), --max-side (640), --spectrum.
-- capture -- --camera SOURCE (hardware/cameras/ffmpeg_camera.py: webcam
-  name, /dev/videoN, rtsp:// or http:// URL, or "test") or --from-folder DIR
+- capture -- --connector SPEC (a built-in connector name or a lab's
+  connector file, with --connector-arg KEY=VALUE, optionally
+  --tag-key-file), --camera SOURCE (short for the optional FFmpeg connector,
+  hardware/connectors/optional/ffmpeg_camera.py: webcam name, /dev/videoN,
+  rtsp:// or http:// URL, or "test") or --from-folder DIR
   (hardware/cameras/folder_watch.py). A still by default (--skip 10 frames
-  first, --crop, --max-side); --clip SECONDS with --fps writes BRVID002 with
-  --spectrum.
+  first, --crop, --max-side); --clip SECONDS with --fps writes BRVID002 in
+  the frames' own spectrum and bit depth, timestamps kept. --spectrum tells
+  the FFmpeg connector what its camera sees.
 - scan -- read one barcode/QR code; --port stdin (keyboard-wedge, default)
-  or a serial port, --baud (9600), --require-identifier. Prints JSON.
-- badge link ID (--code C | --port P) / badge unlink ID / badge list --
+  or a serial port, --baud (9600), or --connector SPEC with --connector-arg
+  for any line connector; --require-identifier. Prints JSON.
+- read-card -- read one card through --connector SPEC (--connector-arg,
+  --tag-key-file). Prints the UID, technology and data length as JSON.
+- record OUTPUT --modality NAME --connector SPEC -- save one recording
+  (keystroke, signature, breath, ECG and the other CSV modalities) from a
+  sample connector, then run that modality's reader on it; a recording the
+  reader refuses is deleted. --connector-arg, --tag-key-file.
+- connector-check SPEC -- run the conformance checks on a connector:
+  --reads (5), --connector-arg, --tag-key-file, --report-json. Exit code 0
+  only when every check passed.
+- badge link ID (--code C | --port P | --connector SPEC | --card-connector
+  SPEC, with --connector-arg and --baud) / badge unlink ID / badge list --
   badges stored as keyed hashes (biometrics/engine/badges.py, file
-  BADGE_FILE_NAME). verify takes --badge-code or --badge-port instead of an
-  ID; the badge only selects the identity, biometrics still decide.
+  BADGE_FILE_NAME). verify takes --badge-code, --badge-port,
+  --badge-connector or --badge-card-connector instead of an ID; the badge
+  only selects the identity, biometrics still decide.
 - inspect -- show a non-secret summary of one identity.
   - identity_id: the identity's id.
 - delete -- delete an enrolled identity.
@@ -512,6 +528,8 @@ MODALITY_OPTIONS = (
     ("periocular", "path to a PGM/PNG crop of one eye with its lids and brow."),
     ("finger_vein", "path to a PGM/PNG near-infrared finger image, finger left to right."),
     ("palm_vein", "path to a PGM/PNG near-infrared image of the centre of the palm."),
+    ("knuckle", "path to a PGM/PNG crop of one finger's middle knuckle, finger lying across."),
+    ("ecg", "path to a time_s,ecg_mv CSV single-lead ECG of at least 6 seconds."),
 )
 
 
@@ -670,9 +688,10 @@ def command_unlock(args) -> int:
 
 def command_verify(args) -> int:
     probe_sources = _modality_sources(args)
-    badge_given = args.badge_code is not None or args.badge_port is not None
+    badge_given = any(v is not None for v in (args.badge_code, args.badge_port, args.badge_connector,
+                                              args.badge_card_connector))
     if badge_given == (args.identity_id is not None):
-        raise AppError("give either an identity ID or --badge-code/--badge-port, not both or neither.")
+        raise AppError("give either an identity ID or one --badge-* option, not both or neither.")
     keyring = _load_or_create_keyring()
     master_key = _unlock_keyring(keyring)
     if badge_given:
@@ -986,25 +1005,29 @@ def _save_clip(path, clip: dict, spectrum: str) -> None:
 
 
 def command_devices(_args) -> int:
-    from hardware.barcode import serial_port
-    from hardware.cameras import ffmpeg_camera
+    from hardware.connectors import loader
+    from hardware.connectors.optional import ffmpeg_camera, serial_port
+    print("Identity Tools stops at the connector contracts in hardware/connectors/contracts.py.")
+    print("built-in connectors: " + ", ".join(sorted(loader.BUILT_IN)))
+    print("a lab's own connector: --connector path/to/file.py:ClassName "
+          "(check it with connector-check first).")
+    print("optional connectors found on this machine:")
     ffmpeg = ffmpeg_camera.find_ffmpeg()
-    print(f"FFmpeg: {ffmpeg or 'not found (cameras, IP cameras and video files need it)'}")
+    print(f"  ffmpeg: {ffmpeg or 'FFmpeg not installed'}")
     if ffmpeg or sys.platform.startswith("linux"):
         try:
             cameras = ffmpeg_camera.list_cameras()
         except ffmpeg_camera.CameraCaptureError as exc:
             cameras = []
-            print(f"cameras: could not list ({exc})")
-        print("cameras: " + (", ".join(cameras) if cameras else "none found"))
-    print("serial ports (barcode scanners): " + (", ".join(serial_port.list_serial_ports()) or "none found"))
-    print("keyboard-wedge barcode scanners need no setup: use --port stdin.")
+            print(f"    cameras: could not list ({exc})")
+        print("    cameras: " + (", ".join(cameras) if cameras else "none found"))
+    print("  serial ports: " + (", ".join(serial_port.list_serial_ports()) or "none found"))
     return 0
 
 
 def command_import_image(args) -> int:
     from biometrics.codecs import image_loader
-    from hardware.cameras import ffmpeg_camera
+    from hardware.connectors.optional import ffmpeg_camera
     crop = _parse_crop(args.crop)
     try:
         data = Path(args.input).read_bytes()
@@ -1017,13 +1040,13 @@ def command_import_image(args) -> int:
         how = decoded.get("source_format", "")
     except ValueError as exc:
         if not ffmpeg_camera.find_ffmpeg():
-            raise AppError(f"cannot read {args.input}: {exc} Installing FFmpeg lets import-image "
-                           f"read more formats.") from exc
+            raise AppError(f"cannot read {args.input}: {exc}") from exc
         try:
             decoded = ffmpeg_camera.capture_still(str(args.input), skip=0, max_side=None)
         except ffmpeg_camera.CameraCaptureError as ffmpeg_exc:
-            raise AppError(f"cannot read {args.input}: {exc} FFmpeg also failed: {ffmpeg_exc}") from exc
-        how = "read through FFmpeg"
+            raise AppError(f"cannot read {args.input}: {exc} The optional FFmpeg connector also "
+                           f"failed: {ffmpeg_exc}") from exc
+        how = "read through the optional FFmpeg connector"
     image = _prepare_still(decoded, crop, args.max_side, scale)
     _save_still(args.output, image)
     note = f", decoded at 1/{scale} size" if scale > 1 else ""
@@ -1032,7 +1055,7 @@ def command_import_image(args) -> int:
 
 
 def command_import_video(args) -> int:
-    from hardware.cameras import ffmpeg_camera
+    from hardware.connectors.optional import ffmpeg_camera
     if not Path(args.input).is_file():
         raise AppError(f"{args.input} is not a file.")
     try:
@@ -1046,13 +1069,75 @@ def command_import_video(args) -> int:
     return 0
 
 
+def _connector(spec, pairs, kind):
+    from hardware.connectors import loader
+    from hardware.exceptions import HardwareError
+    try:
+        return loader.load(spec, loader.parse_args(pairs), kind=kind)
+    except HardwareError as exc:
+        raise AppError(str(exc)) from exc
+
+
+def _tag_key(args):
+    path = getattr(args, "tag_key_file", None)
+    if not path:
+        return None
+    try:
+        key = Path(path).read_bytes().strip()
+    except OSError as exc:
+        raise AppError(f"cannot read the tag key file: {exc}") from exc
+    try:
+        key = bytes.fromhex(key.decode("ascii"))
+    except (UnicodeDecodeError, ValueError):
+        pass
+    if len(key) < 16:
+        raise AppError("the tag key must be at least 16 bytes (or 32 hex characters).")
+    return key
+
+
+def _read_items(connector, kind, count, tag_key=None, skip=0) -> list:
+    """Open ``connector``, pass ``skip`` + ``count`` items through the boundary, close it."""
+    from hardware.connectors.contracts import READERS, BoundaryGuard
+    from hardware.exceptions import HardwareError
+    guard = BoundaryGuard(kind, tag_key)
+    reader = getattr(connector, READERS[kind])
+    items = []
+    try:
+        connector.open()
+        for index in range(skip + count):
+            item = guard.accept(reader())
+            if index >= skip:
+                items.append(item)
+    except HardwareError as exc:
+        raise AppError(f"connector: {exc}") from exc
+    except AppError:
+        raise
+    except Exception as exc:
+        raise AppError(f"connector failed: {type(exc).__name__}: {exc}") from exc
+    finally:
+        try:
+            connector.close()
+        except Exception:
+            pass
+    return items
+
+
+def _frame_connector(args):
+    if args.camera is not None:
+        return _connector("ffmpeg", [f"source={args.camera}", f"fps={args.fps:g}",
+                                     f"spectrum={args.spectrum}"],
+                          "frame")
+    return _connector(args.connector, args.connector_arg, "frame")
+
+
 def command_capture(args) -> int:
     from biometrics.codecs import image_loader
+    from hardware.connectors.contracts import eight_bit
     crop = _parse_crop(args.crop)
     if args.from_folder:
         from hardware.cameras import folder_watch
         if args.clip:
-            raise AppError("--clip needs --camera; a watched folder delivers still images.")
+            raise AppError("--clip needs a camera connector; a watched folder delivers still images.")
         print(f"waiting up to {args.timeout:g} s for a new image in {args.from_folder} ...", flush=True)
         try:
             path = folder_watch.wait_for_new_image(args.from_folder, timeout=args.timeout)
@@ -1063,57 +1148,114 @@ def command_capture(args) -> int:
         _save_still(args.output, image)
         print(f"captured {path.name} -> {args.output} ({image['width']}x{image['height']}).")
         return 0
-    from hardware.cameras import ffmpeg_camera
-    try:
-        if args.clip:
-            if crop is not None:
-                raise AppError("--crop applies to still captures only.")
-            clip = ffmpeg_camera.capture_clip(args.camera, args.clip, fps=args.fps,
-                                              max_side=args.max_side or 640)
-            _save_clip(args.output, clip, args.spectrum)
-            print(f"captured {len(clip['frames'])} frames -> {args.output} "
-                  f"({clip['width']}x{clip['height']}, {args.spectrum}).")
-            return 0
-        still = ffmpeg_camera.capture_still(args.camera, skip=args.skip, max_side=None,
-                                            timeout=args.timeout)
-    except ffmpeg_camera.CameraCaptureError as exc:
-        raise AppError(str(exc)) from exc
+    connector = _frame_connector(args)
+    tag_key = _tag_key(args)
+    if args.clip:
+        if crop is not None:
+            raise AppError("--crop applies to still captures only.")
+        count = max(2, int(round(args.clip * args.fps)))
+        frames = _read_items(connector, "frame", count, tag_key)
+        first = frames[0]
+        if any((f["width"], f["height"], f["bit_depth"], f["spectrum"]) !=
+               (first["width"], first["height"], first["bit_depth"], first["spectrum"]) for f in frames):
+            raise AppError("the connector changed frame size, depth or spectrum during the clip.")
+        from biometrics.codecs import video
+        start = first["timestamp_us"]
+        try:
+            Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+            video.write_video(args.output, first["width"], first["height"], video.rate_from_fps(args.fps),
+                              [f["samples"] for f in frames], version=2, spectrum=first["spectrum"],
+                              bit_depth=first["bit_depth"],
+                              timestamps_us=[f["timestamp_us"] - start for f in frames])
+        except (OSError, ValueError) as exc:
+            raise AppError(f"cannot write {args.output}: {exc}") from exc
+        print(f"captured {len(frames)} frames -> {args.output} ({first['width']}x{first['height']}, "
+              f"{first['spectrum']}, {first['bit_depth']}-bit, timestamps kept).")
+        return 0
+    frame = _read_items(connector, "frame", 1, tag_key, skip=args.skip)[0]
+    still = {"width": frame["width"], "height": frame["height"], "pixels": eight_bit(frame)}
     image = _prepare_still(still, crop, args.max_side)
     _save_still(args.output, image)
-    print(f"captured a frame -> {args.output} ({image['width']}x{image['height']}).")
+    print(f"captured a {frame['spectrum']} frame -> {args.output} ({image['width']}x{image['height']}).")
     return 0
 
 
-def _read_scan(port: str, baud: int, require_identifier: bool = False) -> dict:
-    from hardware.barcode import barcode_scanner, serial_port
+def _line_connector(port, baud, spec=None, pairs=None):
+    if spec:
+        return _connector(spec, pairs, "line")
+    if port in ("stdin", "keyboard", "-"):
+        return _connector("keyboard", [], "line")
+    return _connector("serial", [f"port={port}", f"baud={baud}"], "line")
+
+
+def _read_scan(connector, require_identifier: bool = False) -> dict:
+    from hardware.barcode import barcode_scanner
+    line = _read_items(connector, "line", 1)[0]
     try:
-        source = serial_port.open_line_source(port, baud)
-    except serial_port.SerialPortError as exc:
-        raise AppError(str(exc)) from exc
-    if source is sys.stdin and sys.stdin.isatty():
-        print("scan now ...", file=sys.stderr, flush=True)
-    scanner = barcode_scanner.BarcodeScanner(source, require_identifier=require_identifier)
-    scanner.connect()
-    try:
-        return scanner.read_code()
+        return barcode_scanner.decode_scan(line, require_identifier)
     except barcode_scanner.ScanError as exc:
         raise AppError(f"scan refused: {exc}") from exc
-    finally:
-        scanner.disconnect()
-        if source is not sys.stdin:
-            source.close()
 
 
 def command_scan(args) -> int:
-    result = _read_scan(args.port, args.baud, args.require_identifier)
-    print(json.dumps(result, sort_keys=True))
+    connector = _line_connector(args.port, args.baud, args.connector, args.connector_arg)
+    print(json.dumps(_read_scan(connector, args.require_identifier), sort_keys=True))
     return 0
+
+
+def _read_card(connector, tag_key=None) -> dict:
+    return _read_items(connector, "card", 1, tag_key)[0]
+
+
+def command_read_card(args) -> int:
+    card = _read_card(_connector(args.connector, args.connector_arg, "card"), _tag_key(args))
+    print(json.dumps({"uid": card["uid"].hex(), "technology": card["technology"],
+                      "data_bytes": len(card["data"]), "tagged": card["tag"] is not None}, sort_keys=True))
+    return 0
+
+
+def command_record(args) -> int:
+    from biometrics.engine import modalities
+    connector = _connector(args.connector, args.connector_arg, "samples")
+    recording = _read_items(connector, "samples", 1, _tag_key(args))[0]
+    if recording["modality"] != args.modality:
+        raise AppError(f"the connector recorded {recording['modality']!r}, not {args.modality!r}.")
+    text = ",".join(recording["columns"]) + "\n" + "".join(
+        ",".join(str(v) for v in row) + "\n" for row in recording["rows"])
+    output = Path(args.output)
+    try:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(text, encoding="utf-8")
+        modalities.extract_from_path(args.modality, output)
+    except (OSError, ValueError) as exc:
+        try:
+            output.unlink()
+        except OSError:
+            pass
+        raise AppError(f"the recording is not a usable {args.modality} capture: {exc}") from exc
+    print(f"recorded {len(recording['rows'])} rows of {args.modality} -> {args.output} "
+          f"(checked by the {args.modality} reader).")
+    return 0
+
+
+def command_connector_check(args) -> int:
+    from hardware.connectors import conformance
+    connector = _connector(args.spec, args.connector_arg, None)
+    report = conformance.run(connector, reads=args.reads, tag_key=_tag_key(args))
+    for line in conformance.report_lines(report):
+        print(line)
+    if args.report_json:
+        atomic_write_json(args.report_json, report)
+        print(f"wrote {args.report_json}")
+    return 0 if report["passed"] else 1
 
 
 def _badge_code(args) -> str:
     if args.code is not None:
         return args.code
-    return _read_scan(args.port, args.baud)["data"]
+    if args.card_connector:
+        return "card:" + _read_card(_connector(args.card_connector, args.connector_arg, "card"))["uid"].hex()
+    return _read_scan(_line_connector(args.port, args.baud, args.connector, args.connector_arg))["data"]
 
 
 def command_badge(args) -> int:
@@ -1147,7 +1289,13 @@ def command_badge(args) -> int:
 
 def _identity_from_badge(args, master_key: bytes) -> str:
     from biometrics.engine import badges
-    code = args.badge_code if args.badge_code is not None else _read_scan(args.badge_port, args.baud)["data"]
+    if args.badge_code is not None:
+        code = args.badge_code
+    elif args.badge_card_connector:
+        code = "card:" + _read_card(_connector(args.badge_card_connector, args.connector_arg, "card"))["uid"].hex()
+    else:
+        code = _read_scan(_line_connector(args.badge_port, args.baud, args.badge_connector,
+                                          args.connector_arg))["data"]
     try:
         identity_id = _badges().lookup(code, master_key)
     except badges.BadgeError as exc:
@@ -1370,7 +1518,7 @@ def build_parser() -> argparse.ArgumentParser:
     probe_video.add_argument("path")
     probe_video.set_defaults(handler=command_probe_video)
 
-    devices = subparsers.add_parser("devices", help="list cameras, FFmpeg and scanner ports found.")
+    devices = subparsers.add_parser("devices", help="list built-in connectors and the optional ones this machine can use.")
     devices.set_defaults(handler=command_devices)
 
     import_image = subparsers.add_parser(
@@ -1386,7 +1534,7 @@ def build_parser() -> argparse.ArgumentParser:
     import_image.set_defaults(handler=command_import_image)
 
     import_video = subparsers.add_parser(
-        "import-video", help="convert a video file (MP4, MOV, AVI, ...) to BRVID002 (needs FFmpeg).")
+        "import-video", help="convert a video file (MP4, MOV, AVI, ...) to BRVID002 (optional FFmpeg connector).")
     import_video.add_argument("input")
     import_video.add_argument("output", help="output .brvid.")
     import_video.add_argument("--seconds", type=float, default=10.0, help="length to take (default 10).")
@@ -1397,39 +1545,73 @@ def build_parser() -> argparse.ArgumentParser:
     import_video.set_defaults(handler=command_import_video)
 
     capture = subparsers.add_parser(
-        "capture", help="capture from a camera (via FFmpeg) or from a device's output folder.")
+        "capture", help="capture a still or clip through a frame connector, or from a device's output folder.")
     capture.add_argument("output", help=".pgm/.png for a still, .brvid for --clip.")
     where = capture.add_mutually_exclusive_group(required=True)
-    where.add_argument("--camera", help="camera name from 'devices', /dev/videoN, an rtsp:// or "
-                                         "http:// URL, or 'test'.")
+    where.add_argument("--connector", help="frame connector: built-in name or path/to/file.py:ClassName.")
+    where.add_argument("--camera", help="shorthand for the optional FFmpeg connector with this source "
+                                         "(camera name, /dev/videoN, rtsp:// or http:// URL, or 'test').")
     where.add_argument("--from-folder", help="wait for the next image a scanner or camera saves here.")
+    capture.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE",
+                         help="argument passed to the connector; repeat as needed.")
+    capture.add_argument("--tag-key-file", default=None,
+                         help="require every frame to carry an HMAC tag made with this key.")
     capture.add_argument("--clip", type=float, default=None, help="record this many seconds instead of a still.")
     capture.add_argument("--fps", type=float, default=10, help="clip frames per second (default 10).")
     capture.add_argument("--skip", type=int, default=10,
                          help="frames to discard before a still so exposure settles (default 10).")
     capture.add_argument("--crop", default=None, help="LEFT,TOP,WIDTH,HEIGHT of the still.")
     capture.add_argument("--max-side", type=int, default=1024, help="longest side of the result.")
-    capture.add_argument("--timeout", type=float, default=60, help="seconds to wait (default 60).")
+    capture.add_argument("--timeout", type=float, default=60, help="seconds to wait for --from-folder (default 60).")
     capture.add_argument("--spectrum", default="visible",
                          choices=["visible", "near_infrared", "thermal_infrared"],
-                         help="what the camera sees; stored in clips.")
+                         help="what an FFmpeg (--camera) camera sees; other connectors report it themselves.")
     capture.set_defaults(handler=command_capture)
 
-    scan = subparsers.add_parser("scan", help="read one barcode or QR code from a scanner.")
+    scan = subparsers.add_parser("scan", help="read one barcode or QR code through a line connector.")
     scan.add_argument("--port", default="stdin",
-                      help="stdin for keyboard-wedge scanners (default), or COM3, /dev/ttyACM0 ...")
+                      help="stdin for keyboard-wedge scanners (default), or a serial port for the "
+                           "optional serial connector (COM3, /dev/ttyACM0 ...).")
+    scan.add_argument("--connector", default=None, help="line connector to use instead of --port.")
+    scan.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE")
     scan.add_argument("--baud", type=int, default=9600)
     scan.add_argument("--require-identifier", action="store_true",
                       help="refuse scans without an AIM symbology prefix.")
     scan.set_defaults(handler=command_scan)
 
-    badge = subparsers.add_parser("badge", help="link badges (barcodes, QR, card numbers) to identities.")
+    read_card = subparsers.add_parser("read-card", help="read one smart card, NFC tag or RFID card.")
+    read_card.add_argument("--connector", required=True, help="card connector: built-in name or file.py:Class.")
+    read_card.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE")
+    read_card.add_argument("--tag-key-file", default=None, help="require an HMAC tag made with this key.")
+    read_card.set_defaults(handler=command_read_card)
+
+    record = subparsers.add_parser(
+        "record", help="record a signature, keystroke, breath, ECG ... capture through a samples connector.")
+    record.add_argument("output", help="output .csv in the modality's layout.")
+    record.add_argument("--modality", required=True)
+    record.add_argument("--connector", required=True, help="samples connector: built-in name or file.py:Class.")
+    record.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE")
+    record.add_argument("--tag-key-file", default=None, help="require an HMAC tag made with this key.")
+    record.set_defaults(handler=command_record)
+
+    check = subparsers.add_parser("connector-check", help="run the connector test kit on a connector.")
+    check.add_argument("spec", help="built-in name or path/to/file.py:ClassName.")
+    check.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE")
+    check.add_argument("--reads", type=int, default=5, help="items to read and check (default 5).")
+    check.add_argument("--tag-key-file", default=None, help="require every item to carry a valid tag.")
+    check.add_argument("--report-json", default=None)
+    check.set_defaults(handler=command_connector_check)
+
+    badge = subparsers.add_parser("badge", help="link badges (barcodes, QR, cards) to identities.")
     badge_actions = badge.add_subparsers(dest="badge_action", required=True)
     badge_link = badge_actions.add_parser("link", help="link a badge to an identity.")
     badge_link.add_argument("identity_id")
     badge_source = badge_link.add_mutually_exclusive_group(required=True)
     badge_source.add_argument("--code", help="the badge code as text.")
     badge_source.add_argument("--port", help="scan it now: stdin, COM3, /dev/ttyACM0 ...")
+    badge_source.add_argument("--connector", help="scan it now through this line connector.")
+    badge_source.add_argument("--card-connector", help="read the card's UID through this card connector.")
+    badge_link.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE")
     badge_link.add_argument("--baud", type=int, default=9600)
     badge_unlink = badge_actions.add_parser("unlink", help="remove every badge of an identity.")
     badge_unlink.add_argument("identity_id")
@@ -1470,6 +1652,12 @@ def build_parser() -> argparse.ArgumentParser:
                         help="find the identity from this badge code instead of an ID.")
     verify.add_argument("--badge-port", default=None,
                         help="read the badge from a scanner: stdin (keyboard-wedge), COM3, /dev/ttyACM0 ...")
+    verify.add_argument("--badge-connector", default=None,
+                        help="read the badge from this line connector (built-in name or file.py:Class).")
+    verify.add_argument("--badge-card-connector", default=None,
+                        help="read the badge card's UID from this card connector.")
+    verify.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE",
+                        help="argument for the badge connector; repeat as needed.")
     verify.add_argument("--baud", type=int, default=9600, help="serial scanner speed (default 9600).")
     for modality, help_text in MODALITY_OPTIONS:
         verify.add_argument(_flag(modality), dest=modality, default=None, help=help_text)

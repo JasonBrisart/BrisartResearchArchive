@@ -1,9 +1,9 @@
 # Biometrics
 
-Research-grade, local enrollment and verification for seventeen modalities:
+Research-grade, local enrollment and verification for nineteen modalities:
 voice, fingerprint, video, iris, face, periocular, ear, palmprint, finger
-vein, palm vein, hand geometry, gait, signature, keystroke rhythm, DNA
-profiles, saliva spectra and breath recordings. Enrolment checks each capture
+vein, palm vein, knuckle print, hand geometry, gait, signature, keystroke
+rhythm, ECG heartbeat, DNA profiles, saliva spectra and breath recordings. Enrolment checks each capture
 for quality and, for camera images, for screen and print patterns; several
 captures can be enrolled per modality; verification can decide on a weighted
 combination of modalities; and `evaluate` measures error rates on a lab's own
@@ -22,11 +22,12 @@ trained biometric model or a cloud recognition service.
 | Video | BRVID grayscale frame sequences | Illumination-normalised appearance image (24 x 24), temporal median over frames |
 | Iris | Supported PGM or PNG eye images | 2,048-bit iris code from the unwrapped iris ring, with a mask of the bits that can be trusted |
 | Face | Supported PGM or PNG front-facing face crops | Gradient-direction descriptors for five regions: eyebrows, left eye, right eye, nose, mouth |
-| Periocular | Supported PGM or PNG crops of one eye with its lids and brow | Gradient-direction descriptor on a 12 x 8 cell grid |
-| Ear | Supported PGM or PNG side-view ear crops | Gradient-direction descriptor of the whole ear on an 8 x 12 cell grid |
+| Periocular | Supported PGM or PNG crops of one eye with its lids and brow | Gradient-direction descriptor on a 12 x 8 cell grid, from an area-averaged crop |
+| Ear | Supported PGM or PNG side-view ear crops | Gradient-direction descriptor of the whole ear on an 8 x 12 cell grid, from an area-averaged crop |
 | Palmprint | Supported PGM or PNG images of the centre of the palm | Competitive code: the dominant line direction at 32 x 32 points, with a mask |
 | Finger vein | Supported PGM or PNG near-infrared finger images | Binary vein map, 96 x 40 |
 | Palm vein | Supported PGM or PNG near-infrared images of the centre of the palm | Binary vein map, 64 x 64 |
+| Knuckle | Supported PGM or PNG crops of one finger's middle knuckle, finger lying across | Competitive code of the crease directions, with a mask (the palmprint layout) |
 | Hand geometry | Supported PGM or PNG silhouettes of a flat right hand | Four finger lengths and sixteen widths, relative to palm width |
 | Gait | BRVID clips of a person walking past a still camera | Gait energy image (32 x 22 average silhouette) and stride time |
 | Signature | CSV pen-tablet recording: `t_ms,x,y,pressure` | 96 time-resampled points of position, velocity and pressure, plus duration and pen lifts |
@@ -34,6 +35,7 @@ trained biometric model or a cloud recognition service.
 | DNA | CSV STR profile: `locus,allele_1,allele_2` | Allele pair at each of 23 STR loci plus Amelogenin |
 | Saliva | CSV spectrum: `wavenumber_cm1,intensity` | Background-removed, standardised spectrum from 450 to 1750 cm-1 |
 | Breath | CSV electronic-nose recording: `time_s` then one column per sensor | Shape of the response pattern across 4 to 32 sensors |
+| ECG | CSV single-lead recording: `time_s,ecg_mv`, 100 to 2000 Hz, 6 to 300 s | Average heartbeat (70 points, 10 ms apart) from the beats that agree with the median beat, plus mean RR interval |
 
 Supported input formats are narrower than all possible WAV, PNG, or video
 encodings. The codec modules define the accepted variants.
@@ -63,14 +65,20 @@ templates have different shapes:
   and image quality, so a hidden or blurred region counts for less.
   `verify` prints the region scores under the face line.
 - Periocular and ear: the best correlation between the enrolled descriptor
-  and the probe's at shifts of up to 2 pixels.
+  and the probe's at shifts of up to 2 pixels. Since 1.19.0 the crop is
+  shrunk by averaging each working pixel's area instead of picking one pixel
+  from it, which keeps fine lines steady between captures; older ear and
+  periocular templates must be enrolled again.
 - Finger and palm vein: the maps are slid over each other (up to 5 pixels
   along a finger and 3 across, 3 each way for a palm), and the score is the
   mean of the two shares of vein pixels that land on or next to a vein of
   the other map.
-- Palmprint: one minus the mean angular difference of line directions over
-  points valid in both, relative to the 1.5 steps unrelated palms average,
-  at the best of small shifts.
+- Palmprint and knuckle: one minus the mean angular difference of line
+  directions over points valid in both, relative to the 1.5 steps unrelated
+  palms average, at the best of small shifts.
+- ECG: the P wave, QRS complex and T wave are aligned separately (they may
+  move 30, 10 and 80 ms, because the T wave comes earlier at a faster heart
+  rate), and the summed RMS difference is mapped through `exp(-0.8 x d)`.
 - Hand geometry: differences of each finger measurement, scaled by its
   typical capture-to-capture spread, through `exp(-0.5 x mean)`.
 - Gait: mean difference of the energy images through `exp(-d / 0.05)`,
@@ -117,7 +125,8 @@ or remove at most 8 (about 3,000 to 1), so a single over-confident model
 cannot decide alone.
 
 Modalities read from the same body part count once: face, periocular and a
-face video are one source; palmprint, palm vein and hand geometry another;
+face video are one source; palmprint, palm vein, hand geometry and knuckle
+another;
 DNA and saliva a third. Their evidence is averaged before it is combined.
 
 `--clearance` asks for more evidence, and makes the combined decision decide:
@@ -181,13 +190,13 @@ Before a template is made, each capture is checked:
 - Voice: at least 0.5 s, loud enough, and almost no clipped samples.
 - Video and gait: at least 4 frames with visible contrast.
 
-Signature, keystroke, DNA, saliva and breath files are checked by their own
-readers instead. `--allow-low-quality` enrols a capture anyway, and
+Signature, keystroke, DNA, saliva, breath and ECG files are checked by their
+own readers instead. `--allow-low-quality` enrols a capture anyway, and
 `python cli.py biometrics quality --face f.pgm ...` runs the checks without
 enrolling.
 
-Camera images of the iris, face, ear, palmprint, periocular, finger vein and
-palm vein are also screened for the regular grid that a phone or monitor
+Camera images of the iris, face, ear, palmprint, periocular, finger vein,
+palm vein and knuckle are also screened for the regular grid that a phone or monitor
 screen, or a halftone print, leaves in a photo of it. A flagged capture is
 refused at enrolment, and a flagged probe scores 0 at verification.
 `--skip-attack-check` turns the screen off. This is a heuristic: a
@@ -209,7 +218,7 @@ sessions; frames from one sitting make the numbers look better than real use.
 ## Making a synthetic test data set
 
 `python cli.py biometrics make-dataset <new folder>` writes synthetic people
-for all seventeen modalities, or the ones named with `--modalities`, in the
+for all nineteen modalities, or the ones named with `--modalities`, in the
 layout `evaluate` reads:
 
 ```
@@ -258,7 +267,7 @@ repeat captures and measures, on people the calibration never saw:
 
 Every rate is shown as errors/attempts with a 95% upper bound, and the
 summary says when there are too few impostor attempts to show the target
-rate. `--modalities` picks any of the seventeen; the default is the six fast
+rate. `--modalities` picks any of the nineteen; the default is the six fast
 record and hand modalities. The benchmark makes the same people as
 `make-dataset` with the same seed. Images and gait take about a second per
 capture. `--people` (20), `--captures` (3), `--seed`, `--no-attacks`,
@@ -391,8 +400,9 @@ synthetic samples only (KI-013).
 
 Periocular crops show one eye with its lids, crease, brow and the skin
 around it, upright, about twice as wide as tall, brow at the top. Left and
-right eyes are different templates. Periocular is the least accurate camera
-modality, even on synthetic data (KI-027), so use it beside others.
+right eyes are different templates. Periocular was the least accurate camera
+modality on synthetic data before 1.19.0 (KI-027); use it beside others
+until it has been measured on real crops.
 
 ## Finger and palm vein input
 
@@ -403,6 +413,14 @@ modality, even on synthetic data (KI-027), so use it beside others.
 Under ordinary light veins barely show, and the image is refused as having
 too little vein structure. There is no finger or hand detection, and
 rotation is not searched.
+
+## Knuckle input
+
+A crop of one finger's middle joint seen from the back of the hand, finger
+lying left to right, the joint creases in the middle, 1 to 2.2 times wider
+than tall. Index and middle fingers, and left and right hands, are different
+templates. There is no joint finder; the crop must already be framed.
+Knuckle prints are tuned on synthetic data only (KI-038).
 
 ## Ear, palmprint, hand geometry and gait input
 
@@ -419,10 +437,10 @@ Ear and palmprint captures are screened for screen and print patterns; hand
 geometry silhouettes and gait clips are not, and none of these can tell a
 person from a cut-out or a replayed clip (KI-021).
 
-## Signature, keystroke, DNA, saliva and breath input
+## Signature, keystroke, DNA, saliva, breath and ECG input
 
-These five read CSV files. The tools do not drive a pen tablet, key logger,
-DNA analyser, spectrometer or electronic nose; another program or laboratory
+These six read CSV files. The tools do not drive a pen tablet, key logger,
+DNA analyser, spectrometer, electronic nose or ECG electrodes; another program or laboratory
 produces the file, and these modalities compare what it contains. A copied
 or hand-written file matches like a real one (KI-024).
 
@@ -446,6 +464,11 @@ or hand-written file matches like a real one (KI-024).
   verify on the same sensor array. This is the weakest modality, even on
   synthetic data (KI-025), and it is not a breathalyser: no alcohol or other
   concentration is measured.
+- ECG: `time_s,ecg_mv`, one lead (a chest strap, a pair of wrist or finger
+  electrodes, or lead I of a monitor), evenly sampled at 100 to 2000 Hz,
+  6 to 300 seconds, at rest. At least 5 clean heartbeats are needed. Use the
+  same lead and electrode placement for enrolment and verification. ECG is
+  tuned on synthetic heartbeats only (KI-038).
 
 ## Compatibility and samples
 
@@ -453,7 +476,8 @@ An identity that holds an iris or face template can no longer be opened by
 LTS-2028 or by Official 1.10.10 and earlier, one that holds any of the nine
 1.12.0 modalities cannot be opened by Official 1.11.0 either, and one that
 holds periocular, finger vein or palm vein cannot be opened by Official
-1.12.0 either (KI-023). A template with several captures can be read by
+1.12.0 either, and one that holds knuckle or ECG cannot be opened by Official
+1.18.0 or earlier (KI-023). A template with several captures can be read by
 1.12.0 and earlier, which use its first, best-agreeing capture only.
 
 `make-samples` writes one synthetic sample per modality, named

@@ -5,7 +5,7 @@ Purpose
 -------
 Synthetic samples for the camera-captured body modalities added in 1.12.0 and
 1.13.0 -- ear, palmprint, hand geometry, gait, finger vein, palm vein and
-periocular -- so they can be enrolled, verified, tested and benchmarked
+periocular -- and the finger knuckle added in 1.19.0, so they can be enrolled, verified, tested and benchmarked
 without a camera.
 
 Public interface:
@@ -26,6 +26,9 @@ Public interface:
   A near-infrared palm-centre image with a branching vein network.
 - generate_periocular_pixels(seed, capture=0) / write_periocular_sample(...)
   -- One eye with lids, crease, lashes, brow, skin marks and corner lines.
+- generate_knuckle_pixels(seed, capture=0) / write_knuckle_sample(...) -- The
+  back of a finger's middle joint: curved horizontal creases around the
+  joint and fine wrinkles (added in 1.19.0).
 
 Design notes:
 
@@ -112,6 +115,8 @@ FINGER_VEIN_HEIGHT = 80
 PALM_VEIN_SIZE = 128
 PERIOCULAR_WIDTH = 128
 PERIOCULAR_HEIGHT = 64
+KNUCKLE_WIDTH = 128
+KNUCKLE_HEIGHT = 96
 
 
 class BodySampleError(ValueError):
@@ -666,5 +671,74 @@ def generate_periocular_pixels(seed: str, capture: int = 0) -> dict:
 def write_periocular_sample(path, seed: str, capture: int = 0) -> None:
     """Write a synthetic periocular crop as a PGM file."""
     image = generate_periocular_pixels(seed, capture)
+    with open(path, "wb") as handle:
+        handle.write(pgm.encode(image["width"], image["height"], image["pixels"]))
+
+
+# ---------------------------------------------------------------- finger knuckle
+def _knuckle_model(seed: str) -> dict:
+    rng = _rng(seed, "knuckle")
+    j = rng.uniform
+    creases = []
+    for _ in range(rng.randint(5, 9)):
+        y = j(0.25, 0.75)
+        half = j(0.18, 0.42)
+        centre = j(0.42, 0.58)
+        bow = j(-0.10, 0.14)
+        creases.append(((centre - half, y + j(-0.04, 0.04)), (centre, y - bow), (centre + half, y + j(-0.04, 0.04)),
+                        j(28, 55), j(0.9, 1.6)))
+    for _ in range(rng.randint(14, 24)):
+        x, y = j(0.1, 0.9), j(0.1, 0.9)
+        angle, length = j(-0.6, 0.6) + (math.pi / 2 if rng.random() < 0.3 else 0.0), j(0.04, 0.12)
+        dx, dy = math.cos(angle) * length / 2, math.sin(angle) * length / 2
+        creases.append(((x - dx, y - dy), (x, y + j(-0.02, 0.02)), (x + dx, y + dy), j(14, 26), j(0.7, 1.0)))
+    return {"lines": creases, "skin": j(150, 185), "joint": j(0.45, 0.55)}
+
+
+def generate_knuckle_pixels(seed: str, capture: int = 0) -> dict:
+    """A synthetic finger-knuckle print: the back of the middle joint, finger pointing right.
+
+    The seed sets 5-9 curved creases across the joint and 14-24 fine wrinkles;
+    ``capture`` > 0 adds a shift, a slight turn, more or less bend in the
+    finger (which deepens the creases and bows them), lighting change and
+    sensor noise.
+    """
+    m = _knuckle_model(seed)
+    cap = _capture_rng(seed, "knuckle", capture)
+    varied = capture > 0
+    w, h = KNUCKLE_WIDTH, KNUCKLE_HEIGHT
+    shift = (cap.uniform(-3, 3), cap.uniform(-3, 3)) if varied else (0.0, 0.0)
+    turn = math.radians(cap.uniform(-3, 3)) if varied else 0.0
+    gain = cap.uniform(0.85, 1.15) if varied else 1.0
+    bend = cap.uniform(0.9, 1.1) if varied else 1.0
+    cos_t, sin_t = math.cos(turn), math.sin(turn)
+    dark = [0.0] * (w * h)
+    for p0, p1, p2, strength, width in m["lines"]:
+        mid = (p1[0], (p0[1] + p2[1]) / 2 + (p1[1] - (p0[1] + p2[1]) / 2) * bend)
+        reach = int(math.ceil(width * 2.5))
+        for u, v in _bezier(p0, mid, p2, 70):
+            px, py = (u - 0.5) * w, (v - 0.5) * h
+            x = cos_t * px - sin_t * py + w / 2 + shift[0]
+            y = sin_t * px + cos_t * py + h / 2 + shift[1]
+            for yy in range(max(0, int(y) - reach), min(h, int(y) + reach + 2)):
+                for xx in range(max(0, int(x) - reach), min(w, int(x) + reach + 2)):
+                    value = strength * bend * math.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * width * width))
+                    if value > dark[yy * w + xx]:
+                        dark[yy * w + xx] = value
+    out = bytearray(w * h)
+    for y in range(h):
+        edge = 1.0 - 0.35 * abs((y + 0.5) / h - 0.5) * 2      # finger rounds away at top and bottom
+        for x in range(w):
+            joint = 1.0 + 0.06 * math.exp(-(((x + 0.5) / w - m["joint"]) ** 2) / 0.02)
+            val = (m["skin"] * edge * joint - dark[y * w + x]) * gain
+            if varied:
+                val += cap.gauss(0, 5)
+            out[y * w + x] = _clip(val)
+    return {"width": w, "height": h, "pixels": bytes(out)}
+
+
+def write_knuckle_sample(path, seed: str, capture: int = 0) -> None:
+    """Write a synthetic finger-knuckle print as a PGM file."""
+    image = generate_knuckle_pixels(seed, capture)
     with open(path, "wb") as handle:
         handle.write(pgm.encode(image["width"], image["height"], image["pixels"]))

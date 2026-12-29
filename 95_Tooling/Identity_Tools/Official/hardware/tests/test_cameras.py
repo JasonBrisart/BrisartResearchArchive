@@ -6,12 +6,12 @@ Purpose
 Checks the camera and folder capture paths: FFmpeg source handling and
 option-injection refusal, splitting FFmpeg's PGM frame stream, real capture
 from FFmpeg's built-in test pattern and from a generated video file (skipped
-when FFmpeg is not installed), the infrared binding, and waiting for a new
+when FFmpeg is not installed), infrared capture through the FFmpeg connector, and waiting for a new
 image in a watched folder.
 
 Communication / relationships
 -----------------------------
-Depends on: hardware.cameras.ffmpeg_camera, hardware.cameras.folder_watch,
+Depends on: hardware.connectors.optional.ffmpeg_camera, hardware.cameras.folder_watch,
 hardware.infrared.infrared_scanner, biometrics.codecs.pgm.
 Standard library: os, shutil, subprocess, tempfile, unittest.
 
@@ -36,8 +36,8 @@ import subprocess
 import tempfile
 import unittest
 
-from biometrics.codecs import pgm
-from hardware.cameras import ffmpeg_camera as cam
+from biometrics.codecs import pgm, video
+from hardware.connectors.optional import ffmpeg_camera as cam
 from hardware.cameras import folder_watch
 from hardware.infrared.infrared_scanner import InfraredScanner
 
@@ -65,9 +65,12 @@ class SourceTests(unittest.TestCase):
             cam.split_pgm_stream(data, limit=1)
 
     def test_fractional_rates(self):
-        self.assertEqual(cam._rate(10), 10)
-        self.assertEqual(cam._rate(7.5), (15, 2))
-        self.assertEqual(cam._rate(29.97), (2997, 100))
+        self.assertEqual(video.rate_from_fps(10), 10)
+        self.assertEqual(video.rate_from_fps(7.5), (15, 2))
+        self.assertEqual(video.rate_from_fps(29.97), (2997, 100))
+        for bad in (0, -1, True, "10"):
+            with self.assertRaises(video.VideoFormatError):
+                video.rate_from_fps(bad)
 
 
 @unittest.skipUnless(HAVE_FFMPEG, "FFmpeg is not installed")
@@ -89,7 +92,7 @@ class FfmpegCaptureTests(unittest.TestCase):
         self.assertGreaterEqual(len(clip["frames"]), 9)
 
     def test_infrared_scanner_over_ffmpeg(self):
-        scanner = InfraredScanner(cam.FfmpegInfraredBinding("test", max_side=64))
+        scanner = InfraredScanner(cam.FfmpegFrameSource("test", max_side=64, spectrum="near_infrared"))
         scanner.connect()
         try:
             image = scanner.capture_image()

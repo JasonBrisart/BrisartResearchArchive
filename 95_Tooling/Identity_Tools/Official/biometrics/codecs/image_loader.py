@@ -5,7 +5,7 @@ Purpose
 -------
 Format-agnostic image loading. Files are recognised by their content, so
 photos from phones, webcams, IP cameras, fingerprint/palm/vein scanner SDKs
-and document scanners load as they are: JPEG (baseline), PNG (any colour
+and document scanners load as they are: JPEG (baseline and progressive), PNG (any colour
 type), BMP, and grayscale or black-and-white Netpbm. Everything comes back
 as 8-bit grayscale.
 
@@ -52,8 +52,8 @@ Edge cases
 
 Known limitations
 -----------------
-- Colour PPM, TIFF, HEIC, WebP, GIF and camera RAW are not read; progressive
-  JPEG is refused by jpeg.py.
+- Colour PPM, TIFF, HEIC, WebP, GIF and camera RAW are not read; import-image
+  can read them through the optional FFmpeg connector.
 
 Examples
 --------

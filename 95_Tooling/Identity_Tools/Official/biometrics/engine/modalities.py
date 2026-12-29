@@ -66,19 +66,21 @@ Imported by:
 Covered by tests: biometrics/tests/test_recognition_accuracy.py,
 biometrics/tests/test_new_modalities_flow.py,
 biometrics/tests/test_body_modalities.py,
-biometrics/tests/test_record_modalities.py.
+biometrics/tests/test_record_modalities.py,
+biometrics/tests/test_new_modalities_119.py.
 
 Settings / parameters
 ---------------------
 - DEFAULT_THRESHOLDS -- voice 0.85, fingerprint 0.80, video 0.75, iris 0.72,
-  face 0.78, ear 0.70, palmprint 0.42, hand_geometry 0.32, gait 0.56,
+  face 0.78, ear 0.79, palmprint 0.42, hand_geometry 0.32, gait 0.56,
   signature 0.45, keystroke 0.50, dna 0.95, saliva 0.92, breath 0.80,
-  periocular 0.77, finger_vein 0.83, palm_vein 0.70. Scores
-  are on each module's own scale, so the numbers are not comparable across
-  modalities. The 1.12.0 and 1.13.0 thresholds were chosen on one set of
-  synthetic subjects and measured on another (see docs/CHANGELOG.md); dna 0.95
-  tolerates one differing locus in twenty.
-- TEMPLATE_VERSIONS -- voice 2, fingerprint 2, every other modality 1.
+  periocular 0.89, finger_vein 0.83, palm_vein 0.70, knuckle 0.43, ecg 0.82.
+  Scores are on each module's own scale, so the numbers are not comparable
+  across modalities. The 1.12.0, 1.13.0 and 1.19.0 thresholds were chosen on
+  one set of synthetic subjects and measured on another (see
+  docs/CHANGELOG.md); dna 0.95 tolerates one differing locus in twenty.
+- TEMPLATE_VERSIONS -- voice 2, fingerprint 2, ear 2 and periocular 2 (area
+  resizing since 1.19.0), every other modality 1.
   Raised whenever an extractor changes what its values mean. Enrolment
   stores it with the template; verification refuses a template of another
   version, which catches a change that keeps the template length. Templates
@@ -119,12 +121,14 @@ from biometrics.features import (
     breath_features,
     dna_features,
     ear_features,
+    ecg_features,
     face_features,
     fingerprint_features,
     gait_features,
     hand_geometry_features,
     iris_features,
     keystroke_features,
+    knuckle_features,
     palmprint_features,
     periocular_features,
     saliva_features,
@@ -140,7 +144,7 @@ DEFAULT_THRESHOLDS = {
     "video": 0.75,
     "iris": 0.72,
     "face": 0.78,
-    "ear": 0.70,
+    "ear": 0.79,
     "palmprint": 0.42,
     "hand_geometry": 0.32,
     "gait": 0.56,
@@ -149,9 +153,11 @@ DEFAULT_THRESHOLDS = {
     "dna": 0.95,
     "saliva": 0.92,
     "breath": 0.80,
-    "periocular": 0.77,
+    "periocular": 0.89,
     "finger_vein": 0.83,
     "palm_vein": 0.70,
+    "knuckle": 0.43,
+    "ecg": 0.82,
 }
 
 TEMPLATE_VERSIONS = {
@@ -160,7 +166,7 @@ TEMPLATE_VERSIONS = {
     "video": 1,
     "iris": 1,
     "face": 1,
-    "ear": 1,
+    "ear": 2,
     "palmprint": 1,
     "hand_geometry": 1,
     "gait": 1,
@@ -169,9 +175,11 @@ TEMPLATE_VERSIONS = {
     "dna": 1,
     "saliva": 1,
     "breath": 1,
-    "periocular": 1,
+    "periocular": 2,
     "finger_vein": 1,
     "palm_vein": 1,
+    "knuckle": 1,
+    "ecg": 1,
 }
 
 
@@ -207,6 +215,8 @@ _MODALITIES = {
     "palm_vein": {"extract_from_path": vein_features.extract_palm_vein_from_image,
                   "compare": vein_features.compare_palm_vein,
                   "vector_length": vein_features.PALM_VECTOR_LENGTH},
+    "knuckle": _entry_for(knuckle_features, knuckle_features.extract_from_image),
+    "ecg": _entry_for(ecg_features, ecg_features.extract_from_file),
 }
 
 

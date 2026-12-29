@@ -37,7 +37,7 @@ Design notes:
 
 An identity record is the persisted unit for one enrolled person: an id, a
 human-readable label, a device binding, zero or more sealed biometric templates
-keyed by modality (the seventeen names in SUPPORTED_MODALITIES), and zero
+keyed by modality (the nineteen names in SUPPORTED_MODALITIES), and zero
 or more sealed FILE ATTACHMENTS keyed by filename -- an arbitrary raw file of
 any kind, any extension, or no extension at all, completely independent of the
 voice/fingerprint/video modality system. Template payloads AND attachment
@@ -138,6 +138,7 @@ SUPPORTED_MODALITIES = (
     "voice", "fingerprint", "video", "iris", "face",
     "ear", "palmprint", "hand_geometry", "gait", "signature", "keystroke",
     "dna", "saliva", "breath", "periocular", "finger_vein", "palm_vein",
+    "knuckle", "ecg",
 )
 RECORD_FORMAT = "brisart-identity-tools/biometrics-identity/v1"
 

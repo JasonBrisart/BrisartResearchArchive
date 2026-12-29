@@ -4,9 +4,10 @@ File: biometrics/samples/record_samples.py
 Purpose
 -------
 Synthetic recordings for the sensor and behaviour modalities added in
-1.12.0 -- signature, keystroke, DNA, saliva and breath -- written in the same
-CSV formats their extractors read, so each can be tried and tested without a
-pen tablet, a key logger, a laboratory, a spectrometer or an electronic nose.
+1.12.0 -- signature, keystroke, DNA, saliva and breath -- and the ECG added
+in 1.19.0, written in the same CSV formats their extractors read, so each can
+be tried and tested without a pen tablet, a key logger, a laboratory, a
+spectrometer, an electronic nose or a heart monitor.
 
 Public interface:
 - class RecordSampleError(ValueError) -- Raised on invalid parameters.
@@ -20,6 +21,8 @@ Public interface:
   ``wavenumber_cm1,intensity``.
 - generate_breath_trace(seed, capture=0, rows=60) / write_breath_sample(...)
   -- ``time_s,MOX_1,...,MOX_8``.
+- generate_ecg_trace(seed, capture=0, seconds=12) / write_ecg_sample(...) --
+  ``time_s,ecg_mv`` at ECG_RATE_HZ (250).
 
 Design notes:
 
@@ -34,7 +37,7 @@ shape at another person's pace -- a traced forgery for tests.
 The DNA alleles are drawn evenly from 6 to 30 repeats with occasional
 microvariants, not from population frequencies, and the loci are named after
 the standard forensic set only so the file format is realistic. The saliva
-peaks and breath compounds are invented. No real person's data is involved.
+peaks, breath compounds and heartbeat wave shapes are invented. No real person's data is involved.
 
 Communication / relationships
 -----------------------------
@@ -374,3 +377,62 @@ def generate_breath_trace(seed: str, capture: int = 0, rows: int = 60) -> str:
 def write_breath_sample(path, seed: str, capture: int = 0) -> None:
     """Write a synthetic electronic-nose breath recording as a CSV file."""
     _write(path, generate_breath_trace(seed, capture))
+
+
+# ---------------------------------------------------------------- ECG (heartbeat)
+ECG_RATE_HZ = 250
+ECG_SECONDS = 12
+
+
+def _ecg_model(seed: str) -> dict:
+    rng = _rng(seed, "ecg")
+    j = rng.uniform
+    # (centre in seconds from the R peak, width in seconds, amplitude in mV) for P, Q, R, S, T
+    waves = [(j(-0.22, -0.15), j(0.020, 0.032), j(0.08, 0.22)),
+             (j(-0.045, -0.025), j(0.008, 0.014), -j(0.05, 0.25)),
+             (0.0, j(0.009, 0.016), j(0.8, 1.8)),
+             (j(0.025, 0.045), j(0.008, 0.016), -j(0.10, 0.45)),
+             (j(0.22, 0.32), j(0.035, 0.060), j(0.15, 0.45))]
+    return {"waves": waves, "heart_rate": j(55, 85)}
+
+
+def generate_ecg_trace(seed: str, capture: int = 0, seconds: float = ECG_SECONDS) -> str:
+    """A synthetic single-lead ECG as CSV text: ``time_s,ecg_mv`` at ECG_RATE_HZ.
+
+    Each heartbeat is a sum of five Gaussian waves (P, Q, R, S, T) whose
+    timing, width and height are set by the seed. ``capture`` > 0 changes the
+    heart rate by up to 12% (with the T wave moving closer at faster rates, as
+    it does), overall amplitude by up to 20%, each wave by up to 6%, and adds
+    beat-to-beat variation, baseline wander and noise.
+    """
+    m = _ecg_model(seed)
+    cap = _capture_rng(seed, "ecg", capture)
+    varied = capture > 0
+    rate = m["heart_rate"] * (cap.uniform(0.88, 1.12) if varied else 1.0)
+    gain = cap.uniform(0.8, 1.2) if varied else 1.0
+    waves = [(c * (math.sqrt(m["heart_rate"] / rate) if c > 0.1 else 1.0),
+              w, a * gain * (cap.uniform(0.94, 1.06) if varied else 1.0)) for c, w, a in m["waves"]]
+    wander_f, wander_a = (cap.uniform(0.15, 0.4), cap.uniform(0.02, 0.12)) if varied else (0.25, 0.03)
+    noise = 0.02 if varied else 0.008
+    beats = []
+    t = cap.uniform(0.2, 0.6)
+    while t < seconds + 1:
+        beats.append(t)
+        t += 60.0 / rate * (cap.uniform(0.96, 1.04) if varied else 1.0)
+    lines = ["time_s,ecg_mv"]
+    count = int(seconds * ECG_RATE_HZ)
+    for k in range(count):
+        time = k / ECG_RATE_HZ
+        value = wander_a * math.sin(2 * math.pi * wander_f * time) + cap.gauss(0, noise)
+        for beat in beats:
+            offset = time - beat
+            if -0.4 < offset < 0.6:
+                for c, w, a in waves:
+                    value += a * math.exp(-((offset - c) ** 2) / (2 * w * w))
+        lines.append(f"{time:.4f},{value:.4f}")
+    return "\n".join(lines) + "\n"
+
+
+def write_ecg_sample(path, seed: str, capture: int = 0) -> None:
+    """Write a synthetic single-lead ECG recording as a CSV file."""
+    _write(path, generate_ecg_trace(seed, capture))

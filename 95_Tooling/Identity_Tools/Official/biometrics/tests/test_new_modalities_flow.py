@@ -169,10 +169,10 @@ class ModalityListTests(unittest.TestCase):
             written = sample_generator.write_samples(folder, "seed")
             self.assertEqual(
                 sorted(path.name for path in written),
-                ["seed_breath.csv", "seed_dna.csv", "seed_ear.pgm", "seed_face.pgm",
+                ["seed_breath.csv", "seed_dna.csv", "seed_ear.pgm", "seed_ecg.csv", "seed_face.pgm",
                  "seed_finger_vein.pgm", "seed_fingerprint.pgm", "seed_gait.brvid",
                  "seed_hand_geometry.pgm", "seed_iris.pgm", "seed_keystroke.csv",
-                 "seed_palm_vein.pgm", "seed_palmprint.pgm", "seed_periocular.pgm",
+                 "seed_knuckle.pgm", "seed_palm_vein.pgm", "seed_palmprint.pgm", "seed_periocular.pgm",
                  "seed_saliva.csv", "seed_signature.csv", "seed_video.brvid", "seed_voice.wav"],
             )
             self.assertTrue(all(path.stat().st_size > 0 for path in written))
@@ -201,7 +201,7 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual([name for name, _help in app.MODALITY_OPTIONS], [
             "voice", "fingerprint", "video", "iris", "face", "ear", "palmprint", "hand_geometry",
             "gait", "signature", "keystroke", "dna", "saliva", "breath",
-            "periocular", "finger_vein", "palm_vein"])
+            "periocular", "finger_vein", "palm_vein", "knuckle", "ecg"])
         self.assertEqual(sorted(name for name, _help in app.MODALITY_OPTIONS),
                          modalities.supported_modalities())
         args = parser.parse_args(["verify", "x", "--hand-geometry", "h.pgm", "--dna", "d.csv"])

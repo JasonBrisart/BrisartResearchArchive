@@ -38,9 +38,9 @@ Settings / parameters
 - APP_TITLE = "BrisartIdentityTools"
 - _MODALITY_FILETYPES -- File-dialog filters for the Biometrics enroll and
   verify pickers, one per modality: WAV for voice; PGM/PNG for fingerprint,
-  iris, face, periocular, ear, palmprint, finger_vein, palm_vein and
+  iris, face, periocular, ear, palmprint, finger_vein, palm_vein, knuckle and
   hand_geometry; BRVID for video and gait; CSV
-  for signature, keystroke, dna, saliva and breath. A modality with no entry
+  for signature, keystroke, dna, saliva, breath and ecg. A modality with no entry
   gets no filter.
 
 Edge cases
@@ -111,6 +111,8 @@ _MODALITY_FILETYPES = {
     "periocular": [("Periocular crops", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
     "finger_vein": [("Finger-vein images", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
     "palm_vein": [("Palm-vein images", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
+    "knuckle": [("Knuckle crops", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
+    "ecg": [("ECG recordings", "*.csv")],
 }
 
 

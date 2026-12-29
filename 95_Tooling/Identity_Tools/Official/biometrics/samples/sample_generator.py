@@ -34,7 +34,7 @@ Public interface:
   A synthetic front-facing face crop, likewise.
 - SAMPLE_FILES / write_samples(output_dir, seed, modalities=None) -- File
   suffix and writer per modality, and one call that writes
-  ``<seed>_<modality><suffix>`` for each requested modality (all seventeen by
+  ``<seed>_<modality><suffix>`` for each requested modality (all nineteen by
   default); used by the CLI's make-samples and the desktop's Make Samples.
 - write_iris_capture(path, seed, capture=0) / write_face_capture(path, seed,
   capture=0) -- Repeat captures of an eye or face, varied the way a second
@@ -51,7 +51,7 @@ Public interface:
   clip of the synthetic person's face moving slightly, as a live head does;
   later clips are framed and lit differently.
 - CAPTURE_FILES -- File suffix and writer(path, seed, capture) for all
-  seventeen modalities; used by biometrics/engine/benchmark.py and
+  nineteen modalities; used by biometrics/engine/benchmark.py and
   biometrics/samples/dataset.py.
 
 The capture generators for fingerprint, voice and video are separate from
@@ -480,6 +480,8 @@ SAMPLE_FILES = {
     "periocular": (".pgm", body_samples.write_periocular_sample),
     "finger_vein": (".pgm", body_samples.write_finger_vein_sample),
     "palm_vein": (".pgm", body_samples.write_palm_vein_sample),
+    "knuckle": (".pgm", body_samples.write_knuckle_sample),
+    "ecg": (".csv", record_samples.write_ecg_sample),
 }
 
 
@@ -700,6 +702,8 @@ CAPTURE_FILES = {
     "periocular": (".pgm", body_samples.write_periocular_sample),
     "finger_vein": (".pgm", body_samples.write_finger_vein_sample),
     "palm_vein": (".pgm", body_samples.write_palm_vein_sample),
+    "knuckle": (".pgm", body_samples.write_knuckle_sample),
+    "ecg": (".csv", record_samples.write_ecg_sample),
 }
 
 

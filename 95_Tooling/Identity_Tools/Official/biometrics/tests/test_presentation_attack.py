@@ -23,7 +23,7 @@ One synthetic person per screened modality, enrolment and re-capture.
 
 Edge cases
 ----------
-- Genuine iris, face, ear, palmprint, periocular, finger-vein and palm-vein
+- Genuine iris, face, ear, palmprint, periocular, finger-vein, palm-vein and knuckle
   captures score below the threshold.
 - Screen replays at pitches 2-5 and halftone prints at cells 3-6 are flagged.
 - A flat image scores 0; an image under 24 pixels a side raises.
@@ -54,6 +54,7 @@ GENERATORS = {
     "periocular": body_samples.generate_periocular_pixels,
     "finger_vein": body_samples.generate_finger_vein_pixels,
     "palm_vein": body_samples.generate_palm_vein_pixels,
+    "knuckle": body_samples.generate_knuckle_pixels,
 }
 
 

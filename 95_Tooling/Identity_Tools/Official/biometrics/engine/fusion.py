@@ -23,7 +23,7 @@ each modality contributes evidence, and the evidence is added up:
 
 Modalities that come from the same capture or the same body part are not
 independent: face, periocular and a face video share one face; palmprint,
-palm vein and hand geometry share one hand; DNA and saliva share one sample.
+palm vein, hand geometry and knuckle share one hand; DNA and saliva share one sample.
 Each modality belongs to one SOURCE_GROUPS entry, and the members of a group
 count once, as the mean of their evidence, so the same face cannot be counted
 three times.
@@ -77,8 +77,8 @@ Covered by tests: biometrics/tests/test_fusion.py, test_benchmark.py.
 Settings / parameters
 ---------------------
 - MODALITY_WEIGHTS -- 3.0 for iris, fingerprint and DNA; 2.5 for finger and
-  palm vein; 2.0 for face and palmprint; 1.5 for periocular, voice, ear and
-  signature; 1.0 for video and gait; 0.75 for keystroke and hand geometry; 0.5
+  palm vein; 2.0 for face and palmprint; 1.5 for periocular, voice, ear,
+  signature and knuckle; 1.0 for video, gait and ECG; 0.75 for keystroke and hand geometry; 0.5
   for saliva and breath. Used only without a calibration; ranked by how
   distinctive the modalities are generally reported to be, not fitted to
   data. A group weighs as much as its heaviest member.
@@ -145,8 +145,8 @@ MODALITY_WEIGHTS = {
     "iris": 3.0, "fingerprint": 3.0, "dna": 3.0,
     "finger_vein": 2.5, "palm_vein": 2.5,
     "face": 2.0, "palmprint": 2.0,
-    "periocular": 1.5, "voice": 1.5, "ear": 1.5, "signature": 1.5,
-    "video": 1.0, "gait": 1.0,
+    "periocular": 1.5, "voice": 1.5, "ear": 1.5, "signature": 1.5, "knuckle": 1.5,
+    "video": 1.0, "gait": 1.0, "ecg": 1.0,
     "keystroke": 0.75, "hand_geometry": 0.75,
     "saliva": 0.5, "breath": 0.5,
 }
@@ -156,6 +156,7 @@ FUSION_THRESHOLD = 0.0
 SOURCE_GROUPS = {
     "face": "face", "periocular": "face", "video": "face",
     "palmprint": "hand", "palm_vein": "hand", "hand_geometry": "hand",
+    "knuckle": "hand",
     "dna": "saliva sample", "saliva": "saliva sample",
 }
 STRONG_MODALITIES = ("iris", "fingerprint", "finger_vein", "palm_vein", "dna", "face")

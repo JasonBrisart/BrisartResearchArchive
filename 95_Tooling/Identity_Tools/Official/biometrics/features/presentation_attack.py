@@ -40,7 +40,7 @@ Covered by tests: biometrics/tests/test_presentation_attack.py.
 Settings / parameters
 ---------------------
 - CHECKED_MODALITIES -- iris, face, ear, palmprint, periocular, finger_vein,
-  palm_vein. Fingerprint is left out because ridges are themselves a regular
+  palm_vein, knuckle. Fingerprint is left out because ridges are themselves a regular
   pattern at these spacings; hand geometry reads only a silhouette; voice,
   video and gait have other checks or none; the file-based modalities are not
   images.
@@ -82,7 +82,7 @@ Examples
 from biometrics.codecs import image_loader
 
 CHECKED_MODALITIES = (
-    "iris", "face", "ear", "palmprint", "periocular", "finger_vein", "palm_vein",
+    "iris", "face", "ear", "palmprint", "periocular", "finger_vein", "palm_vein", "knuckle",
 )
 MIN_LAG = 2
 MAX_LAG = 8

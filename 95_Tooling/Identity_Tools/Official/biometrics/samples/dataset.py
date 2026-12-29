@@ -5,7 +5,7 @@ Purpose
 -------
 Write a complete synthetic test data set that a lab can generate on its own
 machine, inspect, share and feed to the other tools: several synthetic people,
-several varied captures of each, for any or all of the seventeen modalities,
+several varied captures of each, for any or all of the nineteen modalities,
 plus presentation-attack versions of the camera captures. The folders follow
 the layout ``evaluate`` reads, so one command makes the data and another
 measures it, with no network and no real person's biometrics involved.
@@ -60,7 +60,7 @@ Settings / parameters
 - people (default 10, 2 to MAX_PEOPLE = 1000) -- Synthetic people.
 - captures (default 3, 2 to MAX_CAPTURES = 20) -- Captures per person and
   modality; two is the least ``evaluate`` can use.
-- modalities (default: all seventeen) -- Any of sample_generator.CAPTURE_FILES.
+- modalities (default: all nineteen) -- Any of sample_generator.CAPTURE_FILES.
 - attacks (default True) -- Write a screen replay and a halftone print of
   every later capture of the camera modalities (iris, face, ear, palmprint,
   periocular, finger vein, palm vein).
@@ -85,7 +85,7 @@ Known limitations
   sensor sees (fingerprint turns up to 6 degrees, video framing up to 2
   pixels); fingerprint matching loses accuracy beyond that (KI-032).
 - Images and gait clips take about a second each in pure Python: all
-  seventeen modalities for 10 people x 3 captures take a few minutes.
+  nineteen modalities for 10 people x 3 captures take a few minutes.
 - DNA, saliva and breath files are file formats this tool defines; they are
   not the output of real analysers (KI-024, KI-025).
 

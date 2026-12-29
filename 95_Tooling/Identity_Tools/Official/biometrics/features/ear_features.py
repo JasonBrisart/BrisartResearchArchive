@@ -31,7 +31,7 @@ Communication / relationships
 -----------------------------
 Depends on (project modules):
 - biometrics.codecs.image_loader (image decoding)
-- biometrics.codecs.image_tools (nearest-neighbour resizing)
+- biometrics.codecs.image_tools (area-average resizing)
 - biometrics.features.gradient_histograms (normalisation, gradient field,
   cell histograms, correlation)
 Standard library: math.
@@ -121,7 +121,7 @@ def extract_from_pixels(width: int, height: int, pixels: bytes) -> list:
         raise EarFeatureError("width and height must be positive.")
     if len(pixels) != width * height:
         raise EarFeatureError("pixel buffer does not match dimensions.")
-    resized = image_tools.resize_nearest(width, height, pixels, WORK_WIDTH, WORK_HEIGHT)
+    resized = image_tools.resize_area(width, height, pixels, WORK_WIDTH, WORK_HEIGHT)
     if max(resized) - min(resized) < MIN_CONTRAST:
         raise EarFeatureError("ear image has too little contrast.")
     rows = gradient_histograms.to_rows(WORK_WIDTH, WORK_HEIGHT, resized)

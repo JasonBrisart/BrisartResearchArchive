@@ -19,7 +19,7 @@ Public interface:
   for which modality.
 
 Images (fingerprint, iris, face, ear, palmprint, hand geometry, periocular,
-finger vein, palm vein) are measured for:
+finger vein, palm vein, knuckle) are measured for:
 - size -- the shorter side, at least MIN_IMAGE_SIDE pixels;
 - contrast -- the standard deviation of the grey levels, at least
   MIN_CONTRAST_SD;
@@ -34,8 +34,8 @@ finger vein, palm vein) are measured for:
 Voice recordings are measured for duration (MIN_AUDIO_SECONDS), loudness (RMS
 as a share of full scale, MIN_AUDIO_RMS) and clipping (MAX_AUDIO_CLIPPED).
 Video and gait clips are measured for frame count (MIN_VIDEO_FRAMES) and the
-contrast of their middle frame. Signature, keystroke, DNA, saliva and breath
-files are not assessed here (``checked`` is False): their extractors already
+contrast of their middle frame. Signature, keystroke, DNA, saliva, breath and
+ECG files are not assessed here (``checked`` is False): their extractors already
 refuse malformed or too-short recordings.
 
 Communication / relationships
@@ -94,7 +94,7 @@ from biometrics.codecs import image_loader, video, wave_tools
 
 IMAGE_MODALITIES = (
     "fingerprint", "iris", "face", "ear", "palmprint", "hand_geometry",
-    "periocular", "finger_vein", "palm_vein",
+    "periocular", "finger_vein", "palm_vein", "knuckle",
 )
 AUDIO_MODALITIES = ("voice",)
 VIDEO_MODALITIES = ("video", "gait")

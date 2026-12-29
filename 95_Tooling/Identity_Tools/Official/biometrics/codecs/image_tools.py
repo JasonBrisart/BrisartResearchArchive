@@ -12,6 +12,8 @@ Public interface:
   centered ``target_width x target_height`` region.
 - resize_nearest(width, height, pixels, target_width, target_height) -- Resize
   via nearest-neighbor sampling.
+- resize_area(width, height, pixels, target_width, target_height) -- Resize
+  by area averaging (ear and periocular templates since 1.19.0).
 - crop(width, height, pixels, left, top, crop_width, crop_height) -- Cut out
   a region that lies inside the image.
 - shrink_area(width, height, pixels, max_side) -- Area-average shrink so the
@@ -198,6 +200,34 @@ def resize_nearest(width: int, height: int, pixels: bytes, target_width: int, ta
         for target_col in range(target_width):
             source_col = min(width - 1, (target_col * width) // target_width)
             out[out_offset + target_col] = pixels[row_offset + source_col]
+    return bytes(out)
+
+
+def resize_area(width: int, height: int, pixels: bytes, target_width: int, target_height: int) -> bytes:
+    """Resize by averaging each target pixel's source area (nearest pixel when enlarging).
+
+    Shrinking with nearest-neighbour sampling keeps one source pixel in
+    every few, so fine creases, lashes and edges flicker in and out with a
+    pixel of framing; averaging keeps every pixel's contribution, which
+    made ear and periocular templates much steadier between captures in
+    1.19.0. Integer arithmetic only, so results are the same on every platform.
+    """
+    _check_image(width, height, pixels)
+    _check_target(target_width, target_height)
+    out = bytearray(target_width * target_height)
+    xs = [(x * width // target_width, max(x * width // target_width + 1, (x + 1) * width // target_width))
+          for x in range(target_width)]
+    for y in range(target_height):
+        y0 = y * height // target_height
+        y1 = max(y0 + 1, (y + 1) * height // target_height)
+        rows = [pixels[r * width:(r + 1) * width] for r in range(y0, y1)]
+        span_y = y1 - y0
+        for x, (x0, x1) in enumerate(xs):
+            total = 0
+            for row in rows:
+                total += sum(row[x0:x1])
+            count = (x1 - x0) * span_y
+            out[y * target_width + x] = (total + count // 2) // count
     return bytes(out)
 
 

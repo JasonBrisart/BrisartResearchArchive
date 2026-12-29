@@ -17,6 +17,8 @@ Public interface:
 - read_video(path) -- Read and decode a BRVID file from disk.
 - write_video(path, width, height, frame_rate, frames) -- Encode and write a
   list of grayscale frames as a BRVID file.
+- rate_from_fps(fps) -- A frames-per-second number as a frame_rate BRVID can
+  store (used by every capture path, with or without FFmpeg).
 
 Design notes:
 
@@ -52,6 +54,9 @@ biometrics/tests/test_video_support.py.
 
 Settings / parameters
 ---------------------
+- SPECTRA (BRVID002) = visible, near_infrared, thermal_infrared, other, depth
+  (depth added in 1.19.0 for depth cameras; stored as its index, so older
+  readers refuse a depth clip rather than misreading it).
 - MAGIC = b"BRVID001"
 - HEADER_STRUCT = struct.Struct(">8sIIII")
 - MAX_DIMENSION = 8192
@@ -149,6 +154,7 @@ Run from the repository root.
     print(len(clip["frames"]))
 """
 
+from fractions import Fraction
 import struct
 import zlib
 from pathlib import Path
@@ -332,7 +338,7 @@ V2_TIMESTAMP_STRUCT = struct.Struct(">Q")    # microseconds from the first frame
 FLAG_COMPRESSED = 0x0001
 FLAG_TIMESTAMPS = 0x0002
 KNOWN_FLAGS = FLAG_COMPRESSED | FLAG_TIMESTAMPS
-SPECTRA = ("visible", "near_infrared", "thermal_infrared", "other")
+SPECTRA = ("visible", "near_infrared", "thermal_infrared", "other", "depth")
 BIT_DEPTHS = (8, 16)
 MAX_RATE_TERM = 1_000_000
 
@@ -348,6 +354,17 @@ def _rate_terms(frame_rate) -> tuple:
         if isinstance(term, bool) or not isinstance(term, int) or not 0 < term <= MAX_RATE_TERM:
             raise VideoFormatError(f"frame rate terms must be whole numbers from 1 to {MAX_RATE_TERM}.")
     return num, den
+
+
+def rate_from_fps(fps):
+    """A frame rate as BRVID stores it: a whole number, or a (numerator,
+    denominator) pair with a denominator up to 1001 (12.5 is 25/2)."""
+    if isinstance(fps, bool) or not isinstance(fps, (int, float)) or not 0 < fps <= MAX_RATE_TERM:
+        raise VideoFormatError(f"fps must be a number above 0 and at most {MAX_RATE_TERM}.")
+    if float(fps).is_integer():
+        return int(fps)
+    fraction = Fraction(fps).limit_denominator(1001)
+    return (fraction.numerator, fraction.denominator)
 
 
 def _rate_value(num: int, den: int):

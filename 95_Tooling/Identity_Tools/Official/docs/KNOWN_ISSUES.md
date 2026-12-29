@@ -35,16 +35,18 @@ shows only what is still outstanding.
 | [KI-024](#ki-024-signature-keystroke-dna-saliva-and-breath-trust-their-input-files) | Signature, keystroke, DNA, saliva and breath trust their input files | High | Open: Official only; needs capture-device support |
 | [KI-025](#ki-025-saliva-and-breath-identification-are-unproven-and-breath-is-the-weakest-modality) | Saliva and breath identification are unproven, and breath is the weakest modality | Medium | Open: needs real samples |
 | [KI-026](#ki-026-dna-matching-counts-agreeing-loci-and-ignores-how-common-a-profile-is) | DNA matching counts agreeing loci and ignores how common a profile is | Medium | Open: Official only |
-| [KI-027](#ki-027-periocular-is-the-least-accurate-camera-modality) | Periocular is the least accurate camera modality | Medium | Open: Official only; needs real captures |
+| [KI-027](#ki-027-periocular-is-the-least-accurate-camera-modality) | Periocular is the least accurate camera modality | Medium | Partly fixed in Official 1.19.0; needs real captures |
 | [KI-028](#ki-028-combined-score-weights-are-not-fitted-to-data-and-assume-independent-modalities) | Combined-score weights are not fitted to data and assume independent modalities | Medium | Partly fixed in Official 1.14.0; needs real captures |
 | [KI-029](#ki-029-desktop-enrolment-takes-one-capture-per-modality-and-cannot-override-the-capture-checks) | Desktop enrolment takes one capture per modality and cannot override the capture checks | Low | Open: Official only |
 | [KI-030](#ki-030-calibrated-fusion-assumes-normal-score-models-and-the-shipped-workflow-fits-them-on-synthetic-people) | Calibrated fusion assumes normal score models, and the shipped workflow fits them on synthetic people | Medium | Open: Official only; needs real captures |
 | [KI-031](#ki-031-clearance-levels-and-calibrated-fusion-are-command-line-only) | Clearance levels and calibrated fusion are command-line only | Low | Open: Official only |
 | [KI-032](#ki-032-fingerprint-matching-drops-for-some-fingers-turned-more-than-about-5-degrees) | Fingerprint matching drops for some fingers turned more than about 5 degrees | Medium | Partly fixed in Official 1.16.0 |
 | [KI-034](#ki-034-the-desktop-does-not-lock-out-repeated-failures-or-refuse-replayed-probes) | The desktop does not lock out repeated failures or refuse replayed probes | Medium | Open: Official only |
-| [KI-035](#ki-035-progressive-jpeg-and-heic-photos-need-ffmpeg) | Progressive JPEG and HEIC photos need FFmpeg | Low | Open: Official only |
+| [KI-035](#ki-035-heic-webp-and-tiff-photos-need-ffmpeg) | HEIC, WebP and TIFF photos need FFmpeg | Low | Partly fixed in Official 1.19.0 |
 | [KI-036](#ki-036-cameras-and-scanners-were-not-tested-on-physical-devices) | Cameras and scanners were not tested on physical devices | Medium | Open: Official only |
 | [KI-037](#ki-037-the-desktop-has-no-camera-photo-import-or-badge-controls) | The desktop has no camera, photo import or badge controls | Low | Open: Official only |
+| [KI-038](#ki-038-knuckle-and-ecg-were-tuned-on-synthetic-data-only) | Knuckle and ECG were tuned on synthetic data only | Medium | Open: Official only; needs real captures |
+| [KI-039](#ki-039-a-lab-connector-runs-inside-identity-tools-and-identical-frames-are-refused) | A lab connector runs inside Identity Tools, and identical frames are refused | Medium | Open: Official only |
 
 Resolved issues are listed at the end of this file.
 
@@ -544,7 +546,7 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 
 - **Reported date:** 2026-12-28
 - **Severity:** Medium (wrong acceptances and rejections)
-- **Environment:** Official 1.13.0 and later; all platforms. The
+- **Environment:** Official 1.13.0 to 1.18.0; improved in 1.19.0. The
   `periocular` modality.
 - **Component:** `biometrics/features/periocular_features.py`
 - **Steps to Reproduce:**
@@ -563,6 +565,12 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Tried / Ruled out:** The threshold was chosen on a separate set of 25
   synthetic people to balance the two error rates; no threshold separates
   them cleanly.
+- **Update (1.19.0):** The crop is now shrunk by area averaging, and the
+  threshold is 0.89. On 40 held-out synthetic people (3,120 impostor and 80
+  genuine attempts) periocular accepted 5 impostors (0.16%) and rejected 2
+  genuine attempts (2.5%); 1.18.0 on the same people accepted 117 (3.75%) and
+  rejected 2. It is now comparable to ear on synthetic data, which says
+  nothing yet about real eyes.
 - **Next step:** Use periocular beside other modalities, for example with
   `verify --fusion`, where its weight (1.5) is below face and iris. A
   texture descriptor of the skin around the eye is the likely improvement;
@@ -741,33 +749,34 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   verification as `command_verify` does, with desktop tests on a machine
   with Tk.
 
-## KI-035: Progressive JPEG and HEIC photos need FFmpeg
+## KI-035: HEIC, WebP and TIFF photos need FFmpeg
 
 - **Reported date:** 2026-12-28
 - **Severity:** Low
 - **Environment:** Official 1.18.0 and later; any platform without FFmpeg.
-- **Component:** `biometrics/codecs/jpeg.py`, `biometrics/codecs/image_loader.py`
+- **Component:** `biometrics/codecs/image_loader.py`
 - **Steps to Reproduce:**
-  1. Save a photo as progressive JPEG (common for images downloaded from
-     the web), or take one on an iPhone set to HEIC.
-  2. Run `enroll --face photo.jpg`, or `import-image` without FFmpeg installed.
+  1. Take a photo on an iPhone set to HEIC, or save one as WebP or TIFF.
+  2. Run `enroll --face photo.heic`, or `import-image` without FFmpeg installed.
 - **Expected behavior:** The photo is read.
 - **Actual behavior:** It is refused with a message naming the format.
   `import-image` reads it when FFmpeg is installed; `enroll` and `verify`
   never call FFmpeg.
-- **Tried / Ruled out:** Baseline JPEG, which phones and cameras write by
-  default, is read in pure Python and matches libjpeg exactly on the test
-  images.
-- **Next step:** Add progressive decoding to `jpeg.py` (spectral selection
-  and successive approximation over the existing Huffman reader).
+- **Tried / Ruled out:** Baseline JPEG and, since 1.19.0, progressive JPEG
+  are read in pure Python; both matched libjpeg's grayscale output exactly
+  on the generated test images. Phones set to "Most Compatible" save JPEG.
+- **Next step:** Convert HEIC, WebP and TIFF with `import-image` on a
+  machine with FFmpeg, or set the camera to JPEG. A pure-Python HEIC reader
+  would need an HEVC decoder and is not planned.
 
 ## KI-036: Cameras and scanners were not tested on physical devices
 
 - **Reported date:** 2026-12-28
 - **Severity:** Medium
 - **Environment:** Official 1.18.0 and later.
-- **Component:** `hardware/cameras/ffmpeg_camera.py`,
-  `hardware/barcode/serial_port.py`, `hardware/cameras/folder_watch.py`
+- **Component:** `hardware/connectors/optional/ffmpeg_camera.py`,
+  `hardware/connectors/optional/serial_port.py`,
+  `hardware/cameras/folder_watch.py` (moved there in 1.19.0)
 - **Steps to Reproduce:**
   1. Run `devices`, then `capture face.pgm --camera "<name>"` with a real
      webcam, and `scan --port COM3` with a real serial scanner on Windows.
@@ -795,6 +804,55 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Tried / Ruled out:** Not attempted: the desktop tests cannot run in the
   development environment without Tk.
 - **Next step:** Add the controls with desktop tests on a machine with Tk.
+
+## KI-038: Knuckle and ECG were tuned on synthetic data only
+
+- **Reported date:** 2026-12-28
+- **Severity:** Medium (wrong acceptances and rejections on real people are unmeasured)
+- **Environment:** Official 1.19.0 and later; the `knuckle` and `ecg` modalities.
+- **Component:** `biometrics/features/knuckle_features.py`,
+  `biometrics/features/ecg_features.py`
+- **Steps to Reproduce:**
+  1. Enrol real knuckle crops or single-lead ECG recordings and verify
+     people against themselves and each other with `evaluate`.
+- **Expected behavior:** Error rates close to the synthetic benchmark.
+- **Actual behavior:** Not known. The thresholds (knuckle 0.43, ECG 0.82)
+  were chosen on 40 synthetic people and checked on 40 others. Published
+  ECG studies on real people report much weaker separation than the
+  synthetic heartbeats give, and heart rate, posture and electrode position
+  all change a real ECG. The ECG reader also trusts its file, like the
+  modalities in KI-024: a copied recording verifies.
+- **Tried / Ruled out:** Aligning the whole heartbeat at once was replaced
+  by aligning the P wave, QRS complex and T wave separately. On 40 held-out
+  synthetic people ECG still accepted 12 of 3,120 impostor attempts (0.38%)
+  and rejected 3 of 80 genuine ones; knuckle accepted none and rejected 1.
+  None of that says anything about real hearts or hands.
+- **Next step:** Run `evaluate` on consented real captures from the lab's
+  own devices and set thresholds from those results. Use ECG beside a
+  camera modality with `verify --fusion`, not alone.
+
+## KI-039: A lab connector runs inside Identity Tools, and identical frames are refused
+
+- **Reported date:** 2026-12-28
+- **Severity:** Medium
+- **Environment:** Official 1.19.0 and later; `--connector`, `connector-check`.
+- **Component:** `hardware/connectors/loader.py`, `hardware/connectors/contracts.py`
+- **Steps to Reproduce:**
+  1. Pass `--connector my_connector.py:MyCamera`.
+  2. Have the connector return the same frame bytes twice in a row.
+- **Expected behavior:** The connector is isolated from the rest of the
+  program, and a still scene from a camera with no sensor noise is accepted.
+- **Actual behavior:** The connector file is imported and run in the same
+  Python process, with the same rights as Identity Tools. Two byte-identical
+  frames in a row are refused as a probable replay, which can also refuse a
+  real camera that does heavy noise reduction on a still scene. HMAC tags
+  only show that data was not changed between a connector holding the key
+  and Identity Tools; they do not prove the data came from a real sensor.
+- **Tried / Ruled out:** `connector-check` tests a connector's output, not
+  its code.
+- **Next step:** Load only connectors you wrote or reviewed. If a camera is
+  refused for identical frames, add an option to allow it per connector,
+  after measuring how often real devices repeat frames.
 
 ---
 
