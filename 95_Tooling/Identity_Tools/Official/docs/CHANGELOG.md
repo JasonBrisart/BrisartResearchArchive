@@ -4,9 +4,6 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
-<<<<<<< Updated upstream
-## [1.28.0] - 2026-12-29 - Scan on Request, Remembered Choices and Camera Access
-=======
 ## [1.29.0] - 2026-12-29 - Official Live View: Camera Picture, Face Guide Box and Match Percentages
 
 This release answers what happens after a camera connects, in Official only. Live View, opened from the Hardware tab for a connected camera, shows the camera picture with a face guide box, and beside it every enrolled identity with its face match as a percentage, best first, under one decision line: who it is, that nobody matches, or that two profiles are too close to tell apart. It also fixes the first real-camera report: on a Surface laptop the front camera was found and opened, but Connect failed because the first picture was flat.
@@ -39,8 +36,7 @@ Not run: Live View on a real display or with real faces (KI-043), so real match 
 
 ---
 
-## [1.28.0] - 2026-12-29 - Official Hardware Review: Scan on Request, Remembered Choices and Private Camera Access
->>>>>>> Stashed changes
+## [1.28.0] - 2026-12-29 - Scan on Request, Remembered Choices and Camera Access
 
 The Hardware tab no longer scans on its own; it scans when Scan for Devices is pressed. Its options, the devices added by address, the folder stills were last saved to and the camera last connected are now remembered between runs. The review also found that a connected camera was readable by any program on the computer, that a camera shared by one program could not be used from another, and three Hardware tab faults; all are fixed below.
 
