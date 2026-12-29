@@ -34,7 +34,7 @@ trained biometric model or a cloud recognition service.
 | Keystroke | CSV key timings: `key,down_ms,up_ms` | Key, hold time and key-to-key time for each of up to 64 key presses |
 | DNA | CSV STR profile: `locus,allele_1,allele_2` | Allele pair at each of 23 STR loci plus Amelogenin |
 | Saliva | CSV spectrum: `wavenumber_cm1,intensity` | Background-removed, standardised spectrum from 450 to 1750 cm-1 |
-| Breath | CSV electronic-nose recording: `time_s` then one column per sensor | Shape of the response pattern across 4 to 32 sensors |
+| Breath | CSV electronic-nose recording: `time_s` then one column per sensor | Shape of the response pattern across 4 to 32 sensors, each sensor's response fitted with its drift removed (since 1.21.0; re-enrol breath) |
 | ECG | CSV single-lead recording: `time_s,ecg_mv`, 100 to 2000 Hz, 6 to 300 s | Average heartbeat (70 points, 10 ms apart) from the beats that agree with the median beat, plus mean RR interval |
 
 Supported input formats are narrower than all possible WAV, PNG, or video
@@ -61,8 +61,11 @@ templates have different shapes:
   way, and the score is one minus the smallest share of differing bits among
   the bits valid in both. Unrelated irises differ in about half their bits.
 - Face: each region is scored separately (the best correlation over small
-  shifts), and the overall score is their mean weighted by region importance
-  and image quality, so a hidden or blurred region counts for less.
+  shifts, searched both ways), and the overall score is their mean weighted
+  by region importance and image quality, so a hidden or blurred region
+  counts for less. Since 1.21.0 the crop is area-averaged and each edge
+  direction is shared between two histogram bins; face templates from
+  1.20.x and earlier must be enrolled again.
   `verify` prints the region scores under the face line.
 - Periocular and ear: the best correlation between the enrolled descriptor
   and the probe's at shifts of up to 2 pixels. Since 1.19.0 the crop is
@@ -352,8 +355,12 @@ liveness checks.
 ## Photos, cameras and scanners
 
 Image modalities read files by their content: baseline JPEG (with the phone's
-EXIF rotation applied), PNG of any colour type and depth, BMP, and grayscale
-or black-and-white Netpbm. Colour becomes grayscale with the BT.601 weights.
+EXIF rotation applied), PNG of any colour type and depth, BMP, Netpbm
+(grayscale, black-and-white and, since 1.21.0, colour PPM), and since 1.21.0
+TIFF: the first image of a strip-organised file, uncompressed, PackBits, LZW
+or Deflate, bilevel, grayscale, palette, RGB or RGBA, 8 or 16 bits per sample,
+with or without the horizontal predictor. Tiled, JPEG-compressed and CMYK TIFF
+are refused, and the TIFF orientation tag is not applied. Colour becomes grayscale with the BT.601 weights.
 A photo can be passed straight to `enroll` or `verify`, but matchers expect a
 crop of the feature, so for a whole-scene photo use `import-image` first:
 
@@ -364,7 +371,7 @@ python cli.py biometrics import-image phone.jpg face.pgm --crop 820,410,900,900 
 `--crop` is in the original photo's pixels as a viewer shows it upright.
 Large JPEGs are decoded at 1/2, 1/4 or 1/8 size (`--max-decode-pixels`), which
 takes seconds instead of minutes in pure Python. Progressive JPEG is read
-too; TIFF, WebP and HEIC are not, so save those as JPEG, PNG or BMP first.
+too; WebP and HEIC are not, so save those as JPEG, PNG or BMP first.
 
 `capture OUT --camera http://...` takes a still from a network camera's
 snapshot or Motion-JPEG URL after letting exposure settle for `--skip`

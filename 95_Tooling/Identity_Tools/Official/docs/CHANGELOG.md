@@ -4,6 +4,60 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.21.0] - 2026-12-28 - Official TIFF and Colour PPM Readers, Sharper Face Matching, Drift-Corrected Breath
+
+This release improves the image readers and the face and breath matchers, in Official only. TIFF scans and colour PPM images now load in pure Python, and the JPEG decoder skips zero coefficients when it rebuilds each block. Face templates are built from an area-averaged crop with each edge direction shared between two histogram bins, and are compared with shifts searched both ways. Breath recordings have each sensor's straight-line drift removed before the pattern is taken, and a recording that is only drift is refused.
+
+Face and breath templates change meaning: both are now template version 2, and verifying against a face or breath template enrolled by 1.20.x or earlier stops with a message to enrol that modality again. Every other template, the keyring, vault, record and BRVID formats are unchanged. On held-out synthetic people, face false accepts fell from 88 of 3,120 attempts to 0 with no false rejects, and breath false accepts fell from 103 to 20 while false rejects rose from 0 to 1 of 80. These are synthetic results only. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`biometrics/codecs/tiff.py`.** `decode()` reads the first image of a little- or big-endian strip TIFF: uncompressed, PackBits, LZW and Deflate; bilevel (either white value), grayscale, palette, RGB and RGBA; 8 or 16 bits per sample (16-bit scaled to 8); and the horizontal predictor. Tiled, JPEG-compressed and CMYK files, strips outside the file and oversized images are refused with `TiffError`. The orientation tag is not applied (KI-035).
+- **`biometrics/codecs/pgm.py`:** P3 (text) and P6 (binary) colour PPM, converted to grayscale with the BT.601 weights already used for other colour formats.
+- **`biometrics/features/breath_features.py`:** `_fitted_responses()` fits every sensor's response to one shared exposure curve plus a straight line in time and keeps only the exposure part; `_line_share()` and `MAX_LINE_SHARE` (0.98) refuse a recording whose shared curve is itself a straight line, because that is drift and not an exhalation.
+- **`biometrics/features/gradient_histograms.py`:** `gradient_field(..., soft=True)` splits each pixel's weight between the two nearest direction bins; `cell_histograms()` accepts both forms. Callers that do not ask for it are unchanged.
+- **Tests:** `biometrics/tests/test_reader_accuracy_121.py` (10): TIFF built byte by byte for every compression, strips, predictor, 16-bit big-endian, palette and bilevel, plus refusals; colour PPM; soft binning; symmetric face scores; breath drift removal; a drift-only recording refused; and 75 generated exhalations all accepted.
+
+### Changed
+
+- **`biometrics/features/face_features.py`:** the crop is shrunk by area averaging, descriptors use soft direction bins, and each region's best shift is searched from both templates, so `compare(a, b)` equals `compare(b, a)`.
+- **`biometrics/engine/modalities.py`:** face threshold 0.78 → 0.93 and breath 0.80 → 0.88, chosen on synthetic set `seed121a` and measured on `seed121b`; face and breath template versions 1 → 2.
+- **`biometrics/codecs/jpeg.py`:** `_idct_into()` skips zero coefficients. Pixels are unchanged on the generated test photos; a smooth 640x480 photo decoded about 20% faster and a noisy one about the same.
+- **`biometrics/codecs/image_loader.py`:** TIFF is recognised by content, and `.ppm`, `.tif` and `.tiff` are accepted; `gui/core/constants.py` adds them to the desktop's image picker.
+- **`biometrics/tests/test_face_features.py`:** the pinned face template hash is the 1.21.0 one (`test_the_template_is_unchanged_since_1_21_0`). **`biometrics/tests/test_recognition_accuracy.py`:** expects face and breath version 2.
+- **Documentation:** `biometrics/README.md` lists the new formats and the face and breath changes; `docs/KNOWN_ISSUES.md` KI-035 is now "HEIC, WebP and some TIFF photos are not read", and KI-025 gives the new breath numbers.
+
+### Tests
+
+The fast suite ran 843 tests without `97_Encryption` beside `95_Tooling`: 593 passed, 44 were skipped because Tk is unavailable, and the 206 failures and errors are the same tests, with the same encryption-not-found cause, as in the 1.20.1 run. Held-out benchmark (`seed121b`, 40 synthetic people, 3 captures each, 80 genuine and 3,120 impostor attempts), 1.20.1 against 1.21.0 at each release's own threshold:
+
+| Modality | 1.20.1 false accepts | 1.20.1 false rejects | 1.21.0 false accepts | 1.21.0 false rejects |
+| --- | --- | --- | --- | --- |
+| Face | 88 (2.82%) | 0 | 0 | 0 |
+| Breath | 103 (3.30%) | 0 | 20 (0.64%) | 1 (1.25%) |
+
+Face genuine scores were all at least 0.939 and impostor scores at most 0.911. Breath genuine and impostor scores still overlap (genuine as low as 0.875, impostor as high as 0.948), so no breath threshold separates them. A TIFF and a colour PPM of the same face went through `import-image` and gave byte-identical PGM files. Fuzzing fed 339,668 damaged TIFF files to the TIFF reader; every one either decoded or was refused with `TiffError`.
+
+Not run: TIFF files from real scanners, any real face or breath data, the slow real-KDF suite, and desktop tests, which need Tk.
+
+---
+
+## [1.20.1] - 2026-12-28 - Official Brisart-Only Wording in Documentation, Tests and Changelog
+
+This release changes wording only, in Official. The documentation, the test files and every changelog entry now name no outside software: past entries describe the camera connector removed in 1.20.0 as an outside video program, and test fixtures are described as recorded reference pixels. Code behaviour, file formats, templates and data are unchanged; LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Changed
+
+- **`docs/CHANGELOG.md`:** the 1.18.0, 1.19.0 and 1.20.0 entries and an older desktop entry no longer name outside programs or libraries; what each release did is unchanged.
+- **`biometrics/tests/test_photo_formats.py`:** `test_matches_libjpeg` and `test_progressive_matches_libjpeg` are renamed `test_matches_reference_pixels` and `test_progressive_matches_reference_pixels`; the expected pixels and checks are the same.
+- **`biometrics/tests/test_avi_mjpeg.py`, `hardware/tests/test_cameras.py`, `docs/KNOWN_ISSUES.md` (KI-035):** the same wording change in headers.
+
+### Tests
+
+The fast suite ran 833 tests without `97_Encryption` beside `95_Tooling`: 583 passed, 44 were skipped because Tk is unavailable, and the 206 failures and errors are the same tests, with the same encryption-not-found cause, as in the 1.20.0 run.
+
+---
+
 ## [1.20.0] - 2026-12-28 - Official All-Brisart Device Connections: Network Cameras, MJPEG AVI Import and Direct Windows Serial
 
 This release removes the last connector that depended on an outside program, in Official only. Every connection Identity Tools makes is now its own Python code: nothing outside Python is installed, imported or run. Network cameras are read by a new built-in `http-camera` connector with its own HTTP client and the existing image readers. Video files become BRVID002 through a new Motion-JPEG AVI reader, or from a folder of numbered images. The serial connector now configures Windows COM ports through the Windows serial API directly instead of running the `mode` command, and the desktop no longer runs an outside program to show a folder.

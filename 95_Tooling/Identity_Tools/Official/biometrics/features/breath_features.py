@@ -21,9 +21,13 @@ Public interface:
 - MAX_SENSORS / FEATURE_VECTOR_LENGTH -- The template layout.
 
 The first BASELINE_FRACTION of rows (at least MIN_BASELINE_ROWS) is clean
-air: each sensor's mean there is its baseline. After it, each reading becomes
-a change relative to baseline, and a sensor's response is the mean of its
-largest quarter of changes, taken as a magnitude. The template keeps the
+air: each sensor's mean there is its baseline, and each reading becomes a
+change relative to it. The mean change across sensors is the exhalation's
+shared exposure curve; each sensor's response is the size of its fit to that
+curve, with a straight-line drift fitted alongside and discarded (since
+1.21.0; before, the mean of each sensor's largest quarter of changes, which
+let drift into the pattern). The check that the sensors responded at all
+still uses the largest quarter of changes. The template keeps the
 logarithm of each response minus the mean logarithm across sensors -- the
 shape of the pattern, not its size -- so a deeper or shallower breath (which
 scales every sensor alike) does not matter.
@@ -50,13 +54,17 @@ Settings / parameters
 - MIN_RESPONSE = 0.01 -- Least relative change on the strongest sensor.
 - RESPONSE_FLOOR = 1e-4 -- Smallest response before taking its logarithm.
 - MAX_DIFFERENCE = 0.5 -- RMS log difference that scores 0.
+- MAX_LINE_SHARE = 0.98 -- A recording whose shared exposure curve is this
+  close to a straight line is drift, not breath, and is refused.
 - FEATURE_VECTOR_LENGTH = 2 + 32 -- Sensor count, sensor-set id, then the
   pattern (unused slots 0).
-- The default match threshold, 0.80, lives in biometrics/engine/modalities.py.
+- The default match threshold, 0.88 since 1.21.0, lives in biometrics/engine/modalities.py.
 
 Edge cases
 ----------
 - A first column named time_s, time, t, seconds or timestamp is skipped.
+- extract_*() raise BreathFeatureError when the shared exposure curve is a
+  straight line (drift alone) or cannot be told apart from one.
 - extract_*() raise BreathFeatureError for too few or too many sensors or
   rows, repeated sensor names, a zero baseline, no rows after the baseline, or
   sensors that barely respond; a malformed CSV raises
@@ -101,6 +109,7 @@ MIN_BASELINE_ROWS = 3
 MIN_RESPONSE = 0.01
 RESPONSE_FLOOR = 1e-4
 MAX_DIFFERENCE = 0.5
+MAX_LINE_SHARE = 0.98
 HEADER_LENGTH = 2
 FEATURE_VECTOR_LENGTH = HEADER_LENGTH + MAX_SENSORS
 _TIME_COLUMNS = ("time_s", "time", "t", "seconds", "timestamp")
@@ -132,17 +141,60 @@ def extract_from_readings(names: list, readings: list) -> list:
     relative = [[(row[i] - baseline[i]) / abs(baseline[i]) for i in range(count)] for row in readings[settle:]]
     if len(relative) < 2:
         raise BreathFeatureError("the recording has no exhalation after the baseline.")
-    response = []
+    peak = []
     for i in range(count):
         trace = [row[i] for row in relative]
         strongest = sorted(trace, key=abs)[-max(1, len(trace) // 4):]
-        response.append(abs(sum(strongest) / len(strongest)))
-    if max(response) < MIN_RESPONSE:
+        peak.append(abs(sum(strongest) / len(strongest)))
+    if max(peak) < MIN_RESPONSE:
         raise BreathFeatureError("the sensors barely responded; was there an exhalation?")
+    response = _fitted_responses(readings, baseline, count)
     logs = [math.log(max(r, RESPONSE_FLOOR)) for r in response]
     centre = sum(logs) / count
     pattern = [round(v - centre, 6) for v in logs]
     return [float(count), sensor_set_id(names)] + pattern + [0.0] * (MAX_SENSORS - count)
+
+
+def _line_share(values: list, ramp: list) -> float:
+    """Share of the variance of ``values`` a straight line a + b * t explains."""
+    n = len(values)
+    mv, mt = sum(values) / n, sum(ramp) / n
+    svv = sum((v - mv) ** 2 for v in values)
+    stt = sum((s - mt) ** 2 for s in ramp)
+    if svv <= 0 or stt <= 0:
+        return 1.0
+    svt = sum((v - mv) * (s - mt) for v, s in zip(values, ramp))
+    return svt * svt / (svv * stt)
+
+
+def _fitted_responses(readings: list, baseline: list, count: int) -> list:
+    """Each sensor's response to the breath with its slow drift removed.
+
+    Every sensor sees the same exhalation, so the mean relative change across
+    sensors is the shared exposure curve e(t). Each sensor's relative change
+    is fitted, by least squares over the whole recording, as r * e(t) plus a
+    straight-line drift d * t; ``abs(r)`` is the response. Drift no longer
+    leaks into the response the way it did when the peak readings were
+    averaged directly.
+    """
+    relative = [[(row[i] - baseline[i]) / abs(baseline[i]) for i in range(count)] for row in readings]
+    total = len(relative)
+    exposure = [sum(row) / count for row in relative]
+    ramp = [k / total for k in range(total)]
+    if _line_share(exposure, ramp) > MAX_LINE_SHARE:
+        raise BreathFeatureError("the readings only drift in a straight line; no exhalation was recorded.")
+    see = sum(e * e for e in exposure)
+    stt = sum(s * s for s in ramp)
+    set_ = sum(e * s for e, s in zip(exposure, ramp))
+    det = see * stt - set_ * set_
+    if see <= 0 or det <= 1e-12 * see * stt:
+        raise BreathFeatureError("the exhalation cannot be told apart from sensor drift.")
+    out = []
+    for i in range(count):
+        sey = sum(e * row[i] for e, row in zip(exposure, relative))
+        sty = sum(s * row[i] for s, row in zip(ramp, relative))
+        out.append(abs((sey * stt - sty * set_) / det))
+    return out
 
 
 def extract_from_file(path) -> list:

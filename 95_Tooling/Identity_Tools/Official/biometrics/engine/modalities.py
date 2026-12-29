@@ -72,15 +72,16 @@ biometrics/tests/test_new_modalities_119.py.
 Settings / parameters
 ---------------------
 - DEFAULT_THRESHOLDS -- voice 0.85, fingerprint 0.80, video 0.75, iris 0.72,
-  face 0.78, ear 0.79, palmprint 0.42, hand_geometry 0.32, gait 0.56,
-  signature 0.45, keystroke 0.50, dna 0.95, saliva 0.92, breath 0.80,
+  face 0.93, ear 0.79, palmprint 0.42, hand_geometry 0.32, gait 0.56,
+  signature 0.45, keystroke 0.50, dna 0.95, saliva 0.92, breath 0.88,
   periocular 0.89, finger_vein 0.83, palm_vein 0.70, knuckle 0.43, ecg 0.82.
   Scores are on each module's own scale, so the numbers are not comparable
-  across modalities. The 1.12.0, 1.13.0 and 1.19.0 thresholds were chosen on
+  across modalities. The 1.12.0, 1.13.0, 1.19.0 and 1.21.0 thresholds were chosen on
   one set of synthetic subjects and measured on another (see
   docs/CHANGELOG.md); dna 0.95 tolerates one differing locus in twenty.
 - TEMPLATE_VERSIONS -- voice 2, fingerprint 2, ear 2 and periocular 2 (area
-  resizing since 1.19.0), every other modality 1.
+  resizing since 1.19.0), face 2 and breath 2 (new extractors in 1.21.0),
+  every other modality 1.
   Raised whenever an extractor changes what its values mean. Enrolment
   stores it with the template; verification refuses a template of another
   version, which catches a change that keeps the template length. Templates
@@ -143,7 +144,7 @@ DEFAULT_THRESHOLDS = {
     "fingerprint": 0.80,
     "video": 0.75,
     "iris": 0.72,
-    "face": 0.78,
+    "face": 0.93,
     "ear": 0.79,
     "palmprint": 0.42,
     "hand_geometry": 0.32,
@@ -152,7 +153,7 @@ DEFAULT_THRESHOLDS = {
     "keystroke": 0.50,
     "dna": 0.95,
     "saliva": 0.92,
-    "breath": 0.80,
+    "breath": 0.88,
     "periocular": 0.89,
     "finger_vein": 0.83,
     "palm_vein": 0.70,
@@ -165,7 +166,7 @@ TEMPLATE_VERSIONS = {
     "fingerprint": 2,
     "video": 1,
     "iris": 1,
-    "face": 1,
+    "face": 2,
     "ear": 2,
     "palmprint": 1,
     "hand_geometry": 1,
@@ -174,7 +175,7 @@ TEMPLATE_VERSIONS = {
     "keystroke": 1,
     "dna": 1,
     "saliva": 1,
-    "breath": 1,
+    "breath": 2,
     "periocular": 2,
     "finger_vein": 1,
     "palm_vein": 1,

@@ -212,8 +212,9 @@ def decode_any(data: bytes) -> dict:
     """Parse any grayscale or black-and-white Netpbm image to 8-bit grayscale.
 
     Accepts P1 (plain black-and-white), P2 (plain grayscale), P4 (binary
-    black-and-white) and P5 (binary grayscale, 8-bit or 16-bit big-endian,
-    maxval 1 to 65535). Returns ``{"width", "height", "maxval": 255,
+    black-and-white), P5 (binary grayscale, 8-bit or 16-bit big-endian,
+    maxval 1 to 65535), and since 1.21.0 P3 and P6 colour, converted with the
+    BT.601 weights. Returns ``{"width", "height", "maxval": 255,
     "pixels", "source_format"}`` with samples scaled to 0-255. In PBM a 1 bit
     is black, so it becomes 0 and a 0 bit becomes 255.
     """
@@ -221,8 +222,8 @@ def decode_any(data: bytes) -> dict:
         raise PgmFormatError("image data must be bytes.")
     data = bytes(data)
     magic = data[:2]
-    if magic not in (b"P1", b"P2", b"P4", b"P5"):
-        raise PgmFormatError("not a PBM (P1/P4) or PGM (P2/P5) file.")
+    if magic not in (b"P1", b"P2", b"P3", b"P4", b"P5", b"P6"):
+        raise PgmFormatError("not a PBM (P1/P4), PGM (P2/P5) or PPM (P3/P6) file.")
     offset = 2
     width, offset = _read_int_token(data, offset, "width")
     height, offset = _read_int_token(data, offset, "height")
@@ -247,7 +248,9 @@ def decode_any(data: bytes) -> dict:
     maxval, offset = _read_int_token(data, offset, "maxval")
     if not 0 < maxval <= 65535:
         raise PgmFormatError("maxval must be from 1 to 65535.")
-    if magic == b"P2":
+    channels = 3 if magic in (b"P3", b"P6") else 1
+    count *= channels
+    if magic in (b"P2", b"P3"):
         samples = _ascii_samples(data, offset, count, maxval)
     else:
         if offset >= len(data) or data[offset:offset + 1] not in b" \t\r\n":
@@ -263,11 +266,12 @@ def decode_any(data: bytes) -> dict:
             samples = [(raw[2 * i] << 8) | raw[2 * i + 1] for i in range(count)]
         if any(v > maxval for v in samples):
             raise PgmFormatError(f"a sample is above maxval {maxval}.")
-    if maxval == 255:
-        pixels = bytes(samples)
-    else:
-        pixels = bytes((v * 255 + maxval // 2) // maxval for v in samples)
-    return {"width": width, "height": height, "maxval": 255, "pixels": pixels,
+    if maxval != 255:
+        samples = [(v * 255 + maxval // 2) // maxval for v in samples]
+    if channels == 3:       # colour to gray with the BT.601 weights, as the PNG and BMP readers do
+        samples = [(samples[i] * 299 + samples[i + 1] * 587 + samples[i + 2] * 114 + 500) // 1000
+                   for i in range(0, count, 3)]
+    return {"width": width, "height": height, "maxval": 255, "pixels": bytes(samples),
             "source_format": magic.decode("ascii")}
 
 

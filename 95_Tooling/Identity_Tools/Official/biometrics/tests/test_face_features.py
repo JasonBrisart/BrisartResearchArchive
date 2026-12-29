@@ -146,12 +146,12 @@ class FaceInputTests(unittest.TestCase):
         with self.assertRaises(face_features.FaceFeatureError):
             face_features.region_scores([0.0] * 10, [0.0] * 12)
 
-    def test_the_template_is_unchanged_since_1_11_0(self):
+    def test_the_template_is_unchanged_since_1_21_0(self):
         image = sample_generator.generate_face_pixels("pinned", offset=(1, -1), light=0.2)
         vector = face_features.extract_from_pixels(image["width"], image["height"], image["pixels"])
         self.assertEqual(
             hashlib.sha256(json.dumps(vector).encode()).hexdigest(),
-            "8acb5cc54b486ae3b35a5510f25154786fd89a85c1d13e89be36dcb312207f9c")
+            "e8c85ef3ee8ff3daa2b685869f525ce632adcc9fde0494bc7371bbc226fc220e")
 
     def test_non_finite_values_score_zero(self):
         good = _template(sample_generator.generate_face_pixels("alice"))

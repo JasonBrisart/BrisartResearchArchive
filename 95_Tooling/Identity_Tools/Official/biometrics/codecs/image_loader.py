@@ -6,8 +6,8 @@ Purpose
 Format-agnostic image loading. Files are recognised by their content, so
 photos from phones, webcams, IP cameras, fingerprint/palm/vein scanner SDKs
 and document scanners load as they are: JPEG (baseline and progressive), PNG (any colour
-type), BMP, and grayscale or black-and-white Netpbm. Everything comes back
-as 8-bit grayscale.
+type), BMP, TIFF (strips; uncompressed, PackBits, LZW or Deflate) and Netpbm
+of every kind. Everything comes back as 8-bit grayscale.
 
 Public interface:
 - class UnsupportedImageFormatError(ValueError) -- Raised for a file in no
@@ -30,7 +30,7 @@ Communication / relationships
 -----------------------------
 Depends on (project modules):
 - biometrics.codecs.pgm (biometrics/codecs/pgm.py)
-- biometrics.codecs.png, jpeg, bmp
+- biometrics.codecs.png, jpeg, bmp, tiff
 Standard library: pathlib.
 Imported by: every image modality's features module, capture_quality,
 presentation_attack, the import-image command and the camera capture code.
@@ -52,8 +52,8 @@ Edge cases
 
 Known limitations
 -----------------
-- Colour PPM, TIFF, HEIC, WebP, GIF and camera RAW are not read; save such
-  images as JPEG, PNG or BMP first (KI-035).
+- HEIC, WebP, GIF, camera RAW, and tiled or JPEG-compressed TIFF are not
+  read; save such images as JPEG, PNG, BMP or plain TIFF first (KI-035).
 
 Examples
 --------
@@ -69,9 +69,10 @@ values the caller supplies.
 
 from pathlib import Path
 
-from biometrics.codecs import bmp, jpeg, pgm, png
+from biometrics.codecs import bmp, jpeg, pgm, png, tiff
 
-READ_SUFFIXES = (".pgm", ".pbm", ".pnm", ".png", ".jpg", ".jpeg", ".jpe", ".jfif", ".bmp", ".dib")
+READ_SUFFIXES = (".pgm", ".pbm", ".pnm", ".ppm", ".png", ".jpg", ".jpeg", ".jpe", ".jfif", ".bmp", ".dib",
+                 ".tif", ".tiff")
 WRITE_SUFFIXES = (".pgm", ".pbm", ".png")
 MAX_FILE_BYTES = 256 * 1024 * 1024   # no camera or scanner image is near this
 
@@ -81,14 +82,16 @@ class UnsupportedImageFormatError(ValueError):
 
 
 def sniff(data: bytes) -> str:
-    """The format named by the file's first bytes: "png", "jpeg", "bmp", "netpbm" or ""."""
+    """The format named by the file's first bytes: "png", "jpeg", "bmp", "tiff", "netpbm" or ""."""
     if data[:8] == png.PNG_SIGNATURE:
         return "png"
     if data[:2] == b"\xff\xd8":
         return "jpeg"
     if data[:2] == b"BM":
         return "bmp"
-    if data[:2] in (b"P1", b"P2", b"P4", b"P5"):
+    if data[:4] in (b"II*\0", b"MM\0*"):
+        return "tiff"
+    if data[:2] in (b"P1", b"P2", b"P3", b"P4", b"P5", b"P6"):
         return "netpbm"
     return ""
 
@@ -102,11 +105,13 @@ def decode_image(data: bytes, max_pixels: int = jpeg.MAX_OUTPUT_PIXELS) -> dict:
         return jpeg.decode(data, max_pixels=max_pixels)
     if kind == "bmp":
         return bmp.decode(data)
+    if kind == "tiff":
+        return tiff.decode(data)
     if kind == "netpbm":
         return pgm.decode_any(data)
     raise UnsupportedImageFormatError(
-        "not a PNG, JPEG, BMP or grayscale/black-and-white Netpbm image "
-        "(colour PPM, TIFF, HEIC, WebP and camera RAW files need converting first).")
+        "not a PNG, JPEG, BMP, TIFF or Netpbm image "
+        "(HEIC, WebP, GIF and camera RAW files need converting first).")
 
 
 def load_image(path, max_pixels: int = jpeg.MAX_OUTPUT_PIXELS) -> dict:

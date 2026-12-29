@@ -42,7 +42,7 @@ shows only what is still outstanding.
 | [KI-031](#ki-031-clearance-levels-and-calibrated-fusion-are-command-line-only) | Clearance levels and calibrated fusion are command-line only | Low | Open: Official only |
 | [KI-032](#ki-032-fingerprint-matching-drops-for-some-fingers-turned-more-than-about-5-degrees) | Fingerprint matching drops for some fingers turned more than about 5 degrees | Medium | Partly fixed in Official 1.16.0 |
 | [KI-034](#ki-034-the-desktop-does-not-lock-out-repeated-failures-or-refuse-replayed-probes) | The desktop does not lock out repeated failures or refuse replayed probes | Medium | Open: Official only |
-| [KI-035](#ki-035-heic-webp-and-tiff-photos-are-not-read) | HEIC, WebP and TIFF photos are not read | Low | Open: Official only |
+| [KI-035](#ki-035-heic-webp-and-some-tiff-photos-are-not-read) | HEIC, WebP and some TIFF photos are not read | Low | Open: Official only |
 | [KI-036](#ki-036-cameras-and-scanners-were-not-tested-on-physical-devices) | Cameras and scanners were not tested on physical devices | Medium | Open: Official only |
 | [KI-037](#ki-037-the-desktop-has-no-camera-photo-import-or-badge-controls) | The desktop has no camera, photo import or badge controls | Low | Open: Official only |
 | [KI-038](#ki-038-knuckle-and-ecg-were-tuned-on-synthetic-data-only) | Knuckle and ECG were tuned on synthetic data only | Medium | Open: Official only; needs real captures |
@@ -184,8 +184,8 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   3. Compare the rates at which the right person is rejected and the wrong
      person is accepted with the intended operating point.
 - **Expected behavior:** The default thresholds (voice 0.85, fingerprint 0.80,
-  video 0.75; in Official also iris 0.72 and face 0.78, and from 1.12.0 and
-  1.13.0 the thresholds listed in `biometrics/engine/modalities.py`) give a low
+  video 0.75; in Official also iris 0.72 and face 0.93, and from 1.12.0 on
+  the thresholds listed in `biometrics/engine/modalities.py`) give a low
   false-acceptance rate and an acceptable false-rejection rate on the capture
   devices actually in use.
 - **Actual behavior:** Unknown. The score mappings (`DISTANCE_SCALE` in the
@@ -500,13 +500,17 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   person has a stable chemical pattern, and the synthetic generators are
   built that way; real saliva and breath change with food, drink,
   medication, illness and time of day, and electronic-nose sensors drift.
-  Even on the synthetic benchmark, breath accepts 2.1% of impostors at its
-  default threshold of 0.80, the most of any modality.
+  Even on the synthetic benchmark, breath is the weakest modality: since
+  1.21.0 it accepted 20 of 3,120 held-out synthetic impostor attempts
+  (0.64%) and rejected 1 of 80 genuine attempts at its threshold of 0.88,
+  and its genuine and impostor scores still overlap.
 - **Tried / Ruled out:** Breath was first compared by correlation of
   normalised response, rise and area patterns; impostors scored as high as
   the same person, because every person's pattern shares the array's
-  overall shape. The log-ratio pattern used now separates synthetic people
-  far better but not completely.
+  overall shape. The log-ratio pattern separates synthetic people far
+  better but not completely. Since 1.21.0 each sensor's response is fitted
+  to a shared exposure curve plus a straight-line drift before the pattern is
+  taken, which removes linear sensor drift but not other drift shapes.
 - **Next step:** Collect real samples from several people over several days
   with one instrument, measure how much a person varies against how much
   people differ, and drop or re-tune the modalities from that. Until then,
@@ -749,7 +753,7 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   verification as `command_verify` does, with desktop tests on a machine
   with Tk.
 
-## KI-035: HEIC, WebP and TIFF photos are not read
+## KI-035: HEIC, WebP and some TIFF photos are not read
 
 - **Reported date:** 2026-12-28
 - **Severity:** Low
@@ -763,9 +767,15 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Tried / Ruled out:** Baseline JPEG and, since 1.19.0, progressive JPEG
   are read in pure Python; both matched the recorded reference pixels exactly
   on the generated test images. Phones set to "Most Compatible" save JPEG.
+  Since 1.21.0, strip TIFF (uncompressed, PackBits, LZW, Deflate) is read;
+  tiled, JPEG-compressed and CMYK TIFF are still refused, and a TIFF
+  orientation tag is ignored, so a rotated scan is matched as stored. The
+  TIFF reader was checked against files built by its tests, not files from
+  real scanners.
 - **Next step:** Set the camera to JPEG, or save the photo as JPEG, PNG or
-  BMP first. Uncompressed TIFF is the most likely next reader; HEIC would
-  need an HEVC decoder and is not planned.
+  BMP first. HEIC would need an HEVC decoder and is not planned. Check the
+  TIFF reader against real scanner output, and apply or refuse the
+  orientation tag.
 
 ## KI-036: Cameras and scanners were not tested on physical devices
 

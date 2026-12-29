@@ -12,30 +12,31 @@ Public interface:
 - local_normalise(rows, window, floor) -- Each pixel relative to the mean and
   spread of its own window x window neighbourhood, so lighting level and
   contrast matter little.
-- gradient_field(rows, bins) -- 3 x 3 box smoothing, then central-difference
-  gradient magnitude and direction bin (``bins`` bins over 0-180 degrees) for
-  every pixel.
+- gradient_field(rows, bins, soft=False) -- 3 x 3 box smoothing, then
+  central-difference gradient magnitude and direction bin (``bins`` bins
+  over 0-180 degrees) for every pixel; with ``soft``, each direction is
+  shared between its two nearest bins (face since 1.21.0).
 - cell_histograms(field, box, grid, bins, edge_floor, quality_scale) -- For a
   pixel box (x0, y0, x1, y1), one direction histogram per grid cell weighted
-  by gradient magnitude, scaled to unit length, plus a 0-1 quality: the share
+  by gradient magnitude (split between two bins for a soft field), scaled to unit length, plus a 0-1 quality: the share
   of edge pixels that are strong, relative to ``quality_scale``.
 - correlation(x, y) -- Pearson correlation of two equal-length lists; -1.0
   when either is constant.
 
 Design notes:
 
-These are the same steps face_features used privately in 1.11.0, moved here
-unchanged when ear_features needed them, so a face template made by 1.11.0
-and one made now are identical for the same image.
+These are the steps face_features used privately in 1.11.0, moved here when
+ear_features needed them. Hard binning (the default) is unchanged, so ear and
+periocular templates are not affected by the soft option.
 
 Communication / relationships
 -----------------------------
 Standard library: math.
 Imported by:
-- biometrics/features/ear_features.py
-- biometrics/features/face_features.py
+- biometrics/features/ear_features.py, face_features.py, periocular_features.py,
+  vein_features.py
 Covered by tests: biometrics/tests/test_face_features.py,
-biometrics/tests/test_ear_features.py.
+biometrics/tests/test_body_modalities.py, biometrics/tests/test_reader_accuracy_121.py.
 
 Settings / parameters
 ---------------------
@@ -120,26 +121,40 @@ def _box_smooth(rows: list) -> list:
     return out
 
 
-def gradient_field(rows: list, bins: int) -> tuple:
-    """(magnitude rows, direction-bin rows) after 3 x 3 box smoothing."""
+def gradient_field(rows: list, bins: int, soft: bool = False) -> tuple:
+    """(magnitude rows, direction-bin rows) after 3 x 3 box smoothing.
+
+    With ``soft``, (magnitude rows, lower-bin rows, fraction rows): each
+    direction is split between its two nearest bin centres (wrapping at 180
+    degrees), so an edge turning slightly moves weight gradually between bins
+    instead of jumping from one to the next.
+    """
     rows = _box_smooth(rows)
     height, width = len(rows), len(rows[0])
     magnitude = [[0.0] * width for _ in range(height)]
     direction = [[0] * width for _ in range(height)]
+    fraction = [[0.0] * width for _ in range(height)] if soft else None
     for r in range(height):
         for c in range(width):
             gx = rows[r][min(c + 1, width - 1)] - rows[r][max(c - 1, 0)]
             gy = rows[min(r + 1, height - 1)][c] - rows[max(r - 1, 0)][c]
             magnitude[r][c] = math.hypot(gx, gy)
             angle = math.atan2(gy, gx) % math.pi
-            direction[r][c] = min(bins - 1, int(angle / math.pi * bins))
-    return magnitude, direction
+            if soft:
+                position = angle / math.pi * bins - 0.5
+                low = math.floor(position)
+                direction[r][c] = low % bins
+                fraction[r][c] = position - low
+            else:
+                direction[r][c] = min(bins - 1, int(angle / math.pi * bins))
+    return (magnitude, direction, fraction) if soft else (magnitude, direction)
 
 
 def cell_histograms(field: tuple, box: tuple, grid: tuple, bins: int,
                     edge_floor: float, quality_scale: float) -> tuple:
     """(unit-length histogram list, quality) for pixel box ``(x0, y0, x1, y1)``."""
-    magnitude, direction = field
+    magnitude, direction = field[0], field[1]
+    fraction = field[2] if len(field) == 3 else None
     height, width = len(magnitude), len(magnitude[0])
     x0, y0, x1, y1 = box
     cols, rows = grid
@@ -152,7 +167,13 @@ def cell_histograms(field: tuple, box: tuple, grid: tuple, bins: int,
             m = magnitude[r][c]
             if m < edge_floor:
                 continue
-            out[(cell_r * cols + cell_c) * bins + direction[r][c]] += m
+            base = (cell_r * cols + cell_c) * bins
+            if fraction is None:
+                out[base + direction[r][c]] += m
+            else:
+                f = fraction[r][c]
+                out[base + direction[r][c]] += m * (1.0 - f)
+                out[base + (direction[r][c] + 1) % bins] += m * f
             total += 1
             strong += m > 2 * edge_floor
     norm = math.sqrt(sum(v * v for v in out))

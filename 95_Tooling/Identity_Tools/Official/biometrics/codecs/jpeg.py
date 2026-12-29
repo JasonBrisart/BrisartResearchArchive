@@ -625,28 +625,34 @@ def _progressive_idct(frame, q, plane) -> None:
 
 
 def _idct_into(coef, n, basis, plane, pw, ox, oy):
+    # Separable IDCT that skips zero coefficients. Terms are added in the same
+    # order as a full sum, and a skipped term would only add 0.0, so every
+    # pixel is bit-for-bit what the full sum gives. The gain depends on how
+    # many coefficients are zero: smooth photos decode faster, noisy ones
+    # about the same.
     if n == 1:
         v = int(round(coef[0] / 8.0 + 128))
         plane[oy * pw + ox] = 0 if v < 0 else 255 if v > 255 else v
         return
-    tmp = []
+    rows = []
     for v in range(n):
         row = coef[v * 8:v * 8 + n]
-        if any(row):
-            tmp.append([sum(b[u] * row[u] for u in range(n)) for b in basis])
+        terms = [(u, c) for u, c in enumerate(row) if c]
+        if not terms:
+            continue
+        if len(terms) == 1:
+            u, c = terms[0]
+            rows.append((v, [b[u] * c for b in basis]))
         else:
-            tmp.append(None)
+            rows.append((v, [sum(b[u] * c for u, c in terms) for b in basis]))
     for y in range(n):
         by = basis[y]
+        acc = [128.0] * n
+        for v, t in rows:
+            w = by[v]
+            acc = [a + w * tx for a, tx in zip(acc, t)]
         base = (oy + y) * pw + ox
-        for x in range(n):
-            s = 128.0
-            for v in range(n):
-                t = tmp[v]
-                if t is not None:
-                    s += by[v] * t[x]
-            val = int(s + 0.5) if s > 0 else 0
-            plane[base + x] = 255 if val > 255 else val
+        plane[base:base + n] = bytes(0 if s <= 0 else 255 if s >= 254.5 else int(s + 0.5) for s in acc)
 
 
 def _finish(frame, plane, orientation) -> dict:

@@ -37,7 +37,8 @@ Settings / parameters
   any gui module is imported, so every tool package resolves.
 - APP_TITLE = "BrisartIdentityTools"
 - _MODALITY_FILETYPES -- File-dialog filters for the Biometrics enroll and
-  verify pickers, one per modality: WAV for voice; PGM/PNG for fingerprint,
+  verify pickers, one per modality: WAV for voice; JPEG, PNG, BMP, TIFF and
+  Netpbm images for fingerprint,
   iris, face, periocular, ear, palmprint, finger_vein, palm_vein, knuckle and
   hand_geometry; BRVID for video and gait; CSV
   for signature, keystroke, dna, saliva, breath and ecg. A modality with no entry
@@ -95,23 +96,23 @@ APP_TITLE = "BrisartIdentityTools"
 # require editing this table for the dialog to keep working.
 _MODALITY_FILETYPES = {
     "voice": [("WAV audio", "*.wav")],
-    "fingerprint": [("Fingerprint images", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
+    "fingerprint": [("Fingerprint images", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
     "video": [("BRVID clips", "*.brvid")],
-    "iris": [("Eye images", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
-    "face": [("Face crops", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
-    "ear": [("Ear crops", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
-    "palmprint": [("Palm images", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
-    "hand_geometry": [("Hand silhouettes", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
+    "iris": [("Eye images", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
+    "face": [("Face crops", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
+    "ear": [("Ear crops", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
+    "palmprint": [("Palm images", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
+    "hand_geometry": [("Hand silhouettes", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
     "gait": [("BRVID walking clips", "*.brvid")],
     "signature": [("Signature recordings", "*.csv")],
     "keystroke": [("Keystroke timings", "*.csv")],
     "dna": [("STR profiles", "*.csv")],
     "saliva": [("Saliva spectra", "*.csv")],
     "breath": [("Breath recordings", "*.csv")],
-    "periocular": [("Periocular crops", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
-    "finger_vein": [("Finger-vein images", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
-    "palm_vein": [("Palm-vein images", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
-    "knuckle": [("Knuckle crops", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
+    "periocular": [("Periocular crops", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
+    "finger_vein": [("Finger-vein images", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
+    "palm_vein": [("Palm-vein images", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
+    "knuckle": [("Knuckle crops", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
     "ecg": [("ECG recordings", "*.csv")],
 }
 
