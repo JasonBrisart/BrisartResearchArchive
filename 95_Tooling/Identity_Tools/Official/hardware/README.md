@@ -5,31 +5,55 @@ Optional device contracts and driver logic for the current application line.
 The supplied hardware modules are not required for ordinary Vault,
 Biometrics, or Packages workflows.
 
-They do not provide complete, ready-to-use physical-device connectivity.
+## What works with real devices today
+
+| Device | How it connects | Command |
+| --- | --- | --- |
+| USB barcode/QR scanner in keyboard mode (the factory default for most) | Types the code and Enter; nothing to install | `scan`, `badge link ID --port stdin`, `verify --badge-port stdin` |
+| USB virtual-COM or RS-232 barcode scanner | `COM3` on Windows, `/dev/ttyACM0` or `/dev/ttyUSB0` on Linux/macOS; `serial_port.py` | same, with `--port COM3` |
+| Webcams, built-in cameras, capture cards, UVC infrared cameras | FFmpeg (installed separately); `ffmpeg_camera.py` | `devices`, `capture OUT --camera NAME` |
+| IP / CCTV cameras | RTSP, HTTP/MJPEG or RTMP URL through FFmpeg | `capture OUT --camera rtsp://...` |
+| Video files from phones, dashcams, bodycams, DSLRs | FFmpeg | `import-video IN OUT.brvid` |
+| Phone and camera photos, scanner images | Built-in readers: baseline JPEG, PNG, BMP, Netpbm; other formats through FFmpeg | `import-image IN OUT.pgm`, or pass the file straight to `enroll`/`verify` |
+| Fingerprint, vein, iris and document scanners whose own software saves files | Watched folder; `folder_watch.py` | `capture OUT --from-folder DIR` |
+
+Development testing used FFmpeg's test pattern, generated video and image
+files, and a Linux pseudo-terminal standing in for a serial scanner. No
+physical scanner or camera was connected; test with your own devices before
+relying on them.
+
+Devices that need a vendor SDK or protocol library (PC/SC smart-card
+readers, ONVIF camera control, fingerprint sensors with live capture APIs)
+still need a caller-supplied binding, as described below.
 
 ## Architecture
 
 ```text
 hardware/
 ├── base/
-│   ├── device_base.py
-│   ├── camera_base.py
-│   ├── biometric_base.py
-│   ├── reader_base.py
-│   ├── pcsc_binding.py
-│   ├── onvif_transport.py
-│   └── biometric_binding.py
+│   ├── device_base.py, camera_base.py, biometric_base.py, reader_base.py, scanner_base.py
+│   ├── pcsc_binding.py, onvif_transport.py, biometric_binding.py, infrared_binding.py
+├── barcode/
+│   ├── barcode_scanner.py      # parses and checks scans
+│   └── serial_port.py          # keyboard-wedge and serial connections
 ├── cameras/
-│   ├── placeholder_camera.py
-│   └── onvif_camera.py
+│   ├── ffmpeg_camera.py        # webcams, IP cameras, video files via FFmpeg
+│   ├── folder_watch.py         # devices that save images to a folder
+│   ├── onvif_camera.py
+│   └── placeholder_camera.py
+├── infrared/
+│   └── infrared_scanner.py     # IR frame checks; FfmpegInfraredBinding feeds it
 ├── card_readers/
-│   ├── placeholder_reader.py
-│   └── pcsc_reader.py
+│   ├── pcsc_reader.py
+│   └── placeholder_reader.py
 ├── biometric/
-│   ├── placeholder_biometric.py
-│   └── fingerprint_scanner.py
+│   ├── fingerprint_scanner.py
+│   └── placeholder_biometric.py
 ├── drivers/
 │   └── placeholder_driver.py
+├── tests/
+│   ├── test_scanners.py
+│   └── test_cameras.py
 ├── exceptions.py
 ├── hardware_manager.py
 └── registry.py
@@ -123,10 +147,13 @@ there.
 
 ## Validation status
 
-No `hardware/tests/` suite is included in this snapshot.
+`hardware/tests/test_scanners.py` and `hardware/tests/test_cameras.py` cover
+the barcode, serial, infrared, FFmpeg and folder paths with fake sources, a
+pseudo-terminal and FFmpeg's test pattern (FFmpeg tests are skipped when it
+is not installed).
 
-The supplied ONVIF, PC/SC, and fingerprint-scanner logic has not been validated
-against physical devices as part of this repository's test suite.
+The ONVIF, PC/SC, fingerprint-scanner and all camera/scanner paths have not
+been validated against physical devices as part of this repository's test suite.
 
 Protocol and contract documentation describes intended behavior. It does not
 establish protocol conformance or correctness against every device.

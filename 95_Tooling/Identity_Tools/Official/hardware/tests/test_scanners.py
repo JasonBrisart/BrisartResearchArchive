@@ -4,20 +4,23 @@ File: hardware/tests/test_scanners.py
 Purpose
 -------
 Tests for hardware/barcode/barcode_scanner.py and
-hardware/infrared/infrared_scanner.py with fake sources: GS1 check digits,
+hardware/infrared/infrared_scanner.py with fake sources, and
+hardware/barcode/serial_port.py with in-memory bytes and (on Linux) a real
+pseudo-terminal standing in for a serial scanner: GS1 check digits,
 AIM identifiers, refusal of control characters, oversized and damaged
 scans; infrared frame checks (size, blank, saturated, illuminator), 16-bit
 frames, and clips written as BRVID002 near-infrared files that read back.
 
-Contains 8 test case(s) across 2 TestCase class(es).
+Contains 11 test case(s) across 3 TestCase class(es).
 
 Communication / relationships
 -----------------------------
 Depends on (project modules):
-- hardware.barcode.barcode_scanner, hardware.infrared.infrared_scanner,
+- hardware.barcode.barcode_scanner, hardware.barcode.serial_port,
+  hardware.infrared.infrared_scanner,
   hardware.base.infrared_binding, hardware.exceptions
 - biometrics.codecs.video
-Standard library: io, os, tempfile, unittest.
+Standard library: io, os, random, sys, tempfile, unittest.
 Discovered and run by tests/run_tests.py; nothing imports it.
 
 Settings / parameters
@@ -30,7 +33,7 @@ Edge cases
 
 Known limitations
 -----------------
-- No real scanner or camera is exercised.
+- No physical scanner or camera is exercised.
 
 Examples
 --------
@@ -42,11 +45,13 @@ Examples
 import io
 import os
 import random
+import sys
 import tempfile
 import unittest
 
 from biometrics.codecs import video
 from hardware.barcode import barcode_scanner as bs
+from hardware.barcode import serial_port
 from hardware.base.infrared_binding import InfraredBinding, InfraredBindingError
 from hardware.exceptions import DeviceConnectionError
 from hardware.infrared import infrared_scanner as ir
@@ -84,6 +89,42 @@ class BarcodeTests(unittest.TestCase):
             bs.BarcodeScanner(object())
         with self.assertRaises(DeviceConnectionError):
             bs.BarcodeScanner(io.StringIO("x\n")).read_code()
+
+
+class SerialSourceTests(unittest.TestCase):
+    def test_lines_end_at_cr_or_lf_and_blank_lines_are_skipped(self):
+        source = serial_port.SerialLineSource(io.BytesIO(b"\r\n]E05901234123457\r\nABC\n"))
+        scanner = bs.BarcodeScanner(source)
+        scanner.connect()
+        self.assertEqual(scanner.read_code()["data"], "5901234123457")
+        self.assertEqual(scanner.read_code()["data"], "ABC")
+        with self.assertRaises(bs.ScanError):
+            scanner.read_code()
+
+    def test_port_names_are_checked(self):
+        for bad in ("../../etc/passwd", "/tmp/x", "COM3; del", "-x"):
+            with self.subTest(bad), self.assertRaises(serial_port.SerialPortError):
+                serial_port.open_line_source(bad)
+        with self.assertRaises(serial_port.SerialPortError):
+            serial_port.open_line_source("/dev/ttyACM0", baud=12345)
+
+    @unittest.skipUnless(hasattr(os, "openpty") and sys.platform.startswith("linux"), "needs a Linux pty")
+    def test_reads_from_a_real_terminal_device(self):
+        master, slave = os.openpty()
+        try:
+            source = serial_port.open_line_source(os.ttyname(slave), baud=9600)
+            os.write(master, b"]Q1https://example.org/badge/42\r")
+            scanner = bs.BarcodeScanner(source)
+            scanner.connect()
+            result = scanner.read_code()
+            source.close()
+        finally:
+            os.close(master)
+            try:
+                os.close(slave)
+            except OSError:
+                pass
+        self.assertEqual((result["symbology"], result["data"]), ("QR Code", "https://example.org/badge/42"))
 
 
 class FakeBinding(InfraredBinding):

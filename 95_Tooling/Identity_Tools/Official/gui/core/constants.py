@@ -95,22 +95,22 @@ APP_TITLE = "BrisartIdentityTools"
 # require editing this table for the dialog to keep working.
 _MODALITY_FILETYPES = {
     "voice": [("WAV audio", "*.wav")],
-    "fingerprint": [("Fingerprint images", "*.pgm *.png")],
+    "fingerprint": [("Fingerprint images", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
     "video": [("BRVID clips", "*.brvid")],
-    "iris": [("Eye images", "*.pgm *.png")],
-    "face": [("Face crops", "*.pgm *.png")],
-    "ear": [("Ear crops", "*.pgm *.png")],
-    "palmprint": [("Palm images", "*.pgm *.png")],
-    "hand_geometry": [("Hand silhouettes", "*.pgm *.png")],
+    "iris": [("Eye images", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
+    "face": [("Face crops", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
+    "ear": [("Ear crops", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
+    "palmprint": [("Palm images", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
+    "hand_geometry": [("Hand silhouettes", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
     "gait": [("BRVID walking clips", "*.brvid")],
     "signature": [("Signature recordings", "*.csv")],
     "keystroke": [("Keystroke timings", "*.csv")],
     "dna": [("STR profiles", "*.csv")],
     "saliva": [("Saliva spectra", "*.csv")],
     "breath": [("Breath recordings", "*.csv")],
-    "periocular": [("Periocular crops", "*.pgm *.png")],
-    "finger_vein": [("Finger-vein images", "*.pgm *.png")],
-    "palm_vein": [("Palm-vein images", "*.pgm *.png")],
+    "periocular": [("Periocular crops", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
+    "finger_vein": [("Finger-vein images", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
+    "palm_vein": [("Palm-vein images", "*.jpg *.jpeg *.png *.bmp *.pgm *.pbm")],
 }
 
 

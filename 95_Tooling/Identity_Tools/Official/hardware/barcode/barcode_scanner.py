@@ -38,7 +38,8 @@ Depends on (project modules):
 - hardware.base.scanner_base (hardware/base/scanner_base.py)
 - hardware.exceptions (hardware/exceptions.py)
 Standard library: none.
-Imported by: no other module in this tree imports it directly.
+Imported by: biometrics/app.py (scan, badge link, verify --badge-port),
+with hardware/barcode/serial_port.py supplying ``line_source``.
 Covered by tests: hardware/tests/test_scanners.py.
 
 Settings / parameters

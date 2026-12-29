@@ -225,6 +225,26 @@ Commands (each takes the options listed under it):
     the six fast ones),
     --people (20), --captures (3), --seed, --target-far (0.001),
     --no-attacks, --report-json, --calibration-out.
+- devices -- show whether FFmpeg is installed, the cameras it can open and
+  the serial ports scanners may be on.
+- import-image -- convert any photo to a grayscale capture: baseline JPEG
+  (EXIF rotation applied), PNG of any colour type, BMP, Netpbm; other
+  formats (progressive JPEG, TIFF, WebP, HEIC) through FFmpeg if installed.
+  --crop LEFT,TOP,WIDTH,HEIGHT in the original photo's pixels, --max-side
+  (1024, area-averaged), --max-decode-pixels (1,500,000).
+- import-video -- video file to BRVID002 through FFmpeg; --seconds (10),
+  --fps (10), --max-side (640), --spectrum.
+- capture -- --camera SOURCE (hardware/cameras/ffmpeg_camera.py: webcam
+  name, /dev/videoN, rtsp:// or http:// URL, or "test") or --from-folder DIR
+  (hardware/cameras/folder_watch.py). A still by default (--skip 10 frames
+  first, --crop, --max-side); --clip SECONDS with --fps writes BRVID002 with
+  --spectrum.
+- scan -- read one barcode/QR code; --port stdin (keyboard-wedge, default)
+  or a serial port, --baud (9600), --require-identifier. Prints JSON.
+- badge link ID (--code C | --port P) / badge unlink ID / badge list --
+  badges stored as keyed hashes (biometrics/engine/badges.py, file
+  BADGE_FILE_NAME). verify takes --badge-code or --badge-port instead of an
+  ID; the badge only selects the identity, biometrics still decide.
 - inspect -- show a non-secret summary of one identity.
   - identity_id: the identity's id.
 - delete -- delete an enrolled identity.
@@ -650,8 +670,13 @@ def command_unlock(args) -> int:
 
 def command_verify(args) -> int:
     probe_sources = _modality_sources(args)
+    badge_given = args.badge_code is not None or args.badge_port is not None
+    if badge_given == (args.identity_id is not None):
+        raise AppError("give either an identity ID or --badge-code/--badge-port, not both or neither.")
     keyring = _load_or_create_keyring()
     master_key = _unlock_keyring(keyring)
+    if badge_given:
+        args.identity_id = _identity_from_badge(args, master_key)
     store = _store()
     try:
         record = store.load(args.identity_id)
@@ -865,7 +890,14 @@ def command_list(_args) -> int:
 def command_delete(args) -> int:
     store = _store()
     if store.delete(args.identity_id):
-        print(f"deleted {args.identity_id!r}.")
+        from biometrics.engine import badges
+        try:
+            removed = _badges().unlink(args.identity_id)
+        except badges.BadgeError:
+            removed = 0
+            print("warning: the badge file could not be read; unlink this identity's badges "
+                  "with 'badge unlink' once it is repaired.")
+        print(f"deleted {args.identity_id!r}" + (f" and its {removed} badge(s)." if removed else "."))
         return 0
     print(f"no identity found for {args.identity_id!r}.")
     return 1
@@ -892,6 +924,238 @@ def command_record_video(args) -> int:
         raise AppError(f"cannot write synthetic video to {args.output}: {exc}") from exc
     print(f"wrote synthetic video capture to {args.output}")
     return 0
+
+
+# ------------------------------------------------- devices, photos, badges
+BADGE_FILE_NAME = "badges.json"
+
+
+def _badges():
+    from biometrics.engine import badges
+    settings.ensure_data_dirs()
+    return badges.BadgeMap(settings.DATA_DIR / BADGE_FILE_NAME)
+
+
+def _parse_crop(text):
+    if text is None:
+        return None
+    try:
+        values = [int(v) for v in text.split(",")]
+    except ValueError:
+        values = []
+    if len(values) != 4 or values[0] < 0 or values[1] < 0 or values[2] < 1 or values[3] < 1:
+        raise AppError("--crop must be LEFT,TOP,WIDTH,HEIGHT in pixels, e.g. 800,400,900,900.")
+    return values
+
+
+def _prepare_still(image: dict, crop, max_side, scale: int = 1) -> dict:
+    """Apply --crop (in the original photo's pixels) and --max-side to a decoded image."""
+    from biometrics.codecs import image_tools
+    width, height, pixels = image["width"], image["height"], image["pixels"]
+    try:
+        if crop is not None:
+            left, top, cw, ch = (v // scale for v in crop)
+            width, height, pixels = image_tools.crop(width, height, pixels, left, top,
+                                                     max(1, cw), max(1, ch))
+        if max_side is not None:
+            width, height, pixels = image_tools.shrink_area(width, height, pixels, max_side)
+    except image_tools.ImageToolsError as exc:
+        raise AppError(str(exc)) from exc
+    return {"width": width, "height": height, "pixels": pixels}
+
+
+def _save_still(path, image: dict) -> None:
+    from biometrics.codecs import image_loader
+    try:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        image_loader.save_image(path, image["width"], image["height"], image["pixels"])
+    except (OSError, ValueError) as exc:
+        raise AppError(f"cannot write {path}: {exc}") from exc
+
+
+def _save_clip(path, clip: dict, spectrum: str) -> None:
+    from biometrics.codecs import video
+    if Path(path).suffix.lower() != ".brvid":
+        raise AppError("a clip is saved as .brvid.")
+    try:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        video.write_video(path, clip["width"], clip["height"], clip["frame_rate"], clip["frames"],
+                          version=2, spectrum=spectrum)
+    except (OSError, ValueError) as exc:
+        raise AppError(f"cannot write {path}: {exc}") from exc
+
+
+def command_devices(_args) -> int:
+    from hardware.barcode import serial_port
+    from hardware.cameras import ffmpeg_camera
+    ffmpeg = ffmpeg_camera.find_ffmpeg()
+    print(f"FFmpeg: {ffmpeg or 'not found (cameras, IP cameras and video files need it)'}")
+    if ffmpeg or sys.platform.startswith("linux"):
+        try:
+            cameras = ffmpeg_camera.list_cameras()
+        except ffmpeg_camera.CameraCaptureError as exc:
+            cameras = []
+            print(f"cameras: could not list ({exc})")
+        print("cameras: " + (", ".join(cameras) if cameras else "none found"))
+    print("serial ports (barcode scanners): " + (", ".join(serial_port.list_serial_ports()) or "none found"))
+    print("keyboard-wedge barcode scanners need no setup: use --port stdin.")
+    return 0
+
+
+def command_import_image(args) -> int:
+    from biometrics.codecs import image_loader
+    from hardware.cameras import ffmpeg_camera
+    crop = _parse_crop(args.crop)
+    try:
+        data = Path(args.input).read_bytes()
+    except OSError as exc:
+        raise AppError(f"cannot read {args.input}: {exc}") from exc
+    scale = 1
+    try:
+        decoded = image_loader.decode_image(data, max_pixels=args.max_decode_pixels)
+        scale = decoded.get("scale", 1)
+        how = decoded.get("source_format", "")
+    except ValueError as exc:
+        if not ffmpeg_camera.find_ffmpeg():
+            raise AppError(f"cannot read {args.input}: {exc} Installing FFmpeg lets import-image "
+                           f"read more formats.") from exc
+        try:
+            decoded = ffmpeg_camera.capture_still(str(args.input), skip=0, max_side=None)
+        except ffmpeg_camera.CameraCaptureError as ffmpeg_exc:
+            raise AppError(f"cannot read {args.input}: {exc} FFmpeg also failed: {ffmpeg_exc}") from exc
+        how = "read through FFmpeg"
+    image = _prepare_still(decoded, crop, args.max_side, scale)
+    _save_still(args.output, image)
+    note = f", decoded at 1/{scale} size" if scale > 1 else ""
+    print(f"wrote {args.output} ({image['width']}x{image['height']} grayscale; {how}{note}).")
+    return 0
+
+
+def command_import_video(args) -> int:
+    from hardware.cameras import ffmpeg_camera
+    if not Path(args.input).is_file():
+        raise AppError(f"{args.input} is not a file.")
+    try:
+        clip = ffmpeg_camera.capture_clip(str(args.input), args.seconds, fps=args.fps,
+                                          max_side=args.max_side)
+    except ffmpeg_camera.CameraCaptureError as exc:
+        raise AppError(str(exc)) from exc
+    _save_clip(args.output, clip, args.spectrum)
+    print(f"wrote {args.output} ({len(clip['frames'])} frames, {clip['width']}x{clip['height']}, "
+          f"{args.fps:g} fps, BRVID002).")
+    return 0
+
+
+def command_capture(args) -> int:
+    from biometrics.codecs import image_loader
+    crop = _parse_crop(args.crop)
+    if args.from_folder:
+        from hardware.cameras import folder_watch
+        if args.clip:
+            raise AppError("--clip needs --camera; a watched folder delivers still images.")
+        print(f"waiting up to {args.timeout:g} s for a new image in {args.from_folder} ...", flush=True)
+        try:
+            path = folder_watch.wait_for_new_image(args.from_folder, timeout=args.timeout)
+            loaded = image_loader.load_image(path)
+        except (folder_watch.FolderWatchError, OSError, ValueError) as exc:
+            raise AppError(str(exc)) from exc
+        image = _prepare_still(loaded, crop, args.max_side)
+        _save_still(args.output, image)
+        print(f"captured {path.name} -> {args.output} ({image['width']}x{image['height']}).")
+        return 0
+    from hardware.cameras import ffmpeg_camera
+    try:
+        if args.clip:
+            if crop is not None:
+                raise AppError("--crop applies to still captures only.")
+            clip = ffmpeg_camera.capture_clip(args.camera, args.clip, fps=args.fps,
+                                              max_side=args.max_side or 640)
+            _save_clip(args.output, clip, args.spectrum)
+            print(f"captured {len(clip['frames'])} frames -> {args.output} "
+                  f"({clip['width']}x{clip['height']}, {args.spectrum}).")
+            return 0
+        still = ffmpeg_camera.capture_still(args.camera, skip=args.skip, max_side=None,
+                                            timeout=args.timeout)
+    except ffmpeg_camera.CameraCaptureError as exc:
+        raise AppError(str(exc)) from exc
+    image = _prepare_still(still, crop, args.max_side)
+    _save_still(args.output, image)
+    print(f"captured a frame -> {args.output} ({image['width']}x{image['height']}).")
+    return 0
+
+
+def _read_scan(port: str, baud: int, require_identifier: bool = False) -> dict:
+    from hardware.barcode import barcode_scanner, serial_port
+    try:
+        source = serial_port.open_line_source(port, baud)
+    except serial_port.SerialPortError as exc:
+        raise AppError(str(exc)) from exc
+    if source is sys.stdin and sys.stdin.isatty():
+        print("scan now ...", file=sys.stderr, flush=True)
+    scanner = barcode_scanner.BarcodeScanner(source, require_identifier=require_identifier)
+    scanner.connect()
+    try:
+        return scanner.read_code()
+    except barcode_scanner.ScanError as exc:
+        raise AppError(f"scan refused: {exc}") from exc
+    finally:
+        scanner.disconnect()
+        if source is not sys.stdin:
+            source.close()
+
+
+def command_scan(args) -> int:
+    result = _read_scan(args.port, args.baud, args.require_identifier)
+    print(json.dumps(result, sort_keys=True))
+    return 0
+
+
+def _badge_code(args) -> str:
+    if args.code is not None:
+        return args.code
+    return _read_scan(args.port, args.baud)["data"]
+
+
+def command_badge(args) -> int:
+    from biometrics.engine import badges
+    badge_map = _badges()
+    try:
+        if args.badge_action == "list":
+            counts = badge_map.counts()
+            for identity_id in sorted(counts):
+                print(f"{identity_id}: {counts[identity_id]} badge(s)")
+            if not counts:
+                print("no badges are linked.")
+            return 0
+        if args.badge_action == "unlink":
+            removed = badge_map.unlink(args.identity_id)
+            print(f"removed {removed} badge(s) from {args.identity_id!r}.")
+            return 0 if removed else 1
+        try:
+            _store().load(args.identity_id)
+        except IdentityStoreError as exc:
+            raise AppError(str(exc)) from exc
+        code = _badge_code(args)
+        master_key = _unlock_keyring(_load_or_create_keyring())
+        added = badge_map.link(args.identity_id, code, master_key)
+    except badges.BadgeError as exc:
+        raise AppError(str(exc)) from exc
+    print(f"linked the badge to {args.identity_id!r}." if added
+          else f"that badge was already linked to {args.identity_id!r}.")
+    return 0
+
+
+def _identity_from_badge(args, master_key: bytes) -> str:
+    from biometrics.engine import badges
+    code = args.badge_code if args.badge_code is not None else _read_scan(args.badge_port, args.baud)["data"]
+    try:
+        identity_id = _badges().lookup(code, master_key)
+    except badges.BadgeError as exc:
+        raise AppError(str(exc)) from exc
+    if identity_id is None:
+        raise AppError("this badge is not linked to any identity.")
+    print(f"badge identifies {identity_id!r}; checking biometrics.")
+    return identity_id
 
 
 # ------------------------------------------------------- attachment commands
@@ -1106,6 +1370,72 @@ def build_parser() -> argparse.ArgumentParser:
     probe_video.add_argument("path")
     probe_video.set_defaults(handler=command_probe_video)
 
+    devices = subparsers.add_parser("devices", help="list cameras, FFmpeg and scanner ports found.")
+    devices.set_defaults(handler=command_devices)
+
+    import_image = subparsers.add_parser(
+        "import-image", help="convert a photo (JPEG, PNG, BMP, ...) to a grayscale capture file.")
+    import_image.add_argument("input")
+    import_image.add_argument("output", help="output .pgm, .png or .pbm.")
+    import_image.add_argument("--crop", default=None,
+                              help="LEFT,TOP,WIDTH,HEIGHT in the original photo's pixels.")
+    import_image.add_argument("--max-side", type=int, default=1024,
+                              help="shrink so the longer side is at most this (default 1024).")
+    import_image.add_argument("--max-decode-pixels", type=int, default=1_500_000,
+                              help="decode big JPEGs at 1/2, 1/4 or 1/8 size to stay under this.")
+    import_image.set_defaults(handler=command_import_image)
+
+    import_video = subparsers.add_parser(
+        "import-video", help="convert a video file (MP4, MOV, AVI, ...) to BRVID002 (needs FFmpeg).")
+    import_video.add_argument("input")
+    import_video.add_argument("output", help="output .brvid.")
+    import_video.add_argument("--seconds", type=float, default=10.0, help="length to take (default 10).")
+    import_video.add_argument("--fps", type=float, default=10, help="frames per second (default 10).")
+    import_video.add_argument("--max-side", type=int, default=640, help="longest side (default 640).")
+    import_video.add_argument("--spectrum", default="visible",
+                              choices=["visible", "near_infrared", "thermal_infrared"])
+    import_video.set_defaults(handler=command_import_video)
+
+    capture = subparsers.add_parser(
+        "capture", help="capture from a camera (via FFmpeg) or from a device's output folder.")
+    capture.add_argument("output", help=".pgm/.png for a still, .brvid for --clip.")
+    where = capture.add_mutually_exclusive_group(required=True)
+    where.add_argument("--camera", help="camera name from 'devices', /dev/videoN, an rtsp:// or "
+                                         "http:// URL, or 'test'.")
+    where.add_argument("--from-folder", help="wait for the next image a scanner or camera saves here.")
+    capture.add_argument("--clip", type=float, default=None, help="record this many seconds instead of a still.")
+    capture.add_argument("--fps", type=float, default=10, help="clip frames per second (default 10).")
+    capture.add_argument("--skip", type=int, default=10,
+                         help="frames to discard before a still so exposure settles (default 10).")
+    capture.add_argument("--crop", default=None, help="LEFT,TOP,WIDTH,HEIGHT of the still.")
+    capture.add_argument("--max-side", type=int, default=1024, help="longest side of the result.")
+    capture.add_argument("--timeout", type=float, default=60, help="seconds to wait (default 60).")
+    capture.add_argument("--spectrum", default="visible",
+                         choices=["visible", "near_infrared", "thermal_infrared"],
+                         help="what the camera sees; stored in clips.")
+    capture.set_defaults(handler=command_capture)
+
+    scan = subparsers.add_parser("scan", help="read one barcode or QR code from a scanner.")
+    scan.add_argument("--port", default="stdin",
+                      help="stdin for keyboard-wedge scanners (default), or COM3, /dev/ttyACM0 ...")
+    scan.add_argument("--baud", type=int, default=9600)
+    scan.add_argument("--require-identifier", action="store_true",
+                      help="refuse scans without an AIM symbology prefix.")
+    scan.set_defaults(handler=command_scan)
+
+    badge = subparsers.add_parser("badge", help="link badges (barcodes, QR, card numbers) to identities.")
+    badge_actions = badge.add_subparsers(dest="badge_action", required=True)
+    badge_link = badge_actions.add_parser("link", help="link a badge to an identity.")
+    badge_link.add_argument("identity_id")
+    badge_source = badge_link.add_mutually_exclusive_group(required=True)
+    badge_source.add_argument("--code", help="the badge code as text.")
+    badge_source.add_argument("--port", help="scan it now: stdin, COM3, /dev/ttyACM0 ...")
+    badge_link.add_argument("--baud", type=int, default=9600)
+    badge_unlink = badge_actions.add_parser("unlink", help="remove every badge of an identity.")
+    badge_unlink.add_argument("identity_id")
+    badge_actions.add_parser("list", help="how many badges each identity has.")
+    badge.set_defaults(handler=command_badge)
+
     migrate = subparsers.add_parser(
         "migrate", help="re-encrypt the keyring and identities with the current BSR2 formats.",
     )
@@ -1134,7 +1464,13 @@ def build_parser() -> argparse.ArgumentParser:
     enroll.set_defaults(handler=command_enroll)
 
     verify = subparsers.add_parser("verify", help="verify a probe against an enrolled identity.")
-    verify.add_argument("identity_id")
+    verify.add_argument("identity_id", nargs="?", default=None,
+                        help="identity to check; leave out when using --badge-code or --badge-port.")
+    verify.add_argument("--badge-code", default=None,
+                        help="find the identity from this badge code instead of an ID.")
+    verify.add_argument("--badge-port", default=None,
+                        help="read the badge from a scanner: stdin (keyboard-wedge), COM3, /dev/ttyACM0 ...")
+    verify.add_argument("--baud", type=int, default=9600, help="serial scanner speed (default 9600).")
     for modality, help_text in MODALITY_OPTIONS:
         verify.add_argument(_flag(modality), dest=modality, default=None, help=help_text)
     rule = verify.add_mutually_exclusive_group()

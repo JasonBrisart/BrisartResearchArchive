@@ -340,6 +340,39 @@ The default motion threshold has not been calibrated against representative
 real-camera data. Voice and fingerprint matching do not provide equivalent
 liveness checks.
 
+## Photos, cameras and scanners
+
+Image modalities read files by their content: baseline JPEG (with the phone's
+EXIF rotation applied), PNG of any colour type and depth, BMP, and grayscale
+or black-and-white Netpbm. Colour becomes grayscale with the BT.601 weights.
+A photo can be passed straight to `enroll` or `verify`, but matchers expect a
+crop of the feature, so for a whole-scene photo use `import-image` first:
+
+```text
+python cli.py biometrics import-image phone.jpg face.pgm --crop 820,410,900,900 --max-side 256
+```
+
+`--crop` is in the original photo's pixels as a viewer shows it upright.
+Large JPEGs are decoded at 1/2, 1/4 or 1/8 size (`--max-decode-pixels`), which
+takes seconds instead of minutes in pure Python. Progressive JPEG, TIFF,
+WebP and HEIC are read through FFmpeg when it is installed.
+
+With FFmpeg installed, `capture OUT --camera NAME` takes a still from a
+webcam, capture card, UVC infrared camera, `/dev/videoN` device or an
+`rtsp://`/`http://` IP camera after letting exposure settle for `--skip`
+frames; `--clip SECONDS` records a BRVID002 clip for video and gait, tagged
+with `--spectrum`. `import-video` converts a phone or camera video file.
+`devices` lists what FFmpeg can open. `capture OUT --from-folder DIR` waits
+for the next image a scanner's own software saves to a folder.
+
+Barcode and QR scanners work in keyboard mode with no setup (`--port stdin`)
+or on a serial port (`--port COM3`). `badge link ID --port stdin` links a
+scanned badge to an identity, and `verify --badge-port stdin --face probe.pgm`
+looks the identity up from the badge before checking biometrics. Badge codes
+are stored only as keyed hashes in `data/badges.json`; a badge chooses who is
+being checked and never verifies anyone by itself. Deleting an identity
+removes its badges.
+
 ## Iris, face and periocular input
 
 Iris images should show one open eye, roughly centred, with the pupil as the

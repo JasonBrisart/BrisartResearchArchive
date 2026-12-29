@@ -42,6 +42,9 @@ shows only what is still outstanding.
 | [KI-031](#ki-031-clearance-levels-and-calibrated-fusion-are-command-line-only) | Clearance levels and calibrated fusion are command-line only | Low | Open: Official only |
 | [KI-032](#ki-032-fingerprint-matching-drops-for-some-fingers-turned-more-than-about-5-degrees) | Fingerprint matching drops for some fingers turned more than about 5 degrees | Medium | Partly fixed in Official 1.16.0 |
 | [KI-034](#ki-034-the-desktop-does-not-lock-out-repeated-failures-or-refuse-replayed-probes) | The desktop does not lock out repeated failures or refuse replayed probes | Medium | Open: Official only |
+| [KI-035](#ki-035-progressive-jpeg-and-heic-photos-need-ffmpeg) | Progressive JPEG and HEIC photos need FFmpeg | Low | Open: Official only |
+| [KI-036](#ki-036-cameras-and-scanners-were-not-tested-on-physical-devices) | Cameras and scanners were not tested on physical devices | Medium | Open: Official only |
+| [KI-037](#ki-037-the-desktop-has-no-camera-photo-import-or-badge-controls) | The desktop has no camera, photo import or badge controls | Low | Open: Official only |
 
 Resolved issues are listed at the end of this file.
 
@@ -737,6 +740,61 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Next step:** Call `attempt_guard.AttemptGuard` around the desktop's
   verification as `command_verify` does, with desktop tests on a machine
   with Tk.
+
+## KI-035: Progressive JPEG and HEIC photos need FFmpeg
+
+- **Reported date:** 2026-12-28
+- **Severity:** Low
+- **Environment:** Official 1.18.0 and later; any platform without FFmpeg.
+- **Component:** `biometrics/codecs/jpeg.py`, `biometrics/codecs/image_loader.py`
+- **Steps to Reproduce:**
+  1. Save a photo as progressive JPEG (common for images downloaded from
+     the web), or take one on an iPhone set to HEIC.
+  2. Run `enroll --face photo.jpg`, or `import-image` without FFmpeg installed.
+- **Expected behavior:** The photo is read.
+- **Actual behavior:** It is refused with a message naming the format.
+  `import-image` reads it when FFmpeg is installed; `enroll` and `verify`
+  never call FFmpeg.
+- **Tried / Ruled out:** Baseline JPEG, which phones and cameras write by
+  default, is read in pure Python and matches libjpeg exactly on the test
+  images.
+- **Next step:** Add progressive decoding to `jpeg.py` (spectral selection
+  and successive approximation over the existing Huffman reader).
+
+## KI-036: Cameras and scanners were not tested on physical devices
+
+- **Reported date:** 2026-12-28
+- **Severity:** Medium
+- **Environment:** Official 1.18.0 and later.
+- **Component:** `hardware/cameras/ffmpeg_camera.py`,
+  `hardware/barcode/serial_port.py`, `hardware/cameras/folder_watch.py`
+- **Steps to Reproduce:**
+  1. Run `devices`, then `capture face.pgm --camera "<name>"` with a real
+     webcam, and `scan --port COM3` with a real serial scanner on Windows.
+- **Expected behavior:** The device is listed and captures or scans.
+- **Actual behavior:** Not known. Development used FFmpeg's test pattern,
+  generated video files, and a Linux pseudo-terminal in place of a serial
+  port. The Windows paths (DirectShow listing, `mode COMn`, `\\.\COMn`) were
+  reviewed but not run.
+- **Tried / Ruled out:** Every non-device path is covered by
+  `hardware/tests/test_cameras.py` and `test_scanners.py`.
+- **Next step:** Run the commands above on Windows with a webcam, a
+  keyboard-mode scanner and a virtual-COM scanner, and record the models used.
+
+## KI-037: The desktop has no camera, photo import or badge controls
+
+- **Reported date:** 2026-12-28
+- **Severity:** Low
+- **Environment:** Official 1.18.0 and later; the desktop interface.
+- **Component:** `gui/tabs/tab_biometrics.py`
+- **Steps to Reproduce:**
+  1. Open the Biometrics tab and look for capture, import or badge controls.
+- **Expected behavior:** The same choices as the command line.
+- **Actual behavior:** Only the file pickers changed: they now offer JPEG,
+  PNG, BMP and Netpbm. Capture, import, scan and badge lookup are command-line only.
+- **Tried / Ruled out:** Not attempted: the desktop tests cannot run in the
+  development environment without Tk.
+- **Next step:** Add the controls with desktop tests on a machine with Tk.
 
 ---
 

@@ -58,7 +58,8 @@ Edge cases
 
 Known limitations
 -----------------
-- No camera binding ships; see hardware/README.md.
+- The one binding that ships, ffmpeg_camera.FfmpegInfraredBinding, reaches
+  UVC infrared cameras only and cannot report the illuminator state.
 - The illuminator check trusts what the binding reports.
 - 16-bit frames are reduced to their high byte for matching, which discards
   fine thermal detail; ``samples16`` keeps the full values.

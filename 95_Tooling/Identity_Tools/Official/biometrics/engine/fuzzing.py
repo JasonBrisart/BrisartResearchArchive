@@ -14,7 +14,7 @@ template of the wrong length, or let a malformed template score above 0.
 
 The inputs start from a valid synthetic capture of each modality and are
 damaged in the ways files really get damaged or tampered with (images are
-also tried as plain-text grayscale, black-and-white and 16-bit Netpbm, and
+also tried as plain-text grayscale, black-and-white and 16-bit Netpbm, RGB PNG and 24-bit BMP, and
 clips as compressed and uncompressed BRVID002, so every decoder is reached): bit flips,
 truncation, bytes inserted or deleted, a block overwritten, header fields
 replaced with huge, zero or negative sizes, CSV cells replaced with NaN,
@@ -43,7 +43,7 @@ Depends on (project modules):
 - biometrics.engine.modalities
 - biometrics.features.capture_quality, presentation_attack
 - biometrics.samples.dataset (person_seed), sample_generator (CAPTURE_FILES)
-Standard library: math, multiprocessing, random, struct, tempfile, time, pathlib.
+Standard library: math, multiprocessing, random, struct, tempfile, time, zlib, pathlib.
 Imported by: biometrics/app.py (``fuzz`` command).
 Covered by tests: biometrics/tests/test_fuzzing.py.
 
@@ -82,9 +82,10 @@ import random
 import struct
 import tempfile
 import time
+import zlib
 from pathlib import Path
 
-from biometrics.codecs import pgm, video
+from biometrics.codecs import pgm, png, video
 from biometrics.engine import modalities
 from biometrics.features import capture_quality, presentation_attack
 from biometrics.samples import dataset, sample_generator
@@ -228,11 +229,41 @@ def _attempt(call, time_limit):
     return result, problem, elapsed > time_limit, elapsed
 
 
+def _rgb_png(w: int, h: int, px: bytes) -> bytes:
+    """The image as an RGB PNG with Sub filtering, so the colour PNG path is reached."""
+    def chunk(kind, payload):
+        return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", zlib.crc32(kind + payload))
+    rows = []
+    for y in range(h):
+        row = bytearray()
+        for x in range(w):
+            v = px[y * w + x]
+            row += bytes((v, v, v))
+        filtered = bytes(row[:3]) + bytes((row[i] - row[i - 3]) & 0xFF for i in range(3, len(row)))
+        rows.append(b"\x01" + filtered)
+    return (png.PNG_SIGNATURE + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(b"".join(rows))) + chunk(b"IEND", b""))
+
+
+def _bmp24(w: int, h: int, px: bytes) -> bytes:
+    """The image as a bottom-up 24-bit BMP."""
+    stride = (w * 3 + 3) & ~3
+    body = bytearray()
+    for y in range(h - 1, -1, -1):
+        row = bytearray()
+        for x in range(w):
+            v = px[y * w + x]
+            row += bytes((v, v, v))
+        body += row + bytes(stride - len(row))
+    header = struct.pack("<IiiHHIIiiII", 40, w, h, 1, 24, 0, len(body), 0, 0, 0, 0)
+    return b"BM" + struct.pack("<IHHI", 54 + len(body), 0, 0, 54) + header + bytes(body)
+
+
 def _base_files(valid: Path, suffix: str) -> list:
     """The valid capture, plus the same capture in every other format the reader accepts.
 
     Images are also tried as plain grayscale (P2), black-and-white (P4) and
-    16-bit binary (P5) Netpbm; clips also as BRVID002, compressed and not,
+    16-bit binary (P5) Netpbm, RGB PNG and 24-bit BMP; clips also as BRVID002, compressed and not,
     with timestamps. Each case damages one of these, so the fuzzer reaches
     every decoder path, not only the one the generator writes.
     """
@@ -244,6 +275,8 @@ def _base_files(valid: Path, suffix: str) -> list:
         bases.append(f"P2\n{w} {h}\n255\n".encode() + " ".join(map(str, px)).encode() + b"\n")
         bases.append(pgm.encode_pbm(w, h, px))
         bases.append(f"P5\n{w} {h}\n65535\n".encode() + b"".join(bytes((v, v)) for v in px))
+        bases.append(_rgb_png(w, h, px))
+        bases.append(_bmp24(w, h, px))
     elif suffix == ".brvid":
         clip = video.decode(original)
         count = len(clip["frames"])

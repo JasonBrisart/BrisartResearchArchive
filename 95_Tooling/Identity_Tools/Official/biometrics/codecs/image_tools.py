@@ -12,6 +12,10 @@ Public interface:
   centered ``target_width x target_height`` region.
 - resize_nearest(width, height, pixels, target_width, target_height) -- Resize
   via nearest-neighbor sampling.
+- crop(width, height, pixels, left, top, crop_width, crop_height) -- Cut out
+  a region that lies inside the image.
+- shrink_area(width, height, pixels, max_side) -- Area-average shrink so the
+  longer side is at most ``max_side`` (used when importing camera photos).
 - normalize(pixels) -- Stretch pixel values to fill the full 0-255 range.
 - block_grid_means(width, height, pixels, grid_size) -- Reduce an image to a
   ``grid_size x grid_size`` grid of block-mean values.
@@ -34,6 +38,7 @@ Imported by:
 - biometrics/features/fingerprint_features.py
 - biometrics/features/liveness.py
 - biometrics/features/video_features.py
+- biometrics/app.py (import-image, capture)
 Covered by tests: biometrics/tests/test_codec_and_dsp_support.py.
 
 Settings / parameters
@@ -194,6 +199,52 @@ def resize_nearest(width: int, height: int, pixels: bytes, target_width: int, ta
             source_col = min(width - 1, (target_col * width) // target_width)
             out[out_offset + target_col] = pixels[row_offset + source_col]
     return bytes(out)
+
+
+def crop(width: int, height: int, pixels: bytes, left: int, top: int, crop_width: int,
+         crop_height: int) -> tuple:
+    """The ``crop_width x crop_height`` region at (left, top); it must lie inside the image."""
+    _check_image(width, height, pixels)
+    _check_target(crop_width, crop_height)
+    if left < 0 or top < 0 or left + crop_width > width or top + crop_height > height:
+        raise ImageToolsError(f"crop {left},{top},{crop_width},{crop_height} is outside the "
+                              f"{width}x{height} image.")
+    out = bytearray(crop_width * crop_height)
+    for row in range(crop_height):
+        start = (top + row) * width + left
+        out[row * crop_width:(row + 1) * crop_width] = pixels[start:start + crop_width]
+    return crop_width, crop_height, bytes(out)
+
+
+def shrink_area(width: int, height: int, pixels: bytes, max_side: int) -> tuple:
+    """Shrink so the longer side is at most ``max_side``, averaging each source area.
+
+    Area averaging, unlike nearest-neighbour sampling, does not alias fine
+    ridges or iris texture into false patterns when a camera photo is reduced
+    a lot. An image already small enough is returned unchanged.
+    """
+    _check_image(width, height, pixels)
+    if max_side < 1:
+        raise ImageToolsError("max_side must be at least 1.")
+    if max(width, height) <= max_side:
+        return width, height, bytes(pixels)
+    scale = max(width, height) / max_side
+    new_w = max(1, round(width / scale))
+    new_h = max(1, round(height / scale))
+    xs = [(x * width) // new_w for x in range(new_w + 1)]
+    ys = [(y * height) // new_h for y in range(new_h + 1)]
+    out = bytearray(new_w * new_h)
+    for ny in range(new_h):
+        y0, y1 = ys[ny], max(ys[ny] + 1, ys[ny + 1])
+        rows = [pixels[r * width:(r + 1) * width] for r in range(y0, y1)]
+        for nx in range(new_w):
+            x0, x1 = xs[nx], max(xs[nx] + 1, xs[nx + 1])
+            total = 0
+            for row in rows:
+                total += sum(row[x0:x1])
+            count = (x1 - x0) * (y1 - y0)
+            out[ny * new_w + nx] = (total + count // 2) // count
+    return new_w, new_h, bytes(out)
 
 
 def normalize(pixels: bytes) -> bytes:

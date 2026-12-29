@@ -4,6 +4,46 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.18.0] - 2026-12-28 - Official Real Barcode Scanners, Cameras, IP Cameras, Phone Photos and Badge Lookup
+
+This release connects Identity Tools to real devices, in Official only. Barcode and QR scanners work in keyboard mode with no setup or on a serial port. Webcams, capture cards, UVC infrared cameras and IP cameras work through an FFmpeg program installed on the machine. Phone and camera photos load directly: the image readers now take baseline JPEG, PNG of every colour type and BMP, as well as Netpbm. Scanners whose own software saves images to a folder can be captured from that folder. A scanned badge can now pick which identity `verify` checks.
+
+FFmpeg is run as a separate program; nothing is imported from it or installed with Identity Tools, and everything except the camera, video-import and extra-format paths works without it. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+Template formats, keyring and vault layouts and matcher thresholds are unchanged, so no re-enrolment is needed. Images that loaded before load to the same pixels: 8-bit grayscale PNG and PGM are read exactly as before. Image files are now recognised by content rather than extension, so a file whose extension is wrong but whose content is a supported image now loads instead of being refused.
+
+### Added
+
+- **`biometrics/codecs/jpeg.py`.** Pure-Python baseline JPEG reader returning the luminance channel: any sampling factors, restart markers, non-interleaved scans, EXIF orientation 1 to 8, and decoding at 1/2, 1/4 or 1/8 size straight from the DCT coefficients when the image is over `max_pixels` (default 1,500,000). On the test images it matches libjpeg's float-IDCT grayscale output byte for byte. A 12-megapixel photo decodes in about 8 seconds at 1/4 size; a 1-megapixel photo in about 5 seconds at full size. Progressive, lossless, hierarchical, arithmetic-coded and 12-bit JPEGs are refused with a message naming the variant.
+- **`biometrics/codecs/bmp.py`.** Uncompressed BMP at 1, 4, 8, 16, 24 and 32 bits, bottom-up or top-down, with BITFIELDS masks.
+- **`hardware/cameras/ffmpeg_camera.py`.** `capture_still`, `capture_clip`, `grab_frames`, `list_cameras`, `FfmpegStream` and `FfmpegInfraredBinding`, which lets the 1.17.0 `InfraredScanner` use a UVC infrared camera. Sources are a device name (DirectShow on Windows, AVFoundation on macOS), `/dev/videoN`, an `rtsp://`, `http(s)://` or `rtmp://` URL, a video or image file, or `test` for FFmpeg's test pattern. FFmpeg's output is parsed as 8-bit grayscale PGM frames and checked for size and count. A source beginning with `-` is refused, so it cannot be read as an FFmpeg option.
+- **`hardware/cameras/folder_watch.py`.** `wait_for_new_image()` returns the first new image in a folder once its size and time stop changing, and names a new file that is not a readable image instead of skipping it.
+- **`hardware/barcode/serial_port.py`.** `open_line_source()` gives `BarcodeScanner` either standard input (keyboard-wedge scanners) or a serial port: `COMn` on Windows, configured with the built-in `mode` command, and `/dev/tty*` on Linux and macOS, put in raw mode with `termios`. Port names are checked against their platform's form before anything is opened. `list_serial_ports()` reads the Windows registry or `/dev`.
+- **`biometrics/engine/badges.py`.** `BadgeMap` links badge codes to identities in `data/badges.json`, storing each code only as HMAC-SHA256 under the keyring master key. A badge belongs to at most one identity; an identity can have up to 16 badges; a damaged file is reported, not replaced.
+- **New commands in `biometrics/app.py`:** `devices`, `import-image` (with `--crop`, `--max-side` and `--max-decode-pixels`; falls back to FFmpeg for formats the built-in readers refuse), `import-video`, `capture` (`--camera` or `--from-folder`; a still, or `--clip` seconds as BRVID002 with `--spectrum`), `scan`, and `badge link|unlink|list`. `verify` takes `--badge-code` or `--badge-port` instead of an identity ID; the badge only selects the identity and the biometrics still decide. `delete` also removes the identity's badges.
+- **`biometrics/codecs/image_tools.py`:** `crop()` and `shrink_area()`, an area-averaging shrink that does not alias ridge or iris texture the way nearest-neighbour sampling does.
+- **Tests:** `biometrics/tests/test_photo_formats.py` (9), `biometrics/tests/test_badges.py` (4), `hardware/tests/test_cameras.py` (8, of which 3 need FFmpeg and are skipped without it), and 3 new tests in `hardware/tests/test_scanners.py`, including one that reads a scan through a real Linux pseudo-terminal.
+
+### Changed
+
+- **`biometrics/codecs/png.py` `decode()`** reads grayscale, grayscale with alpha, RGB, RGBA and palette PNGs at every legal bit depth, converting colour with the BT.601 weights and ignoring alpha. The decompression-bomb cap now allows for the bytes per row of colour and 16-bit images. Interlaced PNG is refused. The writer is unchanged.
+- **`biometrics/codecs/image_loader.py`** chooses the reader from the file's first bytes, not its extension. It adds `sniff()`, `decode_image()`, `READ_SUFFIXES` and `WRITE_SUFFIXES`, refuses files over 256 MiB before reading, and returns `source_format`. `SUPPORTED_SUFFIXES` was removed; nothing used it.
+- **`gui/core/constants.py`:** image file pickers offer JPEG, PNG, BMP, PGM and PBM.
+- **`biometrics/engine/fuzzing.py`:** image cases also damage the capture saved as an RGB PNG and as a 24-bit BMP.
+- **Documentation:** `hardware/README.md` gains a table of the devices that now work and how they connect. `biometrics/README.md` gains "Photos, cameras and scanners". `docs/KNOWN_ISSUES.md` adds KI-035 to KI-037.
+
+### Fixed
+
+During development, fuzzing of the new JPEG reader found two faults before release, and both were fixed: a Huffman table claiming more codes than its lengths allow could raise `IndexError` instead of `JpegFormatError`, and a header claiming a much larger image than its data could make a tiny file cost a full-size decode. The reader now refuses a scan once 64 bytes of padding past the data would be needed.
+
+### Tests
+
+The tests for this release (`test_photo_formats`, `test_badges`, `test_cameras` with FFmpeg present, `test_scanners`, `test_fuzzing`, `test_video_support`, `test_codec_and_dsp_support`, `test_grayscale_and_brvid2`) pass. A separate campaign fed 200,000 damaged images straight to the readers (100,000 JPEG, including restart-marker, 4:4:4, grayscale and EXIF-rotated files; 50,000 PNG across palette, RGBA, 1-bit and gray-alpha; 50,000 BMP at 1, 8, 24 and 32 bits) and found nothing; the slowest single case took 0.18 seconds. A command-line smoke run imported a 6-megapixel EXIF-rotated JPEG with a crop, a progressive JPEG through FFmpeg, a BMP and an MP4, captured a still and an infrared-tagged clip from FFmpeg's test pattern, read EAN-13 scans from standard input (and refused one with a bad check digit), and captured from a watched folder. The fast suite ran 795 tests without `97_Encryption` beside `95_Tooling`: 545 passed, 44 were skipped because Tk is unavailable, and the 206 failures and errors are the same tests, with the same encryption-not-found cause, as in the 1.17.0 run.
+
+Not run: anything with a physical camera, scanner or serial port (KI-036); the Windows DirectShow, `mode` and COM-port paths; `badge link` and `verify --badge-*` end to end, which need the keyring and `97_Encryption`; the slow real-KDF suite; and desktop tests, which need Tk.
+
+---
+
 ## [1.17.0] - 2026-12-28 - Official Grayscale and Black-and-White Images, BRVID002 Video, Barcode and Infrared Scanners, Large Fuzz Campaign
 
 This release widens what the biometrics code can read and what hardware it can talk to, and fixes the crashes a large fuzz campaign found, in Official only. LTS-2028 1.3.x and 1.4.x are unchanged.
