@@ -49,6 +49,7 @@ shows only what is still outstanding.
 | [KI-039](#ki-039-a-lab-connector-runs-inside-identity-tools-and-identical-frames-are-refused) | A lab connector runs inside Identity Tools, and identical frames are refused | Medium | Open: Official only |
 | [KI-040](#ki-040-device-discovery-is-not-authenticated) | Device discovery is not authenticated | Medium | Open: Official only |
 | [KI-041](#ki-041-the-hardware-tab-was-not-run-on-a-display) | The Hardware tab was not run on a display | Low | Open: Official only |
+| [KI-042](#ki-042-built-in-camera-access-was-not-run-on-a-physical-camera) | Built-in camera access was not run on a physical camera | Medium | Open: Official only |
 
 Resolved issues are listed at the end of this file.
 
@@ -911,13 +912,40 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   line.
 - **Actual behavior:** Not seen. The development environment has no Tk, so
   the tab's desktop tests skip. Its steps were run headless through
-  `stream_session`, and its button logic was run against stand-in widgets
+  `auto_detector`, and its button logic was run against stand-in widgets
   with live bridges, but no window was drawn. The tab does not take a tag
   key yet.
 - **Tried / Ruled out:** `hardware/tests/test_stream_discovery.py` covers
   every step the buttons call.
 - **Next step:** Run `gui/tests/test_tab_hardware.py` and the tab itself on
   Windows with Tk, and add a tag-key option.
+
+---
+
+## KI-042: Built-in camera access was not run on a physical camera
+
+- **Reported date:** 2026-12-29
+- **Severity:** Medium
+- **Environment:** Official 1.25.0 and later; Windows (Media Foundation),
+  macOS (AVFoundation, since 1.26.0) and Linux (Video4Linux2).
+- **Component:** `hardware/cameras/system_cameras.py`
+- **Steps to Reproduce:**
+  1. On a laptop with a webcam, run `python cli.py biometrics devices --cameras`.
+  2. Open the Hardware tab, select the webcam and press Connect, then
+     Capture Still....
+- **Expected behavior:** The webcam is listed as `camera:0`, connects, and a
+  still is saved.
+- **Actual behavior:** Not seen. The development environment is Linux with
+  no camera. The Windows code (Media Foundation device listing, source
+  reader, BGRX with an NV12/YUY2/MJPG fallback) and the macOS code
+  (AVFoundation through the Objective-C runtime, BGRA pictures) follow the
+  documented interfaces but have never been executed; the Linux request
+  numbers were checked, but no device was opened.
+- **Tried / Ruled out:** `hardware/tests/test_system_cameras.py` runs the
+  listing, serving, stream reading and release paths with a stand-in camera.
+- **Next step:** Run `devices --cameras` and `capture OUT --stream camera:0`
+  on a Windows laptop, a Mac and a Linux machine; if either fails, record
+  the exact message (on Windows it includes the error code).
 
 ---
 

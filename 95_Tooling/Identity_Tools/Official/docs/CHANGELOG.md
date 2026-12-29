@@ -4,6 +4,97 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.27.0] - 2026-12-29 - Official Brisart Auto Detector
+
+This release puts all device finding under one name and one module, the Brisart Auto Detector, in Official only. Scan for Devices in the Hardware tab, `devices --detect` and every `--stream auto` now ask the same detector, which gathers this computer's cameras, Brisart Stream devices and serial ports in a single list. Until now `--stream auto` looked only for bridged devices, so on a laptop it never found the webcam; it now does, and `capture OUT --stream auto` takes a picture from the webcam when it is the only camera.
+
+Brisart Stream records, discovery entries, templates, keyring, vault, record and BRVID formats are unchanged, and no re-enrolment is needed. `devices --discover` still works and is the same as `--detect`. Two names are gone: the module `hardware/connectors/stream_session.py` is now `hardware/connectors/auto_detector.py`, and the connector name `frame-stream` is removed -- use `brisart-stream`, which reads frames and every other kind. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`hardware/connectors/auto_detector.py`:** `resolve(source, kind, seconds)` turns `auto`, `auto:NAME`, `auto-network` and `auto-network:NAME` into the one detected device of that kind, cameras included (`camera:N`); none or several give a `ConnectorError` listing what was found and any reason cameras could not be listed.
+- **`biometrics/app.py`:** `devices --detect` prints every detected device with the source to use (`camera:0`, `tcp://...`, `serial:...`).
+- **`gui/tabs/tab_hardware.py`:** a "Brisart Auto Detector" heading above the device list.
+- **Tests:** `hardware/tests/test_system_cameras.py` gains 1 (9 in all): `auto` picks the webcam, matches it by name and reads it through the loader, refuses it for cards, and asks for a name when a bridged camera is also found.
+
+### Changed
+
+- **`hardware/connectors/stream_session.py` renamed to `auto_detector.py`**, with its header describing it as the Brisart Auto Detector; `gui/tabs/tab_hardware.py`, `gui/widgets/dialogs.py`, the tests and the headers that named it follow.
+- **`hardware/connectors/loader.py`:** `auto` sources are resolved by `auto_detector.resolve()` instead of `stream_discovery.resolve()`, which still exists for stream-only lookups.
+- **`devices --discover`** is now `--detect` (the old flag still works) and lists cameras, stream devices and serial ports as one list.
+- **Documentation:** `hardware/README.md` gains "The Brisart Auto Detector"; references to the 1.22.0 Brisart Frame Stream name are removed from `brisart_stream.py` and `hardware/README.md`.
+
+### Removed
+
+- **The `frame-stream` connector name** in `hardware/connectors/loader.py`. `--connector frame-stream` must become `--connector brisart-stream`.
+
+### Tests
+
+The fast suite ran 898 tests without `97_Encryption` beside `95_Tooling`: 645 passed, 47 were skipped (desktop tests, because Tk is unavailable), and the 206 failures and errors are in `biometrics`, `crypto`, `packages` and `vault` -- the same count, with the same encryption-not-found cause, as 1.26.0. None is in `hardware` or `gui`. `devices --detect` ran and reported no devices, as this environment has none.
+
+Not run: any physical camera; the Windows and macOS camera code (KI-042); the Hardware tab in a real window (KI-041); the slow real-KDF suite.
+
+---
+
+## [1.26.0] - 2026-12-29 - Official Camera Detection on Windows, macOS and Linux, and Camera Capture in Enroll and Verify
+
+This release makes Scan find cameras on whichever system the lab uses, in Official only. 1.25.0 read cameras on Windows and Linux; macOS now joins them through AVFoundation, so a Mac's FaceTime camera, USB webcams, Continuity Camera and capture devices are listed as `camera:N` on the first scan, like everywhere else. Cameras whose Windows driver refuses 32-bit pictures are now read in their own format, and Linux cameras that do not offer YUYV are tried in five more formats. Connecting, capturing and reading work the same on every system, and the Enroll and Verify dialogs can take a still straight from the camera.
+
+Brisart Stream records, discovery entries, templates, keyring, vault, record and BRVID formats are unchanged, and no re-enrolment is needed. `camera:N`, `devices --cameras` and `devices --serve-camera` work as in 1.25.0. Systems other than Windows, macOS and Linux still need a bridge. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`hardware/cameras/system_cameras.py`, macOS:** cameras are listed with `AVCaptureDevice devicesWithMediaType:` and read through an `AVCaptureSession` with an `AVCaptureVideoDataOutput` asking for 32-bit BGRA at 1280x720 where offered; pictures arrive through a delegate class registered at run time with the Objective-C runtime, all through `ctypes`. Camera access turned off in System Settings raises `CameraError` saying where to allow it; a first-time access prompt that is not yet answered makes `read_frame()` say so after 5 seconds.
+- **`hardware/connectors/stream_session.py`:** `capture_still(path, source=None)` saves one still from a camera (the first one when none is named) and frees the camera afterwards unless it was already connected.
+- **`gui/widgets/dialogs.py`:** a Camera button beside Browse... for every image modality in the Enroll and Verify dialogs; the still goes to a private temporary folder and its path fills the field.
+- **Tests:** `hardware/tests/test_system_cameras.py` gains 2 (8 in all): a still from the first camera that is then freed while a connected camera stays connected, and a still refused when there is no camera.
+
+### Changed
+
+- **`hardware/cameras/system_cameras.py`, Windows:** when the camera's driver refuses BGRX through video processing, the camera's own formats are tried and NV12, YUY2 or MJPG is served as `nv12`, `yuy2` or `mjpeg`; a camera offering none of them is refused with the formats it offered.
+- **`hardware/cameras/system_cameras.py`, Linux:** after YUYV, MJPG, GREY, UYVY, NV12 and RGB3 are asked for in turn; JPEG, YU12, BGR3 and Y16 are also accepted when a driver picks them.
+- **Documentation:** `hardware/README.md` covers all three systems, the Camera button, and what to check on Windows and macOS when no camera connects; `gui/README.md` mentions both; KI-042 now covers the macOS path.
+
+### Tests
+
+The fast suite ran 897 tests without `97_Encryption` beside `95_Tooling`: 644 passed, 47 were skipped (desktop tests, because Tk is unavailable), and the 206 failures and errors are in `biometrics`, `crypto`, `packages` and `vault` -- the same count, with the same encryption-not-found cause, as 1.25.0. None is in `hardware` or `gui`. The 8 camera tests passed with a stand-in camera. The Windows and macOS code was only parsed, as it cannot run here.
+
+Not run: any physical camera; the Windows and macOS camera code at all (KI-042); the Hardware tab and dialogs in a real window (KI-041); the slow real-KDF suite.
+
+---
+
+## [1.25.0] - 2026-12-29 - Official Built-in Camera Detection: Webcams Found Without a Bridge
+
+This release makes Scan for Devices find the computer's own cameras, in Official only. Until now the Hardware tab and `--stream auto` listed only devices whose bridge program was running, so a laptop webcam never appeared. Identity Tools now asks the operating system for its cameras -- Windows Media Foundation, or Video4Linux2 on Linux -- through the Python standard library, lists each as `camera:N`, and on Connect serves it as a Brisart Stream on this computer. From there it is read exactly like any bridged device, with the same boundary checks, decoding and matching.
+
+Brisart Stream records, discovery entries, templates, keyring, vault, record and BRVID formats are unchanged, and no re-enrolment is needed. Existing `--stream` addresses and connectors work as before. The leftover `hardware/connectors/frame_stream.py` and `hardware/tests/test_frame_stream.py` from 1.22.0 are removed; `frame-stream` remains a name for the frame reader. macOS cameras still need a bridge. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`hardware/cameras/system_cameras.py`.** `list_cameras()` returns each camera's index, name, device and backend. On Windows it enumerates video capture devices with `MFEnumDeviceSources` and reads them through a source reader with video processing on, so NV12, YUY2 and MJPG webcams all deliver 32-bit BGRX pictures, served as `bgra32` (bottom-up pictures are turned upright). On Linux it lists `/dev/video*` nodes that report video capture and streaming (skipping metadata nodes) and reads them through memory-mapped buffers, requesting YUYV at 1280x720 and serving MJPEG or GREY when that is what the driver gives. `serve(index)` starts one `StreamBridge` per camera and reuses it; `release()` and `release_all()` stop it and free the camera. A camera in use by another program, blocked by privacy settings, unplugged or silent for 5 seconds raises `CameraError` with the reason.
+- **`hardware/connectors/stream_session.py`:** `find()` lists cameras first (`via` "system"), hides a served camera's own stream entry so it is listed once, and leaves anything that stopped cameras from being listed in `last_notes`; `release(source)` frees a camera.
+- **`hardware/connectors/loader.py`:** `brisart-stream` accepts `camera:N`, so every `--stream` option takes it; a camera asked for a non-frame kind is refused.
+- **`biometrics/app.py`:** `devices --cameras` and `devices --serve-camera N` (with `--network`, served to the network); `devices` and `devices --discover` also list cameras.
+- **Tests:** `hardware/tests/test_system_cameras.py` (6): a webcam listed with no bridge running; connect, read and release with one camera opened and reused, and its stream listed once; `--stream camera:N` through the loader; bad sources and a missing camera; a camera-list failure reported in `last_notes`; the Video4Linux2 request numbers.
+- **`docs/KNOWN_ISSUES.md`:** KI-042 (built-in camera access was not run on a physical camera).
+
+### Changed
+
+- **`gui/tabs/tab_hardware.py`:** cameras appear on the first scan; the scan writes `last_notes` to the activity log; Disconnect, a failed connection and a failed action free the camera so its light goes off.
+- **Documentation:** `hardware/README.md` gains "This computer's cameras", including what to check when none is listed; the loader and tab headers describe camera sources.
+
+### Removed
+
+- **`hardware/connectors/frame_stream.py`** and **`hardware/tests/test_frame_stream.py`**, replaced in 1.23.0 by `brisart_stream.py` and `test_brisart_stream.py` and no longer imported.
+
+### Tests
+
+The fast suite ran 895 tests without `97_Encryption` beside `95_Tooling`: 642 passed, 47 were skipped (desktop tests, because Tk is unavailable), and the 206 failures and errors are in `biometrics`, `crypto`, `packages` and `vault` -- the same count, with the same encryption-not-found cause, as 1.24.0. None is in `hardware` or `gui`. The 6 new camera tests and the existing stream, discovery, connector and camera tests (44 in all) passed. `devices --cameras` ran and reported no cameras, as this environment has none.
+
+Not run: any physical camera; the Windows Media Foundation path at all (KI-042); the Hardware tab in a real window (KI-041); the slow real-KDF suite.
+
+---
+
 ## [1.24.0] - 2026-12-29 - Official Hardware Tab, Automatic Device Discovery and a Ready Stream Bridge
 
 This release makes Brisart Stream devices find and connect themselves, in Official only. A device's bridge program now announces itself -- to this computer through a small registry entry, and to the local network on request -- and Identity Tools finds it. The desktop gains a **Hardware** tab that scans for devices every few seconds, connects to them after the connection checks pass, and reads a still, a scan, a card or a recording with one click. On the command line, `devices --discover` lists what is found and `--stream auto` connects to it. A ready bridge, `hardware/connectors/stream_bridge.py`, turns one function that reads a device into a discoverable Brisart Stream device; the discovery rules are documented so bridges in other languages can follow them.

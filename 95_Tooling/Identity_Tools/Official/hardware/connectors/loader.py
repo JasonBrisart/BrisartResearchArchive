@@ -11,7 +11,7 @@ without editing Identity Tools. A connector is named by a spec:
   ``synthetic-recorder`` (reference fakes for trying the commands),
   ``http-camera`` (network cameras' snapshot and MJPEG URLs),
   ``brisart-stream`` (Brisart Stream records from a lab's own program, for
-  every kind; ``frame-stream`` is its 1.22.0 name for frames) and
+  every kind) and
   ``serial`` (serial-port scanners);
 - ``path/to/my_connector.py:ClassName`` -- a lab's own file;
 - ``package.module:ClassName`` -- an importable module.
@@ -31,9 +31,12 @@ Public interface:
 
 Communication / relationships
 -----------------------------
-Depends on: hardware.connectors.contracts. Standard library: importlib, pathlib.
+Depends on: hardware.connectors.contracts; brisart_stream, stream_discovery and
+hardware/cameras/system_cameras.py and auto_detector.py for brisart-stream
+sources. Standard
+library: importlib, pathlib.
 Imported by: biometrics/app.py (capture, scan, read-card, record, badge,
-verify, connector-check), hardware/connectors/stream_session.py.
+verify, connector-check), hardware/connectors/auto_detector.py.
 Covered by tests: hardware/tests/test_connectors.py.
 
 Settings / parameters
@@ -75,7 +78,6 @@ BUILT_IN = {
     "synthetic-recorder": ("hardware.connectors.reference", "SyntheticSampleSource"),
     "http-camera": ("hardware.connectors.http_camera", "HttpCameraFrameSource"),
     "brisart-stream": ("hardware.connectors.brisart_stream", None),     # class chosen by kind
-    "frame-stream": ("hardware.connectors.brisart_stream", "StreamFrameSource"),   # 1.22.0 name
     "serial": ("hardware.connectors.serial_port", "SerialPortLineSource"),
 }
 
@@ -148,8 +150,9 @@ def load(spec: str, args: dict = None, kind: str = None):
     ``brisart-stream`` serves every kind: the command's kind decides which
     record type it reads, or ``kind=`` in ``args`` when the command (such as
     connector-check) has none. A source of ``auto``, ``auto:NAME``,
-    ``auto-network`` or ``auto-network:NAME`` is found by
-    stream_discovery.resolve().
+    ``auto-network`` or ``auto-network:NAME`` is chosen by the Brisart Auto
+    Detector (auto_detector.resolve), cameras included; ``camera:N`` serves the operating system's
+    camera N (hardware/cameras/system_cameras.py) and reads its stream.
     """
     args = dict(args or {})
     if spec == "brisart-stream":
@@ -158,6 +161,15 @@ def load(spec: str, args: dict = None, kind: str = None):
         if kind is not None and wanted != kind:
             raise ConnectorError(f"this command reads {kind} records; kind={wanted} does not fit.")
         cls = brisart_stream.for_kind(wanted)
+        if isinstance(args.get("source"), str) and args["source"].startswith("auto"):
+            from hardware.connectors import auto_detector
+            args["source"] = auto_detector.resolve(args["source"], wanted)
+        if isinstance(args.get("source"), str) and args["source"].startswith("camera:"):
+            from hardware.cameras import system_cameras
+            if wanted != "frame":
+                raise ConnectorError("a camera gives frames, not " + wanted + " records.")
+            bridge = system_cameras.serve(system_cameras.parse_source(args["source"]))
+            args["source"] = f"tcp://127.0.0.1:{bridge.port}"
         if isinstance(args.get("source"), str):
             from hardware.connectors import stream_discovery
             args["source"] = stream_discovery.resolve(args["source"], wanted)

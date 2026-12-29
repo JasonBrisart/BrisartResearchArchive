@@ -226,10 +226,12 @@ Commands (each takes the options listed under it):
     --people (20), --captures (3), --seed, --target-far (0.001),
     --no-attacks, --report-json, --calibration-out.
 - devices -- list the built-in connectors and the serial ports scanners may
-  be on; --discover lists Brisart Stream devices on this computer, --network
+  be on; --detect (or --discover) runs the Brisart Auto Detector -- cameras,
+  Brisart Stream devices and serial ports on this computer, --network
   also on the local network (--seconds to wait). Any --stream option
   accepts auto, auto:NAME, auto-network or auto-network:NAME to connect to a
-  found device.
+  found device, or camera:N for this computer's camera N. --cameras lists
+  the computer's cameras; --serve-camera N shares one as a Brisart Stream.
 - import-image -- convert a photo to a grayscale capture: baseline and
   progressive JPEG (EXIF rotation applied), PNG of any colour type, BMP,
   Netpbm. --crop LEFT,TOP,WIDTH,HEIGHT in the original photo's pixels,
@@ -384,6 +386,7 @@ import argparse
 import getpass
 import json
 import sys
+import time
 from pathlib import Path
 
 from biometrics.config import settings
@@ -1015,18 +1018,52 @@ def _save_clip(path, clip: dict, spectrum: str) -> None:
         raise AppError(f"cannot write {path}: {exc}") from exc
 
 
+def _print_cameras() -> None:
+    from hardware.cameras import system_cameras
+    try:
+        cameras = system_cameras.list_cameras()
+    except system_cameras.CameraError as exc:
+        print(f"cameras: {exc}")
+        return
+    for cam in cameras:
+        print(f"{system_cameras.source_for(cam['index'])}  {cam['name']}  ({cam['backend']}, {cam['device']})")
+    print(f"{len(cameras)} camera(s) found on this computer" + ("; use --stream camera:N" if cameras else "") + ".")
+
+
 def command_devices(args) -> int:
     from hardware.connectors import loader, serial_port, stream_discovery
-    if args.discover or args.network:
+    if args.serve_camera is not None:
+        from hardware.cameras import system_cameras
         try:
-            found = stream_discovery.discover(args.seconds, args.network)
+            bridge = system_cameras.serve(args.serve_camera, network=args.network)
+        except system_cameras.CameraError as exc:
+            raise AppError(str(exc)) from exc
+        print(f"{bridge.name}: serving frames on {bridge.host}:{bridge.port}; --stream auto finds it. "
+              "Ctrl+C stops.", flush=True)
+        try:
+            while True:
+                time.sleep(0.5)
+        except KeyboardInterrupt:
+            pass
+        finally:
+            system_cameras.release(args.serve_camera)
+        return 0
+    if args.cameras:
+        _print_cameras()
+        return 0
+    if args.discover or args.network:
+        from hardware.connectors import auto_detector
+        try:
+            rows = auto_detector.find(network=args.network, seconds=args.seconds)
         except stream_discovery.DiscoveryError as exc:
             raise AppError(str(exc)) from exc
-        for endpoint in found:
-            print(endpoint.label())
-        print(f"{len(found)} Brisart Stream device(s) found"
-              + ("" if args.network else " on this computer (--network also asks the local network)") + ".")
-        print("serial ports: " + (", ".join(serial_port.list_serial_ports()) or "none found"))
+        for row in rows:
+            print(f"{row['source']:<28} {row['label']}")
+        for note in auto_detector.last_notes:
+            print(note)
+        print(f"Brisart Auto Detector: {len(rows)} device(s) found"
+              + ("" if args.network else " on this computer (--network also asks the local network)")
+              + "; --stream auto (or auto:NAME) uses one.")
         return 0
     print("Identity Tools stops at the connector contracts in hardware/connectors/contracts.py.")
     print("built-in connectors: " + ", ".join(sorted(loader.BUILT_IN)))
@@ -1036,7 +1073,9 @@ def command_devices(args) -> int:
     print("any device: have the lab's program write Brisart Stream records, then use --stream "
           "<file | - | tcp://HOST:PORT | listen://127.0.0.1:PORT> with capture, scan, read-card, record, "
           "badge link (--stream/--card-stream) or verify (--badge-stream/--badge-card-stream)")
-    print("found devices: devices --discover lists them; --stream auto (or auto:NAME, auto-network, "
+    print("this computer's cameras: devices --cameras lists them; --stream camera:N uses one; "
+          "devices --serve-camera N shares one as a Brisart Stream")
+    print("Brisart Auto Detector: devices --detect lists everything found; --stream auto (or auto:NAME, auto-network, "
           "auto-network:NAME) connects to one")
     print("serial ports: " + (", ".join(serial_port.list_serial_ports()) or "none found"))
     return 0
@@ -1589,9 +1628,13 @@ def build_parser() -> argparse.ArgumentParser:
     probe_video.set_defaults(handler=command_probe_video)
 
     devices = subparsers.add_parser("devices", help="list connectors and serial ports, or find Brisart Stream devices.")
-    devices.add_argument("--discover", action="store_true", help="find Brisart Stream devices on this computer.")
+    devices.add_argument("--detect", "--discover", dest="discover", action="store_true",
+                         help="run the Brisart Auto Detector: cameras, stream devices and serial ports on this computer.")
     devices.add_argument("--network", action="store_true", help="also ask the local network (implies --discover).")
     devices.add_argument("--seconds", type=float, default=1.0, help="how long to wait for network answers (default 1).")
+    devices.add_argument("--cameras", action="store_true", help="list this computer's cameras (webcams).")
+    devices.add_argument("--serve-camera", type=int, metavar="N",
+                         help="serve camera N as a Brisart Stream until Ctrl+C (--network also serves the network).")
     devices.set_defaults(handler=command_devices)
 
     import_image = subparsers.add_parser(

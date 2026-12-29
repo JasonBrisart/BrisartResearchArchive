@@ -39,6 +39,41 @@ python cli.py biometrics record sig.csv --modality signature --stream pad.brs
 The stream is not encrypted. Keep it on the same machine or an isolated
 network, and use `--tag-key-file` so a change on the way is detected.
 
+## The Brisart Auto Detector
+
+One scan finds everything Identity Tools can use: this computer's cameras
+(on Windows, macOS or Linux), Brisart Stream devices whose bridge is running
+(on this computer, and on the network when asked) and serial ports. The
+Hardware tab's Scan for Devices, `devices --detect` and every `--stream auto`
+use the same detector, so `capture OUT --stream auto` on a laptop with only
+its webcam takes a picture from the webcam with no setup. When more than one
+device of a kind is found, `auto:NAME` picks one by the name the detector
+shows.
+
+## This computer's cameras
+
+A laptop's built-in webcam, USB webcams, Continuity Camera and capture cards
+that install as cameras need no bridge program. Whatever system the lab runs
+-- Windows (Media Foundation), macOS (AVFoundation) or Linux (Video4Linux2)
+-- Identity Tools asks it for every camera it knows and lists them as
+`camera:0`, `camera:1`, ...:
+
+- Hardware tab: they appear on the first scan; Connect serves the camera as a
+  Brisart Stream on this computer, Capture Still... saves a picture, and
+  Disconnect frees the camera.
+- Enroll and Verify: image modalities have a Camera button beside Browse...
+  that takes a still from the first camera.
+- Command line: `devices --cameras` lists them; any `--stream` option takes
+  `camera:N`; `devices --serve-camera N` shares one as a Brisart Stream until
+  Ctrl+C, so `--stream auto` in another window finds it.
+
+If no camera is listed or none connects, check that no other program (a
+video call, the Camera app) is using it. On Windows, Settings > Privacy &
+security > Camera must allow desktop apps; on macOS, System Settings >
+Privacy & Security > Camera must allow the program running Identity Tools
+(Terminal or the Python app) -- macOS asks the first time. Other systems
+need a bridge.
+
 ## Finding and connecting devices automatically
 
 A device's bridge program makes itself known, and Identity Tools finds it:
@@ -102,7 +137,7 @@ All numbers are big-endian. Python programs can call `encode_frame()`,
 `encode_line()`, `encode_card()` and `encode_recording()` in
 `connectors/brisart_stream.py`; other languages write the bytes below.
 
-**Frame `BRF1`** (unchanged from 1.22.0's Brisart Frame Stream)
+**Frame `BRF1`**
 
 | Offset | Size | Field |
 | --- | --- | --- |
@@ -169,7 +204,7 @@ no such trust.
 
 | Name | What it is |
 | --- | --- |
-| `brisart-stream` | The Brisart Stream reader, for every kind (`frame-stream` is its 1.22.0 name, frames only) |
+| `brisart-stream` | The Brisart Stream reader, for every kind |
 | `http-camera` | Network cameras that serve an `http://` snapshot or Motion-JPEG URL; `--camera URL` |
 | `keyboard` | USB barcode/QR scanners in keyboard mode; `scan --port stdin` |
 | `serial` | Virtual-COM or RS-232 scanners; `scan --port COM3` |
@@ -199,7 +234,7 @@ hardware/
 │   ├── brisart_stream.py       # Brisart Stream records (all four kinds) and their reader
 │   ├── stream_discovery.py     # finding devices: registry entries and network queries
 │   ├── stream_bridge.py        # ready device-side bridge: serves, registers, answers
-│   ├── stream_session.py       # find, check, read one, save (the Hardware tab's steps)
+│   ├── auto_detector.py        # the Brisart Auto Detector: detect, auto sources, check, read, save
 │   ├── loader.py               # builds a connector from a name or a lab file
 │   ├── reference.py            # keyboard source and synthetic fakes
 │   ├── conformance.py          # connector-check

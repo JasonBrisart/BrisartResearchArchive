@@ -3,11 +3,13 @@ File: gui/tabs/tab_hardware.py
 
 Purpose
 -------
-The Hardware tab: find devices, connect to them and read from them without
-typing addresses. Devices appear here when their bridge program is running
+The Hardware tab, the desktop face of the Brisart Auto Detector: find devices, connect to them and read from them without
+typing addresses. The computer's own cameras (a laptop webcam, USB webcams)
+are listed straight away; connecting one serves it as a Brisart Stream on
+this computer. Other devices appear here when their bridge program is running
 (hardware/connectors/stream_bridge.py, or any program that keeps a Brisart
 Stream registry entry or answers network discovery), and serial ports
-appear as scanners. Every button calls hardware/connectors/stream_session.py,
+appear as scanners. Every button calls hardware/connectors/auto_detector.py,
 the same steps the command line uses.
 
 Public interface:
@@ -24,7 +26,7 @@ Depends on (project modules):
 - gui.core.constants (gui/core/constants.py)
 - gui.core.busy (gui/core/busy.py)
 - gui.widgets.dialogs (gui/widgets/dialogs.py)
-- hardware.connectors.stream_session (hardware/connectors/stream_session.py)
+- hardware.connectors.auto_detector (hardware/connectors/auto_detector.py)
 Standard library: tkinter.
 Imported by:
 - app.py
@@ -48,6 +50,7 @@ Edge cases
 Known limitations
 -----------------
 - One read per click; continuous preview is not shown.
+- A camera stays in use (its light on) while connected; Disconnect frees it.
 
 Examples
 --------
@@ -62,7 +65,7 @@ from tkinter import filedialog, messagebox, scrolledtext, ttk
 from gui.core.constants import APP_TITLE
 from gui.core.busy import run_in_background
 from gui.widgets.dialogs import TextPromptDialog, TextViewDialog
-from hardware.connectors import stream_session
+from hardware.connectors import auto_detector
 
 AUTO_SCAN_MS = 5000
 STATUS = ("found", "connected", "failed", "lost")
@@ -87,6 +90,8 @@ class HardwareTab(ttk.Frame):
 
     # ------------------------------------------------------------ layout
     def _build_widgets(self):
+        ttk.Label(self, text="Brisart Auto Detector -- cameras, scanners, readers and instruments on this "
+                             "computer (and the network when included)").pack(anchor="w", pady=(0, 6))
         top = ttk.Frame(self)
         top.pack(fill="x", pady=(0, 8))
         ttk.Button(top, text="Scan for Devices", command=self.scan).pack(side="left")
@@ -144,7 +149,7 @@ class HardwareTab(ttk.Frame):
         if row is None or self.status.get(row["source"]) != "connected":
             self.read_button.configure(text="Read", state="disabled")
             return
-        label = stream_session.ACTIONS[row["kind"]]
+        label = auto_detector.ACTIONS[row["kind"]]
         self.read_button.configure(text=label + ("..." if row["kind"] in ("frame", "samples") else ""),
                                    state="normal")
 
@@ -157,17 +162,23 @@ class HardwareTab(ttk.Frame):
 
         def failed(exc):
             self._working = False
+            self._release_unconnected()
             self._note(f"error: {exc}")
             messagebox.showerror(APP_TITLE, str(exc), parent=self)
 
         run_in_background(self, work, done, failed, message=message)
+
+    def _release_unconnected(self):
+        for source in self.devices:
+            if self.status.get(source) != "connected":
+                auto_detector.release(source)
 
     # ------------------------------------------------------------ actions
     def scan(self, quiet=False):
         network = self.include_network.get()
 
         def work():
-            return stream_session.find(network=network)
+            return auto_detector.find(network=network)
 
         def on_success(rows):
             found = {row["source"]: row for row in rows}
@@ -185,6 +196,8 @@ class HardwareTab(ttk.Frame):
             self._refresh_tree()
             if new or not quiet:
                 self._note(f"scan: {len(found)} device(s) found" + (f", {len(new)} new" if new else "") + ".")
+                for note in auto_detector.last_notes:
+                    self._note(note)
             if self.auto_connect.get():
                 pending = [s for s in found if self.status.get(s, "found") == "found"]
                 if pending:
@@ -213,10 +226,12 @@ class HardwareTab(ttk.Frame):
         row = self.devices[source]
 
         def work():
-            return stream_session.check(source, row["kind"])
+            return auto_detector.check(source, row["kind"])
 
         def on_success(report):
             self.status[source] = "connected" if report["passed"] else "failed"
+            if not report["passed"]:
+                auto_detector.release(source)
             self._refresh_tree()
             self._note(f"{row['name']}: {'connected' if report['passed'] else 'checks failed'}.")
             if not report["passed"]:
@@ -230,6 +245,7 @@ class HardwareTab(ttk.Frame):
         row = self._selected()
         if row is not None and self.status.get(row["source"]) == "connected":
             self.status[row["source"]] = "found"
+            auto_detector.release(row["source"])
             self._refresh_tree()
             self._note(f"{row['name']}: disconnected.")
 
@@ -244,7 +260,7 @@ class HardwareTab(ttk.Frame):
             return
         kind = values.get("kind", "").strip().lower()
         source = values.get("source", "").strip()
-        if kind not in stream_session.ACTIONS or not source:
+        if kind not in auto_detector.ACTIONS or not source:
             messagebox.showerror(APP_TITLE, "Give an address and a kind of frame, line, card or samples.",
                                  parent=self)
             return
@@ -262,14 +278,14 @@ class HardwareTab(ttk.Frame):
         path = None
         if kind in ("frame", "samples"):
             suffix, types = _SAVE_TYPES[kind]
-            path = filedialog.asksaveasfilename(parent=self, title=stream_session.ACTIONS[kind],
+            path = filedialog.asksaveasfilename(parent=self, title=auto_detector.ACTIONS[kind],
                                                 defaultextension=suffix, filetypes=types)
             if not path:
                 return
 
         def work():
-            item = stream_session.read_one(row["source"], kind, skip=3 if kind == "frame" else 0)
-            return stream_session.save(kind, item, path) if path else stream_session.describe(kind, item)
+            item = auto_detector.read_one(row["source"], kind, skip=3 if kind == "frame" else 0)
+            return auto_detector.save(kind, item, path) if path else auto_detector.describe(kind, item)
 
         def on_success(summary):
             self._note(f"{row['name']}: {summary}")

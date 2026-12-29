@@ -124,3 +124,7 @@ only the internal `<bundle>.chunkN` entries of a bundle that has a manifest.
 Before 1.3.15, 1.4.6, and 1.10.6 it hid every name containing `.chunk`, so an
 attachment such as `notes.chunked.txt` was stored but not listed (KI-007, now
 resolved).
+
+The Hardware tab lists this computer's cameras on the first scan (Windows,
+macOS and Linux), and the Enroll and Verify dialogs have a Camera button
+for image modalities.

@@ -6,7 +6,7 @@ Purpose
 Checks that devices are found and connected without typing an address:
 a StreamBridge publishes itself in the registry and answers network
 queries, discover() finds it, ``auto`` / ``auto:NAME`` resolve to it, and
-the Hardware tab's steps (stream_session find, check, read_one, save) work
+the Hardware tab's steps (auto_detector find, check, read_one, save) work
 for frames, scans, cards and recordings. Also checks that stale and
 damaged registry entries are skipped and that a network answer cannot
 name a different host.
@@ -14,7 +14,7 @@ name a different host.
 Communication / relationships
 -----------------------------
 Depends on: hardware.connectors.stream_bridge, stream_discovery,
-stream_session, loader, contracts; biometrics.samples.record_samples.
+auto_detector, loader, contracts; biometrics.samples.record_samples.
 Standard library: json, os, socket, tempfile, time, unittest.
 
 Settings / parameters
@@ -45,7 +45,7 @@ import time
 import unittest
 
 from biometrics.samples import record_samples
-from hardware.connectors import contracts, loader, stream_discovery as sd, stream_session
+from hardware.connectors import contracts, loader, stream_discovery as sd, auto_detector
 from hardware.connectors.stream_bridge import StreamBridge
 
 
@@ -119,15 +119,15 @@ class DiscoveryTests(unittest.TestCase):
                                                     "data": b""})
         self.bridge("E-nose", "samples", breath())
         self.bridge("Bench camera", "frame", frames())
-        rows = {r["name"]: r for r in stream_session.find()}
+        rows = {r["name"]: r for r in auto_detector.find()}
         with tempfile.TemporaryDirectory() as out:
             for name, kind, filename in (("Desk scanner", "line", "scan.json"), ("Door reader", "card", "card.json"),
                                          ("E-nose", "samples", "breath.csv"), ("Bench camera", "frame", "f.pgm")):
                 with self.subTest(kind=kind):
                     row = rows[name]
-                    self.assertTrue(stream_session.check(row["source"], kind)["passed"])
-                    item = stream_session.read_one(row["source"], kind)
-                    summary = stream_session.save(kind, item, os.path.join(out, filename))
+                    self.assertTrue(auto_detector.check(row["source"], kind)["passed"])
+                    item = auto_detector.read_one(row["source"], kind)
+                    summary = auto_detector.save(kind, item, os.path.join(out, filename))
                     self.assertTrue(os.path.getsize(os.path.join(out, filename)) > 0, summary)
             with open(os.path.join(out, "scan.json"), encoding="utf-8") as handle:
                 self.assertEqual(json.load(handle)["data"], "LAB-0042")

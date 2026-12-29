@@ -27,7 +27,7 @@ Depends on: hardware.connectors.contracts, hardware.exceptions. Standard
 library: ctypes, os, re, sys, pathlib; termios/tty on Linux and macOS;
 winreg on Windows.
 Imported by: hardware/connectors/loader.py (built-in name ``serial``);
-biometrics/app.py (devices), hardware/connectors/stream_session.py (find).
+biometrics/app.py (devices), hardware/connectors/auto_detector.py (find).
 Covered by tests: hardware/tests/test_scanners.py (with a pseudo-terminal
 standing in for the port on Linux).
 

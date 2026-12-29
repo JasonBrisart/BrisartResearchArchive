@@ -27,7 +27,7 @@ Communication / relationships
 -----------------------------
 Depends on: hardware.connectors.contracts. Standard library: none.
 Imported by: biometrics/app.py (connector-check),
-hardware/connectors/stream_session.py (check).
+hardware/connectors/auto_detector.py (check).
 Covered by tests: hardware/tests/test_connectors.py.
 
 Settings / parameters

@@ -14,7 +14,9 @@ Public interface:
   viewer.
 - class ModalityPathDialog(tk.Toplevel) -- Modal dialog for biometrics
   enroll/verify: arbitrary extra text fields (identity id, label, ...) plus a
-  file path with a Browse button for every registered modality
+  file path with a Browse button for every registered modality, and a
+  Camera button for image modalities that takes a still from this
+  computer's first camera (auto_detector.capture_still)
   (biometrics.engine.modalities), so a new modality added there appears here
   automatically without editing the GUI. Labels replace underscores with
   spaces ("Hand Geometry"). With include_any_match=True it adds the three
@@ -81,6 +83,7 @@ the caller supplies.
 """
 
 import json
+import os
 import tkinter as tk
 from tkinter import filedialog, messagebox, scrolledtext, ttk
 
@@ -279,6 +282,11 @@ class ModalityPathDialog(tk.Toplevel):
                 body, text="Browse...",
                 command=lambda e=entry, ft=filetypes: self._browse(e, ft),
             ).grid(row=row, column=2, padx=(4, 0))
+            if any("*.pgm" in pattern for _, pattern in filetypes):
+                ttk.Button(
+                    body, text="Camera",
+                    command=lambda e=entry, m=modality: self._from_camera(e, m),
+                ).grid(row=row, column=3, padx=(4, 0))
             self._path_entries[modality] = entry
             row += 1
         self._rule_var = tk.StringVar(value="all")
@@ -307,6 +315,25 @@ class ModalityPathDialog(tk.Toplevel):
         if chosen:
             entry.delete(0, "end")
             entry.insert(0, chosen)
+
+    def _from_camera(self, entry, modality):
+        """Take a still from this computer's first camera into a private temporary file."""
+        import tempfile
+        from hardware.connectors import auto_detector
+        folder = tempfile.mkdtemp(prefix="brisart-capture-")
+        path = os.path.join(folder, f"{modality}.pgm")
+        self.configure(cursor="watch")
+        self.update_idletasks()
+        try:
+            summary = auto_detector.capture_still(path)
+        except Exception as exc:                          # noqa: BLE001 - shown to the user
+            messagebox.showerror("Camera", str(exc), parent=self)
+            return
+        finally:
+            self.configure(cursor="")
+        entry.delete(0, "end")
+        entry.insert(0, path)
+        messagebox.showinfo("Camera", summary, parent=self)
 
     def _on_ok(self):
         fields = {key: entry.get() for key, entry in self._field_entries.items()}

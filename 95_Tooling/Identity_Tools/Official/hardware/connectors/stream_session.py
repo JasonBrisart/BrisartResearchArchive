@@ -9,8 +9,15 @@ one item from it, and save that item in the file the matching Identity
 Tools command would write.
 
 Public interface:
-- find(network=False, seconds=1.0) -- stream_discovery.discover() plus the
-  serial ports this computer has, as rows for a device list.
+- find(network=False, seconds=1.0) -- the cameras the operating system
+  reports (system_cameras.list_cameras(), source ``camera:N``),
+  stream_discovery.discover() and the serial ports this computer has, as
+  rows for a device list. Anything that stopped one group from being
+  listed is left in ``last_notes`` (a list of sentences).
+- release(source) -- Stop serving a built-in camera (no-op for others).
+- capture_still(path, source=None) -- Save one still (PGM) from a camera;
+  with no source, the first camera this computer has. A camera that was not
+  already connected is freed again afterwards.
 - check(source, kind, reads=3, tag_key=None) -- The connector-check report
   for a device (conformance.run on a brisart-stream connector).
 - read_one(source, kind, tag_key=None, skip=0) -- One item that passed the
@@ -24,7 +31,7 @@ Public interface:
 Communication / relationships
 -----------------------------
 Depends on: hardware/connectors/loader.py, contracts.py, conformance.py,
-stream_discovery.py, serial_port.py; hardware/barcode/barcode_scanner.py;
+stream_discovery.py, serial_port.py; hardware/cameras/system_cameras.py; hardware/barcode/barcode_scanner.py;
 biometrics/codecs/pgm.py; biometrics/engine/modalities.py.
 Standard library: json, pathlib.
 Imported by: gui/tabs/tab_hardware.py.
@@ -40,6 +47,9 @@ Edge cases
 - Every failure is raised as HardwareError (or ValueError from a reader)
   with the reason; nothing is partially written: a recording the modality
   reader refuses is deleted.
+- A built-in camera is served as a Brisart Stream on first use
+  (system_cameras.serve) and read through that stream like every other
+  device; while served it is listed once, as the camera row.
 - Serial ports are listed as line devices read through the built-in
   ``serial`` connector, so a plain USB serial scanner appears too.
 
@@ -65,9 +75,32 @@ from hardware.exceptions import HardwareError
 ACTIONS = {"frame": "Capture Still", "line": "Read Scan", "card": "Read Card", "samples": "Record"}
 
 
+last_notes = []
+
+
+def _camera_rows() -> list:
+    from hardware.cameras import system_cameras
+    rows = []
+    for cam in system_cameras.list_cameras():
+        source = system_cameras.source_for(cam["index"])
+        rows.append({"name": cam["name"], "kind": "frame", "host": "", "port": 0, "vendor": "Built-in camera",
+                     "model": cam["backend"], "serial": source, "via": "system", "source": source,
+                     "device": cam["device"], "label": f"{cam['name']} -- frame ({cam['backend']})"})
+    return rows
+
+
 def find(network: bool = False, seconds: float = 1.0) -> list:
-    rows = [dict(e.as_dict(), source=e.source, label=e.label())
-            for e in stream_discovery.discover(seconds, network)]
+    del last_notes[:]
+    try:
+        rows = _camera_rows()
+    except HardwareError as exc:
+        rows = []
+        last_notes.append(f"cameras: {exc}")
+    cameras = {row["source"] for row in rows}
+    for e in stream_discovery.discover(seconds, network):
+        if e.via == "local" and e.serial in cameras:
+            continue                                       # the camera's own stream, already listed
+        rows.append(dict(e.as_dict(), source=e.source, label=e.label()))
     try:
         from hardware.connectors import serial_port
         ports = serial_port.list_serial_ports()
@@ -78,6 +111,13 @@ def find(network: bool = False, seconds: float = 1.0) -> list:
                      "vendor": "", "model": "", "serial": "", "via": "serial", "source": f"serial:{port}",
                      "label": f"Serial scanner on {port} -- line (serial port)"})
     return rows
+
+
+def release(source: str) -> None:
+    from hardware.cameras import system_cameras
+    index = system_cameras.parse_source(source)
+    if index is not None:
+        system_cameras.release(index)
 
 
 def _connector(source: str, kind: str):
@@ -144,3 +184,20 @@ def save(kind: str, item, path, modality: str = None) -> str:
         from hardware.barcode import barcode_scanner
         path.write_text(json.dumps(barcode_scanner.decode_scan(item), sort_keys=True) + "\n", encoding="utf-8")
     return f"{describe(kind, item)} -> {path}"
+
+
+def capture_still(path, source: str = None) -> str:
+    from hardware.cameras import system_cameras
+    if source is None:
+        cameras = system_cameras.list_cameras()
+        if not cameras:
+            raise HardwareError("no camera was found on this computer.")
+        source = system_cameras.source_for(cameras[0]["index"])
+    index = system_cameras.parse_source(source)
+    was_served = index is not None and index in system_cameras.served()
+    try:
+        item = read_one(source, "frame", skip=3)
+        return save("frame", item, path)
+    finally:
+        if index is not None and not was_served:
+            system_cameras.release(index)

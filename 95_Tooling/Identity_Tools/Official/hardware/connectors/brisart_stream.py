@@ -11,7 +11,7 @@ device reads them through ``--stream``. Four record types cover every
 device the connector contracts describe:
 
 - ``BRF1`` frame -- a camera or imaging-sensor frame in the camera's own
-  pixel format (unchanged from 1.22.0's Brisart Frame Stream).
+  pixel format.
 - ``BRL1`` line -- one barcode, QR or magnetic-stripe scan.
 - ``BRC1`` card -- a smart-card, NFC or RFID read: UID, technology, data.
 - ``BRS1`` samples -- a signature, keystroke, breath, ECG, DNA, saliva ...
@@ -64,7 +64,7 @@ Communication / relationships
 Depends on: hardware/connectors/contracts.py, pixel_formats.py.
 Standard library: csv, io, socket, struct, sys.
 Imported by: hardware/connectors/loader.py (built-in ``brisart-stream``
-and its older name ``frame-stream``), stream_bridge.py (encoders),
+), stream_bridge.py (encoders),
 biometrics/app.py (``--stream``).
 Covered by tests: hardware/tests/test_brisart_stream.py.
 

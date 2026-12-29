@@ -59,7 +59,7 @@ Depends on: hardware.connectors.pixel_formats, hardware.exceptions. Standard
 library: abc, hashlib, hmac, json, math.
 Imported by: hardware/connectors/loader.py, conformance.py, reference.py,
 http_camera.py, serial_port.py, brisart_stream.py, stream_discovery.py,
-stream_bridge.py, stream_session.py, hardware/infrared/infrared_scanner.py,
+stream_bridge.py, auto_detector.py, hardware/infrared/infrared_scanner.py,
 biometrics/app.py.
 Covered by tests: hardware/tests/test_connectors.py.
 
