@@ -23,7 +23,7 @@ Public interface:
 
 Communication / relationships
 -----------------------------
-Standard library: math, struct.
+Depends on: biometrics/codecs/image_tools.py (orient). Standard library: array, math, struct.
 Imported by: biometrics/codecs/image_loader.py.
 Covered by tests: biometrics/tests/test_photo_formats.py.
 
@@ -72,6 +72,8 @@ Examples
 import math
 import struct
 from array import array
+
+from biometrics.codecs import image_tools
 
 MAX_DIMENSION = 65500
 MAX_SOURCE_PIXELS = 120_000_000
@@ -237,26 +239,6 @@ def _orientation(payload: bytes) -> int:
     except (KeyError, struct.error, IndexError):
         pass
     return 1
-
-
-def _orient(width: int, height: int, pixels: bytes, orientation: int) -> tuple:
-    if orientation == 1:
-        return width, height, pixels
-    rows = [pixels[y * width:(y + 1) * width] for y in range(height)]
-    if orientation in (2, 4):
-        rows = [r[::-1] for r in rows] if orientation == 2 else rows[::-1]
-        return width, height, b"".join(rows)
-    if orientation == 3:
-        return width, height, b"".join(r[::-1] for r in rows[::-1])
-    # 5-8 swap axes: transpose first
-    cols = [bytes(rows[y][x] for y in range(height)) for x in range(width)]
-    if orientation == 6:      # rotate 90 clockwise
-        cols = [c[::-1] for c in cols]
-    elif orientation == 7:    # transverse
-        cols = [c[::-1] for c in cols[::-1]]
-    elif orientation == 8:    # rotate 90 counter-clockwise
-        cols = cols[::-1]
-    return height, width, b"".join(cols)
 
 
 def decode(data: bytes, max_pixels: int = MAX_OUTPUT_PIXELS) -> dict:
@@ -672,7 +654,7 @@ def _finish(frame, plane, orientation) -> dict:
             out[y * width:(y + 1) * width] = plane[src:src + width]
         else:
             out[y * width:(y + 1) * width] = bytes(plane[src + x // fx] for x in range(width))
-    width, height, pixels = _orient(width, height, bytes(out), orientation)
+    width, height, pixels = image_tools.orient(width, height, bytes(out), orientation)
     kind = "gray" if len(frame["comps"]) == 1 else "colour"
     mode = "progressive" if frame["progressive"] else "baseline"
     return {"width": width, "height": height, "pixels": pixels,

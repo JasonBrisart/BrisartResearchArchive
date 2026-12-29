@@ -21,6 +21,8 @@ Public interface:
 - normalize(pixels) -- Stretch pixel values to fill the full 0-255 range.
 - block_grid_means(width, height, pixels, grid_size) -- Reduce an image to a
   ``grid_size x grid_size`` grid of block-mean values.
+- orient(width, height, pixels, orientation) -- Turn a stored image upright
+  from its EXIF/TIFF orientation value (1-8); returns (width, height, pixels).
 - sobel_gradient_magnitude(width, height, pixels) -- Approximate edge strength
   at every pixel using a 3x3 Sobel operator.
 
@@ -41,6 +43,7 @@ Imported by:
 - biometrics/features/liveness.py
 - biometrics/features/video_features.py
 - biometrics/app.py (import-image, capture)
+- biometrics/codecs/jpeg.py and tiff.py (orient)
 Covered by tests: biometrics/tests/test_codec_and_dsp_support.py.
 
 Settings / parameters
@@ -339,6 +342,28 @@ def _partition(total: int, parts: int) -> list:
         bounds.append((cursor, cursor + size))
         cursor += size
     return bounds
+
+
+def orient(width: int, height: int, pixels: bytes, orientation: int) -> tuple:
+    """Apply an EXIF/TIFF orientation (1-8) so the image is upright; other values leave it as stored."""
+    pixels = bytes(pixels)
+    if orientation not in (2, 3, 4, 5, 6, 7, 8):
+        return width, height, pixels
+    rows = [pixels[y * width:(y + 1) * width] for y in range(height)]
+    if orientation == 2:
+        return width, height, b"".join(r[::-1] for r in rows)
+    if orientation == 4:
+        return width, height, b"".join(rows[::-1])
+    if orientation == 3:
+        return width, height, b"".join(r[::-1] for r in rows[::-1])
+    cols = [pixels[x::width] for x in range(width)]      # transpose: column x, top to bottom
+    if orientation == 6:      # rotate 90 clockwise
+        cols = [c[::-1] for c in cols]
+    elif orientation == 7:    # transverse
+        cols = [c[::-1] for c in cols[::-1]]
+    elif orientation == 8:    # rotate 90 counter-clockwise
+        cols = cols[::-1]
+    return height, width, b"".join(cols)
 
 
 def sobel_gradient_magnitude(width: int, height: int, pixels: bytes) -> list:

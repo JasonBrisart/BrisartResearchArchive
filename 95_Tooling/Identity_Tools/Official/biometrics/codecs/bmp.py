@@ -10,7 +10,7 @@ them first.
 
 Public interface:
 - class BmpFormatError(ValueError) -- Raised for anything that is not a
-  readable, uncompressed BMP.
+  readable BMP.
 - decode(data) -- BMP bytes -> ``{"width", "height", "pixels", "source_format"}``.
 
 Communication / relationships
@@ -27,13 +27,16 @@ Edge cases
 ----------
 - Bottom-up (positive height) and top-down (negative height) rows are both read.
 - Rows are padded to 4 bytes; the padding is skipped.
-- 16- and 32-bit images with BI_BITFIELDS use their own channel masks.
+- 16- and 32-bit images with BI_BITFIELDS use their own channel masks;
+  channels narrower than 8 bits are scaled to 0-255 with rounding.
 - A palette index past the palette's end, a truncated pixel array, or a
   pixel-data offset outside the file is refused.
 
 Known limitations
 -----------------
-- RLE-compressed (BI_RLE4/BI_RLE8), JPEG- and PNG-in-BMP files are refused.
+- JPEG- and PNG-in-BMP files are refused. RLE8 and RLE4 are read (since
+  1.22.0); pixels an RLE file skips with a delta or an early end are palette
+  entry 0, as Windows shows them.
 - Alpha is ignored; colour is converted with BT.601 luma weights.
 
 Examples
@@ -47,7 +50,7 @@ Examples
 import struct
 
 MAX_DIMENSION = 16384
-BI_RGB, BI_BITFIELDS, BI_ALPHABITFIELDS = 0, 3, 6
+BI_RGB, BI_RLE8, BI_RLE4, BI_BITFIELDS, BI_ALPHABITFIELDS = 0, 1, 2, 3, 6
 
 
 class BmpFormatError(ValueError):
@@ -66,8 +69,50 @@ def _mask_shift(mask: int) -> tuple:
     return shift, mask >> shift
 
 
+def _rle(data: bytes, start: int, width: int, height: int, four_bit: bool) -> bytearray:
+    """Palette indices of an RLE8/RLE4 bitmap, bottom row first; pixels never written are 0."""
+    out = bytearray(width * height)
+    x = y = 0
+    i = start
+    end = len(data)
+
+    def put(index):
+        if x < width and y < height:
+            out[y * width + x] = index
+
+    while i + 1 < end:
+        count, value = data[i], data[i + 1]
+        i += 2
+        if count:
+            for k in range(count):
+                put(((value >> 4) if k % 2 == 0 else (value & 15)) if four_bit else value)
+                x += 1
+            continue
+        if value == 0:                      # end of line
+            x, y = 0, y + 1
+        elif value == 1:                    # end of bitmap
+            return out
+        elif value == 2:                    # delta
+            if i + 1 >= end:
+                raise BmpFormatError("RLE data ends inside a delta.")
+            x, y = x + data[i], y + data[i + 1]
+            i += 2
+        else:                               # absolute run of `value` pixels, padded to 2 bytes
+            size = (value + 1) // 2 if four_bit else value
+            if i + size > end:
+                raise BmpFormatError("RLE data ends inside an absolute run.")
+            for k in range(value):
+                b = data[i + k // 2] if four_bit else data[i + k]
+                put(((b >> 4) if k % 2 == 0 else (b & 15)) if four_bit else b)
+                x += 1
+            i += size + (size & 1)
+        if y > height:
+            raise BmpFormatError("RLE data moves past the last row.")
+    return out
+
+
 def decode(data: bytes) -> dict:
-    """Decode an uncompressed BMP (1, 4, 8, 16, 24 or 32 bits) to 8-bit grayscale."""
+    """Decode a BMP (1, 4, 8, 16, 24 or 32 bits; uncompressed, BITFIELDS, RLE8 or RLE4) to 8-bit grayscale."""
     if not isinstance(data, (bytes, bytearray)):
         raise BmpFormatError("BMP data must be bytes.")
     data = bytes(data)
@@ -93,8 +138,13 @@ def decode(data: bytes) -> dict:
         raise BmpFormatError("BMP planes must be 1.")
     if bits not in (1, 4, 8, 16, 24, 32):
         raise BmpFormatError(f"unsupported BMP bit depth {bits}.")
-    if compression not in (BI_RGB, BI_BITFIELDS, BI_ALPHABITFIELDS):
-        raise BmpFormatError("compressed BMP (RLE, JPEG or PNG inside BMP) is not supported.")
+    if compression in (BI_RLE8, BI_RLE4):
+        if bits != (8 if compression == BI_RLE8 else 4):
+            raise BmpFormatError("RLE8 needs 8-bit and RLE4 4-bit pixels.")
+        if top_down:
+            raise BmpFormatError("an RLE-compressed BMP cannot be stored top-down.")
+    elif compression not in (BI_RGB, BI_BITFIELDS, BI_ALPHABITFIELDS):
+        raise BmpFormatError("JPEG- or PNG-compressed BMP is not supported.")
 
     palette = None
     if bits <= 8:
@@ -120,6 +170,19 @@ def decode(data: bytes) -> dict:
         if any(top == 0 for _, top in masks):
             raise BmpFormatError("a BITFIELDS colour mask is empty.")
 
+    if compression in (BI_RLE8, BI_RLE4):
+        if pixel_offset < 14 or pixel_offset >= len(data):
+            raise BmpFormatError("pixel data offset is outside the file.")
+        indices = _rle(data, pixel_offset, width, height, compression == BI_RLE4)
+        out = bytearray(width * height)
+        for i, index in enumerate(indices):
+            if index >= len(palette):
+                raise BmpFormatError("a pixel refers past the end of the palette.")
+            y, x = divmod(i, width)
+            out[(height - 1 - y) * width + x] = palette[index]
+        return {"width": width, "height": height, "pixels": bytes(out),
+                "source_format": f"bmp{bits}_rle"}
+
     stride = ((width * bits + 31) // 32) * 4
     if pixel_offset < 14 or pixel_offset + stride * height > len(data):
         raise BmpFormatError("pixel data is truncated or its offset is outside the file.")
@@ -139,9 +202,9 @@ def decode(data: bytes) -> dict:
             (rs, rm), (gs, gm), (bs, bm) = masks
             for x in range(width):
                 v = struct.unpack_from(fmt, data, src + step * x)[0]
-                out[base + x] = _luma(((v >> rs) & rm) * 255 // rm,
-                                      ((v >> gs) & gm) * 255 // gm,
-                                      ((v >> bs) & bm) * 255 // bm)
+                out[base + x] = _luma((((v >> rs) & rm) * 255 + rm // 2) // rm,
+                                      (((v >> gs) & gm) * 255 + gm // 2) // gm,
+                                      (((v >> bs) & bm) * 255 + bm // 2) // bm)
         else:
             per_byte = 8 // bits
             mask = (1 << bits) - 1

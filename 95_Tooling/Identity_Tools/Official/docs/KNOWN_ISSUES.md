@@ -767,15 +767,16 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Tried / Ruled out:** Baseline JPEG and, since 1.19.0, progressive JPEG
   are read in pure Python; both matched the recorded reference pixels exactly
   on the generated test images. Phones set to "Most Compatible" save JPEG.
-  Since 1.21.0, strip TIFF (uncompressed, PackBits, LZW, Deflate) is read;
-  tiled, JPEG-compressed and CMYK TIFF are still refused, and a TIFF
-  orientation tag is ignored, so a rotated scan is matched as stored. The
-  TIFF reader was checked against files built by its tests, not files from
-  real scanners.
+  Since 1.21.0, strip TIFF is read; since 1.22.0, tiled, separate-plane and
+  CMYK TIFF too, and the orientation tag is applied. JPEG-compressed,
+  fax-compressed and YCbCr TIFF are still refused. During development the
+  TIFF reader matched an independent reader on 1,920 generated files
+  (every compression, tiles, planes, predictor, 8/16-bit, four
+  orientations) to within one grey level; no file from a real scanner was
+  tried.
 - **Next step:** Set the camera to JPEG, or save the photo as JPEG, PNG or
   BMP first. HEIC would need an HEVC decoder and is not planned. Check the
-  TIFF reader against real scanner output, and apply or refuse the
-  orientation tag.
+  TIFF reader against real scanner output.
 
 ## KI-036: Cameras and scanners were not tested on physical devices
 
@@ -783,7 +784,8 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Severity:** Medium
 - **Environment:** Official 1.18.0 and later.
 - **Component:** `hardware/connectors/http_camera.py`,
-  `hardware/connectors/serial_port.py`, `hardware/cameras/folder_watch.py`
+  `hardware/connectors/serial_port.py`, `hardware/connectors/frame_stream.py`,
+  `hardware/connectors/pixel_formats.py`, `hardware/cameras/folder_watch.py`
 - **Steps to Reproduce:**
   1. Run `capture face.pgm --camera http://<camera>/<snapshot path>` with a
      real network camera, and `scan --port COM3` with a real serial scanner
@@ -794,9 +796,14 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   path (CreateFileW, SetCommState, ReadFile) was reviewed and its structure
   layouts tested, but it was not run.
 - **Tried / Ruled out:** Every non-device path is covered by
-  `hardware/tests/test_cameras.py` and `test_scanners.py`.
+  `hardware/tests/test_cameras.py`, `test_scanners.py`,
+  `test_frame_stream.py` and `test_pixel_formats.py`. Since 1.22.0 the
+  pixel formats were checked on buffers built by the tests, and Bayer luma
+  against a smooth synthetic scene, not on buffers from real cameras.
 - **Next step:** Run the commands above on Windows with a network camera, a
-  keyboard-mode scanner and a virtual-COM scanner, and record the models used.
+  keyboard-mode scanner and a virtual-COM scanner; stream frames from a USB
+  webcam and a machine-vision camera through a capture program in each
+  common pixel format; and record the models used.
 
 ## KI-037: The desktop has no camera, photo import or badge controls
 

@@ -238,7 +238,10 @@ Commands (each takes the options listed under it):
   connector file, with --connector-arg KEY=VALUE, optionally
   --tag-key-file), --camera URL (short for the http-camera connector,
   hardware/connectors/http_camera.py: a camera's http:// snapshot or MJPEG
-  URL) or --from-folder DIR (hardware/cameras/folder_watch.py). A still by
+  URL), --stream SOURCE (short for the frame-stream connector,
+  hardware/connectors/frame_stream.py: Brisart Frame Stream records from a
+  lab's capture program) or --from-folder DIR
+  (hardware/cameras/folder_watch.py). A still by
   default (--skip 10 frames first, --crop, --max-side); --clip SECONDS with
   --fps writes BRVID002 in the frames' own spectrum and bit depth,
   timestamps kept. --spectrum tells the http-camera connector what its
@@ -1011,6 +1014,8 @@ def command_devices(_args) -> int:
     print("a lab's own connector: --connector path/to/file.py:ClassName "
           "(check it with connector-check first).")
     print("network cameras: capture OUT --camera http://<camera>/<snapshot or MJPEG path>")
+    print("any other camera: have the lab's capture program write Brisart Frame Stream records, then "
+          "capture OUT --stream <file | - | tcp://HOST:PORT | listen://127.0.0.1:PORT>")
     print("serial ports: " + (", ".join(serial_port.list_serial_ports()) or "none found"))
     return 0
 
@@ -1145,6 +1150,8 @@ def _read_items(connector, kind, count, tag_key=None, skip=0) -> list:
 
 
 def _frame_connector(args):
+    if getattr(args, "stream", None) is not None:
+        return _connector("frame-stream", [f"source={args.stream}"], "frame")
     if args.camera is not None:
         return _connector("http-camera", [f"url={args.camera}", f"spectrum={args.spectrum}",
                                           f"max_side={max(16, min(4096, args.max_side))}"], "frame")
@@ -1573,6 +1580,9 @@ def build_parser() -> argparse.ArgumentParser:
     where.add_argument("--camera", help="shorthand for the http-camera connector: a network camera's "
                                          "http:// snapshot or MJPEG URL.")
     where.add_argument("--from-folder", help="wait for the next image a scanner or camera saves here.")
+    where.add_argument("--stream", help="shorthand for the frame-stream connector: a file or pipe of Brisart "
+                                         "Frame Stream records, - for standard input, tcp://HOST:PORT or "
+                                         "listen://127.0.0.1:PORT.")
     capture.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE",
                          help="argument passed to the connector; repeat as needed.")
     capture.add_argument("--tag-key-file", default=None,

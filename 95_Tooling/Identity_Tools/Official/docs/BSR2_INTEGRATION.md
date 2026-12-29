@@ -169,9 +169,10 @@ write to.
 
 ### Hardware
 
-**Device support is unvalidated.** The ONVIF camera, PC/SC card, and
-fingerprint-scanner code has not been tested against physical devices, and
-real device access needs bindings you supply. See
+**Device support is unvalidated.** The built-in connectors and the pixel
+format conversions have not been tested against physical devices, and any
+other device is connected by a connector or capture program the lab
+writes. See
 [Hardware](../hardware/README.md).
 
 ## Integration boundary
@@ -218,14 +219,12 @@ raises `EncryptionNotFoundError` and the CLIs exit with status 3. Nothing falls
 back to weaker or local cryptography, and a missing link is never reported as
 a wrong passphrase or a non-matching factor.
 
-Three uses of standard-library hashing remain outside the link, none of them
+Two uses of standard-library hashing remain outside the link, none of them
 encryption: `packages.ciphers.legacy_text_master_key` (SHA-256), kept only so
 packages keyed before 1.10.0 can be opened and migrated, and removed with the
-previous encryption; `common/hashing.py` SHA-256 fingerprints of plaintext
+previous encryption, and `common/hashing.py` SHA-256 fingerprints of plaintext
 files and custody-chain entries, which are stored integrity metadata that
-existing files and chains are checked against; and the SHA-1 WS-Security
-password digest in `hardware/cameras/onvif_camera.py`, which the ONVIF
-protocol prescribes.
+existing files and chains are checked against.
 
 The application integration layer handles:
 

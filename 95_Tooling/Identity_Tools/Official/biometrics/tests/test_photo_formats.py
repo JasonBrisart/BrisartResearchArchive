@@ -220,8 +220,8 @@ class PngAndBmpTests(unittest.TestCase):
     def test_rgb_rgba_palette_and_low_bit_png(self):
         rgb = _png(2, 1, 2, 8, [bytes([255, 0, 0, 0, 0, 255])])
         self.assertEqual(png.decode(rgb)["pixels"], bytes([_luma(255, 0, 0), _luma(0, 0, 255)]))
-        rgba = _png(1, 1, 6, 8, [bytes([10, 200, 30, 0])])
-        self.assertEqual(png.decode(rgba)["pixels"], bytes([_luma(10, 200, 30)]))
+        rgba = _png(2, 1, 6, 8, [bytes([10, 200, 30, 255, 10, 200, 30, 0])])
+        self.assertEqual(png.decode(rgba)["pixels"], bytes([_luma(10, 200, 30), 255]))   # transparent -> white
         pal = _png(2, 1, 3, 8, [bytes([1, 0])], palette=bytes([0, 0, 0, 0, 255, 0]))
         self.assertEqual(png.decode(pal)["pixels"], bytes([_luma(0, 255, 0), 0]))
         one_bit = _png(3, 1, 0, 1, [bytes([0b10100000])])
@@ -246,7 +246,9 @@ class PngAndBmpTests(unittest.TestCase):
         with self.assertRaises(bmp.BmpFormatError):
             bmp.decode(data[:-3])
         with self.assertRaises(bmp.BmpFormatError):
-            bmp.decode(data[:30] + struct.pack("<I", 1) + data[34:])     # RLE8
+            bmp.decode(data[:30] + struct.pack("<I", 1) + data[34:])     # RLE8 on a 24-bit image
+        with self.assertRaises(bmp.BmpFormatError):
+            bmp.decode(data[:30] + struct.pack("<I", 4) + data[34:])     # JPEG inside BMP
 
 
 class LoaderTests(unittest.TestCase):

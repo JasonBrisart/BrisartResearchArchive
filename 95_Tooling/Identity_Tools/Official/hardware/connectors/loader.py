@@ -9,8 +9,9 @@ without editing Identity Tools. A connector is named by a spec:
 - a built-in name: ``keyboard`` (keyboard-wedge scanners on standard input),
   ``synthetic-camera``, ``synthetic-scanner``, ``synthetic-card``,
   ``synthetic-recorder`` (reference fakes for trying the commands),
-  ``http-camera`` (network cameras' snapshot and MJPEG URLs) and ``serial``
-  (serial-port scanners);
+  ``http-camera`` (network cameras' snapshot and MJPEG URLs),
+  ``frame-stream`` (Brisart Frame Stream records from a lab's own capture
+  program) and ``serial`` (serial-port scanners);
 - ``path/to/my_connector.py:ClassName`` -- a lab's own file;
 - ``package.module:ClassName`` -- an importable module.
 
@@ -72,6 +73,7 @@ BUILT_IN = {
     "synthetic-card": ("hardware.connectors.reference", "ScriptedCardSource"),
     "synthetic-recorder": ("hardware.connectors.reference", "SyntheticSampleSource"),
     "http-camera": ("hardware.connectors.http_camera", "HttpCameraFrameSource"),
+    "frame-stream": ("hardware.connectors.frame_stream", "FrameStreamSource"),
     "serial": ("hardware.connectors.serial_port", "SerialPortLineSource"),
 }
 

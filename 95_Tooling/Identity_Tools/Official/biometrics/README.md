@@ -354,13 +354,16 @@ liveness checks.
 
 ## Photos, cameras and scanners
 
-Image modalities read files by their content: baseline JPEG (with the phone's
-EXIF rotation applied), PNG of any colour type and depth, BMP, Netpbm
-(grayscale, black-and-white and, since 1.21.0, colour PPM), and since 1.21.0
-TIFF: the first image of a strip-organised file, uncompressed, PackBits, LZW
-or Deflate, bilevel, grayscale, palette, RGB or RGBA, 8 or 16 bits per sample,
-with or without the horizontal predictor. Tiled, JPEG-compressed and CMYK TIFF
-are refused, and the TIFF orientation tag is not applied. Colour becomes grayscale with the BT.601 weights.
+Image modalities read files by their content: baseline and progressive JPEG
+(with the phone's EXIF rotation applied); PNG of any colour type and depth,
+interlaced or not; BMP, uncompressed or RLE; Netpbm (grayscale,
+black-and-white and colour PPM); and TIFF: the first image, in strips or
+tiles, chunky or separate planes, uncompressed, PackBits, LZW or Deflate,
+bilevel, grayscale, palette, RGB, RGBA or CMYK, 8 or 16 bits per sample, with
+or without the horizontal predictor, turned upright by its orientation tag.
+JPEG-compressed, fax-compressed and YCbCr TIFF are refused. Colour becomes
+grayscale with the BT.601 weights, 16-bit samples are rounded to 8 bits, and
+transparent pixels (PNG alpha or tRNS, TIFF alpha) are shown over white.
 A photo can be passed straight to `enroll` or `verify`, but matchers expect a
 crop of the feature, so for a whole-scene photo use `import-image` first:
 
@@ -376,9 +379,13 @@ too; WebP and HEIC are not, so save those as JPEG, PNG or BMP first.
 `capture OUT --camera http://...` takes a still from a network camera's
 snapshot or Motion-JPEG URL after letting exposure settle for `--skip`
 frames; `--clip SECONDS` records a BRVID002 clip for video and gait, tagged
-with `--spectrum`. Any other camera -- USB, infrared, depth, vendor SDK --
-is connected through a lab connector (`--connector`; see
-[hardware/README.md](../hardware/README.md)). `import-video` converts a
+with `--spectrum`. Any other camera -- USB, infrared, depth, machine-vision,
+vendor SDK -- is connected on the lab's side: either a Python connector
+(`--connector`) or the lab's own capture program writing a Brisart Frame
+Stream (`--stream FILE`, `--stream -`, `--stream tcp://HOST:PORT` or
+`--stream listen://127.0.0.1:PORT`). Both hand over the camera's buffer in
+its own pixel format (YUV, Bayer, RGB/BGR, 16-bit, JPEG and more); see
+[hardware/README.md](../hardware/README.md). `import-video` converts a
 Motion-JPEG AVI file, or a folder of numbered still images, to BRVID002.
 `devices` lists the built-in connectors and serial ports.
 `capture OUT --from-folder DIR` waits for the next image a scanner's own

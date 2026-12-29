@@ -27,8 +27,8 @@ Images are 5 x 3 unless a test says otherwise.
 Edge cases
 ----------
 TiffTests: every compression gives the same pixels; predictor, 16-bit
-big-endian, palette and bilevel decode exactly; tiled, JPEG-compressed,
-CMYK and out-of-file strips are refused.
+big-endian, palette and bilevel decode exactly; tiles without a size,
+JPEG-compressed, YCbCr and out-of-file strips are refused.
 PpmTests: colour becomes BT.601 gray in both encodings.
 AccuracyTests: soft binning splits weight; face scores are symmetric; breath
 drift no longer moves the pattern; a drift-only recording is refused while
@@ -148,7 +148,7 @@ class TiffTests(unittest.TestCase):
     def test_refusals(self):
         cases = (("tiled", make_tiff(5, 3, GRAY, extra={322: (3, [16])})),
                  ("JPEG", make_tiff(5, 3, GRAY, compression=7)),
-                 ("photometric", make_tiff(5, 3, GRAY * 4, spp=4, photometric=5)),
+                 ("photometric", make_tiff(5, 3, GRAY * 3, spp=3, photometric=6)),
                  ("outside", make_tiff(5, 3, GRAY)[:-60]),
                  ("not a TIFF", b"II+\0" + bytes(20)))
         for reason, data in cases:

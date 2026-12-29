@@ -3,55 +3,50 @@ File: hardware/exceptions.py
 
 Purpose
 -------
-Exception hierarchy for the hardware layer. Every hardware failure derives from
-HardwareError so callers can catch the whole family with one clause, while
-DeviceConnectionError and UnsupportedDeviceError let them distinguish an
-unreachable device from a device type this build cannot drive.
+The two errors of the hardware layer. Every failure at the device boundary
+derives from HardwareError, so callers catch the whole family with one
+clause; DeviceConnectionError marks a device that could not be opened or is
+not open.
 
 Public interface:
 - class HardwareError(Exception)
 - class DeviceConnectionError(HardwareError)
-- class UnsupportedDeviceError(HardwareError)
 
 Communication / relationships
 -----------------------------
 Standard library: none.
-Imported by:
-- hardware/biometric/fingerprint_scanner.py
-- hardware/cameras/onvif_camera.py
-- hardware/card_readers/pcsc_reader.py
-Covered by tests: no test file imports this module directly.
+Imported by: hardware/connectors/*.py, hardware/barcode/barcode_scanner.py,
+hardware/cameras/folder_watch.py, hardware/infrared/infrared_scanner.py,
+biometrics/app.py.
+Covered by tests: hardware/tests/test_scanners.py.
 
 Settings / parameters
 ---------------------
-No module-level constants, environment variables, or defaulted arguments:
-behaviour is controlled entirely by the values callers pass in.
+None.
 
 Edge cases
 ----------
-Defines no error paths of its own: it raises nothing and catches nothing, so
-any exception from the standard library or a dependency reaches the caller
-unchanged.
+Raises nothing itself.
 
 Known limitations
 -----------------
-- No test module imports this file directly; it is exercised only through its
-  callers' tests, so check changes manually.
+- None.
 
 Examples
 --------
 ::
 
-    import hardware.exceptions
+    from hardware.exceptions import HardwareError
+    try:
+        frame = guard.accept(camera.read_frame())
+    except HardwareError as exc:
+        print(f"camera: {exc}")
 """
 
+
 class HardwareError(Exception):
-    pass
+    """Anything that went wrong at the device boundary."""
 
 
 class DeviceConnectionError(HardwareError):
-    pass
-
-
-class UnsupportedDeviceError(HardwareError):
-    pass
+    """A device could not be opened, or was used before it was opened."""

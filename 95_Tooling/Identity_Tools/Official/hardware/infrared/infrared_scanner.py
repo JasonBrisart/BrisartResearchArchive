@@ -20,7 +20,7 @@ photograph held up to the lens.
 
 Public interface:
 - class InfraredCaptureError(HardwareError) -- A frame failed a check.
-- class InfraredScanner(CameraBase) -- InfraredScanner(source,
+- class InfraredScanner -- InfraredScanner(source,
   require_illuminator=False, tag_key=None); methods name, connect,
   disconnect, health_check, capture_image, capture_clip, save_image, save_clip.
 - check_infrared(frame, require_illuminator=False) -- The infrared checks on
@@ -28,7 +28,7 @@ Public interface:
 
 Communication / relationships
 -----------------------------
-Depends on: hardware.connectors.contracts, hardware.base.camera_base,
+Depends on: hardware.connectors.contracts,
 hardware.exceptions, biometrics.codecs.pgm, video.
 Standard library: none.
 Imported by: no module imports it directly; labs use it from their own scripts.
@@ -66,7 +66,6 @@ Examples
 """
 
 from biometrics.codecs import pgm, video
-from hardware.base.camera_base import CameraBase
 from hardware.connectors.contracts import BoundaryGuard, FrameSource, eight_bit
 from hardware.exceptions import DeviceConnectionError, HardwareError
 
@@ -100,7 +99,7 @@ def check_infrared(frame: dict, require_illuminator: bool = False) -> dict:
     return image
 
 
-class InfraredScanner(CameraBase):
+class InfraredScanner:
     """An infrared camera behind a FrameSource connector."""
 
     def __init__(self, source, require_illuminator: bool = False, tag_key: bytes = None,

@@ -16,7 +16,11 @@ The four connector kinds:
 - FrameSource -- any camera or imaging sensor (visible, near-infrared,
   thermal, depth). ``read_frame()`` returns ``{"width", "height",
   "bit_depth" (8 or 16), "samples" (bytes, row-major, 16-bit big-endian),
-  "spectrum", "timestamp_us"}`` and optionally ``"illuminator_on"`` and ``"tag"``.
+  "spectrum", "timestamp_us"}`` and optionally ``"illuminator_on"`` and
+  ``"tag"``. Instead of ``bit_depth`` it may name the device's own
+  ``"pixel_format"`` (RGB/BGR, YUV, Bayer, 16-bit little-endian, JPEG and
+  other encoded pictures; see pixel_formats.py) with an optional
+  ``"stride"``, and hand over the SDK's buffer unchanged.
 - LineSource -- barcode, QR, magnetic-stripe and other scanners that deliver
   one code at a time. ``read_line()`` returns the scan as bytes.
 - CardSource -- smart-card, NFC and RFID readers. ``read_card()`` returns
@@ -51,7 +55,8 @@ Public interface:
 
 Communication / relationships
 -----------------------------
-Depends on: hardware.exceptions. Standard library: abc, hashlib, hmac, json, math.
+Depends on: hardware.connectors.pixel_formats, hardware.exceptions. Standard
+library: abc, hashlib, hmac, json, math.
 Imported by: hardware/connectors/loader.py, conformance.py, reference.py,
 http_camera.py, serial_port.py, hardware/infrared/infrared_scanner.py,
 biometrics/app.py.
@@ -67,6 +72,10 @@ Settings / parameters
 Edge cases
 ----------
 - 16-bit samples must be exactly twice width x height bytes.
+- A frame with a ``pixel_format`` keeps ``raw_samples`` (the buffer as
+  delivered) alongside the converted ``samples``; its tag covers the raw
+  buffer, the format, the width and height (except for encoded pictures,
+  whose size comes from the picture), the stride and the YUV range.
 - A tag must be 64 lowercase hex characters; with a key set, a missing tag
   is refused, and comparison is constant-time.
 - Two identical frames in a row are refused, because a real sensor's noise
@@ -100,6 +109,7 @@ import json
 import math
 from abc import ABC, abstractmethod
 
+from hardware.connectors import pixel_formats
 from hardware.exceptions import HardwareError
 
 MAX_SIDE = 8192
@@ -208,15 +218,23 @@ def eight_bit(frame: dict) -> bytes:
 def check_frame(item) -> dict:
     if not isinstance(item, dict):
         raise ConnectorError("read_frame() must return a dict.")
-    width = _int(item.get("width"), "width", 1, MAX_SIDE)
-    height = _int(item.get("height"), "height", 1, MAX_SIDE)
-    depth = item.get("bit_depth")
-    if depth not in (8, 16) or isinstance(depth, bool):
-        raise ConnectorError("bit_depth must be 8 or 16.")
-    samples = _bytes(item.get("samples"), "samples", width * height * depth // 8)
-    if len(samples) != width * height * depth // 8:
-        raise ConnectorError(f"samples must be exactly {width * height * depth // 8} bytes "
-                             f"for {width}x{height} at {depth} bits.")
+    raw = None
+    if item.get("pixel_format") is not None:
+        width, height, depth, samples = pixel_formats.to_gray(item, MAX_SIDE)
+        raw = {"pixel_format": item["pixel_format"], "raw_samples": bytes(item["samples"])}
+        for key in ("stride", "yuv_range"):
+            if item.get(key) is not None:
+                raw[key] = item[key]
+    else:
+        width = _int(item.get("width"), "width", 1, MAX_SIDE)
+        height = _int(item.get("height"), "height", 1, MAX_SIDE)
+        depth = item.get("bit_depth")
+        if depth not in (8, 16) or isinstance(depth, bool):
+            raise ConnectorError("bit_depth must be 8 or 16 (or name a pixel_format).")
+        samples = _bytes(item.get("samples"), "samples", width * height * depth // 8)
+        if len(samples) != width * height * depth // 8:
+            raise ConnectorError(f"samples must be exactly {width * height * depth // 8} bytes "
+                                 f"for {width}x{height} at {depth} bits.")
     spectrum = item.get("spectrum")
     if spectrum not in SPECTRA:
         raise ConnectorError(f"spectrum must be one of {SPECTRA}.")
@@ -227,6 +245,8 @@ def check_frame(item) -> dict:
     frame = {"width": width, "height": height, "bit_depth": depth, "samples": samples,
              "spectrum": spectrum, "timestamp_us": timestamp, "illuminator_on": illuminator,
              "tag": _tag(item)}
+    if raw is not None:
+        frame.update(raw)
     pixels = eight_bit(frame)
     step = max(1, len(pixels) // _SAMPLE_POINTS)
     ranked = sorted(pixels[::step])
@@ -301,7 +321,14 @@ def canonical_bytes(kind: str, item) -> bytes:
     Frames, cards and recordings only: a scan line is plain bytes with
     nowhere to carry a tag, so ``"line"`` is refused like an unknown kind.
     """
-    if kind == "frame":
+    if kind == "frame" and item.get("pixel_format") is not None:
+        # A converted frame is tagged as the device delivered it: the
+        # connector cannot be expected to reproduce Brisart's conversion.
+        header = {k: item[k] for k in ("pixel_format", "spectrum", "timestamp_us")}
+        sizes = () if item["pixel_format"] in pixel_formats.ENCODED else ("width", "height")
+        header.update({k: item[k] for k in sizes + ("stride", "yuv_range") if item.get(k) is not None})
+        payload = bytes(item.get("raw_samples", item["samples"]))
+    elif kind == "frame":
         header = {k: item[k] for k in ("width", "height", "bit_depth", "spectrum", "timestamp_us")}
         payload = bytes(item["samples"])
     elif kind == "card":
