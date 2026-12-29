@@ -4,9 +4,9 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
-## [1.28.0] - 2026-12-29 - Official Hardware Review: Scan on Request, Remembered Choices and Private Camera Access
+## [1.28.0] - 2026-12-29 - Scan on Request, Remembered Choices and Camera Access
 
-This release is a review of the 1.23.0 to 1.27.0 hardware work, in Official only. The Hardware tab no longer scans on its own; it scans when Scan for Devices is pressed. Its options, the devices added by address, the folder stills were last saved to and the camera last connected are now remembered between runs. The review also found that a connected camera was readable by any program on the computer, that a camera shared by one program could not be used from another, and three Hardware tab faults; all are fixed below.
+The Hardware tab no longer scans on its own; it scans when Scan for Devices is pressed. Its options, the devices added by address, the folder stills were last saved to and the camera last connected are now remembered between runs. The review also found that a connected camera was readable by any program on the computer, that a camera shared by one program could not be used from another, and three Hardware tab faults; all are fixed below.
 
 Brisart Stream records, discovery entries, templates, keyring, vault, record and BRVID formats are unchanged, and no re-enrolment is needed. `camera:N`, `--stream auto`, `devices --detect`, `--cameras` and `--serve-camera` work as in 1.27.0. LTS-2028 1.3.x and 1.4.x are unchanged.
 
