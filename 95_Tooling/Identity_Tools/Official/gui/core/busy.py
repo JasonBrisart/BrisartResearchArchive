@@ -3,7 +3,7 @@ File: gui/core/busy.py
 
 Purpose
 -------
-The threading core shared by all three tabs.
+The threading core shared by every tab.
 
 Public interface:
 - class BusyDialog(tk.Toplevel) -- A small, non-closable modal dialog with an
@@ -31,6 +31,7 @@ Depends on (project modules):
 Standard library: queue, threading, tkinter.
 Imported by:
 - gui/tabs/tab_biometrics.py
+- gui/tabs/tab_hardware.py
 - gui/tabs/tab_packages.py
 - gui/tabs/tab_vault.py
 Covered by tests: gui/tests/test_busy.py.

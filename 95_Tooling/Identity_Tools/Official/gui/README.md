@@ -1,6 +1,6 @@
 # GUI
 
-Tkinter desktop interface for Vault, Biometrics, and Packages.
+Tkinter desktop interface for Vault, Biometrics, Packages and Hardware.
 
 The GUI uses the application services for storage, matching, and cryptographic
 operations. It is not a separate implementation of those services.
@@ -38,7 +38,8 @@ gui/
 ├── tabs/
 │   ├── tab_vault.py
 │   ├── tab_biometrics.py
-│   └── tab_packages.py
+│   ├── tab_packages.py
+│   └── tab_hardware.py
 └── tests/
 ```
 
@@ -66,6 +67,10 @@ panel.
 - `tab_vault.py`: record and file/bundle workflows.
 - `tab_biometrics.py`: enrollment, verification, and attachments.
 - `tab_packages.py`: recipient-bound package workflows.
+- `tab_hardware.py`: finds Brisart Stream devices and serial scanners
+  (automatically every 5 seconds, optionally on the local network),
+  connects to them after the connection checks pass, and reads one frame,
+  scan, card or recording per click.
 
 ## Background operations
 

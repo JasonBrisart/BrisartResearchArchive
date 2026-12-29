@@ -226,7 +226,10 @@ Commands (each takes the options listed under it):
     --people (20), --captures (3), --seed, --target-far (0.001),
     --no-attacks, --report-json, --calibration-out.
 - devices -- list the built-in connectors and the serial ports scanners may
-  be on.
+  be on; --discover lists Brisart Stream devices on this computer, --network
+  also on the local network (--seconds to wait). Any --stream option
+  accepts auto, auto:NAME, auto-network or auto-network:NAME to connect to a
+  found device.
 - import-image -- convert a photo to a grayscale capture: baseline and
   progressive JPEG (EXIF rotation applied), PNG of any colour type, BMP,
   Netpbm. --crop LEFT,TOP,WIDTH,HEIGHT in the original photo's pixels,
@@ -238,9 +241,8 @@ Commands (each takes the options listed under it):
   connector file, with --connector-arg KEY=VALUE, optionally
   --tag-key-file), --camera URL (short for the http-camera connector,
   hardware/connectors/http_camera.py: a camera's http:// snapshot or MJPEG
-  URL), --stream SOURCE (short for the frame-stream connector,
-  hardware/connectors/frame_stream.py: Brisart Frame Stream records from a
-  lab's capture program) or --from-folder DIR
+  URL), --stream SOURCE (Brisart Stream frame records from a lab's
+  program, hardware/connectors/brisart_stream.py) or --from-folder DIR
   (hardware/cameras/folder_watch.py). A still by
   default (--skip 10 frames first, --crop, --max-side); --clip SECONDS with
   --fps writes BRVID002 in the frames' own spectrum and bit depth,
@@ -248,21 +250,26 @@ Commands (each takes the options listed under it):
   camera sees.
 - scan -- read one barcode/QR code; --port stdin (keyboard-wedge, default)
   or a serial port, --baud (9600), or --connector SPEC with --connector-arg
-  for any line connector; --require-identifier. Prints JSON.
-- read-card -- read one card through --connector SPEC (--connector-arg,
-  --tag-key-file). Prints the UID, technology and data length as JSON.
-- record OUTPUT --modality NAME --connector SPEC -- save one recording
+  for any line connector, or --stream SOURCE; --require-identifier.
+  Prints JSON.
+- read-card -- read one card through --stream SOURCE or --connector SPEC
+  (--connector-arg, --tag-key-file). Prints the UID, technology and data
+  length as JSON.
+- record OUTPUT --modality NAME (--stream SOURCE | --connector SPEC) -- save one recording
   (keystroke, signature, breath, ECG and the other CSV modalities) from a
   sample connector, then run that modality's reader on it; a recording the
   reader refuses is deleted. --connector-arg, --tag-key-file.
-- connector-check SPEC -- run the conformance checks on a connector:
+- connector-check SPEC -- run the conformance checks on a connector
+  (brisart-stream with --connector-arg source=... kind=frame|line|card|samples):
   --reads (5), --connector-arg, --tag-key-file, --report-json. Exit code 0
   only when every check passed.
 - badge link ID (--code C | --port P | --connector SPEC | --card-connector
-  SPEC, with --connector-arg and --baud) / badge unlink ID / badge list --
+  SPEC | --stream SOURCE | --card-stream SOURCE, with --connector-arg and
+  --baud) / badge unlink ID / badge list --
   badges stored as keyed hashes (biometrics/engine/badges.py, file
   BADGE_FILE_NAME). verify takes --badge-code, --badge-port,
-  --badge-connector or --badge-card-connector instead of an ID; the badge
+  --badge-connector, --badge-card-connector, --badge-stream or
+  --badge-card-stream instead of an ID; the badge
   only selects the identity, biometrics still decide.
 - inspect -- show a non-secret summary of one identity.
   - identity_id: the identity's id.
@@ -692,7 +699,8 @@ def command_unlock(args) -> int:
 def command_verify(args) -> int:
     probe_sources = _modality_sources(args)
     badge_given = any(v is not None for v in (args.badge_code, args.badge_port, args.badge_connector,
-                                              args.badge_card_connector))
+                                              args.badge_card_connector, args.badge_stream,
+                                              args.badge_card_stream))
     if badge_given == (args.identity_id is not None):
         raise AppError("give either an identity ID or one --badge-* option, not both or neither.")
     keyring = _load_or_create_keyring()
@@ -1007,15 +1015,29 @@ def _save_clip(path, clip: dict, spectrum: str) -> None:
         raise AppError(f"cannot write {path}: {exc}") from exc
 
 
-def command_devices(_args) -> int:
-    from hardware.connectors import loader, serial_port
+def command_devices(args) -> int:
+    from hardware.connectors import loader, serial_port, stream_discovery
+    if args.discover or args.network:
+        try:
+            found = stream_discovery.discover(args.seconds, args.network)
+        except stream_discovery.DiscoveryError as exc:
+            raise AppError(str(exc)) from exc
+        for endpoint in found:
+            print(endpoint.label())
+        print(f"{len(found)} Brisart Stream device(s) found"
+              + ("" if args.network else " on this computer (--network also asks the local network)") + ".")
+        print("serial ports: " + (", ".join(serial_port.list_serial_ports()) or "none found"))
+        return 0
     print("Identity Tools stops at the connector contracts in hardware/connectors/contracts.py.")
     print("built-in connectors: " + ", ".join(sorted(loader.BUILT_IN)))
     print("a lab's own connector: --connector path/to/file.py:ClassName "
           "(check it with connector-check first).")
     print("network cameras: capture OUT --camera http://<camera>/<snapshot or MJPEG path>")
-    print("any other camera: have the lab's capture program write Brisart Frame Stream records, then "
-          "capture OUT --stream <file | - | tcp://HOST:PORT | listen://127.0.0.1:PORT>")
+    print("any device: have the lab's program write Brisart Stream records, then use --stream "
+          "<file | - | tcp://HOST:PORT | listen://127.0.0.1:PORT> with capture, scan, read-card, record, "
+          "badge link (--stream/--card-stream) or verify (--badge-stream/--badge-card-stream)")
+    print("found devices: devices --discover lists them; --stream auto (or auto:NAME, auto-network, "
+          "auto-network:NAME) connects to one")
     print("serial ports: " + (", ".join(serial_port.list_serial_ports()) or "none found"))
     return 0
 
@@ -1149,9 +1171,18 @@ def _read_items(connector, kind, count, tag_key=None, skip=0) -> list:
     return items
 
 
+STREAM_HELP = ("a Brisart Stream: auto (a device found on this computer), auto:NAME, auto-network, "
+               "a file or pipe, - for standard input, tcp://HOST:PORT or listen://127.0.0.1:PORT.")
+
+
+def _stream(source, kind):
+    """The brisart-stream connector reading ``kind`` records from ``source``."""
+    return _connector("brisart-stream", [f"source={source}"], kind)
+
+
 def _frame_connector(args):
     if getattr(args, "stream", None) is not None:
-        return _connector("frame-stream", [f"source={args.stream}"], "frame")
+        return _stream(args.stream, "frame")
     if args.camera is not None:
         return _connector("http-camera", [f"url={args.camera}", f"spectrum={args.spectrum}",
                                           f"max_side={max(16, min(4096, args.max_side))}"], "frame")
@@ -1226,7 +1257,8 @@ def _read_scan(connector, require_identifier: bool = False) -> dict:
 
 
 def command_scan(args) -> int:
-    connector = _line_connector(args.port, args.baud, args.connector, args.connector_arg)
+    connector = (_stream(args.stream, "line") if args.stream else
+                 _line_connector(args.port, args.baud, args.connector, args.connector_arg))
     print(json.dumps(_read_scan(connector, args.require_identifier), sort_keys=True))
     return 0
 
@@ -1236,7 +1268,8 @@ def _read_card(connector, tag_key=None) -> dict:
 
 
 def command_read_card(args) -> int:
-    card = _read_card(_connector(args.connector, args.connector_arg, "card"), _tag_key(args))
+    connector = _stream(args.stream, "card") if args.stream else _connector(args.connector, args.connector_arg, "card")
+    card = _read_card(connector, _tag_key(args))
     print(json.dumps({"uid": card["uid"].hex(), "technology": card["technology"],
                       "data_bytes": len(card["data"]), "tagged": card["tag"] is not None}, sort_keys=True))
     return 0
@@ -1244,7 +1277,8 @@ def command_read_card(args) -> int:
 
 def command_record(args) -> int:
     from biometrics.engine import modalities
-    connector = _connector(args.connector, args.connector_arg, "samples")
+    connector = (_stream(args.stream, "samples") if args.stream else
+                 _connector(args.connector, args.connector_arg, "samples"))
     recording = _read_items(connector, "samples", 1, _tag_key(args))[0]
     if recording["modality"] != args.modality:
         raise AppError(f"the connector recorded {recording['modality']!r}, not {args.modality!r}.")
@@ -1283,6 +1317,10 @@ def _badge_code(args) -> str:
         return args.code
     if args.card_connector:
         return "card:" + _read_card(_connector(args.card_connector, args.connector_arg, "card"))["uid"].hex()
+    if args.stream:
+        return _read_scan(_stream(args.stream, "line"))["data"]
+    if args.card_stream:
+        return "card:" + _read_card(_stream(args.card_stream, "card"))["uid"].hex()
     return _read_scan(_line_connector(args.port, args.baud, args.connector, args.connector_arg))["data"]
 
 
@@ -1319,6 +1357,10 @@ def _identity_from_badge(args, master_key: bytes) -> str:
     from biometrics.engine import badges
     if args.badge_code is not None:
         code = args.badge_code
+    elif args.badge_stream:
+        code = _read_scan(_stream(args.badge_stream, "line"))["data"]
+    elif args.badge_card_stream:
+        code = "card:" + _read_card(_stream(args.badge_card_stream, "card"))["uid"].hex()
     elif args.badge_card_connector:
         code = "card:" + _read_card(_connector(args.badge_card_connector, args.connector_arg, "card"))["uid"].hex()
     else:
@@ -1546,7 +1588,10 @@ def build_parser() -> argparse.ArgumentParser:
     probe_video.add_argument("path")
     probe_video.set_defaults(handler=command_probe_video)
 
-    devices = subparsers.add_parser("devices", help="list the built-in connectors and this machine's serial ports.")
+    devices = subparsers.add_parser("devices", help="list connectors and serial ports, or find Brisart Stream devices.")
+    devices.add_argument("--discover", action="store_true", help="find Brisart Stream devices on this computer.")
+    devices.add_argument("--network", action="store_true", help="also ask the local network (implies --discover).")
+    devices.add_argument("--seconds", type=float, default=1.0, help="how long to wait for network answers (default 1).")
     devices.set_defaults(handler=command_devices)
 
     import_image = subparsers.add_parser(
@@ -1580,9 +1625,7 @@ def build_parser() -> argparse.ArgumentParser:
     where.add_argument("--camera", help="shorthand for the http-camera connector: a network camera's "
                                          "http:// snapshot or MJPEG URL.")
     where.add_argument("--from-folder", help="wait for the next image a scanner or camera saves here.")
-    where.add_argument("--stream", help="shorthand for the frame-stream connector: a file or pipe of Brisart "
-                                         "Frame Stream records, - for standard input, tcp://HOST:PORT or "
-                                         "listen://127.0.0.1:PORT.")
+    where.add_argument("--stream", help="read frames from " + STREAM_HELP)
     capture.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE",
                          help="argument passed to the connector; repeat as needed.")
     capture.add_argument("--tag-key-file", default=None,
@@ -1604,6 +1647,7 @@ def build_parser() -> argparse.ArgumentParser:
                       help="stdin for keyboard-wedge scanners (default), or a serial port for the "
                            "serial connector (COM3, /dev/ttyACM0 ...).")
     scan.add_argument("--connector", default=None, help="line connector to use instead of --port.")
+    scan.add_argument("--stream", default=None, help="read the scan from " + STREAM_HELP)
     scan.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE")
     scan.add_argument("--baud", type=int, default=9600)
     scan.add_argument("--require-identifier", action="store_true",
@@ -1611,7 +1655,9 @@ def build_parser() -> argparse.ArgumentParser:
     scan.set_defaults(handler=command_scan)
 
     read_card = subparsers.add_parser("read-card", help="read one smart card, NFC tag or RFID card.")
-    read_card.add_argument("--connector", required=True, help="card connector: built-in name or file.py:Class.")
+    card_source = read_card.add_mutually_exclusive_group(required=True)
+    card_source.add_argument("--stream", help="read the card from " + STREAM_HELP)
+    card_source.add_argument("--connector", help="card connector: built-in name or file.py:Class.")
     read_card.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE")
     read_card.add_argument("--tag-key-file", default=None, help="require an HMAC tag made with this key.")
     read_card.set_defaults(handler=command_read_card)
@@ -1620,7 +1666,9 @@ def build_parser() -> argparse.ArgumentParser:
         "record", help="record a signature, keystroke, breath, ECG ... capture through a samples connector.")
     record.add_argument("output", help="output .csv in the modality's layout.")
     record.add_argument("--modality", required=True)
-    record.add_argument("--connector", required=True, help="samples connector: built-in name or file.py:Class.")
+    record_source = record.add_mutually_exclusive_group(required=True)
+    record_source.add_argument("--stream", help="read the recording from " + STREAM_HELP)
+    record_source.add_argument("--connector", help="samples connector: built-in name or file.py:Class.")
     record.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE")
     record.add_argument("--tag-key-file", default=None, help="require an HMAC tag made with this key.")
     record.set_defaults(handler=command_record)
@@ -1642,6 +1690,8 @@ def build_parser() -> argparse.ArgumentParser:
     badge_source.add_argument("--port", help="scan it now: stdin, COM3, /dev/ttyACM0 ...")
     badge_source.add_argument("--connector", help="scan it now through this line connector.")
     badge_source.add_argument("--card-connector", help="read the card's UID through this card connector.")
+    badge_source.add_argument("--stream", help="scan it now from " + STREAM_HELP)
+    badge_source.add_argument("--card-stream", help="read the card's UID now from " + STREAM_HELP)
     badge_link.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE")
     badge_link.add_argument("--baud", type=int, default=9600)
     badge_unlink = badge_actions.add_parser("unlink", help="remove every badge of an identity.")
@@ -1687,6 +1737,8 @@ def build_parser() -> argparse.ArgumentParser:
                         help="read the badge from this line connector (built-in name or file.py:Class).")
     verify.add_argument("--badge-card-connector", default=None,
                         help="read the badge card's UID from this card connector.")
+    verify.add_argument("--badge-stream", default=None, help="read the badge scan from " + STREAM_HELP)
+    verify.add_argument("--badge-card-stream", default=None, help="read the badge card's UID from " + STREAM_HELP)
     verify.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE",
                         help="argument for the badge connector; repeat as needed.")
     verify.add_argument("--baud", type=int, default=9600, help="serial scanner speed (default 9600).")

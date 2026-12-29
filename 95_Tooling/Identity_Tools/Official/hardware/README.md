@@ -4,73 +4,105 @@ How Identity Tools receives data from cameras, scanners, card readers and
 sensors. None of it is needed for ordinary Vault, Biometrics or Packages
 work with files.
 
-## Where Identity Tools stops and the lab begins
+## The Brisart Stream: the one connection a lab needs
 
-Identity Tools does not talk to vendor hardware directly. It defines four
-small connector contracts in `connectors/contracts.py`, and a lab writes a
-connector -- usually a few dozen lines around its device's SDK -- that
-returns plain data:
+Every device reaches Identity Tools the same way. The lab's own program --
+built on its camera's, scanner's, card reader's or sensor's SDK, in any
+language -- writes **Brisart Stream** records, and every device command
+reads them with `--stream`:
 
-| Contract | Returns | Used by |
+| Device | Record | Command |
 | --- | --- | --- |
-| `FrameSource.read_frame()` | width, height, 8- or 16-bit samples or the camera's own buffer with its `pixel_format`, spectrum, timestamp | `capture` |
-| `LineSource.read_line()` | one scan line as bytes | `scan`, `badge link`, `verify --badge-*` |
-| `CardSource.read_card()` | UID, technology, data | `read-card`, badges |
-| `SampleSource.read_recording()` | modality, column names, numeric rows | `record` |
+| Camera or imaging sensor (visible, near-infrared, thermal, depth) | `BRF1` frame | `capture OUT --stream S` |
+| Barcode, QR or magnetic-stripe scanner | `BRL1` line | `scan --stream S`, `badge link ID --stream S`, `verify --badge-stream S` |
+| Smart-card, NFC or RFID reader | `BRC1` card | `read-card --stream S`, `badge link ID --card-stream S`, `verify --badge-card-stream S` |
+| Signature pad, keyboard capture, electronic nose, ECG, DNA or saliva instrument | `BRS1` samples | `record OUT --modality NAME --stream S` |
 
-Everything after that line is Identity Tools: size, range, timestamp and
-repeat checks, optional HMAC tags, decoding, quality checks and matching.
-`connector-check` runs the conformance checks against a lab's connector
-before it is used for real. Pass a connector with
-`--connector path/to/my_connector.py:ClassName --connector-arg key=value`.
+`S` is a file or named pipe, `-` for standard input,
+`tcp://HOST:PORT` (Identity Tools connects to the lab's program) or
+`listen://127.0.0.1:PORT` (the lab's program connects to Identity Tools;
+loopback only). Nothing of Identity Tools runs in the lab's program and
+nothing of the lab's program runs in Identity Tools. After a record is
+read, everything is Identity Tools: size, range, timestamp and replay
+checks, optional HMAC tags, decoding, quality and attack checks and
+matching. `connector-check brisart-stream --connector-arg source=S
+--connector-arg kind=frame|line|card|samples` tests a lab's program before
+it is used for real.
 
-A connector file is ordinary Python run inside the Identity Tools process;
-load only connectors you trust.
+```text
+python cli.py biometrics capture face.pgm --stream tcp://127.0.0.1:5600
+my_scanner_bridge | python cli.py biometrics scan --stream -
+python cli.py biometrics read-card --stream listen://127.0.0.1:5601
+python cli.py biometrics record sig.csv --modality signature --stream pad.brs
+```
 
-## Connectors that ship with Identity Tools
+The stream is not encrypted. Keep it on the same machine or an isolated
+network, and use `--tag-key-file` so a change on the way is detected.
 
-| Name | What it is |
-| --- | --- |
-| `frame-stream` | Any camera at all: the lab's own capture program, in any language, writes Brisart Frame Stream records (below) to a file, pipe, standard output or local socket; `--stream SOURCE` (`connectors/frame_stream.py`) |
-| `http-camera` | Network, CCTV and document cameras and phone webcam apps that serve an `http://` snapshot or Motion-JPEG URL, with optional Basic sign-in; `--camera URL` (`connectors/http_camera.py`, its own HTTP client and image readers) |
-| `keyboard` | USB barcode/QR scanners in keyboard mode (the factory default for most); `--port stdin` |
-| `serial` | Virtual-COM or RS-232 scanners: `COM3` on Windows, `/dev/ttyACM0` or `/dev/ttyUSB0` elsewhere; `--port COM3` (`connectors/serial_port.py`, which talks to the Windows serial API or termios directly) |
-| `synthetic-camera`, `synthetic-scanner`, `synthetic-card`, `synthetic-recorder` | Fakes for trying every command and for testing a lab's setup; not hardware |
+## Finding and connecting devices automatically
 
-Every connection is Identity Tools' own Python: no outside program, driver
-package or third-party library is installed, imported or run. Identity
-Tools never talks to a vendor SDK; the lab's side does, and hands over what
-the SDK gave it.
+A device's bridge program makes itself known, and Identity Tools finds it:
 
-## Connecting any camera
+- **Desktop:** the **Hardware** tab scans every 5 seconds (or on **Scan for
+  Devices**), lists each device with its kind, product and address, and
+  **Connect** runs the connection checks. The read button then follows the
+  device: **Capture Still...**, **Read Scan**, **Read Card** or
+  **Record...**. **Include network** adds devices on the local network;
+  **Connect automatically** connects each device as it appears; **Connect
+  by Address...** takes any stream address. Serial ports are listed as
+  scanners.
+- **Command line:** `devices --discover` (this computer) or
+  `devices --network`, and `--stream auto`, `auto:NAME`, `auto-network` or
+  `auto-network:NAME` on any command. Plain `auto` never uses the network.
 
-A lab has two ways in, and picks whichever suits its camera's SDK:
+### Making a device discoverable
 
-1. **A Python connector** (`--connector my_camera.py:MyCamera`): a
-   `FrameSource` whose `read_frame()` returns the SDK's buffer unchanged
-   with its `pixel_format`.
-2. **A Brisart Frame Stream** (`--stream ...`): the lab's capture program,
-   written in C, C++, C#, Python or anything else, writes one record per
-   frame. Nothing of Identity Tools runs inside that program.
+`connectors/stream_bridge.py` is a ready bridge. Give it a name, a kind and
+one function that reads one item from the device's SDK; it serves the
+records, keeps its registry entry, and answers network discovery when
+asked:
 
-Either way the camera's own buffer format is accepted as it is, so the lab
-converts nothing:
+```python
+from hardware.connectors.stream_bridge import StreamBridge
 
-| `pixel_format` | Cameras that deliver it |
-| --- | --- |
-| `gray8`, `gray16be`, `gray16le` | Monochrome machine-vision, near-infrared, thermal and scientific cameras (10-, 12- and 14-bit sensors as 16-bit words) |
-| `rgb24`, `bgr24`, `rgba32`, `bgra32`, `argb32`, `abgr32`, `rgb48be`, `rgb48le` | Colour machine-vision and SDK frame grabbers |
-| `yuyv` / `yuy2`, `uyvy`, `nv12`, `nv21`, `i420`, `yv12` | USB webcams, capture cards, phone and embedded cameras (video range expanded unless `yuv_range` is `full`) |
-| `bayer_rggb8`, `bayer_bggr8`, `bayer_grbg8`, `bayer_gbrg8` and `..16le` | Raw colour sensors before demosaicing |
-| `jpeg`, `mjpeg`, `png`, `bmp`, `tiff`, `netpbm`, `encoded` | Cameras and scanners that hand over a finished picture |
+def grab():
+    raw = camera_sdk.grab()
+    return {"pixel_format": "yuyv", "width": raw.w, "height": raw.h,
+            "samples": raw.data, "spectrum": "visible",
+            "timestamp_us": raw.time_us}
 
-`stride` gives padded row lengths. Converted frames keep the delivered
-buffer, and an HMAC tag covers that buffer, so tamper evidence starts at the
-camera's own bytes. Conversion is in `connectors/pixel_formats.py`.
+StreamBridge("Lobby camera", "frame", grab, vendor="Acme", model="C920").serve_forever()
+```
 
-### Brisart Frame Stream records
+Scanners return the scan bytes, card readers `{"uid", "technology",
+"data"}`, and sensors `{"modality", "columns", "rows"}`. Pass
+`network=True, host="0.0.0.0"` to serve the local network, and `tag_key=`
+to sign every frame, card and recording.
 
-One record per frame, numbers big-endian:
+A bridge in another language follows two rules:
+
+1. **This computer:** while running, keep a JSON entry
+   `{"stream": 1, "name": ..., "kind": "frame" | "line" | "card" | "samples",
+   "port": ..., "vendor": ..., "model": ..., "serial": ...}` (text fields up
+   to 80 printable characters, name required) as a `.json` file in the
+   registry folder -- `~/.brisart/streams`, or the folder named by
+   `BRISART_STREAM_REGISTRY` -- rewriting it at least every 10 seconds, and
+   serve Brisart Stream records on `127.0.0.1` at that port.
+2. **The network (optional):** join UDP multicast group `239.255.47.81` on
+   port `47810`. For each 21-byte datagram `BRSQ1` + 16 bytes, reply to its
+   sender with `BRSA1` + the same 16 bytes + the JSON entry (up to 2,048
+   bytes).
+
+Each connection gets records until it closes. Discovery is not proof of
+identity (KI-040); tags are.
+
+### Record layouts
+
+All numbers are big-endian. Python programs can call `encode_frame()`,
+`encode_line()`, `encode_card()` and `encode_recording()` in
+`connectors/brisart_stream.py`; other languages write the bytes below.
+
+**Frame `BRF1`** (unchanged from 1.22.0's Brisart Frame Stream)
 
 | Offset | Size | Field |
 | --- | --- | --- |
@@ -87,42 +119,75 @@ One record per frame, numbers big-endian:
 | 48 | 32 | HMAC-SHA256 tag, only with flag 4 |
 | 48 or 80 | n | the frame buffer as the camera gave it |
 
-Sources: a file or named pipe path, `-` for standard input,
-`tcp://HOST:PORT` to connect to the lab's program, or
-`listen://127.0.0.1:PORT` to wait for it (loopback only). The stream is not
-encrypted; keep it on the same machine or an isolated network, and use
-`--tag-key-file` to detect changes on the way. Python bridges can call
-`frame_stream.encode_frame()`.
+**Line `BRL1`**: `BRL1` (4), flags 0 (1), reserved 0 (3), length (4), then
+the scan bytes (1 to 4,096). Scans carry no tags.
 
-```text
-python cli.py biometrics capture face.pgm --stream tcp://127.0.0.1:5600
-my_capture_program | python cli.py biometrics capture clip.brvid --stream - --clip 3
-```
+**Card `BRC1`**: `BRC1` (4), flags (1; 4 = tag follows), UID length (1,
+1-32), technology length (1, 1-64), reserved 0 (1), data length (4, up to
+65,536); then the 32-byte tag if flagged; then the UID, the technology in
+ASCII (for example `ISO14443A`) and the data.
 
-## Other inputs
+**Samples `BRS1`**: `BRS1` (4), flags (1; 4 = tag follows), reserved 0
+(3), text length (4, up to 16 MiB); then the tag if flagged; then UTF-8
+text: `modality=NAME` on the first line, then the CSV header and rows
+exactly as in that modality's recording files.
 
-Photos from phones and cameras (JPEG, PNG, BMP, TIFF, Netpbm) are read
-directly, and `import-video` reads Motion-JPEG AVI files and folders of
-numbered images. Devices whose own software saves image files can be used
-through a watched folder (`capture OUT --from-folder DIR`,
-`cameras/folder_watch.py`).
+Tags are HMAC-SHA256 over `contracts.canonical_bytes()` of the item -- the
+same value `contracts.tag_item()` gives.
 
-The network camera connector speaks plain HTTP only. HTTPS would need an
-outside cryptographic library, so keep cameras on an isolated network.
-RTSP and H.264/H.265 streams are not read; a lab's capture program can
-decode them with the camera's SDK and send frames as a Brisart Frame
-Stream.
+### Camera pixel formats
 
-Barcode support reads what a scanner sends; Identity Tools does not decode
-barcodes from photos or camera frames. Card readers and time-series sensors
-connect through `CardSource` and `SampleSource` connectors.
+A frame record carries the camera's buffer unchanged; Identity Tools
+converts it (`connectors/pixel_formats.py`):
+
+| `pixel_format` | Cameras that deliver it |
+| --- | --- |
+| `gray8`, `gray16be`, `gray16le` | Monochrome machine-vision, near-infrared, thermal and scientific cameras (10-, 12- and 14-bit sensors as 16-bit words) |
+| `rgb24`, `bgr24`, `rgba32`, `bgra32`, `argb32`, `abgr32`, `rgb48be`, `rgb48le` | Colour machine-vision and SDK frame grabbers |
+| `yuyv` / `yuy2`, `uyvy`, `nv12`, `nv21`, `i420`, `yv12` | USB webcams, capture cards, phone and embedded cameras (video range expanded unless full-range is flagged) |
+| `bayer_rggb8`, `bayer_bggr8`, `bayer_grbg8`, `bayer_gbrg8` and `..16le` | Raw colour sensors before demosaicing |
+| `jpeg`, `mjpeg`, `png`, `bmp`, `tiff`, `netpbm`, `encoded` | Cameras and scanners that hand over a finished picture |
+
+## Under the stream: the connector contracts
+
+The stream is a wire form of four contracts in `connectors/contracts.py`,
+which every input passes through:
+
+| Contract | Returns |
+| --- | --- |
+| `FrameSource.read_frame()` | width, height, 8- or 16-bit samples or the camera's own buffer with its `pixel_format`, spectrum, timestamp |
+| `LineSource.read_line()` | one scan line as bytes |
+| `CardSource.read_card()` | UID, technology, data |
+| `SampleSource.read_recording()` | modality, column names, numeric rows |
+
+A lab that prefers Python can still pass its own class with
+`--connector path/to/my_connector.py:ClassName`; it runs inside the
+Identity Tools process, so load only connectors you trust. The stream needs
+no such trust.
+
+## Built-in conveniences
+
+| Name | What it is |
+| --- | --- |
+| `brisart-stream` | The Brisart Stream reader, for every kind (`frame-stream` is its 1.22.0 name, frames only) |
+| `http-camera` | Network cameras that serve an `http://` snapshot or Motion-JPEG URL; `--camera URL` |
+| `keyboard` | USB barcode/QR scanners in keyboard mode; `scan --port stdin` |
+| `serial` | Virtual-COM or RS-232 scanners; `scan --port COM3` |
+| `synthetic-camera`, `synthetic-scanner`, `synthetic-card`, `synthetic-recorder` | Fakes for trying every command; not hardware |
+
+Every connection is Identity Tools' own Python: no outside program, driver
+package or third-party library is installed, imported or run. Photos from
+phones and cameras (JPEG, PNG, BMP, TIFF, Netpbm) are read directly,
+`import-video` reads Motion-JPEG AVI files and folders of numbered images,
+and `capture OUT --from-folder DIR` takes the next image a device's own
+software saves. Barcodes are not decoded from photos.
 
 Development testing used the synthetic connectors, a local HTTP test
-server, frame streams over files and loopback sockets, buffers built for
-every pixel format, generated images and AVI files, and a Linux
-pseudo-terminal standing in for a serial scanner. No physical scanner,
-camera or card reader was connected (KI-036); test with your own devices
-before relying on them.
+server, Brisart Streams over files and loopback sockets for all four record
+types, buffers built for every pixel format, generated images and AVI
+files, and a Linux pseudo-terminal standing in for a serial scanner. No
+physical device was connected (KI-036); test with your own devices before
+relying on them.
 
 ## Architecture
 
@@ -131,7 +196,10 @@ hardware/
 ├── connectors/
 │   ├── contracts.py            # the four contracts, boundary checks, HMAC tags
 │   ├── pixel_formats.py        # camera buffer formats -> grayscale
-│   ├── frame_stream.py         # Brisart Frame Stream records and their reader
+│   ├── brisart_stream.py       # Brisart Stream records (all four kinds) and their reader
+│   ├── stream_discovery.py     # finding devices: registry entries and network queries
+│   ├── stream_bridge.py        # ready device-side bridge: serves, registers, answers
+│   ├── stream_session.py       # find, check, read one, save (the Hardware tab's steps)
 │   ├── loader.py               # builds a connector from a name or a lab file
 │   ├── reference.py            # keyboard source and synthetic fakes
 │   ├── conformance.py          # connector-check
@@ -146,7 +214,8 @@ hardware/
 ├── tests/
 │   ├── test_connectors.py
 │   ├── test_pixel_formats.py
-│   ├── test_frame_stream.py
+│   ├── test_brisart_stream.py
+│   ├── test_stream_discovery.py
 │   ├── test_scanners.py
 │   └── test_cameras.py
 └── exceptions.py               # HardwareError, DeviceConnectionError
@@ -154,8 +223,8 @@ hardware/
 
 ## Validation status
 
-The tests above cover the connector contracts, every pixel format, frame
-streams over files and loopback sockets, the loader and conformance kit,
+The tests above cover the connector contracts, every pixel format, Brisart
+Streams of every record type over files and loopback sockets, the loader and conformance kit,
 and the barcode, serial, infrared, network-camera and folder paths, using
 synthetic sources, a pseudo-terminal and a local HTTP test server. None of
 it has been validated against physical devices in this repository's test

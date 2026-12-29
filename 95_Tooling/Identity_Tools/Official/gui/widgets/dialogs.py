@@ -3,7 +3,7 @@ File: gui/widgets/dialogs.py
 
 Purpose
 -------
-Modal dialog helpers shared across the three tabs.
+Modal dialog helpers shared across the tabs.
 
 Public interface:
 - class TextPromptDialog(tk.Toplevel) -- A modal dialog collecting one or more
@@ -42,6 +42,7 @@ Depends on (project modules):
 Standard library: json, tkinter.
 Imported by:
 - gui/tabs/tab_biometrics.py
+- gui/tabs/tab_hardware.py
 - gui/tabs/tab_packages.py
 - gui/tabs/tab_vault.py
 Covered by tests: no test file imports this module directly.

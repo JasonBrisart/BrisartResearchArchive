@@ -10,8 +10,9 @@ without editing Identity Tools. A connector is named by a spec:
   ``synthetic-camera``, ``synthetic-scanner``, ``synthetic-card``,
   ``synthetic-recorder`` (reference fakes for trying the commands),
   ``http-camera`` (network cameras' snapshot and MJPEG URLs),
-  ``frame-stream`` (Brisart Frame Stream records from a lab's own capture
-  program) and ``serial`` (serial-port scanners);
+  ``brisart-stream`` (Brisart Stream records from a lab's own program, for
+  every kind; ``frame-stream`` is its 1.22.0 name for frames) and
+  ``serial`` (serial-port scanners);
 - ``path/to/my_connector.py:ClassName`` -- a lab's own file;
 - ``package.module:ClassName`` -- an importable module.
 
@@ -32,7 +33,7 @@ Communication / relationships
 -----------------------------
 Depends on: hardware.connectors.contracts. Standard library: importlib, pathlib.
 Imported by: biometrics/app.py (capture, scan, read-card, record, badge,
-verify, connector-check).
+verify, connector-check), hardware/connectors/stream_session.py.
 Covered by tests: hardware/tests/test_connectors.py.
 
 Settings / parameters
@@ -73,12 +74,13 @@ BUILT_IN = {
     "synthetic-card": ("hardware.connectors.reference", "ScriptedCardSource"),
     "synthetic-recorder": ("hardware.connectors.reference", "SyntheticSampleSource"),
     "http-camera": ("hardware.connectors.http_camera", "HttpCameraFrameSource"),
-    "frame-stream": ("hardware.connectors.frame_stream", "FrameStreamSource"),
+    "brisart-stream": ("hardware.connectors.brisart_stream", None),     # class chosen by kind
+    "frame-stream": ("hardware.connectors.brisart_stream", "StreamFrameSource"),   # 1.22.0 name
     "serial": ("hardware.connectors.serial_port", "SerialPortLineSource"),
 }
 
 
-TEXT_KEYS = frozenset({"url", "user", "password", "port", "path", "source", "uids", "codes"})
+TEXT_KEYS = frozenset({"url", "user", "password", "port", "path", "source", "uids", "codes", "kind"})
 
 
 def parse_args(pairs) -> dict:
@@ -141,7 +143,28 @@ def _class_for(spec: str):
 
 
 def load(spec: str, args: dict = None, kind: str = None):
-    """Build the connector named by ``spec`` with keyword ``args``."""
+    """Build the connector named by ``spec`` with keyword ``args``.
+
+    ``brisart-stream`` serves every kind: the command's kind decides which
+    record type it reads, or ``kind=`` in ``args`` when the command (such as
+    connector-check) has none. A source of ``auto``, ``auto:NAME``,
+    ``auto-network`` or ``auto-network:NAME`` is found by
+    stream_discovery.resolve().
+    """
+    args = dict(args or {})
+    if spec == "brisart-stream":
+        from hardware.connectors import brisart_stream
+        wanted = args.pop("kind", None) or kind or "frame"
+        if kind is not None and wanted != kind:
+            raise ConnectorError(f"this command reads {kind} records; kind={wanted} does not fit.")
+        cls = brisart_stream.for_kind(wanted)
+        if isinstance(args.get("source"), str):
+            from hardware.connectors import stream_discovery
+            args["source"] = stream_discovery.resolve(args["source"], wanted)
+        try:
+            return cls(**args)
+        except TypeError as exc:
+            raise ConnectorError(f"brisart-stream does not accept these arguments: {exc}") from exc
     cls = _class_for(spec)
     if not isinstance(cls, type) or not any(issubclass(cls, c) for c in KINDS.values()):
         raise ConnectorError(f"{getattr(cls, '__name__', cls)} is not a FrameSource, LineSource, "
@@ -150,6 +173,6 @@ def load(spec: str, args: dict = None, kind: str = None):
         raise ConnectorError(f"{cls.__name__} is a {cls.kind} connector; this command needs a "
                              f"{kind} connector.")
     try:
-        return cls(**(args or {}))
+        return cls(**args)
     except TypeError as exc:
         raise ConnectorError(f"{cls.__name__} does not accept these arguments: {exc}") from exc

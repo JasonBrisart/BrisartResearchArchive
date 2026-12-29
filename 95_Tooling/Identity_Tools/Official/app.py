@@ -3,8 +3,8 @@ File: app.py
 
 Purpose
 -------
-Tkinter desktop GUI for BrisartIdentityTools: Vault, Biometrics, and Packages
-in one window.
+Tkinter desktop GUI for BrisartIdentityTools: Vault, Biometrics, Packages and
+Hardware in one window.
 
 Public interface:
 - class App(tk.Tk)
@@ -12,7 +12,7 @@ Public interface:
 
 Design notes:
 
-This module is only the application shell -- the window, the three tabs'
+This module is only the application shell -- the window, the four tabs'
 assembly, and the menu bar. It sits at the repository root; everything else
 lives in folder-grouped submodules under gui/:
 
@@ -28,10 +28,11 @@ lives in folder-grouped submodules under gui/:
         tab_vault.py      VaultTab
         tab_biometrics.py BiometricsTab
         tab_packages.py   PackagesTab
+        tab_hardware.py   HardwareTab
 
 No cryptography, validation, or persistence logic lives anywhere in gui/ --
 every button is wired directly to the same already-tested application layer the
-three CLIs use.
+CLIs use.
 
 Importing gui.core.constants first runs the repo-root sys.path bootstrap (it
 walks up to version.py) before any tool package is imported by the tab modules.
@@ -48,6 +49,7 @@ Depends on (project modules):
 - gui.tabs.tab_vault (gui/tabs/tab_vault.py)
 - gui.tabs.tab_biometrics (gui/tabs/tab_biometrics.py)
 - gui.tabs.tab_packages (gui/tabs/tab_packages.py)
+- gui.tabs.tab_hardware (gui/tabs/tab_hardware.py)
 - version (version.py)
 Standard library: tkinter.
 Imported by:
@@ -94,6 +96,7 @@ from crypto import encryption
 from gui.tabs.tab_vault import VaultTab
 from gui.tabs.tab_biometrics import BiometricsTab
 from gui.tabs.tab_packages import PackagesTab
+from gui.tabs.tab_hardware import HardwareTab
 
 ENCRYPTION_WARNING = (
     "Encryption isn't working.\n\n{problem}\n\n"
@@ -116,6 +119,7 @@ class App(tk.Tk):
         notebook.add(VaultTab(notebook), text="Vault")
         notebook.add(BiometricsTab(notebook), text="Biometrics")
         notebook.add(PackagesTab(notebook), text="Packages")
+        notebook.add(HardwareTab(notebook), text="Hardware")
         menu_bar = tk.Menu(self)
         file_menu = tk.Menu(menu_bar, tearoff=False)
         file_menu.add_command(label="Exit", command=self.destroy)

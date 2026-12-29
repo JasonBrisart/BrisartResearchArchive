@@ -47,6 +47,8 @@ shows only what is still outstanding.
 | [KI-037](#ki-037-the-desktop-has-no-camera-photo-import-or-badge-controls) | The desktop has no camera, photo import or badge controls | Low | Open: Official only |
 | [KI-038](#ki-038-knuckle-and-ecg-were-tuned-on-synthetic-data-only) | Knuckle and ECG were tuned on synthetic data only | Medium | Open: Official only; needs real captures |
 | [KI-039](#ki-039-a-lab-connector-runs-inside-identity-tools-and-identical-frames-are-refused) | A lab connector runs inside Identity Tools, and identical frames are refused | Medium | Open: Official only |
+| [KI-040](#ki-040-device-discovery-is-not-authenticated) | Device discovery is not authenticated | Medium | Open: Official only |
+| [KI-041](#ki-041-the-hardware-tab-was-not-run-on-a-display) | The Hardware tab was not run on a display | Low | Open: Official only |
 
 Resolved issues are listed at the end of this file.
 
@@ -784,7 +786,7 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Severity:** Medium
 - **Environment:** Official 1.18.0 and later.
 - **Component:** `hardware/connectors/http_camera.py`,
-  `hardware/connectors/serial_port.py`, `hardware/connectors/frame_stream.py`,
+  `hardware/connectors/serial_port.py`, `hardware/connectors/brisart_stream.py`,
   `hardware/connectors/pixel_formats.py`, `hardware/cameras/folder_watch.py`
 - **Steps to Reproduce:**
   1. Run `capture face.pgm --camera http://<camera>/<snapshot path>` with a
@@ -797,13 +799,14 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   layouts tested, but it was not run.
 - **Tried / Ruled out:** Every non-device path is covered by
   `hardware/tests/test_cameras.py`, `test_scanners.py`,
-  `test_frame_stream.py` and `test_pixel_formats.py`. Since 1.22.0 the
+  `test_brisart_stream.py` and `test_pixel_formats.py`. Since 1.22.0 the
   pixel formats were checked on buffers built by the tests, and Bayer luma
   against a smooth synthetic scene, not on buffers from real cameras.
 - **Next step:** Run the commands above on Windows with a network camera, a
   keyboard-mode scanner and a virtual-COM scanner; stream frames from a USB
   webcam and a machine-vision camera through a capture program in each
-  common pixel format; and record the models used.
+  common pixel format, and scans, card reads and recordings through Brisart
+  Streams from real devices; and record the models used.
 
 ## KI-037: The desktop has no camera, photo import or badge controls
 
@@ -814,8 +817,10 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Steps to Reproduce:**
   1. Open the Biometrics tab and look for capture, import or badge controls.
 - **Expected behavior:** The same choices as the command line.
-- **Actual behavior:** Only the file pickers changed: they now offer JPEG,
-  PNG, BMP and Netpbm. Capture, import, scan and badge lookup are command-line only.
+- **Actual behavior:** The file pickers offer JPEG, PNG, BMP, TIFF and
+  Netpbm, and since 1.24.0 the Hardware tab captures stills, reads scans and
+  cards, and records from devices. Photo import and badge linking and lookup
+  are still command-line only.
 - **Tried / Ruled out:** Not attempted: the desktop tests cannot run in the
   development environment without Tk.
 - **Next step:** Add the controls with desktop tests on a machine with Tk.
@@ -868,6 +873,51 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Next step:** Load only connectors you wrote or reviewed. If a camera is
   refused for identical frames, add an option to allow it per connector,
   after measuring how often real devices repeat frames.
+
+## KI-040: Device discovery is not authenticated
+
+- **Reported date:** 2026-12-29
+- **Severity:** Medium
+- **Environment:** Official 1.24.0 and later; `devices --discover`,
+  `--stream auto`, the Hardware tab.
+- **Component:** `hardware/connectors/stream_discovery.py`
+- **Steps to Reproduce:**
+  1. Run a program on the same computer that writes a registry entry named
+     like a real camera, or one on the network that answers discovery
+     queries with such a name.
+  2. Run `capture out.pgm --stream auto`, or scan in the Hardware tab.
+- **Expected behavior:** Only genuine devices are listed and connected.
+- **Actual behavior:** Any program that can write to the user's registry
+  folder, or reach the computer on the local network, can list itself as a
+  device. A false entry cannot make Identity Tools connect to a host other
+  than the one that answered, and every record still passes the boundary
+  checks, but its data is whatever that program sends.
+- **Tried / Ruled out:** Plain `auto` never uses the network; network
+  devices need `auto-network` or "Include network". Answers must echo a
+  random query value, so old answers cannot be replayed.
+- **Next step:** Use `--tag-key-file` with a key shared only with the real
+  bridge; data from any other program is then refused.
+
+## KI-041: The Hardware tab was not run on a display
+
+- **Reported date:** 2026-12-29
+- **Severity:** Low
+- **Environment:** Official 1.24.0; the desktop interface.
+- **Component:** `gui/tabs/tab_hardware.py`
+- **Steps to Reproduce:**
+  1. Open the desktop and use Scan for Devices, Connect and the read button
+     with a running bridge.
+- **Expected behavior:** Devices appear, connect and read as on the command
+  line.
+- **Actual behavior:** Not seen. The development environment has no Tk, so
+  the tab's desktop tests skip. Its steps were run headless through
+  `stream_session`, and its button logic was run against stand-in widgets
+  with live bridges, but no window was drawn. The tab does not take a tag
+  key yet.
+- **Tried / Ruled out:** `hardware/tests/test_stream_discovery.py` covers
+  every step the buttons call.
+- **Next step:** Run `gui/tests/test_tab_hardware.py` and the tab itself on
+  Windows with Tk, and add a tag-key option.
 
 ---
 

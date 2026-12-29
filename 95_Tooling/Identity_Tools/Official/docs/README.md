@@ -99,10 +99,14 @@ a graphical display. No third-party Python GUI framework is used.
 Devices are optional and Official only. Keyboard-mode barcode scanners work
 with nothing installed. Other cameras, scanners, card readers and sensors
 reach Identity Tools through a connector: a small class the lab writes around
-its device's SDK, checked with `biometrics connector-check`. Any camera can
-also send frames from the lab's own capture program as a Brisart Frame
-Stream, in the camera's own pixel format. Built-in connectors read those
-streams, network cameras over HTTP and serial-port scanners; every
+its device's SDK, checked with `biometrics connector-check`. The base
+connection for every device is the Brisart Stream: the lab's own program
+writes camera frames (in the camera's own pixel format), scans, card reads
+or sensor recordings as Brisart Stream records, and every device command
+reads them with `--stream`. Devices whose bridge programs are running are
+found automatically: the desktop's Hardware tab lists and connects them,
+and `--stream auto` picks one from the command line. Built-in connectors also read network cameras
+over HTTP and keyboard and serial-port scanners; every
 connection is Identity Tools' own code, and nothing outside Python is
 installed or run. See
 [hardware/README.md](../hardware/README.md).

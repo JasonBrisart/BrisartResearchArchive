@@ -380,12 +380,13 @@ too; WebP and HEIC are not, so save those as JPEG, PNG or BMP first.
 snapshot or Motion-JPEG URL after letting exposure settle for `--skip`
 frames; `--clip SECONDS` records a BRVID002 clip for video and gait, tagged
 with `--spectrum`. Any other camera -- USB, infrared, depth, machine-vision,
-vendor SDK -- is connected on the lab's side: either a Python connector
-(`--connector`) or the lab's own capture program writing a Brisart Frame
-Stream (`--stream FILE`, `--stream -`, `--stream tcp://HOST:PORT` or
-`--stream listen://127.0.0.1:PORT`). Both hand over the camera's buffer in
-its own pixel format (YUV, Bayer, RGB/BGR, 16-bit, JPEG and more); see
-[hardware/README.md](../hardware/README.md). `import-video` converts a
+vendor SDK -- is connected on the lab's side through the Brisart Stream:
+the lab's own program writes frame records in the camera's own pixel format
+(YUV, Bayer, RGB/BGR, 16-bit, JPEG and more) and `capture` reads them with
+`--stream FILE`, `--stream -`, `--stream tcp://HOST:PORT` or
+`--stream listen://127.0.0.1:PORT`. Scanners, card readers and sensors use
+the same stream with `scan`, `read-card`, `record`, `badge link` and
+`verify`; see [hardware/README.md](../hardware/README.md). `import-video` converts a
 Motion-JPEG AVI file, or a folder of numbered still images, to BRVID002.
 `devices` lists the built-in connectors and serial ports.
 `capture OUT --from-folder DIR` waits for the next image a scanner's own

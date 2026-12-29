@@ -4,6 +4,63 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.24.0] - 2026-12-29 - Official Hardware Tab, Automatic Device Discovery and a Ready Stream Bridge
+
+This release makes Brisart Stream devices find and connect themselves, in Official only. A device's bridge program now announces itself -- to this computer through a small registry entry, and to the local network on request -- and Identity Tools finds it. The desktop gains a **Hardware** tab that scans for devices every few seconds, connects to them after the connection checks pass, and reads a still, a scan, a card or a recording with one click. On the command line, `devices --discover` lists what is found and `--stream auto` connects to it. A ready bridge, `hardware/connectors/stream_bridge.py`, turns one function that reads a device into a discoverable Brisart Stream device; the discovery rules are documented so bridges in other languages can follow them.
+
+Brisart Stream records, templates, keyring, vault, record and BRVID formats are unchanged, and no re-enrolment is needed. Existing `--stream` addresses, Python connectors and built-in connectors work as before. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`hardware/connectors/stream_discovery.py`.** `discover(seconds, network, folder)` reads registry entries (`~/.brisart/streams`, or `BRISART_STREAM_REGISTRY`) refreshed in the last 10 seconds, and with `network=True` sends a `BRSQ1` query with 16 random bytes to multicast group `239.255.47.81`, port `47810`, accepting only `BRSA1` answers that echo those bytes. An answer's host is the address it came from, never one named inside it. Entries are JSON with a name, a kind, a port and optional vendor, model and serial (up to 80 printable characters each, 2,048 bytes in all); damaged, stale and out-of-range entries are skipped. A bridge on this computer that also answers the network is listed once. `choose()` and `resolve()` turn `auto`, `auto:NAME`, `auto-network` and `auto-network:NAME` into a `tcp://` address, refusing with the devices found when none or several fit; plain `auto` never uses the network.
+- **`hardware/connectors/stream_bridge.py`.** `StreamBridge(name, kind, read, ...)` serves Brisart Stream records over TCP from `read()`, keeps an owner-only registry entry refreshed every 3 seconds and removes it on `stop()`, answers network queries with `network=True`, and signs frames, cards and recordings with `tag_key`. `start()`, `stop()`, `serve_forever()` and use as a context manager. `network=True` on a loopback address is refused.
+- **`hardware/connectors/stream_session.py`.** `find()` (discovered devices plus serial ports as scanners), `check()` (the connector checks), `read_one()`, `save()` and `describe()` -- the Hardware tab's steps, runnable without a window.
+- **`gui/tabs/tab_hardware.py`.** The Hardware tab: Scan for Devices, Connect, Disconnect, Connect by Address..., and a read button labelled by the selected device's kind (Capture Still..., Read Scan, Read Card, Record...); Scan automatically (every 5 s, on by default), Include network, Connect automatically; a device list with kind, product, address and status (found, connected, failed, lost) and an activity log. `app.py` adds it after Packages.
+- **`biometrics/app.py`:** `devices --discover`, `--network` and `--seconds`; every `--stream` option accepts `auto`, `auto:NAME`, `auto-network` and `auto-network:NAME`, resolved in `hardware/connectors/loader.py`.
+- **Tests:** `hardware/tests/test_stream_discovery.py` (6): a bridge found and read through `auto`; all four kinds through `find`, `check`, `read_one` and `save`; `auto` with none, two and a named device; stopped, stale and damaged entries skipped; entry validation on both sides; network discovery answered with the sender's address (skipped where multicast is blocked). `gui/tests/test_tab_hardware.py` (3; skip without a display): the device list, the read button following kind and connection, and disconnect.
+- **`docs/KNOWN_ISSUES.md`:** KI-040 (device discovery is not authenticated) and KI-041 (the Hardware tab was not run on a display).
+
+### Changed
+
+- **Documentation:** `hardware/README.md` describes automatic discovery, the Hardware tab, the ready bridge and the two rules a bridge in another language follows; `docs/README.md` and `gui/README.md` mention the Hardware tab; KI-037 notes what the desktop now covers. `gui/core/busy.py` and `gui/widgets/dialogs.py` list the new tab among their users.
+
+### Tests
+
+The fast suite ran 889 tests without `97_Encryption` beside `95_Tooling`: 636 passed, 47 were skipped (44 desktop tests and the 3 new ones, because Tk is unavailable), and the 206 failures and errors are the same tests, with the same encryption-not-found cause, as in a run of the unchanged 1.22.0 tree. The multicast network test ran and passed here. From the command line, a running bridge serving BGR frames on the network was listed by `devices --discover` and `devices --network`, and `capture --stream auto` and `capture --stream "auto-network:lab ir camera"` both saved stills from it; `scan --stream auto` refused with the devices found, as there was no scanner. The Hardware tab's code was run against stand-in widgets with two live bridges: a scan found both and connected one automatically, Connect and the read buttons saved a frame and showed a card, disconnect turned the read button off, and a stopped bridge was marked lost.
+
+Not run: the Hardware tab in a real window (KI-041); any physical device; network discovery across two computers; the slow real-KDF suite.
+
+---
+
+## [1.23.0] - 2026-12-29 - Official Brisart Stream: One Connection for Every Device
+
+This release makes the Brisart Stream the base connection for research labs, in Official only. The lab's own program, built on its device's SDK in any language, writes Brisart Stream records, and every Identity Tools command that reads a device takes them with `--stream`. 1.22.0's frame records are joined by three more record types, so cameras, barcode and QR scanners, smart-card, NFC and RFID readers, and signature pads, keyboard capture, electronic noses, ECG, DNA and saliva instruments all connect the same way. Nothing of Identity Tools runs in the lab's program, and nothing of the lab's program runs in Identity Tools; once a record is read, the same boundary checks, tags, replay checks, decoding and matching apply as before.
+
+Frame records are byte-for-byte the 1.22.0 Brisart Frame Stream, so existing frame writers need no change, and `frame-stream` still names the frame reader. Python connectors (`--connector`) and the built-in `http-camera`, `keyboard` and `serial` connectors work as before. Templates, keyring, vault, record and BRVID formats are unchanged, and no re-enrolment is needed. Code that imported `hardware.connectors.frame_stream` must import `hardware.connectors.brisart_stream`: `FrameStreamSource` is `StreamFrameSource`, `FrameStreamError` is `StreamError`, and `decode_header()` is `decode_frame_header()`. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`hardware/connectors/brisart_stream.py`** (replaces `frame_stream.py`). Record types `BRF1` frame (unchanged), `BRL1` line (12-byte header, then 1 to 4,096 scan bytes; no tags), `BRC1` card (12-byte header with UID and technology lengths, optional 32-byte tag, then UID, technology and up to 65,536 data bytes) and `BRS1` samples (12-byte header, optional tag, then up to 16 MiB of UTF-8 text: `modality=NAME`, the CSV header and the rows, as in that modality's files). Writers `encode_frame()`, `encode_line()`, `encode_card()`, `encode_recording()`; readers `StreamFrameSource`, `StreamLineSource`, `StreamCardSource`, `StreamSampleSource`, sharing one source handler for files, named pipes, `-`, `tcp://HOST:PORT` and loopback-only `listen://HOST:PORT`; `for_kind()`. A record of another type than the command reads is refused with both types named. Tags on frames, cards and recordings are checked against `contracts.canonical_bytes()`, as for Python connectors.
+- **`hardware/connectors/loader.py`:** built-in `brisart-stream`, which serves every kind -- the command's kind picks the record type, or `kind=frame|line|card|samples` for `connector-check`. `kind` is passed as text.
+- **`biometrics/app.py`:** `--stream SOURCE` on `scan`, `read-card` and `record` (where it replaces the required `--connector` as one of two choices); `badge link ID --stream SOURCE` and `--card-stream SOURCE`; `verify --badge-stream SOURCE` and `--badge-card-stream SOURCE`. `capture --stream` now reads through `brisart-stream`. `devices` lists every `--stream` use.
+- **Tests:** `hardware/tests/test_brisart_stream.py` (13; replaces `test_frame_stream.py`'s 8): the 1.22.0 frame tests, plus line, card and recording round trips including keystroke rows that start with a key name, tags on cards and recordings and a changed card refused, the wrong record type named, short-record refusals, and 2,000 randomly damaged streams of each new record type.
+
+### Changed
+
+- **Documentation:** `hardware/README.md` leads with the Brisart Stream -- which record each device sends, which command reads it, and every record layout -- with the connector contracts and built-in connectors after it. `docs/README.md`, `biometrics/README.md` and `docs/KNOWN_ISSUES.md` (KI-036) describe the stream as the base connection.
+
+### Removed
+
+- `hardware/connectors/frame_stream.py` and `hardware/tests/test_frame_stream.py`, replaced by the files above.
+
+### Tests
+
+The fast suite ran 880 tests without `97_Encryption` beside `95_Tooling`: 630 passed, 44 were skipped because Tk is unavailable, and the 206 failures and errors are the same tests, with the same encryption-not-found cause, as in a run of the unchanged 1.22.0 tree. From the command line, Brisart Stream files were read by `scan` (a Code 128 scan with its AIM identifier), `read-card` (an ISO14443A UID), `record --modality breath` (a 60-row recording, then accepted by the breath reader) and `capture` (a still after skipping two frames); `connector-check brisart-stream` passed with `kind=card`, `connector-check frame-stream` passed, and `scan` given a card stream stopped with the wrong-type message. `badge link` and `verify` with the new stream options were checked for argument handling only.
+
+Not run: any physical device or a stream writer in another language (KI-036); `badge link` and `verify` reading a stream end to end; the slow real-KDF suite; and desktop tests, which need Tk.
+
+---
+
 ## [1.22.0] - 2026-12-29 - Official Any-Camera Frame Boundary, Brisart Frame Stream, and More Accurate PNG, BMP and TIFF Readers
 
 This release makes the camera boundary simple and complete, in Official only. A camera connects in one of two ways, both on the lab's side: a Python connector that hands over the SDK's buffer unchanged, or the lab's own capture program, in any language, writing Brisart Frame Stream records that a new built-in `frame-stream` connector reads from a file, pipe, standard input or local socket. Either way the frame may arrive in the camera's own pixel format -- RGB/BGR orders, 16-bit little- or big-endian, YUV 4:2:2 and 4:2:0, raw Bayer, or a finished JPEG, PNG, BMP, TIFF or Netpbm picture -- and Brisart code converts it. The unused device-driver layer that predated the connector contracts (ONVIF and PC/SC protocol code, binding interfaces, placeholders, the device registry and manager) is removed, so the four contracts are the only way in.
