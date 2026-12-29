@@ -42,22 +42,6 @@ Not run: TIFF files from real scanners, any real face or breath data, the slow r
 
 ---
 
-## [1.20.1] - 2026-12-28 - Official Brisart-Only Wording in Documentation, Tests and Changelog
-
-This release changes wording only, in Official. The documentation, the test files and every changelog entry now name no outside software: past entries describe the camera connector removed in 1.20.0 as an outside video program, and test fixtures are described as recorded reference pixels. Code behaviour, file formats, templates and data are unchanged; LTS-2028 1.3.x and 1.4.x are unchanged.
-
-### Changed
-
-- **`docs/CHANGELOG.md`:** the 1.18.0, 1.19.0 and 1.20.0 entries and an older desktop entry no longer name outside programs or libraries; what each release did is unchanged.
-- **`biometrics/tests/test_photo_formats.py`:** `test_matches_libjpeg` and `test_progressive_matches_libjpeg` are renamed `test_matches_reference_pixels` and `test_progressive_matches_reference_pixels`; the expected pixels and checks are the same.
-- **`biometrics/tests/test_avi_mjpeg.py`, `hardware/tests/test_cameras.py`, `docs/KNOWN_ISSUES.md` (KI-035):** the same wording change in headers.
-
-### Tests
-
-The fast suite ran 833 tests without `97_Encryption` beside `95_Tooling`: 583 passed, 44 were skipped because Tk is unavailable, and the 206 failures and errors are the same tests, with the same encryption-not-found cause, as in the 1.20.0 run.
-
----
-
 ## [1.20.0] - 2026-12-28 - Official All-Brisart Device Connections: Network Cameras, MJPEG AVI Import and Direct Windows Serial
 
 This release removes the last connector that depended on an outside program, in Official only. Every connection Identity Tools makes is now its own Python code: nothing outside Python is installed, imported or run. Network cameras are read by a new built-in `http-camera` connector with its own HTTP client and the existing image readers. Video files become BRVID002 through a new Motion-JPEG AVI reader, or from a folder of numbered images. The serial connector now configures Windows COM ports through the Windows serial API directly instead of running the `mode` command, and the desktop no longer runs an outside program to show a folder.
