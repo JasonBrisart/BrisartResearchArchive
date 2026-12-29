@@ -200,7 +200,7 @@ Commands (each takes the options listed under it):
 - fuzz -- feed damaged and random input to every reader, quality check,
   attack screen and compare() (biometrics/engine/fuzzing.py); exits 1 if
   anything fails the wrong way. --modalities, --iterations (200), --seed,
-  --time-limit (5 s), --report-json.
+  --time-limit (5 s), --workers (1; one modality per process), --report-json.
 - quality -- check captures without enrolling; the same modality options as
   enroll. Prints OK or PROBLEM with the measures for each file; exits 1 if
   any file has a problem.
@@ -574,7 +574,7 @@ def command_fuzz(args) -> int:
           f"damaged inputs each ...", flush=True)
     try:
         report = fuzzing.run(names, iterations=args.iterations, seed=args.seed,
-                             time_limit=args.time_limit)
+                             time_limit=args.time_limit, workers=args.workers)
     except fuzzing.FuzzError as exc:
         raise AppError(str(exc)) from exc
     for line in fuzzing.summary_lines(report):
@@ -1080,6 +1080,8 @@ def build_parser() -> argparse.ArgumentParser:
     fuzz.add_argument("--seed", default="fuzz", help="seed; a finding's case number replays it.")
     fuzz.add_argument("--time-limit", type=float, default=5.0,
                       help="seconds one read may take before it counts as a finding (default 5).")
+    fuzz.add_argument("--workers", type=int, default=1,
+                      help="fuzz this many modalities at once in separate processes (default 1).")
     fuzz.add_argument("--report-json", default=None, help="write every finding as JSON here.")
     fuzz.set_defaults(handler=command_fuzz)
 

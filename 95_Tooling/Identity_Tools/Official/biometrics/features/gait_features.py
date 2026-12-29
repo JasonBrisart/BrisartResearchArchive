@@ -160,10 +160,13 @@ def _cycle_seconds(widths: list, frame_rate: int) -> float:
     raise GaitFeatureError("no repeating stride found; the clip needs at least two full steps.")
 
 
-def extract_from_frames(width: int, height: int, frame_rate: int, frames: list) -> list:
-    """Template: gait energy image, then cycle seconds and mean width-to-height ratio."""
-    if (isinstance(frame_rate, bool) or not isinstance(frame_rate, int)
-            or frame_rate < MIN_FRAME_RATE):
+def extract_from_frames(width: int, height: int, frame_rate, frames: list) -> list:
+    """Template: gait energy image, then cycle seconds and mean width-to-height ratio.
+
+    ``frame_rate`` may be fractional (BRVID002 stores rates such as 29.97).
+    """
+    if (isinstance(frame_rate, bool) or not isinstance(frame_rate, (int, float))
+            or not math.isfinite(frame_rate) or frame_rate < MIN_FRAME_RATE):
         raise GaitFeatureError(f"frame rate must be at least {MIN_FRAME_RATE} frames per second.")
     if len(frames) < MIN_FRAMES:
         raise GaitFeatureError(f"a gait clip needs at least {MIN_FRAMES} frames; got {len(frames)}.")

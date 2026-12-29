@@ -174,6 +174,117 @@ def decode(data: bytes) -> dict:
     return {"width": width, "height": height, "maxval": maxval, "pixels": pixels}
 
 
+def _check_size(width: int, height: int) -> None:
+    if width <= 0 or height <= 0:
+        raise PgmFormatError("width and height must be positive.")
+    if width > MAX_DIMENSION or height > MAX_DIMENSION:
+        raise PgmFormatError("width or height exceeds the supported maximum.")
+
+
+def _ascii_samples(data: bytes, offset: int, count: int, maxval: int) -> list:
+    """``count`` whitespace-separated decimal samples (comments allowed) from ``offset``."""
+    samples = []
+    for _ in range(count):
+        value, offset = _read_int_token(data, offset, "sample")
+        if not 0 <= value <= maxval:
+            raise PgmFormatError(f"sample {value} is outside 0 to {maxval}.")
+        samples.append(value)
+    return samples
+
+
+def _plain_bits(data: bytes, offset: int, count: int) -> list:
+    """Plain PBM (P1) bits: '0' and '1' characters, whitespace optional between them."""
+    bits = []
+    length = len(data)
+    while len(bits) < count:
+        offset = _skip_whitespace_and_comments(data, offset)
+        if offset >= length:
+            raise PgmFormatError(f"expected {count} bits, found {len(bits)}.")
+        char = data[offset:offset + 1]
+        if char not in b"01":
+            raise PgmFormatError("plain PBM data may hold only 0 and 1.")
+        bits.append(1 if char == b"1" else 0)
+        offset += 1
+    return bits
+
+
+def decode_any(data: bytes) -> dict:
+    """Parse any grayscale or black-and-white Netpbm image to 8-bit grayscale.
+
+    Accepts P1 (plain black-and-white), P2 (plain grayscale), P4 (binary
+    black-and-white) and P5 (binary grayscale, 8-bit or 16-bit big-endian,
+    maxval 1 to 65535). Returns ``{"width", "height", "maxval": 255,
+    "pixels", "source_format"}`` with samples scaled to 0-255. In PBM a 1 bit
+    is black, so it becomes 0 and a 0 bit becomes 255.
+    """
+    if not isinstance(data, (bytes, bytearray)):
+        raise PgmFormatError("image data must be bytes.")
+    data = bytes(data)
+    magic = data[:2]
+    if magic not in (b"P1", b"P2", b"P4", b"P5"):
+        raise PgmFormatError("not a PBM (P1/P4) or PGM (P2/P5) file.")
+    offset = 2
+    width, offset = _read_int_token(data, offset, "width")
+    height, offset = _read_int_token(data, offset, "height")
+    _check_size(width, height)
+    count = width * height
+    if magic in (b"P1", b"P4"):
+        if magic == b"P1":
+            bits = _plain_bits(data, offset, count)
+        else:
+            if offset >= len(data) or data[offset:offset + 1] not in b" \t\r\n":
+                raise PgmFormatError("missing whitespace separator after the height.")
+            offset += 1
+            row_bytes = (width + 7) // 8
+            raw = data[offset:offset + row_bytes * height]
+            if len(raw) != row_bytes * height:
+                raise PgmFormatError(f"expected {row_bytes * height} bytes of bits, found {len(raw)}.")
+            bits = [(raw[r * row_bytes + c // 8] >> (7 - c % 8)) & 1
+                    for r in range(height) for c in range(width)]
+        pixels = bytes(0 if bit else 255 for bit in bits)
+        return {"width": width, "height": height, "maxval": 255, "pixels": pixels,
+                "source_format": magic.decode("ascii")}
+    maxval, offset = _read_int_token(data, offset, "maxval")
+    if not 0 < maxval <= 65535:
+        raise PgmFormatError("maxval must be from 1 to 65535.")
+    if magic == b"P2":
+        samples = _ascii_samples(data, offset, count, maxval)
+    else:
+        if offset >= len(data) or data[offset:offset + 1] not in b" \t\r\n":
+            raise PgmFormatError("missing whitespace separator after maxval.")
+        offset += 1
+        width_bytes = 1 if maxval < 256 else 2
+        raw = data[offset:offset + count * width_bytes]
+        if len(raw) != count * width_bytes:
+            raise PgmFormatError(f"expected {count * width_bytes} pixel bytes, found {len(raw)}.")
+        if width_bytes == 1:
+            samples = raw
+        else:
+            samples = [(raw[2 * i] << 8) | raw[2 * i + 1] for i in range(count)]
+        if any(v > maxval for v in samples):
+            raise PgmFormatError(f"a sample is above maxval {maxval}.")
+    if maxval == 255:
+        pixels = bytes(samples)
+    else:
+        pixels = bytes((v * 255 + maxval // 2) // maxval for v in samples)
+    return {"width": width, "height": height, "maxval": 255, "pixels": pixels,
+            "source_format": magic.decode("ascii")}
+
+
+def encode_pbm(width: int, height: int, pixels: bytes, threshold: int = 128) -> bytes:
+    """Binary black-and-white PBM (P4): pixels below ``threshold`` become black."""
+    _check_size(width, height)
+    if len(pixels) != width * height:
+        raise PgmFormatError(f"expected {width * height} pixel bytes, got {len(pixels)}.")
+    row_bytes = (width + 7) // 8
+    out = bytearray(row_bytes * height)
+    for r in range(height):
+        for c in range(width):
+            if pixels[r * width + c] < threshold:
+                out[r * row_bytes + c // 8] |= 0x80 >> (c % 8)
+    return f"P4\n{width} {height}\n".encode("ascii") + bytes(out)
+
+
 def encode(width: int, height: int, pixels: bytes, maxval: int = MAX_MAXVAL) -> bytes:
     """Serialise grayscale pixel data into binary PGM bytes."""
     if width <= 0 or height <= 0:

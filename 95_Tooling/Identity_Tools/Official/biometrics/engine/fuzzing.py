@@ -13,7 +13,9 @@ with an unexpected exception, hang, return non-finite numbers, return a
 template of the wrong length, or let a malformed template score above 0.
 
 The inputs start from a valid synthetic capture of each modality and are
-damaged in the ways files really get damaged or tampered with: bit flips,
+damaged in the ways files really get damaged or tampered with (images are
+also tried as plain-text grayscale, black-and-white and 16-bit Netpbm, and
+clips as compressed and uncompressed BRVID002, so every decoder is reached): bit flips,
 truncation, bytes inserted or deleted, a block overwritten, header fields
 replaced with huge, zero or negative sizes, CSV cells replaced with NaN,
 infinity, huge numbers or text, and pure random bytes. Every mutation is
@@ -27,7 +29,8 @@ Public interface:
   quality checks and attack screen.
 - fuzz_compare(modality_names=None, iterations=200, seed="fuzz") --
   Malformed-template findings for compare().
-- run(...) -- Both; returns ``{"cases", "findings"}``.
+- run(..., workers=1) -- Both, one modality per worker process; returns
+  ``{"cases", "cases_per_modality", "findings"}``.
 - summary_lines(report) -- Printable lines.
 
 A finding is ``{"modality", "target", "mutation", "case", "problem"}``;
@@ -36,10 +39,11 @@ A finding is ``{"modality", "target", "mutation", "case", "problem"}``;
 Communication / relationships
 -----------------------------
 Depends on (project modules):
+- biometrics.codecs.pgm, video (alternate base formats)
 - biometrics.engine.modalities
 - biometrics.features.capture_quality, presentation_attack
 - biometrics.samples.dataset (person_seed), sample_generator (CAPTURE_FILES)
-Standard library: math, random, struct, tempfile, time, pathlib.
+Standard library: math, multiprocessing, random, struct, tempfile, time, pathlib.
 Imported by: biometrics/app.py (``fuzz`` command).
 Covered by tests: biometrics/tests/test_fuzzing.py.
 
@@ -80,6 +84,7 @@ import tempfile
 import time
 from pathlib import Path
 
+from biometrics.codecs import pgm, video
 from biometrics.engine import modalities
 from biometrics.features import capture_quality, presentation_attack
 from biometrics.samples import dataset, sample_generator
@@ -223,6 +228,32 @@ def _attempt(call, time_limit):
     return result, problem, elapsed > time_limit, elapsed
 
 
+def _base_files(valid: Path, suffix: str) -> list:
+    """The valid capture, plus the same capture in every other format the reader accepts.
+
+    Images are also tried as plain grayscale (P2), black-and-white (P4) and
+    16-bit binary (P5) Netpbm; clips also as BRVID002, compressed and not,
+    with timestamps. Each case damages one of these, so the fuzzer reaches
+    every decoder path, not only the one the generator writes.
+    """
+    original = valid.read_bytes()
+    bases = [original]
+    if suffix == ".pgm":
+        image = pgm.decode(original)
+        w, h, px = image["width"], image["height"], image["pixels"]
+        bases.append(f"P2\n{w} {h}\n255\n".encode() + " ".join(map(str, px)).encode() + b"\n")
+        bases.append(pgm.encode_pbm(w, h, px))
+        bases.append(f"P5\n{w} {h}\n65535\n".encode() + b"".join(bytes((v, v)) for v in px))
+    elif suffix == ".brvid":
+        clip = video.decode(original)
+        count = len(clip["frames"])
+        for compress in (True, False):
+            bases.append(video.encode(clip["width"], clip["height"], clip["frame_rate"], clip["frames"],
+                                      version=2, compress=compress,
+                                      timestamps_us=[i * 100000 for i in range(count)]))
+    return bases
+
+
 def fuzz_inputs(modality_names=None, iterations: int = 200, seed: str = "fuzz",
                 time_limit: float = 5.0, workdir=None) -> tuple:
     """(cases run, findings) for the readers, quality checks and attack screen."""
@@ -233,12 +264,12 @@ def fuzz_inputs(modality_names=None, iterations: int = 200, seed: str = "fuzz",
             suffix, writer = sample_generator.CAPTURE_FILES[modality]
             valid = Path(tmp) / f"valid{suffix}"
             writer(valid, dataset.person_seed(seed, 0), 1)
-            original = valid.read_bytes()
+            bases = _base_files(valid, suffix)
             mutations = [m for m in MUTATIONS if m != "csv_cells" or suffix in _TEXT_SUFFIXES]
             for case in range(iterations):
                 rng = random.Random(f"{seed}|{modality}|{case}")
                 mutation = rng.choice(mutations)
-                data = MUTATIONS[mutation](original, rng)
+                data = MUTATIONS[mutation](bases[case % len(bases)], rng)
                 path = Path(tmp) / f"case{suffix}"
                 path.write_bytes(data)
                 targets = [("extract", lambda: modalities.extract_from_path(modality, path)),
@@ -304,13 +335,35 @@ def fuzz_compare(modality_names=None, iterations: int = 200, seed: str = "fuzz")
     return cases, findings
 
 
+def _one_modality(job) -> tuple:
+    modality, iterations, seed, time_limit = job
+    input_cases, input_findings = fuzz_inputs([modality], iterations, seed, time_limit)
+    compare_cases, compare_findings = fuzz_compare([modality], iterations, seed)
+    return modality, input_cases + compare_cases, input_findings + compare_findings
+
+
 def run(modality_names=None, iterations: int = 200, seed: str = "fuzz",
-        time_limit: float = 5.0) -> dict:
-    """Input and compare() fuzzing together."""
-    input_cases, input_findings = fuzz_inputs(modality_names, iterations, seed, time_limit)
-    compare_cases, compare_findings = fuzz_compare(modality_names, iterations, seed)
-    return {"seed": seed, "iterations": iterations, "modalities": _names(modality_names),
-            "cases": input_cases + compare_cases, "findings": input_findings + compare_findings}
+        time_limit: float = 5.0, workers: int = 1) -> dict:
+    """Input and compare() fuzzing together, one modality per worker process.
+
+    ``workers`` above 1 runs modalities in parallel processes (each modality's
+    cases stay in order, so results are the same as with one worker).
+    """
+    names, iterations = _names(modality_names), _iterations(iterations)
+    if isinstance(workers, bool) or not isinstance(workers, int) or not 1 <= workers <= 64:
+        raise FuzzError("workers must be a whole number from 1 to 64.")
+    jobs = [(m, iterations, seed, time_limit) for m in names]
+    if workers == 1 or len(jobs) == 1:
+        results = [_one_modality(job) for job in jobs]
+    else:
+        import multiprocessing
+        with multiprocessing.Pool(min(workers, len(jobs))) as pool:
+            results = pool.map(_one_modality, jobs)
+    per_modality = {m: cases for m, cases, _f in results}
+    findings = [f for _m, _c, fs in results for f in fs]
+    return {"seed": seed, "iterations": iterations, "modalities": names,
+            "cases": sum(per_modality.values()), "cases_per_modality": per_modality,
+            "findings": findings}
 
 
 def summary_lines(report: dict, limit: int = 50) -> list:
@@ -318,6 +371,8 @@ def summary_lines(report: dict, limit: int = 50) -> list:
     findings = report["findings"]
     lines = [f"fuzzed {len(report['modalities'])} modalities, {report['cases']} cases, "
              f"seed {report['seed']!r}: {len(findings)} finding(s)"]
+    for modality, cases in report.get("cases_per_modality", {}).items():
+        lines.append(f"  {modality}: {cases} cases")
     for f in findings[:limit]:
         lines.append(f"  {f['modality']} {f['target']} ({f['mutation']}, case {f['case']}): {f['problem']}")
     if len(findings) > limit:

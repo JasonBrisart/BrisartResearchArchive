@@ -4,6 +4,47 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.17.0] - 2026-12-28 - Official Grayscale and Black-and-White Images, BRVID002 Video, Barcode and Infrared Scanners, Large Fuzz Campaign
+
+This release widens what the biometrics code can read and what hardware it can talk to, and fixes the crashes a large fuzz campaign found, in Official only. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+Images can now be plain or binary black-and-white (PBM, P1/P4), plain grayscale (P2) or 16-bit grayscale (P5 with maxval up to 65535, scaled to 0-255), as well as 8-bit PGM and PNG. Video gains BRVID002: fractional frame rates such as 30000/1001, per-frame deflate compression, 16-bit frames, a spectrum tag (visible, near infrared, thermal infrared), optional per-frame timestamps, and a CRC-checked header. BRVID001 files still read and write exactly as before, and `write_video` still writes BRVID001 unless asked for version 2. BRVID is this project's own format; it does not claim conformance with any outside video standard.
+
+Two new hardware drivers follow the PC/SC reader's pattern: they open no port and import no vendor driver, and the caller supplies the connection. Nothing in the CLI or GUI uses them yet.
+
+Template formats, keyring and vault layouts, and matcher thresholds are unchanged, so no re-enrolment is needed.
+
+### Added
+
+- **`hardware/barcode/barcode_scanner.py`** and **`hardware/base/scanner_base.py`.** `BarcodeScanner(line_source, require_identifier=False, reject_bad_check=True)` reads one scan line from any object with `readline()` (serial port, `sys.stdin` for keyboard-wedge scanners), reads the AIM symbology prefix, checks GS1 check digits (EAN-8, UPC-A, EAN-13, GTIN-14), and refuses scans with control characters or longer than `MAX_SCAN_LENGTH` (4096).
+- **`hardware/infrared/infrared_scanner.py`** and **`hardware/base/infrared_binding.py`.** `InfraredScanner` for near- and thermal-infrared cameras behind a caller-supplied `InfraredBinding`; `check_frame()` refuses frames with the wrong size, spectrum or bit depth, and optionally frames captured without the illuminator on.
+- **Netpbm variants in `biometrics/codecs/pgm.py`:** `decode_any()` (P1, P2, P4, P5 at 8 or 16 bits) and `encode_pbm()`. `biometrics/codecs/image_loader.py` accepts `.pbm` and `.pnm` and writes `.pbm`.
+- **BRVID002 in `biometrics/codecs/video.py`:** `encode(..., version=2, compress, spectrum, bit_depth, timestamps_us)`; `decode()` and `probe()` read both versions.
+- **`fuzz --workers N`** in `biometrics/app.py`: fuzzes N modalities at once in separate processes. `fuzzing.run()` also returns `cases_per_modality`, and each case now damages the generator's capture or the same capture re-encoded as P2, P4, 16-bit P5 or BRVID002 (compressed or not, with timestamps), so every decoder is reached.
+- **Tests:** `hardware/tests/test_scanners.py` (8), `biometrics/tests/test_grayscale_and_brvid2.py` (7), `test_signature_bounds.py` (2), `test_text_table_bounds.py` (2).
+
+### Fixed
+
+- **Signature, saliva and breath crashed on huge numbers.** CSV cells such as `1e300` overflowed later arithmetic (`OverflowError`) or produced `nan` templates. `biometrics/codecs/text_tables.py` `number()` now refuses values larger than `MAX_ABS_VALUE` (1e12), and `biometrics/features/signature_features.py` refuses points larger than 1e9. These were 290 of the campaign's findings (signature 123, saliva 119, breath 48); a rerun of the same seeds found none.
+- **Gait refused fractional frame rates.** `biometrics/features/gait_features.py` `extract_from_frames()` now accepts any finite rate at or above the minimum, which BRVID002 clips need.
+
+### Fuzz campaign
+
+Seed `fuzz-1.17`, one process per modality. DNA, keystroke, signature, saliva and breath: 50,000 damaged inputs each, 145,000 cases each. Palm vein, finger vein, ear, palmprint, periocular and face: 2,000 inputs, 7,800 cases each; video, gait and hand geometry: 2,000 inputs, 5,800 cases each. Image and video cases run about 30 to 100 times slower, so these modalities did not reach 100,000. Iris: 2,000 inputs, 7,800 cases; fingerprint: 2,000 inputs, 5,800 cases. All seventeen of these runs together came to 802,800 cases. The voice run did not finish in this pass, so voice has no 1.17.0 campaign result.
+
+Fuzzing shows the readers and matchers fail cleanly on damaged files. It says nothing about false-accept or false-reject rates on real people.
+
+### Tests
+
+The targeted suites for this release (codecs, fuzzing, video, scanners, bounds; 67 tests) pass. The full fast suite was run without `97_Encryption` beside `95_Tooling`; every failure and error in that run was `EncryptionNotFoundError` or an assertion about the encryption link. GUI tests were skipped because Tk is unavailable. Not run: the full suite with `97_Encryption` present, the slow real-KDF suite, and any test against physical barcode or infrared hardware.
+
+### Known limitations of this release
+
+- Face, keystroke, gait and breath matching algorithms are unchanged; no accuracy gain is claimed.
+- The scanner drivers are not wired into enrolment or the GUI.
+
+---
+
 ## [1.16.0] - 2026-12-28 - Official Attempt Lockout, Replay Refusal, Fuzzing and Matcher Fixes
 
 This release hardens verification against the attacks that need many tries or a recorded sample, adds a fuzzer for every place the biometrics code reads untrusted input, and fixes two matcher weaknesses found by the 1.15.0 data sets, in Official only.

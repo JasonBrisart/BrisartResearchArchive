@@ -150,6 +150,7 @@ Run from the repository root.
 """
 
 import struct
+import zlib
 from pathlib import Path
 
 MAGIC = b"BRVID001"
@@ -168,8 +169,8 @@ class VideoFormatError(ValueError):
     """Raised when data does not parse as a well-formed BRVID container."""
 
 
-def encode(width: int, height: int, frame_rate: int, frames: list) -> bytes:
-    """Serialise a list of equal-sized grayscale frames into BRVID bytes."""
+def _encode_v1(width: int, height: int, frame_rate: int, frames: list) -> bytes:
+    """Serialise a list of equal-sized grayscale frames into BRVID001 bytes."""
     if width <= 0 or height <= 0:
         raise VideoFormatError("width and height must be positive.")
     if width > MAX_DIMENSION or height > MAX_DIMENSION:
@@ -196,14 +197,8 @@ def encode(width: int, height: int, frame_rate: int, frames: list) -> bytes:
     return header + bytes(body)
 
 
-def decode(data: bytes) -> dict:
-    """Parse BRVID bytes into ``{"width", "height", "frame_rate", "frames"}``.
-
-    ``frames`` is a list of flat grayscale ``bytes`` objects, one per frame.
-    """
-    if not isinstance(data, (bytes, bytearray)):
-        raise VideoFormatError("video data must be bytes.")
-    data = bytes(data)
+def _decode_v1(data: bytes) -> dict:
+    """Parse BRVID001 bytes."""
     if len(data) < HEADER_STRUCT.size:
         raise VideoFormatError("data is too short to contain a valid header.")
     magic, width, height, frame_count, frame_rate = HEADER_STRUCT.unpack(
@@ -247,6 +242,10 @@ def decode(data: bytes) -> dict:
         "height": height,
         "frame_rate": frame_rate,
         "frames": frames,
+        "version": 1,
+        "spectrum": "visible",
+        "bit_depth": 8,
+        "timestamps_us": None,
     }
 
 
@@ -258,7 +257,15 @@ def probe(path) -> dict:
     """
     resolved = Path(path)
     with open(resolved, "rb") as handle:
-        header_bytes = handle.read(HEADER_STRUCT.size)
+        header_bytes = handle.read(V2_HEADER_STRUCT.size)
+    if header_bytes[:8] == MAGIC_V2:
+        header = _parse_v2_header(header_bytes)
+        return {"path": str(resolved), "width": header["width"], "height": header["height"],
+                "frame_count": header["frame_count"], "frame_rate": header["frame_rate"],
+                "version": 2, "spectrum": header["spectrum"], "bit_depth": header["bit_depth"],
+                "compressed": header["compressed"], "timestamps": header["timestamps"],
+                "file_size_bytes": resolved.stat().st_size, "size_matches_header": None}
+    header_bytes = header_bytes[:HEADER_STRUCT.size]
     if len(header_bytes) != HEADER_STRUCT.size:
         raise VideoFormatError("data is too short to contain a valid header.")
     magic, width, height, frame_count, frame_rate = HEADER_STRUCT.unpack(header_bytes)
@@ -292,6 +299,11 @@ def probe(path) -> dict:
         "height": height,
         "frame_count": frame_count,
         "frame_rate": frame_rate,
+        "version": 1,
+        "spectrum": "visible",
+        "bit_depth": 8,
+        "compressed": False,
+        "timestamps": False,
         "file_size_bytes": file_size,
         "size_matches_header": file_size == expected_size,
     }
@@ -303,8 +315,213 @@ def read_video(path) -> dict:
         return decode(handle.read())
 
 
-def write_video(path, width: int, height: int, frame_rate: int, frames: list) -> None:
-    """Encode and write a list of grayscale frames as a BRVID file."""
-    encoded = encode(width, height, frame_rate, frames)
+def write_video(path, width: int, height: int, frame_rate, frames: list, **options) -> None:
+    """Encode and write frames as a BRVID file; ``options`` as for encode()."""
+    encoded = encode(width, height, frame_rate, frames, **options)
     with open(path, "wb") as handle:
         handle.write(encoded)
+
+
+# ---------------------------------------------------------------- BRVID002
+MAGIC_V2 = b"BRVID002"
+# magic, header_length, flags, width, height, frame_count, rate_num, rate_den,
+# spectrum, bit_depth, reserved, header_crc32
+V2_HEADER_STRUCT = struct.Struct(">8sHHIIIIIBBHI")
+V2_FRAME_STRUCT = struct.Struct(">II")       # payload length, CRC-32 of the samples
+V2_TIMESTAMP_STRUCT = struct.Struct(">Q")    # microseconds from the first frame
+FLAG_COMPRESSED = 0x0001
+FLAG_TIMESTAMPS = 0x0002
+KNOWN_FLAGS = FLAG_COMPRESSED | FLAG_TIMESTAMPS
+SPECTRA = ("visible", "near_infrared", "thermal_infrared", "other")
+BIT_DEPTHS = (8, 16)
+MAX_RATE_TERM = 1_000_000
+
+
+def _rate_terms(frame_rate) -> tuple:
+    if isinstance(frame_rate, tuple) and len(frame_rate) == 2:
+        num, den = frame_rate
+    elif isinstance(frame_rate, int) and not isinstance(frame_rate, bool):
+        num, den = frame_rate, 1
+    else:
+        raise VideoFormatError("frame_rate must be a whole number or a (numerator, denominator) pair.")
+    for term in (num, den):
+        if isinstance(term, bool) or not isinstance(term, int) or not 0 < term <= MAX_RATE_TERM:
+            raise VideoFormatError(f"frame rate terms must be whole numbers from 1 to {MAX_RATE_TERM}.")
+    return num, den
+
+
+def _rate_value(num: int, den: int):
+    return num if den == 1 else num / den
+
+
+def encode(width: int, height: int, frame_rate, frames: list, version: int = 1,
+           compress: bool = True, spectrum: str = "visible", bit_depth: int = 8,
+           timestamps_us: list = None) -> bytes:
+    """Serialise frames into BRVID bytes.
+
+    ``version=1`` writes BRVID001 (8-bit, whole frame rate, uncompressed;
+    the other options must keep their defaults). ``version=2`` writes
+    BRVID002: ``frame_rate`` may be a whole number or a (numerator,
+    denominator) pair such as (30000, 1001); ``compress`` deflates each frame;
+    ``spectrum`` is one of SPECTRA; ``bit_depth`` 16 takes frames of
+    ``2 * width * height`` big-endian bytes; ``timestamps_us`` gives each
+    frame's time in microseconds, rising, starting at 0.
+    """
+    if version == 1:
+        if spectrum != "visible" or bit_depth != 8 or timestamps_us is not None:
+            raise VideoFormatError("BRVID001 holds only visible-light 8-bit frames without timestamps.")
+        return _encode_v1(width, height, frame_rate, frames)
+    if version != 2:
+        raise VideoFormatError("version must be 1 or 2.")
+    if width <= 0 or height <= 0:
+        raise VideoFormatError("width and height must be positive.")
+    if width > MAX_DIMENSION or height > MAX_DIMENSION:
+        raise VideoFormatError("width or height exceeds the supported maximum.")
+    num, den = _rate_terms(frame_rate)
+    if spectrum not in SPECTRA:
+        raise VideoFormatError(f"spectrum must be one of {SPECTRA}.")
+    if bit_depth not in BIT_DEPTHS:
+        raise VideoFormatError("bit_depth must be 8 or 16.")
+    if not frames:
+        raise VideoFormatError("at least one frame is required.")
+    if len(frames) > MAX_FRAME_COUNT:
+        raise VideoFormatError(f"frame count exceeds the supported maximum of {MAX_FRAME_COUNT}.")
+    frame_bytes = width * height * (bit_depth // 8)
+    if frame_bytes * len(frames) > MAX_BODY_BYTES:
+        raise VideoFormatError("frame_count * frame size exceeds the supported body-size ceiling.")
+    if timestamps_us is not None:
+        if len(timestamps_us) != len(frames):
+            raise VideoFormatError("give one timestamp per frame.")
+        previous = -1
+        for t in timestamps_us:
+            if isinstance(t, bool) or not isinstance(t, int) or t < 0 or t <= previous or t >= 2 ** 64:
+                raise VideoFormatError("timestamps must be whole microseconds, rising, from 0.")
+            previous = t
+        if timestamps_us[0] != 0:
+            raise VideoFormatError("the first timestamp must be 0.")
+    flags = (FLAG_COMPRESSED if compress else 0) | (FLAG_TIMESTAMPS if timestamps_us is not None else 0)
+    fields = (MAGIC_V2, V2_HEADER_STRUCT.size, flags, width, height, len(frames), num, den,
+              SPECTRA.index(spectrum), bit_depth, 0)
+    partial = V2_HEADER_STRUCT.pack(*fields, 0)[:-4]
+    out = bytearray(partial + struct.pack(">I", zlib.crc32(partial)))
+    for index, frame in enumerate(frames):
+        if not isinstance(frame, (bytes, bytearray)):
+            raise VideoFormatError(f"frame {index} is not bytes.")
+        if len(frame) != frame_bytes:
+            raise VideoFormatError(f"frame {index} has {len(frame)} bytes, expected {frame_bytes}.")
+        if timestamps_us is not None:
+            out += V2_TIMESTAMP_STRUCT.pack(timestamps_us[index])
+        payload = zlib.compress(bytes(frame), 6) if compress else bytes(frame)
+        out += V2_FRAME_STRUCT.pack(len(payload), zlib.crc32(frame)) + payload
+    return bytes(out)
+
+
+def _parse_v2_header(data: bytes) -> dict:
+    if len(data) < V2_HEADER_STRUCT.size:
+        raise VideoFormatError("data is too short to contain a valid BRVID002 header.")
+    (magic, header_length, flags, width, height, frame_count, num, den,
+     spectrum, bit_depth, reserved, crc) = V2_HEADER_STRUCT.unpack(data[:V2_HEADER_STRUCT.size])
+    if magic != MAGIC_V2:
+        raise VideoFormatError("not a BRVID002 container (bad magic).")
+    if zlib.crc32(data[:V2_HEADER_STRUCT.size - 4]) != crc:
+        raise VideoFormatError("BRVID002 header checksum does not match; the file is damaged.")
+    if header_length != V2_HEADER_STRUCT.size:
+        raise VideoFormatError(f"unsupported BRVID002 header length {header_length}.")
+    if flags & ~KNOWN_FLAGS or reserved:
+        raise VideoFormatError("BRVID002 header uses flags this version does not know.")
+    if width <= 0 or height <= 0:
+        raise VideoFormatError("width and height must be positive.")
+    if width > MAX_DIMENSION or height > MAX_DIMENSION:
+        raise VideoFormatError("width or height exceeds the supported maximum.")
+    if frame_count <= 0:
+        raise VideoFormatError("frame_count must be positive.")
+    if frame_count > MAX_FRAME_COUNT:
+        raise VideoFormatError(f"frame count exceeds the supported maximum of {MAX_FRAME_COUNT}.")
+    if not 0 < num <= MAX_RATE_TERM or not 0 < den <= MAX_RATE_TERM:
+        raise VideoFormatError("frame rate terms must be positive and at most 1,000,000.")
+    if spectrum >= len(SPECTRA):
+        raise VideoFormatError("unknown spectrum code.")
+    if bit_depth not in BIT_DEPTHS:
+        raise VideoFormatError("bit_depth must be 8 or 16.")
+    if frame_count * width * height * (bit_depth // 8) > MAX_BODY_BYTES:
+        raise VideoFormatError("frame_count * frame size exceeds the supported body-size ceiling.")
+    return {"width": width, "height": height, "frame_count": frame_count,
+            "frame_rate": _rate_value(num, den), "frame_rate_fraction": (num, den),
+            "spectrum": SPECTRA[spectrum], "bit_depth": bit_depth,
+            "compressed": bool(flags & FLAG_COMPRESSED), "timestamps": bool(flags & FLAG_TIMESTAMPS)}
+
+
+def _inflate(payload: bytes, expected: int, index: int) -> bytes:
+    inflater = zlib.decompressobj()
+    try:
+        out = inflater.decompress(payload, expected + 1)
+    except zlib.error as exc:
+        raise VideoFormatError(f"frame {index} is not valid compressed data: {exc}") from exc
+    if len(out) != expected or inflater.unconsumed_tail or not inflater.eof or inflater.unused_data:
+        raise VideoFormatError(f"frame {index} does not inflate to exactly {expected} bytes.")
+    return out
+
+
+def _decode_v2(data: bytes) -> dict:
+    header = _parse_v2_header(data)
+    width, height, depth = header["width"], header["height"], header["bit_depth"]
+    frame_bytes = width * height * (depth // 8)
+    offset = V2_HEADER_STRUCT.size
+    frames, frames16, stamps = [], [], [] if header["timestamps"] else None
+    previous = -1
+    for index in range(header["frame_count"]):
+        if stamps is not None:
+            if offset + V2_TIMESTAMP_STRUCT.size > len(data):
+                raise VideoFormatError(f"frame {index} timestamp is missing.")
+            (stamp,) = V2_TIMESTAMP_STRUCT.unpack_from(data, offset)
+            offset += V2_TIMESTAMP_STRUCT.size
+            if stamp <= previous or (index == 0 and stamp != 0):
+                raise VideoFormatError("timestamps must rise from 0.")
+            previous = stamp
+            stamps.append(stamp)
+        if offset + V2_FRAME_STRUCT.size > len(data):
+            raise VideoFormatError(f"frame {index} header is missing.")
+        length, crc = V2_FRAME_STRUCT.unpack_from(data, offset)
+        offset += V2_FRAME_STRUCT.size
+        if length > len(data) - offset:
+            raise VideoFormatError(f"frame {index} claims {length} bytes; the file ends sooner.")
+        payload = data[offset:offset + length]
+        offset += length
+        if header["compressed"]:
+            samples = _inflate(payload, frame_bytes, index)
+        else:
+            if length != frame_bytes:
+                raise VideoFormatError(f"frame {index} has {length} bytes, expected {frame_bytes}.")
+            samples = payload
+        if zlib.crc32(samples) != crc:
+            raise VideoFormatError(f"frame {index} checksum does not match; the file is damaged.")
+        if depth == 16:
+            frames16.append(samples)
+            frames.append(bytes(samples[0::2]))   # high byte = value scaled to 8 bits
+        else:
+            frames.append(samples)
+    if offset != len(data):
+        raise VideoFormatError(f"{len(data) - offset} unexpected bytes after the last frame.")
+    result = {"width": width, "height": height, "frame_rate": header["frame_rate"],
+              "frame_rate_fraction": header["frame_rate_fraction"], "frames": frames,
+              "version": 2, "spectrum": header["spectrum"], "bit_depth": depth,
+              "timestamps_us": stamps}
+    if depth == 16:
+        result["frames16"] = frames16
+    return result
+
+
+def decode(data: bytes) -> dict:
+    """Parse BRVID001 or BRVID002 bytes.
+
+    Returns ``{"width", "height", "frame_rate", "frames", "version",
+    "spectrum", "bit_depth", "timestamps_us"}``; ``frames`` are always flat
+    8-bit grayscale bytes (16-bit frames are reduced to their high byte, and
+    the full samples are kept in ``frames16``).
+    """
+    if not isinstance(data, (bytes, bytearray)):
+        raise VideoFormatError("video data must be bytes.")
+    data = bytes(data)
+    if data[:8] == MAGIC_V2:
+        return _decode_v2(data)
+    return _decode_v1(data)

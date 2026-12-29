@@ -34,7 +34,7 @@ Covered by tests: no test file imports this module directly.
 
 Settings / parameters
 ---------------------
-- SUPPORTED_SUFFIXES = (".pgm", ".png")
+- SUPPORTED_SUFFIXES = (".pgm", ".pbm", ".pnm", ".png")
 
 Edge cases
 ----------
@@ -64,7 +64,7 @@ from pathlib import Path
 
 from biometrics.codecs import pgm, png
 
-SUPPORTED_SUFFIXES = (".pgm", ".png")
+SUPPORTED_SUFFIXES = (".pgm", ".pbm", ".pnm", ".png")
 
 
 class UnsupportedImageFormatError(ValueError):
@@ -79,10 +79,9 @@ def load_image(path) -> dict:
     """
     resolved = Path(path)
     suffix = resolved.suffix.lower()
-    if suffix == ".pgm":
-        decoded = pgm.read_pgm(resolved)
-        if decoded["maxval"] != 255:
-            decoded = _rescale_to_255(decoded)
+    if suffix in (".pgm", ".pbm", ".pnm"):
+        with open(resolved, "rb") as handle:
+            decoded = pgm.decode_any(handle.read())
     elif suffix == ".png":
         decoded = png.read_png(resolved)
     else:
@@ -104,6 +103,9 @@ def save_image(path, width: int, height: int, pixels: bytes) -> None:
     suffix = resolved.suffix.lower()
     if suffix == ".pgm":
         pgm.write_pgm(resolved, width, height, pixels)
+    elif suffix == ".pbm":
+        with open(resolved, "wb") as handle:
+            handle.write(pgm.encode_pbm(width, height, pixels))
     elif suffix == ".png":
         png.write_png(resolved, width, height, pixels)
     else:
@@ -112,10 +114,3 @@ def save_image(path, width: int, height: int, pixels: bytes) -> None:
             f"{SUPPORTED_SUFFIXES}."
         )
 
-
-def _rescale_to_255(decoded: dict) -> dict:
-    """Rescale a PGM with maxval < 255 up to the 0-255 range."""
-    maxval = decoded["maxval"]
-    pixels = decoded["pixels"]
-    scaled = bytes(min(255, (value * 255) // maxval) for value in pixels)
-    return {"width": decoded["width"], "height": decoded["height"], "pixels": scaled}

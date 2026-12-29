@@ -19,7 +19,9 @@ Public interface:
 - read_table(path, max_bytes, what) -- read_text() then parse_table().
 - column(header, names, what, required=True) -- Index of the first of several
   accepted column names.
-- number(cell, line, what) -- A finite float, or an error naming the line.
+- number(cell, line, what) -- A finite float no larger than MAX_ABS_VALUE (1e12)
+  in size, or an error naming the line. Larger values overflowed the signature
+  and saliva extractors in the 1.17 fuzz campaign.
 
 Communication / relationships
 -----------------------------
@@ -69,6 +71,9 @@ from pathlib import Path
 
 class TextTableError(ValueError):
     """Raised when a text record or table cannot be read."""
+
+
+MAX_ABS_VALUE = 1.0e12   # bigger cells overflow later arithmetic; no capture format needs them
 
 
 def read_text(path, max_bytes: int, what: str) -> str:
@@ -132,4 +137,7 @@ def number(cell: str, line: int, what: str) -> float:
         raise TextTableError(f"{what} line {line}: {cell!r} is not a number.") from None
     if not math.isfinite(value):
         raise TextTableError(f"{what} line {line}: {cell!r} is not a finite number.")
+    if abs(value) > MAX_ABS_VALUE:
+        raise TextTableError(f"{what} line {line}: {cell!r} is larger than any real capture value "
+                             f"(limit {MAX_ABS_VALUE:g}).")
     return value

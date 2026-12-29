@@ -102,6 +102,7 @@ DURATION_WEIGHT = 0.3
 HEADER_LENGTH = 3
 FEATURE_VECTOR_LENGTH = HEADER_LENGTH + POINTS * CHANNELS
 _WHAT = "signature"
+MAX_ABS_VALUE = 1.0e9   # tablet coordinates, times and pressures beyond this are not real captures
 
 
 class SignatureFeatureError(ValueError):
@@ -127,6 +128,10 @@ def extract_from_points(points: list) -> list:
     """Template from (t_ms, x, y, pressure) tuples; pressure 0 means the pen was up."""
     if len(points) > MAX_ROWS:
         raise SignatureFeatureError(f"a signature may have at most {MAX_ROWS} samples.")
+    for point in points:
+        if not all(math.isfinite(v) and abs(v) <= MAX_ABS_VALUE for v in point):
+            raise SignatureFeatureError(
+                f"signature samples must be finite numbers no larger than {MAX_ABS_VALUE:g} in size.")
     ordered = sorted(points, key=lambda p: p[0])
     lifts = 0
     down = []
