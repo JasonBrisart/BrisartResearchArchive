@@ -363,16 +363,19 @@ python cli.py biometrics import-image phone.jpg face.pgm --crop 820,410,900,900 
 
 `--crop` is in the original photo's pixels as a viewer shows it upright.
 Large JPEGs are decoded at 1/2, 1/4 or 1/8 size (`--max-decode-pixels`), which
-takes seconds instead of minutes in pure Python. Progressive JPEG, TIFF,
-WebP and HEIC are read through FFmpeg when it is installed.
+takes seconds instead of minutes in pure Python. Progressive JPEG is read
+too; TIFF, WebP and HEIC are not, so save those as JPEG, PNG or BMP first.
 
-With FFmpeg installed, `capture OUT --camera NAME` takes a still from a
-webcam, capture card, UVC infrared camera, `/dev/videoN` device or an
-`rtsp://`/`http://` IP camera after letting exposure settle for `--skip`
+`capture OUT --camera http://...` takes a still from a network camera's
+snapshot or Motion-JPEG URL after letting exposure settle for `--skip`
 frames; `--clip SECONDS` records a BRVID002 clip for video and gait, tagged
-with `--spectrum`. `import-video` converts a phone or camera video file.
-`devices` lists what FFmpeg can open. `capture OUT --from-folder DIR` waits
-for the next image a scanner's own software saves to a folder.
+with `--spectrum`. Any other camera -- USB, infrared, depth, vendor SDK --
+is connected through a lab connector (`--connector`; see
+[hardware/README.md](../hardware/README.md)). `import-video` converts a
+Motion-JPEG AVI file, or a folder of numbered still images, to BRVID002.
+`devices` lists the built-in connectors and serial ports.
+`capture OUT --from-folder DIR` waits for the next image a scanner's own
+software saves to a folder.
 
 Barcode and QR scanners work in keyboard mode with no setup (`--port stdin`)
 or on a serial port (`--port COM3`). `badge link ID --port stdin` links a

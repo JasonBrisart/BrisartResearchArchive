@@ -668,5 +668,6 @@ def _finish(frame, plane, orientation) -> dict:
             out[y * width:(y + 1) * width] = bytes(plane[src + x // fx] for x in range(width))
     width, height, pixels = _orient(width, height, bytes(out), orientation)
     kind = "gray" if len(frame["comps"]) == 1 else "colour"
+    mode = "progressive" if frame["progressive"] else "baseline"
     return {"width": width, "height": height, "pixels": pixels,
-            "source_format": f"jpeg_baseline_{kind}", "scale": scale, "orientation": orientation}
+            "source_format": f"jpeg_{mode}_{kind}", "scale": scale, "orientation": orientation}

@@ -42,7 +42,7 @@ shows only what is still outstanding.
 | [KI-031](#ki-031-clearance-levels-and-calibrated-fusion-are-command-line-only) | Clearance levels and calibrated fusion are command-line only | Low | Open: Official only |
 | [KI-032](#ki-032-fingerprint-matching-drops-for-some-fingers-turned-more-than-about-5-degrees) | Fingerprint matching drops for some fingers turned more than about 5 degrees | Medium | Partly fixed in Official 1.16.0 |
 | [KI-034](#ki-034-the-desktop-does-not-lock-out-repeated-failures-or-refuse-replayed-probes) | The desktop does not lock out repeated failures or refuse replayed probes | Medium | Open: Official only |
-| [KI-035](#ki-035-heic-webp-and-tiff-photos-need-ffmpeg) | HEIC, WebP and TIFF photos need FFmpeg | Low | Partly fixed in Official 1.19.0 |
+| [KI-035](#ki-035-heic-webp-and-tiff-photos-are-not-read) | HEIC, WebP and TIFF photos are not read | Low | Open: Official only |
 | [KI-036](#ki-036-cameras-and-scanners-were-not-tested-on-physical-devices) | Cameras and scanners were not tested on physical devices | Medium | Open: Official only |
 | [KI-037](#ki-037-the-desktop-has-no-camera-photo-import-or-badge-controls) | The desktop has no camera, photo import or badge controls | Low | Open: Official only |
 | [KI-038](#ki-038-knuckle-and-ecg-were-tuned-on-synthetic-data-only) | Knuckle and ECG were tuned on synthetic data only | Medium | Open: Official only; needs real captures |
@@ -749,45 +749,43 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   verification as `command_verify` does, with desktop tests on a machine
   with Tk.
 
-## KI-035: HEIC, WebP and TIFF photos need FFmpeg
+## KI-035: HEIC, WebP and TIFF photos are not read
 
 - **Reported date:** 2026-12-28
 - **Severity:** Low
-- **Environment:** Official 1.18.0 and later; any platform without FFmpeg.
+- **Environment:** Official 1.18.0 and later.
 - **Component:** `biometrics/codecs/image_loader.py`
 - **Steps to Reproduce:**
   1. Take a photo on an iPhone set to HEIC, or save one as WebP or TIFF.
-  2. Run `enroll --face photo.heic`, or `import-image` without FFmpeg installed.
+  2. Run `enroll --face photo.heic` or `import-image photo.heic face.pgm`.
 - **Expected behavior:** The photo is read.
 - **Actual behavior:** It is refused with a message naming the format.
-  `import-image` reads it when FFmpeg is installed; `enroll` and `verify`
-  never call FFmpeg.
 - **Tried / Ruled out:** Baseline JPEG and, since 1.19.0, progressive JPEG
-  are read in pure Python; both matched libjpeg's grayscale output exactly
+  are read in pure Python; both matched the recorded reference pixels exactly
   on the generated test images. Phones set to "Most Compatible" save JPEG.
-- **Next step:** Convert HEIC, WebP and TIFF with `import-image` on a
-  machine with FFmpeg, or set the camera to JPEG. A pure-Python HEIC reader
-  would need an HEVC decoder and is not planned.
+- **Next step:** Set the camera to JPEG, or save the photo as JPEG, PNG or
+  BMP first. Uncompressed TIFF is the most likely next reader; HEIC would
+  need an HEVC decoder and is not planned.
 
 ## KI-036: Cameras and scanners were not tested on physical devices
 
 - **Reported date:** 2026-12-28
 - **Severity:** Medium
 - **Environment:** Official 1.18.0 and later.
-- **Component:** `hardware/connectors/optional/ffmpeg_camera.py`,
-  `hardware/connectors/optional/serial_port.py`,
-  `hardware/cameras/folder_watch.py` (moved there in 1.19.0)
+- **Component:** `hardware/connectors/http_camera.py`,
+  `hardware/connectors/serial_port.py`, `hardware/cameras/folder_watch.py`
 - **Steps to Reproduce:**
-  1. Run `devices`, then `capture face.pgm --camera "<name>"` with a real
-     webcam, and `scan --port COM3` with a real serial scanner on Windows.
-- **Expected behavior:** The device is listed and captures or scans.
-- **Actual behavior:** Not known. Development used FFmpeg's test pattern,
-  generated video files, and a Linux pseudo-terminal in place of a serial
-  port. The Windows paths (DirectShow listing, `mode COMn`, `\\.\COMn`) were
-  reviewed but not run.
+  1. Run `capture face.pgm --camera http://<camera>/<snapshot path>` with a
+     real network camera, and `scan --port COM3` with a real serial scanner
+     on Windows.
+- **Expected behavior:** The device captures or scans.
+- **Actual behavior:** Not known. Development used a local HTTP test server
+  and a Linux pseudo-terminal in place of a serial port. The Windows serial
+  path (CreateFileW, SetCommState, ReadFile) was reviewed and its structure
+  layouts tested, but it was not run.
 - **Tried / Ruled out:** Every non-device path is covered by
   `hardware/tests/test_cameras.py` and `test_scanners.py`.
-- **Next step:** Run the commands above on Windows with a webcam, a
+- **Next step:** Run the commands above on Windows with a network camera, a
   keyboard-mode scanner and a virtual-COM scanner, and record the models used.
 
 ## KI-037: The desktop has no camera, photo import or badge controls

@@ -4,7 +4,7 @@ File: hardware/tests/test_scanners.py
 Purpose
 -------
 Tests for hardware/barcode/barcode_scanner.py (scan decoding), the optional
-serial connector (hardware/connectors/optional/serial_port.py, with a real
+serial connector (hardware/connectors/serial_port.py, with a real
 Linux pseudo-terminal standing in for a scanner) and
 hardware/infrared/infrared_scanner.py over a fake FrameSource: GS1 check
 digits, AIM identifiers, refusal of control characters, oversized and
@@ -14,7 +14,7 @@ frames, and clips written as BRVID002 files that read back.
 Communication / relationships
 -----------------------------
 Depends on: hardware.barcode.barcode_scanner,
-hardware.connectors.optional.serial_port, hardware.connectors.contracts,
+hardware.connectors.serial_port, hardware.connectors.contracts,
 hardware.infrared.infrared_scanner, hardware.exceptions, biometrics.codecs.video.
 Standard library: io, os, random, sys, tempfile, unittest.
 Discovered and run by tests/run_tests.py.
@@ -48,7 +48,7 @@ import unittest
 from biometrics.codecs import video
 from hardware.barcode import barcode_scanner as bs
 from hardware.connectors.contracts import FrameSource
-from hardware.connectors.optional import serial_port
+from hardware.connectors import serial_port
 from hardware.exceptions import DeviceConnectionError
 from hardware.infrared import infrared_scanner as ir
 
@@ -90,6 +90,18 @@ class SerialConnectorTests(unittest.TestCase):
             serial_port.open_line_source("/dev/ttyACM0", baud=12345)
         with self.assertRaises(serial_port.SerialPortError):
             serial_port.SerialPortLineSource(port="stdin").open()
+
+    def test_windows_settings_match_the_windows_layouts(self):
+        import ctypes
+        self.assertEqual((ctypes.sizeof(serial_port.DCB), ctypes.sizeof(serial_port.COMMTIMEOUTS)), (28, 20))
+        self.assertEqual((serial_port.DCB.ByteSize.offset, serial_port.DCB.wReserved1.offset), (18, 26))
+        dcb, timeouts = serial_port.windows_settings(115200)
+        self.assertEqual((dcb.DCBlength, dcb.BaudRate, dcb.fBinary, dcb.fParity, dcb.fOutxCtsFlow,
+                          dcb.fDtrControl, dcb.fRtsControl, dcb.fOutX, dcb.fInX,
+                          dcb.ByteSize, dcb.Parity, dcb.StopBits),
+                         (28, 115200, 1, 0, 0, 1, 1, 0, 0, 8, 0, 0))
+        self.assertEqual((timeouts.ReadIntervalTimeout, timeouts.ReadTotalTimeoutMultiplier,
+                          timeouts.ReadTotalTimeoutConstant), (0xFFFFFFFF, 0xFFFFFFFF, 1000))
 
     @unittest.skipUnless(hasattr(os, "openpty") and sys.platform.startswith("linux"), "needs a Linux pty")
     def test_connector_reads_from_a_real_terminal_device(self):

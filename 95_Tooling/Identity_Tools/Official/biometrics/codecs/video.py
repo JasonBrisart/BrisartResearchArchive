@@ -18,7 +18,7 @@ Public interface:
 - write_video(path, width, height, frame_rate, frames) -- Encode and write a
   list of grayscale frames as a BRVID file.
 - rate_from_fps(fps) -- A frames-per-second number as a frame_rate BRVID can
-  store (used by every capture path, with or without FFmpeg).
+  store (used by every capture and import path).
 
 Design notes:
 

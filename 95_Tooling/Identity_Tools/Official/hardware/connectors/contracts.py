@@ -53,7 +53,7 @@ Communication / relationships
 -----------------------------
 Depends on: hardware.exceptions. Standard library: abc, hashlib, hmac, json, math.
 Imported by: hardware/connectors/loader.py, conformance.py, reference.py,
-hardware/connectors/optional/*, hardware/infrared/infrared_scanner.py,
+http_camera.py, serial_port.py, hardware/infrared/infrared_scanner.py,
 biometrics/app.py.
 Covered by tests: hardware/tests/test_connectors.py.
 

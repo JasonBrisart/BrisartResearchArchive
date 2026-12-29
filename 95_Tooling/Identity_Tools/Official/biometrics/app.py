@@ -225,24 +225,24 @@ Commands (each takes the options listed under it):
     the six fast ones),
     --people (20), --captures (3), --seed, --target-far (0.001),
     --no-attacks, --report-json, --calibration-out.
-- devices -- show whether FFmpeg is installed, the cameras it can open and
-  the serial ports scanners may be on.
-- import-image -- convert any photo to a grayscale capture: baseline JPEG
-  (EXIF rotation applied), PNG of any colour type, BMP, Netpbm; other
-  formats (progressive JPEG, TIFF, WebP, HEIC) through FFmpeg if installed.
-  --crop LEFT,TOP,WIDTH,HEIGHT in the original photo's pixels, --max-side
-  (1024, area-averaged), --max-decode-pixels (1,500,000).
-- import-video -- video file to BRVID002 through FFmpeg; --seconds (10),
-  --fps (10), --max-side (640), --spectrum.
+- devices -- list the built-in connectors and the serial ports scanners may
+  be on.
+- import-image -- convert a photo to a grayscale capture: baseline and
+  progressive JPEG (EXIF rotation applied), PNG of any colour type, BMP,
+  Netpbm. --crop LEFT,TOP,WIDTH,HEIGHT in the original photo's pixels,
+  --max-side (1024, area-averaged), --max-decode-pixels (1,500,000).
+- import-video -- a Motion-JPEG AVI file, or a folder of numbered still
+  images, to BRVID002; --seconds (10), --fps (10), --max-side (640),
+  --spectrum.
 - capture -- --connector SPEC (a built-in connector name or a lab's
   connector file, with --connector-arg KEY=VALUE, optionally
-  --tag-key-file), --camera SOURCE (short for the optional FFmpeg connector,
-  hardware/connectors/optional/ffmpeg_camera.py: webcam name, /dev/videoN,
-  rtsp:// or http:// URL, or "test") or --from-folder DIR
-  (hardware/cameras/folder_watch.py). A still by default (--skip 10 frames
-  first, --crop, --max-side); --clip SECONDS with --fps writes BRVID002 in
-  the frames' own spectrum and bit depth, timestamps kept. --spectrum tells
-  the FFmpeg connector what its camera sees.
+  --tag-key-file), --camera URL (short for the http-camera connector,
+  hardware/connectors/http_camera.py: a camera's http:// snapshot or MJPEG
+  URL) or --from-folder DIR (hardware/cameras/folder_watch.py). A still by
+  default (--skip 10 frames first, --crop, --max-side); --clip SECONDS with
+  --fps writes BRVID002 in the frames' own spectrum and bit depth,
+  timestamps kept. --spectrum tells the http-camera connector what its
+  camera sees.
 - scan -- read one barcode/QR code; --port stdin (keyboard-wedge, default)
   or a serial port, --baud (9600), or --connector SPEC with --connector-arg
   for any line connector; --require-identifier. Prints JSON.
@@ -1005,67 +1005,89 @@ def _save_clip(path, clip: dict, spectrum: str) -> None:
 
 
 def command_devices(_args) -> int:
-    from hardware.connectors import loader
-    from hardware.connectors.optional import ffmpeg_camera, serial_port
+    from hardware.connectors import loader, serial_port
     print("Identity Tools stops at the connector contracts in hardware/connectors/contracts.py.")
     print("built-in connectors: " + ", ".join(sorted(loader.BUILT_IN)))
     print("a lab's own connector: --connector path/to/file.py:ClassName "
           "(check it with connector-check first).")
-    print("optional connectors found on this machine:")
-    ffmpeg = ffmpeg_camera.find_ffmpeg()
-    print(f"  ffmpeg: {ffmpeg or 'FFmpeg not installed'}")
-    if ffmpeg or sys.platform.startswith("linux"):
-        try:
-            cameras = ffmpeg_camera.list_cameras()
-        except ffmpeg_camera.CameraCaptureError as exc:
-            cameras = []
-            print(f"    cameras: could not list ({exc})")
-        print("    cameras: " + (", ".join(cameras) if cameras else "none found"))
-    print("  serial ports: " + (", ".join(serial_port.list_serial_ports()) or "none found"))
+    print("network cameras: capture OUT --camera http://<camera>/<snapshot or MJPEG path>")
+    print("serial ports: " + (", ".join(serial_port.list_serial_ports()) or "none found"))
     return 0
 
 
 def command_import_image(args) -> int:
     from biometrics.codecs import image_loader
-    from hardware.connectors.optional import ffmpeg_camera
     crop = _parse_crop(args.crop)
     try:
         data = Path(args.input).read_bytes()
     except OSError as exc:
         raise AppError(f"cannot read {args.input}: {exc}") from exc
-    scale = 1
     try:
         decoded = image_loader.decode_image(data, max_pixels=args.max_decode_pixels)
-        scale = decoded.get("scale", 1)
-        how = decoded.get("source_format", "")
     except ValueError as exc:
-        if not ffmpeg_camera.find_ffmpeg():
-            raise AppError(f"cannot read {args.input}: {exc}") from exc
-        try:
-            decoded = ffmpeg_camera.capture_still(str(args.input), skip=0, max_side=None)
-        except ffmpeg_camera.CameraCaptureError as ffmpeg_exc:
-            raise AppError(f"cannot read {args.input}: {exc} The optional FFmpeg connector also "
-                           f"failed: {ffmpeg_exc}") from exc
-        how = "read through the optional FFmpeg connector"
+        raise AppError(f"cannot read {args.input}: {exc}") from exc
+    scale = decoded.get("scale", 1)
     image = _prepare_still(decoded, crop, args.max_side, scale)
     _save_still(args.output, image)
     note = f", decoded at 1/{scale} size" if scale > 1 else ""
-    print(f"wrote {args.output} ({image['width']}x{image['height']} grayscale; {how}{note}).")
+    print(f"wrote {args.output} ({image['width']}x{image['height']} grayscale; "
+          f"{decoded.get('source_format', '')}{note}).")
     return 0
 
 
+def _numbered(path: Path) -> tuple:
+    import re
+    return tuple(int(p) if p.isdigit() else p.lower() for p in re.split(r"(\d+)", path.name))
+
+
+def _video_frames(source: Path, seconds: float, fps: float, max_side: int) -> list:
+    """Frames for import-video: an MJPEG AVI sampled at ``fps``, or a folder's images in order."""
+    from biometrics.codecs import avi_mjpeg, image_loader, image_tools
+    wanted = max(2, int(round(seconds * fps)))
+    budget = max(4096, 4 * max_side * max_side)
+    if source.is_dir():
+        from biometrics.codecs.image_loader import READ_SUFFIXES
+        files = sorted((p for p in source.iterdir() if p.is_file() and p.suffix.lower() in READ_SUFFIXES),
+                       key=_numbered)[:wanted]
+        if len(files) < 2:
+            raise AppError(f"{source} needs at least two image files (JPEG, PNG, BMP or Netpbm).")
+        try:
+            raw = [image_loader.load_image(p, max_pixels=budget) for p in files]
+        except (OSError, ValueError) as exc:
+            raise AppError(f"cannot read a frame in {source}: {exc}") from exc
+    else:
+        try:
+            info = avi_mjpeg.read_info(source)
+            step = info["frame_rate"] / fps
+            indices = []
+            for k in range(wanted):
+                index = int(k * step)
+                if index >= info["frame_count"]:
+                    break
+                indices.append(index)
+            raw = avi_mjpeg.read_frames(source, indices, max_pixels=budget)
+        except avi_mjpeg.AviFormatError as exc:
+            raise AppError(f"cannot read {source}: {exc}") from exc
+        if len(raw) < 2:
+            raise AppError(f"{source} is shorter than two frames at {fps:g} fps.")
+    frames = [image_tools.shrink_area(f["width"], f["height"], f["pixels"], max_side) for f in raw]
+    if any((w, h) != frames[0][:2] for w, h, _ in frames):
+        raise AppError("the frames are not all the same size.")
+    return frames
+
+
 def command_import_video(args) -> int:
-    from hardware.connectors.optional import ffmpeg_camera
-    if not Path(args.input).is_file():
-        raise AppError(f"{args.input} is not a file.")
-    try:
-        clip = ffmpeg_camera.capture_clip(str(args.input), args.seconds, fps=args.fps,
-                                          max_side=args.max_side)
-    except ffmpeg_camera.CameraCaptureError as exc:
-        raise AppError(str(exc)) from exc
-    _save_clip(args.output, clip, args.spectrum)
-    print(f"wrote {args.output} ({len(clip['frames'])} frames, {clip['width']}x{clip['height']}, "
-          f"{args.fps:g} fps, BRVID002).")
+    from biometrics.codecs import video
+    source = Path(args.input)
+    if not source.exists():
+        raise AppError(f"{args.input} does not exist.")
+    if not 0 < args.fps <= 120 or not 0 < args.seconds <= 600 or not 16 <= args.max_side <= 4096:
+        raise AppError("--fps must be above 0 and at most 120, --seconds at most 600, --max-side 16 to 4096.")
+    frames = _video_frames(source, args.seconds, args.fps, args.max_side)
+    width, height = frames[0][:2]
+    _save_clip(args.output, {"width": width, "height": height, "frame_rate": video.rate_from_fps(args.fps),
+                             "frames": [f[2] for f in frames]}, args.spectrum)
+    print(f"wrote {args.output} ({len(frames)} frames, {width}x{height}, {args.fps:g} fps, BRVID002).")
     return 0
 
 
@@ -1124,9 +1146,8 @@ def _read_items(connector, kind, count, tag_key=None, skip=0) -> list:
 
 def _frame_connector(args):
     if args.camera is not None:
-        return _connector("ffmpeg", [f"source={args.camera}", f"fps={args.fps:g}",
-                                     f"spectrum={args.spectrum}"],
-                          "frame")
+        return _connector("http-camera", [f"url={args.camera}", f"spectrum={args.spectrum}",
+                                          f"max_side={max(16, min(4096, args.max_side))}"], "frame")
     return _connector(args.connector, args.connector_arg, "frame")
 
 
@@ -1518,7 +1539,7 @@ def build_parser() -> argparse.ArgumentParser:
     probe_video.add_argument("path")
     probe_video.set_defaults(handler=command_probe_video)
 
-    devices = subparsers.add_parser("devices", help="list built-in connectors and the optional ones this machine can use.")
+    devices = subparsers.add_parser("devices", help="list the built-in connectors and this machine's serial ports.")
     devices.set_defaults(handler=command_devices)
 
     import_image = subparsers.add_parser(
@@ -1534,7 +1555,7 @@ def build_parser() -> argparse.ArgumentParser:
     import_image.set_defaults(handler=command_import_image)
 
     import_video = subparsers.add_parser(
-        "import-video", help="convert a video file (MP4, MOV, AVI, ...) to BRVID002 (optional FFmpeg connector).")
+        "import-video", help="convert a Motion-JPEG AVI, or a folder of numbered images, to BRVID002.")
     import_video.add_argument("input")
     import_video.add_argument("output", help="output .brvid.")
     import_video.add_argument("--seconds", type=float, default=10.0, help="length to take (default 10).")
@@ -1549,8 +1570,8 @@ def build_parser() -> argparse.ArgumentParser:
     capture.add_argument("output", help=".pgm/.png for a still, .brvid for --clip.")
     where = capture.add_mutually_exclusive_group(required=True)
     where.add_argument("--connector", help="frame connector: built-in name or path/to/file.py:ClassName.")
-    where.add_argument("--camera", help="shorthand for the optional FFmpeg connector with this source "
-                                         "(camera name, /dev/videoN, rtsp:// or http:// URL, or 'test').")
+    where.add_argument("--camera", help="shorthand for the http-camera connector: a network camera's "
+                                         "http:// snapshot or MJPEG URL.")
     where.add_argument("--from-folder", help="wait for the next image a scanner or camera saves here.")
     capture.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE",
                          help="argument passed to the connector; repeat as needed.")
@@ -1565,13 +1586,13 @@ def build_parser() -> argparse.ArgumentParser:
     capture.add_argument("--timeout", type=float, default=60, help="seconds to wait for --from-folder (default 60).")
     capture.add_argument("--spectrum", default="visible",
                          choices=["visible", "near_infrared", "thermal_infrared"],
-                         help="what an FFmpeg (--camera) camera sees; other connectors report it themselves.")
+                         help="what a --camera camera sees; other connectors report it themselves.")
     capture.set_defaults(handler=command_capture)
 
     scan = subparsers.add_parser("scan", help="read one barcode or QR code through a line connector.")
     scan.add_argument("--port", default="stdin",
                       help="stdin for keyboard-wedge scanners (default), or a serial port for the "
-                           "optional serial connector (COM3, /dev/ttyACM0 ...).")
+                           "serial connector (COM3, /dev/ttyACM0 ...).")
     scan.add_argument("--connector", default=None, help="line connector to use instead of --port.")
     scan.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE")
     scan.add_argument("--baud", type=int, default=9600)

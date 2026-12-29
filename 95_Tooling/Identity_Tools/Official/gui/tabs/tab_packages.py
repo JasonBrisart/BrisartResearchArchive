@@ -24,8 +24,8 @@ tab can never drift apart from each other:
                                writes the real package file, both
                                recipients' passphrase text, and a formatted
                                custody-chain summary to a clearly-named
-                               folder on disk, and offers to open that
-                               folder in the OS file manager so a new user
+                               folder on disk, shows its path, and on
+                               Windows offers to open it in Explorer, so a new user
                                can inspect (and try tampering with) real
                                artifacts firsthand.
 
@@ -47,7 +47,7 @@ Depends on (project modules):
 - packages.custody (packages/custody.py)
 - packages.demo (packages/demo.py)
 - common.atomic_io (common/atomic_io.py)
-Standard library: json, os, pathlib, subprocess, sys, tkinter.
+Standard library: json, os, pathlib, tkinter.
 Imported by:
 - app.py
 Covered by tests: gui/tests/test_tab_packages.py.
@@ -84,7 +84,7 @@ Known limitations
   GUI was started from, so launching from another folder writes the audit trail
   somewhere else.
 - Requires a Tk display; there is no headless mode.
-- Behaviour branches on the host operating system (sys.platform / os.name
+- Behaviour branches on the host operating system (os.name
   checks in the code); verify changes on Windows, macOS, and Linux.
 
 Examples
@@ -100,8 +100,6 @@ supplies.
 
 import json
 import os
-import subprocess
-import sys
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, scrolledtext, ttk
@@ -424,7 +422,7 @@ class PackagesTab(ttk.Frame):
         """Run the same demo cycle as _run_demo, but additionally write the
         real package file, both recipients' passphrase text, and a
         formatted custody-chain summary to a clearly-named folder on disk,
-        then offer to open that folder in the OS file manager."""
+        then show the folder (and, on Windows, offer to open it in Explorer)."""
 
         def work():
             return run_demo(save_to_disk=True)
@@ -433,7 +431,11 @@ class PackagesTab(ttk.Frame):
             transcript = "\n".join(result["transcript"])
             TextViewDialog(self, "Package Demo (Saved to Disk)", transcript)
             folder = result.get("folder")
-            if folder is not None and messagebox.askyesno(
+            if folder is None:
+                return
+            if os.name != "nt":
+                messagebox.showinfo(APP_TITLE, f"Demo artifacts saved to:\n{folder}", parent=self)
+            elif messagebox.askyesno(
                 APP_TITLE,
                 f"Demo artifacts saved to:\n{folder}\n\nOpen this folder now?",
                 parent=self,
@@ -447,19 +449,15 @@ class PackagesTab(ttk.Frame):
 
     @staticmethod
     def _open_folder(folder: Path) -> None:
-        """Open a folder in the OS's file manager, best-effort only.
+        """Open a folder in Windows Explorer, best-effort only.
 
-        Uses os.startfile on Windows, `open` on macOS, and `xdg-open`
-        elsewhere. OSError is ignored and subprocess return codes are not
-        checked; other exceptions are not suppressed. The caller displays
-        the folder path so it can be opened manually if launch fails.
+        Uses os.startfile, a Windows API call; no outside program is run.
+        On other systems the caller only shows the path. OSError is ignored;
+        the path is already on screen, so it can be opened by hand.
         """
+        if os.name != "nt":
+            return
         try:
-            if os.name == "nt":
-                os.startfile(str(folder))  # noqa: S606 - user-initiated, local path only
-            elif sys.platform == "darwin":
-                subprocess.run(["open", str(folder)], check=False)
-            else:
-                subprocess.run(["xdg-open", str(folder)], check=False)
+            os.startfile(str(folder))  # noqa: S606 - user-initiated, local path only
         except OSError:
             pass

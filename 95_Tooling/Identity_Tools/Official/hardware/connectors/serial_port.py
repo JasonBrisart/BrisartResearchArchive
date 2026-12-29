@@ -1,13 +1,13 @@
 """
-File: hardware/connectors/optional/serial_port.py
+File: hardware/connectors/serial_port.py
 
 Purpose
 -------
-An OPTIONAL LineSource connector for USB virtual-COM and RS-232 scanners
+The built-in LineSource connector for USB virtual-COM and RS-232 scanners
 (``COM3`` on Windows, ``/dev/ttyACM0`` or ``/dev/ttyUSB0`` on Linux and
-macOS). Identity Tools itself stops at the LineSource contract
-(hardware/connectors/contracts.py); this is a ready-made connector for labs
-that would rather not write their own. Keyboard-wedge scanners need no
+macOS). It talks to the operating system directly -- the Windows serial API
+(CreateFileW, SetCommState, SetCommTimeouts, ReadFile in kernel32) through
+ctypes, and termios on Linux and macOS -- and runs no outside program. Keyboard-wedge scanners need no
 connector code at all: use the built-in ``keyboard`` connector.
 
 Public interface:
@@ -15,6 +15,7 @@ Public interface:
 - class SerialLineSource -- ``readline(limit)`` over an opened port; a line
   ends at CR or LF, and empty lines are skipped.
 - open_line_source(port, baud=9600) -- stdin wrapper or SerialLineSource.
+- windows_settings(baud) -- The DCB and COMMTIMEOUTS applied on Windows.
 - class SerialPortLineSource(LineSource) -- The connector: ``--connector
   serial --connector-arg port=COM3 [--connector-arg baud=9600]``, or
   ``--port COM3`` for short.
@@ -22,8 +23,9 @@ Public interface:
 
 Communication / relationships
 -----------------------------
-Depends on: hardware.exceptions. Standard library: os, subprocess, sys,
-pathlib, and termios/tty on Linux and macOS.
+Depends on: hardware.connectors.contracts, hardware.exceptions. Standard
+library: ctypes, os, re, sys, pathlib; termios/tty on Linux and macOS;
+winreg on Windows.
 Imported by: hardware/connectors/loader.py (built-in name ``serial``);
 biometrics/app.py (devices).
 Covered by tests: hardware/tests/test_scanners.py (with a pseudo-terminal
@@ -39,9 +41,10 @@ Edge cases
 ----------
 - A port name is checked against its platform's form (COMn on Windows,
   /dev/tty* or /dev/cu.* elsewhere) before anything is opened.
-- On Windows the port is configured with the built-in ``mode`` command
-  (8 data bits, no parity, 1 stop bit); on Linux and macOS with termios in
-  raw mode, so the terminal driver does not echo or translate the scan.
+- On Windows the port is set to 8 data bits, no parity, 1 stop bit, no flow
+  control, DTR and RTS on, with SetCommState; reads wait one second at a
+  time, so Ctrl+C still stops a read. On Linux and macOS termios puts the
+  port in raw mode, so the terminal driver does not echo or translate the scan.
 
 Known limitations
 -----------------
@@ -49,7 +52,7 @@ Known limitations
 - Flow control and 7-bit/parity settings are not configurable; set the
   scanner to 8-N-1, which is the factory default for most models.
 - Windows COM ports were not available in development; the Windows path
-  was reviewed, not run.
+  was reviewed, not run (only the DCB and COMMTIMEOUTS layouts are tested).
 
 Examples
 --------
@@ -60,10 +63,11 @@ Examples
     # or from the command line: scan --port COM3
 """
 
+import ctypes
 import os
 import re
-import subprocess
 import sys
+from ctypes import wintypes
 from pathlib import Path
 
 from hardware.connectors.contracts import LineSource
@@ -75,6 +79,87 @@ BAUD_RATES = (1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400, 46080
 
 class SerialPortError(HardwareError):
     """Raised when a scanner port cannot be opened or configured."""
+
+
+# Fixed-width fields, so the layouts are the Windows ones on every platform
+# (wintypes.DWORD is 8 bytes on 64-bit Linux, which would hide a layout error).
+_U32, _U16, _U8 = ctypes.c_uint32, ctypes.c_uint16, ctypes.c_uint8
+
+
+class DCB(ctypes.Structure):
+    """The Windows serial-port settings block (28 bytes)."""
+    _fields_ = [("DCBlength", _U32), ("BaudRate", _U32),
+                ("fBinary", _U32, 1), ("fParity", _U32, 1),
+                ("fOutxCtsFlow", _U32, 1), ("fOutxDsrFlow", _U32, 1),
+                ("fDtrControl", _U32, 2), ("fDsrSensitivity", _U32, 1),
+                ("fTXContinueOnXoff", _U32, 1), ("fOutX", _U32, 1),
+                ("fInX", _U32, 1), ("fErrorChar", _U32, 1),
+                ("fNull", _U32, 1), ("fRtsControl", _U32, 2),
+                ("fAbortOnError", _U32, 1), ("fDummy2", _U32, 17),
+                ("wReserved", _U16), ("XonLim", _U16), ("XoffLim", _U16),
+                ("ByteSize", _U8), ("Parity", _U8), ("StopBits", _U8),
+                ("XonChar", ctypes.c_char), ("XoffChar", ctypes.c_char), ("ErrorChar", ctypes.c_char),
+                ("EofChar", ctypes.c_char), ("EvtChar", ctypes.c_char), ("wReserved1", _U16)]
+
+
+class COMMTIMEOUTS(ctypes.Structure):
+    """Windows serial read/write timeouts (20 bytes)."""
+    _fields_ = [("ReadIntervalTimeout", _U32), ("ReadTotalTimeoutMultiplier", _U32),
+                ("ReadTotalTimeoutConstant", _U32), ("WriteTotalTimeoutMultiplier", _U32),
+                ("WriteTotalTimeoutConstant", _U32)]
+
+
+def windows_settings(baud: int) -> tuple:
+    """The DCB and COMMTIMEOUTS the Windows path applies: 8-N-1, no flow control,
+    DTR and RTS on; a read returns as soon as a byte is there, or after 1 s."""
+    dcb = DCB()
+    dcb.DCBlength = ctypes.sizeof(DCB)
+    dcb.BaudRate = baud
+    dcb.fBinary = 1
+    dcb.fDtrControl = 1       # DTR_CONTROL_ENABLE
+    dcb.fRtsControl = 1       # RTS_CONTROL_ENABLE
+    dcb.ByteSize, dcb.Parity, dcb.StopBits = 8, 0, 0     # 8 bits, NOPARITY, ONESTOPBIT
+    timeouts = COMMTIMEOUTS(0xFFFFFFFF, 0xFFFFFFFF, 1000, 0, 0)
+    return dcb, timeouts
+
+
+class _WindowsPort:
+    """A COM port opened with CreateFileW; ``read(1)`` waits until a byte arrives."""
+
+    def __init__(self, port: str, baud: int):
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.CreateFileW.restype = wintypes.HANDLE
+        kernel32.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, wintypes.LPVOID,
+                                         wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+        handle = kernel32.CreateFileW("\\\\.\\" + port.upper(), 0x80000000, 0, None, 3, 0, None)
+        if handle in (None, wintypes.HANDLE(-1).value):
+            raise SerialPortError(f"cannot open {port} (Windows error {ctypes.get_last_error()}); "
+                                  f"is the scanner plugged in and the port free?")
+        self._k, self._h = kernel32, handle
+        dcb, timeouts = windows_settings(baud)
+        current = DCB()
+        current.DCBlength = ctypes.sizeof(DCB)
+        if not (kernel32.GetCommState(handle, ctypes.byref(current))
+                and kernel32.SetCommState(handle, ctypes.byref(dcb))
+                and kernel32.SetCommTimeouts(handle, ctypes.byref(timeouts))):
+            error = ctypes.get_last_error()
+            self.close()
+            raise SerialPortError(f"{port} could not be configured (Windows error {error}).")
+
+    def read(self, size: int = 1) -> bytes:
+        buffer = ctypes.create_string_buffer(size)
+        got = wintypes.DWORD(0)
+        while self._h is not None:
+            if not self._k.ReadFile(self._h, buffer, size, ctypes.byref(got), None):
+                raise SerialPortError(f"reading the port failed (Windows error {ctypes.get_last_error()}).")
+            if got.value:
+                return buffer.raw[:got.value]
+        return b""
+
+    def close(self) -> None:
+        if self._h is not None:
+            self._k.CloseHandle(self._h)
+            self._h = None
 
 
 class SerialLineSource:
@@ -128,17 +213,7 @@ def open_line_source(port: str, baud: int = 9600):
     if sys.platform.startswith("win"):
         if not re.fullmatch(r"COM\d{1,3}", port, re.IGNORECASE):
             raise SerialPortError("on Windows, give the scanner port as COM1 to COM999.")
-        result = subprocess.run(["mode", port, f"BAUD={baud}", "PARITY=n", "DATA=8", "STOP=1"],
-                                capture_output=True, shell=False)
-        if result.returncode != 0:
-            raise SerialPortError(f"{port} could not be configured; is the scanner plugged in "
-                                  f"and the port free?")
-        path = "\\\\.\\" + port.upper()
-        try:
-            raw = open(path, "rb", buffering=0)
-        except OSError as exc:
-            raise SerialPortError(f"cannot open {port}: {exc}") from exc
-        return SerialLineSource(raw)
+        return SerialLineSource(_WindowsPort(port, baud))
     if not re.fullmatch(r"/dev/(tty[\w.]+|cu\.[\w.\-]+|pts/\d+)", port):
         raise SerialPortError("give the scanner port as /dev/ttyACM0, /dev/ttyUSB0 or similar.")
     try:

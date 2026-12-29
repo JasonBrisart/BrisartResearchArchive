@@ -32,24 +32,32 @@ load only connectors you trust.
 | Name | What it is |
 | --- | --- |
 | `keyboard` | USB barcode/QR scanners in keyboard mode (the factory default for most); `--port stdin` |
-| `serial` | Virtual-COM or RS-232 scanners: `COM3` on Windows, `/dev/ttyACM0` or `/dev/ttyUSB0` elsewhere; `--port COM3` (optional, `connectors/optional/serial_port.py`) |
-| `ffmpeg` | Webcams, capture cards, UVC infrared cameras, RTSP/HTTP/RTMP cameras and video files through FFmpeg, installed separately; `--camera NAME` (optional, `connectors/optional/ffmpeg_camera.py`) |
+| `serial` | Virtual-COM or RS-232 scanners: `COM3` on Windows, `/dev/ttyACM0` or `/dev/ttyUSB0` elsewhere; `--port COM3` (`connectors/serial_port.py`, which talks to the Windows serial API or termios directly) |
+| `http-camera` | Network, CCTV and document cameras and phone webcam apps that serve an `http://` snapshot or Motion-JPEG URL, with optional Basic sign-in; `--camera URL` (`connectors/http_camera.py`, its own HTTP client and image readers) |
 | `synthetic-camera`, `synthetic-scanner`, `synthetic-card`, `synthetic-recorder` | Fakes for trying every command and for testing a lab's setup; not hardware |
 
-FFmpeg is optional: it is a quick bridge to many cameras and video formats,
-and nothing in enrolment or verification calls it. Photos from phones and
-cameras (baseline and progressive JPEG, PNG, BMP, Netpbm) are read in pure
-Python; `import-image` falls back to FFmpeg only for other formats.
-Devices whose own software saves image files can also be used through a
-watched folder (`capture OUT --from-folder DIR`, `cameras/folder_watch.py`).
+Every connection is Identity Tools' own Python: no outside program, driver
+package or third-party library is installed, imported or run. USB webcams,
+infrared and depth cameras, card readers and sensors with vendor SDKs are
+connected by a lab connector around that SDK. Photos from phones and
+cameras (baseline and progressive JPEG, PNG, BMP, Netpbm) are read
+directly, and `import-video` reads Motion-JPEG AVI files and folders of
+numbered images. Devices whose own software saves image files can also be
+used through a watched folder (`capture OUT --from-folder DIR`,
+`cameras/folder_watch.py`).
+
+The network camera connector speaks plain HTTP only. HTTPS would need an
+outside cryptographic library, so keep cameras on an isolated network.
+RTSP and H.264/H.265 streams are not read; most cameras that offer them
+also offer a snapshot or MJPEG URL.
 
 Barcode support reads what a scanner sends; Identity Tools does not decode
 barcodes from photos or camera frames.
 
-Development testing used the synthetic connectors, FFmpeg's test pattern,
-generated video and image files, and a Linux pseudo-terminal standing in for
-a serial scanner. No physical scanner, camera or card reader was connected
-(KI-036); test with your own devices before relying on them.
+Development testing used the synthetic connectors, a local HTTP test
+server, generated images and AVI files, and a Linux pseudo-terminal
+standing in for a serial scanner. No physical scanner, camera or card reader
+was connected (KI-036); test with your own devices before relying on them.
 
 ## Architecture
 
@@ -60,9 +68,8 @@ hardware/
 │   ├── loader.py               # builds a connector from a name or a lab file
 │   ├── reference.py            # keyboard source and synthetic fakes
 │   ├── conformance.py          # connector-check
-│   └── optional/
-│       ├── ffmpeg_camera.py    # FFmpeg FrameSource
-│       └── serial_port.py      # serial LineSource
+│   ├── http_camera.py          # network cameras: HTTP snapshot and MJPEG
+│   └── serial_port.py          # serial-port scanners
 ├── barcode/
 │   └── barcode_scanner.py      # decode_scan: AIM identifier, GS1 check digits
 ├── infrared/
@@ -181,9 +188,8 @@ there.
 
 `hardware/tests/test_connectors.py`, `test_scanners.py` and
 `test_cameras.py` cover the connector contracts, loader and conformance kit,
-and the barcode, serial, infrared, FFmpeg and folder paths with synthetic
-sources, a pseudo-terminal and FFmpeg's test pattern (FFmpeg tests are
-skipped when it is not installed).
+and the barcode, serial, infrared, network-camera and folder paths with
+synthetic sources, a pseudo-terminal and a local HTTP test server.
 
 The connectors, ONVIF, PC/SC, fingerprint-scanner and all camera/scanner paths have not
 been validated against physical devices as part of this repository's test suite.

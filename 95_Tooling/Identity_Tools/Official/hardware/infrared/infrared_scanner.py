@@ -49,8 +49,8 @@ Edge cases
 
 Known limitations
 -----------------
-- The illuminator check trusts what the connector reports; the optional
-  FFmpeg connector cannot report it, so require_illuminator refuses its frames.
+- The illuminator check trusts what the connector reports; the http-camera
+  connector cannot report it, so require_illuminator refuses its frames.
 - 16-bit frames are stretched to 8 bits for matching; ``samples16`` keeps the
   full values.
 
@@ -59,7 +59,8 @@ Examples
 ::
 
     from hardware.connectors.loader import load
-    scanner = InfraredScanner(load("ffmpeg", {"source": "IR Camera", "spectrum": "near_infrared"}))
+    scanner = InfraredScanner(load("http-camera", {"url": "http://10.0.0.30/ir.jpg",
+                                                   "spectrum": "near_infrared"}))
     scanner.connect()
     scanner.save_image("vein.pgm", scanner.capture_image())
 """

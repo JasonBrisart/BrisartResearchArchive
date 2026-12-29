@@ -8,17 +8,21 @@ without editing Identity Tools. A connector is named by a spec:
 
 - a built-in name: ``keyboard`` (keyboard-wedge scanners on standard input),
   ``synthetic-camera``, ``synthetic-scanner``, ``synthetic-card``,
-  ``synthetic-recorder`` (reference fakes for trying the commands), and the
-  optional connectors ``ffmpeg`` and ``serial``;
+  ``synthetic-recorder`` (reference fakes for trying the commands),
+  ``http-camera`` (network cameras' snapshot and MJPEG URLs) and ``serial``
+  (serial-port scanners);
 - ``path/to/my_connector.py:ClassName`` -- a lab's own file;
 - ``package.module:ClassName`` -- an importable module.
 
 Arguments come as ``key=value`` strings; values that look like whole numbers
 or decimals become numbers (except those with a leading zero, such as
-``04``, which stay text), ``true``/``false`` become booleans.
+``04``, which stay text), ``true``/``false`` become booleans. Values of the
+keys in TEXT_KEYS (url, user, password, port, path, source, uids, codes)
+always stay text, so a password such as ``1e5`` is not turned into a number.
 
 Public interface:
 - BUILT_IN -- built-in name -> (module, class).
+- TEXT_KEYS -- argument names whose values are never converted.
 - parse_args(pairs) -- ``["source=test", "fps=10"]`` -> dict.
 - load(spec, args=None, kind=None) -- Construct the connector; check it is the
   expected kind (``frame``, ``line``, ``card`` or ``samples``) when given.
@@ -51,7 +55,7 @@ Examples
 --------
 ::
 
-    camera = load("ffmpeg", {"source": "Integrated Camera"}, kind="frame")
+    camera = load("http-camera", {"url": "http://10.0.0.20/snapshot.jpg"}, kind="frame")
     scanner = load(r"C:\\lab\\acme_scanner.py:AcmeScanner", {"port": "COM4"}, kind="line")
 """
 
@@ -67,9 +71,12 @@ BUILT_IN = {
     "synthetic-scanner": ("hardware.connectors.reference", "ScriptedLineSource"),
     "synthetic-card": ("hardware.connectors.reference", "ScriptedCardSource"),
     "synthetic-recorder": ("hardware.connectors.reference", "SyntheticSampleSource"),
-    "ffmpeg": ("hardware.connectors.optional.ffmpeg_camera", "FfmpegFrameSource"),
-    "serial": ("hardware.connectors.optional.serial_port", "SerialPortLineSource"),
+    "http-camera": ("hardware.connectors.http_camera", "HttpCameraFrameSource"),
+    "serial": ("hardware.connectors.serial_port", "SerialPortLineSource"),
 }
+
+
+TEXT_KEYS = frozenset({"url", "user", "password", "port", "path", "source", "uids", "codes"})
 
 
 def parse_args(pairs) -> dict:
@@ -81,6 +88,9 @@ def parse_args(pairs) -> dict:
         key = key.strip()
         if not key.isidentifier():
             raise ConnectorError(f"connector argument name {key!r} is not a valid name.")
+        if key in TEXT_KEYS:
+            result[key] = value      # a password such as 1e5 or 0042 must reach the connector as typed
+            continue
         lowered = value.strip().lower()
         if lowered in ("true", "false"):
             result[key] = lowered == "true"

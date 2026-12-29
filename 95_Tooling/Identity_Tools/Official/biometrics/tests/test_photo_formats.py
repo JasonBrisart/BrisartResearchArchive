@@ -6,7 +6,7 @@ Purpose
 Checks the photo readers added in 1.18.0 and 1.19.0 against reference
 output: baseline JPEG (grayscale, 4:2:0 with restart markers, 4:4:4, EXIF
 rotation) and progressive JPEG must match
-libjpeg's float-IDCT grayscale decode exactly; colour and palette PNG and BMP
+the recorded float-IDCT reference pixels exactly; colour and palette PNG and BMP
 must give BT.601 luma; damaged files must raise the codec's own error; and
 image_loader must pick the codec from the content, not the extension.
 
@@ -17,8 +17,8 @@ Standard library: base64, hashlib, os, struct, tempfile, unittest, zlib.
 
 Settings / parameters
 ---------------------
-The JPEG fixtures are 24x16 images made with Pillow; the EXPECTED_* pixels
-came from ``djpeg -grayscale -dct float``. Neither tool is needed to run the tests.
+The JPEG fixtures are 24x16 images; the EXPECTED_* pixels are reference
+output recorded once, with a float IDCT. Nothing outside Python runs.
 
 Edge cases
 ----------
@@ -177,7 +177,7 @@ def _luma(r, g, b):
 
 
 class JpegTests(unittest.TestCase):
-    def test_matches_libjpeg(self):
+    def test_matches_reference_pixels(self):
         for data, expected in ((JPEG_GRAY, EXPECTED_GRAY), (JPEG_C420R, EXPECTED_C420R),
                                (JPEG_C444, EXPECTED_C444)):
             image = jpeg.decode(data)
@@ -200,11 +200,12 @@ class JpegTests(unittest.TestCase):
         mean_small = sum(image["pixels"]) / len(image["pixels"])
         self.assertLess(abs(mean_full - mean_small), 4)
 
-    def test_progressive_matches_libjpeg(self):
-        # Since 1.19.0. The digest is of libjpeg's own grayscale output for
-        # this file (djpeg -grayscale -dct float).
+    def test_progressive_matches_reference_pixels(self):
+        # Since 1.19.0. The digest is of the recorded float-IDCT reference
+        # pixels for this file.
         image = jpeg.decode(JPEG_PROG)
         self.assertEqual((image["width"], image["height"]), (24, 16))
+        self.assertTrue(image["source_format"].startswith("jpeg_progressive_"))
         self.assertEqual(hashlib.sha256(image["pixels"]).hexdigest(),
                          "13244f5dfc4a80e0c73e3705581044d1d09b3dcfcf17d5249351774120c04897")
 

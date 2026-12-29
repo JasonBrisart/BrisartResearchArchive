@@ -52,8 +52,8 @@ Edge cases
 
 Known limitations
 -----------------
-- Colour PPM, TIFF, HEIC, WebP, GIF and camera RAW are not read; import-image
-  can read them through the optional FFmpeg connector.
+- Colour PPM, TIFF, HEIC, WebP, GIF and camera RAW are not read; save such
+  images as JPEG, PNG or BMP first (KI-035).
 
 Examples
 --------
