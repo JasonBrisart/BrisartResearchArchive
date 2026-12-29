@@ -3,13 +3,11 @@ File: hardware/tests/test_system_cameras.py
 
 Purpose
 -------
-Checks the Brisart Auto Detector with cameras: the computer's own cameras
-are listed, served and read through
-Brisart Stream: a camera appears in auto_detector.find() as ``camera:N``,
-connecting it starts one bridge whose frames pass the boundary checks,
-its stream entry is not listed a second time, ``--stream camera:N`` works
-through the loader, and releasing it stops the bridge and closes the
-camera. ``auto`` picks the webcam when it is the only frame device,
+Checks the Brisart Auto Detector with cameras: a camera appears in
+auto_detector.find() as ``camera:N``; connecting it opens it directly
+(no port, no announcement) and its frames pass the boundary checks; a
+camera shared with serve() is listed once and readable over its stream;
+``--stream camera:N`` works through the loader; release() closes it. ``auto`` picks the webcam when it is the only frame device,
 matches it by name, and asks for a name when a bridged camera is also
 found. Also checks the Video4Linux2 request numbers and source parsing.
 
@@ -95,20 +93,47 @@ class SystemCameraTests(unittest.TestCase):
     def test_connect_read_and_release(self):
         report = auto_detector.check("camera:0", "frame")
         self.assertTrue(report["passed"], report)
-        self.assertEqual(list(sc.served()), [0])
+        self.assertEqual(sc.held(), [0])
+        self.assertEqual(sc.served(), {})                    # nothing shared with other programs
+        self.assertEqual(stream_discovery.discover(), [])    # and nothing announced
+        frame = auto_detector.read_one("camera:0", "frame")
+        self.assertEqual((frame["width"], frame["height"], frame["bit_depth"]), (64, 48, 8))
+        self.assertEqual(len(FakeCamera.opened), 1)                 # one camera, reused
+        auto_detector.release("camera:0")
+        self.assertEqual(sc.held(), [])
+        self.assertTrue(FakeCamera.opened[0].closed)
+
+    def test_shared_camera_is_listed_once_and_released(self):
+        bridge = sc.serve(0)
         deadline = time.monotonic() + 5
         while not stream_discovery.discover() and time.monotonic() < deadline:
             time.sleep(0.05)
         rows = auto_detector.find()
         self.assertEqual(sum(r["source"] == "camera:0" for r in rows), 1)
         self.assertFalse(any(r["source"].startswith("tcp://") for r in rows))
-        frame = auto_detector.read_one("camera:0", "frame")
-        self.assertEqual((frame["width"], frame["height"], frame["bit_depth"]), (64, 48, 8))
-        self.assertEqual(len(FakeCamera.opened), 1)                 # one camera, reused
-        auto_detector.release("camera:0")
-        self.assertEqual(sc.served(), {})
-        self.assertTrue(FakeCamera.opened[0].closed)
+        connector = loader.load("brisart-stream", {"source": f"tcp://127.0.0.1:{bridge.port}"}, kind="frame")
+        connector.open()
+        try:
+            self.assertEqual(contracts.BoundaryGuard("frame").accept(connector.read_frame())["width"], 64)
+        finally:
+            connector.close()
+        sc.release(0)
+        self.assertEqual((sc.served(), sc.held()), ({}, []))
         self.assertEqual(stream_discovery.discover(), [])
+
+    def test_camera_shared_by_another_program_is_read_through_its_stream(self):
+        from hardware.connectors.stream_bridge import StreamBridge
+        other = StreamBridge("Integrated Webcam", "frame", FakeCamera(0).read_frame,
+                             vendor="Built-in camera", serial="camera:0").start()   # as another process would
+        try:
+            deadline = time.monotonic() + 5
+            while not stream_discovery.discover() and time.monotonic() < deadline:
+                time.sleep(0.05)
+            rows = auto_detector.find()
+            self.assertEqual([r["source"] for r in rows], [f"tcp://127.0.0.1:{other.port}"])
+            self.assertEqual(auto_detector.resolve("auto", "frame"), f"tcp://127.0.0.1:{other.port}")
+        finally:
+            other.stop()
 
     def test_loader_accepts_camera_source(self):
         connector = loader.load("brisart-stream", {"source": "camera:0"}, kind="frame")
@@ -128,7 +153,7 @@ class SystemCameraTests(unittest.TestCase):
                 sc.parse_source(text)
         with self.assertRaises(sc.CameraError):
             sc.serve(3)
-        self.assertEqual(sc.served(), {})
+        self.assertEqual((sc.served(), sc.held()), ({}, []))
 
     def test_camera_list_failure_is_reported(self):
         def broken():
@@ -145,12 +170,12 @@ class SystemCameraTests(unittest.TestCase):
             self.assertIn("64x48", summary)
             with open(path, "rb") as handle:
                 self.assertTrue(handle.read(2) == b"P5")
-        self.assertEqual(sc.served(), {})
+        self.assertEqual(sc.held(), [])
         self.assertTrue(FakeCamera.opened[0].closed)
         auto_detector.check("camera:0", "frame")          # a connected camera stays connected
         with tempfile.TemporaryDirectory() as folder:
             auto_detector.capture_still(os.path.join(folder, "x.pgm"), "camera:0")
-        self.assertEqual(list(sc.served()), [0])
+        self.assertEqual(sc.held(), [0])
 
     def test_auto_picks_the_webcam(self):
         self.assertEqual(auto_detector.resolve("auto", "frame"), "camera:0")
@@ -176,6 +201,12 @@ class SystemCameraTests(unittest.TestCase):
             self.assertTrue(auto_detector.resolve("auto:Lab IR camera", "frame").startswith("tcp://"))
         finally:
             other.stop()
+
+    def test_remembered_camera_falls_back_when_gone(self):
+        self.assertEqual(auto_detector.camera_or_none("camera:0"), "camera:0")
+        self.assertIsNone(auto_detector.camera_or_none("camera:4"))
+        self.assertIsNone(auto_detector.camera_or_none(""))
+        self.assertIsNone(auto_detector.camera_or_none("camera:x"))
 
     def test_capture_still_without_cameras(self):
         sc._list = lambda: []

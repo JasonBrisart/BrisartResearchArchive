@@ -5,9 +5,11 @@ Purpose
 -------
 Finds the cameras the operating system itself already knows -- a laptop's
 built-in webcam, a USB webcam, a capture card that installs as a camera --
-and serves each one as a Brisart Stream frame device, so the Hardware tab,
-``devices --cameras`` and ``--stream auto`` use it exactly like any other
-bridged device. Everything here talks to the operating system's own camera
+and reads them for the Brisart Auto Detector, the Hardware tab,
+``devices --cameras`` and ``--stream camera:N`` / ``--stream auto``.
+Identity Tools reads a camera directly, inside its own process; a camera is
+shared with other programs as a Brisart Stream only when asked
+(``devices --serve-camera``). Everything here talks to the operating system's own camera
 service through the Python standard library -- ctypes on Windows and
 macOS, ioctl and mmap on Linux -- so Scan finds them on whichever of those
 systems the lab uses. Nothing outside the standard library is loaded.
@@ -19,20 +21,24 @@ Public interface:
 - open_camera(index) -> a camera with read_frame() (one contract frame dict:
   pixel_format, width, height, samples, spectrum "visible", timestamp_us)
   and close().
-- serve(index, network=False) -> the running StreamBridge for that camera
-  (started on first call, reused afterwards); its registry entry makes the
-  camera visible to stream_discovery.
-- served() -> {index: StreamBridge} currently running in this process.
-- release(index) -- stop serving and close the camera; release_all().
+- hold(index) -> the open camera, opened on first use and kept open (camera
+  light on) until release(index); held() -> indexes held.
+- class CameraFrameSource(index) -- the frame connector for ``camera:N``;
+  its close() leaves the camera held, so one connection serves many reads.
+- serve(index, network=False) -> a StreamBridge sharing the held camera
+  with other programs; served() -> {index: StreamBridge}.
+- release(index) -- stop sharing and close the camera; release_all().
 - source_for(index) -> ``"camera:INDEX"``; parse_source(text) -> index.
 - class CameraError(HardwareError).
 
 Communication / relationships
 -----------------------------
-Depends on: hardware/connectors/stream_bridge.py, hardware/exceptions.py.
+Depends on: hardware/connectors/contracts.py (FrameSource),
+hardware/connectors/stream_bridge.py (serve only), hardware/exceptions.py.
 Standard library: ctypes, ctypes.util, fcntl, mmap, os, select, struct,
 sys, threading, time, uuid.
-Imported by: hardware/connectors/auto_detector.py, biometrics/app.py.
+Imported by: hardware/connectors/auto_detector.py, loader.py, biometrics/app.py,
+gui/tabs/tab_hardware.py.
 Covered by tests: hardware/tests/test_system_cameras.py.
 
 Settings / parameters
@@ -58,8 +64,9 @@ Edge cases
 - RGB32 with a negative default stride (bottom-up) is flipped to top-down.
 - Linux metadata nodes (a second /dev/video per webcam) do not report
   video capture and are not listed.
-- A camera unplugged while served makes read_frame() raise; the bridge
-  ends that session and the Hardware tab shows the device as failed.
+- A camera unplugged while held makes read_frame() raise with the reason.
+- No camera is ever reachable from other programs unless serve() was
+  called; the detector's own use opens no network port.
 
 Known limitations
 -----------------
@@ -90,6 +97,7 @@ import threading
 import time
 import uuid
 
+from hardware.connectors.contracts import FrameSource
 from hardware.exceptions import HardwareError
 
 REQUESTED_SIZE = (1280, 720)
@@ -785,9 +793,10 @@ else:
                               "through a Brisart Stream bridge.")
 
 
-# ================================================================== serving
-_served = {}
-_served_lock = threading.Lock()
+# ================================================================== holding
+_held = {}                 # index -> open camera
+_bridges = {}              # index -> StreamBridge sharing that camera
+_lock = threading.Lock()
 
 
 def list_cameras() -> list:
@@ -803,36 +812,67 @@ def open_camera(index: int):
     return _Camera(index)
 
 
+def hold(index: int):
+    """The open camera ``index``, opened on first use and kept until release()."""
+    with _lock:
+        if index not in _held:
+            _held[index] = open_camera(index)
+        return _held[index]
+
+
+def held() -> list:
+    with _lock:
+        return sorted(_held)
+
+
+class CameraFrameSource(FrameSource):
+    """Reads a held camera directly, inside this process; close() leaves it held."""
+
+    def __init__(self, index: int):
+        self.index = index
+        self._camera = None
+
+    def describe(self) -> dict:
+        return {"source": source_for(self.index)}
+
+    def open(self) -> None:
+        self._camera = hold(self.index)
+
+    def read_frame(self) -> dict:
+        if self._camera is None:
+            raise CameraError("the camera connector is not open.")
+        return self._camera.read_frame()
+
+    def close(self) -> None:
+        self._camera = None
+
+
 def serve(index: int, network: bool = False):
+    """Share camera ``index`` with other programs as a Brisart Stream (explicit only)."""
     from hardware.connectors.stream_bridge import StreamBridge
-    with _served_lock:
-        if index in _served:
-            return _served[index][0]
-        camera = open_camera(index)
-        try:
-            bridge = StreamBridge(camera.name[:80], "frame", camera.read_frame,
-                                  host="0.0.0.0" if network else "127.0.0.1", network=network,
-                                  vendor="Built-in camera", serial=source_for(index)).start()
-        except Exception:
-            camera.close()
-            raise
-        _served[index] = (bridge, camera)
-        return bridge
+    camera = hold(index)
+    with _lock:
+        if index not in _bridges:
+            _bridges[index] = StreamBridge(camera.name[:80], "frame", camera.read_frame,
+                                           host="0.0.0.0" if network else "127.0.0.1", network=network,
+                                           vendor="Built-in camera", serial=source_for(index)).start()
+        return _bridges[index]
 
 
 def served() -> dict:
-    with _served_lock:
-        return {i: pair[0] for i, pair in _served.items()}
+    with _lock:
+        return dict(_bridges)
 
 
 def release(index: int) -> None:
-    with _served_lock:
-        pair = _served.pop(index, None)
-    if pair is not None:
-        pair[0].stop()
-        pair[1].close()
+    with _lock:
+        bridge, camera = _bridges.pop(index, None), _held.pop(index, None)
+    if bridge is not None:
+        bridge.stop()
+    if camera is not None:
+        camera.close()
 
 
 def release_all() -> None:
-    for index in list(served()):
+    for index in held():
         release(index)

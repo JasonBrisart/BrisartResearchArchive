@@ -5,7 +5,9 @@ Purpose
 -------
 Checks the Hardware tab's own state handling: the device list shows what a
 scan found, the read button follows the selected device's kind and is only
-enabled once that device is connected, and disconnecting turns it off. The
+enabled once that device is connected, and disconnecting turns it off;
+nothing is scanned when the tab opens; remembered options and devices added
+by address come back, and Forget Device removes one. The
 find, check and read steps themselves are covered headless by
 hardware/tests/test_stream_discovery.py.
 
@@ -71,15 +73,45 @@ class HardwareTabTests(unittest.TestCase):
         import tkinter as tk
         from gui.tabs.tab_hardware import HardwareTab
 
+        import os
+        import tempfile
+        from unittest import mock
+        from gui.core import preferences
+        self.tmp = tempfile.TemporaryDirectory()
+        self.env = mock.patch.dict(os.environ, {"BRISART_IDENTITY_PREFERENCES":
+                                                os.path.join(self.tmp.name, "desktop.json")})
+        self.env.start()
+        preferences.update(include_network=True, address_devices=[
+            {"source": "tcp://10.0.0.9:7000", "kind": "line", "name": "Gate scanner"}])
         self.root = tk.Tk()
         self.root.withdraw()
-        self.tab = HardwareTab(self.root)
-        self.tab.auto_scan.set(False)
+        with mock.patch("hardware.connectors.auto_detector.find") as self.find:
+            self.tab = HardwareTab(self.root)
+            self.root.update()
+        self.restored = dict(self.tab.devices)
         self.tab.devices = {k: dict(v) for k, v in ROWS.items()}
         self.tab._refresh_tree()
 
     def tearDown(self):
         self.root.destroy()
+        self.env.stop()
+        self.tmp.cleanup()
+
+    def test_nothing_is_scanned_until_the_button_and_choices_are_restored(self):
+        self.find.assert_not_called()
+        self.assertTrue(self.tab.include_network.get())
+        self.assertFalse(self.tab.auto_connect.get())
+        self.assertEqual(list(self.restored), ["tcp://10.0.0.9:7000"])
+        self.assertEqual(self.restored["tcp://10.0.0.9:7000"]["via"], "address")
+
+    def test_forget_removes_a_remembered_device(self):
+        from gui.core import preferences
+        self.tab.devices.update(self.restored)
+        self.tab._refresh_tree()
+        self.tab.tree.selection_set("tcp://10.0.0.9:7000")
+        self.tab.forget()
+        self.assertNotIn("tcp://10.0.0.9:7000", self.tab.devices)
+        self.assertEqual(preferences.load()["address_devices"], [])
 
     def test_rows_show_what_was_found(self):
         self.assertEqual(set(self.tab.tree.get_children()), set(ROWS))

@@ -4,6 +4,47 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.28.0] - 2026-12-29 - Official Hardware Review: Scan on Request, Remembered Choices and Private Camera Access
+
+This release is a review of the 1.23.0 to 1.27.0 hardware work, in Official only. The Hardware tab no longer scans on its own; it scans when Scan for Devices is pressed. Its options, the devices added by address, the folder stills were last saved to and the camera last connected are now remembered between runs. The review also found that a connected camera was readable by any program on the computer, that a camera shared by one program could not be used from another, and three Hardware tab faults; all are fixed below.
+
+Brisart Stream records, discovery entries, templates, keyring, vault, record and BRVID formats are unchanged, and no re-enrolment is needed. `camera:N`, `--stream auto`, `devices --detect`, `--cameras` and `--serve-camera` work as in 1.27.0. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`gui/core/preferences.py`.** `load()`, `save()` and `update()` keep Include network, Connect automatically, devices added by address (up to 50), the last save folder and the last connected camera in `~/.brisart/identity_tools/desktop.json` (or `BRISART_IDENTITY_PREFERENCES`), written atomically and owner-only. Unknown keys, wrong types, over-long text and malformed device entries are dropped on load and save. Nothing secret is stored.
+- **`gui/tabs/tab_hardware.py`:** Forget Device removes a device, including a remembered address.
+- **`hardware/cameras/system_cameras.py`:** `hold()`, `held()` and `CameraFrameSource`, the frame connector for `camera:N`, which reads the camera directly and leaves it open until `release()`.
+- **`hardware/connectors/auto_detector.py`:** `camera_or_none(source)`, so the Camera button falls back to the first camera when the remembered one is gone.
+- **Tests:** `gui/tests/test_preferences.py` (4): choices survive a restart with owner-only permissions; a missing, damaged or hand-edited file gives clean values; an unwritable location is not fatal. `hardware/tests/test_system_cameras.py` gains 3 (12 in all): a connected camera opens no port and announces nothing; a camera shared by another program is read through its stream, including by `auto`; a remembered camera that is gone falls back. `gui/tests/test_tab_hardware.py` gains 2 (5 in all; skip without a display): nothing is scanned when the tab opens and remembered choices come back; Forget Device removes a remembered device.
+
+### Changed
+
+- **`gui/tabs/tab_hardware.py`:** the "Scan automatically" option and its 5-second timer are removed; a scan runs only from Scan for Devices. Include network and Connect automatically are restored from, and saved to, the preferences; the save dialog opens in the last save folder; connecting a camera remembers it for the Camera button. Closing the tab closes every camera it opened.
+- **`gui/widgets/dialogs.py`:** the Camera button uses the camera last connected in the Hardware tab, else the first camera.
+- **Documentation:** `hardware/README.md` (scan on request, direct camera reading, remembered choices, `--detect`, and the architecture tree, which now lists `system_cameras.py` and `test_system_cameras.py`), `gui/README.md` (`preferences.py`; the stray Hardware paragraph under "Attachment list" is folded into the sections it belongs to), the headers of every touched file, and KI-041.
+
+### Fixed
+
+- **A connected camera was readable by other programs.** Since 1.25.0, Connect, `--stream camera:N` and the Camera button served the camera as a Brisart Stream on a local TCP port with a registry entry, so any program or user on the computer could read the webcam while it was connected. Identity Tools now reads its cameras directly through `CameraFrameSource` (`hardware/connectors/loader.py`); no port is opened and nothing is announced. Sharing a camera is only done on request with `devices --serve-camera`.
+- **A camera shared by one program could not be used from another.** `auto_detector.find()` hid the sharing program's stream and listed the camera itself, so `--stream auto` in a second window tried to open a camera already in use. Another program's share is now listed as its stream instead of the camera; the sharing program still lists the camera.
+- **Connect automatically connected only the first new device** of each scan; it now connects each one in turn.
+- **A lost device stayed lost** after it came back; a later scan now marks it connected again.
+- **Two actions could run at once** when a button was pressed during a scan, connection or read; buttons are now ignored while work is running.
+
+### Removed
+
+- **"Scan automatically"** and `AUTO_SCAN_MS` in `gui/tabs/tab_hardware.py`.
+- **Leftover files from earlier releases:** `hardware/connectors/frame_stream.py`, `hardware/tests/test_frame_stream.py` (replaced in 1.23.0) and `hardware/connectors/stream_session.py` (renamed to `auto_detector.py` in 1.27.0). They were still in the tree because extracting an update does not delete files; nothing imported them.
+
+### Tests
+
+The fast suite ran 907 tests without `97_Encryption` beside `95_Tooling`: 652 passed, 49 were skipped (desktop tests, because Tk is unavailable), and the 206 failures and errors are in `biometrics`, `crypto`, `packages` and `vault` -- the same count, with the same encryption-not-found cause, as 1.27.0. None is in `hardware` or `gui`. The Hardware tab's code was also run against stand-in widgets with a stand-in camera: opening it scanned nothing; Scan found the camera and Connect automatically connected it; Capture Still... wrote a PGM and remembered the folder; Disconnect and Forget Device closed the camera; no error was shown. `devices --detect` and `devices --cameras` ran and found nothing, as this environment has no devices. Every file compiles, and no module outside the standard library is imported apart from the encryption library.
+
+Not run: any physical camera; the Windows and macOS camera code (KI-042); the Hardware tab in a real window (KI-041); the slow real-KDF suite.
+
+---
+
 ## [1.27.0] - 2026-12-29 - Official Brisart Auto Detector
 
 This release puts all device finding under one name and one module, the Brisart Auto Detector, in Official only. Scan for Devices in the Hardware tab, `devices --detect` and every `--stream auto` now ask the same detector, which gathers this computer's cameras, Brisart Stream devices and serial ports in a single list. Until now `--stream auto` looked only for bridged devices, so on a laptop it never found the webcam; it now does, and `capture OUT --stream auto` takes a picture from the webcam when it is the only camera.

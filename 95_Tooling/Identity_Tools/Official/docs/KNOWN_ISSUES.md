@@ -903,7 +903,7 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 
 - **Reported date:** 2026-12-29
 - **Severity:** Low
-- **Environment:** Official 1.24.0; the desktop interface.
+- **Environment:** Official 1.24.0 and later; the desktop interface.
 - **Component:** `gui/tabs/tab_hardware.py`
 - **Steps to Reproduce:**
   1. Open the desktop and use Scan for Devices, Connect and the read button
@@ -913,7 +913,9 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Actual behavior:** Not seen. The development environment has no Tk, so
   the tab's desktop tests skip. Its steps were run headless through
   `auto_detector`, and its button logic was run against stand-in widgets
-  with live bridges, but no window was drawn. The tab does not take a tag
+  (1.24.0 with live bridges; 1.28.0 with a stand-in camera: no scan on
+  opening, scan, connect automatically, capture, disconnect, forget and the
+  remembered choices), but no window was drawn. The tab does not take a tag
   key yet.
 - **Tried / Ruled out:** `hardware/tests/test_stream_discovery.py` covers
   every step the buttons call.

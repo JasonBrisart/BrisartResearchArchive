@@ -152,7 +152,7 @@ def load(spec: str, args: dict = None, kind: str = None):
     connector-check) has none. A source of ``auto``, ``auto:NAME``,
     ``auto-network`` or ``auto-network:NAME`` is chosen by the Brisart Auto
     Detector (auto_detector.resolve), cameras included; ``camera:N`` serves the operating system's
-    camera N (hardware/cameras/system_cameras.py) and reads its stream.
+    camera N (hardware/cameras/system_cameras.py), read directly.
     """
     args = dict(args or {})
     if spec == "brisart-stream":
@@ -168,8 +168,9 @@ def load(spec: str, args: dict = None, kind: str = None):
             from hardware.cameras import system_cameras
             if wanted != "frame":
                 raise ConnectorError("a camera gives frames, not " + wanted + " records.")
-            bridge = system_cameras.serve(system_cameras.parse_source(args["source"]))
-            args["source"] = f"tcp://127.0.0.1:{bridge.port}"
+            if set(args) - {"source"}:
+                raise ConnectorError("a camera:N source takes no other arguments.")
+            return system_cameras.CameraFrameSource(system_cameras.parse_source(args["source"]))
         if isinstance(args.get("source"), str):
             from hardware.connectors import stream_discovery
             args["source"] = stream_discovery.resolve(args["source"], wanted)

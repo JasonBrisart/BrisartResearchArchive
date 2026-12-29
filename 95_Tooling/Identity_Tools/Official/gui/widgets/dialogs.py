@@ -15,8 +15,9 @@ Public interface:
 - class ModalityPathDialog(tk.Toplevel) -- Modal dialog for biometrics
   enroll/verify: arbitrary extra text fields (identity id, label, ...) plus a
   file path with a Browse button for every registered modality, and a
-  Camera button for image modalities that takes a still from this
-  computer's first camera (auto_detector.capture_still)
+  Camera button for image modalities that takes a still from the camera
+  last connected in the Hardware tab, or else this computer's first camera
+  (auto_detector.capture_still)
   (biometrics.engine.modalities), so a new modality added there appears here
   automatically without editing the GUI. Labels replace underscores with
   spaces ("Hand Geometry"). With include_any_match=True it adds the three
@@ -41,7 +42,8 @@ Depends on (project modules):
 - crypto.encryption (crypto/encryption.py) -- MIGRATION_NOTICE
 - gui.core.constants (gui/core/constants.py)
 - biometrics.engine.modalities (biometrics/engine/modalities.py)
-Standard library: json, tkinter.
+- gui.core.preferences, hardware.connectors.auto_detector (Camera button)
+Standard library: json, os, tempfile, tkinter.
 Imported by:
 - gui/tabs/tab_biometrics.py
 - gui/tabs/tab_hardware.py
@@ -67,7 +69,9 @@ Edge cases
 Known limitations
 -----------------
 - The slow work a dialog's result feeds into is always run through
-  gui.core.busy.run_in_background by the caller, never here.
+  gui.core.busy.run_in_background by the caller, never here. The one
+  exception is the Camera button, which waits (up to a few seconds, with
+  a busy cursor) for the still while the modal dialog is open.
 - No test module imports this file directly; it is exercised only through its
   callers' tests, so check changes manually.
 
@@ -317,15 +321,18 @@ class ModalityPathDialog(tk.Toplevel):
             entry.insert(0, chosen)
 
     def _from_camera(self, entry, modality):
-        """Take a still from this computer's first camera into a private temporary file."""
+        """Take a still into a private temporary file, from the camera last
+        connected in the Hardware tab or else this computer's first camera."""
         import tempfile
+        from gui.core import preferences
         from hardware.connectors import auto_detector
         folder = tempfile.mkdtemp(prefix="brisart-capture-")
         path = os.path.join(folder, f"{modality}.pgm")
         self.configure(cursor="watch")
         self.update_idletasks()
         try:
-            summary = auto_detector.capture_still(path)
+            summary = auto_detector.capture_still(path, auto_detector.camera_or_none(
+                preferences.load()["camera_source"]))
         except Exception as exc:                          # noqa: BLE001 - shown to the user
             messagebox.showerror("Camera", str(exc), parent=self)
             return

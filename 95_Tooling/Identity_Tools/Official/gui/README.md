@@ -31,7 +31,8 @@ app.py
 gui/
 ├── core/
 │   ├── constants.py
-│   └── busy.py
+│   ├── busy.py
+│   └── preferences.py
 ├── widgets/
 │   ├── dialogs.py
 │   └── path_panel.py
@@ -55,9 +56,15 @@ application-root import bootstrap.
 
 `gui/core/busy.py` provides the busy dialog and background-operation runner.
 
+`gui/core/preferences.py` remembers desktop choices between runs (the
+Hardware tab's options, devices added by address, the last save folder and
+the last connected camera); it never stores passphrases, keys or biometric
+data.
+
 ### Shared widgets
 
-`gui/widgets/dialogs.py` contains reusable dialogs.
+`gui/widgets/dialogs.py` contains reusable dialogs; the Enroll and Verify
+dialog has a Camera button for image modalities.
 
 `gui/widgets/path_panel.py` contains the file, folder, and drive-root selection
 panel.
@@ -67,10 +74,12 @@ panel.
 - `tab_vault.py`: record and file/bundle workflows.
 - `tab_biometrics.py`: enrollment, verification, and attachments.
 - `tab_packages.py`: recipient-bound package workflows.
-- `tab_hardware.py`: finds Brisart Stream devices and serial scanners
-  (automatically every 5 seconds, optionally on the local network),
-  connects to them after the connection checks pass, and reads one frame,
-  scan, card or recording per click.
+- `tab_hardware.py`: the Brisart Auto Detector -- when Scan for Devices is
+  pressed, finds this computer's cameras, Brisart Stream devices (optionally
+  on the local network) and serial scanners, connects to them after the
+  connection checks pass, and reads one frame, scan, card or recording per
+  click. Its options, devices added by address and last save folder are
+  remembered (`core/preferences.py`).
 
 ## Background operations
 
@@ -124,7 +133,3 @@ only the internal `<bundle>.chunkN` entries of a bundle that has a manifest.
 Before 1.3.15, 1.4.6, and 1.10.6 it hid every name containing `.chunk`, so an
 attachment such as `notes.chunked.txt` was stored but not listed (KI-007, now
 resolved).
-
-The Hardware tab lists this computer's cameras on the first scan (Windows,
-macOS and Linux), and the Enroll and Verify dialogs have a Camera button
-for image modalities.

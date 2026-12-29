@@ -3,49 +3,52 @@ File: gui/tabs/tab_hardware.py
 
 Purpose
 -------
-The Hardware tab, the desktop face of the Brisart Auto Detector: find devices, connect to them and read from them without
-typing addresses. The computer's own cameras (a laptop webcam, USB webcams)
-are listed straight away; connecting one serves it as a Brisart Stream on
-this computer. Other devices appear here when their bridge program is running
-(hardware/connectors/stream_bridge.py, or any program that keeps a Brisart
-Stream registry entry or answers network discovery), and serial ports
-appear as scanners. Every button calls hardware/connectors/auto_detector.py,
-the same steps the command line uses.
+The Hardware tab, the desktop face of the Brisart Auto Detector: find
+devices, connect to them and read from them without typing addresses.
+Nothing is scanned until Scan for Devices is pressed. A scan lists this
+computer's cameras, Brisart Stream devices whose bridge is running (and,
+with Include network, those answering on the local network) and serial
+ports. Every button calls hardware/connectors/auto_detector.py, the same
+steps the command line uses.
 
 Public interface:
 - class HardwareTab(ttk.Frame) -- Scan for Devices, Connect, Disconnect,
-  Connect by Address..., and one read button whose label follows the
-  selected device (Capture Still..., Read Scan, Read Card, Record...).
-  "Scan automatically" repeats the scan every AUTO_SCAN_MS; "Include
-  network" adds devices that answer on the local network; "Connect
-  automatically" connects each device as it is found.
+  Connect by Address..., Forget Device, and one read button whose label
+  follows the selected device (Capture Still..., Read Scan, Read Card,
+  Record...). "Include network" adds network devices to a scan; "Connect
+  automatically" connects each device a scan finds.
 
 Communication / relationships
 -----------------------------
 Depends on (project modules):
 - gui.core.constants (gui/core/constants.py)
 - gui.core.busy (gui/core/busy.py)
+- gui.core.preferences (gui/core/preferences.py)
 - gui.widgets.dialogs (gui/widgets/dialogs.py)
 - hardware.connectors.auto_detector (hardware/connectors/auto_detector.py)
-Standard library: tkinter.
+Standard library: os, tkinter.
 Imported by:
 - app.py
 Covered by tests: gui/tests/test_tab_hardware.py (skips without a display).
 
 Settings / parameters
 ---------------------
-- AUTO_SCAN_MS = 5000 -- Interval of the automatic scan.
 - STATUS -- "found", "connected", "failed", "lost" as shown in the Status
   column; "lost" is a connected device a later scan no longer found.
+- Remembered between runs (gui/core/preferences.py): Include network,
+  Connect automatically, devices added by address, the last save folder,
+  and the last camera connected (used by the Enroll/Verify Camera button).
 
 Edge cases
 ----------
 - "Connect" runs the connector checks (three reads) on a background thread;
-  a device that fails is marked failed and the report is shown.
+  a device that fails is marked failed, the report is shown, and a camera
+  is closed again.
 - A connected device that disappears from a scan is marked lost and its
   read button is disabled; an unconnected one is removed. Devices added by
-  address are never removed by a scan.
-- An automatic scan never starts while another scan or a read is running.
+  address stay until Forget Device.
+- Buttons that start work are ignored while other work is running.
+- Closing the tab (or the program) closes every camera it opened.
 
 Known limitations
 -----------------
@@ -59,15 +62,16 @@ Examples
     notebook.add(HardwareTab(notebook), text="Hardware")
 """
 
+import os
 import tkinter as tk
 from tkinter import filedialog, messagebox, scrolledtext, ttk
 
 from gui.core.constants import APP_TITLE
 from gui.core.busy import run_in_background
+from gui.core import preferences
 from gui.widgets.dialogs import TextPromptDialog, TextViewDialog
 from hardware.connectors import auto_detector
 
-AUTO_SCAN_MS = 5000
 STATUS = ("found", "connected", "failed", "lost")
 _SAVE_TYPES = {
     "frame": (".pgm", [("PGM image", "*.pgm"), ("All files", "*.*")]),
@@ -85,8 +89,12 @@ class HardwareTab(ttk.Frame):
         self.devices = {}          # source -> row dict
         self.status = {}           # source -> one of STATUS
         self._working = False
+        self._prefs = preferences.load()
         self._build_widgets()
-        self.after(300, self._auto_tick)
+        for entry in self._prefs["address_devices"]:
+            self.devices[entry["source"]] = dict(entry, vendor="", model="", via="address")
+        self._refresh_tree()
+        self.bind("<Destroy>", self._on_destroy, add="+")
 
     # ------------------------------------------------------------ layout
     def _build_widgets(self):
@@ -99,16 +107,17 @@ class HardwareTab(ttk.Frame):
         ttk.Button(top, text="Disconnect", command=self.disconnect).pack(side="left", padx=4)
         self.read_button = ttk.Button(top, text="Read", command=self.read, state="disabled")
         self.read_button.pack(side="left", padx=4)
-        ttk.Button(top, text="Connect by Address...", command=self.connect_by_address).pack(side="right")
+        ttk.Button(top, text="Forget Device", command=self.forget).pack(side="right")
+        ttk.Button(top, text="Connect by Address...", command=self.connect_by_address).pack(side="right", padx=4)
 
         options = ttk.Frame(self)
         options.pack(fill="x", pady=(0, 8))
-        self.auto_scan = tk.BooleanVar(value=True)
-        self.include_network = tk.BooleanVar(value=False)
-        self.auto_connect = tk.BooleanVar(value=False)
-        ttk.Checkbutton(options, text="Scan automatically", variable=self.auto_scan).pack(side="left")
-        ttk.Checkbutton(options, text="Include network", variable=self.include_network).pack(side="left", padx=8)
-        ttk.Checkbutton(options, text="Connect automatically", variable=self.auto_connect).pack(side="left")
+        self.include_network = tk.BooleanVar(value=self._prefs["include_network"])
+        self.auto_connect = tk.BooleanVar(value=self._prefs["connect_automatically"])
+        ttk.Checkbutton(options, text="Include network", variable=self.include_network,
+                        command=self._remember_options).pack(side="left")
+        ttk.Checkbutton(options, text="Connect automatically", variable=self.auto_connect,
+                        command=self._remember_options).pack(side="left", padx=8)
 
         columns = ("name", "kind", "product", "where", "status")
         self.tree = ttk.Treeview(self, columns=columns, show="headings", height=8, selectmode="browse")
@@ -153,7 +162,23 @@ class HardwareTab(ttk.Frame):
         self.read_button.configure(text=label + ("..." if row["kind"] in ("frame", "samples") else ""),
                                    state="normal")
 
+    def _remember_options(self):
+        self._prefs = preferences.update(include_network=self.include_network.get(),
+                                         connect_automatically=self.auto_connect.get())
+
+    def _remember_addresses(self):
+        entries = [{"source": s, "kind": r["kind"], "name": r["name"]}
+                   for s, r in self.devices.items() if r.get("via") == "address"]
+        self._prefs = preferences.update(address_devices=entries)
+
+    def _on_destroy(self, event):
+        if event.widget is self:
+            for source in list(self.devices):
+                auto_detector.release(source)
+
     def _run(self, work, on_success, message):
+        if self._working:
+            return
         self._working = True
 
         def done(value):
@@ -174,13 +199,14 @@ class HardwareTab(ttk.Frame):
                 auto_detector.release(source)
 
     # ------------------------------------------------------------ actions
-    def scan(self, quiet=False):
+    def scan(self):
         network = self.include_network.get()
 
         def work():
-            return auto_detector.find(network=network)
+            return auto_detector.find(network=network), list(auto_detector.last_notes)
 
-        def on_success(rows):
+        def on_success(result):
+            rows, notes = result
             found = {row["source"]: row for row in rows}
             for source in list(self.devices):
                 if source in found or self.devices[source].get("via") == "address":
@@ -192,28 +218,27 @@ class HardwareTab(ttk.Frame):
                     self.devices.pop(source)
                     self.status.pop(source, None)
             new = [s for s in found if s not in self.devices]
-            self.devices.update(found)
+            for source, row in found.items():
+                if self.status.get(source) == "lost":
+                    self.status[source] = "connected"      # it came back
+                self.devices[source] = row
             self._refresh_tree()
-            if new or not quiet:
-                self._note(f"scan: {len(found)} device(s) found" + (f", {len(new)} new" if new else "") + ".")
-                for note in auto_detector.last_notes:
-                    self._note(note)
+            self._note(f"scan: {len(found)} device(s) found" + (f", {len(new)} new" if new else "") + ".")
+            for note in notes:
+                self._note(note)
             if self.auto_connect.get():
                 pending = [s for s in found if self.status.get(s, "found") == "found"]
                 if pending:
-                    self._connect_source(pending[0])
+                    self.after(0, lambda: self._connect_queue(pending))
 
-        if quiet:
-            self._working = True
-            run_in_background(self, work, lambda rows: (setattr(self, "_working", False), on_success(rows)),
-                              lambda exc: setattr(self, "_working", False), message="Scanning...")
-        else:
-            self._run(work, on_success, "Scanning for devices...")
+        self._run(work, on_success, "Scanning for devices...")
 
-    def _auto_tick(self):
-        if self.auto_scan.get() and not self._working and self.winfo_viewable():
-            self.scan(quiet=True)
-        self.after(AUTO_SCAN_MS, self._auto_tick)
+    def _connect_queue(self, sources):
+        """Connect each found device in turn (Connect automatically)."""
+        if not sources:
+            return
+        first, rest = sources[0], sources[1:]
+        self._connect_source(first, then=lambda: self._connect_queue(rest))
 
     def connect(self):
         row = self._selected()
@@ -222,7 +247,7 @@ class HardwareTab(ttk.Frame):
             return
         self._connect_source(row["source"])
 
-    def _connect_source(self, source):
+    def _connect_source(self, source, then=None):
         row = self.devices[source]
 
         def work():
@@ -232,12 +257,16 @@ class HardwareTab(ttk.Frame):
             self.status[source] = "connected" if report["passed"] else "failed"
             if not report["passed"]:
                 auto_detector.release(source)
+            elif source.startswith("camera:"):
+                self._prefs = preferences.update(camera_source=source)
             self._refresh_tree()
             self._note(f"{row['name']}: {'connected' if report['passed'] else 'checks failed'}.")
             if not report["passed"]:
                 from hardware.connectors import conformance
                 TextViewDialog(self, f"{row['name']} -- connection checks",
                                "\n".join(conformance.report_lines(report)))
+            if then is not None:
+                then()
 
         self._run(work, on_success, f"Connecting to {row['name']}...")
 
@@ -266,9 +295,23 @@ class HardwareTab(ttk.Frame):
             return
         self.devices[source] = {"name": values.get("name", "").strip() or source, "kind": kind,
                                 "vendor": "", "model": "", "source": source, "via": "address"}
+        self._remember_addresses()
         self._refresh_tree()
         self.tree.selection_set(source)
         self._connect_source(source)
+
+    def forget(self):
+        row = self._selected()
+        if row is None:
+            return
+        source = row["source"]
+        auto_detector.release(source)
+        self.devices.pop(source, None)
+        self.status.pop(source, None)
+        if row.get("via") == "address":
+            self._remember_addresses()
+        self._refresh_tree()
+        self._note(f"{row['name']}: forgotten.")
 
     def read(self):
         row = self._selected()
@@ -278,10 +321,13 @@ class HardwareTab(ttk.Frame):
         path = None
         if kind in ("frame", "samples"):
             suffix, types = _SAVE_TYPES[kind]
+            folder = self._prefs["save_folder"]
             path = filedialog.asksaveasfilename(parent=self, title=auto_detector.ACTIONS[kind],
-                                                defaultextension=suffix, filetypes=types)
+                                                defaultextension=suffix, filetypes=types,
+                                                initialdir=folder if folder and os.path.isdir(folder) else None)
             if not path:
                 return
+            self._prefs = preferences.update(save_folder=os.path.dirname(path))
 
         def work():
             item = auto_detector.read_one(row["source"], kind, skip=3 if kind == "frame" else 0)

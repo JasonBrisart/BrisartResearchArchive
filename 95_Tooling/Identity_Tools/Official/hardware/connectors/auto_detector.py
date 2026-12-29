@@ -21,10 +21,13 @@ Public interface:
   computer) or ``auto-network`` / ``auto-network:NAME`` (also the network)
   -> the one detected device of ``kind`` (cameras included), as a source
   the loader opens; any other source is returned unchanged.
-- release(source) -- Stop serving a built-in camera (no-op for others).
+- release(source) -- Close a built-in camera (no-op for others).
+- camera_or_none(source) -- ``source`` when it names a camera this computer
+  has now, else None (so a remembered camera that was unplugged falls back
+  to the first one).
 - capture_still(path, source=None) -- Save one still (PGM) from a camera;
   with no source, the first camera this computer has. A camera that was not
-  already connected is freed again afterwards.
+  already connected is closed again afterwards.
 - check(source, kind, reads=3, tag_key=None) -- The connector-check report
   for a device (conformance.run on a brisart-stream connector).
 - read_one(source, kind, tag_key=None, skip=0) -- One item that passed the
@@ -54,9 +57,11 @@ Edge cases
 - Every failure is raised as HardwareError (or ValueError from a reader)
   with the reason; nothing is partially written: a recording the modality
   reader refuses is deleted.
-- A built-in camera is served as a Brisart Stream on first use
-  (system_cameras.serve) and read through that stream like every other
-  device; while served it is listed once, as the camera row.
+- A built-in camera is read directly (system_cameras.CameraFrameSource) and
+  stays open from Connect until release(). A camera shared with
+  ``devices --serve-camera`` is listed once: as the camera row in the
+  program sharing it, and as that program's stream everywhere else (the
+  camera cannot be opened twice).
 - Serial ports are listed as line devices read through the built-in
   ``serial`` connector, so a plain USB serial scanner appears too.
 
@@ -103,10 +108,15 @@ def find(network: bool = False, seconds: float = 1.0) -> list:
     except HardwareError as exc:
         rows = []
         last_notes.append(f"cameras: {exc}")
-    cameras = {row["source"] for row in rows}
+    from hardware.cameras import system_cameras
+    ours = {system_cameras.source_for(i) for i in system_cameras.served()}
     for e in stream_discovery.discover(seconds, network):
-        if e.via == "local" and e.serial in cameras:
-            continue                                       # the camera's own stream, already listed
+        if e.via == "local" and e.serial.startswith("camera:"):
+            if e.serial in ours:
+                continue                                   # our own share of a camera listed above
+            # Another program on this computer holds that camera and shares it:
+            # read its stream, since the camera itself cannot be opened twice.
+            rows = [r for r in rows if r["source"] != e.serial]
         rows.append(dict(e.as_dict(), source=e.source, label=e.label()))
     try:
         from hardware.connectors import serial_port
@@ -213,6 +223,17 @@ def save(kind: str, item, path, modality: str = None) -> str:
     return f"{describe(kind, item)} -> {path}"
 
 
+def camera_or_none(source):
+    from hardware.cameras import system_cameras
+    try:
+        index = system_cameras.parse_source(source or "")
+        if index is None:
+            return None
+        return source if any(c["index"] == index for c in system_cameras.list_cameras()) else None
+    except system_cameras.CameraError:
+        return None
+
+
 def capture_still(path, source: str = None) -> str:
     from hardware.cameras import system_cameras
     if source is None:
@@ -221,7 +242,7 @@ def capture_still(path, source: str = None) -> str:
             raise HardwareError("no camera was found on this computer.")
         source = system_cameras.source_for(cameras[0]["index"])
     index = system_cameras.parse_source(source)
-    was_served = index is not None and index in system_cameras.served()
+    was_served = index is not None and index in system_cameras.held()
     try:
         item = read_one(source, "frame", skip=3)
         return save("frame", item, path)

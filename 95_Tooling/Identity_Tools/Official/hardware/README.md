@@ -58,11 +58,13 @@ that install as cameras need no bridge program. Whatever system the lab runs
 -- Identity Tools asks it for every camera it knows and lists them as
 `camera:0`, `camera:1`, ...:
 
-- Hardware tab: they appear on the first scan; Connect serves the camera as a
-  Brisart Stream on this computer, Capture Still... saves a picture, and
-  Disconnect frees the camera.
+- Hardware tab: they appear when Scan for Devices is pressed; Connect opens
+  the camera (read directly inside Identity Tools -- no port is opened and
+  nothing is announced), Capture Still... saves a picture, and Disconnect
+  closes the camera.
 - Enroll and Verify: image modalities have a Camera button beside Browse...
-  that takes a still from the first camera.
+  that takes a still from the camera last connected in the Hardware tab, or
+  the first camera.
 - Command line: `devices --cameras` lists them; any `--stream` option takes
   `camera:N`; `devices --serve-camera N` shares one as a Brisart Stream until
   Ctrl+C, so `--stream auto` in another window finds it.
@@ -78,15 +80,16 @@ need a bridge.
 
 A device's bridge program makes itself known, and Identity Tools finds it:
 
-- **Desktop:** the **Hardware** tab scans every 5 seconds (or on **Scan for
-  Devices**), lists each device with its kind, product and address, and
+- **Desktop:** the **Hardware** tab scans when **Scan for Devices** is
+  pressed (never on its own), lists each device with its kind, product and address, and
   **Connect** runs the connection checks. The read button then follows the
   device: **Capture Still...**, **Read Scan**, **Read Card** or
   **Record...**. **Include network** adds devices on the local network;
-  **Connect automatically** connects each device as it appears; **Connect
-  by Address...** takes any stream address. Serial ports are listed as
-  scanners.
-- **Command line:** `devices --discover` (this computer) or
+  **Connect automatically** connects each device a scan finds; **Connect
+  by Address...** takes any stream address and remembers it until **Forget
+  Device**. These choices and the last save folder are kept between runs.
+  Serial ports are listed as scanners.
+- **Command line:** `devices --detect` (this computer) or
   `devices --network`, and `--stream auto`, `auto:NAME`, `auto-network` or
   `auto-network:NAME` on any command. Plain `auto` never uses the network.
 
@@ -245,12 +248,14 @@ hardware/
 ├── infrared/
 │   └── infrared_scanner.py     # IR frame checks on any FrameSource
 ├── cameras/
+│   ├── system_cameras.py       # this computer's cameras: Windows, macOS, Linux
 │   └── folder_watch.py         # devices that save images to a folder
 ├── tests/
 │   ├── test_connectors.py
 │   ├── test_pixel_formats.py
 │   ├── test_brisart_stream.py
 │   ├── test_stream_discovery.py
+│   ├── test_system_cameras.py
 │   ├── test_scanners.py
 │   └── test_cameras.py
 └── exceptions.py               # HardwareError, DeviceConnectionError
@@ -260,8 +265,8 @@ hardware/
 
 The tests above cover the connector contracts, every pixel format, Brisart
 Streams of every record type over files and loopback sockets, the loader and conformance kit,
-and the barcode, serial, infrared, network-camera and folder paths, using
-synthetic sources, a pseudo-terminal and a local HTTP test server. None of
+the Brisart Auto Detector with a stand-in camera, and the barcode, serial,
+infrared, network-camera and folder paths, using synthetic sources, a pseudo-terminal and a local HTTP test server. None of
 it has been validated against physical devices in this repository's test
 suite. Before deployment, run `connector-check` against the lab's connector
 or stream with its real camera, exercise disconnections and malformed
