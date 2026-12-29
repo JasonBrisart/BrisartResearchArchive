@@ -400,6 +400,19 @@ are stored only as keyed hashes in `data/badges.json`; a badge chooses who is
 being checked and never verifies anyone by itself. Deleting an identity
 removes its badges.
 
+## Live identification
+
+`engine/live_identify.py` scores the face inside a camera frame's guide box
+(a centred 3:4 box) against the face template of every enrolled identity,
+through `verification.verify_modality` -- the same template opening,
+photo/screen screen, replay refusal and threshold as `verify`. Results come
+back best first with a whole-number percentage, and the decision is a match,
+no match, too close to call (two passing scores within 0.03), or nothing
+enrolled. The desktop's Hardware > Live View shows it. There is no face
+finder, so the face must fill the guide box; the percentage is the matcher's
+similarity, not a probability, and 1:N identification makes a wrong match
+more likely as more people are enrolled.
+
 ## Iris, face and periocular input
 
 Iris images should show one open eye, roughly centred, with the pupil as the

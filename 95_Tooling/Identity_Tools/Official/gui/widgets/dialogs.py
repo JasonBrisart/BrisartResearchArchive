@@ -17,7 +17,8 @@ Public interface:
   file path with a Browse button for every registered modality, and a
   Camera button for image modalities that takes a still from the camera
   last connected in the Hardware tab, or else this computer's first camera
-  (auto_detector.capture_still)
+  (auto_detector.capture_still); for face it keeps only the Live View guide
+  box, so enrolled faces are cut the same way Live View cuts them
   (biometrics.engine.modalities), so a new modality added there appears here
   automatically without editing the GUI. Labels replace underscores with
   spaces ("Hand Geometry"). With include_any_match=True it adds the three
@@ -332,7 +333,7 @@ class ModalityPathDialog(tk.Toplevel):
         self.update_idletasks()
         try:
             summary = auto_detector.capture_still(path, auto_detector.camera_or_none(
-                preferences.load()["camera_source"]))
+                preferences.load()["camera_source"]), face_box=modality == "face")
         except Exception as exc:                          # noqa: BLE001 - shown to the user
             messagebox.showerror("Camera", str(exc), parent=self)
             return

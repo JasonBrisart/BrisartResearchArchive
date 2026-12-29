@@ -22,7 +22,9 @@ Public interface:
   pixel_format, width, height, samples, spectrum "visible", timestamp_us)
   and close().
 - hold(index) -> the open camera, opened on first use and kept open (camera
-  light on) until release(index); held() -> indexes held.
+  light on) until release(index); held() -> indexes held. Opening waits up
+  to WARMUP_SECONDS for the first picture that is not flat.
+- picture_spread(frame) -> how far the picture is from flat (0 = one level).
 - class CameraFrameSource(index) -- the frame connector for ``camera:N``;
   its close() leaves the camera held, so one connection serves many reads.
 - serve(index, network=False) -> a StreamBridge sharing the held camera
@@ -54,6 +56,8 @@ Settings / parameters
   whichever the driver accepts.
 - REQUESTED_SIZE = (1280, 720); the driver may choose the nearest size.
 - READ_TIMEOUT = 5 seconds for one frame.
+- WARMUP_SECONDS = 3, WARMUP_SPREAD = 8: webcams send black or grey frames
+  for a moment after opening while exposure settles; these are skipped.
 
 Edge cases
 ----------
@@ -102,6 +106,8 @@ from hardware.exceptions import HardwareError
 
 REQUESTED_SIZE = (1280, 720)
 READ_TIMEOUT = 5.0
+WARMUP_SECONDS = 3.0
+WARMUP_SPREAD = 8
 _PREFIX = "camera:"
 
 
@@ -812,11 +818,34 @@ def open_camera(index: int):
     return _Camera(index)
 
 
+def picture_spread(frame: dict) -> int:
+    """5th-95th percentile spread of a frame's gray levels (0 = a flat picture)."""
+    from hardware.connectors import pixel_formats
+    gray = pixel_formats.to_gray(frame)[3]
+    if len(gray) != frame.get("width", 0) * frame.get("height", 0):
+        gray = gray[::2]                                    # 16-bit: high bytes are enough here
+    ranked = sorted(gray[::max(1, len(gray) // 4096)])
+    return ranked[(95 * len(ranked)) // 100] - ranked[(5 * len(ranked)) // 100] if ranked else 0
+
+
+def _warm_up(camera) -> None:
+    """Skip the dark frames webcams send while exposure settles."""
+    deadline = time.monotonic() + WARMUP_SECONDS
+    while time.monotonic() < deadline:
+        try:
+            if picture_spread(camera.read_frame()) >= WARMUP_SPREAD:
+                return
+        except Exception:                                   # noqa: BLE001 - the real read reports it
+            return
+
+
 def hold(index: int):
-    """The open camera ``index``, opened on first use and kept until release()."""
+    """The open camera ``index``, opened (and warmed up) on first use and kept until release()."""
     with _lock:
         if index not in _held:
-            _held[index] = open_camera(index)
+            camera = open_camera(index)
+            _warm_up(camera)
+            _held[index] = camera
         return _held[index]
 
 
@@ -833,7 +862,12 @@ class CameraFrameSource(FrameSource):
         self._camera = None
 
     def describe(self) -> dict:
-        return {"source": source_for(self.index)}
+        info = {"source": source_for(self.index)}
+        camera = self._camera
+        for key in ("name", "pixel_format", "width", "height"):
+            if camera is not None and getattr(camera, key, None) is not None:
+                info[key] = getattr(camera, key)
+        return info
 
     def open(self) -> None:
         self._camera = hold(self.index)

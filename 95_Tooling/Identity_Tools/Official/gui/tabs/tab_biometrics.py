@@ -171,6 +171,13 @@ class BiometricsTab(ttk.Frame):
             self._store = IdentityStore(biometrics_settings.IDENTITY_DIR)
         return self._store
 
+    def identity_source(self):
+        """(enrolled records, master key) for live identification; ValueError
+        with the reason when the keyring is locked."""
+        if self._keyring is None or not self._keyring.is_unlocked:
+            raise ValueError("Unlock the biometrics keyring on the Biometrics tab to identify people.")
+        return self._store_ref().list_records(), self._keyring.master_key
+
     def _build_widgets(self):
         actions = ttk.Frame(self)
         actions.pack(fill="x", pady=(0, 8))

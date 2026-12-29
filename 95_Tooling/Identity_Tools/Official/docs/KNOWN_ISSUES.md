@@ -50,6 +50,7 @@ shows only what is still outstanding.
 | [KI-040](#ki-040-device-discovery-is-not-authenticated) | Device discovery is not authenticated | Medium | Open: Official only |
 | [KI-041](#ki-041-the-hardware-tab-was-not-run-on-a-display) | The Hardware tab was not run on a display | Low | Open: Official only |
 | [KI-042](#ki-042-built-in-camera-access-was-not-run-on-a-physical-camera) | Built-in camera access was not run on a physical camera | Medium | Open: Official only |
+| [KI-043](#ki-043-live-view-has-no-face-finder-and-was-not-run-on-a-display) | Live View has no face finder and was not run on a display | Medium | Open: Official only |
 
 Resolved issues are listed at the end of this file.
 
@@ -937,8 +938,14 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
      Capture Still....
 - **Expected behavior:** The webcam is listed as `camera:0`, connects, and a
   still is saved.
-- **Actual behavior:** Not seen. The development environment is Linux with
-  no camera. The Windows code (Media Foundation device listing, source
+- **Actual behavior:** On 2026-12-29, with 1.28.0 on a Surface laptop
+  (Windows), Scan listed "Surface Camera Front" as `camera:0` through
+  Windows Media Foundation and the camera opened, but Connect failed: the
+  first picture was flat ("blank or nearly uniform"), most likely the dark
+  frames webcams send while exposure settles. 1.29.0 waits up to 3 seconds
+  for a picture that is not flat; that fix is not yet confirmed on the
+  Surface. Before that report the development environment, Linux with no
+  camera, was the only test. The Windows code (Media Foundation device listing, source
   reader, BGRX with an NV12/YUY2/MJPG fallback) and the macOS code
   (AVFoundation through the Objective-C runtime, BGRA pictures) follow the
   documented interfaces but have never been executed; the Linux request
@@ -948,6 +955,33 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Next step:** Run `devices --cameras` and `capture OUT --stream camera:0`
   on a Windows laptop, a Mac and a Linux machine; if either fails, record
   the exact message (on Windows it includes the error code).
+
+---
+
+## KI-043: Live View has no face finder and was not run on a display
+
+- **Reported date:** 2026-12-29
+- **Severity:** Medium
+- **Environment:** Official 1.29.0; the desktop's Hardware > Live View.
+- **Component:** `biometrics/engine/live_identify.py`,
+  `gui/widgets/live_view.py`
+- **Steps to Reproduce:**
+  1. Enrol a face with the Camera button, connect the camera in Hardware,
+     unlock the keyring and open Live View.
+  2. Stand slightly off centre, or further back, than at enrolment.
+- **Expected behavior:** The enrolled person is identified wherever their
+  face is in the picture.
+- **Actual behavior:** Only the face inside the fixed guide box is used;
+  a face elsewhere, smaller or turned scores low. Separately, the window was
+  run only against stand-in widgets and a stand-in camera with a stand-in
+  matcher (preview, identification, ranking, decision line and the locked-
+  keyring message all worked), never on a real display with a real face,
+  so the match percentages on real faces are unknown.
+- **Tried / Ruled out:** Enrolment from the Camera button cuts the same box,
+  so enrolment and Live View see the face the same way.
+- **Next step:** Run Live View on Windows with two enrolled people and
+  record the percentages for each person and for someone not enrolled; then
+  decide whether a face finder is needed.
 
 ---
 

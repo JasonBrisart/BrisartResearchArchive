@@ -35,6 +35,7 @@ gui/
 │   └── preferences.py
 ├── widgets/
 │   ├── dialogs.py
+│   ├── live_view.py
 │   └── path_panel.py
 ├── tabs/
 │   ├── tab_vault.py
@@ -65,6 +66,9 @@ data.
 
 `gui/widgets/dialogs.py` contains reusable dialogs; the Enroll and Verify
 dialog has a Camera button for image modalities.
+
+`gui/widgets/live_view.py` is the Live View window opened from the Hardware
+tab: camera picture, face guide box, and every enrolled identity's match.
 
 `gui/widgets/path_panel.py` contains the file, folder, and drive-root selection
 panel.

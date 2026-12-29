@@ -13,9 +13,12 @@ steps the command line uses.
 
 Public interface:
 - class HardwareTab(ttk.Frame) -- Scan for Devices, Connect, Disconnect,
-  Connect by Address..., Forget Device, and one read button whose label
+  Connect by Address..., Forget Device, one read button whose label
   follows the selected device (Capture Still..., Read Scan, Read Card,
-  Record...). "Include network" adds network devices to a scan; "Connect
+  Record...), and Live View for a connected camera (gui/widgets/live_view.py:
+  the picture, a face guide box and every enrolled identity's match).
+  ``identity_source`` (from the Biometrics tab) supplies enrolled records
+  and the unlocked key to Live View. "Include network" adds network devices to a scan; "Connect
   automatically" connects each device a scan finds.
 
 Communication / relationships
@@ -25,6 +28,7 @@ Depends on (project modules):
 - gui.core.busy (gui/core/busy.py)
 - gui.core.preferences (gui/core/preferences.py)
 - gui.widgets.dialogs (gui/widgets/dialogs.py)
+- gui.widgets.live_view (gui/widgets/live_view.py)
 - hardware.connectors.auto_detector (hardware/connectors/auto_detector.py)
 Standard library: os, tkinter.
 Imported by:
@@ -84,8 +88,9 @@ _SAVE_TYPES = {
 class HardwareTab(ttk.Frame):
     """Find, connect to and read from hardware through Brisart Streams."""
 
-    def __init__(self, master):
+    def __init__(self, master, identity_source=None):
         super().__init__(master, padding=12)
+        self.identity_source = identity_source
         self.devices = {}          # source -> row dict
         self.status = {}           # source -> one of STATUS
         self._working = False
@@ -107,6 +112,8 @@ class HardwareTab(ttk.Frame):
         ttk.Button(top, text="Disconnect", command=self.disconnect).pack(side="left", padx=4)
         self.read_button = ttk.Button(top, text="Read", command=self.read, state="disabled")
         self.read_button.pack(side="left", padx=4)
+        self.live_button = ttk.Button(top, text="Live View", command=self.live_view, state="disabled")
+        self.live_button.pack(side="left", padx=4)
         ttk.Button(top, text="Forget Device", command=self.forget).pack(side="right")
         ttk.Button(top, text="Connect by Address...", command=self.connect_by_address).pack(side="right", padx=4)
 
@@ -155,6 +162,8 @@ class HardwareTab(ttk.Frame):
 
     def _update_read_button(self):
         row = self._selected()
+        live = row is not None and row["kind"] == "frame" and self.status.get(row["source"]) == "connected"
+        self.live_button.configure(state="normal" if live else "disabled")
         if row is None or self.status.get(row["source"]) != "connected":
             self.read_button.configure(text="Read", state="disabled")
             return
@@ -299,6 +308,17 @@ class HardwareTab(ttk.Frame):
         self._refresh_tree()
         self.tree.selection_set(source)
         self._connect_source(source)
+
+    def live_view(self):
+        row = self._selected()
+        if row is None or row["kind"] != "frame" or self.status.get(row["source"]) != "connected":
+            return
+        from gui.widgets.live_view import LiveViewWindow
+
+        def no_identities():
+            raise ValueError("Identification is not available here.")
+        LiveViewWindow(self, row["source"], row["name"], self.identity_source or no_identities)
+        self._note(f"{row['name']}: live view opened.")
 
     def forget(self):
         row = self._selected()

@@ -208,6 +208,26 @@ class SystemCameraTests(unittest.TestCase):
         self.assertIsNone(auto_detector.camera_or_none(""))
         self.assertIsNone(auto_detector.camera_or_none("camera:x"))
 
+    def test_face_still_is_the_guide_box(self):
+        from biometrics.engine import live_identify
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "face.pgm")
+            auto_detector.capture_still(path, face_box=True)
+            left, top, right, bottom = live_identify.guide_box(64, 48)
+            with open(path, "rb") as handle:
+                self.assertTrue(handle.read().startswith(b"P5\n%d %d\n" % (right - left, bottom - top)))
+        self.assertEqual(sc.held(), [])
+
+    def test_flat_warmup_frames_are_skipped(self):
+        class Warming(FakeCamera):
+            def read_frame(self):
+                frame = super().read_frame()
+                if self.count <= 3:
+                    frame["samples"] = bytes(len(frame["samples"]))     # dark while exposure settles
+                return frame
+        sc._Camera = Warming
+        self.assertTrue(auto_detector.check("camera:0", "frame")["passed"])
+
     def test_capture_still_without_cameras(self):
         sc._list = lambda: []
         with self.assertRaises(HardwareError):

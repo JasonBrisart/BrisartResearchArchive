@@ -76,6 +76,25 @@ Privacy & Security > Camera must allow the program running Identity Tools
 (Terminal or the Python app) -- macOS asks the first time. Other systems
 need a bridge.
 
+If Connect reports that the frame is blank or nearly uniform, the camera
+opened but sent flat pictures for longer than the 3-second warm-up: check
+for a privacy shutter or lens cover, and that the camera is not dark
+because another program (Windows Hello, a video call) is holding it.
+
+### After connecting: Live View
+
+Select a connected camera and press **Live View**. The window shows the
+camera picture with a face guide box and, beside it, every enrolled
+identity with its face match as a percentage, best first, and one decision
+line: who it is, that nobody matches (with the closest profile), or that
+two profiles are too close to tell apart. It identifies every 2 seconds
+while "Identify continuously" is on, or on **Identify Now**. The
+Biometrics keyring must be unlocked. The face must fill the guide box,
+front facing; faces enrolled with the Camera button are cut from the same
+box, so enrol that way for the best results. The percentage is the face
+matcher's similarity, and the decision uses the face threshold -- the same
+checks as a normal face verification, including the photo/screen screen.
+
 ## Finding and connecting devices automatically
 
 A device's bridge program makes itself known, and Identity Tools finds it:

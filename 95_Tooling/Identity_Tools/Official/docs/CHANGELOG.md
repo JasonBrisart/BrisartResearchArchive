@@ -4,7 +4,43 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+<<<<<<< Updated upstream
 ## [1.28.0] - 2026-12-29 - Scan on Request, Remembered Choices and Camera Access
+=======
+## [1.29.0] - 2026-12-29 - Official Live View: Camera Picture, Face Guide Box and Match Percentages
+
+This release answers what happens after a camera connects, in Official only. Live View, opened from the Hardware tab for a connected camera, shows the camera picture with a face guide box, and beside it every enrolled identity with its face match as a percentage, best first, under one decision line: who it is, that nobody matches, or that two profiles are too close to tell apart. It also fixes the first real-camera report: on a Surface laptop the front camera was found and opened, but Connect failed because the first picture was flat.
+
+Templates, keyring, vault, record, BRVID and Brisart Stream formats are unchanged, and no re-enrolment is needed; faces enrolled from files still verify as before. For Live View, faces should be enrolled with the Camera button, which now saves the guide-box crop for the face modality. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`biometrics/engine/live_identify.py`.** `guide_box()` (a centred 3:4 box), `crop()`, `face_crop()`, `percent()` and `identify(frame, records, master_key)`, which writes the crop to an owner-only temporary folder for the length of the call and scores it against every enrolled face with `verification.verify_modality` (replays refused, photo/screen screen on). Results are sorted best first; the decision is `match`, `ambiguous` (two passing scores within 0.03), `no_match` or `no_faces_enrolled`; records without a face or whose template cannot be opened are listed in `skipped`.
+- **`gui/widgets/live_view.py`.** The Live View window: preview at up to 480 pixels wide with the guide box drawn in amber, then green with the name and percentage on a match or red on no match; an Identity / Match / Result table; Identify continuously (every 2 seconds), Identify Now and Restart Camera. Frames are read on one background thread and identification runs on another; dark frames are skipped; a locked keyring or a stopped camera is shown in the window.
+- **`gui/tabs/tab_hardware.py`:** a Live View button, enabled for a connected frame device. **`gui/tabs/tab_biometrics.py`:** `identity_source()` returns the enrolled records and the unlocked key, or says to unlock the keyring; **`app.py`** passes it to the Hardware tab.
+- **`hardware/cameras/system_cameras.py`:** `picture_spread()` and a warm-up in `hold()`: an opened camera is read for up to 3 seconds until a picture is not flat. `CameraFrameSource.describe()` now also gives the camera's name, pixel format and size, so connection reports show what was opened.
+- **`hardware/connectors/auto_detector.py`:** `capture_still(..., face_box=True)` saves only the guide box; the Enroll/Verify Camera button uses it for the face modality.
+- **Tests:** `biometrics/tests/test_live_identify.py` (7): guide box and crop geometry for wide, narrow and 1x1 frames; ranking, skipped records and all four decisions; a presentation attack never matching; no probe left behind, also on a write error; percentage clamping. `gui/tests/test_live_view.py` (2; skip without tkinter): the preview is a valid PGM within the width, and the decision lines. `hardware/tests/test_system_cameras.py` gains 2 (14 in all): a face still is exactly the guide box; a camera whose first three pictures are black now connects (this test fails with the warm-up turned off, reproducing the Surface report).
+- **`docs/KNOWN_ISSUES.md`:** KI-043 (Live View has no face finder and was not run on a display); KI-042 records the Surface report.
+
+### Changed
+
+- **Documentation:** `hardware/README.md` gains "After connecting: Live View" and what a blank-frame report means; `biometrics/README.md` gains "Live identification"; `gui/README.md` lists `live_view.py`; the headers of every touched file.
+
+### Fixed
+
+- **A webcam failed Connect with "the frame is blank or nearly uniform"** when its first pictures were dark while exposure settled, as on a Surface laptop's front camera. Opening a camera now waits up to 3 seconds for a picture that is not flat; a camera that stays flat still fails, with the same message.
+
+### Tests
+
+The fast suite ran 918 tests without `97_Encryption` beside `95_Tooling`: 661 passed, 51 were skipped (desktop tests and the two Live View helper tests, because tkinter is unavailable), and the 206 failures and errors are in `biometrics`, `crypto`, `packages` and `vault` -- the same count, with the same encryption-not-found cause, as 1.28.0. None is in `hardware`, `gui` or the new modules. The Live View helper tests and the window itself were also run against stand-in tkinter widgets with a stand-in camera and a stand-in matcher: the camera thread delivered frames, the preview was drawn, identification ranked Ana (88%, passes) above Ben (30%, below threshold) with the decision "Identified: Ana (88% match)", and with a locked keyring the window showed the unlock message.
+
+Not run: Live View on a real display or with real faces (KI-043), so real match percentages are unknown; the warm-up fix on the Surface camera (KI-042); the macOS and Linux camera code with a camera; the slow real-KDF suite.
+
+---
+
+## [1.28.0] - 2026-12-29 - Official Hardware Review: Scan on Request, Remembered Choices and Private Camera Access
+>>>>>>> Stashed changes
 
 The Hardware tab no longer scans on its own; it scans when Scan for Devices is pressed. Its options, the devices added by address, the folder stills were last saved to and the camera last connected are now remembered between runs. The review also found that a connected camera was readable by any program on the computer, that a camera shared by one program could not be used from another, and three Hardware tab faults; all are fixed below.
 

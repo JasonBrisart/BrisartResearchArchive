@@ -25,8 +25,10 @@ Public interface:
 - camera_or_none(source) -- ``source`` when it names a camera this computer
   has now, else None (so a remembered camera that was unplugged falls back
   to the first one).
-- capture_still(path, source=None) -- Save one still (PGM) from a camera;
-  with no source, the first camera this computer has. A camera that was not
+- capture_still(path, source=None, face_box=False) -- Save one still (PGM)
+  from a camera; with no source, the first camera this computer has. With
+  face_box, only the Live View guide box is saved (the face crop enrolment
+  and Live View both use). A camera that was not
   already connected is closed again afterwards.
 - check(source, kind, reads=3, tag_key=None) -- The connector-check report
   for a device (conformance.run on a brisart-stream connector).
@@ -234,7 +236,7 @@ def camera_or_none(source):
         return None
 
 
-def capture_still(path, source: str = None) -> str:
+def capture_still(path, source: str = None, face_box: bool = False) -> str:
     from hardware.cameras import system_cameras
     if source is None:
         cameras = system_cameras.list_cameras()
@@ -245,7 +247,14 @@ def capture_still(path, source: str = None) -> str:
     was_served = index is not None and index in system_cameras.held()
     try:
         item = read_one(source, "frame", skip=3)
-        return save("frame", item, path)
+        if not face_box:
+            return save("frame", item, path)
+        from biometrics.codecs import pgm
+        from biometrics.engine import live_identify
+        w, h, pixels = live_identify.face_crop(item)
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        pgm.write_pgm(path, w, h, pixels)
+        return f"{w}x{h} face crop from the guide box -> {path}"
     finally:
         if index is not None and not was_served:
             system_cameras.release(index)
