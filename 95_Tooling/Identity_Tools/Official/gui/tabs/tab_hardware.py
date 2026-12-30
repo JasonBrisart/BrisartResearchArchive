@@ -95,13 +95,6 @@ class HardwareTab(ttk.Frame):
         self.identity_source = identity_source
         self.main_store = main_store
         self.vault_unlocked = vault_unlocked or (lambda: False)
-        from gui.core import preferences
-        from hardware.cameras import system_cameras
-        saved = preferences.load()
-        try:                                                # cameras open in the remembered mode
-            system_cameras.set_mode(saved["camera_width"], saved["camera_height"], saved["camera_fps"])
-        except system_cameras.CameraError:
-            pass
         self.devices = {}          # source -> row dict
         self.status = {}           # source -> one of STATUS
         self._working = False

@@ -163,15 +163,15 @@ class AutoProfileTests(unittest.TestCase):
         saved, calls = [], []
         store = mock.Mock(save=lambda r: saved.append(r))
 
-        def fake_identity(identity_id, label, key, sources):
+        def fake_identity(identity_id, label, key, sources, **checks):
             calls.append((identity_id, {m: len(p) for m, p in sources.items()}))
             return {"identity_id": identity_id, "label": label, "templates": dict.fromkeys(sources, {})}
 
-        def fake_modality(record, modality, paths, key):
+        def fake_modality(record, modality, paths, key, **checks):
             calls.append((record["identity_id"], modality))
             return dict(record, templates=dict(record["templates"], **{modality: {"new": 1}}))
 
-        def fake_add(record, modality, paths, key):
+        def fake_add(record, modality, paths, key, **checks):
             calls.append((record["identity_id"], "strengthen", modality))
             return dict(record, templates=dict(record["templates"], **{modality: {"stronger": 1}})), 1, []
         with mock.patch.object(ap.enrollment, "enroll_identity", fake_identity), \

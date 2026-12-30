@@ -76,6 +76,8 @@ Settings / parameters
   several groups; 0.85 grouped 10 synthetic people x 4 captures perfectly
   (see Known limitations). Voice and video use their verification
   thresholds.
+- While no profile has a face enrolled, the first readable camera crop
+  starts Profile 1 at once (nothing to compare against yet).
 - PROFILE_CAPTURES = 3 -- agreeing camera crops before an unknown face
   becomes a profile; UnknownFaceCollector.WINDOW = 5 -- the newest crops
   kept, so one blurred or turned-away crop no longer restarts the count.
@@ -394,13 +396,16 @@ def plan(paths, known=(), create=True, group_by_folder=False, image_modality="fa
     return {"people": people, "rows": rows}
 
 
-def apply(plan_result, store, master_key, records, strengthen=False, paused=(), main_store=None) -> list:
+def apply(plan_result, store, master_key, records, strengthen=False, paused=(), main_store=None,
+          relaxed=False) -> list:
     """Save a plan. New people are enrolled into store; an existing profile
     gains any modality it lacks and, with strengthen, its existing templates
     take the matched files as further captures (enrollment.add_captures).
     An existing profile is saved back to the store it came from: main_store
     when its id is there, else store. Profiles in paused get nothing new.
-    Returns one report line per person."""
+    relaxed (the camera path) skips the capture-quality check so any crop
+    can start or grow a profile; the photo/screen screen and the match to a
+    profile's first capture still apply. Returns one report line per person."""
     by_id = {}
     for r in records:
         by_id.setdefault(r["identity_id"], r)            # the first copy (enrolled identities) wins
@@ -412,14 +417,16 @@ def apply(plan_result, store, master_key, records, strengthen=False, paused=(), 
         if person["new"]:
             sources = {m: paths[:enrollment.MAX_CAPTURES] for m, paths in person["files"].items()}
             try:
-                record = enrollment.enroll_identity(person["identity_id"], label, master_key, sources)
+                record = enrollment.enroll_identity(person["identity_id"], label, master_key, sources,
+                                                    allow_low_quality=relaxed)
             except (enrollment.EnrollmentError, ValueError, OSError) as exc:
                 # One bad modality should not lose the others: enrol what passes.
                 record = None
                 for modality, paths in sources.items():
                     try:
                         base = record or enrollment.create_identity(person["identity_id"], label, master_key)
-                        record = enrollment.enroll_modality(base, modality, paths, master_key)
+                        record = enrollment.enroll_modality(base, modality, paths, master_key,
+                                                            allow_low_quality=relaxed)
                     except (enrollment.EnrollmentError, ValueError, OSError) as inner:
                         lines.append(f"{label}: {modality} not enrolled -- {inner}")
                 if record is None:
@@ -442,10 +449,11 @@ def apply(plan_result, store, master_key, records, strengthen=False, paused=(), 
             try:
                 if not has_modality(record, modality):
                     record = enrollment.enroll_modality(record, modality, paths[:enrollment.MAX_CAPTURES],
-                                                        master_key)
+                                                        master_key, allow_low_quality=relaxed)
                     added.append(modality)
                 elif strengthen:
-                    record, count, refused = enrollment.add_captures(record, modality, paths, master_key)
+                    record, count, refused = enrollment.add_captures(record, modality, paths, master_key,
+                                                                     allow_low_quality=relaxed)
                     if count:
                         stronger.append(f"{count} {modality}")
                     for path, reason in refused:
@@ -504,8 +512,17 @@ class UnknownFaceCollector:
         self.pending.append(path)
         while len(self.pending) > max(self.WINDOW, self.captures):
             _remove(self.pending.pop(0))
-        if len(self.pending) < self.captures:
-            self.status = f"collecting the unrecognised face: {len(self.pending)} of {self.captures}"
+        need = 1 if result["decision"] == "no_faces_enrolled" else self.captures
+        if len(self.pending) < need:
+            self.status = f"collecting the unrecognised face: {len(self.pending)} of {need}"
+            return None
+        if need == 1:                                    # nobody has a face yet: start a profile now
+            result_plan = plan(self.pending[-1:], [], create=True, existing_ids=existing_ids)
+            if result_plan["people"]:
+                result_plan["people"] = result_plan["people"][:1]
+                self.status = f"ready: {result_plan['people'][0]['label']} from the first capture"
+                return result_plan
+            self.status = "the first capture could not be read; trying the next"
             return None
         result_plan = plan(self.pending, [], create=True, existing_ids=existing_ids)
         steady = sorted((p for p in result_plan["people"] if len(p["files"].get("face", [])) >= self.captures),

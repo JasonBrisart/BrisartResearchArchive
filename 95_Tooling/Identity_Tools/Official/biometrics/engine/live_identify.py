@@ -35,7 +35,8 @@ Public interface:
   in the middle and, where the frame is wide enough, one either side.
 - has_face(w, h, pixels) -> bool: whether a crop shows enough facial
   structure to be worth identifying (the face extractor accepts it).
-- identify_people(frame, records, master_key, people=MAX_PEOPLE) ->
+- identify_people(frame, records, master_key, people=MAX_PEOPLE,
+  regions=False, boxes=None) -- boxes from face_finder follow the faces;
   {"people": [...], "empty": [box, ...]}: one identify()-style result per
   box that holds a face, each with "slot" (0 = left) and "box". When the
   same profile is the best match in two boxes, only the higher-scoring box
@@ -218,10 +219,14 @@ def identify(frame: dict, records: list, master_key: bytes) -> dict:
 
 
 def identify_people(frame: dict, records: list, master_key: bytes, people: int = MAX_PEOPLE,
-                    regions: bool = False) -> dict:
+                    regions: bool = False, boxes: list = None) -> dict:
+    """Identify each face. boxes, when given, is [(track_id, box), ...]
+    from face_finder (the track id becomes the result's "slot"); without it
+    the fixed slots() boxes are used."""
     gray = contracts.eight_bit(frame)
     found, empty = [], []
-    for slot, box in enumerate(slots(frame["width"], frame["height"], people)):
+    placed = boxes if boxes is not None else list(enumerate(slots(frame["width"], frame["height"], people)))
+    for slot, box in placed:
         w, h, pixels = crop(frame["width"], frame["height"], gray, box)
         if not has_face(w, h, pixels):
             empty.append(box)

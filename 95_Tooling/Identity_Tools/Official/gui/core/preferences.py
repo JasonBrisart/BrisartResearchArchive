@@ -5,8 +5,8 @@ Purpose
 -------
 Remembers the choices made in the desktop between runs: the Hardware tab's
 options, the devices added by address, the folder stills and recordings
-were last saved to, the camera the Enroll/Verify Camera button uses, Live
-View's two switches, and the vault file chosen on the Vault tab.
+were last saved to, the camera the Enroll/Verify Camera button uses,
+and the vault file chosen on the Vault tab.
 Nothing secret is stored -- no passphrases, keys, tag keys or biometric
 data -- only these display choices.
 
@@ -23,7 +23,7 @@ Communication / relationships
 Depends on: common/atomic_io.py (atomic_write_json).
 Standard library: json, os, pathlib.
 Imported by: gui/tabs/tab_hardware.py, gui/tabs/tab_vault.py,
-gui/widgets/dialogs.py, gui/widgets/live_view.py.
+gui/widgets/dialogs.py.
 Covered by tests: gui/tests/test_preferences.py.
 
 Settings / parameters
@@ -31,11 +31,9 @@ Settings / parameters
 - File: ~/.brisart/identity_tools/desktop.json, or the path in
   BRISART_IDENTITY_PREFERENCES.
 - DEFAULTS: include_network False, connect_automatically False,
-  address_devices [], save_folder "", camera_source "", live_continuous
-  False, live_several False, live_regions False (every automatic Live
-  View behaviour is off until turned on), vault_path "" (the built-in vault
-  file), camera_width/camera_height/camera_fps 0 (the camera's best),
-  preview_width 640 (320-1920).
+  address_devices [], save_folder "", camera_source "", vault_path ""
+  (the built-in vault file). Live View has no remembered settings: it is
+  automatic.
 - MAX_ADDRESS_DEVICES = 50; text values up to 400 characters.
 
 Edge cases
@@ -69,14 +67,10 @@ from common.atomic_io import atomic_write_json
 KINDS = ("frame", "line", "card", "samples")
 MAX_ADDRESS_DEVICES = 50
 MAX_TEXT = 400
-BOOLEANS = ("include_network", "connect_automatically", "live_continuous", "live_several", "live_regions")
-NUMBERS = {"camera_width": (0, 16384), "camera_height": (0, 16384), "camera_fps": (0, 240),
-           "preview_width": (320, 1920)}
+BOOLEANS = ("include_network", "connect_automatically")
 TEXTS = ("save_folder", "camera_source", "vault_path")
 DEFAULTS = {"include_network": False, "connect_automatically": False, "address_devices": [],
-            "save_folder": "", "camera_source": "", "live_continuous": False, "live_several": False,
-            "live_regions": False, "vault_path": "", "camera_width": 0, "camera_height": 0, "camera_fps": 0,
-            "preview_width": 640}
+            "save_folder": "", "camera_source": "", "vault_path": ""}
 
 
 def path() -> Path:
@@ -95,12 +89,6 @@ def _clean(raw) -> dict:
     for key in BOOLEANS:
         if isinstance(raw.get(key), bool):
             values[key] = raw[key]
-    for key, (low, high) in NUMBERS.items():
-        value = raw.get(key)
-        if isinstance(value, int) and not isinstance(value, bool) and low <= value <= high:
-            values[key] = value
-    if (values["camera_width"] == 0) != (values["camera_height"] == 0):
-        values["camera_width"] = values["camera_height"] = 0
     for key in TEXTS:
         values[key] = _text(raw.get(key, ""))
     devices = raw.get("address_devices")

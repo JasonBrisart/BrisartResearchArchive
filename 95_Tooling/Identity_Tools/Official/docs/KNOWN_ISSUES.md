@@ -53,6 +53,7 @@ shows only what is still outstanding.
 | [KI-043](#ki-043-live-view-has-no-face-finder-and-was-not-run-on-a-display) | Live View has no face finder and was not run on a display | Medium | Open: Official only |
 | [KI-044](#ki-044-automatic-profile-grouping-is-calibrated-on-synthetic-people-only) | Automatic profile grouping is calibrated on synthetic people only | Medium | Open: Official only |
 | [KI-049](#ki-049-brvid003-does-not-import-other-video-files-and-large-frames-are-slow-in-pure-python) | BRVID003 does not import other video files, and large frames are slow in pure Python | Medium | Open: Official only |
+| [KI-053](#ki-053-live-view-finds-faces-by-skin-colour) | Live View finds faces by skin colour | Medium | Open: Official only |
 | [KI-051](#ki-051-eye-iris-and-ear-boxes-are-placed-by-face-proportions-and-iris-rarely-reads-from-a-webcam) | Eye, iris and ear boxes are placed by face proportions, and iris rarely reads from a webcam | Medium | Open: Official only |
 | [KI-052](#ki-052-camera-resolution-and-frame-rate-choices-were-not-run-on-physical-cameras) | Camera resolution and frame-rate choices were not run on physical cameras | Medium | Open: Official only |
 | [KI-050](#ki-050-automatic-profiles-and-live-strengthening-were-not-run-on-a-real-camera) | Automatic profiles and live strengthening were not run on a real camera | Medium | Open: Official only |
@@ -1222,6 +1223,32 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   follow the documented interfaces.
 - **Next step:** Try each resolution on the Surface camera and record the
   size and rate the status line reports.
+
+---
+
+## KI-053: Live View finds faces by skin colour
+
+- **Reported date:** 2026-12-30
+- **Severity:** Medium
+- **Environment:** Official 1.36.0; Live View.
+- **Component:** `biometrics/engine/face_finder.py`
+- **Steps to Reproduce:**
+  1. Open Live View in coloured or very dim light, or with a wood or sand
+     coloured wall behind people, or with a hand raised.
+- **Expected behavior:** One box on every face and nothing else.
+- **Actual behavior:** Faces are skin-coloured, head-shaped regions of a
+  small copy of the picture, so lighting and skin tone change what is
+  found: a face can be missed, a hand or a skin-toned background can get a
+  box (the matcher then scores it low), and two faces touching become one
+  box. Cameras that send no colour (gray, infrared, depth, MJPEG) are only
+  checked in the middle of the picture, and nothing is drawn until a face
+  is identified there.
+  Tested on drawn pictures only. The eye, iris and ear boxes are still
+  placed by face proportions inside each box (KI-051).
+- **Tried / Ruled out:** A sliding search with the face extractor costs one
+  extraction per position in pure Python, far too slow for live video.
+- **Next step:** Record misses and false boxes on the Surface camera in
+  ordinary office light and with two or three people.
 
 ---
 

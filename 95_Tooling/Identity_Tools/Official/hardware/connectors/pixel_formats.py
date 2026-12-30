@@ -57,7 +57,10 @@ Known limitations
 -----------------
 - Packed 10/12-bit layouts (MIPI RAW10/RAW12) are not unpacked; ask the SDK
   for 16-bit words.
-- Colour is reduced to grayscale, as every matcher works on gray images.
+- Colour is reduced to grayscale, as every matcher works on gray images;
+  sample_rgb(frame, step) reads the colour back from the camera's own
+  samples for the Live View preview and the face finder (8-bit RGB/BGR(A)
+  and YUV 4:2:2 / NV12 / NV21; None for anything else).
 
 Examples
 --------
@@ -168,6 +171,66 @@ def _yuv(buf, width, height, fmt, item):
         return 8, bytes(luma)
     table = bytes(0 if v <= 16 else 255 if v >= 235 else ((v - 16) * 255 + 109) // 219 for v in range(256))
     return 8, bytes(luma).translate(table)
+
+
+COLOUR_FORMATS = ("rgb24", "bgr24", "rgba32", "bgra32", "argb32", "abgr32", "yuyv", "yuy2", "uyvy", "nv12", "nv21")
+
+
+def sample_rgb(frame: dict, step: int):
+    """Every step-th pixel of every step-th row of a colour frame as
+    (width, height, RGB bytes), read from the camera's own samples
+    (``raw_samples`` on a checked frame, else ``samples``); None for frames
+    that carry no colour (gray, 16-bit, Bayer, compressed)."""
+    fmt = frame.get("pixel_format")
+    if fmt not in COLOUR_FORMATS:
+        return None
+    buf = frame.get("raw_samples", frame.get("samples", b""))
+    width, height = frame.get("width", 0), frame.get("height", 0)
+    step = max(1, int(step))
+    if not width or not height:
+        return None
+    xs = range(0, width, step)
+    out = bytearray()
+    try:
+        if fmt in PACKED:
+            size, _, (r, g, b), _ = PACKED[fmt]
+            stride = frame.get("stride") or width * size
+            if len(buf) < stride * (height - 1) + width * size:
+                return None
+            for y in range(0, height, step):
+                row = buf[y * stride:y * stride + width * size]
+                line = bytearray(len(xs) * 3)
+                line[0::3], line[1::3], line[2::3] = (row[r::size * step], row[g::size * step],
+                                                      row[b::size * step])
+                out += line
+            return len(xs), len(range(0, height, step)), bytes(out)
+        packed = fmt in ("yuyv", "yuy2", "uyvy")
+        stride = frame.get("stride") or (2 * width if packed else width)
+        need = stride * height if packed else stride * height + (width * height) // 2
+        if len(buf) < need:
+            return None
+        full = frame.get("yuv_range") == "full"
+        for y in range(0, height, step):
+            for x in xs:
+                if packed:
+                    base = y * stride + (x & ~1) * 2
+                    y_at, u_at, v_at = (base + 1 + (x & 1) * 2, base, base + 2) if fmt == "uyvy" else \
+                        (base + (x & 1) * 2, base + 1, base + 3)
+                    luma, cb, cr = buf[y_at], buf[u_at], buf[v_at]
+                else:
+                    luma = buf[y * stride + x]
+                    chroma = stride * height + (y // 2) * width + (x & ~1)
+                    cb, cr = buf[chroma], buf[chroma + 1]
+                    if fmt == "nv21":
+                        cb, cr = cr, cb
+                c = luma if full else (luma - 16) * 298 // 256
+                d, e = cb - 128, cr - 128
+                out += bytes((max(0, min(255, c + (359 * e >> 8))),
+                              max(0, min(255, c - ((88 * d + 183 * e) >> 8))),
+                              max(0, min(255, c + (454 * d >> 8)))))
+        return len(xs), len(range(0, height, step)), bytes(out)
+    except (IndexError, TypeError, ValueError):
+        return None
 
 
 def _bayer(buf, width, height, fmt, item):

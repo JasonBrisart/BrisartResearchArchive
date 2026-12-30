@@ -103,7 +103,7 @@ class Store:
         self.records[record["identity_id"]] = record
 
 
-def enroll_identity(identity_id, label, key, sources):
+def enroll_identity(identity_id, label, key, sources, **checks):
     return {"identity_id": identity_id, "label": label,
             "templates": {m: [modalities.extract_from_path(m, p) for p in paths] for m, paths in sources.items()}}
 
@@ -124,8 +124,21 @@ class UnknownFaceTests(unittest.TestCase):
             patch.start()
             self.addCleanup(patch.stop)
         self.store = Store()
+        self.seed_someone_else()                  # someone has a face enrolled, so strangers need 3 crops
         self.collector = ap.UnknownFaceCollector()
         self.addCleanup(self.collector.clear)
+
+    def seed_someone_else(self):
+        from biometrics.codecs import pgm
+        face = _face("enrolled-other", 0)
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "other.pgm")
+            pgm.write_pgm(path, face["width"], face["height"], face["pixels"])
+            vector = modalities.extract_from_path("face", path)
+        self.store.save({"identity_id": "other", "label": "Other", "templates": {"face": [vector]}})
+
+    def autos(self):
+        return sorted(r["label"] for r in self.store.list_records() if r["identity_id"] != "other")
 
     def save(self, planned, collector):
         records = self.store.list_records()
@@ -151,7 +164,7 @@ class UnknownFaceTests(unittest.TestCase):
             result, report = self.show(seed, 3)
             self.assertEqual(result["decision"], "match")
         self.assertEqual(len(made), 2)
-        self.assertEqual(sorted(r["label"] for r in self.store.list_records()), ["Profile 1", "Profile 2"])
+        self.assertEqual(self.autos(), ["Profile 1", "Profile 2"])
         labels = {}
         for seed in ("alice", "bob"):
             result = li.identify(face_frame(seed, 9), self.store.list_records(), b"k" * 32)
@@ -170,7 +183,7 @@ class UnknownFaceTests(unittest.TestCase):
         flagged = {"decision": "no_match", "results": [{"presentation_attack": {"is_attack": True}}]}
         self.assertIsNone(self.collector.offer(face_frame("dana", 2), flagged, []))
         self.assertEqual(self.collector.pending, [])
-        self.assertEqual(self.store.records, {})                            # offer() never saves
+        self.assertEqual(self.autos(), [])                                  # offer() never saves
 
     def test_one_bad_crop_does_not_restart_the_count_and_status_says_why(self):
         self.show("kira", 0)
@@ -182,7 +195,25 @@ class UnknownFaceTests(unittest.TestCase):
         self.assertIn("do not agree", self.collector.status)
         _, report = self.show("kira", 2)                   # three of the last four agree
         self.assertIsNotNone(report)
-        self.assertEqual(len(self.store.records), 1)
+        self.assertEqual(self.autos(), ["Profile 1"])
+
+    def test_with_no_face_enrolled_the_first_capture_starts_a_profile(self):
+        self.store = Store()
+        frame = face_frame("nova", 0)
+        result = li.identify(frame, [], b"k" * 32)
+        self.assertEqual(result["decision"], "no_faces_enrolled")
+        planned = self.collector.offer(frame, result, [])
+        self.assertIsNotNone(planned)                                   # no waiting for three
+        seen = {}
+
+        def enroll(identity_id, label, key, sources, allow_low_quality=False):
+            seen["relaxed"] = allow_low_quality
+            return enroll_identity(identity_id, label, key, sources)
+        with mock.patch.object(ap.enrollment, "enroll_identity", enroll):
+            lines = ap.apply(planned, self.store, b"k" * 32, [], relaxed=True)
+        self.collector.clear()
+        self.assertTrue(seen["relaxed"])                                # quality check skipped
+        self.assertIn("Profile 1", lines[0])
 
     def test_strengthening_an_enrolled_identity_saves_it_in_its_own_store(self):
         main = Store()
@@ -190,9 +221,9 @@ class UnknownFaceTests(unittest.TestCase):
         planned = {"people": [{"identity_id": "jason", "label": "Jason", "new": False,
                                "files": {"face": ["x.pgm"]}}], "rows": []}
         added = dict(main.records["jason"], strengthened=True)
-        with mock.patch.object(ap.enrollment, "add_captures", lambda r, m, p, k: (added, 1, [])):
+        with mock.patch.object(ap.enrollment, "add_captures", lambda r, m, p, k, **checks: (added, 1, [])):
             lines = ap.apply(planned, self.store, b"k" * 32, main.list_records(), strengthen=True, main_store=main)
-        self.assertEqual(self.store.records, {})          # no second copy in the automatic store
+        self.assertEqual(self.autos(), [])                # no second copy in the automatic store
         self.assertTrue(main.records["jason"]["strengthened"])
         self.assertIn("strengthened", lines[-1])
 

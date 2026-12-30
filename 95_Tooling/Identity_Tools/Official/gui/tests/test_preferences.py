@@ -69,18 +69,12 @@ class PreferencesTests(unittest.TestCase):
         if sys.platform != "win32":
             self.assertEqual(stat.S_IMODE(os.stat(self.file).st_mode), 0o600)
 
-    def test_live_view_switches_and_vault_file_survive_a_restart(self):
-        first = preferences.load()
-        self.assertFalse(first["live_continuous"] or first["live_several"] or first["live_regions"])  # off at first
-        preferences.update(live_continuous=True, live_several=True, live_regions=True, vault_path="D:/lab/vault.json",
-                           camera_width=1920, camera_height=1080, camera_fps=60, preview_width=1280)
+    def test_vault_file_survives_a_restart_and_old_live_view_settings_are_dropped(self):
+        preferences.update(vault_path="D:/lab/vault.json", live_continuous=True, camera_fps=60)
         loaded = preferences.load()
-        self.assertEqual([loaded[k] for k in ("live_continuous", "live_several", "live_regions", "vault_path",
-                                               "camera_width", "camera_height", "camera_fps", "preview_width")],
-                         [True, True, True, "D:/lab/vault.json", 1920, 1080, 60, 1280])
-        preferences.update(live_continuous="yes", camera_fps=999, camera_width=640, camera_height=0)
-        loaded = preferences.load()                            # wrong types and ranges fall back
-        self.assertEqual((loaded["live_continuous"], loaded["camera_fps"], loaded["camera_width"]), (False, 0, 0))
+        self.assertEqual(loaded["vault_path"], "D:/lab/vault.json")
+        self.assertNotIn("live_continuous", loaded)                  # Live View is automatic now
+        self.assertNotIn("camera_fps", loaded)
 
     def test_damaged_and_edited_files_are_cleaned(self):
         os.makedirs(os.path.dirname(self.file))

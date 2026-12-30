@@ -4,33 +4,35 @@ File: gui/widgets/live_view.py
 Purpose
 -------
 The Live View window: what happens after a camera is connected. It shows
-the camera picture with up to three boxes side by side. Each box that has a
-face in it is identified on its own and drawn in that person's colour with
-their profile name and match percentage; a person nobody recognises is red,
-a too-close-to-call face amber, and an empty box a thin grey outline that
-shows where to stand. Next to the picture, one row per person found.
-Identification runs every few seconds while "Identify continuously" is on,
-or once per Identify Now.
+the camera picture in colour and finds every face in it
+(biometrics.engine.face_finder); each face gets a box that follows it as
+it moves, drawn in that person's colour with their profile name and match
+percentage. A person nobody recognises is red, a too-close-to-call face
+amber, a face not yet checked a thin grey "checking..." outline. Each face
+also gets smaller boxes for the eye region (periocular), each iris and each
+ear, which move with the face and are identified with that modality
+("no reading" / "none enrolled" when they cannot be). Every caption --
+name and percentage -- sits on top of its rectangle. Next to the picture,
+one row per person and part. Everything is automatic: identification
+runs every IDENTIFY_SECONDS, at the camera's best picture, with no
+settings to choose.
 
 With automatic profiles on (the same switch as Biometrics > Automatic
 Profiles; turning it on shows the storage notice first), a face that keeps
-appearing in a box and matches nobody becomes a new numbered profile:
-Live View asks first while "Ask before creating or saving profiles" is on,
-and a No leaves that box alone for NOT_NOW_SECONDS. With "Strengthen
-profiles" on, a clearly recognised profile takes one live face capture at
-most every STRENGTHEN_SECONDS. Every profile made, strengthened or refused,
-and what each box is waiting for, is written to the activity list, which
-keeps its lines instead of being replaced by the next identification.
-"Identify continuously" and "Look for up to three people" are remembered
-between runs.
+appearing and matches nobody becomes a new numbered profile; while nobody
+has a face enrolled the first capture starts Profile 1 at once. Camera
+captures skip the capture-quality check (a rough start is built up by later
+captures); the photo/screen screen still applies. Live View asks first
+while "Ask before creating or saving profiles" is on, and a No leaves that
+person alone for NOT_NOW_SECONDS. With "Strengthen profiles" on, a clearly
+recognised profile takes one live face capture at most every
+STRENGTHEN_SECONDS. Everything made, strengthened or refused is written to
+the activity list. The picture and controls column scrolls (scroll bar,
+mouse wheel, or dragging an empty spot), and the dividers between the
+picture, the results, the table and the activity list can be dragged.
+Demo mode and Automatic profiles start off.
 
-With "Also check eyes, iris and ears", each face box also gets smaller
-boxes for the eye region (periocular), each iris and each ear, identified
-with that modality against the profiles that have it enrolled and labelled
-with name and percentage, or "no reading" / "none enrolled".
-Every switch starts off on first launch.
-
-Demo mode shows everything -- up to three people, the face-part boxes,
+Demo mode shows everything -- every face, the face-part boxes,
 names and percentages, identified continuously -- and saves nothing.
 Outside demo mode, automatic profiles are created or strengthened only
 while a vault is unlocked on the Vault tab (vault_unlocked); with the vault
@@ -54,7 +56,7 @@ Public interface:
 - DECISION_TEXT -- decision -> display sentence; decision_line(result).
 - box_style(result) -> (colour, caption) for one person's box.
 - colour_for(identity_id) -> the colour that profile is always drawn in.
-- SLOT_NAMES -- box position names for one, or three, boxes.
+- SlotNames -- names[n] is "person n", the face tracker's number.
 - class FrameReader(source) -- start(), stop(), .latest, .error: the
   background camera reader Live View and face unlock share.
 
@@ -63,11 +65,11 @@ Communication / relationships
 Depends on (project modules):
 - hardware.connectors.loader, contracts (reading frames)
 - biometrics.engine.live_identify (boxes, identification)
+- biometrics.engine.face_finder (find_faces, Tracker)
 - biometrics.engine.auto_profiles (UnknownFaceCollector, apply)
 - biometrics.engine.profile_storage (the automatic-profile switches)
 - gui.widgets.auto_profiles_window (ask_to_enable, disable)
 - biometrics.engine.enrollment (add_captures, live strengthening)
-- gui.core.preferences (the two remembered switches)
 Standard library: hashlib, threading, time, tkinter.
 Imported by: gui/tabs/tab_hardware.py, gui/widgets/face_unlock.py
 (FrameReader, preview_ppm).
@@ -76,14 +78,13 @@ box colours and captions without a display; the window needs a display).
 
 Settings / parameters
 ---------------------
-- PREVIEW_WIDTH = 480 -- default preview width; the window uses the
-  remembered "Preview width" (320-1920, default 640).
-- Camera picture: Resolution (Camera best, 640x480 ... 3840x2160), Frames
-  per second (0 = camera best, up to 60) and Preview width are remembered
-  (gui.core.preferences) and applied with Apply, which reopens the camera
-  through hardware.cameras.system_cameras.set_mode().
-- IDENTIFY_SECONDS = 2.0 -- pause between identifications when continuous.
-- POLL_MS = 15 -- how often the window takes the newest frame.
+- PREVIEW_WIDTH = 640 -- preview width in screen pixels (at most).
+- IDENTIFY_SECONDS = 2.0 -- pause between identifications.
+- POLL_MS = 15 -- how often the window looks for a new frame; each frame
+  is drawn once. FIND_SECONDS = 0.1 -- faces are searched for (and the boxes
+  moved) at most this often. GRAY_SLOT -- the one middle box tried on
+  cameras that send no colour; nothing is drawn there until a face is
+  identified in it.
 - NOT_NOW_SECONDS = 60 -- how long a box is left alone after "No".
 - STRENGTHEN_SECONDS = 30, STRENGTHEN_MARGIN = 0.02 -- live strengthening
   waits this long per profile and needs a score this far over threshold.
@@ -108,11 +109,11 @@ Edge cases
 
 Known limitations
 -----------------
-- Face only, in fixed boxes: there is no face finder, so each face must
-  be inside one box, front facing and filling most of it. Two people in one
-  box, or one face across two boxes, are not handled.
-- Each face present costs one identification against every profile, so
-  three people take about three times as long as one.
+- Faces are found by skin colour (face_finder, KI-053); gray and infrared
+  cameras fall back to three fixed boxes.
+- Each face and each part costs one identification against every
+  profile, so several people with parts on take many times as long as one
+  face alone.
 - The preview rate depends on the computer: frames are converted in pure
   Python, a few per second at 1280x720.
 - The percentage is the matcher's similarity, not a probability; see
@@ -133,9 +134,9 @@ from tkinter import messagebox, ttk
 
 from biometrics.engine import live_identify
 
-PREVIEW_WIDTH = 480
+PREVIEW_WIDTH = 640
 IDENTIFY_SECONDS = 2.0
-POLL_MS = 80
+POLL_MS = 15
 NOT_NOW_SECONDS = 60
 STRENGTHEN_SECONDS = 30
 STRENGTHEN_MARGIN = 0.02
@@ -143,7 +144,15 @@ LOG_LINES = 200
 PALETTE = ("#2e7d32", "#1565c0", "#6a1b9a", "#00838f", "#ad1457", "#ef6c00", "#5d4037", "#558b2f",
            "#283593", "#00695c")
 UNKNOWN, UNSURE, EMPTY = "#d32f2f", "#f9a825", "#9e9e9e"
-SLOT_NAMES = {1: ("middle",), 3: ("left", "middle", "right")}
+FIND_SECONDS = 0.1
+GRAY_SLOT = 0              # the one middle box tried on cameras without colour
+
+
+class SlotNames:
+    """names[n] -> "person n": the tracker's number for each face."""
+
+    def __getitem__(self, slot):
+        return f"person {slot}"
 DECISION_TEXT = {
     "match": "Identified: {label} ({percent}% match)",
     "ambiguous": "Too close to call between {label} and {second} -- not identified",
@@ -153,27 +162,17 @@ DECISION_TEXT = {
 }
 
 
-_COLOUR = {"bgra32": (4, (2, 1, 0)), "rgba32": (4, (0, 1, 2)), "rgb24": (3, (0, 1, 2)), "bgr24": (3, (2, 1, 0))}
-
-
 def colour_ppm(frame: dict, max_width: int = PREVIEW_WIDTH):
-    """(w, h, PPM bytes) in colour for 8-bit RGB/BGR(A) frames, shrunk by
-    whole-pixel steps; None for any other picture (use preview_ppm)."""
-    layout = _COLOUR.get(frame.get("pixel_format"))
-    width, height, raw = frame.get("width", 0), frame.get("height", 0), frame.get("samples", b"")
-    if layout is None or not width or len(raw) < width * height * layout[0]:
+    """(w, h, PPM bytes) in colour, shrunk by whole-pixel steps, from the
+    camera's own samples (pixel_formats.sample_rgb: RGB/BGR(A), YUV 4:2:2,
+    NV12/NV21); None for frames without colour (use preview_ppm)."""
+    from hardware.connectors import pixel_formats
+    step = max(1, -(-frame.get("width", 1) // max_width))
+    sampled = pixel_formats.sample_rgb(frame, step)
+    if sampled is None:
         return None
-    size, order = layout
-    step = max(1, -(-width // max_width))
-    out_w = len(range(0, width, step))
-    rows = []
-    for y in range(0, height, step):
-        row = raw[y * width * size:(y + 1) * width * size]
-        out = bytearray(out_w * 3)
-        for channel, source in enumerate(order):
-            out[channel::3] = row[source::size * step]
-        rows.append(bytes(out))
-    return out_w, len(rows), b"P6\n%d %d\n255\n" % (out_w, len(rows)) + b"".join(rows)
+    w, h, rgb = sampled
+    return w, h, b"P6\n%d %d\n255\n" % (w, h) + rgb
 
 
 def region_caption(region: dict) -> str:
@@ -286,11 +285,12 @@ class LiveViewWindow(tk.Toplevel):
         self._last_identify = 0.0
         self._photo = None
         self._scale = 1
-        from gui.core import preferences
-        self._reader = FrameReader(source, max_fps=preferences.load()["camera_fps"])
+        self._reader = FrameReader(source)
         self._collectors = {}                 # box number -> UnknownFaceCollector
         self._not_now = {}                    # box number -> time.monotonic() until which it is left alone
         self._shown = {"people": [], "empty": []}
+        from biometrics.engine.face_finder import Tracker
+        self._tracker, self._tracked, self._tracked_size, self._found_at = Tracker(), [], None, -1e9
         self._build()
         self.protocol("WM_DELETE_WINDOW", self.close)
         self._start_reader()
@@ -299,105 +299,79 @@ class LiveViewWindow(tk.Toplevel):
     # ------------------------------------------------------------ layout
     def _build(self):
         from biometrics.engine import profile_storage
-        body = ttk.Frame(self, padding=10)
-        body.pack(fill="both", expand=True)
-        left = ttk.Frame(body)
-        left.pack(side="left", fill="y")
+        # picture and controls | results, with a divider that can be dragged
+        panes = ttk.Panedwindow(self, orient="horizontal")
+        panes.pack(fill="both", expand=True, padx=10, pady=10)
+        left = self._scrolling_column(panes)
+        right = ttk.Panedwindow(panes, orient="vertical")      # results / table / activity, each resizable
+        panes.add(left.outer, weight=3)
+        panes.add(right, weight=2)
+
         self.canvas = tk.Canvas(left, width=PREVIEW_WIDTH, height=270, background="black", highlightthickness=0)
-        self.canvas.pack()
-        ttk.Label(left, text="Each person faces the camera inside one box.").pack(anchor="w", pady=(4, 0))
+        self.canvas.pack(anchor="w")
+        ttk.Label(left, text="Every face in the picture is found and followed.").pack(anchor="w", pady=(4, 0))
         self.status = ttk.Label(left, text="Starting the camera...")
         self.status.pack(anchor="w")
-        controls = ttk.Frame(left)
-        controls.pack(fill="x", pady=(6, 0))
-        from gui.core import preferences
-        remembered = preferences.load()
-        self.continuous = tk.BooleanVar(value=remembered["live_continuous"])
-        ttk.Checkbutton(controls, text="Identify continuously", variable=self.continuous,
-                        command=lambda: preferences.update(live_continuous=self.continuous.get())).pack(side="left")
-        ttk.Button(controls, text="Identify Now", command=self.identify_now).pack(side="left", padx=6)
-        ttk.Button(controls, text="Restart Camera", command=self._start_reader).pack(side="left")
-        self.several = tk.BooleanVar(value=remembered["live_several"])
-        ttk.Checkbutton(left, text="Look for up to three people", variable=self.several,
-                        command=lambda: preferences.update(live_several=self.several.get())).pack(anchor="w",
-                                                                                                    pady=(6, 0))
+        ttk.Button(left, text="Restart Camera", command=self._start_reader).pack(anchor="w", pady=(6, 0))
         self.demo = tk.BooleanVar(value=False)              # never remembered: each window starts out of demo
-        ttk.Checkbutton(left, text="Demo mode (show everything, save nothing)", variable=self.demo,
-                        command=self._switch_demo).pack(anchor="w", pady=(6, 0))
-        self.regions = tk.BooleanVar(value=remembered["live_regions"])
-        ttk.Checkbutton(left, text="Also check eyes, iris and ears (each with its own box)", variable=self.regions,
-                        command=lambda: preferences.update(live_regions=self.regions.get())).pack(anchor="w")
-        self._build_camera_settings(left, remembered)
+        self._check(left, "Demo mode (show everything, save nothing)", self.demo, self._switch_demo)
         self.auto_profiles = tk.BooleanVar(value=profile_storage.load()["enabled"])
-        ttk.Checkbutton(left, text="Automatic profiles (make a profile for anyone not recognised)",
-                        variable=self.auto_profiles, command=self._switch_auto).pack(anchor="w")
+        self._check(left, "Automatic profiles (make a profile for anyone not recognised)", self.auto_profiles,
+                    self._switch_auto)
 
-        right = ttk.Frame(body, padding=(12, 0, 0, 0))
-        right.pack(side="left", fill="both", expand=True)
-        self.decision = ttk.Label(right, text="Waiting for the first identification...",
-                                  font=("TkDefaultFont", 11, "bold"), wraplength=380)
-        self.decision.pack(anchor="w", pady=(0, 6))
+        top = ttk.Frame(right, padding=(8, 0, 0, 0))
+        self.decision = ttk.Label(top, text="Waiting for the first identification...",
+                                  font=("TkDefaultFont", 11, "bold"), wraplength=380, justify="left")
+        self.decision.pack(anchor="w", fill="x")
+        top.bind("<Configure>", lambda e: self.decision.configure(wraplength=max(200, e.width - 12)))
+        middle = ttk.Frame(right, padding=(8, 0, 0, 0))
         columns = ("box", "identity", "match", "result")
-        self.table = ttk.Treeview(right, columns=columns, show="headings", height=12)
-        for col, width, title in zip(columns, (60, 170, 60, 130), ("Box", "Profile", "Match", "Result")):
+        self.table = ttk.Treeview(middle, columns=columns, show="headings", height=12)
+        for col, width, title in zip(columns, (90, 170, 60, 130), ("Who / part", "Profile", "Match", "Result")):
             self.table.heading(col, text=title)
             self.table.column(col, width=width, anchor="w" if col in ("box", "identity") else "center")
+        table_scroll = ttk.Scrollbar(middle, orient="vertical", command=self.table.yview)
+        self.table.configure(yscrollcommand=table_scroll.set)
+        table_scroll.pack(side="right", fill="y")
         self.table.pack(fill="both", expand=True)
-        ttk.Label(right, text="Automatic profiles -- activity").pack(anchor="w", pady=(8, 0))
-        self.activity = tk.Listbox(right, height=7, activestyle="none")
+        bottom = ttk.Frame(right, padding=(8, 0, 0, 0))
+        ttk.Label(bottom, text="Automatic profiles -- activity").pack(anchor="w", pady=(4, 0))
+        self.activity = tk.Listbox(bottom, height=7, activestyle="none")
+        activity_scroll = ttk.Scrollbar(bottom, orient="vertical", command=self.activity.yview)
+        self.activity.configure(yscrollcommand=activity_scroll.set)
+        activity_scroll.pack(side="right", fill="y")
         self.activity.pack(fill="both", expand=True)
+        for pane, weight in ((top, 0), (middle, 3), (bottom, 2)):
+            right.add(pane, weight=weight)
 
-    def _build_camera_settings(self, parent, remembered):
-        from hardware.cameras import system_cameras
-        box = ttk.LabelFrame(parent, text="Camera picture", padding=6)
-        box.pack(fill="x", pady=(8, 0))
-        sizes = ["Camera best"] + [f"{w}x{h}" for w, h in system_cameras.STANDARD_SIZES]
-        current = (f"{remembered['camera_width']}x{remembered['camera_height']}"
-                   if remembered["camera_width"] else "Camera best")
-        if current not in sizes:
-            sizes.append(current)
-        self.size_choice = tk.StringVar(value=current)
-        row = ttk.Frame(box)
-        row.pack(fill="x")
-        ttk.Label(row, text="Resolution").pack(side="left")
-        self.size_box = ttk.Combobox(row, textvariable=self.size_choice, values=sizes, state="readonly", width=14)
-        self.size_box.pack(side="left", padx=6)
-        self.fps = tk.IntVar(value=remembered["camera_fps"])
-        self.preview_width = tk.IntVar(value=remembered["preview_width"])
-        for label, var, low, high in (("Frames per second (0 = camera best)", self.fps, 0, 60),
-                                      ("Preview width in pixels", self.preview_width, 320, 1920)):
-            line = ttk.Frame(box)
-            line.pack(fill="x", pady=(4, 0))
-            ttk.Label(line, text=label).pack(side="left")
-            shown = ttk.Label(line, text=str(var.get()), width=5)
-            shown.pack(side="right")
-            ttk.Scale(line, from_=low, to=high, orient="horizontal", length=150,
-                      command=lambda value, v=var, s=shown: (v.set(int(float(value))), s.configure(text=str(v.get())))
-                      ).pack(side="right", padx=4)
-            line.winfo_children()[-1].set(var.get())
-        ttk.Button(box, text="Apply", command=self.apply_camera_settings).pack(anchor="e", pady=(4, 0))
-        self.mode_label = ttk.Label(box, text="")
-        self.mode_label.pack(anchor="w")
+    @staticmethod
+    def _check(parent, text, variable, command):
+        """A check box whose text wraps instead of being cut off."""
+        box = tk.Checkbutton(parent, text=text, variable=variable, command=command, wraplength=420,
+                             justify="left", anchor="w")
+        box.pack(anchor="w", fill="x", pady=(4, 0))
+        return box
 
-    def apply_camera_settings(self):
-        """Save the chosen resolution, rate and preview size, then reopen the
-        camera so it starts in that mode."""
-        from gui.core import preferences
-        from hardware.cameras import system_cameras
-        choice = self.size_choice.get()
-        width, height = (0, 0) if choice == "Camera best" else (int(v) for v in choice.split("x"))
-        fps = max(0, min(60, self.fps.get()))
-        preferences.update(camera_width=width, camera_height=height, camera_fps=fps,
-                           preview_width=max(320, min(1920, self.preview_width.get())))
-        system_cameras.set_mode(width, height, fps)
-        self._reader.stop()
-        try:
-            system_cameras.release(system_cameras.parse_source(self.source))
-        except Exception:                                   # noqa: BLE001 - not a built-in camera; restart only
-            pass
-        self._reader = FrameReader(self.source, max_fps=fps)
-        self._reader.start()
-        self._log(f"camera set to {choice}, {fps or 'best'} fps; reopening")
+    def _scrolling_column(self, parent):
+        """A frame inside a canvas: the scroll bar, the mouse wheel, or
+        dragging an empty spot with the mouse moves it up and down."""
+        outer = ttk.Frame(parent)
+        holder = tk.Canvas(outer, highlightthickness=0)
+        bar = ttk.Scrollbar(outer, orient="vertical", command=holder.yview)
+        holder.configure(yscrollcommand=bar.set)
+        bar.pack(side="right", fill="y")
+        holder.pack(side="left", fill="both", expand=True)
+        inner = ttk.Frame(holder)
+        holder.create_window(0, 0, window=inner, anchor="nw")
+        inner.bind("<Configure>", lambda e: holder.configure(scrollregion=holder.bbox("all")))
+        holder.bind("<Enter>", lambda e: holder.bind_all(
+            "<MouseWheel>", lambda w: holder.yview_scroll(-1 if w.delta > 0 else 1, "units")))
+        holder.bind("<Leave>", lambda e: holder.unbind_all("<MouseWheel>"))
+        for widget in (holder, inner):
+            widget.bind("<ButtonPress-1>", lambda e: holder.scan_mark(0, e.y))
+            widget.bind("<B1-Motion>", lambda e: holder.scan_dragto(0, e.y, gain=1))
+        inner.outer = outer
+        return inner
 
     def _switch_demo(self):
         self._clear_collectors()
@@ -421,12 +395,12 @@ class LiveViewWindow(tk.Toplevel):
     def _start_reader(self):
         self._reader.start()
 
-    def _identify(self, frame, people, settings, regions=False, can_save=False):
+    def _identify(self, frame, boxes, settings, regions=False, can_save=False):
         from biometrics.engine import auto_profiles
         from biometrics.engine.auto_profiles import UnknownFaceCollector
         try:
             records, key, store = self.identity_source()
-            result = live_identify.identify_people(frame, records, key, people, regions=regions)
+            result = live_identify.identify_people(frame, records, key, regions=regions, boxes=boxes)
             result["made"], result["ask"], result["status"] = [], None, {}
             if not can_save:
                 settings = None                             # demo mode or no open vault: look, never save
@@ -451,7 +425,8 @@ class LiveViewWindow(tk.Toplevel):
                         result["ask"] = (slot, planned, store, key, records)
                         self._asking = True
                         break
-                    result["made"] += auto_profiles.apply(planned, store, key, records, main_store=self.main_store)
+                    result["made"] += auto_profiles.apply(planned, store, key, records, main_store=self.main_store,
+                                                          relaxed=True)
                     self._collectors.pop(slot).clear()
                     ids += [p["identity_id"] for p in planned["people"]]
         except Exception as exc:                            # noqa: BLE001 - shown in the window
@@ -488,7 +463,8 @@ class LiveViewWindow(tk.Toplevel):
                                                   person["box"])
                 path = os.path.join(folder, "face.pgm")
                 pgm.write_pgm(path, w, h, pixels)
-                record, added, refused = enrollment.add_captures(by_id[who], "face", [path], key)
+                record, added, refused = enrollment.add_captures(by_id[who], "face", [path], key,
+                                                                  allow_low_quality=True)
                 if added:
                     (self.main_store if who in main_ids and self.main_store is not None else store).save(record)
                     lines.append(f"{best['label']}: profile strengthened with a live face capture")
@@ -521,14 +497,14 @@ class LiveViewWindow(tk.Toplevel):
             self._shown_times = [t for t in getattr(self, "_shown_times", []) if now - t < 2.0] + [now]
             rate = (len(self._shown_times) - 1) / max(0.001, now - self._shown_times[0])
             self.status.configure(text=f"{latest[0]['width']}x{latest[0]['height']} -- live, about {rate:.0f} fps shown")
-            if ((self.continuous.get() or self.demo.get()) and not self._identifying
+            if (not self._identifying
                     and time.monotonic() - self._last_identify >= IDENTIFY_SECONDS):
                 self.identify_now()
         self.after(POLL_MS, self._tick)
 
     def _draw(self, frame):
         from hardware.connectors import contracts
-        limit = self.preview_width.get()
+        limit = PREVIEW_WIDTH
         picture = colour_ppm(frame, limit) or preview_ppm(frame["width"], frame["height"],
                                                          contracts.eight_bit(frame), limit)
         w, h, data = picture
@@ -537,26 +513,50 @@ class LiveViewWindow(tk.Toplevel):
         self.canvas.configure(width=w, height=h)
         self.canvas.delete("all")
         self.canvas.create_image(0, 0, image=self._photo, anchor="nw")
-        people = 3 if self.several.get() else 1
-        found = {tuple(p["box"]): p for p in self._shown["people"]}
-        for box in live_identify.slots(frame["width"], frame["height"], people):
+        tracked = self._follow(frame)
+        found = {p["slot"]: p for p in self._shown["people"]}
+        for track_id, box in tracked:
             left, top, right, bottom = (v / self._scale for v in box)
-            person = found.get(tuple(box))
+            person = found.get(track_id)
             if person is None:
+                if track_id == GRAY_SLOT:
+                    continue                                # nothing shown until a face is identified there
                 self.canvas.create_rectangle(left, top, right, bottom, outline=EMPTY, width=1, dash=(4, 4))
+                self.canvas.create_text(left + 2, top - 2, text="checking...", fill=EMPTY, anchor="sw",
+                                        font=("TkDefaultFont", 8))
                 continue
             colour, caption = box_style(person)
             self.canvas.create_rectangle(left, top, right, bottom, outline=colour, width=3)
             self.canvas.create_rectangle(left, top - 18, left + 8 + 7 * len(caption), top, fill=colour, outline=colour)
             self.canvas.create_text(left + 4, top - 2, text=caption, fill="white", anchor="sw",
                                     font=("TkDefaultFont", 9, "bold"))
-            for region in person.get("regions", []):
-                r_left, r_top, r_right, r_bottom = (v / self._scale for v in region["box"])
+            parts = {r["region"]: r for r in person.get("regions", [])}
+            for name, _modality, part_box in live_identify.region_boxes(box, frame["width"], frame["height"]):
+                region = parts.get(name)
+                if region is None:
+                    continue
+                r_left, r_top, r_right, r_bottom = (v / self._scale for v in part_box)   # follows the face
                 r_colour = (colour_for(region["best"]["identity_id"]) if region["decision"] == "match"
                             else EMPTY if region["decision"] in ("not_enrolled", "no_reading") else UNKNOWN)
                 self.canvas.create_rectangle(r_left, r_top, r_right, r_bottom, outline=r_colour, width=2)
-                self.canvas.create_text(r_left + 2, r_bottom + 1, text=region_caption(region), fill=r_colour,
-                                        anchor="nw", font=("TkDefaultFont", 8, "bold"))
+                self.canvas.create_text(r_left + 2, r_top - 1, text=region_caption(region), fill=r_colour,
+                                        anchor="sw", font=("TkDefaultFont", 8, "bold"))
+
+    def _follow(self, frame) -> list:
+        """[(person number, box)] for this frame: every face face_finder
+        finds, numbered by the tracker so a box keeps its person as they
+        move. Frames it cannot search (gray, infrared) use three fixed boxes.
+        Searched at most every FIND_SECONDS; boxes in between are the last."""
+        from biometrics.engine import face_finder
+        now = time.monotonic()
+        if now - self._found_at >= FIND_SECONDS or not self._tracked_size == (frame["width"], frame["height"]):
+            self._found_at, self._tracked_size = now, (frame["width"], frame["height"])
+            faces = face_finder.find_faces(frame)
+            if faces is None:                               # no colour: try the middle of the picture only
+                self._tracked = [(GRAY_SLOT, live_identify.guide_box(frame["width"], frame["height"]))]
+            else:
+                self._tracked = self._tracker.update(faces)
+        return self._tracked
 
     def identify_now(self):
         from biometrics.engine import profile_storage
@@ -574,8 +574,9 @@ class LiveViewWindow(tk.Toplevel):
             self._log("automatic profiles are on but nothing is saved until a vault is unlocked on the Vault tab")
         elif can_save:
             self._said_locked = False
-        threading.Thread(target=self._identify, args=(latest[0], 3 if (demo or self.several.get()) else 1, settings,
-                                                      demo or self.regions.get(), can_save),
+        boxes = list(self._follow(latest[0]))
+        threading.Thread(target=self._identify, args=(latest[0], boxes, settings,
+                                                      True, can_save),
                          daemon=True).start()
 
     def _show_result(self, result):
@@ -590,7 +591,7 @@ class LiveViewWindow(tk.Toplevel):
             self._shown = {"people": [], "empty": []}
             return
         self._shown = result
-        names = SLOT_NAMES[3 if len(result["people"]) + len(result["empty"]) == 3 else 1]
+        names = SlotNames()
         for person in result["people"]:
             colour, _ = box_style(person)
             tag = f"c{colour}"
@@ -619,7 +620,7 @@ class LiveViewWindow(tk.Toplevel):
         for slot, status in result.get("status", {}).items():
             if self._said.get(slot) != status:
                 self._said[slot] = status
-                self._log(f"{names[slot] if slot < len(names) else slot} box: {status}")
+                self._log(f"{names[slot]}: {status}")
         if result.get("ask"):
             self._ask_to_save(names, *result["ask"])
 
@@ -628,13 +629,13 @@ class LiveViewWindow(tk.Toplevel):
         label = planned["people"][0]["label"]
         where = profile_storage.location(profile_storage.load())
         yes = messagebox.askyesno(
-            "Automatic Profiles", f"The person in the {names[slot]} box is not recognised.\n\n"
+            "Automatic Profiles", f"{names[slot].capitalize()} is not recognised.\n\n"
                                   f"Create {label} for them? Their face template is stored, sealed, in {where}.",
             parent=self)
         collector = self._collectors.pop(slot, None)
         if not yes:
             self._not_now[slot] = time.monotonic() + NOT_NOW_SECONDS
-            self._log(f"{names[slot]} box: not saved; asking again in {NOT_NOW_SECONDS} seconds")
+            self._log(f"{names[slot]}: not saved; asking again in {NOT_NOW_SECONDS} seconds")
             if collector:
                 collector.clear()
             self._asking = False
@@ -649,7 +650,7 @@ class LiveViewWindow(tk.Toplevel):
 
         def save():
             try:
-                lines = auto_profiles.apply(planned, store, key, records, main_store=self.main_store)
+                lines = auto_profiles.apply(planned, store, key, records, main_store=self.main_store, relaxed=True)
             except Exception as exc:                        # noqa: BLE001 - shown in the window
                 lines = [f"{label} not saved: {exc}"]
             finally:

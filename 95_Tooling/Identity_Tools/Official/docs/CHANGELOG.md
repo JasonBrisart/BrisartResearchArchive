@@ -4,6 +4,78 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.37.0] - 2026-12-30 - Official Live View Boxes on the Faces Themselves, Colour From Every Camera, and No Settings
+
+This release fixes why Live View still showed three fixed "checking..." boxes on a colour webcam, and makes Live View fully automatic, in Official only. A camera frame, once checked, keeps its colour picture in `raw_samples` and a gray copy in `samples`; 1.36.0's face finder and colour preview read `samples`, saw no colour, and fell back to the three fixed boxes and a gray picture on every camera. Both now read the camera's own colour samples, for RGB, BGRA and YUV (YUY2, YUYV, UYVY, NV12, NV21) cameras, so faces are found and followed and the preview is in colour.
+
+Each face box now sits on the face itself instead of a wider portrait box, and the eye, iris and ear boxes are placed from it. Every caption -- name and percentage -- is on top of its rectangle, including the face parts. Cameras that send no colour (gray, infrared, depth, MJPEG) are checked in the middle of the picture only, and nothing is drawn until a face is identified there; the fixed three boxes are gone everywhere.
+
+Live View has no settings any more: identification always runs, the eye, iris and ear checks always run, the camera opens at its best picture, and the preview is up to 640 pixels wide. Demo mode, Automatic profiles and Restart Camera remain. Templates, keyring, vault, record and BRVID formats are unchanged. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`hardware/connectors/pixel_formats.py`:** `sample_rgb(frame, step)` and `COLOUR_FORMATS` -- every step-th pixel of a colour frame as RGB, from `raw_samples` when present, honouring `stride` and `yuv_range`; None for frames without colour.
+- **`gui/widgets/live_view.py`:** `GRAY_SLOT` -- the single middle box tried on cameras without colour.
+- **Tests:** `biometrics/tests/test_face_finder.py` gains 2 (a face in a checked BGRA frame is found -- the 1.36.0 failure; a face in a YUY2 frame is found where it is). `gui/tests/test_preferences.py`: the vault file is remembered and the removed Live View settings are dropped from old files.
+
+### Changed
+
+- **`biometrics/engine/face_finder.py`:** reads colour through `pixel_formats.sample_rgb`; face boxes are 1.05x the face's width and 1.1x its height (were 1.3x and 1.25x, for ears and hair).
+- **`gui/widgets/live_view.py`:** `colour_ppm()` uses `pixel_formats.sample_rgb`; face-part captions are drawn above their boxes; identification runs every `IDENTIFY_SECONDS` without a switch; `PREVIEW_WIDTH` 640 (1.36.0's header said 640 while the constant stayed 480); `FrameReader` is created without a rate cap.
+- **`gui/core/preferences.py`:** `live_continuous`, `live_face_only`, `camera_width`, `camera_height`, `camera_fps` and `preview_width` are removed; files holding them load without them.
+- **`gui/tabs/tab_hardware.py`:** no longer applies a saved camera mode; cameras open at their best. `system_cameras.set_mode()` stays for programs that want a fixed mode.
+- **`docs/KNOWN_ISSUES.md`:** KI-053 describes cameras without colour.
+- **Documentation:** headers of every touched file.
+
+### Removed
+
+- **`gui/widgets/live_view.py`:** "Identify continuously", Identify Now, "Face only", and the Camera picture panel (resolution, frames per second, preview width, Apply) with `apply_camera_settings()`; the three fixed boxes as a fallback.
+
+### Tests
+
+The fast suite ran 984 tests without `97_Encryption` beside `95_Tooling`: 713 passed, 65 were skipped (desktop tests, because tkinter is unavailable here), and the 206 failures and errors are in `biometrics`, `crypto`, `packages` and `vault` -- the same count, with the same encryption-not-found cause, as 1.36.0. None is in the changed modules. The Live View, Automatic Profiles window and Hardware tab tests were also run against stand-in tkinter modules and passed, as did a run of Live View on a checked colour frame: one face found and boxed on the face, a colour preview, the name and percentage drawn above the face box and above the eye box; on a gray frame nothing was drawn.
+
+Not run: Live View on the Surface camera or a real display; face finding on real faces and light (KI-053); anything that seals templates for real, because `97_Encryption` was not available here.
+
+---
+
+## [1.36.0] - 2026-12-30 - Official Live View Finds and Follows Every Face, Starts Profiles From the First Capture, and Scrolls
+
+This release reworks Live View around finding people instead of asking them to stand in boxes, in Official only. Live View now looks for every face in the picture, wherever it is and however many there are (up to ten), and each face's box -- with the eye, iris and ear boxes inside it -- moves with that face from frame to frame and keeps its person number. "Look for up to three people" is gone. Checking the eyes, iris and ears is now part of every identification; a new "Face only" box turns it off. Faces are found by skin colour in pure Python (KI-053); gray, infrared and depth cameras fall back to the three fixed boxes of earlier releases.
+
+While no profile has a face enrolled, the first readable capture of an unrecognised face starts Profile 1 at once instead of waiting for three agreeing captures, and every profile made or strengthened from the camera skips the capture-quality check, so rough captures start a profile and later ones build it up. The photo/screen check, the match to a profile's first capture, the automatic-profile switches, Demo mode and the vault requirement are unchanged.
+
+The Live View window is rearranged: the picture and controls column scrolls (scroll bar, mouse wheel, or dragging an empty spot), and the dividers between that column and the results, and between the result line, the table and the activity list, can be dragged. Check-box labels wrap instead of being cut off. Templates, keyring, vault, record and BRVID formats are unchanged. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`biometrics/engine/face_finder.py`:** `find_faces(frame)` (YCbCr skin mask on a copy about `WORK_WIDTH = 160` pixels wide, joined into blobs, head-shaped blobs widened into portrait boxes, largest first, at most `MAX_FACES = 10`; None for frames that are not 8-bit colour) and `Tracker` (a box within `MATCH_DISTANCE = 0.75` box widths of a face's last box keeps its number; a face unseen for `KEEP_FRAMES = 5` searches loses it). About 17 ms for a 1080p frame here.
+- **`biometrics/engine/live_identify.py`:** `identify_people(..., boxes=None)` -- `[(person number, box)]` from the face finder; the number becomes the result's `slot`.
+- **`biometrics/engine/auto_profiles.py`:** `apply(..., relaxed=False)` -- passes `allow_low_quality` to `enroll_identity`, `enroll_modality` and `add_captures`; Live View uses `relaxed=True`. `UnknownFaceCollector.offer()` returns a plan from the first capture when the result is `no_faces_enrolled`.
+- **`gui/widgets/live_view.py`:** `_follow()` (faces found at most every `FIND_SECONDS = 0.1`, fixed boxes for frames the finder cannot search), boxes and part boxes drawn where each face is now with the last result for that person, a grey "checking..." box for a face not yet identified, `SlotNames` ("person N"), `_scrolling_column()`, `_check()` (wrapping check boxes), the "Face only" box, scroll bars on the table and the activity list. Live captures added by strengthening also skip the quality check.
+- **`gui/core/preferences.py`:** `live_face_only` (default `False`).
+- **Tests:** `biometrics/tests/test_face_finder.py` (3): four faces anywhere are found and boxed inside the picture; no faces, an arm-like strip and a gray frame; boxes keep their numbers as faces move, and a newcomer gets a new one. `biometrics/tests/test_unknown_faces.py` gains 1: with no face enrolled the first capture starts Profile 1 and is enrolled with the quality check skipped; the other tests there now enrol one unrelated person first, so they still cover the three-capture path.
+
+### Changed
+
+- **`gui/widgets/live_view.py`:** the layout is two draggable panes; Demo mode, Face only and Automatic profiles are wrapping check boxes; `POLL_MS` is now 15 as 1.34.0 described (1.34.0 changed only the documentation; the constant stayed 80).
+- **`gui/core/preferences.py`:** `live_several` and `live_regions` are removed; a saved file holding them loads without them.
+- **Tests:** `biometrics/tests/test_auto_profiles.py`, `biometrics/tests/test_unknown_faces.py` and `gui/tests/test_preferences.py` follow the new arguments and settings.
+- **`docs/KNOWN_ISSUES.md`:** KI-053 (faces are found by skin colour).
+- **Documentation:** headers of every touched file.
+
+### Removed
+
+- **`gui/widgets/live_view.py`:** "Look for up to three people", "Also check eyes, iris and ears" and `SLOT_NAMES`.
+
+### Tests
+
+The fast suite ran 982 tests without `97_Encryption` beside `95_Tooling`: 711 passed, 65 were skipped (desktop tests, because tkinter is unavailable here), and the 206 failures and errors are in `biometrics`, `crypto`, `packages` and `vault` -- the same count, with the same encryption-not-found cause, as 1.35.0. None is in the changed modules. The Live View and Automatic Profiles window tests were also run against stand-in tkinter modules and passed, as did a run of Live View itself on drawn pictures: two faces found and numbered, both passed to identification with the part checks on, and after one face moved its box, name, percentage and eye box were drawn at the new place while the other face showed "checking...".
+
+Not run: face finding on a real camera, real faces or real light (KI-053); Live View on a real display; anything that seals templates for real, because `97_Encryption` was not available here.
+
+---
+
 ## [1.35.0] - 2026-12-30 - Official Live View Demo Mode, and Saving Profiles Only With a Vault Unlocked
 
 This release separates looking from keeping, in Official only. Live View gains a Demo mode that shows everything Identity Tools can see -- up to three people, the eye, iris and ear boxes, names and match percentages, identified continuously -- and saves nothing: no automatic profiles, no strengthening, no faces collected toward a new profile. Demo mode is off whenever Live View opens and is not remembered.
