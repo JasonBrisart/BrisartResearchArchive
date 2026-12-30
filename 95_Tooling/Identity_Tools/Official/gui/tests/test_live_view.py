@@ -73,6 +73,41 @@ class LiveViewHelperTests(unittest.TestCase):
                                                               "results": []}))
 
 
+
+@unittest.skipIf(live_view is None, "requires tkinter")
+class SavingNeedsAVaultTests(unittest.TestCase):
+    def window(self, unlocked, demo):
+        view = live_view.LiveViewWindow.__new__(live_view.LiveViewWindow)
+        view.vault_unlocked = lambda: unlocked
+        view.demo = type("Var", (), {"get": lambda self: demo})()
+        return view
+
+    def test_saving_only_outside_demo_with_a_vault_open(self):
+        self.assertTrue(self.window(True, False).save_allowed())
+        self.assertFalse(self.window(False, False).save_allowed())    # vault locked
+        self.assertFalse(self.window(True, True).save_allowed())      # demo mode
+        self.assertFalse(self.window(False, True).save_allowed())
+
+    def test_identify_without_permission_saves_nothing(self):
+        from unittest import mock
+        view = self.window(False, True)
+        view.identity_source = lambda: ([], b"k" * 32, None)
+        view.main_store, view._asking, view._collectors, view._not_now = None, False, {}, {}
+        shown = []
+        view.after = lambda delay, call: call()
+        view._show_result = shown.append
+        person = {"slot": 0, "box": (0, 0, 4, 4), "decision": "no_match", "best": None, "results": []}
+        settings = {"enabled": True, "strengthen": True, "ask_each": False, "paused": []}
+        with mock.patch.object(live_view.live_identify, "identify_people",
+                               return_value={"people": [person], "empty": []}) as identify, \
+                mock.patch("biometrics.engine.auto_profiles.apply") as apply:
+            view._identify({"width": 4, "height": 4}, 3, settings, regions=True, can_save=False)
+        apply.assert_not_called()
+        self.assertEqual(view._collectors, {})                       # no faces even collected
+        self.assertEqual(shown[0]["made"], [])
+        self.assertTrue(identify.call_args.kwargs["regions"])        # but everything is still shown
+
+
 if __name__ == "__main__":
     unittest.main()
 

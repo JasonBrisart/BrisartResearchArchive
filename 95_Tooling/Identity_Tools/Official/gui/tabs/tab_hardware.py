@@ -18,7 +18,9 @@ Public interface:
   Record...), and Live View for a connected camera (gui/widgets/live_view.py:
   the picture, a face guide box and every enrolled identity's match).
   ``identity_source`` (from the Biometrics tab) supplies enrolled records,
-  the unlocked key and the identity store to Live View. "Include network" adds network devices to a scan; "Connect
+  the unlocked key and the identity store to Live View; ``vault_unlocked``
+  (from the Vault tab) lets Live View save profiles only while a vault is
+  open. "Include network" adds network devices to a scan; "Connect
   automatically" connects each device a scan finds.
 
 Communication / relationships
@@ -88,10 +90,11 @@ _SAVE_TYPES = {
 class HardwareTab(ttk.Frame):
     """Find, connect to and read from hardware through Brisart Streams."""
 
-    def __init__(self, master, identity_source=None, main_store=None):
+    def __init__(self, master, identity_source=None, main_store=None, vault_unlocked=None):
         super().__init__(master, padding=12)
         self.identity_source = identity_source
         self.main_store = main_store
+        self.vault_unlocked = vault_unlocked or (lambda: False)
         from gui.core import preferences
         from hardware.cameras import system_cameras
         saved = preferences.load()
@@ -326,7 +329,8 @@ class HardwareTab(ttk.Frame):
         def no_identities():
             raise ValueError("Identification is not available here.")
         LiveViewWindow(self, row["source"], row["name"], self.identity_source or no_identities,
-                       main_store=self.main_store() if self.main_store else None)
+                       main_store=self.main_store() if self.main_store else None,
+                       vault_unlocked=self.vault_unlocked)
         self._note(f"{row['name']}: live view opened.")
 
     def forget(self):

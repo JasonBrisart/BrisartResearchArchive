@@ -8,6 +8,8 @@ encrypt/decrypt arbitrary files, folders, or drives (any size, large content
 stored as fixed-size sealed chunks).
 
 Public interface:
+- VaultTab.is_unlocked() -> bool -- whether a vault is open; the desktop
+  saves automatic profiles only while it is True.
 - class VaultTab(ttk.Frame) -- Init/unlock/lock a vault, create/view/delete
   JSON records, and encrypt/decrypt arbitrary files, folders, or drives
   -- any combination, any size, large content stored as fixed-size sealed
@@ -404,6 +406,11 @@ class VaultTab(ttk.Frame):
                                 parent=self)
         FaceUnlockWindow(self, source, self._face_source, picked[0], picked[1], confirmed,
                          title="Confirm Face Unlock")
+
+    def is_unlocked(self) -> bool:
+        """True while a vault is open on this tab; automatic profiles are only
+        saved then (see gui/widgets/live_view.py and auto_profiles_window)."""
+        return self.service is not None and self.service.is_unlocked
 
     def _lock(self):
         if self.service is not None:

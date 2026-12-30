@@ -13,6 +13,8 @@ and syncing the linked folders.
 
 Public interface:
 - class AutoProfilesWindow(tk.Toplevel)(master, biometrics_tab).
+- VAULT_NEEDED -- the message shown when a sync is asked for with no vault
+  unlocked; run_sync() saves nothing until biometrics_tab.vault_unlocked().
 - ask_to_enable(parent) -> bool -- the storage notice (first time only),
   then the storage folder; turns automatic profiles on when accepted.
 - disable(parent) -- turns them off and says that nothing was deleted and
@@ -80,6 +82,10 @@ NOTICE = (
     "Turn automatic profiles on?")
 
 
+VAULT_NEEDED = ("Profiles are only saved while a vault is unlocked. Unlock a vault on the Vault tab, then "
+                "try again. Live View's Demo mode shows matches without saving anything.")
+
+
 def ask_to_enable(parent) -> bool:
     values = profile_storage.load()
     if not values["agreed"]:
@@ -129,6 +135,10 @@ def run_sync(parent, biometrics_tab, quiet_when_empty=False, on_done=None):
     values = profile_storage.load()
     if not values["enabled"]:
         messagebox.showinfo(APP_TITLE, "Turn automatic profiles on first.", parent=parent)
+        return
+    if not biometrics_tab.vault_unlocked():
+        if not quiet_when_empty:
+            messagebox.showinfo(APP_TITLE, VAULT_NEEDED, parent=parent)
         return
     try:
         records, key, store = biometrics_tab.identity_source()

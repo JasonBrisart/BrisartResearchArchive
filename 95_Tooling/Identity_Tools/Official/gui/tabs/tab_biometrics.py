@@ -17,6 +17,8 @@ Public interface:
     key, automatic-profile store) for Live View and automatic profiles;
     ValueError while the keyring is locked.
   - main_store() -> the enrolled-identities store; refresh_list().
+  - vault_unlocked() -> bool, replaced by app.py with the Vault tab's
+    is_unlocked; automatic-profile syncs save only while it is True.
   - "Automatic Profiles..." opens gui/widgets/auto_profiles_window.py; after
     an unlock, new files in the linked folders are sorted when the user
     turned "Check linked folders each time the keyring is unlocked" on.
@@ -189,6 +191,11 @@ class BiometricsTab(ttk.Frame):
         auto_store = profile_storage.open_store(profile_storage.load())
         records = profile_storage.combined_records(self._store_ref(), auto_store)
         return records, self._keyring.master_key, auto_store
+
+    def vault_unlocked(self) -> bool:
+        """Replaced by app.py with the Vault tab's is_unlocked; with no Vault
+        tab nothing counts as unlocked, so nothing is saved automatically."""
+        return False
 
     def main_store(self) -> IdentityStore:
         """The store of enrolled identities."""

@@ -30,12 +30,20 @@ with that modality against the profiles that have it enrolled and labelled
 with name and percentage, or "no reading" / "none enrolled".
 Every switch starts off on first launch.
 
+Demo mode shows everything -- up to three people, the face-part boxes,
+names and percentages, identified continuously -- and saves nothing.
+Outside demo mode, automatic profiles are created or strengthened only
+while a vault is unlocked on the Vault tab (vault_unlocked); with the vault
+locked Live View identifies and says once in the activity list that
+nothing is being saved.
+
 Public interface:
 - colour_ppm(frame, max_width) -> colour preview for RGB/BGR(A) frames, or
   None; region_caption(region) -> a region box's label.
 - class LiveViewWindow(tk.Toplevel)(master, source, name, identity_source,
-  main_store=None) -- main_store is where enrolled identities are saved
-  back when strengthened.
+  main_store=None, vault_unlocked=None) -- main_store is where enrolled
+  identities are saved back when strengthened; vault_unlocked() says
+  whether a vault is open (no callable means never, so nothing is saved).
   - ``source`` is a frame device source the Brisart Auto Detector can read
     (``camera:N``, ``tcp://...``).
   - ``identity_source()`` returns ``(records, master_key, store)`` -- every
@@ -264,10 +272,12 @@ class FrameReader:
 
 
 class LiveViewWindow(tk.Toplevel):
-    def __init__(self, master, source, name, identity_source, main_store=None):
+    def __init__(self, master, source, name, identity_source, main_store=None, vault_unlocked=None):
         super().__init__(master)
         self.title(f"Live View -- {name}")
         self.source, self.identity_source, self.main_store = source, identity_source, main_store
+        self.vault_unlocked = vault_unlocked or (lambda: False)
+        self._said_locked = False
         self._strengthened = {}               # identity id -> time.monotonic() of the last live capture added
         self._said = {}                       # box number -> the last collector status logged
         self._stop = threading.Event()
@@ -311,6 +321,9 @@ class LiveViewWindow(tk.Toplevel):
         ttk.Checkbutton(left, text="Look for up to three people", variable=self.several,
                         command=lambda: preferences.update(live_several=self.several.get())).pack(anchor="w",
                                                                                                     pady=(6, 0))
+        self.demo = tk.BooleanVar(value=False)              # never remembered: each window starts out of demo
+        ttk.Checkbutton(left, text="Demo mode (show everything, save nothing)", variable=self.demo,
+                        command=self._switch_demo).pack(anchor="w", pady=(6, 0))
         self.regions = tk.BooleanVar(value=remembered["live_regions"])
         ttk.Checkbutton(left, text="Also check eyes, iris and ears (each with its own box)", variable=self.regions,
                         command=lambda: preferences.update(live_regions=self.regions.get())).pack(anchor="w")
@@ -386,6 +399,16 @@ class LiveViewWindow(tk.Toplevel):
         self._reader.start()
         self._log(f"camera set to {choice}, {fps or 'best'} fps; reopening")
 
+    def _switch_demo(self):
+        self._clear_collectors()
+        self._log("demo mode on: every box, every face part, identified continuously; nothing is saved"
+                  if self.demo.get() else "demo mode off")
+
+    def save_allowed(self) -> bool:
+        """Profiles are created or strengthened only outside demo mode and
+        while a vault is unlocked on the Vault tab."""
+        return not self.demo.get() and bool(self.vault_unlocked())
+
     def _switch_auto(self):
         from gui.widgets import auto_profiles_window
         if self.auto_profiles.get():
@@ -398,13 +421,15 @@ class LiveViewWindow(tk.Toplevel):
     def _start_reader(self):
         self._reader.start()
 
-    def _identify(self, frame, people, settings, regions=False):
+    def _identify(self, frame, people, settings, regions=False, can_save=False):
         from biometrics.engine import auto_profiles
         from biometrics.engine.auto_profiles import UnknownFaceCollector
         try:
             records, key, store = self.identity_source()
             result = live_identify.identify_people(frame, records, key, people, regions=regions)
             result["made"], result["ask"], result["status"] = [], None, {}
+            if not can_save:
+                settings = None                             # demo mode or no open vault: look, never save
             if settings and settings["enabled"] and settings["strengthen"]:
                 result["made"] += self._strengthen(frame, result["people"], records, key, store, settings)
             if settings and settings["enabled"] and not self._asking:
@@ -496,7 +521,7 @@ class LiveViewWindow(tk.Toplevel):
             self._shown_times = [t for t in getattr(self, "_shown_times", []) if now - t < 2.0] + [now]
             rate = (len(self._shown_times) - 1) / max(0.001, now - self._shown_times[0])
             self.status.configure(text=f"{latest[0]['width']}x{latest[0]['height']} -- live, about {rate:.0f} fps shown")
-            if (self.continuous.get() and not self._identifying
+            if ((self.continuous.get() or self.demo.get()) and not self._identifying
                     and time.monotonic() - self._last_identify >= IDENTIFY_SECONDS):
                 self.identify_now()
         self.after(POLL_MS, self._tick)
@@ -543,8 +568,14 @@ class LiveViewWindow(tk.Toplevel):
         settings = profile_storage.load()                  # the switch may have changed in the other window
         if self.auto_profiles.get() != settings["enabled"]:
             self.auto_profiles.set(settings["enabled"])
-        threading.Thread(target=self._identify, args=(latest[0], 3 if self.several.get() else 1, settings,
-                                                      self.regions.get()),
+        demo, can_save = self.demo.get(), self.save_allowed()
+        if settings["enabled"] and not demo and not can_save and not self._said_locked:
+            self._said_locked = True
+            self._log("automatic profiles are on but nothing is saved until a vault is unlocked on the Vault tab")
+        elif can_save:
+            self._said_locked = False
+        threading.Thread(target=self._identify, args=(latest[0], 3 if (demo or self.several.get()) else 1, settings,
+                                                      demo or self.regions.get(), can_save),
                          daemon=True).start()
 
     def _show_result(self, result):
@@ -606,6 +637,13 @@ class LiveViewWindow(tk.Toplevel):
             self._log(f"{names[slot]} box: not saved; asking again in {NOT_NOW_SECONDS} seconds")
             if collector:
                 collector.clear()
+            self._asking = False
+            return
+
+        if not self.save_allowed():                        # the vault was locked while the question was open
+            if collector:
+                collector.clear()
+            self._log(f"{label} not saved: unlock a vault on the Vault tab first")
             self._asking = False
             return
 

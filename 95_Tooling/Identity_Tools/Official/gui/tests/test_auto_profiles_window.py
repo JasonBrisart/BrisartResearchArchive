@@ -93,6 +93,17 @@ class AutoProfilesWindowTests(unittest.TestCase):
         apw.ask_to_enable(None)
         self.assertEqual(profile_storage.load()["location"], "")
 
+    def test_sync_saves_nothing_without_an_open_vault(self):
+        profile_storage.update(enabled=True)
+        tab = mock.Mock()
+        tab.vault_unlocked.return_value = False
+        with mock.patch.object(apw.messagebox, "showinfo") as info:
+            apw.run_sync(None, tab)
+        self.assertIn("vault is unlocked", info.call_args.args[1])
+        tab.identity_source.assert_not_called()                          # nothing read, nothing saved
+        apw.run_sync(None, tab, quiet_when_empty=True)                    # the after-unlock sync stays quiet
+        self.assertEqual(info.call_count, 1)
+
     def test_turning_off_says_nothing_was_deleted(self):
         profile_storage.update(enabled=True, location=self.tmp.name)
         with mock.patch.object(apw.messagebox, "showinfo") as info:

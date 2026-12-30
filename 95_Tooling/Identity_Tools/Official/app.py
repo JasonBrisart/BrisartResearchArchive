@@ -117,11 +117,13 @@ class App(tk.Tk):
         notebook = ttk.Notebook(self)
         notebook.pack(fill="both", expand=True)
         biometrics_tab = BiometricsTab(notebook)
-        notebook.add(VaultTab(notebook, identity_source=biometrics_tab.identity_source), text="Vault")
+        vault_tab = VaultTab(notebook, identity_source=biometrics_tab.identity_source)
+        biometrics_tab.vault_unlocked = vault_tab.is_unlocked       # saving profiles needs an open vault
+        notebook.add(vault_tab, text="Vault")
         notebook.add(biometrics_tab, text="Biometrics")
         notebook.add(PackagesTab(notebook), text="Packages")
         notebook.add(HardwareTab(notebook, identity_source=biometrics_tab.identity_source,
-                                 main_store=biometrics_tab.main_store), text="Hardware")
+                                 main_store=biometrics_tab.main_store, vault_unlocked=vault_tab.is_unlocked), text="Hardware")
         menu_bar = tk.Menu(self)
         file_menu = tk.Menu(menu_bar, tearoff=False)
         file_menu.add_command(label="Exit", command=self.destroy)

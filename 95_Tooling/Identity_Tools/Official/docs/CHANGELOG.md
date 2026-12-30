@@ -4,6 +4,34 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.35.0] - 2026-12-30 - Official Live View Demo Mode, and Saving Profiles Only With a Vault Unlocked
+
+This release separates looking from keeping, in Official only. Live View gains a Demo mode that shows everything Identity Tools can see -- up to three people, the eye, iris and ear boxes, names and match percentages, identified continuously -- and saves nothing: no automatic profiles, no strengthening, no faces collected toward a new profile. Demo mode is off whenever Live View opens and is not remembered.
+
+Outside demo mode, automatic profiles are now created and strengthened only while a vault is unlocked on the Vault tab. With the vault locked, Live View still identifies and shows percentages, and says once in its activity list that nothing is being saved; a "create this profile?" question answered after the vault was locked saves nothing. Linked-folder syncs (Sync Now and sync after unlocking the keyring) also need an open vault. The vault only gates saving: profiles are still stored in the automatic-profile folder and the identity store, sealed under the biometrics keyring as before, not inside the vault file. Manual enrolment, Capture Still and the `biometrics/app.py auto-profiles` command are unchanged. Templates, keyring, vault, record and BRVID formats are unchanged. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`gui/widgets/live_view.py`:** the "Demo mode (show everything, save nothing)" switch; `save_allowed()` (not demo, and `vault_unlocked()` is True); `LiveViewWindow(..., vault_unlocked=None)` -- without the callable nothing is saved. In demo mode identification runs continuously with three boxes and the face-part boxes regardless of the other switches.
+- **`gui/tabs/tab_vault.py`:** `VaultTab.is_unlocked()`.
+- **`gui/tabs/tab_biometrics.py`:** `BiometricsTab.vault_unlocked()` (False until `app.py` connects it to the Vault tab).
+- **`gui/widgets/auto_profiles_window.py`:** `VAULT_NEEDED`; `run_sync()` stops before reading any file when no vault is unlocked (silently for the after-unlock sync).
+- **Tests:** `gui/tests/test_live_view.py` gains 2 (saving only outside demo with a vault open; identification without permission saves and collects nothing but still asks for every region); `gui/tests/test_auto_profiles_window.py` gains 1 (a sync with no open vault reads and saves nothing).
+
+### Changed
+
+- **`gui/widgets/live_view.py`:** `_identify()` takes `can_save`; when it is False the automatic-profile settings are not used for that pass. `_ask_to_save()` checks `save_allowed()` again after the answer.
+- **`app.py`:** passes the Vault tab's `is_unlocked` to the Biometrics and Hardware tabs; `gui/tabs/tab_hardware.py` passes it to Live View.
+- **Documentation:** headers of every touched file.
+
+### Tests
+
+The fast suite ran 978 tests without `97_Encryption` beside `95_Tooling`: 707 passed, 65 were skipped (desktop tests, because tkinter is unavailable here), and the 206 failures and errors are in `biometrics`, `crypto`, `packages` and `vault` -- the same count, with the same encryption-not-found cause, as 1.34.0. None is in the changed modules. The Live View and Automatic Profiles window tests, including the 3 new ones, were also run against stand-in tkinter modules and passed, as did a run of Live View itself: with the vault locked it identifies one box and saves nothing, in demo mode it identifies three boxes with face parts and saves nothing, and with a vault open saving is allowed.
+
+Not run: Live View, demo mode and the vault gate on a real display, camera or vault, because tkinter and `97_Encryption` are not available here.
+
+---
+
 ## [1.34.0] - 2026-12-30 - Official Everything Off at First Launch, Eye, Iris and Ear Boxes in Live View, and Camera Resolution and Frame Rate
 
 This release changes what Identity Tools does on its own and what Live View shows, in Official only. On first launch every automatic behaviour is off: automatic profiles, asking or saving, strengthening, folder grouping, syncing on unlock, continuous identification, the three-person boxes and the new face-part boxes. Turning automatic profiles on now asks which way to work -- ask before each new profile, or save new profiles automatically -- and that choice can be changed later. Settings files written by earlier releases keep their saved values.
