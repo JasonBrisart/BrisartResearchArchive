@@ -1,9 +1,5 @@
 # SST Curriculum: Slow
 
-## Coverage
-
-Slow runs continuously from 00_PreK through 26_Field_Stewardship. Fast retains the original K–12 bands and Levels E–I, ending at FieldStewardship. The Fast source does not contain a separate Pre-K folder; the full Pre-K entry is in Slow.
-
 ## Start here
 
 [Read the teaching and scope guidance](00_START_HERE/README.md)
@@ -63,9 +59,3 @@ Slow runs continuously from 00_PreK through 26_Field_Stewardship. Fast retains t
 - [25_Faculty: Research Leadership](25_Faculty/00_GRADE_OVERVIEW.md) (12 instructional units)
 
 - [26_Field_Stewardship: Evidence, Revision, and Preservation](26_Field_Stewardship/00_GRADE_OVERVIEW.md) (12 instructional units)
-
-## Scientific status
-
-SST is a proposed framework, not an established neural or clinical explanation. These invented activities illustrate concepts; they do not validate SST.
-
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
