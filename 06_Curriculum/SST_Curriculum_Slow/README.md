@@ -1,11 +1,5 @@
 # SST Curriculum: Slow
 
-Framework author: Jason Brisart · Brisart Research Archive · Source manuscript: June 2025 · Curriculum edition 1.1
-
-## Architecture correction
-
-This edition replaces the earlier shared-library design. It mirrors the supplied curriculum’s directories, level names, instructional numbering, file roles, quarter allocation, and paired materials. Subject-specific instructional filename suffixes and content are rewritten for SST. There is no Common library or Books wrapper.
-
 ## Coverage
 
 Slow runs continuously from 00_PreK through 26_Field_Stewardship. Fast retains the original K–12 bands and Levels E–I, ending at FieldStewardship. The Fast source does not contain a separate Pre-K folder; the full Pre-K entry is in Slow.
@@ -75,7 +69,3 @@ Slow runs continuously from 00_PreK through 26_Field_Stewardship. Fast retains t
 SST is a proposed framework, not an established neural or clinical explanation. These invented activities illustrate concepts; they do not validate SST.
 
 Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
-
-## Editorial limits
-
-This is an AI-assisted generated teaching edition, not a classroom-validated or independently literature-verified curriculum. Repeated lesson scaffolding is intentional. It is not a claim that every lesson is a separately researched textbook chapter. Source citations require bibliographic verification before being taught as evidence. No accreditation, degree equivalence, or clinical authorization is claimed.
