@@ -6,6 +6,9 @@ Purpose
 Enrollment: turning raw biometric input into a sealed, stored template.
 
 Public interface:
+- merge_identities(target, source, master_key) -> (record, moved) -- fold
+  one profile's templates and attachments into another (re-sealed for the
+  target's id); used when Live View finds one person under two profiles.
 - class EnrollmentError(ValueError) -- Raised when enrollment cannot proceed.
 - create_identity(identity_id, label, master_key) -- Create a fresh identity
   record bound to the current device.
@@ -378,3 +381,43 @@ def add_captures(record: dict, modality: str, paths, master_key: bytes,
     payload = dict(payload, extra_vectors=extras)
     envelope = seal_json(master_key, payload, context, new_generator(f"enrollment-{modality}"))
     return set_template(record, modality, envelope), len(added), refused
+
+
+def merge_identities(target: dict, source: dict, master_key: bytes) -> tuple:
+    """Fold everything in ``source`` into ``target`` (the same person found
+    under two profiles). Returns (new target record, [what moved]).
+
+    Templates and attachments are sealed to their own identity id, so each
+    is opened with the source's context and sealed again for the target. A
+    modality the target lacks is taken whole; one both have keeps the
+    target's first capture as the anchor and gains the source's captures,
+    up to MAX_CAPTURES. A template from another feature version is left
+    out. Attachment names already on the target get a "merged-" prefix.
+    The caller saves the target and deletes the source."""
+    from biometrics.engine import attachments
+    moved = []
+    record = target
+    for modality, envelope in source.get("templates", {}).items():
+        theirs = open_json(master_key, envelope, template_context(source["identity_id"], modality))
+        if theirs.get("template_version") != modalities.template_version(modality):
+            continue
+        context = template_context(record["identity_id"], modality)
+        mine = record.get("templates", {}).get(modality)
+        if mine is None:
+            payload = theirs
+        else:
+            payload = open_json(master_key, mine, context)
+            if payload.get("template_version") != theirs["template_version"]:
+                continue
+            extras = list(payload.get("extra_vectors", [])) + [theirs["vector"]] + list(theirs.get("extra_vectors", []))
+            payload = dict(payload, extra_vectors=extras[-(MAX_CAPTURES - 1):])
+        record = set_template(record, modality, seal_json(master_key, payload, context,
+                                                          new_generator(f"enrollment-{modality}")))
+        moved.append(modality)
+    for name in source.get("attachments", {}):
+        data = attachments.extract_attachment_bytes(source, name, master_key)
+        new_name = name if name not in record.get("attachments", {}) else f"merged-{name}"[:120]
+        record = attachments.attach_bytes(record, new_name, data, master_key)
+    if source.get("attachments"):
+        moved.append(f"{len(source['attachments'])} picture(s)")
+    return record, moved

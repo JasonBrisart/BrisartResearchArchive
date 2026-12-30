@@ -409,7 +409,7 @@ class VaultTab(ttk.Frame):
 
     def is_unlocked(self) -> bool:
         """True while a vault is open on this tab; automatic profiles are only
-        saved then (see gui/widgets/live_view.py and auto_profiles_window)."""
+        saved then (see gui/widgets/live_view.py)."""
         return self.service is not None and self.service.is_unlocked
 
     def _lock(self):

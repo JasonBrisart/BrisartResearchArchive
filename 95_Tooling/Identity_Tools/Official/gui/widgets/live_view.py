@@ -17,31 +17,26 @@ one row per person and part. Everything is automatic: identification
 runs every IDENTIFY_SECONDS, at the camera's best picture, with no
 settings to choose.
 
-With automatic profiles on (the same switch as Biometrics > Automatic
-Profiles; turning it on shows the storage notice first), a face that keeps
-appearing and matches nobody becomes a new numbered profile; while nobody
-has a face enrolled the first capture starts Profile 1 at once. Camera
-captures skip the capture-quality check (a rough start is built up by later
-captures); the photo/screen screen still applies. Live View asks first
-while "Ask before creating or saving profiles" is on, and a No leaves that
-person alone for NOT_NOW_SECONDS. With "Strengthen profiles" on, a
-recognised face also keeps enrolling its face and parts into its profile
-(see "One person, one profile" below). The "Picking up" table groups each person's face and parts under
-one row for that person. Everything made, strengthened or refused is written to
-the activity list. The picture and controls column scrolls (scroll bar,
-mouse wheel, or dragging an empty spot), and the dividers between the
-picture, the results, the table and the activity list can be dragged.
-Automatic profiles start off. All controls -- Restart Camera, Automatic
-profiles and the Camera picture resolution and frame rate (remembered,
-applied by reopening the camera) -- are on the right, above the results.
+Enrolment is automatic and has no switch. While a vault is unlocked on
+the Vault tab (vault_unlocked), every face followed is enrolled: a face
+that matches a profile, whose closest profile is within MERGE_MARGIN of a
+match, or that is still followed since it was tied to a profile, goes into
+that profile; any other face starts a new numbered profile ("Profile N")
+from one capture. When a face tied to an automatic profile then matches a
+different profile, the two are taken as one person and the automatic one
+is merged into the other (enrollment.merge_identities) and deleted. Every
+GROW_SECONDS each followed face's picture and the pictures of its ticked
+parts are saved, sealed, on its profile, and used to enrol or improve that
+part's template. With the vault locked, Live View identifies and draws
+everything and says once in the activity list that nothing is saved. With
+the biometrics keyring locked, faces are still found, boxed and followed,
+labelled "person N -- face found, keyring locked".
 
-Everything is always shown -- every face, the face-part boxes, names and
-percentages. Automatic profiles are created or strengthened only while a
-vault is unlocked on the Vault tab (vault_unlocked); with the vault locked
-Live View identifies and says once in the activity list that nothing is
-being saved. With the biometrics keyring locked, faces and face parts are
-still found, boxed and followed, labelled "person N -- face found, keyring
-locked", and the reason is logged once rather than on every attempt.
+"Scan for" (Face, Eye area, Iris, Ears; all ticked by default, remembered
+in preferences scan_parts) chooses which parts are identified, drawn and
+enrolled. The picture and controls column scrolls and the dividers can be
+dragged. Controls -- Scan for, and the Camera picture resolution and frame
+rate (remembered, applied by reopening the camera) -- are on the right.
 
 Right-hand side, top to bottom: controls; the decision line; "Profiles in
 view" (one row per face followed: profile, likelihood, result, in that
@@ -82,10 +77,10 @@ Depends on (project modules):
 - hardware.connectors.loader, contracts (reading frames)
 - biometrics.engine.live_identify (boxes, identification)
 - biometrics.engine.face_finder (find_faces, Tracker)
-- biometrics.engine.auto_profiles (UnknownFaceCollector, apply)
-- biometrics.engine.profile_storage (the automatic-profile switches)
-- gui.widgets.auto_profiles_window (ask_to_enable, disable)
-- biometrics.engine.enrollment (add_captures, live strengthening)
+- biometrics.engine.auto_profiles (AUTO_PREFIX, is_auto, profile numbers)
+- biometrics.engine.enrollment (create_identity, enroll_modality,
+  add_captures, merge_identities); biometrics.engine.attachments
+- gui.core.preferences (camera mode, scan_parts)
 Standard library: hashlib, threading, time, tkinter.
 Imported by: gui/tabs/tab_hardware.py, gui/widgets/face_unlock.py
 (FrameReader, preview_ppm).
@@ -102,7 +97,11 @@ Settings / parameters
   tables are refreshed at most this often. GRAY_SLOT -- the one middle box tried on
   cameras that send no colour; nothing is drawn there until a face is
   identified in it.
-- NOT_NOW_SECONDS = 60 -- how long a box is left alone after "No".
+- MERGE_MARGIN = 0.15 -- a closest profile scoring this far under its
+  threshold is taken as the same person (another view of them).
+- FACE_TALL = 1.3 -- a face box with no eyes found is cut to at most this
+  height for its width (face_box_limit); once the eyes were found, the
+  last eye-placed box is kept instead, so boxes do not balloon.
 - Face-part boxes are placed on the eyes found by face_finder.find_eyes
   (held steady per person by face_finder.SteadyEyes in _steady; the face
   box itself is rebuilt from those eyes, so face and parts move together;
@@ -114,12 +113,14 @@ Settings / parameters
 - One person, one profile: a face that made a profile (or matched one) is
   tied to it in _owners while it stays in view. Every GROW_SECONDS, while
   a vault is open, _grow enrols what was read of that face into that
-  profile: the face, the eye area, each iris and each ear -- a part the
+  profile: the face, the eye area, each iris and each ear that is ticked
+  under Scan for -- a part the
   profile does not have yet is enrolled (enrollment.enroll_modality), one
   it has gains a capture (enrollment.add_captures, CONTINUITY_MARGIN while
-  the face is followed without a match). Each saved capture also keeps its
-  picture as a sealed attachment on the profile ("live-<part>-<n>.pgm"),
-  PHOTOS_PER_PART per part, the oldest replaced. The tie ends when the face
+  the face is followed without a match). Every picture taken is kept as a
+  sealed attachment on the profile ("live-<part>-<n>.pgm") whether or not
+  it improved the template, PHOTOS_PER_PART per part, the oldest replaced.
+  A new profile from which nothing could be enrolled is not kept. The tie ends when the face
   leaves the picture.
 - LOG_LINES = 200 -- activity lines kept.
 - PALETTE -- ten profile colours; UNKNOWN red, UNSURE amber, EMPTY grey.
@@ -130,15 +131,16 @@ Edge cases
   another, so the window never waits for the camera or the matcher; only
   the newest frame is kept.
 - A camera that stops sending frames shows the reason in the status line
-  and the reader stops; Restart Camera tries again.
+  and the reader stops; Apply under Camera picture reopens it.
 - A locked keyring or no enrolled faces is shown in the decision line;
   the preview, face boxes and both tables keep running.
 - A face missed for a moment by the face finder keeps its box (face_finder
   Tracker, up to 1 second), so boxes do not blink.
 - The same profile best-matching two boxes is shown only in the box that
   scores higher; the other is amber "same as ...".
-- While a "create a profile?" question is open, no other is asked.
-- Closing the window removes any unknown-face crops still being collected.
+- A face flagged as a photo or screen is not saved.
+- Only automatic profiles are merged away; an enrolled identity is never
+  deleted by a merge.
 - Closing the window stops both threads. The camera itself stays
   connected; Disconnect in the Hardware tab closes it.
 
@@ -146,8 +148,11 @@ Known limitations
 -----------------
 - Faces are found by skin colour (face_finder, KI-053); gray and infrared
   cameras are checked in the middle of the picture only.
-- Face parts are placed by face proportions inside the face box (KI-051),
-  not found separately.
+- Face parts are placed from the eyes (KI-051); with no eyes found, no
+  parts are drawn.
+- Automatic enrolment trusts tracking: if the tracker moves from one
+  person to another while followed, that view can go into the wrong
+  profile (the CONTINUITY_MARGIN check limits this, it does not prevent it).
 - Each face and each part costs one identification against every
   profile, so several people with parts on take many times as long as one
   face alone.
@@ -167,14 +172,13 @@ import hashlib
 import threading
 import time
 import tkinter as tk
-from tkinter import messagebox, ttk
+from tkinter import ttk
 
 from biometrics.engine import live_identify
 
 PREVIEW_WIDTH = 640
 IDENTIFY_SECONDS = 2.0
 POLL_MS = 15
-NOT_NOW_SECONDS = 60
 LOG_LINES = 200
 PALETTE = ("#2e7d32", "#1565c0", "#6a1b9a", "#00838f", "#ad1457", "#ef6c00", "#5d4037", "#558b2f",
            "#283593", "#00695c")
@@ -182,7 +186,10 @@ UNKNOWN, UNSURE, EMPTY = "#d32f2f", "#f9a825", "#9e9e9e"
 FIND_SECONDS = 0.1
 TABLE_SECONDS = 0.5
 GROW_SECONDS = 3           # a followed face adds a capture to its profile at most this often
-PHOTOS_PER_PART = 12       # sealed pictures kept per profile per part; the oldest is replaced
+PHOTOS_PER_PART = 40       # sealed pictures kept per profile per part; the oldest is replaced
+MERGE_MARGIN = 0.15        # a closest profile this far under its threshold is taken as the same person
+SCAN_LABELS = {"face": "Face", "periocular": "Eye area", "iris": "Iris", "ear": "Ears"}
+FACE_TALL = 1.3            # a face box without eyes is at most this tall for its width
 GRAY_SLOT = 0              # the one middle box tried on cameras without colour
 
 
@@ -198,6 +205,14 @@ DECISION_TEXT = {
     "no_faces_enrolled": "No identity has a face enrolled yet",
     "duplicate": "Same profile as another box ({label}, {percent}%) -- not counted twice",
 }
+
+
+def face_box_limit(box: tuple) -> tuple:
+    """A skin-colour box with no eyes found yet, cut to a face's shape: no
+    taller than FACE_TALL times its width, kept at the top (the head), so
+    neck, shoulders or a pillow do not stretch it."""
+    left, top, right, bottom = box
+    return (left, top, right, min(bottom, top + int(FACE_TALL * (right - left))))
 
 
 def colour_ppm(frame: dict, max_width: int = PREVIEW_WIDTH):
@@ -381,17 +396,16 @@ class LiveViewWindow(tk.Toplevel):
         self.vault_unlocked = vault_unlocked or (lambda: False)
         self._said_locked = False
         self._strengthened = {}               # identity id -> time.monotonic() of the last live capture added
-        self._said = {}                       # box number -> the last collector status logged
         self._stop = threading.Event()
         self._identifying = False
-        self._asking = False
         self._last_identify = 0.0
         self._photo = None
         self._scale = 1
         from gui.core import preferences
         self._reader = FrameReader(source, max_fps=preferences.load()["camera_fps"])
-        self._collectors = {}                 # box number -> UnknownFaceCollector
-        self._not_now = {}                    # box number -> time.monotonic() until which it is left alone
+        self._owners = {}                     # person number -> the profile that face is being built into
+        self._last_face = {}                  # person number -> last face box placed from the eyes
+        self._scan_parts = list(preferences.load()["scan_parts"])
         from biometrics.engine.face_finder import Tracker
         self._tracker, self._tracked, self._tracked_size, self._found_at = Tracker(), [], None, -1e9
         self._results = {}                    # person number -> their latest identification, kept while followed
@@ -404,7 +418,6 @@ class LiveViewWindow(tk.Toplevel):
 
     # ------------------------------------------------------------ layout
     def _build(self):
-        from biometrics.engine import profile_storage
         # picture and controls | results, with a divider that can be dragged
         panes = ttk.Panedwindow(self, orient="horizontal")
         panes.pack(fill="both", expand=True, padx=10, pady=10)
@@ -420,11 +433,8 @@ class LiveViewWindow(tk.Toplevel):
         self.status.pack(anchor="w")
 
         controls = ttk.Frame(right, padding=(8, 0, 0, 0))     # every control sits on the right
-        ttk.Button(controls, text="Restart Camera", command=self._start_reader).pack(anchor="w")
-        self.auto_profiles = tk.BooleanVar(value=profile_storage.load()["enabled"])
-        self._check(controls, "Automatic profiles (make a profile for anyone not recognised; saved only "
-                              "while a vault is unlocked)", self.auto_profiles, self._switch_auto)
         from gui.core import preferences
+        self._build_scan_choice(controls)
         self._build_camera_settings(controls, preferences.load())
         top = ttk.Frame(right, padding=(8, 0, 0, 0))
         self.decision = ttk.Label(top, text="Waiting for the first identification...",
@@ -440,7 +450,7 @@ class LiveViewWindow(tk.Toplevel):
         self.parts = self._table(parts, (("person", "Person", 80), ("part", "Part", 90),
                                          ("modality", "Modality", 85), ("found", "What it found", 180)), 8)
         bottom = ttk.Frame(right, padding=(8, 0, 0, 0))
-        ttk.Label(bottom, text="Automatic profiles -- activity").pack(anchor="w", pady=(4, 0))
+        ttk.Label(bottom, text="Activity -- what was enrolled and saved").pack(anchor="w", pady=(4, 0))
         self.activity = tk.Listbox(bottom, height=7, activestyle="none")
         activity_scroll = ttk.Scrollbar(bottom, orient="vertical", command=self.activity.yview)
         self.activity.configure(yscrollcommand=activity_scroll.set)
@@ -552,89 +562,115 @@ class LiveViewWindow(tk.Toplevel):
         only while a vault is unlocked on the Vault tab."""
         return bool(self.vault_unlocked())
 
-    def _switch_auto(self):
-        from gui.widgets import auto_profiles_window
-        if self.auto_profiles.get():
-            self.auto_profiles.set(auto_profiles_window.ask_to_enable(self))
-        else:
-            auto_profiles_window.disable(self)
-            self._clear_collectors()
+    def _build_scan_choice(self, parent):
+        """"Scan for" ticks: only the ticked parts are identified, drawn and
+        enrolled. Remembered in preferences (scan_parts)."""
+        box = ttk.LabelFrame(parent, text="Scan for", padding=6)
+        box.pack(fill="x")
+        self._scan_vars = {}
+        for modality in SCAN_LABELS:
+            var = tk.BooleanVar(value=modality in self._scan_parts)
+            self._scan_vars[modality] = var
+            ttk.Checkbutton(box, text=SCAN_LABELS[modality], variable=var,
+                            command=self._scan_changed).pack(side="left", padx=(0, 8))
+
+    def _scan_changed(self):
+        from gui.core import preferences
+        self._scan_parts = [m for m, var in self._scan_vars.items() if var.get()]
+        preferences.update(scan_parts=self._scan_parts)
+        self._log("scanning for: " + (", ".join(SCAN_LABELS[m] for m in self._scan_parts) or "nothing"))
 
     # ------------------------------------------------------------ threads
     def _start_reader(self):
         self._reader.start()
 
-    def _identify(self, frame, boxes, settings, regions=False, can_save=False):
-        from biometrics.engine import auto_profiles
-        from biometrics.engine.auto_profiles import UnknownFaceCollector
+    def _identify(self, frame, boxes, parts, can_save=False):
+        """Identify every followed face, then -- while a vault is open --
+        enrol it automatically. A face that matches a profile, or whose
+        closest profile is within MERGE_MARGIN of a match, or that is still
+        followed since it was tied to a profile, goes into that profile; any
+        other face starts a new numbered profile from this one capture. When
+        a face tied to one profile then matches another, the two are one
+        person and the automatic one is merged into the other (_merge)."""
         try:
             records, key, store = self.identity_source()
-            result = live_identify.identify_people(frame, records, key, regions=regions, boxes=boxes)
-            result["made"], result["ask"], result["status"] = [], None, {}
-            if not can_save:
-                settings = None                             # no open vault: show everything, save nothing
-            if settings and settings["enabled"] and not self._asking:
-                ids = [r["identity_id"] for r in records]
+            result = live_identify.identify_people(frame, records, key, regions=True, boxes=boxes, parts=parts)
+            result["made"] = []
+            if can_save:
                 present = {p["slot"] for p in result["people"]}
-                for slot in list(self._collectors):
-                    if slot not in present:
-                        self._collectors.pop(slot).clear()
-                owners = self._owners = getattr(self, "_owners", {})
+                owners = self._owners
                 for slot in list(owners):
                     if slot not in present:
                         owners.pop(slot)                     # left the picture: the tie ends
                 for person in result["people"]:
-                    slot = person["slot"]
-                    best = person.get("best") or {}
-                    if person["decision"] == "match":
-                        owners[slot] = best["identity_id"]
-                        if settings["strengthen"]:
-                            result["made"] += self._grow(frame, person, owners[slot], records, key, store,
-                                                         settings, matched=True)
-                        continue
-                    if slot in owners and owners[slot] in {r["identity_id"] for r in records}:
-                        # the same face, followed without a break since it made or matched
-                        # this profile: its captures go into that profile, not a new one
-                        result["made"] += self._grow(frame, person, owners[slot], records, key, store, settings)
-                        result["status"][slot] = f"building {owners[slot]} from the face being followed"
-                        continue
-                    if self._not_now.get(slot, 0) > time.monotonic():
-                        continue
-                    collector = self._collectors.setdefault(slot, UnknownFaceCollector())
-                    planned = collector.offer(frame, person, ids, person["box"])
-                    result["status"][slot] = collector.status
-                    if planned is None:
-                        continue
-                    if settings["ask_each"]:
-                        result["ask"] = (slot, planned, store, key, records)
-                        self._asking = True
-                        break
-                    result["made"] += auto_profiles.apply(planned, store, key, records, main_store=self.main_store,
-                                                          relaxed=True)
-                    owners[slot] = planned["people"][0]["identity_id"]
-                    self._collectors.pop(slot).clear()
-                    ids += [p["identity_id"] for p in planned["people"]]
+                    result["made"] += self._enrol(frame, person, records, key, store, parts)
         except Exception as exc:                            # noqa: BLE001 - shown in the window
             result = {"error": str(exc)}
         self.after(0, lambda: self._show_result(result))
 
-    def _grow(self, frame, person, who, records, key, store, settings, matched=False) -> list:
-        """Enrol what was read of a followed face into the profile it is tied
-        to, at most every GROW_SECONDS: the face, then each part its own
-        reader could read (eye area, irises, ears). A part the profile lacks
-        is enrolled; one it has gains a capture, checked against that part's
-        first capture (with CONTINUITY_MARGIN when the face is followed but
-        not matched, so a different face cannot be added). Each added
-        capture's picture is sealed onto the profile. Saved to the store the
-        profile came from."""
+    def _enrol(self, frame, person, records, key, store, parts) -> list:
+        from biometrics.engine import auto_profiles, enrollment
+        slot, best = person["slot"], person.get("best") or {}
+        ids = {r["identity_id"] for r in records}
+        tied = self._owners.get(slot) if self._owners.get(slot) in ids else None
+        lines = []
+        if any((r.get("presentation_attack") or {}).get("is_attack") for r in person.get("results", [])):
+            return [f"person {slot}: not saved -- the face check flagged a photo or screen"]
+        if person["decision"] == "match":
+            who, matched = best["identity_id"], True
+            if tied and tied != who and auto_profiles.is_auto(tied):
+                lines += self._merge(tied, who, records, key, store)
+        elif tied:
+            who, matched = tied, False
+        elif best and best.get("score", 0) >= best.get("threshold", 1) - MERGE_MARGIN:
+            who, matched = best["identity_id"], False         # close enough: the same person, another view
+        elif person["decision"] in ("no_match", "no_faces_enrolled"):
+            who = next(auto_profiles._next_numbers(ids))
+            who = f"{auto_profiles.AUTO_PREFIX}{who:04d}"
+            record = enrollment.create_identity(who, f"Profile {int(who[len(auto_profiles.AUTO_PREFIX):])}", key)
+            records.append(record)
+            lines.append(f"person {slot}: new profile {record['label']} started")
+            matched = True                                   # its first capture becomes the anchor
+        else:
+            return lines                                     # ambiguous or a duplicate: wait for a clearer view
+        self._owners[slot] = who
+        return lines + self._grow(frame, person, who, records, key, store, parts, matched)
+
+    def _merge(self, source_id, target_id, records, key, store) -> list:
+        from biometrics.engine import enrollment
+        source = next((r for r in records if r["identity_id"] == source_id), None)
+        target = next((r for r in records if r["identity_id"] == target_id), None)
+        if source is None or target is None:
+            return []
+        try:
+            merged, moved = enrollment.merge_identities(target, source, key)
+        except Exception as exc:                            # noqa: BLE001 - reported, nothing deleted
+            return [f"{source.get('label', source_id)} not merged into {target.get('label', target_id)}: {exc}"]
+        self._store_for(target_id, store).save(merged)
+        store.delete(source_id)
+        records[:] = [merged if r["identity_id"] == target_id else r for r in records if r["identity_id"] != source_id]
+        return [f"{source.get('label', source_id)} was the same person: merged into "
+                f"{target.get('label', target_id)} ({', '.join(moved) or 'nothing new'})"]
+
+    def _store_for(self, who, store):
+        main_ids = set(self.main_store.list_identity_ids()) if self.main_store is not None else set()
+        return self.main_store if who in main_ids and self.main_store is not None else store
+
+    def _grow(self, frame, person, who, records, key, store, parts, matched=False) -> list:
+        """Enrol what was read of a face into profile ``who``, at most every
+        GROW_SECONDS: the face and each ticked part its reader could read.
+        A part the profile lacks is enrolled; one it has gains a capture
+        when it matches that part's first capture (CONTINUITY_MARGIN lower
+        when the face is followed but not matched). Every picture taken is
+        kept, sealed, on the profile whether or not it improved a template
+        (_keep_photo). Saved to the store the profile came from."""
         import os
         import shutil
         import tempfile
         from biometrics.codecs import pgm
-        from biometrics.engine import attachments, enrollment, face_finder, profile_storage
+        from biometrics.engine import attachments, enrollment, face_finder
         record = next((r for r in records if r["identity_id"] == who), None)
-        if (record is None or profile_storage.is_paused(settings, who)
-                or time.monotonic() - self._strengthened.get(who, -1e9) < GROW_SECONDS):
+        if record is None or time.monotonic() - self._strengthened.get(who, -1e9) < GROW_SECONDS:
             return []
         self._strengthened[who] = time.monotonic()
         label = record.get("label", who)
@@ -642,40 +678,43 @@ class LiveViewWindow(tk.Toplevel):
         gray = face_finder.gray_picture(frame)
         if gray is None:
             return []
-        parts = [("face", "face", person["box"])]
-        parts += [(r["region"], r["modality"], r["box"]) for r in person.get("regions", [])
-                  if r["decision"] != "no_reading"]
+        shots = [("face", "face", person["box"])] if "face" in parts else []
+        shots += [(r["region"], r["modality"], r["box"]) for r in person.get("regions", [])
+                  if r["decision"] != "no_reading" and r["modality"] in parts]
         folder = tempfile.mkdtemp(prefix="brisart-enrol-")
-        added, lines = [], []
+        improved, photos, lines = [], 0, []
         try:
             os.chmod(folder, 0o700)
-            for name, modality, box in parts:
+            for name, modality, box in shots:
                 try:
                     w, h, pixels = live_identify.crop(frame["width"], frame["height"], gray, box)
                     path = os.path.join(folder, f"{modality}.pgm")
                     pgm.write_pgm(path, w, h, pixels)
-                    if not live_identify.has_modality(record, modality):
-                        record = enrollment.enroll_modality(record, modality, [path], key,
-                                                            allow_low_quality=True)
-                        lines.append(f"{label}: {name} enrolled")
-                    else:
-                        record, count, refused = enrollment.add_captures(record, modality, [path], key,
-                                                                         allow_low_quality=True, margin=margin)
-                        if not count:
-                            if refused and name == "face":
-                                lines.append(f"{label}: face capture not added -- {refused[0][1]}")
-                            continue
                     with open(path, "rb") as handle:
                         record = self._keep_photo(record, name, handle.read(), key, attachments)
-                    added.append(name)
+                    photos += 1
+                    if not live_identify.has_modality(record, modality):
+                        record = enrollment.enroll_modality(record, modality, [path], key, allow_low_quality=True)
+                        improved.append(f"{name} enrolled")
+                    else:
+                        record, count, _refused = enrollment.add_captures(record, modality, [path], key,
+                                                                          allow_low_quality=True, margin=margin)
+                        if count:
+                            improved.append(name)
                 except (enrollment.EnrollmentError, ValueError, OSError) as exc:
-                    if name == "face":
-                        lines.append(f"{label}: face capture not added -- {exc}")
-            if added:
-                main_ids = set(self.main_store.list_identity_ids()) if self.main_store is not None else set()
-                (self.main_store if who in main_ids and self.main_store is not None else store).save(record)
+                    if name == "face" and not live_identify.has_modality(record, "face"):
+                        lines.append(f"{label}: face not enrolled yet -- {exc}")
+            if not record.get("templates"):
+                # nothing could be enrolled from this face: no empty profile is kept
+                records[:] = [r for r in records if r["identity_id"] != who or r.get("templates")]
+                return lines
+            if photos:
+                self._store_for(who, store).save(record)
                 records[:] = [record if r["identity_id"] == who else r for r in records]
-                lines.append(f"{label}: saved {', '.join(added)}")
+                if not any(r["identity_id"] == who for r in records):
+                    records.append(record)
+                lines.append(f"{label}: {photos} picture(s) saved"
+                             + (f"; improved {', '.join(improved)}" if improved else ""))
             return lines
         finally:
             shutil.rmtree(folder, ignore_errors=True)
@@ -786,32 +825,32 @@ class LiveViewWindow(tk.Toplevel):
                 eyes = self._steady[slot].update(face_finder.eyes_near(frame, box))
                 self._eyes[slot] = eyes
                 # face box and part boxes both come from the steady eyes, so they move together
-                placed.append((slot, face_finder.face_from_eyes(eyes, frame["width"], frame["height"])
-                               if eyes else box))
+                if eyes:
+                    box = face_finder.face_from_eyes(eyes, frame["width"], frame["height"])
+                    self._last_face[slot] = box
+                else:
+                    box = self._last_face.get(slot) or face_box_limit(box)
+                placed.append((slot, box))
             self._tracked = placed
             following = {slot for slot, _ in self._tracked}
             self._results = {slot: p for slot, p in self._results.items() if slot in following}
         return self._tracked
 
     def identify_now(self):
-        from biometrics.engine import profile_storage
         latest = self._reader.latest
         if latest is None or self._identifying:
             return
         self._identifying = True
         self._last_identify = time.monotonic()
-        settings = profile_storage.load()                  # the switch may have changed in the other window
-        if self.auto_profiles.get() != settings["enabled"]:
-            self.auto_profiles.set(settings["enabled"])
         can_save = self.save_allowed()
-        if settings["enabled"] and not can_save and not self._said_locked:
+        if not can_save and not self._said_locked:
             self._said_locked = True
-            self._log("automatic profiles are on but nothing is saved until a vault is unlocked on the Vault tab")
-        elif can_save:
+            self._log("identifying only: nothing is enrolled or saved until a vault is unlocked on the Vault tab")
+        elif can_save and self._said_locked:
             self._said_locked = False
+            self._log("vault open: enrolling and saving automatically")
         boxes = list(self._follow(latest[0]))
-        threading.Thread(target=self._identify, args=(latest[0], boxes, settings,
-                                                      True, can_save),
+        threading.Thread(target=self._identify, args=(latest[0], boxes, list(self._scan_parts), can_save),
                          daemon=True).start()
 
     def _show_result(self, result):
@@ -850,58 +889,8 @@ class LiveViewWindow(tk.Toplevel):
         self.decision.configure(text=text)
         for line in result.get("made", []):
             self._log(line)
-        for slot, status in result.get("status", {}).items():
-            if self._said.get(slot) != status:
-                self._said[slot] = status
-                self._log(f"{names[slot]}: {status}")
-        if result.get("ask"):
-            self._ask_to_save(names, *result["ask"])
-
-    def _ask_to_save(self, names, slot, planned, store, key, records):
-        from biometrics.engine import auto_profiles, profile_storage
-        label = planned["people"][0]["label"]
-        where = profile_storage.location(profile_storage.load())
-        yes = messagebox.askyesno(
-            "Automatic Profiles", f"{names[slot].capitalize()} is not recognised.\n\n"
-                                  f"Create {label} for them? Their face template is stored, sealed, in {where}.",
-            parent=self)
-        collector = self._collectors.pop(slot, None)
-        if not yes:
-            self._not_now[slot] = time.monotonic() + NOT_NOW_SECONDS
-            self._log(f"{names[slot]}: not saved; asking again in {NOT_NOW_SECONDS} seconds")
-            if collector:
-                collector.clear()
-            self._asking = False
-            return
-
-        if not self.save_allowed():                        # the vault was locked while the question was open
-            if collector:
-                collector.clear()
-            self._log(f"{label} not saved: unlock a vault on the Vault tab first")
-            self._asking = False
-            return
-
-        def save():
-            try:
-                lines = auto_profiles.apply(planned, store, key, records, main_store=self.main_store, relaxed=True)
-                self._owners = getattr(self, "_owners", {})
-                self._owners[slot] = planned["people"][0]["identity_id"]
-            except Exception as exc:                        # noqa: BLE001 - shown in the window
-                lines = [f"{label} not saved: {exc}"]
-            finally:
-                if collector:
-                    collector.clear()
-            self.after(0, lambda: (self.decision.configure(text="Saved: " + "; ".join(lines)),
-                                   [self._log(line) for line in lines], setattr(self, "_asking", False)))
-        threading.Thread(target=save, daemon=True).start()
-
-    def _clear_collectors(self):
-        for collector in self._collectors.values():
-            collector.clear()
-        self._collectors = {}
 
     def close(self):
         self._stop.set()
         self._reader.stop()
-        self._clear_collectors()
         self.destroy()

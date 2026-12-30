@@ -121,24 +121,53 @@ class SavingNeedsAVaultTests(unittest.TestCase):
         self.assertTrue(self.window(True).save_allowed())
         self.assertFalse(self.window(False).save_allowed())           # vault locked: shown, not saved
 
-    def test_identify_without_permission_saves_nothing(self):
+    def test_identify_without_a_vault_saves_nothing(self):
         from unittest import mock
         view = self.window(False)
         view.identity_source = lambda: ([], b"k" * 32, None)
-        view.main_store, view._asking, view._collectors, view._not_now = None, False, {}, {}
+        view.main_store, view._owners = None, {}
         shown = []
         view.after = lambda delay, call: call()
         view._show_result = shown.append
         person = {"slot": 0, "box": (0, 0, 4, 4), "decision": "no_match", "best": None, "results": []}
-        settings = {"enabled": True, "strengthen": True, "ask_each": False, "paused": []}
         with mock.patch.object(live_view.live_identify, "identify_people",
                                return_value={"people": [person], "empty": []}) as identify, \
-                mock.patch("biometrics.engine.auto_profiles.apply") as apply:
-            view._identify({"width": 4, "height": 4}, 3, settings, regions=True, can_save=False)
-        apply.assert_not_called()
-        self.assertEqual(view._collectors, {})                       # no faces even collected
+                mock.patch.object(live_view.LiveViewWindow, "_enrol") as enrol:
+            view._identify({"width": 4, "height": 4}, [], ["face"], can_save=False)
+        enrol.assert_not_called()
         self.assertEqual(shown[0]["made"], [])
-        self.assertTrue(identify.call_args.kwargs["regions"])        # but everything is still shown
+        self.assertEqual(identify.call_args.kwargs["parts"], ["face"])  # still identified and shown
+
+    def test_a_close_profile_takes_the_face_instead_of_a_new_profile(self):
+        from unittest import mock
+        view = self.window(True)
+        view._owners = {}
+        best = {"identity_id": "auto-0001", "score": 0.80, "threshold": 0.90}
+        person = {"slot": 3, "box": (0, 0, 4, 4), "decision": "no_match", "best": best, "results": []}
+        with mock.patch.object(live_view.LiveViewWindow, "_grow", return_value=["grown"]) as grow:
+            lines = view._enrol({}, person, [{"identity_id": "auto-0001"}], b"k", None, ["face"])
+        self.assertEqual((lines, view._owners), (["grown"], {3: "auto-0001"}))
+        self.assertFalse(grow.call_args.args[-1])                       # not a match: continuity margin
+
+    def test_a_tied_automatic_profile_is_merged_when_the_face_matches_another(self):
+        from unittest import mock
+        view = self.window(True)
+        view._owners = {1: "auto-0004"}
+        person = {"slot": 1, "box": (0, 0, 4, 4), "decision": "match", "results": [],
+                  "best": {"identity_id": "jason", "score": 0.95, "threshold": 0.9}}
+        records = [{"identity_id": "auto-0004"}, {"identity_id": "jason"}]
+        with mock.patch.object(live_view.LiveViewWindow, "_grow", return_value=[]), \
+                mock.patch.object(live_view.LiveViewWindow, "_merge", return_value=["merged"]) as merge:
+            lines = view._enrol({}, person, records, b"k", None, ["face"])
+        merge.assert_called_once_with("auto-0004", "jason", records, b"k", None)
+        self.assertEqual((lines, view._owners[1]), (["merged"], "jason"))
+
+
+@unittest.skipIf(live_view is None, "requires tkinter")
+class FaceBoxLimitTests(unittest.TestCase):
+    def test_a_tall_skin_box_is_cut_to_a_face_shape(self):
+        self.assertEqual(live_view.face_box_limit((100, 50, 300, 600)), (100, 50, 300, 50 + 260))
+        self.assertEqual(live_view.face_box_limit((0, 0, 100, 90)), (0, 0, 100, 90))
 
 
 if __name__ == "__main__":

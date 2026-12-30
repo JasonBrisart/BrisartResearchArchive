@@ -242,7 +242,8 @@ def region_boxes(face_box: tuple, width: int, height: int, eyes=None) -> list:
     return found
 
 
-def identify_regions(frame: dict, gray: bytes, face_box: tuple, records: list, master_key: bytes) -> list:
+def identify_regions(frame: dict, gray: bytes, face_box: tuple, records: list, master_key: bytes,
+                     parts=None) -> list:
     """Each REGION of one face identified with its own modality against the
     profiles that have it enrolled. A region whose crop the reader cannot
     use (an iris too small to find at webcam resolution, an ear hidden by
@@ -255,6 +256,8 @@ def identify_regions(frame: dict, gray: bytes, face_box: tuple, records: list, m
     if not eyes:
         return out
     for name, modality, box in region_boxes(face_box, frame["width"], frame["height"], eyes):
+        if parts is not None and modality not in parts:
+            continue                                    # not ticked under "Scan for"
         enrolled = [r for r in records if has_modality(r, modality)]
         w, h, pixels = crop(frame["width"], frame["height"], gray, box)
         if not enrolled:
@@ -286,10 +289,11 @@ def identify(frame: dict, records: list, master_key: bytes) -> dict:
 
 
 def identify_people(frame: dict, records: list, master_key: bytes, people: int = MAX_PEOPLE,
-                    regions: bool = False, boxes: list = None) -> dict:
+                    regions: bool = False, boxes: list = None, parts=None) -> dict:
     """Identify each face. boxes, when given, is [(track_id, box), ...]
     from face_finder (the track id becomes the result's "slot"); without it
-    the fixed slots() boxes are used."""
+    the fixed slots() boxes are used. parts, when given, limits the face
+    parts identified to those modalities."""
     gray = contracts.eight_bit(frame)
     found, empty = [], []
     placed = boxes if boxes is not None else list(enumerate(slots(frame["width"], frame["height"], people)))
@@ -301,7 +305,7 @@ def identify_people(frame: dict, records: list, master_key: bytes, people: int =
         result = _identify_crop(box, w, h, pixels, records, master_key)
         result["slot"] = slot
         if regions:
-            result["regions"] = identify_regions(frame, gray, box, records, master_key)
+            result["regions"] = identify_regions(frame, gray, box, records, master_key, parts)
         found.append(result)
     owners = {}
     for result in sorted(found, key=lambda r: -(r["best"] or {}).get("score", 0.0)):

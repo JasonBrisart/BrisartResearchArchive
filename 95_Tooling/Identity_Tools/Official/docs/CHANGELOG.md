@@ -4,6 +4,34 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.47.0] - 2026-12-30 - Official Always-On Live Enrolment, Profile Merging, and Scan For
+
+This release makes Live View enrol automatically with no switch, merges one person's two profiles into one, keeps every picture it takes, adds "Scan for" choices, and removes the Automatic Profiles window and the Restart Camera button, in Official only.
+
+Saving still needs an unlocked vault; with it locked, Live View identifies and draws everything and saves nothing. The record format, matcher and thresholds are unchanged. The `biometrics auto-profiles` command stays for importing folders and for `--purge`. Percentages are matcher scores, not probabilities. LTS-2028 is not affected.
+
+### Added
+- `gui/widgets/live_view.py`: `_enrol()` runs for every followed face while a vault is open. A matching face goes into its profile; a face whose closest profile is within `MERGE_MARGIN` (0.15) of its threshold goes into that profile as another view; a face still tied to a profile stays with it; any other unrecognised face starts a new "Profile N" from one capture. This replaces the three-agreeing-captures collector that kept reporting "they do not agree yet".
+- `biometrics/engine/enrollment.py`: `merge_identities(target, source, master_key)` folds one profile's templates and attachments into another, re-sealing each for the target's id. A shared modality keeps the target's first capture as its anchor. `gui/widgets/live_view.py` `_merge()` uses it when a face tied to an automatic profile matches a different profile, then deletes the automatic one. Enrolled identities are never deleted by a merge.
+- `gui/widgets/live_view.py`: "Scan for" ticks (Face, Eye area, Iris, Ears) choose which parts are identified, drawn and enrolled; remembered as `scan_parts` in `gui/core/preferences.py` (`SCAN_PARTS`, all on by default).
+- `gui/widgets/live_view.py`: `face_box_limit()` and `FACE_TALL` (1.3). A face box with no eyes found keeps the last eye-placed box for that person, or is cut to a face's shape, so it no longer stretches over the neck, shoulders or pillow.
+
+### Changed
+- `gui/widgets/live_view.py`: `_grow()` saves every picture it takes (face and each ticked part) as a sealed `live-<part>-<n>.pgm` attachment whether or not it improved a template; `PHOTOS_PER_PART` is 40 (was 12). A new profile from which nothing could be enrolled is not kept.
+- `biometrics/engine/live_identify.py`: `identify_people()` and `identify_regions()` take `parts` to limit which modalities are identified.
+- `biometrics/app.py`: `auto-profiles --sync` is removed with the linked-folder settings it relied on.
+
+### Removed
+- `gui/widgets/auto_profiles_window.py` and `gui/tests/test_auto_profiles_window.py`; the "Automatic Profiles..." button, `_auto_profiles()` and `_after_unlock()` in `gui/tabs/tab_biometrics.py`.
+- From `gui/widgets/live_view.py`: the Restart Camera button, the automatic-profiles checkbox, the ask-before-saving question (`_ask_to_save`), `_switch_auto`, the unknown-face collectors and `NOT_NOW_SECONDS`. Apply under Camera picture reopens the camera.
+
+### Tests
+- New: `MergeIdentitiesTests` in `biometrics/tests/test_add_captures.py` (2), `ScanPartsTests` in `gui/tests/test_preferences.py` (1), and in `gui/tests/test_live_view.py` a close profile taking the face, a tied automatic profile being merged, nothing saved without a vault, and `face_box_limit` (4).
+- `gui/tests/test_live_view.py`: 14 pass when run against a stand-in tkinter; skipped under the real runner here because tkinter was unavailable.
+- Full suite: 749 passed, 66 skipped. All 278 failures and errors trace to `97_Encryption` not being in the tested tree. Not run: a real camera, the desktop window, and automatic enrolment and merging against real sealed records.
+
+---
+
 ## [1.46.0] - 2026-12-30 - Official Live View Auto-Enrolment, Per-Part Boxes, and Video Clip Removal
 
 This release makes Live View enrol every part it reads into the followed person's profile, draws each face part in its own colour only when it was actually read, and removes the video clip recorder, in Official only.

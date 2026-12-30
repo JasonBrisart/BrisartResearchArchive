@@ -19,9 +19,6 @@ Public interface:
   - main_store() -> the enrolled-identities store; refresh_list().
   - vault_unlocked() -> bool, replaced by app.py with the Vault tab's
     is_unlocked; automatic-profile syncs save only while it is True.
-  - "Automatic Profiles..." opens gui/widgets/auto_profiles_window.py; after
-    an unlock, new files in the linked folders are sorted when the user
-    turned "Check linked folders each time the keyring is unlocked" on.
 
 Design notes:
 
@@ -211,7 +208,6 @@ class BiometricsTab(ttk.Frame):
         ttk.Button(actions, text="Lock", command=self._lock).pack(side="left", padx=4)
         ttk.Button(actions, text="Refresh", command=self._refresh_list).pack(side="left", padx=4)
         ttk.Button(actions, text="Make Samples...", command=self._make_samples).pack(side="left", padx=4)
-        ttk.Button(actions, text="Automatic Profiles...", command=self._auto_profiles).pack(side="left", padx=4)
         self._status_label = ttk.Label(actions, text="locked")
         self._status_label.pack(side="right")
 
@@ -320,7 +316,6 @@ class BiometricsTab(ttk.Frame):
                 self._keyring = unlocked_keyring
                 self._status_label.configure(text="unlocked")
                 self._refresh_attachment_list()
-                self._after_unlock()
                 if report is not None:
                     TextViewDialog(self, "Encryption Migration Complete", migration_summary(
                         report["payloads_migrated"], "sealed item(s)",
@@ -553,18 +548,6 @@ class BiometricsTab(ttk.Frame):
         def on_error(exc):
             messagebox.showerror(APP_TITLE, str(exc), parent=self)
         run_in_background(self, work, on_success, on_error, "Generating samples...")
-
-    def _auto_profiles(self):
-        from gui.widgets.auto_profiles_window import AutoProfilesWindow
-        AutoProfilesWindow(self, self)
-
-    def _after_unlock(self):
-        """Sort new files in the linked folders when the user asked for that."""
-        from biometrics.engine import profile_storage
-        from gui.widgets.auto_profiles_window import run_sync
-        values = profile_storage.load()
-        if values["enabled"] and values["sync_on_unlock"] and values["folders"]:
-            run_sync(self, self, quiet_when_empty=True)
 
     # -- generic file/folder/drive attachments -- #
     def _refresh_attachment_list(self):

@@ -30,6 +30,9 @@ Settings / parameters
 ---------------------
 - File: ~/.brisart/identity_tools/desktop.json, or the path in
   BRISART_IDENTITY_PREFERENCES.
+- SCAN_PARTS -- the parts Live View can identify and enrol ("face",
+  "periocular", "iris", "ear"); scan_parts keeps the ones ticked, all by
+  default, in that order; unknown names are dropped.
 - DEFAULTS: include_network False, connect_automatically False,
   address_devices [], save_folder "", camera_source "", vault_path ""
   (the built-in vault file), camera_width/camera_height/camera_fps 0 (the
@@ -69,10 +72,11 @@ MAX_ADDRESS_DEVICES = 50
 MAX_TEXT = 400
 BOOLEANS = ("include_network", "connect_automatically")
 NUMBERS = {"camera_width": (0, 16384), "camera_height": (0, 16384), "camera_fps": (0, 240)}
+SCAN_PARTS = ("face", "periocular", "iris", "ear")   # what Live View identifies and enrols
 TEXTS = ("save_folder", "camera_source", "vault_path")
 DEFAULTS = {"include_network": False, "connect_automatically": False, "address_devices": [],
             "save_folder": "", "camera_source": "", "vault_path": "", "camera_width": 0, "camera_height": 0,
-            "camera_fps": 0}
+            "camera_fps": 0, "scan_parts": list(SCAN_PARTS)}
 
 
 def path() -> Path:
@@ -99,6 +103,9 @@ def _clean(raw) -> dict:
         values["camera_width"] = values["camera_height"] = 0
     for key in TEXTS:
         values[key] = _text(raw.get(key, ""))
+    parts = raw.get("scan_parts")
+    if isinstance(parts, list):
+        values["scan_parts"] = [p for p in SCAN_PARTS if p in parts]
     devices = raw.get("address_devices")
     if isinstance(devices, list):
         seen = set()

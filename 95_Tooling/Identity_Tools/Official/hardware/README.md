@@ -93,9 +93,8 @@ while "Identify continuously" is on, or on **Identify Now**; "Look for up
 to three people" off uses only the middle box. The Biometrics keyring must
 be unlocked. Each face must fill its box, front facing; faces enrolled with
 the Camera button are cut from the middle box, so enrol that way for the
-best results. With automatic profiles on, someone who keeps appearing and
-matches nobody becomes a new profile (Live View asks first unless asking is
-turned off in Biometrics > Automatic Profiles). The percentage is the face
+best results. While a vault is unlocked, every face is enrolled automatically: into the
+profile it matches or is closest to, or into a new numbered profile. The percentage is the face
 matcher's similarity, and the decision uses the face threshold -- the same
 checks as a normal face verification, including the photo/screen screen.
 

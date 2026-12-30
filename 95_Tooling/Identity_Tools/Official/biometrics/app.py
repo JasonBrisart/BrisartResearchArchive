@@ -282,9 +282,7 @@ Commands (each takes the options listed under it):
   (auto_profiles.modality_for). With --create, people nobody enrolled get
   new numbered profiles in the automatic-profile store
   (profile_storage); --by-folder treats each person's folder as one person;
-  --strengthen adds matched files to existing templates; --sync sorts the
-  new files in the linked folders with the saved settings (automatic
-  profiles must be on); --dry-run shows the plan without saving; --purge
+  --strengthen adds matched files to existing templates; --dry-run shows the plan without saving; --purge
   deletes every automatic profile (auto-NNNN) in both stores.
 - attach -- attach an arbitrary file (any extension, or none) to an identity.
   - identity_id: the identity's id.
@@ -708,18 +706,13 @@ def command_auto_profiles(args) -> int:
     records = profile_storage.combined_records(store, auto_store)
     ids = [r["identity_id"] for r in records]
     progress = lambda n, total, path: print(f"reading {n}/{total}: {path}", file=sys.stderr)  # noqa: E731
-    if args.sync:
-        if not values["enabled"]:
-            raise AppError("automatic profiles are off; turn them on in Biometrics > Automatic Profiles.")
-        paths, result = profile_storage.plan_sync(values, records, master_key, ids, progress=progress)
-    else:
-        paths = _expand(args.paths)
-        if not paths:
-            raise AppError("no photos, recordings or video clips were given.")
-        result = auto_profiles.plan(
-            paths, auto_profiles.known_profiles(records, master_key), create=args.create,
-            group_by_folder=args.by_folder, image_modality=args.image_modality, existing_ids=ids,
-            progress=progress)
+    paths = _expand(args.paths)
+    if not paths:
+        raise AppError("no photos, recordings or video clips were given.")
+    result = auto_profiles.plan(
+        paths, auto_profiles.known_profiles(records, master_key), create=args.create,
+        group_by_folder=args.by_folder, image_modality=args.image_modality, existing_ids=ids,
+        progress=progress)
     for row in result["rows"]:
         target = f"{row['label']} ({row['percent']}%)" if row["label"] else ""
         print(f"{row['decision']:<10} {row['modality'] or '-':<13} {target:<22} {row['path']}"
@@ -727,15 +720,12 @@ def command_auto_profiles(args) -> int:
     if args.dry_run:
         print(f"dry run: {len(result['people'])} profile(s) would be used or made; nothing saved.")
         return 0
-    if args.sync:
-        lines = profile_storage.apply_sync(values, result, auto_store, master_key, records, main_store=store)
-    else:
-        main_ids = set(store.list_identity_ids())
-        lines = []
-        for person in result["people"]:                     # existing people stay in the store they are in
-            target = store if person["identity_id"] in main_ids else auto_store
-            lines += auto_profiles.apply({"people": [person], "rows": []}, target, master_key, records,
-                                         strengthen=args.strengthen, paused=values["paused"])
+    main_ids = set(store.list_identity_ids())
+    lines = []
+    for person in result["people"]:                         # existing people stay in the store they are in
+        target = store if person["identity_id"] in main_ids else auto_store
+        lines += auto_profiles.apply({"people": [person], "rows": []}, target, master_key, records,
+                                     strengthen=args.strengthen, paused=values["paused"])
     for line in lines:
         print(line)
     return 0
@@ -1954,8 +1944,6 @@ def build_parser() -> argparse.ArgumentParser:
     auto.add_argument("--dry-run", action="store_true", help="show the plan; save nothing.")
     auto.add_argument("--strengthen", action="store_true",
                       help="add matched files to the existing profiles' templates as further captures.")
-    auto.add_argument("--sync", action="store_true",
-                      help="sort the new files in the linked folders, using the saved automatic-profile settings.")
     auto.add_argument("--purge", action="store_true", help="delete every automatic profile (auto-NNNN).")
     auto.set_defaults(handler=command_auto_profiles)
 

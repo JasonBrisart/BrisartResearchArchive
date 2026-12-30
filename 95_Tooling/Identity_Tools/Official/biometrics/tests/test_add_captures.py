@@ -118,5 +118,42 @@ class AddCaptureTests(unittest.TestCase):
             enrollment.add_captures(self.record, "voice", [self.paths[("ana", 1)]], b"k" * 32)
 
 
+class MergeIdentitiesTests(unittest.TestCase):
+    """One person found under two profiles: the second folds into the first."""
+
+    def setUp(self):
+        patches = [mock.patch.object(enrollment, "open_json", lambda key, envelope, context: envelope),
+                   mock.patch.object(enrollment, "seal_json", lambda key, payload, context, rng: payload),
+                   mock.patch.object(enrollment, "new_generator", lambda label: None),
+                   mock.patch.object(enrollment, "set_template",
+                                     lambda record, m, env: dict(record, templates=dict(record["templates"], **{m: env})))]
+        for patch in patches:
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    @staticmethod
+    def template(modality, vector, extras=()):
+        payload = {"modality": modality, "vector": vector, "template_version": modalities.template_version(modality)}
+        if extras:
+            payload["extra_vectors"] = list(extras)
+        return payload
+
+    def test_missing_modalities_move_and_shared_ones_keep_the_anchor(self):
+        target = {"identity_id": "jason", "templates": {"face": self.template("face", [1.0], [[1.1]])}}
+        source = {"identity_id": "auto-0002", "templates": {"face": self.template("face", [2.0], [[2.1], [2.2]]),
+                                                           "ear": self.template("ear", [3.0])}}
+        merged, moved = enrollment.merge_identities(target, source, b"k" * 32)
+        self.assertEqual(sorted(moved), ["ear", "face"])
+        self.assertEqual(merged["templates"]["face"]["vector"], [1.0])          # the target's anchor stays
+        self.assertEqual(len(merged["templates"]["face"]["extra_vectors"]), enrollment.MAX_CAPTURES - 1)
+        self.assertEqual(merged["templates"]["ear"]["vector"], [3.0])
+
+    def test_a_template_from_another_feature_version_is_left_out(self):
+        old = dict(self.template("face", [9.0]), template_version="old")
+        merged, moved = enrollment.merge_identities({"identity_id": "a", "templates": {}},
+                                                    {"identity_id": "b", "templates": {"face": old}}, b"k" * 32)
+        self.assertEqual((moved, merged["templates"]), ([], {}))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -65,7 +65,7 @@ biometrics.codecs.pgm; biometrics.identity.identity_record; crypto.context,
 crypto.envelope (opening templates).
 Standard library: os, pathlib, shutil, tempfile.
 Imported by: biometrics/app.py (auto-profiles), biometrics/engine/
-profile_storage.py (linked-folder sync), gui/widgets/auto_profiles_window.py,
+profile_storage.py (linked-folder sync), gui/widgets/live_view.py,
 gui/widgets/live_view.py (automatic profiles from the camera).
 Covered by tests: biometrics/tests/test_auto_profiles.py.
 

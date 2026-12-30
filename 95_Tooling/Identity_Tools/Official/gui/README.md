@@ -72,15 +72,12 @@ dialog has a Camera button for image modalities.
 Setup...), and the picker for the person face unlock is set up for.
 
 `gui/widgets/live_view.py` is the Live View window opened from the Hardware
-tab: camera picture with up to three boxes, each person's box in their
-profile's colour with name and match percentage (unknown red, unsure amber,
-empty grey), one row per person, and the automatic-profiles switch. Its
+tab: camera picture with a box on every face followed, in their profile's
+colour with name and match percentage, coloured boxes on the parts read
+(eye area, irises, ears; nose and mouth marked), one row per person, and
+"Scan for" ticks choosing which parts are identified and enrolled.
+Enrolment is automatic while a vault is unlocked. Its
 FrameReader is the camera reader face unlock uses too.
-
-`gui/widgets/auto_profiles_window.py` is the Automatic Profiles window
-(Biometrics tab): the switches and storage notice, the storage folder, the
-linked folders with Sync Now, and every automatic profile with Storing
-On/Off, Rename and Delete.
 
 `gui/widgets/path_panel.py` contains the file, folder, and drive-root selection
 panel.
@@ -89,8 +86,7 @@ panel.
 
 - `tab_vault.py`: record and file/bundle workflows, Unlock with Face and
   Face Unlock Setup...
-- `tab_biometrics.py`: enrollment, verification, attachments, and
-  Automatic Profiles... (`widgets/auto_profiles_window.py`).
+- `tab_biometrics.py`: enrollment, verification and attachments.
 - `tab_packages.py`: recipient-bound package workflows.
 - `tab_hardware.py`: the Brisart Auto Detector -- when Scan for Devices is
   pressed, finds this computer's cameras, Brisart Stream devices (optionally

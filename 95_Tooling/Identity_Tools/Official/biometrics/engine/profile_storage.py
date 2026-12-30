@@ -36,8 +36,8 @@ Depends on: biometrics.engine.auto_profiles (plan, apply, modality_for),
 biometrics.identity.identity_store, biometrics.config.settings (DATA_DIR),
 common/atomic_io.py.
 Standard library: hashlib, json, os, pathlib.
-Imported by: gui/widgets/auto_profiles_window.py, gui/tabs/tab_biometrics.py,
-gui/widgets/live_view.py, biometrics/app.py (auto-profiles --sync).
+Imported by: gui/tabs/tab_biometrics.py,
+biometrics/app.py (auto-profiles).
 Covered by tests: biometrics/tests/test_profile_storage.py.
 
 Settings / parameters
@@ -46,8 +46,8 @@ Settings / parameters
   BRISART_AUTO_PROFILES_SETTINGS.
 - DEFAULTS: enabled False, agreed False (the storage notice was accepted),
   ask_each False, strengthen False, by_folder False, sync_on_unlock False
-  -- every switch is off on first launch; turning automatic profiles on
-  (auto_profiles_window.ask_to_enable) asks which way to work,
+  -- kept for the command line (biometrics auto-profiles); the desktop no
+  longer has these switches,
   location "" (DATA_DIR/auto_profiles), folders [], paused [].
 - MAX_FOLDERS = 50; MAX_SYNC_FILES = 2000 files per sync.
 - Ledger: <location>/ingested.json, SHA-256 digests of file contents only.

@@ -459,14 +459,11 @@ has not taken in before (recognised by their contents).
 
     biometrics auto-profiles captures/ --create --by-folder --dry-run
     biometrics auto-profiles captures/ --create --by-folder --strengthen
-    biometrics auto-profiles --sync
     biometrics auto-profiles --purge
 
-In the desktop, Biometrics > Automatic Profiles... has the switches, the
-storage folder, the linked folders with Sync Now, and every automatic
-profile with Storing On/Off, Rename and Delete. Live View makes a profile
-for a face that keeps appearing in one box and matches nobody, asking first
-unless asking is turned off.
+In the desktop there is no automatic-profiles switch: Live View enrols
+every face it follows while a vault is unlocked (see gui/widgets/live_view.py).
+`auto-profiles --purge` deletes every automatic profile.
 
 On synthetic people (sample_generator), four to ten people with three or
 four captures each were grouped with no person split and no two people
