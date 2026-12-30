@@ -66,7 +66,8 @@ class LiveIdentifyTests(unittest.TestCase):
             out = {"score": scores[who], "threshold": threshold, "matched": scores[who] >= threshold,
                    "regions": {"nose": 0.5}}
             if who in attack:
-                out.update(score=0.0, matched=False, presentation_attack={"flagged": True})
+                out.update(score=0.0, matched=False, presentation_attack={"pattern_score": 0.9, "threshold": 0.45,
+                                                                    "is_attack": True})
             return out
         with mock.patch.object(li, "has_modality", lambda r, m: bool(r["templates"])), \
                 mock.patch.object(verification, "verify_modality", fake):
@@ -147,6 +148,45 @@ class LiveIdentifyTests(unittest.TestCase):
         result = self.run_with({"ana": 0.95}, [record("ana")], attack=("ana",))
         self.assertEqual(result["decision"], "no_match")
         self.assertIn("presentation_attack", result["best"])
+
+    def test_a_screened_live_face_is_not_called_a_photo(self):
+        # every face probe is screened; a clean screen must not mark the result
+        # (1.43.0 labelled every live webcam face "photo/screen?")
+        with mock.patch.object(li.verification, "verify_modality",
+                               return_value={"score": 0.95, "threshold": 0.6, "matched": True,
+                                             "presentation_attack": {"pattern_score": 0.1, "threshold": 0.45,
+                                                                     "is_attack": False}}):
+            result = li.identify(frame(), [record("ana")], b"k" * 32)
+        self.assertEqual(result["decision"], "match")
+        self.assertNotIn("presentation_attack", result["best"])
+
+    def test_a_clip_summary_counts_each_person_once_however_long_the_clip(self):
+        ana = {"identity_id": "ana", "label": "Ana", "percent": 0, "score": 0.9}
+        calls = {"n": 0}
+
+        def fake_people(frame, records, key, boxes=None, **_):
+            calls["n"] += 1
+            pct = 80 + calls["n"] % 5                             # Ana's percentage varies a little
+            people = [{"slot": boxes[0][0], "decision": "match", "best": dict(ana, percent=pct)}]
+            if len(boxes) > 1:
+                people.append({"slot": boxes[1][0], "decision": "no_match",
+                               "best": {"identity_id": "ana", "label": "Ana", "percent": 30}})
+            return {"people": people, "empty": []}
+        from biometrics.engine import face_finder
+        summary = li.ClipSummary([record("ana")], b"k" * 32)
+        with mock.patch.object(li, "identify_people", fake_people), \
+                mock.patch.object(face_finder, "find_faces",
+                                  side_effect=lambda f: [(100, 100, 200, 220), (400, 100, 490, 210)][:f["n"]]):
+            for second in range(120):                             # two minutes, one frame a second
+                summary.add({"n": 2 if second % 2 else 1}, float(second))
+        out = summary.summary()
+        self.assertEqual((out["checked"], out["seconds"]), (120, 119.0))
+        self.assertEqual([p["name"] for p in out["people"]], ["Ana", "unknown person 2"])
+        ana_row, stranger = out["people"]
+        self.assertEqual((ana_row["seen"], ana_row["matched"]), (120, 120))
+        self.assertTrue(80 <= ana_row["median"] <= ana_row["best"] <= 84)
+        self.assertEqual((stranger["seen"], stranger["matched"], stranger["best"]), (60, 0, 30))
+        self.assertIn("Ana: seen in 120 frames, matched in 120", "\n".join(li.clip_lines(out)))
 
     def test_no_probe_left_behind_on_error(self):
         before = set(glob.glob(os.path.join(tempfile.gettempdir(), "brisart-live-*")))

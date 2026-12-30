@@ -495,7 +495,7 @@ class UnknownFaceCollector:
         from biometrics.codecs import pgm
         from biometrics.engine import live_identify
         from hardware.connectors import contracts
-        if any("presentation_attack" in r for r in result.get("results", [])):
+        if any((r.get("presentation_attack") or {}).get("is_attack") for r in result.get("results", [])):
             self.status = "not kept: the face check flagged a photo or screen"
             return None
         if result["decision"] not in ("no_match", "no_faces_enrolled"):

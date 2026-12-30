@@ -16,8 +16,10 @@ Public interface:
 - find_faces(frame, max_faces=MAX_FACES) -> list of (left, top, right,
   bottom) in frame pixels, largest first; None when the frame is not 8-bit
   colour (the caller falls back to fixed boxes).
-- class Tracker -- update(boxes) -> [(track_id, box), ...]: a box near
-  where a face was last time keeps that face's number.
+- class Tracker -- update(boxes) -> [(track_id, box), ...] for every face
+  still followed: a box near where a face was last time keeps that face's
+  number and moves smoothly; a face missed by a search keeps its box for
+  up to KEEP_FRAMES searches, so boxes stay on screen instead of blinking.
 
 Communication / relationships
 -----------------------------
@@ -33,15 +35,38 @@ Settings / parameters
 - Skin: Y > 40, 77 <= Cb <= 127, 133 <= Cr <= 173 (BT.601).
 - MIN_AREA = 0.002 of the picture; head shape: height/width 0.7-2.6, at
   least 35% of its box skin-coloured.
-- MAX_FACES = 10. Tracker: MATCH_DISTANCE = 0.75 box widths; a face unseen
-  for KEEP_FRAMES updates loses its number.
+- MAX_FACES = 10. Tracker: MATCH_DISTANCE = 1.0 box widths; SMOOTHING =
+  0.85 (a box moves 85% of the way to the new face each search); a face
+  unseen for more than KEEP_FRAMES = 10 searches (1 second in Live View)
+  loses its box and number.
 
 Edge cases
 ----------
 - Gray, infrared, depth, 16-bit, Bayer and compressed (MJPEG) frames give
   None.
-- A blob taller than a head (face and neck, face and arm) is cut to 1.3x
-  its width from the top.
+- A blob taller than a head (face, neck, bare shoulders) is cut to 1.3 head
+  widths from its top, and its width is the head's, not the shoulders'.
+- Hair, ears and other small skin pieces beside or inside a face's box are
+  merged into that face (one_box_per_face), so one person gets one box; a
+  held box that now overlaps a seen one is dropped.
+- Cream, beige and wood (bedding, walls, furniture) are yellower than skin
+  and are not skin: a cell is skin only when its red (Cr) is at least 0.8x
+  its yellow (128 - Cb).
+- Each head row is its widest run of skin, so stray skin at the side
+  (a hand, a shoulder) does not widen the box.
+- Person numbers are the lowest free number; a face that comes back where
+  a face just left gets that number back (Tracker.lost).
+- A skin area is a face only when find_eyes finds two eye-like dark spots
+  at the same height in its upper part; the box is then built on the eyes
+  (face_from_eyes), so it sits on the face, not on hair, neck or chest.
+  Hands and arms have no eyes and are not boxed.
+- Eye readings are noisy from frame to frame. SteadyEyes (one per followed
+  face in Live View) follows the median of the last STEADY_WINDOW readings,
+  holds still while that median is within 6% of where the eyes are, then
+  moves 70% of the way and changes their spacing -- the size of every box -- by
+  15% of the difference; a
+  reading more than 1.0 eye distance away or 30% wider or narrower is set
+  aside unless STEADY_TRUST readings in a row agree.
 - Two faces touching become one blob and one box.
 
 Known limitations
@@ -66,8 +91,9 @@ from collections import deque
 WORK_WIDTH = 160
 MIN_AREA = 0.002
 MAX_FACES = 10
-MATCH_DISTANCE = 0.75
-KEEP_FRAMES = 5
+MATCH_DISTANCE = 1.0
+KEEP_FRAMES = 10
+SMOOTHING = 0.85
 
 
 def _skin_mask(frame):
@@ -88,7 +114,8 @@ def _skin_mask(frame):
                 continue
             cb = (-43 * r - 85 * g + 128 * b) // 256 + 128
             cr = (128 * r - 107 * g - 21 * b) // 256 + 128
-            if 77 <= cb <= 127 and 133 <= cr <= 173:
+            if 77 <= cb <= 127 and 133 <= cr <= 173 and (cr - 128) * 5 >= (128 - cb) * 4:
+                # red more than yellow: skin, not cream, beige or wood
                 line[i] = 1
         mask.append(line)
         luma.append(lum)
@@ -106,7 +133,7 @@ def _looks_like_a_face(mask, luma, x0, y0, x1, y1):
     spread = (sum((v - mean) ** 2 for v in skin) / len(skin)) ** 0.5
     upper = y0 + max(1, (y1 - y0) * 3 // 4)                 # eyes, brows, nose, mouth
     inner = [(x, y) for y in range(y0, upper) for x in range(x0 + (x1 - x0) // 8, x1 - (x1 - x0) // 8)]
-    dark = sum(1 for x, y in inner if not mask[y][x] and luma[y][x] < mean - 25)
+    dark = sum(1 for x, y in inner if luma[y][x] < mean - 35)     # eyes, brows, mouth: much darker
     return spread >= 9 and dark >= max(2, len(inner) * 0.02)
 
 
@@ -132,6 +159,83 @@ def _blobs(mask):
             yield count, x0, y0, x1 + 1, y1 + 1
 
 
+def eyes_near(frame: dict, box: tuple):
+    """The eyes find_faces found for the face nearest box (within one box
+    width), or None."""
+    cx, cy, w = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, box[2] - box[0]
+    best = None
+    for eyes in frame.get("_eyes_found", []):
+        (lx, ly), (rx, ry) = eyes
+        d = (((lx + rx) / 2 - cx) ** 2 + ((ly + ry) / 2 - cy) ** 2) ** 0.5
+        if d <= w and (best is None or d < best[0]):
+            best = (d, eyes)
+    return best[1] if best else None
+
+
+STEADY_MOVE = 0.7          # eyes move most of the way to the median reading each search
+STEADY_SCALE = 0.15        # the eye distance -- the size of every box -- changes slowly
+STEADY_JUMP = 1.0          # a reading whose centre moved more than this many eye distances,
+STEADY_STRETCH = 0.3       # or whose eye distance changed by more than 30%, is set aside
+STEADY_TRUST = 3           # ... unless that many readings in a row agree: then the face really moved
+STEADY_WINDOW = 3          # the last readings whose median is followed
+STEADY_STILL = 0.06        # a centre within this many eye distances counts as not moved
+STEADY_SIZE_STILL = 0.06   # an eye distance within 6% counts as the same size
+
+
+class SteadyEyes:
+    """Eye positions held steady between searches, so the face box and the
+    part boxes built from them sit still on a still face instead of
+    jumping and zooming with each noisy reading. One per followed face.
+
+    update(new) -> eyes to draw (or None). A reading close to the last one
+    moves the eyes half way to it and changes their spacing slowly; a
+    reading far off (a shadow taken for an eye) is set aside, and only
+    accepted when STEADY_TRUST readings in a row say the same."""
+
+    def __init__(self):
+        self.eyes, self.odd, self.recent = None, [], []
+
+    @staticmethod
+    def _shape(eyes):
+        (lx, ly), (rx, ry) = eyes
+        d = max(1.0, ((rx - lx) ** 2 + (ry - ly) ** 2) ** 0.5)
+        return (lx + rx) / 2, (ly + ry) / 2, d, (rx - lx) / d, (ry - ly) / d
+
+    def update(self, new):
+        if new is None:
+            return self.eyes
+        if self.eyes is None:
+            self.eyes = new
+            return new
+        cx, cy, d, ux, uy = self._shape(self.eyes)
+        nx, ny, nd, nux, nuy = self._shape(new)
+        if ((nx - cx) ** 2 + (ny - cy) ** 2) ** 0.5 > STEADY_JUMP * d or abs(nd / d - 1) > STEADY_STRETCH:
+            if self.odd:
+                ox, oy, od, _, _ = self._shape(self.odd[-1])
+                if ((nx - ox) ** 2 + (ny - oy) ** 2) ** 0.5 > STEADY_JUMP * od:
+                    self.odd = []                        # odd readings that disagree with each other
+            self.odd.append(new)
+            if len(self.odd) < STEADY_TRUST:
+                return self.eyes                         # one odd reading: ignore it
+            self.eyes, self.odd, self.recent = new, [], []   # several agree: the face moved
+            return new
+        self.odd = []
+        self.recent = (getattr(self, "recent", []) + [(nx, ny, nd, nux, nuy)])[-STEADY_WINDOW:]
+        mid = lambda k: sorted(r[k] for r in self.recent)[len(self.recent) // 2]   # median: one bad reading can't pull it
+        mx, my, md = mid(0), mid(1), mid(2)
+        if ((mx - cx) ** 2 + (my - cy) ** 2) ** 0.5 > STEADY_STILL * d:      # moved: follow; else hold still
+            cx, cy = cx + STEADY_MOVE * (mx - cx), cy + STEADY_MOVE * (my - cy)
+        if abs(md / d - 1) > STEADY_SIZE_STILL:                                 # nearer or further: resize; else hold
+            d = d + STEADY_SCALE * (md - d)
+        ux, uy = ux + 0.2 * (mid(3) - ux), uy + 0.2 * (mid(4) - uy)
+        n = max(1e-6, (ux * ux + uy * uy) ** 0.5)
+        ux, uy = ux / n, uy / n
+        half = d / 2
+        self.eyes = ((int(round(cx - ux * half)), int(round(cy - uy * half))),
+                     (int(round(cx + ux * half)), int(round(cy + uy * half))))
+        return self.eyes
+
+
 def find_faces(frame: dict, max_faces: int = MAX_FACES):
     found = _skin_mask(frame)
     if found is None:
@@ -143,29 +247,186 @@ def find_faces(frame: dict, max_faces: int = MAX_FACES):
         bw, bh = x1 - x0, y1 - y0
         if count < MIN_AREA * total or bw < 3 or bh < 3:
             continue
-        bh = min(bh, int(bw * 1.3) + 1)                      # face, not face and neck
-        if not 0.7 <= bh / bw <= 2.6 or count < 0.35 * bw * bh:
+        fl, ft, fr, fb = _face_extent(mask, x0, y0, x1, y1)  # the face itself, not neck and shoulders
+        fw, fh = fr - fl, fb - ft
+        if fw < 3 or fh < 3 or not 0.7 <= fh / fw <= 2.6:
             continue
-        if not _looks_like_a_face(mask, _skin_mask.luma, x0, y0, x1, y0 + bh):
+        if sum(mask[y][x] for y in range(ft, fb) for x in range(fl, fr)) < 0.35 * fw * fh:
+            continue
+        if not _looks_like_a_face(mask, _skin_mask.luma, fl, ft, fr, fb):
             continue                                         # flat skin-coloured background
-        cx, cy = (x0 + x1) / 2 * step, (y0 + bh / 2) * step
-        box_w = bw * step * 1.05                             # the face itself, a little margin
-        box_h = max(bh * step * 1.1, box_w * 1.2)
-        left, top = int(max(0, cx - box_w / 2)), int(max(0, cy - box_h / 2))
-        right = int(min(frame["width"], cx + box_w / 2))
-        bottom = int(min(frame["height"], cy + box_h / 2))
-        if right - left >= 16 and bottom - top >= 16:
-            boxes.append((count, (left, top, right, bottom)))
-    boxes.sort(key=lambda item: -item[0])
-    return [box for _, box in boxes[:max_faces]]
+        left, top = int(max(0, fl * step)), int(max(0, ft * step))
+        right, bottom = int(min(frame["width"], fr * step)), int(min(frame["height"], fb * step))
+        if right - left < 16 or bottom - top < 16:
+            continue
+        eyes = find_eyes(frame, (left, top, right, bottom))
+        if eyes is None:
+            continue                                     # no pair of eyes: a hand, an arm, a cushion
+        frame.setdefault("_eyes_found", []).append(eyes)
+        boxes.append((count, face_from_eyes(eyes, frame["width"], frame["height"])))
+    boxes.sort(key=lambda item: -_area(item[1]))
+    return one_box_per_face([box for _, box in boxes])[:max_faces]
+
+
+def _area(box):
+    return max(0, box[2] - box[0]) * max(0, box[3] - box[1])
+
+
+def _overlap(small, big):
+    """Share of small's area that lies inside big."""
+    w = min(small[2], big[2]) - max(small[0], big[0])
+    h = min(small[3], big[3]) - max(small[1], big[1])
+    return (w * h) / max(1, _area(small)) if w > 0 and h > 0 else 0.0
+
+
+def one_box_per_face(boxes: list) -> list:
+    """Largest first; a box mostly inside a larger one, or a small piece
+    (hair, ear, hand) next to a face four or more times its size, is part
+    of that face, not another person."""
+    kept = []
+    for box in sorted(boxes, key=_area, reverse=True):
+        part_of = False
+        for big in kept:
+            bw, bh = big[2] - big[0], big[3] - big[1]
+            around = (big[0] - bw // 2, big[1] - bh // 2, big[2] + bw // 2, big[3] + bh // 2)
+            if _overlap(box, big) >= 0.3 or (_area(box) * 4 <= _area(big) and _overlap(box, around) >= 0.5):
+                part_of = True
+                break
+        if not part_of:
+            kept.append(box)
+    return kept
+
+
+def _row_run(line, x0, x1, gap=3):
+    """(left, right) of the widest run of skin in a row between x0 and x1,
+    bridging gaps of up to `gap` cells (eyes, brows, beard)."""
+    best, start, last = None, None, None
+    for x in range(x0, x1):
+        if not line[x]:
+            continue
+        if start is None or x - last > gap + 1:
+            start = x
+        last = x
+        if best is None or last + 1 - start > best[1] - best[0]:
+            best = (start, last + 1)
+    return best
+
+
+def _face_extent(mask, x0, y0, x1, y1):
+    """(left, top, right, bottom) of the head in a skin blob, in mask cells.
+    Each row is measured by its widest run of skin, so stray pixels at the
+    side do not widen it; rows from the first wide-enough row down to about
+    1.3 head widths are the head, so the neck, chest and shoulders below
+    are left out."""
+    rows = []
+    for y in range(y0, y1):
+        run = _row_run(mask[y], x0, x1)
+        if run and run[1] - run[0] >= 3:
+            rows.append((y, run[0], run[1]))
+    if not rows:
+        return x0, y0, x1, y1
+    widths = sorted(r - l for _, l, r in rows[: max(3, len(rows) // 2)])
+    face_w = max(3, widths[int(len(widths) * 0.8)])
+    top = next(y for y, l, r in rows if r - l >= face_w * 0.4)
+    bottom = min(y1, top + int(face_w * 1.35) + 1)
+    head = [(l, r) for y, l, r in rows if top <= y < bottom and r - l >= face_w * 0.5]
+    if not head:
+        return x0, top, x1, bottom
+    lefts, rights = sorted(l for l, _ in head), sorted(r for _, r in head)
+    return lefts[len(lefts) // 5], top, rights[-1 - len(rights) // 5], bottom
+
+
+def _gray(frame: dict):
+    """8-bit gray picture, one byte per pixel: the checked frame's own gray
+    samples, else made from its colour samples; None when neither works.
+    Kept on the frame so the eyes of several faces share one conversion."""
+    if "_gray" in frame:
+        return frame["_gray"]
+    gray = None
+    try:
+        from hardware.connectors import contracts
+        gray = contracts.eight_bit(frame)
+    except Exception:                                    # noqa: BLE001 - not a checked frame
+        from hardware.connectors import pixel_formats
+        sampled = pixel_formats.sample_rgb(frame, 1)
+        if sampled is not None:
+            rgb = sampled[2]
+            gray = bytes((77 * r + 150 * g + 29 * b) >> 8 for r, g, b in zip(rgb[0::3], rgb[1::3], rgb[2::3]))
+    if gray is not None and len(gray) < frame.get("width", 0) * frame.get("height", 0):
+        gray = None
+    frame["_gray"] = gray
+    return gray
+
+
+def find_eyes(frame: dict, box: tuple):
+    """((x, y), (x, y)) -- the centres of the two eyes inside a face box, in
+    picture pixels, left one first -- or None when there are not two
+    eye-like dark spots at the same height. Each half of the face's upper
+    band (20%-60% of its height) is searched for its darkest eye-sized
+    patch, which must be clearly darker than the face around it."""
+    width, height = frame.get("width", 0), frame.get("height", 0)
+    left, top, right, bottom = (int(v) for v in box)
+    w, h = right - left, bottom - top
+    if w < 24 or h < 24:
+        return None
+    gray = _gray(frame)
+    if gray is None:
+        return None
+    step = max(1, w // 60)
+    y0, y1 = top + int(h * 0.20), top + int(h * 0.60)
+    ys = range(max(0, y0), min(height, y1), step)
+    xs = range(max(0, left), min(width, right), step)
+    if len(ys) < 4 or len(xs) < 8:
+        return None
+    rows = [[gray[y * width + x] for x in xs] for y in ys]
+    cols, nrows = len(xs), len(rows)
+    integral = [[0] * (cols + 1) for _ in range(nrows + 1)]
+    for r in range(nrows):
+        run = 0
+        for c in range(cols):
+            run += rows[r][c]
+            integral[r + 1][c + 1] = integral[r][c + 1] + run
+    ew, eh = max(2, int(cols * 0.08)), max(2, int(cols * 0.05))     # about an iris
+    mean = integral[nrows][cols] / (nrows * cols)
+    found = []
+    for c0, c1 in ((int(cols * 0.12), cols // 2), (cols // 2, int(cols * 0.88))):
+        best = None
+        for r in range(0, nrows - eh + 1):
+            for c in range(c0, max(c0 + 1, c1 - ew + 1)):
+                total = (integral[r + eh][c + ew] - integral[r][c + ew] - integral[r + eh][c] + integral[r][c])
+                if best is None or total < best[0]:
+                    best = (total, r, c)
+        if best is None or best[0] / (ew * eh) > mean - 25:
+            return None                                  # nothing clearly darker: not an eye
+        found.append((xs[0] + (best[2] + ew / 2) * step, ys[0] + (best[1] + eh / 2) * step))
+    (lx, ly), (rx, ry) = found
+    apart = rx - lx
+    if not 0.25 * w <= apart <= 0.75 * w or abs(ly - ry) > 0.25 * apart:
+        return None
+    return (int(lx), int(ly)), (int(rx), int(ry))
+
+
+def face_from_eyes(eyes, width: int, height: int) -> tuple:
+    """The face box from its two eyes: about 2.3 eye-distances wide, from
+    1.2 above the eyes (forehead) to 1.9 below (chin)."""
+    (lx, ly), (rx, ry) = eyes
+    d = max(8.0, ((rx - lx) ** 2 + (ry - ly) ** 2) ** 0.5)
+    cx, cy = (lx + rx) / 2, (ly + ry) / 2
+    return (int(max(0, cx - 1.15 * d)), int(max(0, cy - 1.2 * d)),
+            int(min(width, cx + 1.15 * d)), int(min(height, cy + 1.9 * d)))
 
 
 class Tracker:
     def __init__(self):
-        self.tracks, self._next = {}, 1          # id -> [box, frames unseen]
+        self.tracks = {}                         # id -> [box, frames unseen]
+        self.lost = {}                           # id -> last box, for faces that just left
 
     def update(self, boxes: list) -> list:
-        out, free = [], dict(self.tracks)
+        """[(track id, box)] for every face still being followed: faces seen
+        in this search, moved smoothly towards where they are now, and faces
+        missed for up to KEEP_FRAMES searches, held where they were last
+        seen so their boxes do not blink."""
+        free = dict(self.tracks)
         for box in boxes:
             cx, cy, width = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, box[2] - box[0]
             best, distance = None, MATCH_DISTANCE * width
@@ -173,14 +434,31 @@ class Tracker:
                 d = ((cx - (old[0] + old[2]) / 2) ** 2 + (cy - (old[1] + old[3]) / 2) ** 2) ** 0.5
                 if d <= distance:
                     best, distance = track_id, d
-            if best is None:
-                best, self._next = self._next, self._next + 1
+            if best is None:                     # someone who just left, back where they were?
+                back = [i for i, old in self.lost.items() if i not in self.tracks and _overlap(box, old) >= 0.3]
+                best = back[0] if back else self._free_number()
+                self.lost.pop(best, None)
             else:
-                free.pop(best)
+                old = free.pop(best)[0]
+                box = tuple(int(round(o + SMOOTHING * (n - o))) for o, n in zip(old, box))
             self.tracks[best] = [box, 0]
-            out.append((best, box))
-        for track_id in free:
+        for track_id in list(free):
             self.tracks[track_id][1] += 1
-            if self.tracks[track_id][1] > KEEP_FRAMES:
-                del self.tracks[track_id]
-        return out
+            seen = [b for i, (b, unseen) in self.tracks.items() if i != track_id and unseen == 0]
+            held = self.tracks[track_id][0]
+            if self.tracks[track_id][1] > KEEP_FRAMES or any(_overlap(held, b) >= 0.3 for b in seen):
+                self.lost[track_id] = self.tracks.pop(track_id)[0]   # gone, or now part of another box
+        if len(self.lost) > 4 * MAX_FACES:
+            self.lost.pop(next(iter(self.lost)))
+        return sorted((track_id, box) for track_id, (box, _) in self.tracks.items())
+
+    def _free_number(self) -> int:
+        """The lowest person number not on screen and not just left, so
+        numbers stay small (person 1, 2, 3) instead of counting up for ever."""
+        n = 1
+        while n in self.tracks or n in self.lost:
+            n += 1
+        if n > 4 * MAX_FACES:                    # many people came and went: reuse the oldest
+            n = next(iter(self.lost))
+            self.lost.pop(n)
+        return n

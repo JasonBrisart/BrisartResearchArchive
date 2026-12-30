@@ -4,6 +4,191 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.44.0] - 2026-12-30 - Official Live Faces No Longer Called Photos, Boxes That Hold Their Size, and a Video Clip Mode
+
+This release fixes live webcam faces being labelled "photo/screen?", stops face boxes from growing and shrinking, and adds a video clip mode to Live View, in Official only.
+
+Every face probe is screened for the regular pattern a phone screen or a print leaves. The result is attached to every face check, flagged or not. Live View's box caption, automatic profiles' unknown-face collector, and face unlock all treated the result's presence as a flag. So every live face counted as a photo: the box read "photo/screen?", unknown faces were never collected into automatic profiles, and face unlock reset on every frame. All three now act only when the screen reports `is_attack`. The screen itself is unchanged.
+
+In 1.43.0 the steady eyes still moved a little toward every reading, so small errors made the boxes breathe. They now follow the median of the last three readings, and hold still while that median stays within 6% of an eye distance in position and in spacing. Past that, they move 70% of the way. A reading is set aside if its centre jumps more than 1.0 eye distance (was 0.6) or its spacing changes by more than 30%.
+
+Video mode: the Camera picture panel has "Video clip" with a length from 10 seconds to 10 minutes, and "Record clip". While recording, one frame a second is identified in the background. The activity list then shows who appeared, in how many frames, how often they matched, and their typical and best percentage. Frames are dropped once checked, so a long clip uses no more memory than a short one. Nothing from the clip is saved. The existing video modality (BRVID enrolment and verification, AVI import) is unchanged.
+
+Saved files, vault and template formats, preferences and the command line are unchanged.
+
+### Added
+
+- **`biometrics/engine/live_identify.py`:** `ClipSummary(records, key)` -- `add(frame, seconds)` and `summary()`. Each frame is searched with `face_finder`; only faces seen in that frame are identified, numbered by the clip's own `Tracker`; one entry per profile, "unknown person N" otherwise. `clip_lines(summary)` and `CLIP_EVERY_SECONDS = 1.0`.
+- **`gui/widgets/live_view.py`:** `CLIP_LENGTHS`, `CLIP_QUEUE = 5`, `toggle_clip()`, `_clip_offer()` and `_clip_worker()`. A frame that arrives while five are waiting is skipped and counted, not stored.
+- **`biometrics/engine/face_finder.py`:** `STEADY_WINDOW = 3`, `STEADY_STILL = 0.06` and `STEADY_SIZE_STILL = 0.06`.
+- **Tests:** `biometrics/tests/test_live_identify.py` gains 2 tests. A face whose screen came back clean is a match with no `presentation_attack` mark. A two-minute clip, one frame a second, with a stranger in every other frame gives Ana once (120 seen, 120 matched) and "unknown person 2" once (60 seen).
+
+### Changed
+
+- **`biometrics/engine/live_identify.py`:** `_identify_crop()` attaches `presentation_attack` only when `is_attack` is true.
+- **`gui/widgets/live_view.py`:** `box_style()` shows "photo/screen?" only for a flagged result.
+- **`biometrics/engine/auto_profiles.py`:** `UnknownFaceCollector.offer()` refuses a face only for a flagged screen.
+- **`biometrics/engine/biometric_unlock.py`:** the face unlock tracker resets only for a flagged screen.
+- **`biometrics/engine/face_finder.py`:** `SteadyEyes.update()` follows the median of recent readings with the hold-still band. `STEADY_MOVE` is 0.7 (was 0.5) and `STEADY_JUMP` 1.0 (was 0.6). Readings that disagree with each other no longer add up to a move.
+- **`biometrics/tests/test_live_identify.py`:** the stand-in screen result uses the real `is_attack` field.
+- **Documentation:** headers of `face_finder.py`, `live_identify.py` and `live_view.py`.
+
+### Tests
+
+The face finder (17), unknown-face (7), live identification (14), automatic profiles, face unlock and presentation attack tests pass; the 14 Live View and face unlock window tests that need tkinter were skipped. Live View's drawing ran against a stub screen. On 20 noisy frames of a still drawn face, the face box width stayed between 100 and 104 px (98-108 in 1.43.0; 83-122 boxed straight from each frame). On a face moving 8 px per frame, the box followed about 13 px behind at a constant 101 px width. A 10-second clip recorded through `toggle_clip()` with a stand-in matcher checked 10 frames and reported Ana in all 10 at 86%. `presentation_attack.py` was checked against the 1.43.0 file by hash and is unchanged.
+
+Not run: the full suite with `97_Encryption` present; the desktop tests (no tkinter here); Live View, clip mode and face unlock live on the Surface camera; real clips of several minutes. How many seconds are skipped depends on how long each check takes on the machine and the number of enrolled profiles.
+
+---
+
+## [1.43.0] - 2026-12-30 - Official Live View Boxes Hold Still on the Face, With Nose and Mouth
+
+This release stops Live View's boxes from zooming in and out and jumping around a face, in Official only. In 1.42.0 every box was rebuilt from each new eye reading. Readings move a few pixels from frame to frame on a live camera, and an occasional shadow is taken for an eye. Because a face box's size is about 2.3 times the distance between the eyes, those small errors made the box grow and shrink, and one bad reading threw every part box across the face.
+
+Each followed face now keeps steady eyes. A new reading moves them half way to where it is, and their spacing, which sets the size of every box, follows by only 15%. A reading far from the last one is set aside: a centre more than 0.6 eye distances away, or a spacing more than 30% different. It is used only when three readings in a row agree, which means the face really moved. The face box is rebuilt from the steady eyes as well, so the face and its parts move together. Nose and mouth outlines are drawn from the same eyes.
+
+Saved files, vault and template formats, preferences and the command line are unchanged.
+
+### Added
+
+- **`biometrics/engine/face_finder.py`:** `SteadyEyes` with `STEADY_MOVE` 0.5, `STEADY_SCALE` 0.15, `STEADY_JUMP` 0.6, `STEADY_STRETCH` 0.3 and `STEADY_TRUST` 3. `eyes_near(frame, box)` returns the eyes `find_faces()` found for the face nearest a box, so each face's eyes are searched once per frame.
+- **`biometrics/engine/live_identify.py`:** `landmark_boxes(eyes, width, height)` places the nose and mouth from the eyes. They are drawn only; nothing is identified from them.
+- **Tests:** `biometrics/tests/test_face_finder.py` gains 3 tests. On 40 readings of a still face jittered by up to 6 px, the steadied box width varies less than half as much as the raw width. One wild reading is ignored, and a move repeated `STEADY_TRUST` times is followed. The nose sits below the eyes and above the mouth.
+
+### Changed
+
+- **`biometrics/engine/face_finder.py`:** `find_faces()` keeps the eyes it found on the frame (`_eyes_found`) for `eyes_near()`.
+- **`gui/widgets/live_view.py`:** `_follow()` keeps one `SteadyEyes` per person in `_steady` and replaces each face box with `face_from_eyes()` of the steady eyes. `_draw()` adds dotted nose and mouth outlines.
+- **Documentation:** headers of `face_finder.py`, `live_identify.py` and `live_view.py`.
+
+### Tests
+
+The face finder (17) and live identification tests pass. Live View's drawing ran against a stub screen on 20 frames of a still drawn face, each with random noise of up to 14 levels per pixel. The face box width stayed between 98 and 108 px and its left edge between 265 and 275. Boxed directly from each frame's eyes, as in 1.42.0, the same frames gave widths of 83-122 px and left edges of 259-280.
+
+Not run: the full suite with `97_Encryption` present; the desktop tests (no tkinter here); Live View live on the Surface camera; fast head turns, where the boxes wait up to three searches (about half a second at 5 fps) before following a big jump.
+
+---
+
+## [1.42.0] - 2026-12-30 - Official Live View Boxes Built on the Eyes, Parts on the Eyes, and No Boxes on Hands
+
+This release makes Live View's boxes sit on the face, in Official only. In 1.41.0 a face's box was the head's skin area. On a webcam it ran from the hair down past the beard to the bottom of the picture. The eye, iris and ear boxes were placed by fixed proportions of that box, so they missed the eyes and stacked overlapping captions over the face. A raised hand also got its own "unknown" box.
+
+Live View now finds the eyes: the two clearly darker, iris-sized spots at the same height in the upper part of a skin area. The face box is built from them. It is about 2.3 eye-distances wide and runs from 1.2 eye-distances above the eyes to 1.9 below. A skin area without a pair of eyes, such as a hand, an arm or a cushion, is not a face. Each iris box is centred on its eye, the eye-area box spans both eyes, and the ear boxes sit beside the face at eye level. Boxes now move 85% of the way to a face's new position on each search instead of 60%, so they lag less.
+
+A face part gets a caption only once it has a result, and the caption is short: the name and percentage on a match, else just the percentage. Parts with nothing enrolled are drawn as outlines without text. The "Picking up" table still says why.
+
+Saved files, vault and template formats, preferences and the command line are unchanged.
+
+### Added
+
+- **`biometrics/engine/face_finder.py`:** `find_eyes(frame, box)` searches each half of the face's band from 20% to 60% of its height with a summed-area table for its darkest patch, 8% x 5% of the face width. Both patches must be 25 levels or more darker than the band, and the eyes must be 25-75% of the face width apart and level to within a quarter of that distance. `face_from_eyes()` builds the face box from them. `_gray()` gives one 8-bit gray picture per frame: the checked frame's own, or made from its colour samples.
+- **`biometrics/engine/live_identify.py`:** `eye_region_boxes(eyes, width, height)`.
+- **`gui/widgets/live_view.py`:** `part_caption()`. The eyes of each followed face are kept in `_eyes`.
+- **Tests:** `biometrics/tests/test_face_finder.py` gains 3 tests. Eyes are found within 8 px of where they are drawn, and the box is centred on them with the eyes in its upper half. Skin with no eyes gives no box. Iris boxes contain their eyes and ear boxes sit outside the eye area.
+
+### Changed
+
+- **`biometrics/engine/face_finder.py`:** `find_faces()` keeps only skin areas where `find_eyes()` finds eyes, and returns `face_from_eyes()` boxes. `SMOOTHING` is 0.85 (was 0.6).
+- **`biometrics/engine/live_identify.py`:** `region_boxes()` takes `eyes=None` and places parts on the eyes when given. `identify_regions()` finds the eyes itself, so what is identified is what is drawn.
+- **`gui/widgets/live_view.py`:** face parts are drawn from the eyes, and parts with nothing enrolled or no reading are uncaptioned outlines.
+- **Documentation:** headers of `face_finder.py`, `live_identify.py`, `live_view.py` and the face finder tests.
+
+### Tests
+
+The face finder (14), unknown-face (7) and live identification tests pass. Live View's drawing ran against a stub screen on a drawn face spanning 265-375 x 108-252, with a skin patch with no eyes beside it. One person was boxed, at 268-369 x 105-241. The eyes were found at (297, 158) and (341, 158), against drawn centres of (298, 162) and (342, 162). The iris boxes were centred on them, and only the face had a caption. On a frame from the reported Surface screenshot, the left eye was found on the eye. The right eye was pulled toward a grey part box that 1.41.0 had drawn on the screenshot, which is not in a live frame; the hand got no box.
+
+Not run: the full suite with `97_Encryption` present; the desktop tests (no tkinter here); Live View live on the Surface camera; glasses, closed eyes, faces turned to the side, and dim light, where `find_eyes` may find no eyes and the face then gets no box.
+
+---
+
+## [1.41.0] - 2026-12-30 - Official Live View Tells Skin From Cream Pillows, and Person Numbers That Stay Put
+
+This release stops Live View from treating bedding as a face and stops the person numbers from counting up, in Official only. On a Surface camera, cream pillows and pale, brightly lit skin both passed 1.40.0's skin check. The face and the pillows became one area, so the box sat half on the pillow beside the face, and a patch of pillow got its own person. Each search that missed a face also gave it a new number when it came back, so numbers reached the nineties in a few minutes.
+
+Skin is now told apart from cream, beige and wood by tint: skin is redder than it is yellow, and bedding and walls are yellower. Each row of the head is measured by its widest stretch of skin, so stray skin at the side does not widen the box. On a frame taken from the reported Surface screenshot, 1.40.0 found nothing and 1.41.0 finds one box on the face.
+
+Person numbers are now the lowest free number. A face that leaves and comes back to the same place gets its number back.
+
+Saved files, vault and template formats, preferences and the command line are unchanged.
+
+### Added
+
+- **`biometrics/engine/face_finder.py`:** `_row_run()` -- the widest run of skin in a row, bridging gaps of up to 3 cells. `Tracker.lost` and `Tracker._free_number()` -- the last box of each person who left, and the lowest number not on screen or just left. Up to `4 * MAX_FACES` numbers are remembered; after that the oldest is reused.
+- **Tests:** `biometrics/tests/test_face_finder.py` gains 2 tests. A face on cream quilted pillows gives one box, and it is on the face. A person who leaves and returns keeps their number, and 60 short visits elsewhere never push numbers past `4 * MAX_FACES`. The test picture can draw pillows.
+
+### Changed
+
+- **`biometrics/engine/face_finder.py`:** `_skin_mask()` also requires `(Cr - 128) * 5 >= (128 - Cb) * 4`. `_face_extent()` measures rows by `_row_run()`, takes the head width at the 80th percentile of the upper rows, starts at the first row at least 40% of that width, and runs 1.35 widths down. `find_faces()` checks shape, fill and features on the head instead of the whole skin area. `_looks_like_a_face()` counts cells more than 35 levels darker than the skin, whether or not they are skin-coloured; dark eyes and beards can pass the colour check. `MATCH_DISTANCE` is 1.0 (was 0.75), so a face that moves quickly keeps its box.
+- **Documentation:** headers of `face_finder.py` and its tests.
+
+### Tests
+
+The face finder (11), unknown-face (7) and live identification tests pass. The reported Surface screenshot was cropped to the camera picture, scaled to 640x480 and run through `find_faces()` outside the suite; the image is not stored in the repository. 1.40.0 found no face in it. 1.41.0 found one, at (216, 168)-(460, 420) on a face spanning about 215-470 across, with nothing on the pillows. The screenshot includes 1.40.0's drawn boxes, which are not in a live frame.
+
+Not run: the full suite with `97_Encryption` present; the desktop tests (no tkinter here); Live View live on the Surface camera; darker skin tones and coloured light with the new tint rule (KI-053).
+
+---
+
+## [1.40.0] - 2026-12-30 - Official Live View One Person One Box, Boxes on the Face, and Profiles That Grow From New Angles
+
+This release stops Live View from splitting one person into several, and puts the face box on the face itself, in Official only. In 1.39.0 one face with bare shoulders showed three people: a large box covering the head, neck and shoulders, and two smaller boxes for skin seen through the hair and beside an ear. The head, neck and shoulders formed one skin area, and the box was sized from that whole area and centred on it.
+
+The face box now covers the head only. It runs from the top of the skin area down about 1.3 head widths, and its width is the head's, not the shoulders'. A small skin piece inside a face's box, or next to a face at least four times its size, belongs to that face. A box held from an earlier search is dropped as soon as a face that is seen now overlaps it. Two people side by side keep separate boxes.
+
+Each person's face and parts are grouped under one row in "Picking up". A clearly recognised profile now takes a live capture up to every 5 seconds instead of 30. It skips views it already matches at 97% or more, so turning your head, or changing light or expression, adds new views to the profile.
+
+Saved files, vault and template formats, preferences and the command line are unchanged.
+
+### Added
+
+- **`biometrics/engine/face_finder.py`:** `one_box_per_face()` -- largest box first; a box with 30% or more of its area inside a larger box is dropped. So is one a quarter or less of a box's size with half its area within half a box-width of it. `_face_extent()` -- the head's rows and width inside a skin area. `_area()`, `_overlap()`.
+- **`gui/widgets/live_view.py`:** `SAME_VIEW_PERCENT = 97`. The "Picking up" table shows a "person N -- all parts" row with that person's face and parts beneath it.
+- **Tests:** `biometrics/tests/test_face_finder.py` gains 2 tests. A face joined to a neck and shoulders, with a loose skin piece by the hair, gives one box narrower than 140 px (the shoulders are 240) that ends above the shoulders. Pieces inside or beside a face merge into it, while a second face of similar size stays separate.
+
+### Changed
+
+- **`biometrics/engine/face_finder.py`:** `find_faces()` boxes the head from `_face_extent()` without the 1.05x/1.1x margin or centring on the whole area, and returns boxes after `one_box_per_face()`. `Tracker.update()` drops a held box that now overlaps a face seen in this search by 30% or more.
+- **`gui/widgets/live_view.py`:** `STRENGTHEN_SECONDS` is 5 (was 30). `_strengthen()` skips matches at `SAME_VIEW_PERCENT` or more.
+- **Documentation:** headers of `face_finder.py`, `live_view.py` and the face finder tests.
+
+### Tests
+
+The face finder (9), unknown-face (7), live identification and Live View tests pass; the 11 Live View tests that need tkinter were skipped here. Live View's own drawing and table code ran against a stub screen on a drawn face joined to a neck and shoulders, with a skin piece by the hair. Over four searches it followed one person. The box was 272-372 x 88-220 around a face drawn at 270-370 x 85-215. "Profiles in view" had one row, and "Picking up" had one person row with six parts under it.
+
+Not run: the full suite with `97_Encryption` present; the window on a real display; Live View on the Surface camera with real faces, hair and lighting; profiles strengthened from real head turns. The percentage is the matcher's similarity to the profile, not a calibrated probability.
+
+---
+
+## [1.39.0] - 2026-12-30 - Official Live View Boxes That Stay On, Every Profile in View, and What Each Box Is Picking Up
+
+This release keeps Live View's boxes on screen and labelled while their faces move, in Official only. In 1.38.0 a face's box only showed during face-finder searches that found the face. One missed search, or a locked biometrics keyring, made the box blink or disappear, and the results tables went empty. Live View also logged "Unlock the biometrics keyring" every two seconds.
+
+Each face now keeps its box, its colour and its last identification while it is followed. The profile name and likelihood percentage sit on top of the rectangle. The eye, iris and ear boxes are always drawn on each face and move with it. With the keyring locked, faces and parts are still found and followed and say so on the box. Only names and percentages wait for the keyring.
+
+The right side now has two tables. "Profiles in view" has one row per person on screen: profile, likelihood and result, in that person's box colour. "Picking up" lists each face and face part with its modality and what was found there.
+
+Saved files, vault and template formats, preferences and the command line are unchanged.
+
+### Added
+
+- **`gui/widgets/live_view.py`:** the "Picking up" table (`self.parts`) under "Profiles in view". `people_rows()` and `parts_rows()` build the two tables' rows from the faces currently followed; `_refresh_tables()` refreshes them every `TABLE_SECONDS` (0.5). `track_colour()` gives each unidentified person their own colour. `waiting_caption()` and `blocked_text()` label boxes not yet identified: "person N -- identifying..." or "person N -- face found, keyring locked".
+- **`biometrics/engine/face_finder.py`:** `SMOOTHING = 0.6` -- a followed box moves 60% of the way to the face's new position on each search, so it glides instead of jumping.
+- **Tests:** `gui/tests/test_live_view.py` gains 4 tests: every followed face gets a row with the keyring locked, each person with their own colour; an identified face shows its profile and likelihood; "Picking up" lists the face and all five parts; the waiting captions. `biometrics/tests/test_face_finder.py` gains a test that a face missed by up to `KEEP_FRAMES` searches keeps its box and then loses it.
+
+### Changed
+
+- **`biometrics/engine/face_finder.py`:** `Tracker.update()` returns every face still followed, including ones missed by this search; before, it returned only faces found this time. `KEEP_FRAMES` is 10 (one second in Live View; was 5).
+- **`gui/widgets/live_view.py`:** each person's identification is kept in `_results` until the next identification or until their face leaves; before, it was replaced wholesale and cleared on any error. Boxes waiting for identification are solid and in the person's colour, with the caption on top; they were grey and dashed. Part boxes are drawn on every face; before, only after the parts were identified. A failed identification is logged once, not every attempt, and the decision line says how many faces are being followed. "No face in any box." reads "No face in view.". The Result table is now "Profiles in view", with columns Person, Profile, Likelihood and Result.
+- **Documentation:** headers of `live_view.py`, `face_finder.py` and both test files.
+
+### Tests
+
+The face finder (7), unknown-face (7), preferences, Live View, face unlock and Hardware tab tests pass. tkinter is unavailable here, so the Live View tests ran against a stub tkinter. The window's own `_draw()` and `_show_result()` ran against a stub canvas and tables on a drawn two-face picture. Both faces were boxed and numbered. Three keyring-locked results logged the message once. Both table rows read "keyring locked" and parts were listed. A match then put "Jason 87%" on top of person 1's box and in the table, while person 2 stayed "identifying...". Three searches that missed both faces kept both boxes and person 1's result.
+
+Not run: the full suite with `97_Encryption` present; the desktop window on a real display; Live View on the Surface camera with real faces. The percentage is the matcher's similarity to the profile, not a calibrated probability.
+
+---
+
 ## [1.38.0] - 2026-12-30 - Official Live View Ignores Skin-Coloured Walls, Gets Its Camera Picture Back, and Drops Demo Mode
 
 This release stops Live View from boxing walls and doors, brings back the resolution and frame-rate controls, and removes Demo mode, in Official only. The face finder in 1.37.0 accepted any face-sized area of skin colour, so a beige wall behind a person got its own "checking..." box. A candidate now has to look like a face: visible texture across the skin, and darker eye, brow and mouth areas inside its upper three quarters. Flat areas of skin colour are rejected.

@@ -75,6 +75,34 @@ class LiveViewHelperTests(unittest.TestCase):
 
 
 @unittest.skipIf(live_view is None, "requires tkinter")
+class RightHandTablesTests(unittest.TestCase):
+    TRACKED = [(1, (100, 100, 200, 220)), (2, (400, 100, 500, 220))]
+    KNOWN = {"slot": 1, "decision": "match", "regions": [],
+             "best": {"identity_id": "id-a", "label": "Jason", "percent": 87, "score": 0.9, "threshold": 0.8}}
+
+    def test_every_face_followed_gets_a_row_even_with_the_keyring_locked(self):
+        rows = live_view.people_rows(self.TRACKED, {}, "Unlock the biometrics keyring on the Biometrics tab")
+        self.assertEqual([r[:4] for r in rows], [("person 1", "-", "-", "keyring locked"),
+                                                 ("person 2", "-", "-", "keyring locked")])
+        self.assertNotEqual(rows[0][4], rows[1][4])                    # each person their own colour
+
+    def test_an_identified_face_shows_its_profile_and_likelihood(self):
+        rows = live_view.people_rows(self.TRACKED, {1: self.KNOWN}, False)
+        self.assertEqual(rows[0][:4], ("person 1", "Jason", "87%", "match"))
+        self.assertEqual(rows[1][3], "identifying...")
+
+    def test_picking_up_lists_the_face_and_each_part(self):
+        rows = live_view.parts_rows(self.TRACKED[:1], {1: self.KNOWN}, 640, 480, False)
+        self.assertEqual(rows[0], ("person 1", "face", "face", "Jason 87%"))
+        self.assertEqual({r[1] for r in rows[1:]}, {"eyes", "left iris", "right iris", "left ear", "right ear"})
+
+    def test_waiting_captions(self):
+        self.assertEqual(live_view.waiting_caption(3, False), "person 3 -- identifying...")
+        self.assertEqual(live_view.waiting_caption(3, "keyring is locked"), "person 3 -- face found, keyring locked")
+        self.assertEqual(live_view.waiting_caption(3, "disk error"), "person 3 -- face found, cannot identify")
+
+
+@unittest.skipIf(live_view is None, "requires tkinter")
 class SavingNeedsAVaultTests(unittest.TestCase):
     def window(self, unlocked):
         view = live_view.LiveViewWindow.__new__(live_view.LiveViewWindow)

@@ -181,7 +181,7 @@ class FaceCheck:
 
     def feed(self, result: dict, crop: bytes) -> str:
         best = result.get("best") or {}
-        if any("presentation_attack" in r for r in result.get("results", [])):
+        if any((r.get("presentation_attack") or {}).get("is_attack") for r in result.get("results", [])):
             return self.reset("looks like a photo or screen")
         if result.get("decision") == "ambiguous":
             return self.reset("too close to two profiles")
