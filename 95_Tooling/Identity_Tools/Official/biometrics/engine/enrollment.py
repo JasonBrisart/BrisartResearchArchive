@@ -6,6 +6,8 @@ Purpose
 Enrollment: turning raw biometric input into a sealed, stored template.
 
 Public interface:
+- capture_count(record, modality, master_key) -> int -- captures held by
+  one template (MAX_CAPTURES at most).
 - merge_identities(target, source, master_key) -> (record, moved) -- fold
   one profile's templates and attachments into another (re-sealed for the
   target's id); used when Live View finds one person under two profiles.
@@ -421,3 +423,13 @@ def merge_identities(target: dict, source: dict, master_key: bytes) -> tuple:
     if source.get("attachments"):
         moved.append(f"{len(source['attachments'])} picture(s)")
     return record, moved
+
+
+def capture_count(record: dict, modality: str, master_key: bytes) -> int:
+    """How many captures the modality's template holds (0 when not enrolled):
+    the first capture plus the extra ones, at most MAX_CAPTURES."""
+    envelope = record.get("templates", {}).get(modality)
+    if envelope is None:
+        return 0
+    payload = open_json(master_key, envelope, template_context(record["identity_id"], modality))
+    return 1 + len(payload.get("extra_vectors", []))

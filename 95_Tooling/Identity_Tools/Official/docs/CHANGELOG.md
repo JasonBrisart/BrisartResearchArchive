@@ -4,6 +4,34 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.48.0] - 2026-12-30 - Official Multiple Devices, Every Biometric under Scan For, Outlines Instead of Boxes, and Capture Counts
+
+This release lets the Hardware tab keep many devices connected under a limit you set, lists every biometric under Live View's "Scan for", draws parts as outlines with moving lines on the lips while someone talks, shows how many captures each part holds and how many pictures are being taken, and removes the camera still-capture button, in Official only.
+
+Saving still needs an unlocked vault. Records, templates, thresholds and the matcher are unchanged. The command line's frame capture is unchanged. Percentages are matcher scores, not probabilities. LTS-2028 is not affected.
+
+### Added
+- `gui/tabs/tab_hardware.py`: Connect works on every selected device (Ctrl- or Shift-click) and the new Connect All on every device found, one after another, up to the device limit. "Device limit" (a number box, 1 to 9999) and "Unlimited" sit beside the options and are remembered as `device_limit` in `gui/core/preferences.py` (`MAX_DEVICE_LIMIT`; 0 means unlimited; 100 by default). `device_limit_from()` clamps what is typed. Reaching the limit is written to the activity list. Disconnect closes every selected device.
+- `gui/widgets/live_view.py`: "Scan for" lists all 19 biometrics (`SCAN_LABELS`) in a grid; `gui/core/preferences.py` `SCAN_PARTS` now holds every modality. Face, Eye area, Iris and Ears (`CAMERA_PARTS`) are read from the camera picture; the others are kept for their own devices, and the panel says so.
+- `biometrics/engine/live_identify.py`: `PART_SHAPES`, `shape_points()` (oval, almond, nose and lips outlines), `eye_outlines()`, `lip_waves()`, `mouth_motion()` and `SPEAKING_CHANGE`.
+- `gui/widgets/live_view.py`: `_watch_mouth()` compares a 16x8 sample of the mouth between searches; while it changes, wavy lines run across the lips.
+- `biometrics/engine/enrollment.py`: `capture_count()`. `gui/widgets/live_view.py` shows, under the decision line, pictures saved per second over `PHOTO_WINDOW` (10 s) and each profile's captures per part ("Face 3 of 5"), with `CAPTURE_NOTE` explaining that a part joins a profile from its first readable picture and holds up to 5 captures.
+
+### Changed
+- `gui/widgets/live_view.py` `_draw()`: the face is an oval, each eye an almond, each iris a circle, the ears ovals, and the nose and lips their own outlines, in place of rectangles. Only the name tag above the face keeps a filled background. Nose and mouth are drawn only when Face is ticked.
+
+### Removed
+- `gui/tabs/tab_hardware.py`: the camera still-capture button. The read button is hidden while a camera is selected and still serves scanners, card readers and instruments.
+- `gui/widgets/auto_profiles_window.py` and `gui/tests/test_auto_profiles_window.py`, which were still present in the source tree after 1.47.0 removed them.
+
+### Tests
+- `biometrics/tests/test_live_identify.py`: outlines stay inside their box, lip waves move with the phase, mouth motion measures change, each eye gets its own outline (3 new; 18 pass).
+- `biometrics/tests/test_add_captures.py`: `CaptureCountTests` (1). `gui/tests/test_tab_hardware.py`: `DeviceLimitTests`, and the read-button tests updated for cameras.
+- GUI tests skip here without tkinter. Run against a stand-in tkinter: the 14 Live View tests pass. A drawing run produced the outlines and lip lines, the mouth sample switched to moving only when the picture changed, and Connect All stopped at a limit of 3 and connected all 5 when unlimited.
+- Full suite: 753 passed, 66 skipped. Every other failure and error traces to `97_Encryption` not being in the tested tree. Not run: a real camera, the desktop window, or several real devices at once.
+
+---
+
 ## [1.47.0] - 2026-12-30 - Official Always-On Live Enrolment, Profile Merging, and Scan For
 
 This release makes Live View enrol automatically with no switch, merges one person's two profiles into one, keeps every picture it takes, adds "Scan for" choices, and removes the Automatic Profiles window and the Restart Camera button, in Official only.

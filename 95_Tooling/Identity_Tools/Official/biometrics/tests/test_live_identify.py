@@ -146,6 +146,26 @@ class LiveIdentifyTests(unittest.TestCase):
         self.assertEqual(((left[0] + left[2]) // 2, (left[1] + left[3]) // 2), (280, 220))
         self.assertLessEqual(left[2] - left[0], 32)
 
+    def test_outlines_stay_inside_their_box(self):
+        box = (100, 50, 180, 90)
+        for shape in ("oval", "almond", "nose", "lips"):
+            pts = li.shape_points(shape, box)
+            xs, ys = pts[0::2], pts[1::2]
+            self.assertTrue(len(xs) >= 6 and min(xs) >= 99.9 and max(xs) <= 180.1
+                            and min(ys) >= 49.9 and max(ys) <= 90.1, shape)
+
+    def test_lip_waves_move_with_the_phase_and_mouth_motion_measures_change(self):
+        first, second = li.lip_waves((0, 0, 40, 20), 0.0), li.lip_waves((0, 0, 40, 20), 1.0)
+        self.assertEqual(len(first), 3)
+        self.assertNotEqual(first, second)
+        self.assertEqual(li.mouth_motion(bytes(8), bytes(8)), 0.0)
+        self.assertEqual(li.mouth_motion(bytes(8), bytes([20] * 8)), 20.0)
+        self.assertEqual(li.mouth_motion(None, bytes(8)), 0.0)
+
+    def test_each_eye_gets_its_own_outline(self):
+        left, right = li.eye_outlines(EYES, 640, 480)
+        self.assertLess(left[2], right[0])
+
     def test_guide_box_is_portrait_centred_and_inside(self):
         for w, h in ((1280, 720), (640, 480), (100, 1000), (2000, 50), (1, 1)):
             left, top, right, bottom = li.guide_box(w, h)

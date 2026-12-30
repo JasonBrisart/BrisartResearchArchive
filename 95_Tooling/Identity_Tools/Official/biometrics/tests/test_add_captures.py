@@ -155,5 +155,13 @@ class MergeIdentitiesTests(unittest.TestCase):
         self.assertEqual((moved, merged["templates"]), ([], {}))
 
 
+class CaptureCountTests(unittest.TestCase):
+    def test_counts_the_first_capture_and_the_extras(self):
+        with mock.patch.object(enrollment, "open_json", lambda key, envelope, context: envelope):
+            record = {"identity_id": "a", "templates": {"face": {"vector": [1], "extra_vectors": [[2], [3]]}}}
+            self.assertEqual(enrollment.capture_count(record, "face", b"k"), 3)
+            self.assertEqual(enrollment.capture_count(record, "iris", b"k"), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

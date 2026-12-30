@@ -30,9 +30,11 @@ Settings / parameters
 ---------------------
 - File: ~/.brisart/identity_tools/desktop.json, or the path in
   BRISART_IDENTITY_PREFERENCES.
-- SCAN_PARTS -- the parts Live View can identify and enrol ("face",
-  "periocular", "iris", "ear"); scan_parts keeps the ones ticked, all by
-  default, in that order; unknown names are dropped.
+- SCAN_PARTS -- every biometric modality, as listed under Live View's
+  "Scan for"; scan_parts keeps the ones ticked, all by default, in that
+  order; unknown names are dropped.
+- device_limit -- how many devices the Hardware tab keeps connected at
+  once: 1 to MAX_DEVICE_LIMIT (9999), or 0 for unlimited; 100 by default.
 - DEFAULTS: include_network False, connect_automatically False,
   address_devices [], save_folder "", camera_source "", vault_path ""
   (the built-in vault file), camera_width/camera_height/camera_fps 0 (the
@@ -67,16 +69,21 @@ from pathlib import Path
 
 from common.atomic_io import atomic_write_json
 
+MAX_DEVICE_LIMIT = 9999         # the highest device limit that can be typed; 0 means unlimited
 KINDS = ("frame", "line", "card", "samples")
 MAX_ADDRESS_DEVICES = 50
 MAX_TEXT = 400
 BOOLEANS = ("include_network", "connect_automatically")
-NUMBERS = {"camera_width": (0, 16384), "camera_height": (0, 16384), "camera_fps": (0, 240)}
-SCAN_PARTS = ("face", "periocular", "iris", "ear")   # what Live View identifies and enrols
+NUMBERS = {"camera_width": (0, 16384), "camera_height": (0, 16384), "camera_fps": (0, 240),
+           "device_limit": (0, MAX_DEVICE_LIMIT)}
+SCAN_PARTS = ("face", "periocular", "iris", "ear", "fingerprint", "palmprint", "hand_geometry", "knuckle",
+              "finger_vein", "palm_vein", "signature", "gait", "video", "voice", "keystroke", "ecg", "breath",
+              "saliva", "dna")   # every modality, in the order Live View lists them
 TEXTS = ("save_folder", "camera_source", "vault_path")
 DEFAULTS = {"include_network": False, "connect_automatically": False, "address_devices": [],
             "save_folder": "", "camera_source": "", "vault_path": "", "camera_width": 0, "camera_height": 0,
-            "camera_fps": 0, "scan_parts": list(SCAN_PARTS)}
+            "camera_fps": 0, "scan_parts": list(SCAN_PARTS),
+            "device_limit": 100}
 
 
 def path() -> Path:

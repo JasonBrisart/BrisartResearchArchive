@@ -19,7 +19,12 @@ Public interface:
   when given, see eye_region_boxes); landmark_boxes(eyes, width, height)
   (nose and mouth, drawn only); PART_COLOURS -- the colour of each kind
   of part; part_found(modality, w, h, pixels) -- whether that part's own
-  reader can read a crop; identify_regions(frame,
+  reader can read a crop; shape_points(shape, box) -- the outline drawn
+  for a part instead of a rectangle ("oval", "almond", "nose", "lips");
+  eye_outlines(eyes, width, height) -- one almond per eye; lip_waves(box,
+  phase) -- moving lines across the lips while they move;
+  mouth_motion(before, after) -- how much the mouth crop changed;
+  identify_regions(frame,
   gray, face_box, records, master_key) -- the face parts checked with their
   own modality; identify_people(..., regions=True) adds them per person.
 - GUIDE -- the guide box as fractions of the frame (left, top, right,
@@ -223,6 +228,69 @@ def part_found(modality: str, w: int, h: int, pixels: bytes) -> bool:
     except (ValueError, KeyError, ZeroDivisionError):
         return False
     return True
+
+
+# The outline each part is drawn with, instead of a rectangle.
+PART_SHAPES = {"face": "oval", "periocular": "almond", "iris": "oval", "ear": "oval",
+               "nose": "nose", "mouth": "lips"}
+SPEAKING_CHANGE = 9.0      # mean gray change of the mouth crop that counts as the lips moving
+
+
+def shape_points(shape: str, box: tuple, steps: int = 24) -> list:
+    """Flat [x0, y0, x1, y1, ...] tracing ``shape`` inside ``box``, for a
+    smoothed canvas polygon. oval: an ellipse; almond: an eye's lens shape,
+    pointed at both corners; nose: bridge, wings and tip; lips: the upper
+    lip with its bow, then the lower lip's curve."""
+    import math
+    left, top, right, bottom = box
+    w, h = max(1.0, right - left), max(1.0, bottom - top)
+    cx, cy = left + w / 2, top + h / 2
+    if shape == "almond":
+        upper = [(left + w * i / steps, cy - h / 2 * math.sin(math.pi * i / steps)) for i in range(steps + 1)]
+        lower = [(left + w * i / steps, cy + h / 2 * math.sin(math.pi * i / steps)) for i in range(steps, -1, -1)]
+        pts = upper + lower[1:-1]
+    elif shape == "nose":
+        pts = [(cx, top), (cx - w * 0.12, top + h * 0.55), (left, bottom - h * 0.2), (cx - w * 0.2, bottom),
+               (cx, bottom - h * 0.08), (cx + w * 0.2, bottom), (right, bottom - h * 0.2),
+               (cx + w * 0.12, top + h * 0.55)]
+    elif shape == "lips":
+        pts = [(left, cy), (left + w * 0.3, top), (cx, top + h * 0.22), (right - w * 0.3, top), (right, cy),
+               (right - w * 0.25, bottom), (cx, bottom), (left + w * 0.25, bottom)]
+    else:
+        pts = [(cx + w / 2 * math.cos(2 * math.pi * i / steps), cy + h / 2 * math.sin(2 * math.pi * i / steps))
+               for i in range(steps)]
+    return [round(v, 1) for point in pts for v in point]
+
+
+def eye_outlines(eyes, width: int, height: int) -> list:
+    """An almond box on each eye, sized from the distance between them."""
+    (lx, ly), (rx, ry) = eyes
+    d = max(8.0, ((rx - lx) ** 2 + (ry - ly) ** 2) ** 0.5)
+    return [(max(0, x - 0.3 * d), max(0, y - 0.13 * d), min(width, x + 0.3 * d), min(height, y + 0.13 * d))
+            for x, y in ((lx, ly), (rx, ry))]
+
+
+def lip_waves(box: tuple, phase: float, lines: int = 3, steps: int = 16) -> list:
+    """Wavy lines across the lips, shifted by ``phase`` each frame, drawn
+    while the mouth is moving (talking)."""
+    import math
+    left, top, right, bottom = box
+    w, h = max(1.0, right - left), max(1.0, bottom - top)
+    waves = []
+    for k in range(lines):
+        base = top + h * (k + 1) / (lines + 1)
+        waves.append([round(v, 1) for i in range(steps + 1)
+                      for v in (left + w * i / steps,
+                                base + h * 0.12 * math.sin(4 * math.pi * i / steps + phase + k))])
+    return waves
+
+
+def mouth_motion(before: bytes, after: bytes) -> float:
+    """Mean absolute change between two same-size gray crops of the mouth;
+    0.0 when they cannot be compared."""
+    if not before or not after or len(before) != len(after):
+        return 0.0
+    return sum(abs(a - b) for a, b in zip(before, after)) / len(after)
 
 
 def region_boxes(face_box: tuple, width: int, height: int, eyes=None) -> list:

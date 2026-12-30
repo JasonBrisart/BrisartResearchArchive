@@ -14,8 +14,8 @@ steps the command line uses.
 Public interface:
 - class HardwareTab(ttk.Frame) -- Scan for Devices, Connect, Disconnect,
   Connect by Address..., Forget Device, one read button whose label
-  follows the selected device (Capture Still..., Read Scan, Read Card,
-  Record...), and Live View for a connected camera (gui/widgets/live_view.py:
+  follows the selected device (Read Scan, Read Card, Record...; cameras
+  have Live View instead of a still capture), Connect All, and Live View for a connected camera (gui/widgets/live_view.py:
   the picture, a face guide box and every enrolled identity's match).
   ``identity_source`` (from the Biometrics tab) supplies enrolled records,
   the unlocked key and the identity store to Live View; ``vault_unlocked``
@@ -87,6 +87,17 @@ _SAVE_TYPES = {
 }
 
 
+
+def device_limit_from(text) -> int:
+    """The device limit typed in the box: a whole number clamped to
+    1..MAX_DEVICE_LIMIT; anything else gives the default, 100."""
+    try:
+        value = int(str(text).strip())
+    except ValueError:
+        return 100
+    return max(1, min(preferences.MAX_DEVICE_LIMIT, value))
+
+
 class HardwareTab(ttk.Frame):
     """Find, connect to and read from hardware through Brisart Streams."""
 
@@ -119,6 +130,7 @@ class HardwareTab(ttk.Frame):
         top.pack(fill="x", pady=(0, 8))
         ttk.Button(top, text="Scan for Devices", command=self.scan).pack(side="left")
         ttk.Button(top, text="Connect", command=self.connect).pack(side="left", padx=4)
+        ttk.Button(top, text="Connect All", command=self.connect_all).pack(side="left", padx=4)
         ttk.Button(top, text="Disconnect", command=self.disconnect).pack(side="left", padx=4)
         self.read_button = ttk.Button(top, text="Read", command=self.read, state="disabled")
         self.read_button.pack(side="left", padx=4)
@@ -135,9 +147,21 @@ class HardwareTab(ttk.Frame):
                         command=self._remember_options).pack(side="left")
         ttk.Checkbutton(options, text="Connect automatically", variable=self.auto_connect,
                         command=self._remember_options).pack(side="left", padx=8)
+        ttk.Label(options, text="Device limit").pack(side="left", padx=(16, 4))
+        limit = self._prefs["device_limit"]
+        self.limit_text = tk.StringVar(value=str(limit or 100))
+        self.unlimited = tk.BooleanVar(value=limit == 0)
+        self.limit_box = ttk.Spinbox(options, from_=1, to=preferences.MAX_DEVICE_LIMIT, width=6,
+                                     textvariable=self.limit_text, command=self._remember_limit)
+        self.limit_box.pack(side="left")
+        self.limit_box.bind("<FocusOut>", lambda _e: self._remember_limit())
+        self.limit_box.bind("<Return>", lambda _e: self._remember_limit())
+        ttk.Checkbutton(options, text="Unlimited", variable=self.unlimited,
+                        command=self._remember_limit).pack(side="left", padx=4)
+        self._remember_limit()
 
         columns = ("name", "kind", "product", "where", "status")
-        self.tree = ttk.Treeview(self, columns=columns, show="headings", height=8, selectmode="browse")
+        self.tree = ttk.Treeview(self, columns=columns, show="headings", height=8, selectmode="extended")
         for col, width in zip(columns, (200, 70, 190, 230, 80)):
             self.tree.heading(col, text=col.title())
             self.tree.column(col, width=width)
@@ -174,16 +198,37 @@ class HardwareTab(ttk.Frame):
         row = self._selected()
         live = row is not None and row["kind"] == "frame" and self.status.get(row["source"]) == "connected"
         self.live_button.configure(state="normal" if live else "disabled")
+        if row is not None and row["kind"] == "frame":
+            self.read_button.pack_forget()                  # cameras: Live View only, no still capture
+            return
+        if not self.read_button.winfo_ismapped():
+            self.read_button.pack(side="left", padx=4, before=self.live_button)
         if row is None or self.status.get(row["source"]) != "connected":
             self.read_button.configure(text="Read", state="disabled")
             return
         label = auto_detector.ACTIONS[row["kind"]]
-        self.read_button.configure(text=label + ("..." if row["kind"] in ("frame", "samples") else ""),
+        self.read_button.configure(text=label + ("..." if row["kind"] == "samples" else ""),
                                    state="normal")
 
     def _remember_options(self):
         self._prefs = preferences.update(include_network=self.include_network.get(),
                                          connect_automatically=self.auto_connect.get())
+
+    def _remember_limit(self):
+        """Keep the device limit: the number typed (clamped to 1..9999), or
+        0 when Unlimited is ticked; the number box is greyed out then."""
+        self.limit_box.configure(state="disabled" if self.unlimited.get() else "normal")
+        value = 0 if self.unlimited.get() else device_limit_from(self.limit_text.get())
+        if value:
+            self.limit_text.set(str(value))
+        self._prefs = preferences.update(device_limit=value)
+
+    def _connected_count(self) -> int:
+        return sum(1 for status in self.status.values() if status == "connected")
+
+    def _room_left(self) -> bool:
+        limit = self._prefs["device_limit"]
+        return limit == 0 or self._connected_count() < limit
 
     def _remember_addresses(self):
         entries = [{"source": s, "kind": r["kind"], "name": r["name"]}
@@ -257,14 +302,26 @@ class HardwareTab(ttk.Frame):
         if not sources:
             return
         first, rest = sources[0], sources[1:]
+        if self.status.get(first) == "connected":
+            self._connect_queue(rest)
+            return
+        if not self._room_left():
+            self._note(f"device limit reached ({self._prefs['device_limit']} connected); "
+                       f"{len(sources)} not connected -- raise the limit or tick Unlimited.")
+            return
         self._connect_source(first, then=lambda: self._connect_queue(rest))
 
     def connect(self):
-        row = self._selected()
-        if row is None:
+        """Connect every selected device (Ctrl- or Shift-click selects several), up to the device limit."""
+        chosen = [s for s in self.tree.selection() if s in self.devices]
+        if not chosen:
             messagebox.showinfo(APP_TITLE, "Select a device first (Scan for Devices finds them).", parent=self)
             return
-        self._connect_source(row["source"])
+        self._connect_queue(chosen)
+
+    def connect_all(self):
+        """Connect every device found, up to the device limit."""
+        self._connect_queue(sorted(self.devices, key=lambda s: self.devices[s]["name"].lower()))
 
     def _connect_source(self, source, then=None):
         row = self.devices[source]
@@ -290,12 +347,13 @@ class HardwareTab(ttk.Frame):
         self._run(work, on_success, f"Connecting to {row['name']}...")
 
     def disconnect(self):
-        row = self._selected()
-        if row is not None and self.status.get(row["source"]) == "connected":
-            self.status[row["source"]] = "found"
-            auto_detector.release(row["source"])
-            self._refresh_tree()
-            self._note(f"{row['name']}: disconnected.")
+        for source in self.tree.selection():
+            row = self.devices.get(source)
+            if row is not None and self.status.get(source) == "connected":
+                self.status[source] = "found"
+                auto_detector.release(source)
+                self._note(f"{row['name']}: disconnected.")
+        self._refresh_tree()
 
     def connect_by_address(self):
         dialog = TextPromptDialog(self, "Connect by Address", [

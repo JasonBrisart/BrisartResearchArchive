@@ -32,9 +32,16 @@ everything and says once in the activity list that nothing is saved. With
 the biometrics keyring locked, faces are still found, boxed and followed,
 labelled "person N -- face found, keyring locked".
 
-"Scan for" (Face, Eye area, Iris, Ears; all ticked by default, remembered
-in preferences scan_parts) chooses which parts are identified, drawn and
-enrolled. The picture and controls column scrolls and the dividers can be
+"Scan for" lists every biometric (SCAN_LABELS; all ticked by default,
+remembered in preferences scan_parts) and chooses which are identified,
+drawn and enrolled. Face, Eye area, Iris and Ears (CAMERA_PARTS) are read
+from the camera picture; the rest are read by their own devices and stay
+ticked for them. Parts are outlined, not boxed: an oval round the face, an
+almond on each eye, a circle on each iris, ovals on the ears, and nose and
+lip outlines; while the lips move (_watch_mouth, live_identify.mouth_motion)
+wavy lines run across them. Under the decision line, the capture line
+shows pictures saved per second (over PHOTO_WINDOW) and, for each profile
+being built, how many of its 5 captures each part holds (CAPTURE_NOTE). The picture and controls column scrolls and the dividers can be
 dragged. Controls -- Scan for, and the Camera picture resolution and frame
 rate (remembered, applied by reopening the camera) -- are on the right.
 
@@ -107,8 +114,9 @@ Settings / parameters
   box itself is rebuilt from those eyes, so face and parts move together;
   nose and mouth outlines from live_identify.landmark_boxes), each kind of
   part in its own colour (live_identify.PART_COLOURS) and kept small around
-  that part. A part is drawn only when its own reader could read it; nose
-  and mouth only when the eyes were found. Each read part carries its name
+  that part, as an outline (live_identify.PART_SHAPES). A part is drawn
+  only when its own reader could read it; nose and mouth only when the eyes
+  were found and Face is ticked. Each read part carries its name
   and match score (part_caption).
 - One person, one profile: a face that made a profile (or matched one) is
   tied to it in _owners while it stays in view. Every GROW_SECONDS, while
@@ -188,7 +196,18 @@ TABLE_SECONDS = 0.5
 GROW_SECONDS = 3           # a followed face adds a capture to its profile at most this often
 PHOTOS_PER_PART = 40       # sealed pictures kept per profile per part; the oldest is replaced
 MERGE_MARGIN = 0.15        # a closest profile this far under its threshold is taken as the same person
-SCAN_LABELS = {"face": "Face", "periocular": "Eye area", "iris": "Iris", "ear": "Ears"}
+SCAN_LABELS = {"face": "Face", "periocular": "Eye area", "iris": "Iris", "ear": "Ears",
+               "fingerprint": "Fingerprint", "palmprint": "Palm print", "hand_geometry": "Hand shape",
+               "knuckle": "Knuckles", "finger_vein": "Finger veins", "palm_vein": "Palm veins",
+               "signature": "Signature", "gait": "Walk (gait)", "video": "Face video", "voice": "Voice",
+               "keystroke": "Typing rhythm", "ecg": "Heartbeat (ECG)", "breath": "Breath",
+               "saliva": "Saliva", "dna": "DNA"}
+CAMERA_PARTS = ("face", "periocular", "iris", "ear")   # read from the live picture today
+CAPTURE_NOTE = ("A part joins a profile from its first readable picture. Each part's template holds up to "
+                "5 captures: the first stays as the anchor and the newest 4 rotate in, so new angles and light "
+                "keep it current. Matching is steadiest once a part has all 5.")
+PHOTO_WINDOW = 10.0        # seconds over which the pictures-per-second rate is measured
+SCAN_COLUMNS = 5
 FACE_TALL = 1.3            # a face box without eyes is at most this tall for its width
 GRAY_SLOT = 0              # the one middle box tried on cameras without colour
 
@@ -405,6 +424,9 @@ class LiveViewWindow(tk.Toplevel):
         self._reader = FrameReader(source, max_fps=preferences.load()["camera_fps"])
         self._owners = {}                     # person number -> the profile that face is being built into
         self._last_face = {}                  # person number -> last face box placed from the eyes
+        self._photo_times = []                # time.monotonic() of each picture saved
+        self._counts = {}                     # profile id -> (label, {modality: captures held})
+        self._mouths = {}                     # person number -> (mouth crop bytes, speaking)
         self._scan_parts = list(preferences.load()["scan_parts"])
         from biometrics.engine.face_finder import Tracker
         self._tracker, self._tracked, self._tracked_size, self._found_at = Tracker(), [], None, -1e9
@@ -440,7 +462,10 @@ class LiveViewWindow(tk.Toplevel):
         self.decision = ttk.Label(top, text="Waiting for the first identification...",
                                   font=("TkDefaultFont", 11, "bold"), wraplength=380, justify="left")
         self.decision.pack(anchor="w", fill="x")
-        top.bind("<Configure>", lambda e: self.decision.configure(wraplength=max(200, e.width - 12)))
+        self.captures = ttk.Label(top, text=CAPTURE_NOTE, wraplength=380, justify="left")
+        self.captures.pack(anchor="w", fill="x", pady=(4, 0))
+        top.bind("<Configure>", lambda e: (self.decision.configure(wraplength=max(200, e.width - 12)),
+                                           self.captures.configure(wraplength=max(200, e.width - 12))))
         middle = ttk.Frame(right, padding=(8, 0, 0, 0))
         ttk.Label(middle, text="Profiles in view").pack(anchor="w", pady=(4, 0))
         self.table = self._table(middle, (("person", "Person", 80), ("profile", "Profile", 170),
@@ -563,16 +588,35 @@ class LiveViewWindow(tk.Toplevel):
         return bool(self.vault_unlocked())
 
     def _build_scan_choice(self, parent):
-        """"Scan for" ticks: only the ticked parts are identified, drawn and
-        enrolled. Remembered in preferences (scan_parts)."""
+        """"Scan for": one tick per biometric (SCAN_LABELS, every modality).
+        Only the ticked ones are identified, drawn and enrolled; the ones
+        not in CAMERA_PARTS cannot be read from a camera picture yet and are
+        kept for when their readers are connected. Remembered in
+        preferences (scan_parts)."""
         box = ttk.LabelFrame(parent, text="Scan for", padding=6)
         box.pack(fill="x")
         self._scan_vars = {}
-        for modality in SCAN_LABELS:
+        for n, modality in enumerate(SCAN_LABELS):
             var = tk.BooleanVar(value=modality in self._scan_parts)
             self._scan_vars[modality] = var
-            ttk.Checkbutton(box, text=SCAN_LABELS[modality], variable=var,
-                            command=self._scan_changed).pack(side="left", padx=(0, 8))
+            ttk.Checkbutton(box, text=SCAN_LABELS[modality], variable=var, command=self._scan_changed).grid(
+                row=n // SCAN_COLUMNS, column=n % SCAN_COLUMNS, sticky="w", padx=(0, 8))
+        ttk.Label(box, text="Read from this camera now: " + ", ".join(SCAN_LABELS[m] for m in CAMERA_PARTS)
+                            + ". The others are read by their own devices and are kept ticked for them.",
+                  wraplength=520, justify="left").grid(row=len(SCAN_LABELS) // SCAN_COLUMNS + 1, column=0,
+                                                        columnspan=SCAN_COLUMNS, sticky="w", pady=(4, 0))
+
+    def _capture_text(self) -> str:
+        now = time.monotonic()
+        self._photo_times = [t for t in self._photo_times if now - t < PHOTO_WINDOW]
+        rate = len(self._photo_times) / PHOTO_WINDOW
+        lines = [f"Taking {rate:.1f} pictures a second" + ("" if self.save_allowed() else
+                                                            " (none -- unlock a vault to save)") + "."]
+        for label, counts in self._counts.values():
+            if counts:
+                lines.append(f"{label}: " + ", ".join(f"{SCAN_LABELS.get(m, m)} {n} of 5"
+                                                      for m, n in counts.items()))
+        return "\n".join(lines + [CAPTURE_NOTE])
 
     def _scan_changed(self):
         from gui.core import preferences
@@ -693,6 +737,7 @@ class LiveViewWindow(tk.Toplevel):
                     with open(path, "rb") as handle:
                         record = self._keep_photo(record, name, handle.read(), key, attachments)
                     photos += 1
+                    self._photo_times.append(time.monotonic())
                     if not live_identify.has_modality(record, modality):
                         record = enrollment.enroll_modality(record, modality, [path], key, allow_low_quality=True)
                         improved.append(f"{name} enrolled")
@@ -709,6 +754,13 @@ class LiveViewWindow(tk.Toplevel):
                 records[:] = [r for r in records if r["identity_id"] != who or r.get("templates")]
                 return lines
             if photos:
+                counts = {}
+                for name, modality, _box in shots:
+                    try:
+                        counts[modality] = enrollment.capture_count(record, modality, key)
+                    except Exception:                       # noqa: BLE001 - the count is informational
+                        pass
+                self._counts[who] = (label, counts)
                 self._store_for(who, store).save(record)
                 records[:] = [record if r["identity_id"] == who else r for r in records]
                 if not any(r["identity_id"] == who for r in records):
@@ -779,27 +831,45 @@ class LiveViewWindow(tk.Toplevel):
                 colour, caption = track_colour(track_id), waiting_caption(track_id, locked)
             else:
                 colour, caption = box_style(person)
-            self.canvas.create_rectangle(left, top, right, bottom, outline=colour, width=3)
+            self.canvas.create_polygon(live_identify.shape_points("oval", (left, top, right, bottom), 40),
+                                       outline=colour, fill="", width=3, smooth=True)
             self.canvas.create_rectangle(left, top - 18, left + 8 + 7 * len(caption), top, fill=colour, outline=colour)
             self.canvas.create_text(left + 4, top - 2, text=caption, fill="white", anchor="sw",
                                     font=("TkDefaultFont", 9, "bold"))
             eyes = getattr(self, "_eyes", {}).get(track_id)
-            if eyes:                                        # nose and mouth: only when the eyes were found
+            if not eyes:
+                continue                                    # parts are only drawn where the eyes were found
+            scale = self._scale
+            if "face" in self._scan_parts:                  # nose and mouth outlines (marked, not matched)
                 for name, mark in live_identify.landmark_boxes(eyes, frame["width"], frame["height"]):
-                    m_left, m_top, m_right, m_bottom = (v / self._scale for v in mark)
-                    self.canvas.create_rectangle(m_left, m_top, m_right, m_bottom,
-                                                 outline=live_identify.PART_COLOURS[name], width=2)
-                    self.canvas.create_text(m_left, m_bottom + 1, text=name, anchor="nw",
-                                            fill=live_identify.PART_COLOURS[name], font=("TkDefaultFont", 8))
-            here = ({n: b for n, _m, b in live_identify.region_boxes(box, frame["width"], frame["height"], eyes)}
-                    if eyes else {})                        # parts follow the eyes found in this frame
+                    box_on_screen = tuple(v / scale for v in mark)
+                    shade = live_identify.PART_COLOURS[name]
+                    self.canvas.create_polygon(live_identify.shape_points(live_identify.PART_SHAPES[name],
+                                                                          box_on_screen),
+                                               outline=shade, fill="", width=2, smooth=True)
+                    if name == "mouth" and self._mouths.get(track_id, (None, False))[1]:
+                        for wave in live_identify.lip_waves(box_on_screen, time.monotonic() * 8):
+                            self.canvas.create_line(wave, fill=shade, width=1, smooth=True)
+            here = {n: b for n, _m, b in live_identify.region_boxes(box, frame["width"], frame["height"], eyes)}
             for region in (person or {}).get("regions", []):
                 if region["decision"] == "no_reading" or region["region"] not in here:
                     continue                                # its reader saw nothing there: nothing drawn
-                r_colour = live_identify.PART_COLOURS[region["modality"]]
-                r_left, r_top, r_right, r_bottom = (v / self._scale for v in here[region["region"]])
-                self.canvas.create_rectangle(r_left, r_top, r_right, r_bottom, outline=r_colour, width=2)
-                self.canvas.create_text(r_left, r_top - 1, text=part_caption(region), fill=r_colour,
+                shade = live_identify.PART_COLOURS[region["modality"]]
+                r_left, r_top, r_right, r_bottom = (v / scale for v in here[region["region"]])
+                if region["modality"] == "periocular":      # one almond on each eye
+                    for eye in live_identify.eye_outlines(eyes, frame["width"], frame["height"]):
+                        self.canvas.create_polygon(live_identify.shape_points(
+                            "almond", tuple(v / scale for v in eye)), outline=shade, fill="", width=2, smooth=True)
+                elif region["modality"] == "iris":           # a circle on the iris
+                    cx, cy = (r_left + r_right) / 2, (r_top + r_bottom) / 2
+                    radius = min(r_right - r_left, r_bottom - r_top) / 2
+                    self.canvas.create_oval(cx - radius, cy - radius, cx + radius, cy + radius,
+                                            outline=shade, width=2)
+                else:
+                    self.canvas.create_polygon(live_identify.shape_points(
+                        live_identify.PART_SHAPES[region["modality"]], (r_left, r_top, r_right, r_bottom)),
+                        outline=shade, fill="", width=2, smooth=True)
+                self.canvas.create_text(r_left, r_top - 1, text=part_caption(region), fill=shade,
                                         anchor="sw", font=("TkDefaultFont", 8, "bold"))
         if time.monotonic() - self._table_at >= TABLE_SECONDS:
             self._refresh_tables(frame)
@@ -828,6 +898,7 @@ class LiveViewWindow(tk.Toplevel):
                 if eyes:
                     box = face_finder.face_from_eyes(eyes, frame["width"], frame["height"])
                     self._last_face[slot] = box
+                    self._watch_mouth(frame, slot, eyes)
                 else:
                     box = self._last_face.get(slot) or face_box_limit(box)
                 placed.append((slot, box))
@@ -835,6 +906,22 @@ class LiveViewWindow(tk.Toplevel):
             following = {slot for slot, _ in self._tracked}
             self._results = {slot: p for slot, p in self._results.items() if slot in following}
         return self._tracked
+
+    def _watch_mouth(self, frame, slot, eyes):
+        """Note whether the lips are moving: the mouth crop is compared with
+        the one from the last search (live_identify.mouth_motion)."""
+        from biometrics.engine import face_finder
+        gray = face_finder.gray_picture(frame)
+        mouth = dict(live_identify.landmark_boxes(eyes, frame["width"], frame["height"])).get("mouth")
+        if gray is None or mouth is None or mouth[2] - mouth[0] < 4 or mouth[3] - mouth[1] < 4:
+            return
+        # a fixed 16x8 sample, so crops from slightly different boxes still compare
+        left, top, right, bottom = mouth
+        sample = bytes(gray[min(frame["height"] - 1, top + (bottom - top) * j // 8) * frame["width"]
+                            + min(frame["width"] - 1, left + (right - left) * i // 16)]
+                       for j in range(8) for i in range(16))
+        before = self._mouths.get(slot, (None, False))[0]
+        self._mouths[slot] = (sample, live_identify.mouth_motion(before, sample) >= live_identify.SPEAKING_CHANGE)
 
     def identify_now(self):
         latest = self._reader.latest
@@ -887,6 +974,7 @@ class LiveViewWindow(tk.Toplevel):
         if result.get("made"):
             text += "\nSaved: " + "; ".join(result["made"])
         self.decision.configure(text=text)
+        self.captures.configure(text=self._capture_text())
         for line in result.get("made", []):
             self._log(line)
 

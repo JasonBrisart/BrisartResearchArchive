@@ -60,7 +60,7 @@ that install as cameras need no bridge program. Whatever system the lab runs
 
 - Hardware tab: they appear when Scan for Devices is pressed; Connect opens
   the camera (read directly inside Identity Tools -- no port is opened and
-  nothing is announced), Capture Still... saves a picture, and Disconnect
+  nothing is announced), Live View shows and reads it, and Disconnect
   closes the camera.
 - Enroll and Verify: image modalities have a Camera button beside Browse...
   that takes a still from the camera last connected in the Hardware tab, or
@@ -104,9 +104,11 @@ A device's bridge program makes itself known, and Identity Tools finds it:
 
 - **Desktop:** the **Hardware** tab scans when **Scan for Devices** is
   pressed (never on its own), lists each device with its kind, product and address, and
-  **Connect** runs the connection checks. The read button then follows the
-  device: **Capture Still...**, **Read Scan**, **Read Card** or
-  **Record...**. **Include network** adds devices on the local network;
+  **Connect** runs the connection checks on every selected device
+  (Ctrl- or Shift-click selects several) and **Connect All** on every device
+  found, up to the **Device limit** (100 by default, any number from 1 to
+  9999, or **Unlimited**). The read button then follows the device:
+  **Read Scan**, **Read Card** or **Record...**; cameras use **Live View**. **Include network** adds devices on the local network;
   **Connect automatically** connects each device a scan finds; **Connect
   by Address...** takes any stream address and remembers it until **Forget
   Device**. These choices and the last save folder are kept between runs.

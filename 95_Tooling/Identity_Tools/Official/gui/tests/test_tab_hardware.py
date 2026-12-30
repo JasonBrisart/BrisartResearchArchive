@@ -123,18 +123,28 @@ class HardwareTabTests(unittest.TestCase):
         self.assertEqual(str(self.tab.read_button.cget("state")), "disabled")
         self.tab.status["tcp://127.0.0.1:5001"] = "connected"
         self.tab._update_read_button()
-        self.assertEqual(self.tab.read_button.cget("text"), "Capture Still...")
+        self.assertEqual(self.tab.read_button.winfo_manager(), "")     # cameras: Live View, no still button
         self.tab.status["tcp://127.0.0.1:5002"] = "connected"
         self.tab.tree.selection_set("tcp://127.0.0.1:5002")
         self.tab._update_read_button()
         self.assertEqual(self.tab.read_button.cget("text"), "Read Card")
 
     def test_disconnect_disables_read(self):
-        self.tab.status["tcp://127.0.0.1:5001"] = "connected"
-        self.tab.tree.selection_set("tcp://127.0.0.1:5001")
+        self.tab.status["tcp://127.0.0.1:5002"] = "connected"
+        self.tab.tree.selection_set("tcp://127.0.0.1:5002")
         self.tab.disconnect()
-        self.assertEqual(self.tab.status["tcp://127.0.0.1:5001"], "found")
+        self.assertEqual(self.tab.status["tcp://127.0.0.1:5002"], "found")
         self.assertEqual(str(self.tab.read_button.cget("state")), "disabled")
+
+
+class DeviceLimitTests(unittest.TestCase):
+    def test_typed_limits_are_clamped(self):
+        try:
+            from gui.tabs import tab_hardware
+        except ImportError:
+            self.skipTest("requires tkinter")
+        self.assertEqual([tab_hardware.device_limit_from(t) for t in ("5", "0", "99999999999", "x", " 42 ")],
+                         [5, 1, 9999, 100, 42])
 
 
 if __name__ == "__main__":
