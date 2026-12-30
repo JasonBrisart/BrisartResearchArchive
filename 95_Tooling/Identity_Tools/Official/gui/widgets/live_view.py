@@ -24,7 +24,15 @@ keeps its lines instead of being replaced by the next identification.
 "Identify continuously" and "Look for up to three people" are remembered
 between runs.
 
+With "Also check eyes, iris and ears", each face box also gets smaller
+boxes for the eye region (periocular), each iris and each ear, identified
+with that modality against the profiles that have it enrolled and labelled
+with name and percentage, or "no reading" / "none enrolled".
+Every switch starts off on first launch.
+
 Public interface:
+- colour_ppm(frame, max_width) -> colour preview for RGB/BGR(A) frames, or
+  None; region_caption(region) -> a region box's label.
 - class LiveViewWindow(tk.Toplevel)(master, source, name, identity_source,
   main_store=None) -- main_store is where enrolled identities are saved
   back when strengthened.
@@ -60,9 +68,14 @@ box colours and captions without a display; the window needs a display).
 
 Settings / parameters
 ---------------------
-- PREVIEW_WIDTH = 480 -- preview size in screen pixels (at most).
+- PREVIEW_WIDTH = 480 -- default preview width; the window uses the
+  remembered "Preview width" (320-1920, default 640).
+- Camera picture: Resolution (Camera best, 640x480 ... 3840x2160), Frames
+  per second (0 = camera best, up to 60) and Preview width are remembered
+  (gui.core.preferences) and applied with Apply, which reopens the camera
+  through hardware.cameras.system_cameras.set_mode().
 - IDENTIFY_SECONDS = 2.0 -- pause between identifications when continuous.
-- POLL_MS = 80 -- how often the window takes the newest frame.
+- POLL_MS = 15 -- how often the window takes the newest frame.
 - NOT_NOW_SECONDS = 60 -- how long a box is left alone after "No".
 - STRENGTHEN_SECONDS = 30, STRENGTHEN_MARGIN = 0.02 -- live strengthening
   waits this long per profile and needs a score this far over threshold.
@@ -132,6 +145,40 @@ DECISION_TEXT = {
 }
 
 
+_COLOUR = {"bgra32": (4, (2, 1, 0)), "rgba32": (4, (0, 1, 2)), "rgb24": (3, (0, 1, 2)), "bgr24": (3, (2, 1, 0))}
+
+
+def colour_ppm(frame: dict, max_width: int = PREVIEW_WIDTH):
+    """(w, h, PPM bytes) in colour for 8-bit RGB/BGR(A) frames, shrunk by
+    whole-pixel steps; None for any other picture (use preview_ppm)."""
+    layout = _COLOUR.get(frame.get("pixel_format"))
+    width, height, raw = frame.get("width", 0), frame.get("height", 0), frame.get("samples", b"")
+    if layout is None or not width or len(raw) < width * height * layout[0]:
+        return None
+    size, order = layout
+    step = max(1, -(-width // max_width))
+    out_w = len(range(0, width, step))
+    rows = []
+    for y in range(0, height, step):
+        row = raw[y * width * size:(y + 1) * width * size]
+        out = bytearray(out_w * 3)
+        for channel, source in enumerate(order):
+            out[channel::3] = row[source::size * step]
+        rows.append(bytes(out))
+    return out_w, len(rows), b"P6\n%d %d\n255\n" % (out_w, len(rows)) + b"".join(rows)
+
+
+def region_caption(region: dict) -> str:
+    best = region.get("best") or {}
+    if region["decision"] == "not_enrolled":
+        return f"{region['region']}: none enrolled"
+    if region["decision"] == "no_reading":
+        return f"{region['region']}: no reading"
+    if region["decision"] == "match":
+        return f"{region['region']}: {best['label']} {best['percent']}%"
+    return f"{region['region']}: unknown {best.get('percent', 0)}%"
+
+
 def preview_ppm(width: int, height: int, pixels: bytes, max_width: int = PREVIEW_WIDTH) -> tuple:
     step = max(1, -(-width // max_width))
     rows = [pixels[y * width:(y + 1) * width:step] for y in range(0, height, step)]
@@ -170,8 +217,8 @@ class FrameReader:
     reason the camera stopped or None. start() again after an error
     restarts it; stop() ends it. Shared by Live View and face unlock."""
 
-    def __init__(self, source):
-        self.source = source
+    def __init__(self, source, max_fps: int = 0):
+        self.source, self.max_fps = source, max_fps
         self.latest, self.error = None, None
         self._stop = threading.Event()
         self._thread = None
@@ -199,7 +246,10 @@ class FrameReader:
         try:
             while not self._stop.is_set():
                 try:
+                    started = time.monotonic()
                     self.latest = (guard.accept(connector.read_frame()), time.monotonic())
+                    if self.max_fps:
+                        self._stop.wait(max(0.0, 1.0 / self.max_fps - (time.monotonic() - started)))
                 except contracts.ConnectorError as exc:
                     if "blank or nearly uniform" in str(exc):
                         continue                            # a dark moment, not a failure
@@ -226,7 +276,8 @@ class LiveViewWindow(tk.Toplevel):
         self._last_identify = 0.0
         self._photo = None
         self._scale = 1
-        self._reader = FrameReader(source)
+        from gui.core import preferences
+        self._reader = FrameReader(source, max_fps=preferences.load()["camera_fps"])
         self._collectors = {}                 # box number -> UnknownFaceCollector
         self._not_now = {}                    # box number -> time.monotonic() until which it is left alone
         self._shown = {"people": [], "empty": []}
@@ -260,6 +311,10 @@ class LiveViewWindow(tk.Toplevel):
         ttk.Checkbutton(left, text="Look for up to three people", variable=self.several,
                         command=lambda: preferences.update(live_several=self.several.get())).pack(anchor="w",
                                                                                                     pady=(6, 0))
+        self.regions = tk.BooleanVar(value=remembered["live_regions"])
+        ttk.Checkbutton(left, text="Also check eyes, iris and ears (each with its own box)", variable=self.regions,
+                        command=lambda: preferences.update(live_regions=self.regions.get())).pack(anchor="w")
+        self._build_camera_settings(left, remembered)
         self.auto_profiles = tk.BooleanVar(value=profile_storage.load()["enabled"])
         ttk.Checkbutton(left, text="Automatic profiles (make a profile for anyone not recognised)",
                         variable=self.auto_profiles, command=self._switch_auto).pack(anchor="w")
@@ -279,6 +334,58 @@ class LiveViewWindow(tk.Toplevel):
         self.activity = tk.Listbox(right, height=7, activestyle="none")
         self.activity.pack(fill="both", expand=True)
 
+    def _build_camera_settings(self, parent, remembered):
+        from hardware.cameras import system_cameras
+        box = ttk.LabelFrame(parent, text="Camera picture", padding=6)
+        box.pack(fill="x", pady=(8, 0))
+        sizes = ["Camera best"] + [f"{w}x{h}" for w, h in system_cameras.STANDARD_SIZES]
+        current = (f"{remembered['camera_width']}x{remembered['camera_height']}"
+                   if remembered["camera_width"] else "Camera best")
+        if current not in sizes:
+            sizes.append(current)
+        self.size_choice = tk.StringVar(value=current)
+        row = ttk.Frame(box)
+        row.pack(fill="x")
+        ttk.Label(row, text="Resolution").pack(side="left")
+        self.size_box = ttk.Combobox(row, textvariable=self.size_choice, values=sizes, state="readonly", width=14)
+        self.size_box.pack(side="left", padx=6)
+        self.fps = tk.IntVar(value=remembered["camera_fps"])
+        self.preview_width = tk.IntVar(value=remembered["preview_width"])
+        for label, var, low, high in (("Frames per second (0 = camera best)", self.fps, 0, 60),
+                                      ("Preview width in pixels", self.preview_width, 320, 1920)):
+            line = ttk.Frame(box)
+            line.pack(fill="x", pady=(4, 0))
+            ttk.Label(line, text=label).pack(side="left")
+            shown = ttk.Label(line, text=str(var.get()), width=5)
+            shown.pack(side="right")
+            ttk.Scale(line, from_=low, to=high, orient="horizontal", length=150,
+                      command=lambda value, v=var, s=shown: (v.set(int(float(value))), s.configure(text=str(v.get())))
+                      ).pack(side="right", padx=4)
+            line.winfo_children()[-1].set(var.get())
+        ttk.Button(box, text="Apply", command=self.apply_camera_settings).pack(anchor="e", pady=(4, 0))
+        self.mode_label = ttk.Label(box, text="")
+        self.mode_label.pack(anchor="w")
+
+    def apply_camera_settings(self):
+        """Save the chosen resolution, rate and preview size, then reopen the
+        camera so it starts in that mode."""
+        from gui.core import preferences
+        from hardware.cameras import system_cameras
+        choice = self.size_choice.get()
+        width, height = (0, 0) if choice == "Camera best" else (int(v) for v in choice.split("x"))
+        fps = max(0, min(60, self.fps.get()))
+        preferences.update(camera_width=width, camera_height=height, camera_fps=fps,
+                           preview_width=max(320, min(1920, self.preview_width.get())))
+        system_cameras.set_mode(width, height, fps)
+        self._reader.stop()
+        try:
+            system_cameras.release(system_cameras.parse_source(self.source))
+        except Exception:                                   # noqa: BLE001 - not a built-in camera; restart only
+            pass
+        self._reader = FrameReader(self.source, max_fps=fps)
+        self._reader.start()
+        self._log(f"camera set to {choice}, {fps or 'best'} fps; reopening")
+
     def _switch_auto(self):
         from gui.widgets import auto_profiles_window
         if self.auto_profiles.get():
@@ -291,12 +398,12 @@ class LiveViewWindow(tk.Toplevel):
     def _start_reader(self):
         self._reader.start()
 
-    def _identify(self, frame, people, settings):
+    def _identify(self, frame, people, settings, regions=False):
         from biometrics.engine import auto_profiles
         from biometrics.engine.auto_profiles import UnknownFaceCollector
         try:
             records, key, store = self.identity_source()
-            result = live_identify.identify_people(frame, records, key, people)
+            result = live_identify.identify_people(frame, records, key, people, regions=regions)
             result["made"], result["ask"], result["status"] = [], None, {}
             if settings and settings["enabled"] and settings["strengthen"]:
                 result["made"] += self._strengthen(frame, result["people"], records, key, store, settings)
@@ -382,9 +489,13 @@ class LiveViewWindow(tk.Toplevel):
         latest = self._reader.latest
         if self._reader.error:
             self.status.configure(text=f"Camera stopped: {self._reader.error}")
-        elif latest is not None:
+        elif latest is not None and latest[1] != getattr(self, "_drawn_at", None):
+            self._drawn_at = latest[1]                      # draw each new frame once
             self._draw(latest[0])
-            self.status.configure(text=f"{latest[0]['width']}x{latest[0]['height']} -- live")
+            now = time.monotonic()
+            self._shown_times = [t for t in getattr(self, "_shown_times", []) if now - t < 2.0] + [now]
+            rate = (len(self._shown_times) - 1) / max(0.001, now - self._shown_times[0])
+            self.status.configure(text=f"{latest[0]['width']}x{latest[0]['height']} -- live, about {rate:.0f} fps shown")
             if (self.continuous.get() and not self._identifying
                     and time.monotonic() - self._last_identify >= IDENTIFY_SECONDS):
                 self.identify_now()
@@ -392,7 +503,10 @@ class LiveViewWindow(tk.Toplevel):
 
     def _draw(self, frame):
         from hardware.connectors import contracts
-        w, h, data = preview_ppm(frame["width"], frame["height"], contracts.eight_bit(frame))
+        limit = self.preview_width.get()
+        picture = colour_ppm(frame, limit) or preview_ppm(frame["width"], frame["height"],
+                                                         contracts.eight_bit(frame), limit)
+        w, h, data = picture
         self._scale = frame["width"] / w
         self._photo = tk.PhotoImage(data=data, format="PPM")
         self.canvas.configure(width=w, height=h)
@@ -411,6 +525,13 @@ class LiveViewWindow(tk.Toplevel):
             self.canvas.create_rectangle(left, top - 18, left + 8 + 7 * len(caption), top, fill=colour, outline=colour)
             self.canvas.create_text(left + 4, top - 2, text=caption, fill="white", anchor="sw",
                                     font=("TkDefaultFont", 9, "bold"))
+            for region in person.get("regions", []):
+                r_left, r_top, r_right, r_bottom = (v / self._scale for v in region["box"])
+                r_colour = (colour_for(region["best"]["identity_id"]) if region["decision"] == "match"
+                            else EMPTY if region["decision"] in ("not_enrolled", "no_reading") else UNKNOWN)
+                self.canvas.create_rectangle(r_left, r_top, r_right, r_bottom, outline=r_colour, width=2)
+                self.canvas.create_text(r_left + 2, r_bottom + 1, text=region_caption(region), fill=r_colour,
+                                        anchor="nw", font=("TkDefaultFont", 8, "bold"))
 
     def identify_now(self):
         from biometrics.engine import profile_storage
@@ -422,7 +543,8 @@ class LiveViewWindow(tk.Toplevel):
         settings = profile_storage.load()                  # the switch may have changed in the other window
         if self.auto_profiles.get() != settings["enabled"]:
             self.auto_profiles.set(settings["enabled"])
-        threading.Thread(target=self._identify, args=(latest[0], 3 if self.several.get() else 1, settings),
+        threading.Thread(target=self._identify, args=(latest[0], 3 if self.several.get() else 1, settings,
+                                                      self.regions.get()),
                          daemon=True).start()
 
     def _show_result(self, result):
@@ -446,6 +568,11 @@ class LiveViewWindow(tk.Toplevel):
             self.table.insert("", "end", values=(names[person["slot"]], best.get("label", "-"),
                                                  f"{best.get('percent', 0)}%", person["decision"].replace("_", " ")),
                               tags=(tag,))
+            for region in person.get("regions", []):
+                best = region.get("best") or {}
+                self.table.insert("", "end", values=(f"  {region['region']}", best.get("label", "-"),
+                                                     f"{best.get('percent', 0)}%" if best else "-",
+                                                     region["decision"].replace("_", " ")))
         if not result["people"]:
             text = "No face in any box."
         elif len(result["people"]) == 1:

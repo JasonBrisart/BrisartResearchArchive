@@ -54,7 +54,10 @@ Settings / parameters
 - Linux: Video4Linux2 devices under /dev/video*, memory-mapped streaming
   with 4 buffers; YUYV is requested, then MJPG, GREY, UYVY, NV12 or RGB3,
   whichever the driver accepts.
-- REQUESTED_SIZE = (1280, 720); the driver may choose the nearest size.
+- REQUESTED_SIZE = (1920, 1080) -- Linux request when no size is set; the
+  driver may choose the nearest size.
+- set_mode(width, height, fps) / get_mode() / pick_mode(offered, wanted) --
+  the capture mode; 0 means the camera's best (largest size, ~30 fps).
 - READ_TIMEOUT = 5 seconds for one frame.
 - WARMUP_SECONDS = 3, WARMUP_SPREAD = 8: webcams send black or grey frames
   for a moment after opening while exposure settles; these are skipped.
@@ -81,8 +84,11 @@ Known limitations
 - The Windows and macOS paths follow the documented system interfaces
   but have not been run on those systems in the development environment;
   see docs/KNOWN_ISSUES.md KI-042.
-- Exposure, focus and resolution lists are not offered; the camera's
-  automatic settings are used.
+- Exposure and focus are the camera's automatic settings. The picture size
+  and rate are chosen with set_mode(): on Windows from the types the camera
+  lists (camera.modes); on Linux the driver picks the nearest size and may
+  ignore the rate; on macOS only the 480p/720p/1080p/2160p presets exist
+  and the rate is the camera's own.
 
 Examples
 --------
@@ -104,7 +110,44 @@ import uuid
 from hardware.connectors.contracts import FrameSource
 from hardware.exceptions import HardwareError
 
-REQUESTED_SIZE = (1280, 720)
+REQUESTED_SIZE = (1920, 1080)        # Linux "best" request; the driver picks the nearest it has
+STANDARD_SIZES = ((640, 480), (1280, 720), (1920, 1080), (2560, 1440), (3840, 2160))
+_mode = {"width": 0, "height": 0, "fps": 0}  # 0 = the best the camera offers
+
+
+def set_mode(width: int = 0, height: int = 0, fps: int = 0) -> dict:
+    """The picture size and rate cameras opened from now on ask for; 0
+    means the best the camera offers (largest size, then highest rate up to
+    30 fps). Cameras already held keep their mode until released."""
+    for value in (width, height, fps):
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise CameraError("width, height and fps must be whole numbers, 0 for the camera's best.")
+    if (width == 0) != (height == 0) or width > 16384 or height > 16384 or fps > 240:
+        raise CameraError("give both width and height (up to 16384) or neither, and fps up to 240.")
+    _mode.update(width=width, height=height, fps=fps)
+    return dict(_mode)
+
+
+def get_mode() -> dict:
+    return dict(_mode)
+
+
+def pick_mode(offered: list, wanted: dict):
+    """From offered (width, height, fps) modes, the one closest to wanted:
+    the exact size if offered, else the nearest by area; for "best", the
+    largest size. Among equal sizes, the rate nearest wanted fps (30 for
+    best). None when nothing is offered."""
+    if not offered:
+        return None
+    if wanted.get("width"):
+        target = wanted["width"] * wanted["height"]
+        size_key = lambda m: (abs(m[0] * m[1] - target), -m[0] * m[1])
+    else:
+        size_key = lambda m: -m[0] * m[1]
+    best_size = min(offered, key=size_key)[:2]
+    fps = wanted.get("fps") or 30
+    same = [m for m in offered if m[:2] == best_size]
+    return min(same, key=lambda m: (abs(m[2] - fps), -m[2]))
 READ_TIMEOUT = 5.0
 WARMUP_SECONDS = 3.0
 WARMUP_SPREAD = 8
@@ -156,6 +199,7 @@ if sys.platform == "win32":
     _MT_SUBTYPE = _GUID.of("f7e34c9a-42e8-4714-b74b-cb29d72c35e5")
     _MT_FRAME_SIZE = _GUID.of("1652c33d-d6b2-4012-b834-72030849a37d")
     _MT_DEFAULT_STRIDE = _GUID.of("644b4e48-1e02-4516-b0eb-c01ca9d49ac6")
+    _MT_FRAME_RATE = _GUID.of("c459a2e8-3d2c-4e44-b132-fee5156c7bb0")
     _VIDEO = _GUID.of("73646976-0000-0010-8000-00aa00389b71")
     _RGB32 = _GUID.of("00000016-0000-0010-8000-00aa00389b71")
     _NATIVE = {"3231564e": "nv12", "32595559": "yuy2", "47504a4d": "mjpeg"}   # FOURCC subtypes it can serve
@@ -304,7 +348,9 @@ if sys.platform == "win32":
             _call(self._reader, _READER_SET_SELECTION, _HRESULT, (wintypes.DWORD, wintypes.BOOL), _ALL_STREAMS, 0)
             _check(_call(self._reader, _READER_SET_SELECTION, _HRESULT, (wintypes.DWORD, wintypes.BOOL),
                          _FIRST_VIDEO_STREAM, 1), "selecting the video stream")
-            self.pixel_format = "bgra32" if self._ask_rgb32() else self._use_native()
+            self.modes, chosen = self._choose_native()
+            self.pixel_format = "bgra32" if self._ask_rgb32(chosen) else self._use_native(chosen)
+            self.fps = chosen[2] if chosen else 0
             current = ctypes.c_void_p()
             _check(_call(self._reader, _READER_GET_CURRENT, _HRESULT, (wintypes.DWORD, ctypes.POINTER(ctypes.c_void_p)),
                          _FIRST_VIDEO_STREAM, ctypes.byref(current)), "reading the picture size")
@@ -321,7 +367,59 @@ if sys.platform == "win32":
             finally:
                 _release(current)
 
-        def _ask_rgb32(self) -> bool:
+        def _native_types(self) -> list:
+            """(index, fourcc code, width, height, fps) for every type the camera offers."""
+            found = []
+            for i in range(512):
+                native = ctypes.c_void_p()
+                if _call(self._reader, _READER_GET_NATIVE, _HRESULT,
+                         (wintypes.DWORD, wintypes.DWORD, ctypes.POINTER(ctypes.c_void_p)),
+                         _FIRST_VIDEO_STREAM, i, ctypes.byref(native)) < 0:
+                    break
+                try:
+                    subtype, size, rate = _GUID(), ctypes.c_uint64(), ctypes.c_uint64()
+                    if (_call(native, _GET_GUID, _HRESULT, (ctypes.POINTER(_GUID), ctypes.POINTER(_GUID)),
+                              ctypes.byref(_MT_SUBTYPE), ctypes.byref(subtype)) < 0
+                            or _call(native, _GET_UINT64, _HRESULT,
+                                     (ctypes.POINTER(_GUID), ctypes.POINTER(ctypes.c_uint64)),
+                                     ctypes.byref(_MT_FRAME_SIZE), ctypes.byref(size)) < 0):
+                        continue
+                    fps = 0
+                    if _call(native, _GET_UINT64, _HRESULT, (ctypes.POINTER(_GUID), ctypes.POINTER(ctypes.c_uint64)),
+                             ctypes.byref(_MT_FRAME_RATE), ctypes.byref(rate)) >= 0 and rate.value & 0xFFFFFFFF:
+                        fps = round((rate.value >> 32) / (rate.value & 0xFFFFFFFF))
+                    found.append((i, bytes(subtype.data[:4])[::-1].hex(), size.value >> 32,
+                                  size.value & 0xFFFFFFFF, fps))
+                finally:
+                    _release(native)
+            return found
+
+        def _choose_native(self):
+            """Set the camera to the offered type closest to the requested mode
+            (set_mode); returns (offered modes, chosen (w, h, fps) or None)."""
+            types = self._native_types()
+            modes = sorted({(w, h, f) for _, _, w, h, f in types}, key=lambda m: (-m[0] * m[1], -m[2]))
+            chosen = pick_mode(modes, _mode)
+            if chosen is None:
+                return modes, None
+            for index, _code, w, h, f in types:
+                if (w, h, f) != chosen:
+                    continue
+                native = ctypes.c_void_p()
+                if _call(self._reader, _READER_GET_NATIVE, _HRESULT,
+                         (wintypes.DWORD, wintypes.DWORD, ctypes.POINTER(ctypes.c_void_p)),
+                         _FIRST_VIDEO_STREAM, index, ctypes.byref(native)) < 0:
+                    continue
+                try:
+                    if _call(self._reader, _READER_SET_CURRENT, _HRESULT,
+                             (wintypes.DWORD, ctypes.c_void_p, ctypes.c_void_p),
+                             _FIRST_VIDEO_STREAM, None, native) >= 0:
+                        return modes, chosen
+                finally:
+                    _release(native)
+            return modes, None
+
+        def _ask_rgb32(self, chosen=None) -> bool:
             mfplat = _dll("mfplat")
             mfplat.MFCreateMediaType.restype = _HRESULT
             wanted = ctypes.c_void_p()
@@ -330,16 +428,24 @@ if sys.platform == "win32":
                 for key, value in ((_MT_MAJOR_TYPE, _VIDEO), (_MT_SUBTYPE, _RGB32)):
                     _call(wanted, _SET_GUID, _HRESULT, (ctypes.POINTER(_GUID), ctypes.POINTER(_GUID)),
                           ctypes.byref(key), ctypes.byref(value))
+                if chosen:                                  # keep the chosen size through the conversion
+                    _call(wanted, _SET_UINT64, _HRESULT, (ctypes.POINTER(_GUID), ctypes.c_uint64),
+                          ctypes.byref(_MT_FRAME_SIZE), (chosen[0] << 32) | chosen[1])
                 return _call(self._reader, _READER_SET_CURRENT, _HRESULT,
                              (wintypes.DWORD, ctypes.c_void_p, ctypes.c_void_p),
                              _FIRST_VIDEO_STREAM, None, wanted) >= 0
             finally:
                 _release(wanted)
 
-        def _use_native(self) -> str:
-            """Pick the first picture format the camera itself offers that can be served."""
+        def _use_native(self, chosen=None) -> str:
+            """Pick the picture format the camera itself offers that can be served,
+            the chosen mode's first when it is one."""
             offered = []
-            for i in range(256):
+            order = list(range(256))
+            if chosen:
+                order = [i for i, code, w, h, f in self._native_types()
+                         if (w, h, f) == chosen and code in _NATIVE] + order
+            for i in order:
                 native = ctypes.c_void_p()
                 if _call(self._reader, _READER_GET_NATIVE, _HRESULT,
                          (wintypes.DWORD, wintypes.DWORD, ctypes.POINTER(ctypes.c_void_p)),
@@ -443,6 +549,7 @@ elif sys.platform.startswith("linux"):
 
     _QUERYCAP = _ioc(2, 0, 104)
     _S_FMT = _ioc(3, 5, 208)
+    _S_PARM = _ioc(3, 22, 204)
     _REQBUFS = _ioc(3, 8, 20)
     _BUFFER_SIZE = 88 if struct.calcsize("P") == 8 else 68
     _QUERYBUF = _ioc(3, 9, _BUFFER_SIZE)
@@ -509,14 +616,15 @@ elif sys.platform.startswith("linux"):
 
         def _start(self):
             fmt = bytearray(208)
-            struct.pack_into("<IIIIII", fmt, 0, _CAPTURE, 0, REQUESTED_SIZE[0], REQUESTED_SIZE[1],
+            size = (_mode["width"], _mode["height"]) if _mode["width"] else REQUESTED_SIZE
+            struct.pack_into("<IIIIII", fmt, 0, _CAPTURE, 0, size[0], size[1],
                              struct.unpack("<I", b"YUYV")[0], 0)
             fcntl.ioctl(self.fd, _S_FMT, fmt)
             self.width, self.height, code = struct.unpack_from("<III", fmt, 8)
             fourcc = struct.pack("<I", code)
             if fourcc not in _FOURCC:
                 for other in (b"MJPG", b"GREY", b"UYVY", b"NV12", b"RGB3"):
-                    struct.pack_into("<II", fmt, 8, REQUESTED_SIZE[0], REQUESTED_SIZE[1])
+                    struct.pack_into("<II", fmt, 8, size[0], size[1])
                     struct.pack_into("<I", fmt, 16, struct.unpack("<I", other)[0])
                     fcntl.ioctl(self.fd, _S_FMT, fmt)
                     self.width, self.height, code = struct.unpack_from("<III", fmt, 8)
@@ -526,6 +634,16 @@ elif sys.platform.startswith("linux"):
                 else:
                     raise CameraError(f"{self.name} offers only {fourcc!r} pictures, which are not supported.")
             self.pixel_format = _FOURCC[fourcc]
+            self.modes, self.fps = [], _mode["fps"] or 0
+            if _mode["fps"]:
+                parm = bytearray(204)                       # v4l2_streamparm: type, capability, mode, 1/fps
+                struct.pack_into("<IIIII", parm, 0, _CAPTURE, 0, 0, 1, _mode["fps"])
+                try:
+                    fcntl.ioctl(self.fd, _S_PARM, parm)
+                    num, den = struct.unpack_from("<II", parm, 12)
+                    self.fps = round(den / num) if num else self.fps
+                except OSError:
+                    pass                                    # the driver keeps its own rate
             request = bytearray(20)
             struct.pack_into("<III", request, 0, 4, _CAPTURE, _MMAP)
             fcntl.ioctl(self.fd, _REQBUFS, request)
@@ -727,9 +845,19 @@ elif sys.platform == "darwin":
                     detail = _text(_send(error.value, "localizedDescription")) if error.value else "unknown reason"
                     raise CameraError(f"{self.name} could not be opened: {detail}")
                 self._session = _send(_send(_cls("AVCaptureSession"), "alloc"), "init")
-                preset = ctypes.c_void_p.in_dll(_avf, "AVCaptureSessionPreset1280x720").value
-                if _send(self._session, "canSetSessionPreset:", preset, restype=ctypes.c_bool, argtypes=(ctypes.c_void_p,)):
-                    _send(self._session, "setSessionPreset:", preset, restype=None, argtypes=(ctypes.c_void_p,))
+                names = {2160: "3840x2160", 1080: "1920x1080", 720: "1280x720", 480: "640x480"}
+                wanted = pick_mode([(w, h, 30) for w, h in STANDARD_SIZES if h in names], _mode)
+                tries = [wanted[1]] if _mode["width"] else [2160, 1080, 720]
+                self.modes, self.fps = [], 0
+                for height in tries + [720]:
+                    try:
+                        preset = ctypes.c_void_p.in_dll(_avf, f"AVCaptureSessionPreset{names[height]}").value
+                    except ValueError:
+                        continue
+                    if _send(self._session, "canSetSessionPreset:", preset, restype=ctypes.c_bool,
+                             argtypes=(ctypes.c_void_p,)):
+                        _send(self._session, "setSessionPreset:", preset, restype=None, argtypes=(ctypes.c_void_p,))
+                        break
                 if not _send(self._session, "canAddInput:", camera_input, restype=ctypes.c_bool, argtypes=(ctypes.c_void_p,)):
                     raise CameraError(f"{self.name} is in use or cannot be added to a capture session.")
                 _send(self._session, "addInput:", camera_input, restype=None, argtypes=(ctypes.c_void_p,))
@@ -864,7 +992,7 @@ class CameraFrameSource(FrameSource):
     def describe(self) -> dict:
         info = {"source": source_for(self.index)}
         camera = self._camera
-        for key in ("name", "pixel_format", "width", "height"):
+        for key in ("name", "pixel_format", "width", "height", "fps", "modes"):
             if camera is not None and getattr(camera, key, None) is not None:
                 info[key] = getattr(camera, key)
         return info

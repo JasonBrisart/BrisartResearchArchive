@@ -53,6 +53,8 @@ shows only what is still outstanding.
 | [KI-043](#ki-043-live-view-has-no-face-finder-and-was-not-run-on-a-display) | Live View has no face finder and was not run on a display | Medium | Open: Official only |
 | [KI-044](#ki-044-automatic-profile-grouping-is-calibrated-on-synthetic-people-only) | Automatic profile grouping is calibrated on synthetic people only | Medium | Open: Official only |
 | [KI-049](#ki-049-brvid003-does-not-import-other-video-files-and-large-frames-are-slow-in-pure-python) | BRVID003 does not import other video files, and large frames are slow in pure Python | Medium | Open: Official only |
+| [KI-051](#ki-051-eye-iris-and-ear-boxes-are-placed-by-face-proportions-and-iris-rarely-reads-from-a-webcam) | Eye, iris and ear boxes are placed by face proportions, and iris rarely reads from a webcam | Medium | Open: Official only |
+| [KI-052](#ki-052-camera-resolution-and-frame-rate-choices-were-not-run-on-physical-cameras) | Camera resolution and frame-rate choices were not run on physical cameras | Medium | Open: Official only |
 | [KI-050](#ki-050-automatic-profiles-and-live-strengthening-were-not-run-on-a-real-camera) | Automatic profiles and live strengthening were not run on a real camera | Medium | Open: Official only |
 
 Resolved issues are listed at the end of this file.
@@ -1170,6 +1172,56 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   changes make profiles after three agreeing crops out of five.
 - **Next step:** Run Live View on the Surface camera with automatic
   profiles on and record the activity list.
+
+---
+
+## KI-051: Eye, iris and ear boxes are placed by face proportions, and iris rarely reads from a webcam
+
+- **Reported date:** 2026-12-30
+- **Severity:** Medium
+- **Environment:** Official 1.34.0; Live View with "Also check eyes, iris and ears".
+- **Component:** `biometrics/engine/live_identify.py` (`REGIONS`,
+  `identify_regions`), `gui/widgets/live_view.py`
+- **Steps to Reproduce:**
+  1. Enrol periocular, iris and ear for a person, open Live View on a
+     laptop webcam and turn the regions switch on.
+- **Expected behavior:** Each eye, iris and ear is found and identified.
+- **Actual behavior:** The smaller boxes sit at fixed fractions of the face
+  box, so a tilted or turned head puts them off the feature. At 720p an
+  iris is about 20-30 pixels across, usually too small for the iris
+  reader, which then shows "no reading"; iris needs a close-up or
+  near-infrared camera. Nose and pupils are not separate modalities (the
+  pupil is part of the iris reading). Each region is one more
+  identification per person, so the switch slows each cycle several
+  times over.
+- **Tried / Ruled out:** Region geometry and decisions are tested with
+  stand-in matchers; real faces were not used.
+- **Next step:** Record which regions read on the Surface camera at 1080p,
+  then decide whether a feature locator is worth its cost.
+
+---
+
+## KI-052: Camera resolution and frame-rate choices were not run on physical cameras
+
+- **Reported date:** 2026-12-30
+- **Severity:** Medium
+- **Environment:** Official 1.34.0; Live View > Camera picture.
+- **Component:** `hardware/cameras/system_cameras.py` (`set_mode`,
+  `pick_mode`, Windows `_choose_native`, Linux `VIDIOC_S_PARM`, macOS
+  presets)
+- **Steps to Reproduce:**
+  1. Choose 1920x1080 at 30 fps and press Apply.
+- **Expected behavior:** The camera opens at that size and rate.
+- **Actual behavior:** Not known on hardware. Windows picks from the types
+  the camera lists and asks Media Foundation to convert to RGB32 at that
+  size; a camera that refuses keeps its own type. Linux drivers pick the
+  nearest size and may ignore the rate; macOS uses presets and the
+  camera's own rate. The preview itself is pure Python: large preview
+  widths lower the shown frame rate, which the status line reports.
+- **Tried / Ruled out:** Mode choice is unit-tested; the platform calls
+  follow the documented interfaces.
+- **Next step:** Try each resolution on the Surface camera and record the
+  size and rate the status line reports.
 
 ---
 

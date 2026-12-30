@@ -10,9 +10,14 @@ camera -- up to MAX_PEOPLE people side by side, one box each -- and how
 closely each enrolled profile matches. Every score comes from
 biometrics.engine.verification.verify_modality -- the same sealed-template
 opening, presentation-attack screen, replay check and thresholds as a
-normal face verification; nothing here is a separate matcher.
+normal face verification; nothing here is a separate matcher. With
+regions on, the eyes (periocular), each iris and each ear inside or beside
+a face box are identified with their own modality in the same pass.
 
 Public interface:
+- REGIONS, region_boxes(face_box, width, height), identify_regions(frame,
+  gray, face_box, records, master_key) -- the face parts checked with their
+  own modality; identify_people(..., regions=True) adds them per person.
 - GUIDE -- the guide box as fractions of the frame (left, top, right,
   bottom), a portrait box in the middle of the picture.
 - guide_box(width, height) -> (left, top, right, bottom) in pixels.
@@ -152,6 +157,51 @@ def slots(width: int, height: int, people: int = MAX_PEOPLE) -> list:
     return [(first + i * box_w, top, first + (i + 1) * box_w, top + box_h) for i in range(3)]
 
 
+# Parts of a face box checked as their own modality: (name, modality, left, top, right, bottom)
+# as fractions of the face box; ears reach a little outside it and are clipped to the picture.
+REGIONS = (
+    ("eyes", "periocular", 0.08, 0.24, 0.92, 0.52),
+    ("left iris", "iris", 0.20, 0.30, 0.44, 0.48),
+    ("right iris", "iris", 0.56, 0.30, 0.80, 0.48),
+    ("left ear", "ear", -0.12, 0.30, 0.14, 0.72),
+    ("right ear", "ear", 0.86, 0.30, 1.12, 0.72),
+)
+
+
+def region_boxes(face_box: tuple, width: int, height: int) -> list:
+    """(name, modality, box) for each REGION of face_box inside the picture."""
+    left, top, right, bottom = face_box
+    w, h = right - left, bottom - top
+    found = []
+    for name, modality, x0, y0, x1, y1 in REGIONS:
+        box = (max(0, left + int(x0 * w)), max(0, top + int(y0 * h)),
+               min(width, left + int(x1 * w)), min(height, top + int(y1 * h)))
+        if box[2] - box[0] >= 8 and box[3] - box[1] >= 8:
+            found.append((name, modality, box))
+    return found
+
+
+def identify_regions(frame: dict, gray: bytes, face_box: tuple, records: list, master_key: bytes) -> list:
+    """Each REGION of one face identified with its own modality against the
+    profiles that have it enrolled. A region whose crop the reader cannot
+    use (an iris too small to find at webcam resolution, an ear hidden by
+    hair) is "no_reading"; a modality nobody enrolled is "not_enrolled"."""
+    out = []
+    for name, modality, box in region_boxes(face_box, frame["width"], frame["height"]):
+        enrolled = [r for r in records if has_modality(r, modality)]
+        if not enrolled:
+            out.append({"region": name, "modality": modality, "box": box, "results": [], "best": None,
+                        "decision": "not_enrolled", "skipped": []})
+            continue
+        w, h, pixels = crop(frame["width"], frame["height"], gray, box)
+        result = _identify_crop(box, w, h, pixels, enrolled, master_key, modality)
+        if not result["results"]:
+            result["decision"] = "no_reading"
+        result.update(region=name, modality=modality)
+        out.append(result)
+    return out
+
+
 def has_face(w: int, h: int, pixels: bytes) -> bool:
     from biometrics.features import face_features
     try:
@@ -167,7 +217,8 @@ def identify(frame: dict, records: list, master_key: bytes) -> dict:
     return _identify_crop(box, w, h, pixels, records, master_key)
 
 
-def identify_people(frame: dict, records: list, master_key: bytes, people: int = MAX_PEOPLE) -> dict:
+def identify_people(frame: dict, records: list, master_key: bytes, people: int = MAX_PEOPLE,
+                    regions: bool = False) -> dict:
     gray = contracts.eight_bit(frame)
     found, empty = [], []
     for slot, box in enumerate(slots(frame["width"], frame["height"], people)):
@@ -177,6 +228,8 @@ def identify_people(frame: dict, records: list, master_key: bytes, people: int =
             continue
         result = _identify_crop(box, w, h, pixels, records, master_key)
         result["slot"] = slot
+        if regions:
+            result["regions"] = identify_regions(frame, gray, box, records, master_key)
         found.append(result)
     owners = {}
     for result in sorted(found, key=lambda r: -(r["best"] or {}).get("score", 0.0)):
@@ -190,20 +243,20 @@ def identify_people(frame: dict, records: list, master_key: bytes, people: int =
     return {"people": found, "empty": empty}
 
 
-def _identify_crop(box, w, h, pixels, records, master_key) -> dict:
+def _identify_crop(box, w, h, pixels, records, master_key, modality="face") -> dict:
     folder = tempfile.mkdtemp(prefix="brisart-live-")
     results, skipped = [], []
     try:
         os.chmod(folder, 0o700)
-        probe = os.path.join(folder, "face.pgm")
+        probe = os.path.join(folder, f"{modality}.pgm")
         pgm.write_pgm(probe, w, h, pixels)
         for record in records:
             who = record.get("identity_id", "?")
-            if not has_modality(record, "face"):
-                skipped.append({"identity_id": who, "reason": "no face enrolled"})
+            if not has_modality(record, modality):
+                skipped.append({"identity_id": who, "reason": f"no {modality} enrolled"})
                 continue
             try:
-                outcome = verification.verify_modality(record, "face", probe, master_key, reject_replays=True)
+                outcome = verification.verify_modality(record, modality, probe, master_key, reject_replays=True)
             except (verification.VerificationError, ValueError) as exc:
                 skipped.append({"identity_id": who, "reason": str(exc)})
                 continue

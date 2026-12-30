@@ -243,5 +243,26 @@ class SystemCameraTests(unittest.TestCase):
             self.assertEqual((sc._QUERYBUF, sc._QBUF, sc._DQBUF), (0xC0585609, 0xC058560F, 0xC0585611))
 
 
+
+class CaptureModeTests(unittest.TestCase):
+    def tearDown(self):
+        sc.set_mode(0, 0, 0)
+
+    def test_best_is_the_largest_size_near_30_fps(self):
+        offered = [(640, 480, 30), (1920, 1080, 30), (1920, 1080, 60), (1920, 1080, 5), (1280, 720, 30)]
+        self.assertEqual(sc.pick_mode(offered, {"width": 0, "height": 0, "fps": 0}), (1920, 1080, 30))
+        self.assertEqual(sc.pick_mode(offered, {"width": 0, "height": 0, "fps": 60}), (1920, 1080, 60))
+        self.assertEqual(sc.pick_mode(offered, {"width": 1280, "height": 720, "fps": 0}), (1280, 720, 30))
+        self.assertEqual(sc.pick_mode(offered, {"width": 3840, "height": 2160, "fps": 0}), (1920, 1080, 30))
+        self.assertIsNone(sc.pick_mode([], {"width": 0, "height": 0, "fps": 0}))
+
+    def test_mode_is_checked(self):
+        self.assertEqual(sc.set_mode(1920, 1080, 60), {"width": 1920, "height": 1080, "fps": 60})
+        self.assertEqual(sc.get_mode()["fps"], 60)
+        for bad in ((1920, 0, 0), (-1, -1, 0), (0, 0, 500), (True, 1, 0), (20000, 20000, 0)):
+            with self.assertRaises(sc.CameraError):
+                sc.set_mode(*bad)
+
+
 if __name__ == "__main__":
     unittest.main()

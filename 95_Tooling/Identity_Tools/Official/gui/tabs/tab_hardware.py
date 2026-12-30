@@ -92,6 +92,13 @@ class HardwareTab(ttk.Frame):
         super().__init__(master, padding=12)
         self.identity_source = identity_source
         self.main_store = main_store
+        from gui.core import preferences
+        from hardware.cameras import system_cameras
+        saved = preferences.load()
+        try:                                                # cameras open in the remembered mode
+            system_cameras.set_mode(saved["camera_width"], saved["camera_height"], saved["camera_fps"])
+        except system_cameras.CameraError:
+            pass
         self.devices = {}          # source -> row dict
         self.status = {}           # source -> one of STATUS
         self._working = False

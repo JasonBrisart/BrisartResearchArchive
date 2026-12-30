@@ -45,7 +45,9 @@ Settings / parameters
 - File: ~/.brisart/identity_tools/auto_profiles.json, or the path in
   BRISART_AUTO_PROFILES_SETTINGS.
 - DEFAULTS: enabled False, agreed False (the storage notice was accepted),
-  ask_each True, strengthen True, by_folder True, sync_on_unlock False,
+  ask_each False, strengthen False, by_folder False, sync_on_unlock False
+  -- every switch is off on first launch; turning automatic profiles on
+  (auto_profiles_window.ask_to_enable) asks which way to work,
   location "" (DATA_DIR/auto_profiles), folders [], paused [].
 - MAX_FOLDERS = 50; MAX_SYNC_FILES = 2000 files per sync.
 - Ledger: <location>/ingested.json, SHA-256 digests of file contents only.
@@ -93,7 +95,7 @@ MAX_FOLDERS = 50
 MAX_SYNC_FILES = 2000
 MAX_TEXT = 1000
 FLAGS = ("enabled", "agreed", "ask_each", "strengthen", "by_folder", "sync_on_unlock")
-DEFAULTS = {"enabled": False, "agreed": False, "ask_each": True, "strengthen": True, "by_folder": True,
+DEFAULTS = {"enabled": False, "agreed": False, "ask_each": False, "strengthen": False, "by_folder": False,
             "sync_on_unlock": False, "location": "", "folders": [], "paused": []}
 
 
@@ -232,14 +234,14 @@ def new_files(values: dict) -> list:
 def plan_sync(values, records, master_key, existing_ids, progress=None) -> tuple:
     paths = new_files(values)
     result = auto_profiles.plan(paths, auto_profiles.known_profiles(records, master_key), create=True,
-                                group_by_folder=values.get("by_folder", True), existing_ids=existing_ids,
+                                group_by_folder=values.get("by_folder", False), existing_ids=existing_ids,
                                 progress=progress)
     return paths, result
 
 
 def apply_sync(values, plan_result, store, master_key, records, main_store=None) -> list:
     lines = auto_profiles.apply(plan_result, store, master_key, records,
-                                strengthen=values.get("strengthen", True), paused=values.get("paused", []),
+                                strengthen=values.get("strengthen", False), paused=values.get("paused", []),
                                 main_store=main_store)
     filed = [p for person in plan_result["people"] for paths in person["files"].values() for p in paths]
     remembered = _ledger(values)

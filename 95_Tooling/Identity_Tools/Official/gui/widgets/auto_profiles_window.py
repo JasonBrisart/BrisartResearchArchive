@@ -92,6 +92,10 @@ def ask_to_enable(parent) -> bool:
             chosen = filedialog.askdirectory(parent=parent, title="Folder for automatic profiles")
             values["location"] = chosen or ""
         values["agreed"] = True
+    values["ask_each"] = messagebox.askyesno(
+        APP_TITLE, "How should new profiles be made?\n\nYes -- ask me before each new profile is saved.\n"
+                   "No -- save new profiles automatically.\n\nThis can be changed at any time in "
+                   "Biometrics > Automatic Profiles.", parent=parent)
     values["enabled"] = True
     profile_storage.save(values)
     return True

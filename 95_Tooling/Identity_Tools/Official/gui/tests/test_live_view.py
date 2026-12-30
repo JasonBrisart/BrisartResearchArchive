@@ -48,6 +48,18 @@ class LiveViewHelperTests(unittest.TestCase):
             self.assertTrue(data.startswith(header))
             self.assertEqual(len(data), len(header) + out_w * out_h)
 
+    def test_colour_preview_and_region_captions(self):
+        frame = {"pixel_format": "bgra32", "width": 4, "height": 2, "samples": bytes([10, 20, 30, 0]) * 8}
+        w, h, data = live_view.colour_ppm(frame, 2)
+        self.assertEqual((w, h), (2, 1))
+        self.assertEqual(data, b"P6\n2 1\n255\n" + bytes([30, 20, 10]) * 2)          # BGRA -> RGB
+        self.assertIsNone(live_view.colour_ppm({"pixel_format": "yuy2", "width": 4, "height": 2, "samples": b""}))
+        jason = {"identity_id": "j", "label": "Jason", "percent": 80}
+        self.assertEqual(live_view.region_caption({"region": "eyes", "decision": "match", "best": jason}),
+                         "eyes: Jason 80%")
+        self.assertEqual(live_view.region_caption({"region": "left iris", "decision": "no_reading", "best": None}),
+                         "left iris: no reading")
+
     def test_decision_lines(self):
         ana = {"label": "Ana", "percent": 91}
         ben = {"label": "Ben", "percent": 90}
@@ -81,7 +93,7 @@ class BoxStyleTests(unittest.TestCase):
         self.assertFalse(colours & {live_view.UNKNOWN, live_view.UNSURE, live_view.EMPTY})
 
     def test_unknown_unsure_and_repeated(self):
-        self.assertEqual(live_view.box_style(self.person("no_match", percent=40)), (live_view.UNKNOWN, "unknown (40%)"))
+        self.assertEqual(live_view.box_style(self.person("no_match", percent=40)), (live_view.UNKNOWN, "unknown - closest Profile 1 40%"))
         self.assertEqual(live_view.box_style({"decision": "no_faces_enrolled", "best": None, "results": []}),
                          (live_view.UNKNOWN, "unknown"))
         self.assertEqual(live_view.box_style(self.person("ambiguous"))[0], live_view.UNSURE)

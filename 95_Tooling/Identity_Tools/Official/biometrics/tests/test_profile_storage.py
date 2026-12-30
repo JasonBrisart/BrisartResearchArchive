@@ -75,15 +75,14 @@ class ProfileStorageTests(unittest.TestCase):
         self.assertEqual([r["label"] for r in ps.combined_records(main, auto)], ["enrolled", "P1"])
 
     def test_choices_survive_close_and_reopen(self):
-        ps.update(enabled=True, agreed=True, ask_each=False, strengthen=False)
+        ps.update(enabled=True, agreed=True, ask_each=True, strengthen=True)
         reopened = ps.load()                                 # a new run reads the file again
         self.assertEqual([reopened[k] for k in ("enabled", "agreed", "ask_each", "strengthen")],
-                         [True, True, False, False])
+                         [True, True, True, True])
 
     def test_everything_is_off_until_turned_on(self):
         values = ps.load()
-        self.assertFalse(values["enabled"] or values["agreed"] or values["sync_on_unlock"])
-        self.assertTrue(values["ask_each"])
+        self.assertFalse(any(values[k] for k in ps.FLAGS))      # a lab turns each one on itself
         self.assertEqual(values["folders"], [])
 
     def test_bad_settings_are_dropped(self):
@@ -108,7 +107,7 @@ class ProfileStorageTests(unittest.TestCase):
                                "files": {"face": [self.files[0]]}}], "rows": []}
         with mock.patch.object(ps.auto_profiles, "apply", return_value=["saved"]) as apply:
             self.assertEqual(ps.apply_sync(values, planned, object(), b"k", []), ["saved"])
-        self.assertEqual(apply.call_args.kwargs, {"strengthen": True, "paused": [], "main_store": None})
+        self.assertEqual(apply.call_args.kwargs, {"strengthen": False, "paused": [], "main_store": None})  # off until turned on
         self.assertEqual(ps.new_files(values), [self.files[1]])                    # the WAV was not filed
         copy = os.path.join(self.linked, "Ana", "renamed.pgm")
         with open(copy, "wb") as handle:

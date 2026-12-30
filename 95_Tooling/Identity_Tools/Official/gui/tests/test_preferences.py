@@ -70,12 +70,17 @@ class PreferencesTests(unittest.TestCase):
             self.assertEqual(stat.S_IMODE(os.stat(self.file).st_mode), 0o600)
 
     def test_live_view_switches_and_vault_file_survive_a_restart(self):
-        preferences.update(live_continuous=False, live_several=False, vault_path="D:/lab/vault.json")
+        first = preferences.load()
+        self.assertFalse(first["live_continuous"] or first["live_several"] or first["live_regions"])  # off at first
+        preferences.update(live_continuous=True, live_several=True, live_regions=True, vault_path="D:/lab/vault.json",
+                           camera_width=1920, camera_height=1080, camera_fps=60, preview_width=1280)
         loaded = preferences.load()
-        self.assertEqual((loaded["live_continuous"], loaded["live_several"], loaded["vault_path"]),
-                         (False, False, "D:/lab/vault.json"))
-        preferences.update(live_continuous="no")              # a wrong type falls back to the default
-        self.assertTrue(preferences.load()["live_continuous"])
+        self.assertEqual([loaded[k] for k in ("live_continuous", "live_several", "live_regions", "vault_path",
+                                               "camera_width", "camera_height", "camera_fps", "preview_width")],
+                         [True, True, True, "D:/lab/vault.json", 1920, 1080, 60, 1280])
+        preferences.update(live_continuous="yes", camera_fps=999, camera_width=640, camera_height=0)
+        loaded = preferences.load()                            # wrong types and ranges fall back
+        self.assertEqual((loaded["live_continuous"], loaded["camera_fps"], loaded["camera_width"]), (False, 0, 0))
 
     def test_damaged_and_edited_files_are_cleaned(self):
         os.makedirs(os.path.dirname(self.file))

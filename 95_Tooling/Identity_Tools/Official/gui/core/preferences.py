@@ -32,7 +32,10 @@ Settings / parameters
   BRISART_IDENTITY_PREFERENCES.
 - DEFAULTS: include_network False, connect_automatically False,
   address_devices [], save_folder "", camera_source "", live_continuous
-  True, live_several True, vault_path "" (the built-in vault file).
+  False, live_several False, live_regions False (every automatic Live
+  View behaviour is off until turned on), vault_path "" (the built-in vault
+  file), camera_width/camera_height/camera_fps 0 (the camera's best),
+  preview_width 640 (320-1920).
 - MAX_ADDRESS_DEVICES = 50; text values up to 400 characters.
 
 Edge cases
@@ -66,11 +69,14 @@ from common.atomic_io import atomic_write_json
 KINDS = ("frame", "line", "card", "samples")
 MAX_ADDRESS_DEVICES = 50
 MAX_TEXT = 400
-BOOLEANS = ("include_network", "connect_automatically", "live_continuous", "live_several")
+BOOLEANS = ("include_network", "connect_automatically", "live_continuous", "live_several", "live_regions")
+NUMBERS = {"camera_width": (0, 16384), "camera_height": (0, 16384), "camera_fps": (0, 240),
+           "preview_width": (320, 1920)}
 TEXTS = ("save_folder", "camera_source", "vault_path")
 DEFAULTS = {"include_network": False, "connect_automatically": False, "address_devices": [],
-            "save_folder": "", "camera_source": "", "live_continuous": True, "live_several": True,
-            "vault_path": ""}
+            "save_folder": "", "camera_source": "", "live_continuous": False, "live_several": False,
+            "live_regions": False, "vault_path": "", "camera_width": 0, "camera_height": 0, "camera_fps": 0,
+            "preview_width": 640}
 
 
 def path() -> Path:
@@ -89,6 +95,12 @@ def _clean(raw) -> dict:
     for key in BOOLEANS:
         if isinstance(raw.get(key), bool):
             values[key] = raw[key]
+    for key, (low, high) in NUMBERS.items():
+        value = raw.get(key)
+        if isinstance(value, int) and not isinstance(value, bool) and low <= value <= high:
+            values[key] = value
+    if (values["camera_width"] == 0) != (values["camera_height"] == 0):
+        values["camera_width"] = values["camera_height"] = 0
     for key in TEXTS:
         values[key] = _text(raw.get(key, ""))
     devices = raw.get("address_devices")

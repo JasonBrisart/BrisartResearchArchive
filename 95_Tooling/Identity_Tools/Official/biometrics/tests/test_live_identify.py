@@ -75,6 +75,46 @@ class LiveIdentifyTests(unittest.TestCase):
             self.assertFalse(os.path.exists(probe))                 # removed after the call
         return result
 
+    def test_eyes_iris_and_ears_are_identified_with_their_own_modality(self):
+        jason = {"identity_id": "jason", "label": "Jason", "templates": {"face": {}, "periocular": {}, "ear": {}}}
+        calls = []
+
+        def fake(rec, modality, probe, key, reject_replays=False):
+            calls.append(modality)
+            score = {"face": 0.95, "periocular": 0.81, "ear": 0.7}[modality]
+            return {"score": score, "threshold": 0.6, "matched": True}
+        with mock.patch.object(li, "has_modality", lambda r, m: m in r["templates"]), \
+                mock.patch.object(li, "has_face", lambda w, h, p: True), \
+                mock.patch.object(verification, "verify_modality", fake):
+            result = li.identify_people(frame(), [jason], b"k" * 32, people=1, regions=True)
+        person, = result["people"]
+        regions = {r["region"]: r for r in person["regions"]}
+        self.assertEqual(set(regions), {"eyes", "left iris", "right iris", "left ear", "right ear"})
+        self.assertEqual((regions["eyes"]["decision"], regions["eyes"]["best"]["percent"]), ("match", 81))
+        self.assertEqual(regions["left iris"]["decision"], "not_enrolled")       # nobody enrolled an iris
+        self.assertEqual(regions["right ear"]["best"]["label"], "Jason")
+        self.assertEqual(sorted(set(calls)), ["ear", "face", "periocular"])
+        face = li.guide_box(640, 480)
+        for region in person["regions"]:
+            left, top, right, bottom = region["box"]
+            self.assertTrue(0 <= left < right <= 640 and 0 <= top < bottom <= 480)
+
+    def test_a_region_the_reader_cannot_use_says_no_reading(self):
+        jason = {"identity_id": "jason", "label": "Jason", "templates": {"face": {}, "iris": {}}}
+
+        def fake(rec, modality, probe, key, reject_replays=False):
+            if modality == "iris":
+                raise ValueError("no pupil found")
+            return {"score": 0.9, "threshold": 0.6, "matched": True}
+        with mock.patch.object(li, "has_modality", lambda r, m: m in r["templates"]), \
+                mock.patch.object(li, "has_face", lambda w, h, p: True), \
+                mock.patch.object(verification, "verify_modality", fake):
+            plain = li.identify_people(frame(), [jason], b"k" * 32, people=1)
+            result = li.identify_people(frame(), [jason], b"k" * 32, people=1, regions=True)
+        self.assertNotIn("regions", plain["people"][0])
+        iris = [r for r in result["people"][0]["regions"] if r["modality"] == "iris"]
+        self.assertEqual({r["decision"] for r in iris}, {"no_reading"})
+
     def test_guide_box_is_portrait_centred_and_inside(self):
         for w, h in ((1280, 720), (640, 480), (100, 1000), (2000, 50), (1, 1)):
             left, top, right, bottom = li.guide_box(w, h)

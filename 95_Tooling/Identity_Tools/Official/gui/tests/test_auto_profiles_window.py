@@ -77,16 +77,19 @@ class AutoProfilesWindowTests(unittest.TestCase):
 
     def test_accepting_with_a_chosen_folder_then_not_asked_again(self):
         chosen = os.path.join(self.tmp.name, "profiles here")
-        asked = self.answers(True, False, folder=chosen)
+        asked = self.answers(True, False, True, False, folder=chosen)
         self.assertTrue(apw.ask_to_enable(None))
         values = profile_storage.load()
-        self.assertEqual((values["enabled"], values["agreed"], values["location"]), (True, True, chosen))
+        self.assertEqual((values["enabled"], values["agreed"], values["location"], values["ask_each"]),
+                         (True, True, chosen, True))                    # chose "ask me first"
         profile_storage.update(enabled=False)
         self.assertTrue(apw.ask_to_enable(None))
-        self.assertEqual(len(asked), 2)                                   # no second notice
+        self.assertEqual(len(asked), 4)                                   # no second notice, only the mode
+        self.assertIn("How should new profiles be made", asked[3])
+        self.assertFalse(profile_storage.load()["ask_each"])              # chose "automatically"
 
     def test_cancelled_picker_keeps_the_default(self):
-        self.answers(True, False, folder="")
+        self.answers(True, False, True, folder="")
         apw.ask_to_enable(None)
         self.assertEqual(profile_storage.load()["location"], "")
 

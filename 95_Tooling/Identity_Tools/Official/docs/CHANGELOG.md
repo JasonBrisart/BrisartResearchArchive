@@ -4,6 +4,40 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.34.0] - 2026-12-30 - Official Everything Off at First Launch, Eye, Iris and Ear Boxes in Live View, and Camera Resolution and Frame Rate
+
+This release changes what Identity Tools does on its own and what Live View shows, in Official only. On first launch every automatic behaviour is off: automatic profiles, asking or saving, strengthening, folder grouping, syncing on unlock, continuous identification, the three-person boxes and the new face-part boxes. Turning automatic profiles on now asks which way to work -- ask before each new profile, or save new profiles automatically -- and that choice can be changed later. Settings files written by earlier releases keep their saved values.
+
+Live View can now also identify the eye region (periocular), each iris and each ear of every face it checks, each in its own smaller box with the profile name and match percentage, in the same identification pass as the face. A part nobody has enrolled reads "none enrolled", and a part the reader cannot use reads "no reading"; at laptop-webcam resolution that is usually the case for iris (KI-051). Nose and pupils are not separate modalities in Identity Tools.
+
+The camera picture is now shown in colour at the camera's own resolution by default. A Camera picture panel chooses the resolution (camera best, 640x480 up to 3840x2160), the frame rate (camera best, or up to 60) and the preview width (320-1920 pixels); Apply reopens the camera in that mode, and the choices are remembered. Templates, keyring, vault, record and BRVID formats are unchanged. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`hardware/cameras/system_cameras.py`:** `set_mode(width, height, fps)`, `get_mode()` and `pick_mode(offered, wanted)` (exact size if offered, else nearest by area; "best" is the largest size at the rate nearest 30 fps); `STANDARD_SIZES`. Windows lists the camera's own types (`_native_types`), sets the chosen one (`_choose_native`) and keeps its size through the RGB32 conversion; Linux requests the size and sets the rate with `VIDIOC_S_PARM`; macOS uses the 2160p/1080p/720p/480p presets. Cameras report `fps` and `modes` through `CameraFrameSource.describe()`.
+- **`biometrics/engine/live_identify.py`:** `REGIONS` (eyes, left and right iris, left and right ear as fractions of the face box), `region_boxes()` and `identify_regions()`; `identify_people(..., regions=True)` adds each person's regions. `_identify_crop()` takes the modality to verify.
+- **`gui/widgets/live_view.py`:** the "Also check eyes, iris and ears" switch; region boxes and labels on the picture and region rows in the table; `colour_ppm()` (colour preview from BGRA/RGBA/RGB/BGR frames); `region_caption()`; the Camera picture panel and `apply_camera_settings()`; `FrameReader(max_fps=)` caps the read rate; the status line shows the rate actually drawn.
+- **`gui/core/preferences.py`:** `live_regions`, `camera_width`, `camera_height`, `camera_fps` and `preview_width`, range-checked. `gui/tabs/tab_hardware.py` applies the saved camera mode on start.
+- **Tests:** `biometrics/tests/test_live_identify.py` gains 2 (each region verified with its own modality against profiles that enrolled it; unreadable regions and the switch being off); `hardware/tests/test_system_cameras.py` gains 2 (mode choice; mode checks); `gui/tests/test_preferences.py` (switches off at first launch, camera settings remembered and range-checked); `gui/tests/test_auto_profiles_window.py` (the ask-or-automatic choice).
+- **`docs/KNOWN_ISSUES.md`:** KI-051 (face-part boxes are placed by proportion; iris rarely reads from a webcam) and KI-052 (resolution and frame-rate choices not run on physical cameras).
+
+### Changed
+
+- **`biometrics/engine/profile_storage.py`:** `DEFAULTS` -- `ask_each`, `strengthen` and `by_folder` are now `False`, like every other switch; `plan_sync()` and `apply_sync()` default to not grouping by folder and not strengthening when a value is missing.
+- **`gui/widgets/auto_profiles_window.py`:** `ask_to_enable()` asks "ask me first" or "automatically" each time automatic profiles are turned on.
+- **`gui/core/preferences.py`:** `live_continuous` and `live_several` default to `False`.
+- **`gui/widgets/live_view.py`:** `POLL_MS` 80 -> 15 and each new frame is drawn once, so the preview rate follows the camera instead of a fixed 12.5 per second; the preview width comes from the remembered setting instead of `PREVIEW_WIDTH`.
+- **`hardware/cameras/system_cameras.py`:** `REQUESTED_SIZE` (Linux, when no size is chosen) 1280x720 -> 1920x1080.
+- **Documentation:** headers of every touched file.
+
+### Tests
+
+The targeted tests ran: 47 in `test_live_identify`, `test_system_cameras`, `test_profile_storage`, `test_preferences` and `test_unknown_faces`, all passing (the desktop tests skip here because tkinter is unavailable). Live View was also run against stand-in tkinter modules: defaults all off, colour preview, face and region labels, the activity list, and Apply setting the camera mode and remembering it. Running the desktop tests against stand-in tkinter modules also showed that 1.33.0 had left `gui/tests/test_live_view.py` expecting the old "unknown (N%)" caption; the test now expects "unknown - closest *name* N%", and gains a test of the colour preview and region captions. The fast suite ran 974 tests without `97_Encryption` beside `95_Tooling`: 707 passed, 61 were skipped (desktop tests), and the 206 failures and errors are in `biometrics`, `crypto`, `packages` and `vault` -- the same count, with the same encryption-not-found cause, as 1.33.0. None is in the changed modules.
+
+Not run: any of this on a real camera or display (KI-051, KI-052); anything that seals templates for real, because `97_Encryption` was not available here.
+
+---
+
 ## [1.33.0] - 2026-12-30 - Official Automatic Profiles That Explain Themselves, Live Strengthening, Remembered Choices and BRVID003
 
 This release works on why automatic profiles appeared not to work from the camera, and extends BRVID for colour, HDR and very large pictures, in Official only. In 1.32.0 Live View made a profile only when three crops in a row agreed, so one blurred or turned-away crop started the count again, and the reason nothing was made was shown for about two seconds before the next identification replaced it. Live View now keeps the newest five crops and makes a profile when three of them agree, and an activity list keeps every profile made, strengthened or refused and what each box is waiting for. Folder syncs that strengthened an enrolled identity saved a second copy of it in the automatic-profile store, after which that person could show as too close to call against themselves; existing people are now saved back to the store they came from, and a stray copy left by 1.31.0 or 1.32.0 is ignored.
