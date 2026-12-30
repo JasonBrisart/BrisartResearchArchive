@@ -69,6 +69,14 @@ class PreferencesTests(unittest.TestCase):
         if sys.platform != "win32":
             self.assertEqual(stat.S_IMODE(os.stat(self.file).st_mode), 0o600)
 
+    def test_live_view_switches_and_vault_file_survive_a_restart(self):
+        preferences.update(live_continuous=False, live_several=False, vault_path="D:/lab/vault.json")
+        loaded = preferences.load()
+        self.assertEqual((loaded["live_continuous"], loaded["live_several"], loaded["vault_path"]),
+                         (False, False, "D:/lab/vault.json"))
+        preferences.update(live_continuous="no")              # a wrong type falls back to the default
+        self.assertTrue(preferences.load()["live_continuous"])
+
     def test_damaged_and_edited_files_are_cleaned(self):
         os.makedirs(os.path.dirname(self.file))
         with open(self.file, "w", encoding="utf-8") as handle:

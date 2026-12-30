@@ -705,7 +705,7 @@ def command_auto_profiles(args) -> int:
         profile_storage.forget_files(profile_storage.update(paused=[]))
         print(f"deleted {gone} automatic profile(s).")
         return 0
-    records = store.list_records() + auto_store.list_records()
+    records = profile_storage.combined_records(store, auto_store)
     ids = [r["identity_id"] for r in records]
     progress = lambda n, total, path: print(f"reading {n}/{total}: {path}", file=sys.stderr)  # noqa: E731
     if args.sync:
@@ -728,7 +728,7 @@ def command_auto_profiles(args) -> int:
         print(f"dry run: {len(result['people'])} profile(s) would be used or made; nothing saved.")
         return 0
     if args.sync:
-        lines = profile_storage.apply_sync(values, result, auto_store, master_key, records)
+        lines = profile_storage.apply_sync(values, result, auto_store, master_key, records, main_store=store)
     else:
         main_ids = set(store.list_identity_ids())
         lines = []

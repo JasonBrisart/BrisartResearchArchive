@@ -77,7 +77,8 @@ Settings / parameters
   (see Known limitations). Voice and video use their verification
   thresholds.
 - PROFILE_CAPTURES = 3 -- agreeing camera crops before an unknown face
-  becomes a profile.
+  becomes a profile; UnknownFaceCollector.WINDOW = 5 -- the newest crops
+  kept, so one blurred or turned-away crop no longer restarts the count.
 - AUTO_PREFIX = "auto-"; new profiles are auto-0001, auto-0002, ... and
   labelled "Profile 1", "Profile 2", ... after the highest existing number.
 
@@ -94,6 +95,9 @@ Edge cases
   profiles is a "conflict": none of its files are filed.
 - With automatic profiles off, files of people nobody enrolled are
   "unmatched".
+- apply() saves an existing profile back to the store it came from
+  (main_store for enrolled identities), never as a second copy in the
+  automatic store; when records hold two copies of one id the first wins.
 - apply() reports, per profile, enrolments refused by the capture checks
   (quality, presentation attack, captures that disagree) and goes on.
 
@@ -390,12 +394,17 @@ def plan(paths, known=(), create=True, group_by_folder=False, image_modality="fa
     return {"people": people, "rows": rows}
 
 
-def apply(plan_result, store, master_key, records, strengthen=False, paused=()) -> list:
-    """Save a plan. New people are enrolled; an existing profile gains any
-    modality it lacks and, with strengthen, its existing templates take the
-    matched files as further captures (enrollment.add_captures). Profiles in
-    paused get nothing new. Returns one report line per person."""
-    by_id = {r["identity_id"]: r for r in records}
+def apply(plan_result, store, master_key, records, strengthen=False, paused=(), main_store=None) -> list:
+    """Save a plan. New people are enrolled into store; an existing profile
+    gains any modality it lacks and, with strengthen, its existing templates
+    take the matched files as further captures (enrollment.add_captures).
+    An existing profile is saved back to the store it came from: main_store
+    when its id is there, else store. Profiles in paused get nothing new.
+    Returns one report line per person."""
+    by_id = {}
+    for r in records:
+        by_id.setdefault(r["identity_id"], r)            # the first copy (enrolled identities) wins
+    main_ids = set(main_store.list_identity_ids()) if main_store is not None else set()
     paused = set(paused)
     lines = []
     for person in plan_result["people"]:
@@ -444,7 +453,7 @@ def apply(plan_result, store, master_key, records, strengthen=False, paused=()) 
             except (enrollment.EnrollmentError, ValueError, OSError) as exc:
                 lines.append(f"{label}: {modality} not added -- {exc}")
         if added or stronger:
-            store.save(record)
+            (main_store if person["identity_id"] in main_ids else store).save(record)
         lines.append(f"{label}: {filed} file(s) matched" + (f"; added {', '.join(added)}" if added else "")
                      + (f"; strengthened with {', '.join(stronger)}" if stronger else ""))
     return lines
@@ -458,16 +467,20 @@ class UnknownFaceCollector:
 
     offer() is given one live_identify result (for one box) with its frame.
     A crop of an unrecognised face is kept in an owner-only temporary
-    folder; once the last PROFILE_CAPTURES crops group as one person,
-    offer() returns a plan for one new numbered profile, which the caller
-    shows or saves with apply() and then clear(). A recognised or
-    too-close-to-call face clears the kept crops (someone known is in front
-    of the camera); a photo/screen flag is never kept. Nothing is saved
-    here."""
+    folder (the newest WINDOW crops); once PROFILE_CAPTURES of them group
+    as one person, offer() returns a plan for one new numbered profile,
+    which the caller shows or saves with apply() and then clear(). A
+    recognised or too-close-to-call face clears the kept crops (someone
+    known is in front of the camera); a photo/screen flag is never kept.
+    .status says in words what the collector is waiting for, so the window
+    can show why no profile has been made yet. Nothing is saved here."""
+
+    WINDOW = 5
 
     def __init__(self, captures: int = PROFILE_CAPTURES):
         self.captures = captures
         self.pending, self.folder = [], None
+        self.status = "waiting for an unrecognised face"
 
     def offer(self, frame, result, existing_ids, box=None):
         import tempfile
@@ -475,9 +488,11 @@ class UnknownFaceCollector:
         from biometrics.engine import live_identify
         from hardware.connectors import contracts
         if any("presentation_attack" in r for r in result.get("results", [])):
+            self.status = "not kept: the face check flagged a photo or screen"
             return None
         if result["decision"] not in ("no_match", "no_faces_enrolled"):
             self.clear()
+            self.status = "recognised; no new profile needed"
             return None
         if self.folder is None:
             self.folder = tempfile.mkdtemp(prefix="brisart-unknown-")
@@ -487,15 +502,20 @@ class UnknownFaceCollector:
         path = os.path.join(self.folder, f"face_{os.urandom(6).hex()}.pgm")
         pgm.write_pgm(path, w, h, pixels)
         self.pending.append(path)
-        while len(self.pending) > self.captures:
+        while len(self.pending) > max(self.WINDOW, self.captures):
             _remove(self.pending.pop(0))
         if len(self.pending) < self.captures:
+            self.status = f"collecting the unrecognised face: {len(self.pending)} of {self.captures}"
             return None
         result_plan = plan(self.pending, [], create=True, existing_ids=existing_ids)
-        steady = [p for p in result_plan["people"] if len(p["files"].get("face", [])) >= self.captures]
+        steady = sorted((p for p in result_plan["people"] if len(p["files"].get("face", [])) >= self.captures),
+                        key=lambda p: -len(p["files"]["face"]))
         if not steady:
-            return None                                  # not one steady face yet; keep the newest crops
+            self.status = (f"{len(self.pending)} captures kept but they do not agree yet -- "
+                           "hold still, face the camera, keep the light steady")
+            return None
         result_plan["people"] = steady[:1]
+        self.status = f"ready: {steady[0]['label']} from {len(steady[0]['files']['face'])} agreeing captures"
         return result_plan
 
     def clear(self):

@@ -52,6 +52,8 @@ shows only what is still outstanding.
 | [KI-042](#ki-042-built-in-camera-access-was-not-run-on-a-physical-camera) | Built-in camera access was not run on a physical camera | Medium | Open: Official only |
 | [KI-043](#ki-043-live-view-has-no-face-finder-and-was-not-run-on-a-display) | Live View has no face finder and was not run on a display | Medium | Open: Official only |
 | [KI-044](#ki-044-automatic-profile-grouping-is-calibrated-on-synthetic-people-only) | Automatic profile grouping is calibrated on synthetic people only | Medium | Open: Official only |
+| [KI-049](#ki-049-brvid003-does-not-import-other-video-files-and-large-frames-are-slow-in-pure-python) | BRVID003 does not import other video files, and large frames are slow in pure Python | Medium | Open: Official only |
+| [KI-050](#ki-050-automatic-profiles-and-live-strengthening-were-not-run-on-a-real-camera) | Automatic profiles and live strengthening were not run on a real camera | Medium | Open: Official only |
 
 Resolved issues are listed at the end of this file.
 
@@ -1113,6 +1115,61 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Tried / Ruled out:** -
 - **Next step:** Run the slow suite with the encryption tree, then set up
   and use face unlock on the Surface.
+
+---
+
+## KI-049: BRVID003 does not import other video files, and large frames are slow in pure Python
+
+- **Reported date:** 2026-12-30
+- **Severity:** Medium
+- **Environment:** Official 1.33.0; any platform.
+- **Component:** `biometrics/codecs/video.py` (`BrvidWriter`, `BrvidReader`,
+  `to_gray8`, `display_table`)
+- **Steps to Reproduce:**
+  1. Try to enrol from an MP4, MOV, MKV or HEVC file, or from a camera's
+     own recording format.
+  2. Read a 16-bit RGB 8K BRVID003 clip with `read_video()`.
+- **Expected behavior:** Any video file can be brought into BRVID, and
+  large HDR clips read quickly.
+- **Actual behavior:** BRVID003 stores gray, RGB or RGBA at 8, 10, 12 or 16
+  bits, BT.709/BT.2020/P3 primaries, SDR/sRGB/linear/PQ/HLG transfer and
+  HDR mastering metadata, up to 32768 pixels a side and 1 GiB per decoded
+  frame (16K RGB 16-bit fits). It cannot decode H.264, HEVC, AV1, ProRes or
+  their containers; a lab must convert footage to raw frames and write them
+  with `BrvidWriter`. Reducing a frame to 8-bit gray is one table lookup
+  per sample in pure Python: seconds per 8K frame, longer for 16K.
+  `read_video()` refuses clips whose gray frames exceed 512 MiB in total;
+  `BrvidReader` reads them frame by frame.
+- **Tried / Ruled out:** Decoders for the common compressed formats are
+  large and patent-encumbered and would break the no-third-party rule.
+- **Next step:** Decide whether a lab-side converter (outside Identity
+  Tools, writing BRVID003 with `BrvidWriter`) is the supported route, and
+  measure read time on the lab's machines.
+
+---
+
+## KI-050: Automatic profiles and live strengthening were not run on a real camera
+
+- **Reported date:** 2026-12-30
+- **Severity:** Medium
+- **Environment:** Official 1.33.0; desktop, Hardware > Live View.
+- **Component:** `gui/widgets/live_view.py`,
+  `biometrics/engine/auto_profiles.py` (`UnknownFaceCollector`)
+- **Steps to Reproduce:**
+  1. Unlock the keyring, turn automatic profiles on, open Live View on a
+     built-in webcam and stand in the middle box.
+- **Expected behavior:** A new numbered profile is offered within a few
+  seconds, and a recognised person's profile is strengthened at most every
+  30 seconds.
+- **Actual behavior:** Not known for real faces. In 1.32.0 the reason a
+  profile was not made (crops not agreeing, a photo/screen flag, an
+  enrolment check refusing the crop) was shown for about two seconds and
+  then overwritten; 1.33.0 writes it to the activity list. All tests use
+  synthetic faces and stand-in cameras.
+- **Tried / Ruled out:** Synthetic people with lighting and position
+  changes make profiles after three agreeing crops out of five.
+- **Next step:** Run Live View on the Surface camera with automatic
+  profiles on and record the activity list.
 
 ---
 

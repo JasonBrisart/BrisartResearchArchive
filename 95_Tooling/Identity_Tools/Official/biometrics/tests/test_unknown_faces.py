@@ -172,6 +172,30 @@ class UnknownFaceTests(unittest.TestCase):
         self.assertEqual(self.collector.pending, [])
         self.assertEqual(self.store.records, {})                            # offer() never saves
 
+    def test_one_bad_crop_does_not_restart_the_count_and_status_says_why(self):
+        self.show("kira", 0)
+        self.assertIn("1 of 3", self.collector.status)
+        self.show("kira", 1)
+        frame = face_frame("zed", 0)                       # someone else steps in for one crop
+        result = li.identify(frame, self.store.list_records(), b"k" * 32)
+        self.assertIsNone(self.collector.offer(frame, result, []))
+        self.assertIn("do not agree", self.collector.status)
+        _, report = self.show("kira", 2)                   # three of the last four agree
+        self.assertIsNotNone(report)
+        self.assertEqual(len(self.store.records), 1)
+
+    def test_strengthening_an_enrolled_identity_saves_it_in_its_own_store(self):
+        main = Store()
+        main.save({"identity_id": "jason", "label": "Jason", "templates": {"face": []}})
+        planned = {"people": [{"identity_id": "jason", "label": "Jason", "new": False,
+                               "files": {"face": ["x.pgm"]}}], "rows": []}
+        added = dict(main.records["jason"], strengthened=True)
+        with mock.patch.object(ap.enrollment, "add_captures", lambda r, m, p, k: (added, 1, [])):
+            lines = ap.apply(planned, self.store, b"k" * 32, main.list_records(), strengthen=True, main_store=main)
+        self.assertEqual(self.store.records, {})          # no second copy in the automatic store
+        self.assertTrue(main.records["jason"]["strengthened"])
+        self.assertIn("strengthened", lines[-1])
+
     def test_several_people_in_one_frame(self):
         for seed in ("erin", "finn"):
             for capture in range(3):

@@ -108,7 +108,9 @@ class VaultTab(ttk.Frame):
         super().__init__(master, padding=12)
         self.identity_source = identity_source
         self.service = None
-        self.vault_path = vault_settings.VAULT_FILE
+        from gui.core import preferences
+        remembered = preferences.load()["vault_path"]
+        self.vault_path = Path(remembered) if remembered else vault_settings.VAULT_FILE
         self._build_widgets()
         self._refresh_path_label()
         self._refresh_list()
@@ -206,7 +208,9 @@ class VaultTab(ttk.Frame):
             filetypes=[("Vault files", "*.json"), ("All files", "*.*")],
         )
         if chosen:
+            from gui.core import preferences
             self.vault_path = Path(chosen)
+            preferences.update(vault_path=str(self.vault_path))   # reopened with the same vault next time
             self.service = None
             self._status_label.configure(text="locked")
             self._refresh_path_label()

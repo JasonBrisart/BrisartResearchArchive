@@ -187,7 +187,8 @@ class BiometricsTab(ttk.Frame):
         if self._keyring is None or not self._keyring.is_unlocked:
             raise ValueError("Unlock the biometrics keyring on the Biometrics tab to identify people.")
         auto_store = profile_storage.open_store(profile_storage.load())
-        return self._store_ref().list_records() + auto_store.list_records(), self._keyring.master_key, auto_store
+        records = profile_storage.combined_records(self._store_ref(), auto_store)
+        return records, self._keyring.master_key, auto_store
 
     def main_store(self) -> IdentityStore:
         """The store of enrolled identities."""

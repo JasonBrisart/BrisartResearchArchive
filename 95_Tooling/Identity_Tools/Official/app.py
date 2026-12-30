@@ -120,7 +120,8 @@ class App(tk.Tk):
         notebook.add(VaultTab(notebook, identity_source=biometrics_tab.identity_source), text="Vault")
         notebook.add(biometrics_tab, text="Biometrics")
         notebook.add(PackagesTab(notebook), text="Packages")
-        notebook.add(HardwareTab(notebook, identity_source=biometrics_tab.identity_source), text="Hardware")
+        notebook.add(HardwareTab(notebook, identity_source=biometrics_tab.identity_source,
+                                 main_store=biometrics_tab.main_store), text="Hardware")
         menu_bar = tk.Menu(self)
         file_menu = tk.Menu(menu_bar, tearoff=False)
         file_menu.add_command(label="Exit", command=self.destroy)

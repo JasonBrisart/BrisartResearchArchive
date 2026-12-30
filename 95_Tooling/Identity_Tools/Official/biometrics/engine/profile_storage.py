@@ -57,6 +57,7 @@ Edge cases
 - A file whose contents were taken in before is skipped even if it was
   renamed or moved; an edited file counts as new. Deleting one profile does
   not forget its files, so a sync does not bring the person straight back.
+- combined_records() keeps the enrolled copy when an id is in both stores.
 - Files that were unsure, unmatched, unreadable or in conflict are not
   remembered, so the next sync looks at them again.
 - A settings or ledger file that cannot be written is ignored for the
@@ -156,6 +157,18 @@ def open_store(values: dict) -> IdentityStore:
     return IdentityStore(location(values) / "profiles")
 
 
+def combined_records(main_store, auto_store) -> list:
+    """The enrolled identities followed by the automatic profiles, one
+    record per id: a copy of an enrolled identity left in the automatic
+    store by 1.31.0/1.32.0 folder syncs is ignored, not compared twice."""
+    records, seen = [], set()
+    for record in main_store.list_records() + auto_store.list_records():
+        if record["identity_id"] not in seen:
+            seen.add(record["identity_id"])
+            records.append(record)
+    return records
+
+
 def is_paused(values: dict, identity_id: str) -> bool:
     return identity_id in values.get("paused", [])
 
@@ -224,9 +237,10 @@ def plan_sync(values, records, master_key, existing_ids, progress=None) -> tuple
     return paths, result
 
 
-def apply_sync(values, plan_result, store, master_key, records) -> list:
+def apply_sync(values, plan_result, store, master_key, records, main_store=None) -> list:
     lines = auto_profiles.apply(plan_result, store, master_key, records,
-                                strengthen=values.get("strengthen", True), paused=values.get("paused", []))
+                                strengthen=values.get("strengthen", True), paused=values.get("paused", []),
+                                main_store=main_store)
     filed = [p for person in plan_result["people"] for paths in person["files"].values() for p in paths]
     remembered = _ledger(values)
     for file_path in filed:

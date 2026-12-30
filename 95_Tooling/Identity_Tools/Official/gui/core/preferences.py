@@ -5,7 +5,8 @@ Purpose
 -------
 Remembers the choices made in the desktop between runs: the Hardware tab's
 options, the devices added by address, the folder stills and recordings
-were last saved to, and the camera the Enroll/Verify Camera button uses.
+were last saved to, the camera the Enroll/Verify Camera button uses, Live
+View's two switches, and the vault file chosen on the Vault tab.
 Nothing secret is stored -- no passphrases, keys, tag keys or biometric
 data -- only these display choices.
 
@@ -21,7 +22,8 @@ Communication / relationships
 -----------------------------
 Depends on: common/atomic_io.py (atomic_write_json).
 Standard library: json, os, pathlib.
-Imported by: gui/tabs/tab_hardware.py, gui/widgets/dialogs.py.
+Imported by: gui/tabs/tab_hardware.py, gui/tabs/tab_vault.py,
+gui/widgets/dialogs.py, gui/widgets/live_view.py.
 Covered by tests: gui/tests/test_preferences.py.
 
 Settings / parameters
@@ -29,7 +31,8 @@ Settings / parameters
 - File: ~/.brisart/identity_tools/desktop.json, or the path in
   BRISART_IDENTITY_PREFERENCES.
 - DEFAULTS: include_network False, connect_automatically False,
-  address_devices [], save_folder "", camera_source "".
+  address_devices [], save_folder "", camera_source "", live_continuous
+  True, live_several True, vault_path "" (the built-in vault file).
 - MAX_ADDRESS_DEVICES = 50; text values up to 400 characters.
 
 Edge cases
@@ -63,8 +66,11 @@ from common.atomic_io import atomic_write_json
 KINDS = ("frame", "line", "card", "samples")
 MAX_ADDRESS_DEVICES = 50
 MAX_TEXT = 400
+BOOLEANS = ("include_network", "connect_automatically", "live_continuous", "live_several")
+TEXTS = ("save_folder", "camera_source", "vault_path")
 DEFAULTS = {"include_network": False, "connect_automatically": False, "address_devices": [],
-            "save_folder": "", "camera_source": ""}
+            "save_folder": "", "camera_source": "", "live_continuous": True, "live_several": True,
+            "vault_path": ""}
 
 
 def path() -> Path:
@@ -80,10 +86,10 @@ def _clean(raw) -> dict:
     values = {key: (list(v) if isinstance(v, list) else v) for key, v in DEFAULTS.items()}
     if not isinstance(raw, dict):
         return values
-    for key in ("include_network", "connect_automatically"):
+    for key in BOOLEANS:
         if isinstance(raw.get(key), bool):
             values[key] = raw[key]
-    for key in ("save_folder", "camera_source"):
+    for key in TEXTS:
         values[key] = _text(raw.get(key, ""))
     devices = raw.get("address_devices")
     if isinstance(devices, list):

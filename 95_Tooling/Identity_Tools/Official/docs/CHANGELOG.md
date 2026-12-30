@@ -4,6 +4,44 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.33.0] - 2026-12-30 - Official Automatic Profiles That Explain Themselves, Live Strengthening, Remembered Choices and BRVID003
+
+This release works on why automatic profiles appeared not to work from the camera, and extends BRVID for colour, HDR and very large pictures, in Official only. In 1.32.0 Live View made a profile only when three crops in a row agreed, so one blurred or turned-away crop started the count again, and the reason nothing was made was shown for about two seconds before the next identification replaced it. Live View now keeps the newest five crops and makes a profile when three of them agree, and an activity list keeps every profile made, strengthened or refused and what each box is waiting for. Folder syncs that strengthened an enrolled identity saved a second copy of it in the automatic-profile store, after which that person could show as too close to call against themselves; existing people are now saved back to the store they came from, and a stray copy left by 1.31.0 or 1.32.0 is ignored.
+
+With automatic profiles and "Strengthen profiles" on, Live View also adds one live face capture to a clearly recognised, unpaused profile at most every 30 seconds, through the same checks as any other added capture. Live View's two switches and the vault file chosen on the Vault tab are now remembered between runs, as the Hardware tab's choices and the automatic-profile settings already were.
+
+BRVID gains a third version, BRVID003: gray, RGB or RGBA at 8, 10, 12 or 16 bits, colour primaries, SDR/sRGB/linear/PQ/HLG transfer and HDR mastering metadata, up to 32768 pixels a side, written and read one frame at a time. BRVID001 and BRVID002 files are read and written as before, and every reader that takes video receives 8-bit gray frames from any version. BRVID003 does not decode other video formats (KI-049). Templates, keyring, vault and record formats are unchanged. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`biometrics/codecs/video.py`:** BRVID003 -- `BrvidWriter` (`add_frame()`, `close()` fills in the frame count), `BrvidReader` (`frames()`, `gray_frames()`), `write_video_v3()` (a refused write leaves no half file), `display_table()` (PQ decoded to nits per SMPTE ST 2084 with a soft roll-off above 100 nits; HLG and linear brought to SDR gamma) and `to_gray8()` (Rec. 709 luma). Each frame carries its timestamp, length and CRC-32; 10- and 12-bit samples above their range are refused. `read_video()` and `probe()` recognise BRVID003; `read_video()` refuses a clip whose gray frames exceed 512 MiB in total and points to `BrvidReader`.
+- **`biometrics/engine/profile_storage.py`:** `combined_records(main_store, auto_store)` -- enrolled identities then automatic profiles, one record per id, the enrolled copy winning. Used by the Biometrics tab's `identity_source()` and `biometrics/app.py auto-profiles`.
+- **`gui/widgets/live_view.py`:** the activity list (last 200 lines); `_strengthen()` adds a live crop with `enrollment.add_captures` when the best match clears the face threshold by `STRENGTHEN_MARGIN = 0.02`, at most every `STRENGTHEN_SECONDS = 30` per profile, and saves it to the store it came from; `LiveViewWindow` takes `main_store`, passed from `app.py` through `HardwareTab`.
+- **`gui/core/preferences.py`:** `live_continuous`, `live_several` and `vault_path`; `gui/tabs/tab_vault.py` opens the remembered vault file.
+- **Tests:** `biometrics/tests/test_brvid3.py` (6): every channel layout and bit depth round-trips compressed and uncompressed; PQ/HLG headers and HDR metadata; tone-mapping fixed points; 8K, 12K and 16K sizes accepted and one 16K frame written and read; damaged, truncated, unclosed and out-of-range files refused; BRVID001/002 still read. `biometrics/tests/test_unknown_faces.py` gains 2: one stray crop no longer restarts the count and the status says why; strengthening an enrolled identity saves it to its own store only. `biometrics/tests/test_profile_storage.py` gains 2: one record per id; settings survive close and reopen. `gui/tests/test_preferences.py` gains 1: Live View switches and the vault file survive a restart.
+- **`docs/KNOWN_ISSUES.md`:** KI-049 (BRVID003 does not import other video files; large frames are slow in pure Python) and KI-050 (automatic profiles and live strengthening were not run on a real camera).
+
+### Changed
+
+- **`biometrics/engine/auto_profiles.py`:** `UnknownFaceCollector` keeps the newest `WINDOW = 5` crops and returns a plan when `PROFILE_CAPTURES = 3` of them group as one person; `.status` describes progress or the reason for waiting. `apply()` takes `main_store` and saves an existing profile back to it when its id is there; when records hold two copies of one id, the first is used.
+- **`biometrics/engine/profile_storage.py`:** `apply_sync()` takes `main_store`; `gui/widgets/auto_profiles_window.py` and `biometrics/app.py auto-profiles --sync` pass the enrolled-identities store.
+- **`gui/widgets/live_view.py`:** an unrecognised box reads "unknown - closest *name* *N*%"; "Identify continuously" and "Look for up to three people" are remembered.
+- **Documentation:** headers of every touched file.
+
+### Fixed
+
+- Strengthening an enrolled identity from a folder sync no longer writes a second copy of it into the automatic-profile store.
+- A single disagreeing crop no longer stops an automatic profile from being made in Live View.
+- Reasons a profile was not made or strengthened are no longer lost when the next identification runs.
+
+### Tests
+
+The targeted tests for codecs, automatic profiles, profile storage, preferences and Live View ran: 84 tests, 60 passed and 24 skipped (desktop tests, because tkinter is unavailable here). The fast suite ran 970 tests without `97_Encryption` beside `95_Tooling`: 703 passed, 61 were skipped (desktop tests), and the 206 failures and errors are in `biometrics`, `crypto`, `packages` and `vault` -- the same count, with the same encryption-not-found cause, as 1.32.0. None is in the changed modules.
+
+Not run: Live View, automatic profiles and live strengthening on a real camera or display (KI-050); anything that seals templates for real, because `97_Encryption` was not available here; BRVID003 reading speed on lab machines.
+
+---
+
 ## [1.32.0] - 2026-12-29 - Official Vault Face Unlock
 
 This release lets a vault be opened by looking at the camera, in Official only. Face Unlock Setup... on the Vault tab, with the vault unlocked by its passphrase, picks one enrolled person and has them confirm at the camera; from then on Unlock with Face opens that vault when the camera sees that person three times in a row. The biometrics keyring must be unlocked for both, because the copy of the vault key face unlock uses is sealed under the biometrics master key. A face is not a secret -- a good photo or video of the person can pass the camera checks -- so face unlock saves typing the vault passphrase and does not replace it; the passphrase and recovery code keep working, and running Face Unlock Setup... again turns face unlock off.

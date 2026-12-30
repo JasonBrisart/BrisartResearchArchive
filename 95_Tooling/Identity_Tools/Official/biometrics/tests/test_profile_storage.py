@@ -63,6 +63,23 @@ class ProfileStorageTests(unittest.TestCase):
     def values(self, **changes):
         return ps.update(location=os.path.join(self.tmp.name, "store"), folders=[self.linked], **changes)
 
+    def test_combined_records_keep_one_copy_per_id(self):
+        class S:
+            def __init__(self, records):
+                self.records = records
+
+            def list_records(self):
+                return list(self.records)
+        main = S([{"identity_id": "jason", "label": "enrolled"}])
+        auto = S([{"identity_id": "jason", "label": "stray copy"}, {"identity_id": "auto-0001", "label": "P1"}])
+        self.assertEqual([r["label"] for r in ps.combined_records(main, auto)], ["enrolled", "P1"])
+
+    def test_choices_survive_close_and_reopen(self):
+        ps.update(enabled=True, agreed=True, ask_each=False, strengthen=False)
+        reopened = ps.load()                                 # a new run reads the file again
+        self.assertEqual([reopened[k] for k in ("enabled", "agreed", "ask_each", "strengthen")],
+                         [True, True, False, False])
+
     def test_everything_is_off_until_turned_on(self):
         values = ps.load()
         self.assertFalse(values["enabled"] or values["agreed"] or values["sync_on_unlock"])
@@ -91,7 +108,7 @@ class ProfileStorageTests(unittest.TestCase):
                                "files": {"face": [self.files[0]]}}], "rows": []}
         with mock.patch.object(ps.auto_profiles, "apply", return_value=["saved"]) as apply:
             self.assertEqual(ps.apply_sync(values, planned, object(), b"k", []), ["saved"])
-        self.assertEqual(apply.call_args.kwargs, {"strengthen": True, "paused": []})
+        self.assertEqual(apply.call_args.kwargs, {"strengthen": True, "paused": [], "main_store": None})
         self.assertEqual(ps.new_files(values), [self.files[1]])                    # the WAV was not filed
         copy = os.path.join(self.linked, "Ana", "renamed.pgm")
         with open(copy, "wb") as handle:

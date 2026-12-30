@@ -88,9 +88,10 @@ _SAVE_TYPES = {
 class HardwareTab(ttk.Frame):
     """Find, connect to and read from hardware through Brisart Streams."""
 
-    def __init__(self, master, identity_source=None):
+    def __init__(self, master, identity_source=None, main_store=None):
         super().__init__(master, padding=12)
         self.identity_source = identity_source
+        self.main_store = main_store
         self.devices = {}          # source -> row dict
         self.status = {}           # source -> one of STATUS
         self._working = False
@@ -317,7 +318,8 @@ class HardwareTab(ttk.Frame):
 
         def no_identities():
             raise ValueError("Identification is not available here.")
-        LiveViewWindow(self, row["source"], row["name"], self.identity_source or no_identities)
+        LiveViewWindow(self, row["source"], row["name"], self.identity_source or no_identities,
+                       main_store=self.main_store() if self.main_store else None)
         self._note(f"{row['name']}: live view opened.")
 
     def forget(self):

@@ -142,7 +142,8 @@ def run_sync(parent, biometrics_tab, quiet_when_empty=False, on_done=None):
             TextViewDialog(parent, "Automatic Profiles -- saved", "\n".join(report) or "Nothing to save.")
             if on_done:
                 on_done()
-        run_in_background(parent, lambda: profile_storage.apply_sync(values, result, store, key, records), done,
+        run_in_background(parent, lambda: profile_storage.apply_sync(values, result, store, key, records,
+                                                                          main_store=biometrics_tab.main_store()), done,
                           lambda exc: messagebox.showerror(APP_TITLE, str(exc), parent=parent), "Saving profiles...")
 
     def planned(value):

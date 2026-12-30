@@ -16,10 +16,18 @@ With automatic profiles on (the same switch as Biometrics > Automatic
 Profiles; turning it on shows the storage notice first), a face that keeps
 appearing in a box and matches nobody becomes a new numbered profile:
 Live View asks first while "Ask before creating or saving profiles" is on,
-and a No leaves that box alone for NOT_NOW_SECONDS.
+and a No leaves that box alone for NOT_NOW_SECONDS. With "Strengthen
+profiles" on, a clearly recognised profile takes one live face capture at
+most every STRENGTHEN_SECONDS. Every profile made, strengthened or refused,
+and what each box is waiting for, is written to the activity list, which
+keeps its lines instead of being replaced by the next identification.
+"Identify continuously" and "Look for up to three people" are remembered
+between runs.
 
 Public interface:
-- class LiveViewWindow(tk.Toplevel)(master, source, name, identity_source)
+- class LiveViewWindow(tk.Toplevel)(master, source, name, identity_source,
+  main_store=None) -- main_store is where enrolled identities are saved
+  back when strengthened.
   - ``source`` is a frame device source the Brisart Auto Detector can read
     (``camera:N``, ``tcp://...``).
   - ``identity_source()`` returns ``(records, master_key, store)`` -- every
@@ -42,6 +50,8 @@ Depends on (project modules):
 - biometrics.engine.auto_profiles (UnknownFaceCollector, apply)
 - biometrics.engine.profile_storage (the automatic-profile switches)
 - gui.widgets.auto_profiles_window (ask_to_enable, disable)
+- biometrics.engine.enrollment (add_captures, live strengthening)
+- gui.core.preferences (the two remembered switches)
 Standard library: hashlib, threading, time, tkinter.
 Imported by: gui/tabs/tab_hardware.py, gui/widgets/face_unlock.py
 (FrameReader, preview_ppm).
@@ -54,6 +64,9 @@ Settings / parameters
 - IDENTIFY_SECONDS = 2.0 -- pause between identifications when continuous.
 - POLL_MS = 80 -- how often the window takes the newest frame.
 - NOT_NOW_SECONDS = 60 -- how long a box is left alone after "No".
+- STRENGTHEN_SECONDS = 30, STRENGTHEN_MARGIN = 0.02 -- live strengthening
+  waits this long per profile and needs a score this far over threshold.
+- LOG_LINES = 200 -- activity lines kept.
 - PALETTE -- ten profile colours; UNKNOWN red, UNSURE amber, EMPTY grey.
 
 Edge cases
@@ -103,6 +116,9 @@ PREVIEW_WIDTH = 480
 IDENTIFY_SECONDS = 2.0
 POLL_MS = 80
 NOT_NOW_SECONDS = 60
+STRENGTHEN_SECONDS = 30
+STRENGTHEN_MARGIN = 0.02
+LOG_LINES = 200
 PALETTE = ("#2e7d32", "#1565c0", "#6a1b9a", "#00838f", "#ad1457", "#ef6c00", "#5d4037", "#558b2f",
            "#283593", "#00695c")
 UNKNOWN, UNSURE, EMPTY = "#d32f2f", "#f9a825", "#9e9e9e"
@@ -145,7 +161,7 @@ def box_style(result: dict) -> tuple:
         return UNSURE, f"same as {best.get('label', '')}"
     if any("presentation_attack" in r for r in result.get("results", [])):
         return UNKNOWN, "photo/screen?"
-    return UNKNOWN, f"unknown ({best['percent']}%)" if best else "unknown"
+    return UNKNOWN, f"unknown - closest {best['label']} {best['percent']}%" if best else "unknown"
 
 
 class FrameReader:
@@ -198,10 +214,12 @@ class FrameReader:
 
 
 class LiveViewWindow(tk.Toplevel):
-    def __init__(self, master, source, name, identity_source):
+    def __init__(self, master, source, name, identity_source, main_store=None):
         super().__init__(master)
         self.title(f"Live View -- {name}")
-        self.source, self.identity_source = source, identity_source
+        self.source, self.identity_source, self.main_store = source, identity_source, main_store
+        self._strengthened = {}               # identity id -> time.monotonic() of the last live capture added
+        self._said = {}                       # box number -> the last collector status logged
         self._stop = threading.Event()
         self._identifying = False
         self._asking = False
@@ -231,12 +249,17 @@ class LiveViewWindow(tk.Toplevel):
         self.status.pack(anchor="w")
         controls = ttk.Frame(left)
         controls.pack(fill="x", pady=(6, 0))
-        self.continuous = tk.BooleanVar(value=True)
-        ttk.Checkbutton(controls, text="Identify continuously", variable=self.continuous).pack(side="left")
+        from gui.core import preferences
+        remembered = preferences.load()
+        self.continuous = tk.BooleanVar(value=remembered["live_continuous"])
+        ttk.Checkbutton(controls, text="Identify continuously", variable=self.continuous,
+                        command=lambda: preferences.update(live_continuous=self.continuous.get())).pack(side="left")
         ttk.Button(controls, text="Identify Now", command=self.identify_now).pack(side="left", padx=6)
         ttk.Button(controls, text="Restart Camera", command=self._start_reader).pack(side="left")
-        self.several = tk.BooleanVar(value=True)
-        ttk.Checkbutton(left, text="Look for up to three people", variable=self.several).pack(anchor="w", pady=(6, 0))
+        self.several = tk.BooleanVar(value=remembered["live_several"])
+        ttk.Checkbutton(left, text="Look for up to three people", variable=self.several,
+                        command=lambda: preferences.update(live_several=self.several.get())).pack(anchor="w",
+                                                                                                    pady=(6, 0))
         self.auto_profiles = tk.BooleanVar(value=profile_storage.load()["enabled"])
         ttk.Checkbutton(left, text="Automatic profiles (make a profile for anyone not recognised)",
                         variable=self.auto_profiles, command=self._switch_auto).pack(anchor="w")
@@ -252,6 +275,9 @@ class LiveViewWindow(tk.Toplevel):
             self.table.heading(col, text=title)
             self.table.column(col, width=width, anchor="w" if col in ("box", "identity") else "center")
         self.table.pack(fill="both", expand=True)
+        ttk.Label(right, text="Automatic profiles -- activity").pack(anchor="w", pady=(8, 0))
+        self.activity = tk.Listbox(right, height=7, activestyle="none")
+        self.activity.pack(fill="both", expand=True)
 
     def _switch_auto(self):
         from gui.widgets import auto_profiles_window
@@ -271,7 +297,9 @@ class LiveViewWindow(tk.Toplevel):
         try:
             records, key, store = self.identity_source()
             result = live_identify.identify_people(frame, records, key, people)
-            result["made"], result["ask"] = [], None
+            result["made"], result["ask"], result["status"] = [], None, {}
+            if settings and settings["enabled"] and settings["strengthen"]:
+                result["made"] += self._strengthen(frame, result["people"], records, key, store, settings)
             if settings and settings["enabled"] and not self._asking:
                 ids = [r["identity_id"] for r in records]
                 present = {p["slot"] for p in result["people"]}
@@ -284,18 +312,68 @@ class LiveViewWindow(tk.Toplevel):
                         continue
                     collector = self._collectors.setdefault(slot, UnknownFaceCollector())
                     planned = collector.offer(frame, person, ids, person["box"])
+                    result["status"][slot] = collector.status
                     if planned is None:
                         continue
                     if settings["ask_each"]:
                         result["ask"] = (slot, planned, store, key, records)
                         self._asking = True
                         break
-                    result["made"] += auto_profiles.apply(planned, store, key, records)
+                    result["made"] += auto_profiles.apply(planned, store, key, records, main_store=self.main_store)
                     self._collectors.pop(slot).clear()
                     ids += [p["identity_id"] for p in planned["people"]]
         except Exception as exc:                            # noqa: BLE001 - shown in the window
             result = {"error": str(exc)}
         self.after(0, lambda: self._show_result(result))
+
+    def _strengthen(self, frame, people, records, key, store, settings) -> list:
+        """Add one live crop to each clearly recognised, unpaused profile, at
+        most once per STRENGTHEN_SECONDS. enrollment.add_captures checks the
+        crop (quality, photo/screen, match to the first capture); the record
+        is saved back to the store it came from."""
+        import os
+        import shutil
+        import tempfile
+        from biometrics.codecs import pgm
+        from biometrics.engine import enrollment, profile_storage
+        from hardware.connectors import contracts
+        lines = []
+        by_id = {r["identity_id"]: r for r in records}
+        main_ids = set(self.main_store.list_identity_ids()) if self.main_store is not None else set()
+        for person in people:
+            best = person.get("best") or {}
+            who = best.get("identity_id")
+            if (person["decision"] != "match" or who not in by_id
+                    or best["score"] < best["threshold"] + STRENGTHEN_MARGIN
+                    or profile_storage.is_paused(settings, who)
+                    or time.monotonic() - self._strengthened.get(who, -1e9) < STRENGTHEN_SECONDS):
+                continue
+            self._strengthened[who] = time.monotonic()
+            folder = tempfile.mkdtemp(prefix="brisart-strengthen-")
+            try:
+                os.chmod(folder, 0o700)
+                w, h, pixels = live_identify.crop(frame["width"], frame["height"], contracts.eight_bit(frame),
+                                                  person["box"])
+                path = os.path.join(folder, "face.pgm")
+                pgm.write_pgm(path, w, h, pixels)
+                record, added, refused = enrollment.add_captures(by_id[who], "face", [path], key)
+                if added:
+                    (self.main_store if who in main_ids and self.main_store is not None else store).save(record)
+                    lines.append(f"{best['label']}: profile strengthened with a live face capture")
+                elif refused:
+                    lines.append(f"{best['label']}: live capture not added -- {refused[0][1]}")
+            except (enrollment.EnrollmentError, ValueError, OSError) as exc:
+                lines.append(f"{best['label']}: live capture not added -- {exc}")
+            finally:
+                shutil.rmtree(folder, ignore_errors=True)
+        return lines
+
+    def _log(self, text):
+        line = time.strftime("%H:%M:%S ") + text
+        self.activity.insert("end", line)
+        while self.activity.size() > LOG_LINES:
+            self.activity.delete(0)
+        self.activity.see("end")
 
     # ------------------------------------------------------------ UI updates
     def _tick(self):
@@ -355,6 +433,7 @@ class LiveViewWindow(tk.Toplevel):
         self.table.delete(*self.table.get_children())
         if "error" in result:
             self.decision.configure(text=result["error"])
+            self._log(result["error"])
             self._shown = {"people": [], "empty": []}
             return
         self._shown = result
@@ -377,6 +456,12 @@ class LiveViewWindow(tk.Toplevel):
         if result.get("made"):
             text += "\nSaved: " + "; ".join(result["made"])
         self.decision.configure(text=text)
+        for line in result.get("made", []):
+            self._log(line)
+        for slot, status in result.get("status", {}).items():
+            if self._said.get(slot) != status:
+                self._said[slot] = status
+                self._log(f"{names[slot] if slot < len(names) else slot} box: {status}")
         if result.get("ask"):
             self._ask_to_save(names, *result["ask"])
 
@@ -391,6 +476,7 @@ class LiveViewWindow(tk.Toplevel):
         collector = self._collectors.pop(slot, None)
         if not yes:
             self._not_now[slot] = time.monotonic() + NOT_NOW_SECONDS
+            self._log(f"{names[slot]} box: not saved; asking again in {NOT_NOW_SECONDS} seconds")
             if collector:
                 collector.clear()
             self._asking = False
@@ -398,14 +484,14 @@ class LiveViewWindow(tk.Toplevel):
 
         def save():
             try:
-                lines = auto_profiles.apply(planned, store, key, records)
+                lines = auto_profiles.apply(planned, store, key, records, main_store=self.main_store)
             except Exception as exc:                        # noqa: BLE001 - shown in the window
                 lines = [f"{label} not saved: {exc}"]
             finally:
                 if collector:
                     collector.clear()
             self.after(0, lambda: (self.decision.configure(text="Saved: " + "; ".join(lines)),
-                                   setattr(self, "_asking", False)))
+                                   [self._log(line) for line in lines], setattr(self, "_asking", False)))
         threading.Thread(target=save, daemon=True).start()
 
     def _clear_collectors(self):
