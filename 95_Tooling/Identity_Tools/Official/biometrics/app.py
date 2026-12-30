@@ -276,6 +276,11 @@ Commands (each takes the options listed under it):
 - inspect -- show a non-secret summary of one identity.
   - identity_id: the identity's id.
 - delete -- delete an enrolled identity.
+- auto-profiles PATH... -- sort unlabelled photos, WAV recordings and video
+  clips (files or folders) into enrolled profiles and, with --create, new
+  numbered profiles; --by-folder treats each folder as one person;
+  --dry-run shows the plan without saving; --purge deletes every automatic
+  profile (auto-NNNN).
   - identity_id: the identity's id.
 - attach -- attach an arbitrary file (any extension, or none) to an identity.
   - identity_id: the identity's id.
@@ -663,6 +668,51 @@ def command_enroll(args) -> int:
     print(f"enrolled {args.identity_id!r} with modalities: " + ", ".join(
         f"{name} ({len(paths)} captures)" if len(paths) > 1 else name
         for name, paths in sorted(modality_sources.items())))
+    return 0
+
+
+def _expand(paths) -> list:
+    from biometrics.engine import auto_profiles
+    found = []
+    for raw in paths:
+        path = Path(raw)
+        if path.is_dir():
+            found += sorted(str(p) for p in path.rglob("*")
+                            if p.is_file() and p.suffix.lower() in auto_profiles.SUFFIX_MODALITY)
+        else:
+            found.append(str(path))
+    return found
+
+
+def command_auto_profiles(args) -> int:
+    from biometrics.engine import auto_profiles
+    keyring = _load_or_create_keyring()
+    master_key = _unlock_keyring(keyring)
+    store = _store()
+    if args.purge:
+        gone = [i for i in store.list_identity_ids() if auto_profiles.is_auto(i)]
+        for identity_id in gone:
+            store.delete(identity_id)
+        print(f"deleted {len(gone)} automatic profile(s).")
+        return 0
+    paths = _expand(args.paths)
+    if not paths:
+        raise AppError("no photos, WAV recordings or video clips were given.")
+    records = store.list_records()
+    result = auto_profiles.plan(
+        paths, auto_profiles.known_profiles(records, master_key), create=args.create,
+        group_by_folder=args.by_folder, image_modality=args.image_modality,
+        existing_ids=store.list_identity_ids(),
+        progress=lambda n, total, path: print(f"reading {n}/{total}: {path}", file=sys.stderr))
+    for row in result["rows"]:
+        target = f"{row['label']} ({row['percent']}%)" if row["label"] else ""
+        print(f"{row['decision']:<10} {row['modality'] or '-':<8} {target:<22} {row['path']}"
+              + (f"  -- {row['reason']}" if row["reason"] else ""))
+    if args.dry_run:
+        print(f"dry run: {len(result['people'])} profile(s) would be used or made; nothing saved.")
+        return 0
+    for line in auto_profiles.apply(result, store, master_key, records):
+        print(line)
     return 0
 
 
@@ -1868,6 +1918,17 @@ def build_parser() -> argparse.ArgumentParser:
 
     list_command = subparsers.add_parser("list", help="list all enrolled identities.")
     list_command.set_defaults(handler=command_list)
+
+    auto = subparsers.add_parser("auto-profiles", help="sort unlabelled captures into profiles automatically.")
+    auto.add_argument("paths", nargs="*", help="files or folders of photos, WAV recordings and video clips.")
+    auto.add_argument("--create", action="store_true",
+                      help="make a new numbered profile for each person nobody has enrolled.")
+    auto.add_argument("--by-folder", action="store_true", help="treat each folder as one person.")
+    auto.add_argument("--image-modality", default="face",
+                      help="modality photos are read as (default face).")
+    auto.add_argument("--dry-run", action="store_true", help="show the plan; save nothing.")
+    auto.add_argument("--purge", action="store_true", help="delete every automatic profile (auto-NNNN).")
+    auto.set_defaults(handler=command_auto_profiles)
 
     delete = subparsers.add_parser("delete", help="delete an enrolled identity.")
     delete.add_argument("identity_id")

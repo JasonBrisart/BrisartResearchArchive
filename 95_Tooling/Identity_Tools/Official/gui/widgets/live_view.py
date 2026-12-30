@@ -8,13 +8,16 @@ the camera picture with a guide box for the face, and next to it every
 enrolled identity with its face match as a percentage, best first, plus a
 plain decision line -- who it is, that nobody matches, or that two people
 match too closely to tell apart. Identification runs every few seconds
-while "Identify continuously" is on, or once per Identify Now.
+while "Identify continuously" is on, or once per Identify Now. With "Make
+profiles for unknown faces" on (off each time the window opens), a face
+that matches nobody is handed to auto_profiles.UnknownFaceCollector, which
+makes a new numbered profile once enough crops of it agree.
 
 Public interface:
 - class LiveViewWindow(tk.Toplevel)(master, source, name, identity_source)
   - ``source`` is a frame device source the Brisart Auto Detector can read
     (``camera:N``, ``tcp://...``).
-  - ``identity_source()`` returns ``(records, master_key)`` or raises
+  - ``identity_source()`` returns ``(records, master_key, store)`` or raises
     ValueError with the reason (for example, the keyring is locked).
 - preview_ppm(width, height, pixels, max_width) -> (w, h, PGM bytes) for a
   Tk photo, shrunk by whole-pixel steps.
@@ -25,6 +28,7 @@ Communication / relationships
 Depends on (project modules):
 - hardware.connectors.loader, contracts (reading frames)
 - biometrics.engine.live_identify (guide box, identification)
+- biometrics.engine.auto_profiles (UnknownFaceCollector)
 Standard library: threading, time, tkinter.
 Imported by: gui/tabs/tab_hardware.py.
 Covered by tests: gui/tests/test_live_view.py (preview_ppm and the
@@ -45,6 +49,7 @@ Edge cases
   and the reader stops; Restart Camera tries again.
 - A locked keyring or no enrolled faces is shown in the decision line
   instead of results; the preview keeps running.
+- Closing the window removes any unknown-face crops still being collected.
 - Closing the window stops both threads. The camera itself stays
   connected; Disconnect in the Hardware tab closes it.
 
@@ -109,6 +114,8 @@ class LiveViewWindow(tk.Toplevel):
         self._photo = None
         self._scale = 1
         self._reader = None
+        from biometrics.engine.auto_profiles import UnknownFaceCollector
+        self._collector = UnknownFaceCollector()
         self._box_colour, self._box_text = "#f2c037", ""
         self._build()
         self.protocol("WM_DELETE_WINDOW", self.close)
@@ -132,6 +139,9 @@ class LiveViewWindow(tk.Toplevel):
         ttk.Checkbutton(controls, text="Identify continuously", variable=self.continuous).pack(side="left")
         ttk.Button(controls, text="Identify Now", command=self.identify_now).pack(side="left", padx=6)
         ttk.Button(controls, text="Restart Camera", command=self._start_reader).pack(side="left")
+        self.auto_profiles = tk.BooleanVar(value=False)
+        ttk.Checkbutton(left, text="Make profiles for unknown faces (stores a face template of anyone "
+                                   "who is not recognised)", variable=self.auto_profiles).pack(anchor="w", pady=(6, 0))
 
         right = ttk.Frame(body, padding=(12, 0, 0, 0))
         right.pack(side="left", fill="both", expand=True)
@@ -181,10 +191,12 @@ class LiveViewWindow(tk.Toplevel):
             except Exception:                               # noqa: BLE001 - closing must not hide the error
                 pass
 
-    def _identify(self, frame):
+    def _identify(self, frame, make_profiles):
         try:
-            records, key = self.identity_source()
+            records, key, store = self.identity_source()
             result = live_identify.identify(frame, records, key)
+            if make_profiles:
+                result["made"] = self._collector.offer(frame, result, records, key, store)
         except Exception as exc:                            # noqa: BLE001 - shown in the window
             result = {"error": str(exc)}
         self.after(0, lambda: self._show_result(result))
@@ -225,7 +237,7 @@ class LiveViewWindow(tk.Toplevel):
             return
         self._identifying = True
         self._last_identify = time.monotonic()
-        threading.Thread(target=self._identify, args=(latest[0],), daemon=True).start()
+        threading.Thread(target=self._identify, args=(latest[0], self.auto_profiles.get()), daemon=True).start()
 
     def _show_result(self, result):
         self._identifying = False
@@ -237,7 +249,8 @@ class LiveViewWindow(tk.Toplevel):
             self.decision.configure(text=result["error"])
             self._box_colour, self._box_text = "#f2c037", ""
             return
-        self.decision.configure(text=decision_line(result))
+        self.decision.configure(text=decision_line(result) + (f"\nNew profile: {result['made']}"
+                                                               if result.get("made") else ""))
         for row in result["results"]:
             attack = "presentation_attack" in row
             outcome = "photo/screen?" if attack else ("passes" if row["matched"] else "below threshold")
@@ -253,4 +266,5 @@ class LiveViewWindow(tk.Toplevel):
 
     def close(self):
         self._stop.set()
+        self._collector.clear()
         self.destroy()

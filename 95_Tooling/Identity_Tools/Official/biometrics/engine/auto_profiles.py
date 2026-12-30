@@ -1,0 +1,412 @@
+"""
+File: biometrics/engine/auto_profiles.py
+
+Purpose
+-------
+Automatic profiles: take a pile of unlabelled photos, recordings and video
+clips, work out which ones show the same person, and either file each one
+under the enrolled profile it matches or -- when automatic profile making
+is on -- start a new numbered profile ("Profile 1", "Profile 2", ...) for a
+person nobody has enrolled. Nothing is written until apply() is called
+with the plan, so the plan can be shown and checked first.
+
+How files are grouped: within each modality, every file and every enrolled
+profile starts on its own and the two closest groups are joined, again and
+again, while their average similarity (every member against every member)
+stays at or above that modality's grouping threshold. Two enrolled profiles
+are never joined. Averaging over all members, rather than taking the single
+best pair, keeps one look-alike capture from pulling two people together.
+A photo and a voice recording carry nothing in common, so different
+modalities are linked only through folders: with group_by_folder, all
+files in one folder are taken to be one person.
+
+Public interface:
+- SUFFIX_MODALITY -- file suffix -> modality (images go to image_modality).
+- CLUSTER_THRESHOLDS -- modality -> grouping threshold where it differs
+  from the modality's verification threshold.
+- cluster_threshold(modality) -> float.
+- known_profiles(records, master_key) -> list of {"identity_id", "label",
+  "vectors": {modality: [vector, ...]}} from the sealed templates.
+- plan(paths, known=(), create=True, group_by_folder=False,
+  image_modality="face", existing_ids=(), progress=None) -> {"people",
+  "rows"}: "people" is one entry per person found -- {"identity_id" (None
+  for a new profile), "label", "new", "files": {modality: [path, ...]}};
+  "rows" is one entry per file -- {"path", "modality", "decision",
+  "label", "percent", "reason"}, where decision is "matched", "new",
+  "unmatched" (automatic profiles off), "unsure", "conflict" or
+  "unreadable".
+- apply(plan_result, store, master_key, records) -> list of report lines:
+  new profiles are enrolled (up to enrollment.MAX_CAPTURES captures per
+  modality); a modality an existing profile lacks is added to it; existing
+  templates are never changed.
+- is_auto(identity_id) -> bool; AUTO_PREFIX = "auto-".
+- class UnknownFaceCollector(captures=PROFILE_CAPTURES) -- offer(frame,
+  result, records, master_key, store) after each live identification;
+  returns the report when it made a profile, else None; clear().
+
+Communication / relationships
+-----------------------------
+Depends on: biometrics.engine.modalities, enrollment, live_identify
+(AMBIGUITY_MARGIN); biometrics.identity.identity_record; crypto.context,
+crypto.envelope (opening templates).
+Standard library: os, pathlib, shutil, tempfile.
+Imported by: biometrics/app.py (auto-profiles), gui/tabs/tab_biometrics.py
+(Auto Profiles...), gui/widgets/live_view.py (automatic profiles from the
+camera).
+Covered by tests: biometrics/tests/test_auto_profiles.py.
+
+Settings / parameters
+---------------------
+- CLUSTER_THRESHOLDS = {"face": 0.85}: face's verification threshold (0.93)
+  is set for one-to-one checks and split one person's captures into
+  several groups; 0.85 grouped 10 synthetic people x 4 captures perfectly
+  (see Known limitations). Voice and video use their verification
+  thresholds.
+- PROFILE_CAPTURES = 3 -- agreeing camera crops before an unknown face
+  becomes a profile.
+- AUTO_PREFIX = "auto-"; new profiles are auto-0001, auto-0002, ... and
+  labelled "Profile 1", "Profile 2", ... after the highest existing number.
+
+Edge cases
+----------
+- A file that cannot be read or has an unknown suffix is reported as
+  unreadable and skipped.
+- A file whose average match to two enrolled profiles is above threshold
+  and within live_identify.AMBIGUITY_MARGIN of each other is "unsure" and
+  filed nowhere.
+- A folder (with group_by_folder) whose files match two different enrolled
+  profiles is a "conflict": none of its files are filed.
+- With automatic profiles off, files of people nobody enrolled are
+  "unmatched".
+- apply() reports, per profile, enrolments refused by the capture checks
+  (quality, presentation attack, captures that disagree) and goes on.
+
+Known limitations
+-----------------
+- Grouping thresholds were chosen on synthetic people from
+  biometrics/samples/sample_generator.py, not real faces or voices.
+- Every file is compared with every other file of its modality, so the
+  work grows with the square of the number of files: tens of files take
+  seconds to a minute, hundreds take much longer in pure Python.
+- Faces must be front-facing crops, as for enrolment; a whole camera frame
+  is not searched for a face.
+- Existing profiles are not updated with new captures, so a profile cannot
+  drift towards someone else through automatic filing.
+
+Examples
+--------
+::
+
+    known = known_profiles(store.list_records(), key)
+    result = plan(paths, known, create=True, group_by_folder=True)
+    for line in apply(result, store, key, store.list_records()):
+        print(line)
+"""
+
+import os
+from pathlib import Path
+
+from biometrics.engine import enrollment, modalities
+from biometrics.engine.live_identify import AMBIGUITY_MARGIN
+from biometrics.identity.identity_record import has_modality
+
+AUTO_PREFIX = "auto-"
+IMAGE_SUFFIXES = (".pgm", ".pbm", ".ppm", ".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff")
+SUFFIX_MODALITY = dict({s: "image" for s in IMAGE_SUFFIXES}, **{".wav": "voice", ".brvid": "video", ".avi": "video"})
+CLUSTER_THRESHOLDS = {"face": 0.85}
+
+
+def cluster_threshold(modality: str) -> float:
+    return CLUSTER_THRESHOLDS.get(modality, modalities.default_threshold(modality))
+
+
+def is_auto(identity_id: str) -> bool:
+    return isinstance(identity_id, str) and identity_id.startswith(AUTO_PREFIX)
+
+
+def known_profiles(records, master_key) -> list:
+    from crypto.context import template_context
+    from crypto.envelope import open_json
+    known = []
+    for record in records:
+        vectors = {}
+        for modality in record.get("templates", {}):
+            try:
+                payload = open_json(master_key, record["templates"][modality],
+                                    template_context(record["identity_id"], modality))
+            except Exception:                              # noqa: BLE001 - an unreadable template is left out
+                continue
+            if (payload.get("modality") == modality and isinstance(payload.get("vector"), list)
+                    and payload.get("template_version", 1) == modalities.template_version(modality)):
+                vectors[modality] = [payload["vector"]] + list(payload.get("extra_vectors", []))
+        if vectors:
+            known.append({"identity_id": record["identity_id"], "label": record.get("label", record["identity_id"]),
+                          "vectors": vectors})
+    return known
+
+
+def _modality_for(path, image_modality):
+    found = SUFFIX_MODALITY.get(Path(path).suffix.lower())
+    return image_modality if found == "image" else found
+
+
+def _group(modality, items, known):
+    """Average-linkage grouping; returns clusters as lists of node indexes.
+
+    Nodes 0..len(known)-1 are enrolled profiles (several vectors each), the
+    rest are files (one vector each)."""
+    nodes = [k["vectors"][modality] for k in known] + [[v] for _, v in items]
+    fixed = len(known)
+    n = len(nodes)
+    pair = [[0.0] * n for _ in range(n)]                      # sum of scores between node members
+    for i in range(n):
+        for j in range(i + 1, n):
+            if i < fixed and j < fixed:
+                continue
+            total = sum(modalities.compare(modality, a, b) for a in nodes[i] for b in nodes[j])
+            pair[i][j] = pair[j][i] = total
+    clusters = {i: {"members": [i], "size": len(nodes[i]), "known": i < fixed} for i in range(n)}
+    sums = {(i, j): pair[i][j] for i in range(n) for j in range(i + 1, n)}
+    threshold = cluster_threshold(modality)
+    while True:
+        best = None
+        for (a, b), total in sums.items():
+            if clusters[a]["known"] and clusters[b]["known"]:
+                continue
+            avg = total / (clusters[a]["size"] * clusters[b]["size"])
+            if avg >= threshold and (best is None or avg > best[0]):
+                best = (avg, a, b)
+        if best is None:
+            break
+        _, a, b = best
+        clusters[a]["members"] += clusters[b]["members"]
+        clusters[a]["size"] += clusters[b]["size"]
+        clusters[a]["known"] = clusters[a]["known"] or clusters[b]["known"]
+        del clusters[b]
+        merged = {}
+        for (x, y), total in sums.items():
+            if b in (x, y):
+                continue
+            if a in (x, y):
+                other = y if x == a else x
+                key = (min(a, other), max(a, other))
+                extra = sums.get((min(b, other), max(b, other)), 0.0)
+                merged[key] = total + extra
+            else:
+                merged[(x, y)] = total
+        sums = merged
+    return [c["members"] for c in clusters.values()], pair
+
+
+def _next_numbers(existing_ids):
+    numbers = [int(i[len(AUTO_PREFIX):]) for i in existing_ids
+               if is_auto(i) and i[len(AUTO_PREFIX):].isdigit()]
+    start = max(numbers, default=0)
+    while True:
+        start += 1
+        yield start
+
+
+def plan(paths, known=(), create=True, group_by_folder=False, image_modality="face", existing_ids=(),
+         progress=None) -> dict:
+    known = list(known)
+    rows, items = [], {}
+    for count, path in enumerate(paths, 1):
+        path = str(path)
+        modality = _modality_for(path, image_modality)
+        row = {"path": path, "modality": modality or "", "decision": "unreadable", "label": "", "percent": 0,
+               "reason": ""}
+        rows.append(row)
+        if progress:
+            progress(count, len(paths), path)
+        if modality is None:
+            row["reason"] = "not a photo, WAV recording or video clip"
+            continue
+        try:
+            vector = modalities.extract_from_path(modality, path)
+        except (OSError, ValueError) as exc:
+            row["reason"] = str(exc)
+            continue
+        items.setdefault(modality, []).append((len(rows) - 1, vector))
+
+    # Group each modality, then join groups that share a folder (when asked).
+    parent = {}
+
+    def find(x):
+        while parent.setdefault(x, x) != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a, b):
+        parent[find(a)] = find(b)
+
+    file_group = {}
+    for modality, mod_items in items.items():
+        mod_known = [k for k in known if modality in k["vectors"]]
+        clusters, pair = _group(modality, mod_items, mod_known)
+        fixed = len(mod_known)
+        for members in clusters:
+            group = ("group", modality, min(members))
+            find(group)
+            for node in members:
+                if node < fixed:
+                    union(group, ("known", mod_known[node]["identity_id"]))
+                else:
+                    row_index, _ = mod_items[node - fixed]
+                    file_group[row_index] = group
+                    # How well this file matches each enrolled profile, for the score and the unsure check.
+                    scores = sorted(((pair[node][k] / len(mod_known[k]["vectors"][modality]), k)
+                                     for k in range(fixed)), reverse=True)
+                    rows[row_index]["_scores"] = scores
+                    rows[row_index]["_known_ids"] = [k["identity_id"] for k in mod_known]
+                    if len(members) > 1:
+                        others = [m for m in members if m != node]
+                        weights = [len(mod_known[m]["vectors"][modality]) if m < fixed else 1 for m in others]
+                        rows[row_index]["percent"] = int(round(100 * sum(pair[node][m] for m in others)
+                                                               / sum(weights)))
+    if group_by_folder:
+        by_folder = {}
+        for row_index, group in file_group.items():
+            by_folder.setdefault(os.path.dirname(os.path.abspath(rows[row_index]["path"])), []).append(group)
+        for groups in by_folder.values():
+            for group in groups[1:]:
+                union(groups[0], group)
+
+    # One person per joined component.
+    components = {}
+    for row_index, group in file_group.items():
+        components.setdefault(find(group), []).append(row_index)
+    known_by_id = {k["identity_id"]: k for k in known}
+    numbers = _next_numbers(list(existing_ids) + [k["identity_id"] for k in known])
+    people = []
+    for root, row_indexes in components.items():
+        ids = sorted({key[1] for key in parent if key[0] == "known" and find(key) == root})
+        if len(ids) > 1:
+            for i in row_indexes:
+                rows[i].update(decision="conflict", reason="matches " + " and ".join(
+                    known_by_id[x]["label"] for x in ids))
+            continue
+        if ids:
+            person = {"identity_id": ids[0], "label": known_by_id[ids[0]]["label"], "new": False, "files": {}}
+        elif create:
+            number = next(numbers)
+            person = {"identity_id": f"{AUTO_PREFIX}{number:04d}", "label": f"Profile {number}", "new": True,
+                      "files": {}}
+        else:
+            for i in row_indexes:
+                rows[i].update(decision="unmatched", reason="no enrolled profile matches; automatic profiles are off")
+            continue
+        for i in row_indexes:
+            row = rows[i]
+            scores = row.get("_scores", [])
+            passing = [s for s in scores if s[0] >= cluster_threshold(row["modality"])]
+            if len(passing) > 1 and passing[0][0] - passing[1][0] < AMBIGUITY_MARGIN:
+                row.update(decision="unsure", reason="too close to two enrolled profiles")
+                continue
+            row.update(decision="new" if person["new"] else "matched", label=person["label"])
+            if not person["new"] and scores:
+                row["percent"] = int(round(100 * scores[0][0]))
+            person["files"].setdefault(row["modality"], []).append(row["path"])
+        if person["files"]:
+            people.append(person)
+    for row in rows:
+        row.pop("_scores", None)
+        row.pop("_known_ids", None)
+    return {"people": people, "rows": rows}
+
+
+def apply(plan_result, store, master_key, records) -> list:
+    by_id = {r["identity_id"]: r for r in records}
+    lines = []
+    for person in plan_result["people"]:
+        label = person["label"]
+        if person["new"]:
+            sources = {m: paths[:enrollment.MAX_CAPTURES] for m, paths in person["files"].items()}
+            try:
+                record = enrollment.enroll_identity(person["identity_id"], label, master_key, sources)
+            except (enrollment.EnrollmentError, ValueError, OSError) as exc:
+                # One bad modality should not lose the others: enrol what passes.
+                record = None
+                for modality, paths in sources.items():
+                    try:
+                        base = record or enrollment.create_identity(person["identity_id"], label, master_key)
+                        record = enrollment.enroll_modality(base, modality, paths, master_key)
+                    except (enrollment.EnrollmentError, ValueError, OSError) as inner:
+                        lines.append(f"{label}: {modality} not enrolled -- {inner}")
+                if record is None:
+                    lines.append(f"{label}: not created -- {exc}")
+                    continue
+            store.save(record)
+            lines.append(f"{label}: new profile {person['identity_id']} with "
+                         + ", ".join(f"{len(p)} {m}" for m, p in sources.items()))
+            continue
+        record = by_id.get(person["identity_id"])
+        if record is None:
+            lines.append(f"{label}: profile no longer exists; files not filed")
+            continue
+        added = []
+        for modality, paths in person["files"].items():
+            if has_modality(record, modality):
+                continue
+            try:
+                record = enrollment.enroll_modality(record, modality, paths[:enrollment.MAX_CAPTURES], master_key)
+                added.append(modality)
+            except (enrollment.EnrollmentError, ValueError, OSError) as exc:
+                lines.append(f"{label}: {modality} not added -- {exc}")
+        if added:
+            store.save(record)
+        filed = sum(len(p) for p in person["files"].values())
+        lines.append(f"{label}: {filed} file(s) matched" + (f"; added {', '.join(added)}" if added else ""))
+    return lines
+
+
+PROFILE_CAPTURES = 3
+
+
+class UnknownFaceCollector:
+    """Turns a face the camera keeps seeing, that matches nobody, into a profile.
+
+    offer() is given each live_identify result with its frame. A crop of an
+    unrecognised face is kept in an owner-only temporary folder; once the
+    last PROFILE_CAPTURES crops group as one person, a new numbered profile
+    is enrolled from them. A recognised or too-close-to-call face clears
+    the kept crops (someone known is in front of the camera); a
+    photo/screen flag is never kept."""
+
+    def __init__(self, captures: int = PROFILE_CAPTURES):
+        self.captures = captures
+        self.pending, self.folder = [], None
+
+    def offer(self, frame, result, records, master_key, store):
+        import tempfile
+        from biometrics.codecs import pgm
+        from biometrics.engine import live_identify
+        if any("presentation_attack" in r for r in result.get("results", [])):
+            return None
+        if result["decision"] not in ("no_match", "no_faces_enrolled"):
+            self.clear()
+            return None
+        if self.folder is None:
+            self.folder = tempfile.mkdtemp(prefix="brisart-unknown-")
+            os.chmod(self.folder, 0o700)
+        w, h, pixels = live_identify.face_crop(frame)
+        path = os.path.join(self.folder, f"face_{len(self.pending) + 1:04d}_{os.urandom(4).hex()}.pgm")
+        pgm.write_pgm(path, w, h, pixels)
+        self.pending = (self.pending + [path])[-self.captures:]
+        if len(self.pending) < self.captures:
+            return None
+        result_plan = plan(self.pending, [], create=True, existing_ids=store.list_identity_ids())
+        steady = [p for p in result_plan["people"] if len(p["files"].get("face", [])) >= self.captures]
+        if not steady:
+            return None                                  # not one steady face yet; keep the newest crops
+        result_plan["people"] = steady[:1]
+        lines = apply(result_plan, store, master_key, records)
+        self.clear()
+        return "; ".join(lines)
+
+    def clear(self):
+        import shutil
+        if self.folder is not None:
+            shutil.rmtree(self.folder, ignore_errors=True)
+        self.pending, self.folder = [], None

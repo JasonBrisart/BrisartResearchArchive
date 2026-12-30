@@ -17,8 +17,8 @@ Public interface:
   follows the selected device (Capture Still..., Read Scan, Read Card,
   Record...), and Live View for a connected camera (gui/widgets/live_view.py:
   the picture, a face guide box and every enrolled identity's match).
-  ``identity_source`` (from the Biometrics tab) supplies enrolled records
-  and the unlocked key to Live View. "Include network" adds network devices to a scan; "Connect
+  ``identity_source`` (from the Biometrics tab) supplies enrolled records,
+  the unlocked key and the identity store to Live View. "Include network" adds network devices to a scan; "Connect
   automatically" connects each device a scan finds.
 
 Communication / relationships

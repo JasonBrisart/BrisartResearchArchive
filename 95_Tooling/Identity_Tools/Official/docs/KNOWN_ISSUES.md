@@ -51,6 +51,7 @@ shows only what is still outstanding.
 | [KI-041](#ki-041-the-hardware-tab-was-not-run-on-a-display) | The Hardware tab was not run on a display | Low | Open: Official only |
 | [KI-042](#ki-042-built-in-camera-access-was-not-run-on-a-physical-camera) | Built-in camera access was not run on a physical camera | Medium | Open: Official only |
 | [KI-043](#ki-043-live-view-has-no-face-finder-and-was-not-run-on-a-display) | Live View has no face finder and was not run on a display | Medium | Open: Official only |
+| [KI-044](#ki-044-automatic-profile-grouping-is-calibrated-on-synthetic-people-only) | Automatic profile grouping is calibrated on synthetic people only | Medium | Open: Official only |
 
 Resolved issues are listed at the end of this file.
 
@@ -982,6 +983,31 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Next step:** Run Live View on Windows with two enrolled people and
   record the percentages for each person and for someone not enrolled; then
   decide whether a face finder is needed.
+
+---
+
+## KI-044: Automatic profile grouping is calibrated on synthetic people only
+
+- **Reported date:** 2026-12-29
+- **Severity:** Medium
+- **Environment:** Official 1.30.0; `auto-profiles`, Biometrics > Auto
+  Profiles..., and Live View's "Make profiles for unknown faces".
+- **Component:** `biometrics/engine/auto_profiles.py`
+- **Steps to Reproduce:**
+  1. Put real photos and recordings of several people, unlabelled, in one
+     folder and run `biometrics auto-profiles FOLDER --create --dry-run`.
+- **Expected behavior:** One profile per person; no person split across two
+  profiles and no two people in one.
+- **Actual behavior:** Unknown on real captures. On synthetic people the
+  grouping was perfect for face (at 0.85), voice and video; real lighting,
+  pose, microphones and ageing will make captures of one person differ
+  more, which can split people, and look-alikes can be joined.
+- **Tried / Ruled out:** Single-best-pair grouping split some people and
+  mixed others in video; average grouping, which is used, did neither on
+  the synthetic sets. Existing profiles are never updated automatically, so
+  a wrong filing does not change a template.
+- **Next step:** Run the dry run on a labelled real set, count split and
+  mixed people, and adjust CLUSTER_THRESHOLDS per modality from that.
 
 ---
 

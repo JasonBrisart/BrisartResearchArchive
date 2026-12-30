@@ -172,11 +172,12 @@ class BiometricsTab(ttk.Frame):
         return self._store
 
     def identity_source(self):
-        """(enrolled records, master key) for live identification; ValueError
-        with the reason when the keyring is locked."""
+        """(enrolled records, master key, store) for live identification and
+        automatic profiles; ValueError with the reason when the keyring is locked."""
         if self._keyring is None or not self._keyring.is_unlocked:
             raise ValueError("Unlock the biometrics keyring on the Biometrics tab to identify people.")
-        return self._store_ref().list_records(), self._keyring.master_key
+        store = self._store_ref()
+        return store.list_records(), self._keyring.master_key, store
 
     def _build_widgets(self):
         actions = ttk.Frame(self)
@@ -185,6 +186,8 @@ class BiometricsTab(ttk.Frame):
         ttk.Button(actions, text="Lock", command=self._lock).pack(side="left", padx=4)
         ttk.Button(actions, text="Refresh", command=self._refresh_list).pack(side="left", padx=4)
         ttk.Button(actions, text="Make Samples...", command=self._make_samples).pack(side="left", padx=4)
+        ttk.Button(actions, text="Auto Profiles...", command=self._auto_profiles).pack(side="left", padx=4)
+        ttk.Button(actions, text="Delete Auto Profiles", command=self._purge_auto_profiles).pack(side="left", padx=4)
         self._status_label = ttk.Label(actions, text="locked")
         self._status_label.pack(side="right")
 
@@ -525,6 +528,72 @@ class BiometricsTab(ttk.Frame):
         def on_error(exc):
             messagebox.showerror(APP_TITLE, str(exc), parent=self)
         run_in_background(self, work, on_success, on_error, "Generating samples...")
+
+    def _auto_profiles(self):
+        """Sort a folder of unlabelled captures into profiles: plan, show, then save on OK."""
+        from biometrics.engine import auto_profiles
+        if self._keyring is None or not self._keyring.is_unlocked:
+            messagebox.showerror(APP_TITLE, "Unlock the biometrics keyring first.", parent=self)
+            return
+        folder = filedialog.askdirectory(parent=self, title="Folder of photos, WAV recordings and video clips")
+        if not folder:
+            return
+        create = messagebox.askyesno(
+            APP_TITLE, "Make a new numbered profile (Profile 1, Profile 2, ...) for each person nobody has "
+            "enrolled?\n\nNo files only people who already have a profile.", parent=self)
+        by_folder = messagebox.askyesno(
+            APP_TITLE, "Does each sub-folder hold one person?\n\nYes links that person's photos, voice and "
+            "video into one profile. No keeps each kind of capture separate.", parent=self)
+        master_key, store = self._keyring.master_key, self._store_ref()
+        paths = sorted(str(p) for p in Path(folder).rglob("*")
+                       if p.is_file() and p.suffix.lower() in auto_profiles.SUFFIX_MODALITY)
+        if not paths:
+            messagebox.showinfo(APP_TITLE, "No photos, WAV recordings or video clips were found there.", parent=self)
+            return
+
+        def work():
+            records = store.list_records()
+            return records, auto_profiles.plan(paths, auto_profiles.known_profiles(records, master_key),
+                                               create=create, group_by_folder=by_folder,
+                                               existing_ids=store.list_identity_ids())
+
+        def on_planned(value):
+            records, result = value
+            counts = {}
+            for row in result["rows"]:
+                counts[row["decision"]] = counts.get(row["decision"], 0) + 1
+            lines = [f"{len(paths)} file(s): " + ", ".join(f"{n} {d}" for d, n in sorted(counts.items())), ""]
+            for person in result["people"]:
+                files = ", ".join(f"{len(v)} {m}" for m, v in sorted(person["files"].items()))
+                lines.append(f"{person['label']}{' (new)' if person['new'] else ''}: {files}")
+            lines.append("")
+            lines += [f"{r['decision']:<10} {r['label'] or '-':<14} {r['percent']:>3}%  {r['path']}"
+                      + (f"  -- {r['reason']}" if r["reason"] else "") for r in result["rows"]]
+            TextViewDialog(self, "Auto Profiles -- plan", "\n".join(lines))
+            if not result["people"] or not messagebox.askyesno(
+                    APP_TITLE, "Save these profiles now?", parent=self):
+                return
+            run_in_background(self, lambda: auto_profiles.apply(result, store, master_key, records),
+                              lambda report: (self._refresh_list(),
+                                              TextViewDialog(self, "Auto Profiles -- saved", "\n".join(report))),
+                              lambda exc: messagebox.showerror(APP_TITLE, str(exc), parent=self),
+                              "Saving profiles...")
+
+        run_in_background(self, work, on_planned,
+                          lambda exc: messagebox.showerror(APP_TITLE, str(exc), parent=self),
+                          f"Reading and comparing {len(paths)} file(s)...")
+
+    def _purge_auto_profiles(self):
+        from biometrics.engine import auto_profiles
+        store = self._store_ref()
+        ids = [i for i in store.list_identity_ids() if auto_profiles.is_auto(i)]
+        if not ids:
+            messagebox.showinfo(APP_TITLE, "There are no automatic profiles.", parent=self)
+            return
+        if messagebox.askyesno(APP_TITLE, f"Delete all {len(ids)} automatic profile(s) (auto-NNNN)?", parent=self):
+            for identity_id in ids:
+                store.delete(identity_id)
+            self._refresh_list()
 
     # -- generic file/folder/drive attachments -- #
     def _refresh_attachment_list(self):

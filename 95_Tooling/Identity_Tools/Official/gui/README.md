@@ -68,7 +68,8 @@ data.
 dialog has a Camera button for image modalities.
 
 `gui/widgets/live_view.py` is the Live View window opened from the Hardware
-tab: camera picture, face guide box, and every enrolled identity's match.
+tab: camera picture, face guide box, every enrolled identity's match, and
+"Make profiles for unknown faces" (off each time it opens).
 
 `gui/widgets/path_panel.py` contains the file, folder, and drive-root selection
 panel.
@@ -76,7 +77,9 @@ panel.
 ### Application tabs
 
 - `tab_vault.py`: record and file/bundle workflows.
-- `tab_biometrics.py`: enrollment, verification, and attachments.
+- `tab_biometrics.py`: enrollment, verification, attachments, and Auto
+  Profiles... (sort a folder of captures into profiles, with the plan shown
+  before saving) and Delete Auto Profiles.
 - `tab_packages.py`: recipient-bound package workflows.
 - `tab_hardware.py`: the Brisart Auto Detector -- when Scan for Devices is
   pressed, finds this computer's cameras, Brisart Stream devices (optionally

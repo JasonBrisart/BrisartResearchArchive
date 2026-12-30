@@ -413,6 +413,40 @@ finder, so the face must fill the guide box; the percentage is the matcher's
 similarity, not a probability, and 1:N identification makes a wrong match
 more likely as more people are enrolled.
 
+## Automatic profiles
+
+`engine/auto_profiles.py` sorts unlabelled photos, WAV recordings and video
+clips into profiles. Within each kind of capture it joins the files (and
+the enrolled profiles) whose average similarity, every member against every
+member, stays at or above a grouping threshold; enrolled profiles are never
+joined together. Files that match an enrolled profile are filed under it;
+with automatic profile making on, each remaining person becomes a new
+profile `auto-0001` "Profile 1", `auto-0002` "Profile 2", and so on. A photo
+and a voice recording have nothing in common to compare, so they are linked
+into one profile only when they sit in the same folder and "one folder per
+person" is chosen. Files too close to two profiles are left unsure; a
+folder that matches two profiles is a conflict; neither is filed.
+
+    biometrics auto-profiles captures/ --create --by-folder --dry-run
+    biometrics auto-profiles captures/ --create --by-folder
+    biometrics auto-profiles --purge
+
+New profiles are enrolled with the usual capture checks (up to five
+captures each). Existing profiles only gain modalities they lack; their
+templates are never changed, so automatic filing cannot drift a profile
+towards someone else. In the desktop, Biometrics > Auto Profiles... shows
+the plan before anything is saved, and Delete Auto Profiles removes every
+`auto-` profile. Live View can also make profiles from the camera (see
+`UnknownFaceCollector`).
+
+On synthetic people (sample_generator), four to ten people with three or
+four captures each were grouped with no person split and no two people
+mixed, for face, voice and video. Face groups at 0.85 rather than its 0.93
+verification threshold, which split people. These thresholds have not been
+checked on real people. Automatic profiles store biometric templates of
+whoever is in the files or in front of the camera, so use them only where
+the people involved have agreed to it.
+
 ## Iris, face and periocular input
 
 Iris images should show one open eye, roughly centred, with the pupil as the
