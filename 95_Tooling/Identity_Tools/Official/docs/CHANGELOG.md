@@ -4,6 +4,33 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.30.0] - 2026-12-29 - Official Automatic Profiles: Sorting Unlabelled Photos, Voice and Video into People
+
+This release adds automatic profiles, in Official only. Given a pile of unlabelled photos, WAV recordings and video clips, Identity Tools works out which ones show the same person, files each under the enrolled profile it matches, and -- when automatic profile making is on -- starts a new numbered profile ("Profile 1", "Profile 2", ...) for each person nobody has enrolled. The same works from the camera: with "Make profiles for unknown faces" on in Live View, a face that matches nobody becomes a profile after three agreeing crops and is recognised from then on. Automatic profile making is off unless chosen, a plan is shown before anything is saved, and every automatic profile can be deleted in one step.
+
+Templates, keyring, vault, record, BRVID and Brisart Stream formats are unchanged; automatic profiles are ordinary identities whose ids start with `auto-`. `BiometricsTab.identity_source()` now returns the identity store as a third value. LTS-2028 1.3.x and 1.4.x are unchanged.
+
+### Added
+
+- **`biometrics/engine/auto_profiles.py`.** `plan()` reads each file by suffix (photos as `image_modality`, default face; `.wav` voice; `.brvid` and `.avi` video), then, per modality, joins files and enrolled profiles while their average similarity -- every member against every member -- stays at or above `cluster_threshold()`; enrolled profiles are never joined together. With `group_by_folder`, a folder's files are one person, which links photo, voice and video. Each file is reported as matched, new, unmatched (making off), unsure (within 0.03 of two profiles), conflict (a folder matching two profiles) or unreadable, with a percentage. `apply()` enrols new profiles (`auto-NNNN`, numbered after the highest existing one, up to five captures per modality, through the normal capture checks, keeping the modalities that pass), adds a modality an existing profile lacks, and never changes an existing template. `known_profiles()` opens enrolled templates for comparison. `UnknownFaceCollector` keeps crops of an unrecognised camera face in an owner-only temporary folder and makes a profile once the last three group as one person; a recognised or too-close-to-call face clears them, and a photo/screen flag is never kept. `CLUSTER_THRESHOLDS = {"face": 0.85}`.
+- **`biometrics/app.py`:** `auto-profiles PATH...` (files or folders) with `--create`, `--by-folder`, `--image-modality`, `--dry-run` and `--purge`.
+- **`gui/tabs/tab_biometrics.py`:** Auto Profiles... (choose a folder; answer whether to make new profiles and whether each sub-folder is one person; the plan is shown; save on OK) and Delete Auto Profiles.
+- **`gui/widgets/live_view.py`:** "Make profiles for unknown faces", off each time the window opens; a new profile is announced under the decision line.
+- **Tests:** `biometrics/tests/test_auto_profiles.py` (7), with unlabelled, shuffled files of four people (face, voice) and three (video), three captures each: one profile per person per modality with none split and none mixed; folders linking face, voice and video into one profile per person; enrolled people filed under their profiles and strangers numbered after `auto-0007`; automatic making off leaving strangers unmatched; a folder matching two profiles as a conflict; unreadable files; `apply()` capping captures at five, adding a missing modality and leaving the existing template alone. `biometrics/tests/test_unknown_faces.py` (2), with the real face extractor and matcher on faces drawn into camera frames: two strangers in turn become Profile 1 and Profile 2, are each recognised afterwards and told apart, a third person matches neither, and no crops are left behind; a known face clears collected crops and a photo/screen flag is never kept.
+- **`docs/KNOWN_ISSUES.md`:** KI-044 (automatic profile grouping is calibrated on synthetic people only).
+
+### Changed
+
+- **Documentation:** `biometrics/README.md` gains "Automatic profiles", including when to use them; `gui/README.md` describes Auto Profiles and the Live View option; the headers of every touched file.
+
+### Tests
+
+The fast suite ran 927 tests without `97_Encryption` beside `95_Tooling`: 670 passed, 51 were skipped (desktop tests, because tkinter is unavailable), and the 206 failures and errors are in `biometrics`, `crypto`, `packages` and `vault` -- the same count, with the same encryption-not-found cause, as 1.29.0. None is in the new modules. Before the grouping rule was chosen, single-best-pair grouping was measured on the same synthetic people: it split some faces and voices and mixed people in video; average grouping split and mixed nobody across 8 people (face, voice, video) and 10 further people (face at 0.82 and 0.85). Run against stand-in tkinter widgets: Auto Profiles... on a folder of two people's photos and recordings planned and saved "Profile 1" and "Profile 2", each with 3 face and 3 voice, and Delete Auto Profiles removed both; Live View still identified and showed the locked-keyring message. The suite now takes about three minutes here, a minute of it the automatic profile tests.
+
+Not run: automatic profiles on real people (KI-044); Live View on a real display (KI-043); sealing and saving with the encryption library present, since `97_Encryption` was not available here; the slow real-KDF suite.
+
+---
+
 ## [1.29.0] - 2026-12-29 - Official Live View: Camera Picture, Face Guide Box and Match Percentages
 
 This release answers what happens after a camera connects, in Official only. Live View, opened from the Hardware tab for a connected camera, shows the camera picture with a face guide box, and beside it every enrolled identity with its face match as a percentage, best first, under one decision line: who it is, that nobody matches, or that two profiles are too close to tell apart. It also fixes the first real-camera report: on a Surface laptop the front camera was found and opened, but Connect failed because the first picture was flat.
