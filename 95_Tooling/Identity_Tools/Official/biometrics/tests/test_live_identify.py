@@ -53,6 +53,10 @@ def record(identity_id, face=True):
             "templates": {"face": {}} if face else {}}
 
 
+from biometrics.engine import face_finder
+
+EYES = ((280, 220), (380, 220))
+
 class LiveIdentifyTests(unittest.TestCase):
     def run_with(self, scores, records, threshold=0.6, attack=()):
         seen = []
@@ -86,6 +90,8 @@ class LiveIdentifyTests(unittest.TestCase):
             return {"score": score, "threshold": 0.6, "matched": True}
         with mock.patch.object(li, "has_modality", lambda r, m: m in r["templates"]), \
                 mock.patch.object(li, "has_face", lambda w, h, p: True), \
+                mock.patch.object(li, "part_found", lambda m, w, h, p: True), \
+                mock.patch.object(face_finder, "find_eyes", lambda f, b: EYES), \
                 mock.patch.object(verification, "verify_modality", fake):
             result = li.identify_people(frame(), [jason], b"k" * 32, people=1, regions=True)
         person, = result["people"]
@@ -109,12 +115,36 @@ class LiveIdentifyTests(unittest.TestCase):
             return {"score": 0.9, "threshold": 0.6, "matched": True}
         with mock.patch.object(li, "has_modality", lambda r, m: m in r["templates"]), \
                 mock.patch.object(li, "has_face", lambda w, h, p: True), \
+                mock.patch.object(face_finder, "find_eyes", lambda f, b: EYES), \
                 mock.patch.object(verification, "verify_modality", fake):
             plain = li.identify_people(frame(), [jason], b"k" * 32, people=1)
             result = li.identify_people(frame(), [jason], b"k" * 32, people=1, regions=True)
         self.assertNotIn("regions", plain["people"][0])
         iris = [r for r in result["people"][0]["regions"] if r["modality"] == "iris"]
         self.assertEqual({r["decision"] for r in iris}, {"no_reading"})
+
+    def test_no_part_is_placed_or_drawn_without_eyes(self):
+        with mock.patch.object(li, "has_face", lambda w, h, p: True), \
+                mock.patch.object(face_finder, "find_eyes", lambda f, b: None):
+            result = li.identify_people(frame(), [], b"k" * 32, people=1, regions=True)
+        self.assertEqual(result["people"][0]["regions"], [])
+
+    def test_a_part_nobody_enrolled_is_shown_only_when_its_reader_can_read_it(self):
+        def read(modality, w, h, p):
+            return modality == "periocular"
+        with mock.patch.object(li, "has_face", lambda w, h, p: True), \
+                mock.patch.object(li, "part_found", read), \
+                mock.patch.object(face_finder, "find_eyes", lambda f, b: EYES):
+            result = li.identify_people(frame(), [], b"k" * 32, people=1, regions=True)
+        decisions = {r["region"]: r["decision"] for r in result["people"][0]["regions"]}
+        self.assertEqual(decisions["eyes"], "not_enrolled")
+        self.assertEqual(decisions["left iris"], "no_reading")
+
+    def test_iris_boxes_are_small_and_centred_on_each_eye(self):
+        boxes = {n: b for n, _m, b in li.eye_region_boxes(EYES, 640, 480)}
+        left = boxes["left iris"]
+        self.assertEqual(((left[0] + left[2]) // 2, (left[1] + left[3]) // 2), (280, 220))
+        self.assertLessEqual(left[2] - left[0], 32)
 
     def test_guide_box_is_portrait_centred_and_inside(self):
         for w, h in ((1280, 720), (640, 480), (100, 1000), (2000, 50), (1, 1)):
@@ -159,34 +189,6 @@ class LiveIdentifyTests(unittest.TestCase):
             result = li.identify(frame(), [record("ana")], b"k" * 32)
         self.assertEqual(result["decision"], "match")
         self.assertNotIn("presentation_attack", result["best"])
-
-    def test_a_clip_summary_counts_each_person_once_however_long_the_clip(self):
-        ana = {"identity_id": "ana", "label": "Ana", "percent": 0, "score": 0.9}
-        calls = {"n": 0}
-
-        def fake_people(frame, records, key, boxes=None, **_):
-            calls["n"] += 1
-            pct = 80 + calls["n"] % 5                             # Ana's percentage varies a little
-            people = [{"slot": boxes[0][0], "decision": "match", "best": dict(ana, percent=pct)}]
-            if len(boxes) > 1:
-                people.append({"slot": boxes[1][0], "decision": "no_match",
-                               "best": {"identity_id": "ana", "label": "Ana", "percent": 30}})
-            return {"people": people, "empty": []}
-        from biometrics.engine import face_finder
-        summary = li.ClipSummary([record("ana")], b"k" * 32)
-        with mock.patch.object(li, "identify_people", fake_people), \
-                mock.patch.object(face_finder, "find_faces",
-                                  side_effect=lambda f: [(100, 100, 200, 220), (400, 100, 490, 210)][:f["n"]]):
-            for second in range(120):                             # two minutes, one frame a second
-                summary.add({"n": 2 if second % 2 else 1}, float(second))
-        out = summary.summary()
-        self.assertEqual((out["checked"], out["seconds"]), (120, 119.0))
-        self.assertEqual([p["name"] for p in out["people"]], ["Ana", "unknown person 2"])
-        ana_row, stranger = out["people"]
-        self.assertEqual((ana_row["seen"], ana_row["matched"]), (120, 120))
-        self.assertTrue(80 <= ana_row["median"] <= ana_row["best"] <= 84)
-        self.assertEqual((stranger["seen"], stranger["matched"], stranger["best"]), (60, 0, 30))
-        self.assertIn("Ana: seen in 120 frames, matched in 120", "\n".join(li.clip_lines(out)))
 
     def test_no_probe_left_behind_on_error(self):
         before = set(glob.glob(os.path.join(tempfile.gettempdir(), "brisart-live-*")))

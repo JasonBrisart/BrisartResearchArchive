@@ -17,9 +17,9 @@ a face box are identified with their own modality in the same pass.
 Public interface:
 - REGIONS, region_boxes(face_box, width, height, eyes=None) (on the eyes
   when given, see eye_region_boxes); landmark_boxes(eyes, width, height)
-  (nose and mouth, drawn only); ClipSummary(records, key).add(frame,
-  seconds) / .summary() and clip_lines(summary) -- who appears through a
-  recorded clip (Live View's video mode); identify_regions(frame,
+  (nose and mouth, drawn only); PART_COLOURS -- the colour of each kind
+  of part; part_found(modality, w, h, pixels) -- whether that part's own
+  reader can read a crop; identify_regions(frame,
   gray, face_box, records, master_key) -- the face parts checked with their
   own modality; identify_people(..., regions=True) adds them per person.
 - GUIDE -- the guide box as fractions of the frame (left, top, right,
@@ -180,11 +180,11 @@ def eye_region_boxes(eyes, width: int, height: int) -> list:
     (lx, ly), (rx, ry) = eyes
     d = max(8.0, ((rx - lx) ** 2 + (ry - ly) ** 2) ** 0.5)
     cx, cy = (lx + rx) / 2, (ly + ry) / 2
-    raw = (("eyes", "periocular", lx - 0.45 * d, cy - 0.3 * d, rx + 0.45 * d, cy + 0.3 * d),
-           ("left iris", "iris", lx - 0.22 * d, ly - 0.15 * d, lx + 0.22 * d, ly + 0.15 * d),
-           ("right iris", "iris", rx - 0.22 * d, ry - 0.15 * d, rx + 0.22 * d, ry + 0.15 * d),
-           ("left ear", "ear", cx - 1.45 * d, cy - 0.1 * d, cx - 1.05 * d, cy + 0.9 * d),
-           ("right ear", "ear", cx + 1.05 * d, cy - 0.1 * d, cx + 1.45 * d, cy + 0.9 * d))
+    raw = (("eyes", "periocular", lx - 0.35 * d, cy - 0.22 * d, rx + 0.35 * d, cy + 0.22 * d),
+           ("left iris", "iris", lx - 0.15 * d, ly - 0.11 * d, lx + 0.15 * d, ly + 0.11 * d),
+           ("right iris", "iris", rx - 0.15 * d, ry - 0.11 * d, rx + 0.15 * d, ry + 0.11 * d),
+           ("left ear", "ear", cx - 1.40 * d, cy, cx - 1.12 * d, cy + 0.75 * d),
+           ("right ear", "ear", cx + 1.12 * d, cy, cx + 1.40 * d, cy + 0.75 * d))
     found = []
     for name, modality, x0, y0, x1, y1 in raw:
         box = (int(max(0, x0)), int(max(0, y0)), int(min(width, x1)), int(min(height, y1)))
@@ -199,10 +199,30 @@ def landmark_boxes(eyes, width: int, height: int) -> list:
     (lx, ly), (rx, ry) = eyes
     d = max(8.0, ((rx - lx) ** 2 + (ry - ly) ** 2) ** 0.5)
     cx, cy = (lx + rx) / 2, (ly + ry) / 2
-    raw = (("nose", cx - 0.3 * d, cy + 0.2 * d, cx + 0.3 * d, cy + 0.85 * d),
-           ("mouth", cx - 0.55 * d, cy + 0.95 * d, cx + 0.55 * d, cy + 1.4 * d))
+    raw = (("nose", cx - 0.2 * d, cy + 0.3 * d, cx + 0.2 * d, cy + 0.8 * d),
+           ("mouth", cx - 0.42 * d, cy + 0.95 * d, cx + 0.42 * d, cy + 1.22 * d))
     return [(name, (int(max(0, x0)), int(max(0, y0)), int(min(width, x1)), int(min(height, y1))))
             for name, x0, y0, x1, y1 in raw]
+
+
+# The colour each kind of part is drawn in, so the eye area, irises, ears,
+# nose and mouth can be told apart at a glance (the face box keeps the
+# profile's own colour).
+PART_COLOURS = {"periocular": "#a3e635", "iris": "#facc15", "ear": "#fb923c",
+                "nose": "#22d3ee", "mouth": "#e879f9"}
+
+_READERS = {"periocular": "periocular_features", "iris": "iris_features", "ear": "ear_features"}
+
+
+def part_found(modality: str, w: int, h: int, pixels: bytes) -> bool:
+    """True when the modality's own reader can read this crop -- the part
+    is really there and usable, not just where a face says it should be."""
+    import importlib
+    try:
+        importlib.import_module(f"biometrics.features.{_READERS[modality]}").extract_from_pixels(w, h, pixels)
+    except (ValueError, KeyError, ZeroDivisionError):
+        return False
+    return True
 
 
 def region_boxes(face_box: tuple, width: int, height: int, eyes=None) -> list:
@@ -226,17 +246,22 @@ def identify_regions(frame: dict, gray: bytes, face_box: tuple, records: list, m
     """Each REGION of one face identified with its own modality against the
     profiles that have it enrolled. A region whose crop the reader cannot
     use (an iris too small to find at webcam resolution, an ear hidden by
-    hair) is "no_reading"; a modality nobody enrolled is "not_enrolled"."""
+    hair) is "no_reading"; a part that was read but that no profile has
+    enrolled yet is "not_enrolled". Parts are only placed when the eyes
+    were found, so no part is guessed from the face box alone."""
     from biometrics.engine import face_finder
     out = []
     eyes = face_finder.find_eyes(frame, face_box)
+    if not eyes:
+        return out
     for name, modality, box in region_boxes(face_box, frame["width"], frame["height"], eyes):
         enrolled = [r for r in records if has_modality(r, modality)]
-        if not enrolled:
-            out.append({"region": name, "modality": modality, "box": box, "results": [], "best": None,
-                        "decision": "not_enrolled", "skipped": []})
-            continue
         w, h, pixels = crop(frame["width"], frame["height"], gray, box)
+        if not enrolled:
+            seen = part_found(modality, w, h, pixels)
+            out.append({"region": name, "modality": modality, "box": box, "results": [], "best": None,
+                        "decision": "not_enrolled" if seen else "no_reading", "skipped": []})
+            continue
         result = _identify_crop(box, w, h, pixels, enrolled, master_key, modality)
         if not result["results"]:
             result["decision"] = "no_reading"
@@ -328,79 +353,3 @@ def _identify_crop(box, w, h, pixels, records, master_key, modality="face") -> d
         decision = "match"
     return {"box": box, "results": results, "best": results[0] if results else None,
             "decision": decision, "skipped": skipped}
-
-
-CLIP_EVERY_SECONDS = 1.0
-
-
-class ClipSummary:
-    """Who appears in a recorded clip, and how strongly. Live View's video
-    mode hands it one frame per CLIP_EVERY_SECONDS while recording; each
-    is searched for faces (face_finder, numbered by its own Tracker so a
-    person keeps their number through the clip) and each face identified
-    with identify_people. Nothing is stored: frames are dropped after they
-    are checked, so a clip of any length uses the same memory.
-
-    add(frame, seconds) identifies one frame; summary() -> {"checked",
-    "seconds", "people": [{"name", "identity_id", "seen", "matched",
-    "best", "median"}]} with people seen most first. A profile is one entry
-    however many boxes it appeared in; a face matching no profile is
-    "unknown person N" by its clip number."""
-
-    def __init__(self, records: list, master_key: bytes):
-        from biometrics.engine import face_finder
-        self.records, self.key = records, master_key
-        self.tracker = face_finder.Tracker()
-        self.checked, self.first, self.last, self.people = 0, None, None, {}
-
-    def add(self, frame: dict, seconds: float) -> int:
-        """Identify the faces in one frame; returns how many were found."""
-        from biometrics.engine import face_finder
-        self.checked += 1
-        self.first = seconds if self.first is None else self.first
-        self.last = seconds
-        faces = face_finder.find_faces(frame) or []
-        self.tracker.update(faces)
-        # only faces seen in this frame: one a second apart, a held box would
-        # count someone who has already left
-        tracked = sorted((i, box) for i, (box, unseen) in self.tracker.tracks.items() if unseen == 0)
-        if not tracked:
-            return 0
-        result = identify_people(frame, self.records, self.key, boxes=tracked)
-        for person in result["people"]:
-            best = person.get("best") or {}
-            if person["decision"] == "match":
-                key, name, who = best["identity_id"], best["label"], best["identity_id"]
-            else:
-                key, name, who = f"slot-{person['slot']}", f"unknown person {person['slot']}", None
-            entry = self.people.setdefault(key, {"name": name, "identity_id": who, "seen": 0, "matched": 0,
-                                                 "percents": []})
-            entry["seen"] += 1
-            entry["matched"] += person["decision"] == "match"
-            if best:
-                entry["percents"].append(best["percent"])
-        return len(result["people"])
-
-    def summary(self) -> dict:
-        people = []
-        for entry in self.people.values():
-            values = sorted(entry["percents"])
-            people.append({"name": entry["name"], "identity_id": entry["identity_id"], "seen": entry["seen"],
-                           "matched": entry["matched"], "best": values[-1] if values else None,
-                           "median": values[len(values) // 2] if values else None})
-        people.sort(key=lambda p: (-p["seen"], p["name"]))
-        span = 0.0 if self.first is None else round(self.last - self.first, 1)
-        return {"checked": self.checked, "seconds": span, "people": people}
-
-
-def clip_lines(summary: dict) -> list:
-    """The clip summary as activity lines."""
-    lines = [f"video clip: {summary['seconds']} s, {summary['checked']} frames checked, "
-             f"{len(summary['people'])} people"]
-    for p in summary["people"]:
-        if p["median"] is None:
-            lines.append(f"  {p['name']}: seen in {p['seen']} frames")
-        else:
-            lines.append(f"  {p['name']}: seen in {p['seen']} frames, matched in {p['matched']}, "
-                         f"typical {p['median']}%, best {p['best']}%")
-    return lines

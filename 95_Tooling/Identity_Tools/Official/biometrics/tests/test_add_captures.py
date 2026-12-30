@@ -89,6 +89,22 @@ class AddCaptureTests(unittest.TestCase):
         self.assertIn("does not match", refused[0][1])
         self.assertEqual(len(record["templates"]["face"]["extra_vectors"]), 1)
 
+    def test_continuity_margin_admits_a_near_miss_but_not_beyond_it(self):
+        threshold = modalities.default_threshold("face")
+        path = self.paths[("ana", 1)]
+        for score, plain, relaxed in ((threshold - 0.05, 0, 1), (threshold - 0.2, 0, 0)):
+            with mock.patch.object(modalities, "compare", lambda m, a, b, s=score: s):
+                self.assertEqual(enrollment.add_captures(self.record, "face", [path], b"k" * 32)[1], plain)
+                self.assertEqual(enrollment.add_captures(self.record, "face", [path], b"k" * 32,
+                                                         margin=enrollment.CONTINUITY_MARGIN)[1], relaxed)
+        with self.assertRaises(enrollment.EnrollmentError):
+            enrollment.add_captures(self.record, "face", [path], b"k" * 32, margin=0.5)
+
+    def test_someone_else_is_still_refused_with_the_continuity_margin(self):
+        _, added, refused = enrollment.add_captures(self.record, "face", [self.paths[("ben", 1)]], b"k" * 32,
+                                                    margin=enrollment.CONTINUITY_MARGIN)
+        self.assertEqual((added, len(refused)), (0, 1))
+
     def test_nothing_added_leaves_the_record_alone(self):
         record, added, _ = enrollment.add_captures(self.record, "face", [self.paths[("ben", 2)]], b"k" * 32)
         self.assertEqual(added, 0)

@@ -70,6 +70,20 @@ def picture(faces=(), strips=(), walls=(), pillows=(), width=640, height=360):
 
 
 class FaceFinderTests(unittest.TestCase):
+    def test_a_shadow_at_the_edge_of_the_face_is_not_taken_for_an_eye(self):
+        # 1.44.0 took the darkest spot in each half of the face; a shadow or hair
+        # down one side won, making the box too big and too low
+        cx, cy, rx, ry = 320, 180, 60, 78
+        frame = picture([(cx, cy, rx, ry)])
+        raw = bytearray(frame["samples"])
+        for y in range(cy - 50, cy + 10):                             # a dark band along the left cheek
+            for x in range(cx - rx + 4, cx - rx + 14):
+                raw[(y * 640 + x) * 4:(y * 640 + x) * 4 + 3] = bytes((30, 30, 40))
+        frame["samples"] = bytes(raw)
+        (lx, ly), (rx2, _) = ff.find_eyes(frame, (cx - rx - 30, cy - ry - 30, cx + rx + 30, cy + ry + 30))
+        self.assertLess(abs(lx - (cx - rx / 2.5)), 8)
+        self.assertLess(abs(rx2 - (cx + rx / 2.5)), 8)
+
     def test_steady_eyes_keep_a_still_face_box_still(self):
         import random
         rng = random.Random(7)

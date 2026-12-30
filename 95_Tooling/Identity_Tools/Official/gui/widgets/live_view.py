@@ -24,10 +24,9 @@ has a face enrolled the first capture starts Profile 1 at once. Camera
 captures skip the capture-quality check (a rough start is built up by later
 captures); the photo/screen screen still applies. Live View asks first
 while "Ask before creating or saving profiles" is on, and a No leaves that
-person alone for NOT_NOW_SECONDS. With "Strengthen profiles" on, a clearly
-recognised profile takes one live face capture at most every
-STRENGTHEN_SECONDS, skipping views it already matches at SAME_VIEW_PERCENT
-or more. The "Picking up" table groups each person's face and parts under
+person alone for NOT_NOW_SECONDS. With "Strengthen profiles" on, a
+recognised face also keeps enrolling its face and parts into its profile
+(see "One person, one profile" below). The "Picking up" table groups each person's face and parts under
 one row for that person. Everything made, strengthened or refused is written to
 the activity list. The picture and controls column scrolls (scroll bar,
 mouse wheel, or dragging an empty spot), and the dividers between the
@@ -104,22 +103,24 @@ Settings / parameters
   cameras that send no colour; nothing is drawn there until a face is
   identified in it.
 - NOT_NOW_SECONDS = 60 -- how long a box is left alone after "No".
-- STRENGTHEN_SECONDS = 5, STRENGTHEN_MARGIN = 0.02, SAME_VIEW_PERCENT = 97 --
-  live strengthening: a clearly recognised face adds a capture at most every
-  5 seconds, and only when it differs from what the profile has (a new
-  angle, light or expression), so turning your head builds the profile.
 - Face-part boxes are placed on the eyes found by face_finder.find_eyes
   (held steady per person by face_finder.SteadyEyes in _steady; the face
   box itself is rebuilt from those eyes, so face and parts move together;
-  nose and mouth outlines from live_identify.landmark_boxes) and carry only a short caption (part_caption)
-  once that part has a result; parts with nothing enrolled are outlines.
-- Video mode: CLIP_LENGTHS (10 s to 10 min) and "Record clip" in the
-  Camera picture panel. While recording, one frame a second goes to a
-  background worker (live_identify.ClipSummary) through a queue of
-  CLIP_QUEUE; frames are dropped once checked, so a 10-minute clip uses no
-  more memory than a 10-second one. Who appeared, in how many frames, and
-  their typical and best percentage go to the activity list. Nothing from
-  the clip is saved.
+  nose and mouth outlines from live_identify.landmark_boxes), each kind of
+  part in its own colour (live_identify.PART_COLOURS) and kept small around
+  that part. A part is drawn only when its own reader could read it; nose
+  and mouth only when the eyes were found. Each read part carries its name
+  and match score (part_caption).
+- One person, one profile: a face that made a profile (or matched one) is
+  tied to it in _owners while it stays in view. Every GROW_SECONDS, while
+  a vault is open, _grow enrols what was read of that face into that
+  profile: the face, the eye area, each iris and each ear -- a part the
+  profile does not have yet is enrolled (enrollment.enroll_modality), one
+  it has gains a capture (enrollment.add_captures, CONTINUITY_MARGIN while
+  the face is followed without a match). Each saved capture also keeps its
+  picture as a sealed attachment on the profile ("live-<part>-<n>.pgm"),
+  PHOTOS_PER_PART per part, the oldest replaced. The tie ends when the face
+  leaves the picture.
 - LOG_LINES = 200 -- activity lines kept.
 - PALETTE -- ten profile colours; UNKNOWN red, UNSURE amber, EMPTY grey.
 
@@ -174,17 +175,14 @@ PREVIEW_WIDTH = 640
 IDENTIFY_SECONDS = 2.0
 POLL_MS = 15
 NOT_NOW_SECONDS = 60
-STRENGTHEN_SECONDS = 5
-SAME_VIEW_PERCENT = 97
-STRENGTHEN_MARGIN = 0.02
 LOG_LINES = 200
 PALETTE = ("#2e7d32", "#1565c0", "#6a1b9a", "#00838f", "#ad1457", "#ef6c00", "#5d4037", "#558b2f",
            "#283593", "#00695c")
 UNKNOWN, UNSURE, EMPTY = "#d32f2f", "#f9a825", "#9e9e9e"
 FIND_SECONDS = 0.1
 TABLE_SECONDS = 0.5
-CLIP_LENGTHS = {"10 s": 10, "30 s": 30, "1 min": 60, "2 min": 120, "5 min": 300, "10 min": 600}
-CLIP_QUEUE = 5             # frames waiting to be checked; more are skipped, not stored
+GROW_SECONDS = 3           # a followed face adds a capture to its profile at most this often
+PHOTOS_PER_PART = 12       # sealed pictures kept per profile per part; the oldest is replaced
 GRAY_SLOT = 0              # the one middle box tried on cameras without colour
 
 
@@ -230,9 +228,11 @@ def part_caption(region: dict) -> str:
     """Short caption drawn on a face part: just the percentage, with the
     name only when it matched ("Jason 82%"), so captions do not overlap."""
     best = region.get("best") or {}
+    if region["decision"] == "not_enrolled":
+        return f"{region['region']} -- new"
     if region["decision"] == "match":
-        return f"{best['label']} {best['percent']}%"
-    return f"{best.get('percent', 0)}%"
+        return f"{region['region']}: {best['label']} {best['percent']}%"
+    return f"{region['region']}: unknown {best.get('percent', 0)}%"
 
 
 def preview_ppm(width: int, height: int, pixels: bytes, max_width: int = PREVIEW_WIDTH) -> tuple:
@@ -313,11 +313,11 @@ def parts_rows(tracked: list, results: dict, width: int, height: int, locked: bo
         else:
             face = box_style(person)[1]
         rows.append((f"person {slot}", "face", "face", face))
-        regions = {r["region"]: r for r in (person or {}).get("regions", [])}
-        for name, modality, _part in live_identify.region_boxes(box, width, height):
-            region = regions.get(name)
-            found = region_caption(region).split(": ", 1)[1] if region else idle
-            rows.append((f"person {slot}", name, modality, found))
+        for region in (person or {}).get("regions", []):
+            if region["decision"] == "no_reading":
+                continue                                    # not seen: not listed, not drawn
+            found = region_caption(region).split(": ", 1)[1]
+            rows.append((f"person {slot}", region["region"], region["modality"], found))
     return rows
 
 
@@ -527,14 +527,6 @@ class LiveViewWindow(tk.Toplevel):
         ttk.Combobox(row, textvariable=self.rate_choice, values=rates, state="readonly", width=11).pack(
             side="left", padx=4)
         ttk.Button(row, text="Apply", command=self.apply_camera_settings).pack(side="left", padx=4)
-        clip = ttk.Frame(box)                                # video mode: who is in a longer recording
-        clip.pack(fill="x", pady=(4, 0))
-        ttk.Label(clip, text="Video clip").pack(side="left")
-        self.clip_length = tk.StringVar(value="30 s")
-        ttk.Combobox(clip, textvariable=self.clip_length, values=list(CLIP_LENGTHS), state="readonly",
-                     width=8).pack(side="left", padx=4)
-        self.clip_button = ttk.Button(clip, text="Record clip", command=self.toggle_clip)
-        self.clip_button.pack(side="left", padx=4)
 
     def apply_camera_settings(self):
         """Remember the chosen resolution and frame rate and reopen the camera in that mode."""
@@ -554,58 +546,6 @@ class LiveViewWindow(tk.Toplevel):
         self._reader.start()
         self._tracker, self._tracked, self._tracked_size = type(self._tracker)(), [], None
         self._log(f"camera set to {choice}, {rate} frames per second; reopening")
-
-    def toggle_clip(self):
-        """Start recording a clip of the chosen length, or stop it early.
-        Each second one frame goes to a background worker that identifies
-        it (live_identify.ClipSummary); frames are not kept, so length does
-        not cost memory. The summary goes to the activity list at the end."""
-        import queue
-        if getattr(self, "_clip", None):
-            self._clip["until"] = 0                      # stop: the worker finishes what it has
-            return
-        try:
-            records, key, _store = self.identity_source()
-        except Exception as exc:                         # noqa: BLE001 - keyring locked, no store
-            self._log(f"video clip not started: {exc}")
-            return
-        seconds = CLIP_LENGTHS.get(self.clip_length.get(), 30)
-        self._clip = {"until": time.monotonic() + seconds, "next": 0.0, "queue": queue.Queue(maxsize=CLIP_QUEUE),
-                      "dropped": 0, "summary": live_identify.ClipSummary(records, key), "start": time.monotonic()}
-        self.clip_button.configure(text="Stop clip")
-        self._log(f"recording a {self.clip_length.get()} video clip; one frame a second is checked")
-        threading.Thread(target=self._clip_worker, args=(self._clip,), daemon=True).start()
-
-    def _clip_offer(self, frame):
-        """Called for each new frame while recording."""
-        clip, now = self._clip, time.monotonic()
-        if now >= clip["until"]:
-            clip["queue"].put(None)                      # end of the clip
-            self._clip = None
-            self.clip_button.configure(text="Record clip")
-            return
-        if now >= clip["next"]:
-            clip["next"] = now + live_identify.CLIP_EVERY_SECONDS
-            try:
-                clip["queue"].put_nowait((frame, now - clip["start"]))
-            except Exception:                            # noqa: BLE001 - worker behind: skip this second
-                clip["dropped"] += 1
-
-    def _clip_worker(self, clip):
-        summary = clip["summary"]
-        while True:
-            item = clip["queue"].get()
-            if item is None or self._stop.is_set():
-                break
-            try:
-                summary.add(*item)
-            except Exception as exc:                     # noqa: BLE001 - shown, the clip goes on
-                self.after(0, lambda e=exc: self._log(f"video clip frame not checked: {e}"))
-        lines = live_identify.clip_lines(summary.summary())
-        if clip["dropped"]:
-            lines.append(f"  {clip['dropped']} seconds skipped while the checks caught up")
-        if not self._stop.is_set():
-            self.after(0, lambda: [self._log(line) for line in lines])
 
     def save_allowed(self) -> bool:
         """Everything is always shown; profiles are created or strengthened
@@ -633,16 +573,31 @@ class LiveViewWindow(tk.Toplevel):
             result["made"], result["ask"], result["status"] = [], None, {}
             if not can_save:
                 settings = None                             # no open vault: show everything, save nothing
-            if settings and settings["enabled"] and settings["strengthen"]:
-                result["made"] += self._strengthen(frame, result["people"], records, key, store, settings)
             if settings and settings["enabled"] and not self._asking:
                 ids = [r["identity_id"] for r in records]
                 present = {p["slot"] for p in result["people"]}
                 for slot in list(self._collectors):
                     if slot not in present:
                         self._collectors.pop(slot).clear()
+                owners = self._owners = getattr(self, "_owners", {})
+                for slot in list(owners):
+                    if slot not in present:
+                        owners.pop(slot)                     # left the picture: the tie ends
                 for person in result["people"]:
                     slot = person["slot"]
+                    best = person.get("best") or {}
+                    if person["decision"] == "match":
+                        owners[slot] = best["identity_id"]
+                        if settings["strengthen"]:
+                            result["made"] += self._grow(frame, person, owners[slot], records, key, store,
+                                                         settings, matched=True)
+                        continue
+                    if slot in owners and owners[slot] in {r["identity_id"] for r in records}:
+                        # the same face, followed without a break since it made or matched
+                        # this profile: its captures go into that profile, not a new one
+                        result["made"] += self._grow(frame, person, owners[slot], records, key, store, settings)
+                        result["status"][slot] = f"building {owners[slot]} from the face being followed"
+                        continue
                     if self._not_now.get(slot, 0) > time.monotonic():
                         continue
                     collector = self._collectors.setdefault(slot, UnknownFaceCollector())
@@ -656,55 +611,86 @@ class LiveViewWindow(tk.Toplevel):
                         break
                     result["made"] += auto_profiles.apply(planned, store, key, records, main_store=self.main_store,
                                                           relaxed=True)
+                    owners[slot] = planned["people"][0]["identity_id"]
                     self._collectors.pop(slot).clear()
                     ids += [p["identity_id"] for p in planned["people"]]
         except Exception as exc:                            # noqa: BLE001 - shown in the window
             result = {"error": str(exc)}
         self.after(0, lambda: self._show_result(result))
 
-    def _strengthen(self, frame, people, records, key, store, settings) -> list:
-        """Add one live crop to each clearly recognised, unpaused profile, at
-        most once per STRENGTHEN_SECONDS. enrollment.add_captures checks the
-        crop (quality, photo/screen, match to the first capture); the record
-        is saved back to the store it came from."""
+    def _grow(self, frame, person, who, records, key, store, settings, matched=False) -> list:
+        """Enrol what was read of a followed face into the profile it is tied
+        to, at most every GROW_SECONDS: the face, then each part its own
+        reader could read (eye area, irises, ears). A part the profile lacks
+        is enrolled; one it has gains a capture, checked against that part's
+        first capture (with CONTINUITY_MARGIN when the face is followed but
+        not matched, so a different face cannot be added). Each added
+        capture's picture is sealed onto the profile. Saved to the store the
+        profile came from."""
         import os
         import shutil
         import tempfile
         from biometrics.codecs import pgm
-        from biometrics.engine import enrollment, profile_storage
-        from hardware.connectors import contracts
-        lines = []
-        by_id = {r["identity_id"]: r for r in records}
-        main_ids = set(self.main_store.list_identity_ids()) if self.main_store is not None else set()
-        for person in people:
-            best = person.get("best") or {}
-            who = best.get("identity_id")
-            if (person["decision"] != "match" or who not in by_id
-                    or best["score"] < best["threshold"] + STRENGTHEN_MARGIN
-                    or best.get("percent", 0) >= SAME_VIEW_PERCENT        # a view it already has
-                    or profile_storage.is_paused(settings, who)
-                    or time.monotonic() - self._strengthened.get(who, -1e9) < STRENGTHEN_SECONDS):
-                continue
-            self._strengthened[who] = time.monotonic()
-            folder = tempfile.mkdtemp(prefix="brisart-strengthen-")
-            try:
-                os.chmod(folder, 0o700)
-                w, h, pixels = live_identify.crop(frame["width"], frame["height"], contracts.eight_bit(frame),
-                                                  person["box"])
-                path = os.path.join(folder, "face.pgm")
-                pgm.write_pgm(path, w, h, pixels)
-                record, added, refused = enrollment.add_captures(by_id[who], "face", [path], key,
-                                                                  allow_low_quality=True)
-                if added:
-                    (self.main_store if who in main_ids and self.main_store is not None else store).save(record)
-                    lines.append(f"{best['label']}: profile strengthened with a live face capture")
-                elif refused:
-                    lines.append(f"{best['label']}: live capture not added -- {refused[0][1]}")
-            except (enrollment.EnrollmentError, ValueError, OSError) as exc:
-                lines.append(f"{best['label']}: live capture not added -- {exc}")
-            finally:
-                shutil.rmtree(folder, ignore_errors=True)
-        return lines
+        from biometrics.engine import attachments, enrollment, face_finder, profile_storage
+        record = next((r for r in records if r["identity_id"] == who), None)
+        if (record is None or profile_storage.is_paused(settings, who)
+                or time.monotonic() - self._strengthened.get(who, -1e9) < GROW_SECONDS):
+            return []
+        self._strengthened[who] = time.monotonic()
+        label = record.get("label", who)
+        margin = 0.0 if matched else enrollment.CONTINUITY_MARGIN
+        gray = face_finder.gray_picture(frame)
+        if gray is None:
+            return []
+        parts = [("face", "face", person["box"])]
+        parts += [(r["region"], r["modality"], r["box"]) for r in person.get("regions", [])
+                  if r["decision"] != "no_reading"]
+        folder = tempfile.mkdtemp(prefix="brisart-enrol-")
+        added, lines = [], []
+        try:
+            os.chmod(folder, 0o700)
+            for name, modality, box in parts:
+                try:
+                    w, h, pixels = live_identify.crop(frame["width"], frame["height"], gray, box)
+                    path = os.path.join(folder, f"{modality}.pgm")
+                    pgm.write_pgm(path, w, h, pixels)
+                    if not live_identify.has_modality(record, modality):
+                        record = enrollment.enroll_modality(record, modality, [path], key,
+                                                            allow_low_quality=True)
+                        lines.append(f"{label}: {name} enrolled")
+                    else:
+                        record, count, refused = enrollment.add_captures(record, modality, [path], key,
+                                                                         allow_low_quality=True, margin=margin)
+                        if not count:
+                            if refused and name == "face":
+                                lines.append(f"{label}: face capture not added -- {refused[0][1]}")
+                            continue
+                    with open(path, "rb") as handle:
+                        record = self._keep_photo(record, name, handle.read(), key, attachments)
+                    added.append(name)
+                except (enrollment.EnrollmentError, ValueError, OSError) as exc:
+                    if name == "face":
+                        lines.append(f"{label}: face capture not added -- {exc}")
+            if added:
+                main_ids = set(self.main_store.list_identity_ids()) if self.main_store is not None else set()
+                (self.main_store if who in main_ids and self.main_store is not None else store).save(record)
+                records[:] = [record if r["identity_id"] == who else r for r in records]
+                lines.append(f"{label}: saved {', '.join(added)}")
+            return lines
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
+
+    def _keep_photo(self, record, part, data, key, attachments):
+        """Seal one capture's picture onto the profile as
+        live-<part>-<n>.pgm, cycling n through PHOTOS_PER_PART so the oldest
+        is replaced and a profile cannot grow without limit."""
+        counters = self.__dict__.setdefault("_photo_n", {})
+        slot = (record["identity_id"], part)
+        n = counters.get(slot, sum(1 for f in record.get("attachments", {})
+                                   if f.startswith(f"live-{part.replace(' ', '_')}-")))
+        counters[slot] = n + 1
+        name = f"live-{part.replace(' ', '_')}-{n % PHOTOS_PER_PART + 1:02d}.pgm"
+        return attachments.attach_bytes(record, name, data, key)
 
     def _log(self, text):
         line = time.strftime("%H:%M:%S ") + text
@@ -723,8 +709,6 @@ class LiveViewWindow(tk.Toplevel):
         elif latest is not None and latest[1] != getattr(self, "_drawn_at", None):
             self._drawn_at = latest[1]                      # draw each new frame once
             self._draw(latest[0])
-            if getattr(self, "_clip", None):
-                self._clip_offer(latest[0])
             now = time.monotonic()
             self._shown_times = [t for t in getattr(self, "_shown_times", []) if now - t < 2.0] + [now]
             rate = (len(self._shown_times) - 1) / max(0.001, now - self._shown_times[0])
@@ -760,24 +744,23 @@ class LiveViewWindow(tk.Toplevel):
             self.canvas.create_rectangle(left, top - 18, left + 8 + 7 * len(caption), top, fill=colour, outline=colour)
             self.canvas.create_text(left + 4, top - 2, text=caption, fill="white", anchor="sw",
                                     font=("TkDefaultFont", 9, "bold"))
-            parts = {r["region"]: r for r in (person or {}).get("regions", [])}
             eyes = getattr(self, "_eyes", {}).get(track_id)
-            if eyes:
-                for _name, mark in live_identify.landmark_boxes(eyes, frame["width"], frame["height"]):
+            if eyes:                                        # nose and mouth: only when the eyes were found
+                for name, mark in live_identify.landmark_boxes(eyes, frame["width"], frame["height"]):
                     m_left, m_top, m_right, m_bottom = (v / self._scale for v in mark)
-                    self.canvas.create_rectangle(m_left, m_top, m_right, m_bottom, outline=colour, width=1,
-                                                 dash=(2, 4))
-            for name, _modality, part_box in live_identify.region_boxes(box, frame["width"], frame["height"], eyes):
-                region = parts.get(name)
-                r_left, r_top, r_right, r_bottom = (v / self._scale for v in part_box)   # on the eyes themselves
-                if region is None or region["decision"] in ("not_enrolled", "no_reading"):
-                    # outline only: no caption, so the face is not buried in text (the table says why)
-                    self.canvas.create_rectangle(r_left, r_top, r_right, r_bottom, outline=colour, width=1,
-                                                 dash=(3, 3))
-                    continue
-                r_colour = colour_for(region["best"]["identity_id"]) if region["decision"] == "match" else UNKNOWN
+                    self.canvas.create_rectangle(m_left, m_top, m_right, m_bottom,
+                                                 outline=live_identify.PART_COLOURS[name], width=2)
+                    self.canvas.create_text(m_left, m_bottom + 1, text=name, anchor="nw",
+                                            fill=live_identify.PART_COLOURS[name], font=("TkDefaultFont", 8))
+            here = ({n: b for n, _m, b in live_identify.region_boxes(box, frame["width"], frame["height"], eyes)}
+                    if eyes else {})                        # parts follow the eyes found in this frame
+            for region in (person or {}).get("regions", []):
+                if region["decision"] == "no_reading" or region["region"] not in here:
+                    continue                                # its reader saw nothing there: nothing drawn
+                r_colour = live_identify.PART_COLOURS[region["modality"]]
+                r_left, r_top, r_right, r_bottom = (v / self._scale for v in here[region["region"]])
                 self.canvas.create_rectangle(r_left, r_top, r_right, r_bottom, outline=r_colour, width=2)
-                self.canvas.create_text(r_left + 2, r_top - 1, text=part_caption(region), fill=r_colour,
+                self.canvas.create_text(r_left, r_top - 1, text=part_caption(region), fill=r_colour,
                                         anchor="sw", font=("TkDefaultFont", 8, "bold"))
         if time.monotonic() - self._table_at >= TABLE_SECONDS:
             self._refresh_tables(frame)
@@ -852,7 +835,10 @@ class LiveViewWindow(tk.Toplevel):
         for person in result["people"]:
             if person["slot"] in following:
                 self._results[person["slot"]] = person   # kept on its box until the next identification
-        if not result["people"]:
+        if not result["people"] and self._tracked:
+            text = (f"{len(self._tracked)} face(s) followed, but none could be read this time -- "
+                    "face the camera, come a little closer, or add light.")
+        elif not result["people"]:
             text = "No face in view."
         elif len(result["people"]) == 1:
             text = decision_line(result["people"][0])
@@ -898,6 +884,8 @@ class LiveViewWindow(tk.Toplevel):
         def save():
             try:
                 lines = auto_profiles.apply(planned, store, key, records, main_store=self.main_store, relaxed=True)
+                self._owners = getattr(self, "_owners", {})
+                self._owners[slot] = planned["people"][0]["identity_id"]
             except Exception as exc:                        # noqa: BLE001 - shown in the window
                 lines = [f"{label} not saved: {exc}"]
             finally:
@@ -914,8 +902,6 @@ class LiveViewWindow(tk.Toplevel):
 
     def close(self):
         self._stop.set()
-        if getattr(self, "_clip", None):
-            self._clip["queue"].put(None)
         self._reader.stop()
         self._clear_collectors()
         self.destroy()

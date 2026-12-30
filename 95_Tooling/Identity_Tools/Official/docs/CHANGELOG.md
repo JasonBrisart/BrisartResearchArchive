@@ -4,6 +4,64 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.46.0] - 2026-12-30 - Official Live View Auto-Enrolment, Per-Part Boxes, and Video Clip Removal
+
+This release makes Live View enrol every part it reads into the followed person's profile, draws each face part in its own colour only when it was actually read, and removes the video clip recorder, in Official only.
+
+Saving still happens only while a vault is open; with it locked, Live View shows everything and saves nothing. Profile storage, the record format, attachments and the matcher are unchanged. The match percentages are matcher scores, not calibrated probabilities. LTS-2028 is not affected.
+
+### Added
+- `gui/widgets/live_view.py`: `_grow()` now enrols the face, the eye area, each iris and each ear of a face tied to a profile, every `GROW_SECONDS`. A part the profile does not have is enrolled with `enrollment.enroll_modality`; a part it has gains a capture through `enrollment.add_captures`, with `CONTINUITY_MARGIN` only while the face is followed but not matched. It now also runs for recognised faces when "Strengthen profiles" is on, replacing the separate `_strengthen()` path.
+- `gui/widgets/live_view.py`: `_keep_photo()` seals each added capture's picture onto the profile as `live-<part>-<n>.pgm` through `attachments.attach_bytes`, keeping `PHOTOS_PER_PART` (12) per part and replacing the oldest.
+- `biometrics/engine/live_identify.py`: `PART_COLOURS` (eye area lime, irises yellow, ears orange, nose cyan, mouth magenta) and `part_found()`, which asks the part's own reader whether a crop can be read.
+
+### Changed
+- `biometrics/engine/live_identify.py`: `eye_region_boxes()` and `landmark_boxes()` boxes are about a third smaller and centred on the part. `identify_regions()` places no parts when the eyes are not found, and a part nobody has enrolled is `not_enrolled` only when its reader can read it, otherwise `no_reading`.
+- `gui/widgets/live_view.py`: parts are drawn from the eyes found in the current frame, so they move with the face, and only when read; each carries its name and score (`part_caption()`, for example `eyes: Jason 80%`). `parts_rows()` lists only parts that were read, not every place a part could be.
+
+### Removed
+- The "Video clip" length, "Record clip" button and their worker (`toggle_clip`, `_clip_offer`, `_clip_worker`, `CLIP_LENGTHS`, `CLIP_QUEUE`), and `live_identify.ClipSummary`, `clip_lines` and `CLIP_EVERY_SECONDS`, with their test. `STRENGTHEN_SECONDS`, `STRENGTHEN_MARGIN` and `SAME_VIEW_PERCENT` went with `_strengthen()`.
+
+### Tests
+- `biometrics/tests/test_live_identify.py`: 15 pass, including new tests that no part is placed without eyes, that an unenrolled part is shown only when read, and that iris boxes are small and centred on the eye.
+- `gui/tests/test_live_view.py`: updated for read-only part rows and named part captions; skipped here because tkinter was unavailable.
+- Full suite: 387 passed. All 77 failures and errors were `EncryptionNotFoundError` because `97_Encryption` was not in the tested tree, and the run was stopped by a time limit before it finished. Not run: a real camera, the desktop window, and `_grow()` against real enrolment.
+
+---
+
+## [1.45.0] - 2026-12-30 - Official Eyes Found on the Eyes, One Profile per Person, and Clearer Live View Status
+
+This release puts Live View's boxes on the face, keeps one person in one automatic profile, and says why a followed face was not read, in Official only.
+
+In 1.44.0 the eye finder took the darkest patch in each half of the face. On a Surface camera that was often the shadow or hair down one side of the face, so the eye distance came out about 40% too wide. Every box is built from that distance, so the face box ran to the bottom of the picture and the mouth box sat on the chin. An eye is now a dark, iris-sized spot that is brighter on both sides and below. Of the eight strongest such spots, the pair taken is the one that is level, a face's width apart, and centred on the face. A shadow at the edge of the face is bright on one side only and does not qualify. On a frame from the reported screenshot, the eyes were found within 5 px in five searches with boxes from tight to oversized.
+
+A new automatic profile is made from one capture. In 1.44.0, the same person's next frames scored just under the match threshold. They counted as unrecognised, so the collector began building a second person ("collecting the unrecognised face: 1 of 3" right after "new profile auto-0001"). A face that made or matched a profile is now tied to that profile for as long as it is followed. Its near-miss captures go into that profile, at most one every 3 seconds, until it recognises the person outright. A capture must still come within 0.15 of the profile's first capture, so a different face is refused. The tie ends when the face leaves the picture.
+
+When faces are followed but none could be read, the top line says so and suggests facing the camera, coming closer or adding light, instead of "No face in view."
+
+Saved files, vault and template formats, preferences and the command line are unchanged.
+
+### Added
+
+- **`biometrics/engine/enrollment.py`:** `CONTINUITY_MARGIN = 0.15` and `add_captures(margin=)`, from 0 to `CONTINUITY_MARGIN`, which lowers the match a capture needs. Any other value raises `EnrollmentError`.
+- **`gui/widgets/live_view.py`:** `_owners` (face number to profile), `_grow()` and `GROW_SECONDS = 3`.
+- **Tests:** `biometrics/tests/test_face_finder.py` gains a test that a dark band down one cheek is not taken for an eye. `biometrics/tests/test_add_captures.py` gains 2 tests: a capture 0.05 under the threshold is refused normally and accepted with the continuity margin, one 0.2 under is refused either way, a margin above the limit raises, and another person's face is still refused with the margin.
+
+### Changed
+
+- **`biometrics/engine/face_finder.py`:** `find_eyes()` scores centre-surround darkness, taking the eight strongest spots in the band from 15% to 60% of the face's height. It picks the pair within 12% of level and 25-60% of the face width apart, preferring level and centred. `_gray()` is now public as `gray_picture()`.
+- **`biometrics/engine/live_identify.py`:** the mouth outline is placed 0.85-1.25 eye distances below the eyes (was 0.95-1.4).
+- **`gui/widgets/live_view.py`:** `_identify()` ties a face to the profile it made or matched, and sends its near misses to `_grow()` instead of the unknown-face collector. The decision line reports faces that were followed but not read.
+- **Documentation:** headers of `face_finder.py`, `enrollment.py` and `live_view.py`.
+
+### Tests
+
+The face finder (18), live identification, unknown-face, add-captures (6) and automatic profile tests pass; the 11 Live View window tests that need tkinter were skipped. Live View's `_identify()` ran against a stand-in matcher and store four times on one followed face. The first pass made Profile 1 (auto-0001); the next three each added a capture to auto-0001 with the continuity margin, and no second profile was made. On a frame from the reported Surface screenshot, `find_faces()` gave one box at (249, 86)-(498, 421) and `find_eyes()` found the eyes at (320, 217) and (428, 217); the eyes are at about (316, 215) and (425, 213).
+
+Not run: the full suite with `97_Encryption` present; the desktop tests (no tkinter here); Live View live on the Surface camera; profile growth with real captures and the real face matcher.
+
+---
+
 ## [1.44.0] - 2026-12-30 - Official Live Faces No Longer Called Photos, Boxes That Hold Their Size, and a Video Clip Mode
 
 This release fixes live webcam faces being labelled "photo/screen?", stops face boxes from growing and shrinking, and adds a video clip mode to Live View, in Official only.

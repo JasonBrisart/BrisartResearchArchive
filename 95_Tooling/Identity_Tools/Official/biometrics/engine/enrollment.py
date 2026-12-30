@@ -72,7 +72,8 @@ biometrics/tests/test_enrolment_checks_flow.py.
 
 Settings / parameters
 ---------------------
-- MAX_CAPTURES = 5.
+- MAX_CAPTURES = 5. CONTINUITY_MARGIN = 0.15 -- the most add_captures(margin=)
+  may lower the match a capture needs.
 - allow_static=False -- Video liveness gate on (CLI --allow-static).
 - allow_low_quality=False -- Quality check on (CLI --allow-low-quality).
 - skip_attack_check=False -- Attack screen on (CLI --skip-attack-check).
@@ -184,6 +185,7 @@ def _require_video_liveness(source_path, allow_static: bool) -> None:
 
 
 MAX_CAPTURES = 5
+CONTINUITY_MARGIN = 0.15
 
 
 def _capture_paths(source) -> list:
@@ -325,7 +327,8 @@ def enroll_identity(
 
 
 def add_captures(record: dict, modality: str, paths, master_key: bytes,
-                 allow_low_quality: bool = False, skip_attack_check: bool = False) -> tuple:
+                 allow_low_quality: bool = False, skip_attack_check: bool = False,
+                 margin: float = 0.0) -> tuple:
     """Strengthen an enrolled template with more captures of the same person.
 
     Returns (new record, number added, [(path, reason), ...] refused). Each
@@ -334,8 +337,13 @@ def add_captures(record: dict, modality: str, paths, master_key: bytes,
     never with ones added later, keeps the template anchored to the person
     who enrolled. The first capture stays; the newest others are kept up to
     MAX_CAPTURES in all. A template from an older feature version is not
-    touched (re-enrol it instead).
+    touched (re-enrol it instead). margin (0 to CONTINUITY_MARGIN) lowers
+    the score a capture needs, for captures already known to be the same
+    person another way -- Live View's face followed without a break since
+    the profile was made from it.
     """
+    if not 0.0 <= margin <= CONTINUITY_MARGIN:
+        raise EnrollmentError(f"margin must be between 0 and {CONTINUITY_MARGIN}.")
     templates = record.get("templates", {})
     if modality not in templates:
         raise EnrollmentError(f"{record.get('identity_id')} has no {modality} template to strengthen.")
@@ -347,7 +355,7 @@ def add_captures(record: dict, modality: str, paths, master_key: bytes,
     if payload.get("template_version", 1) != modalities.template_version(modality):
         raise EnrollmentError(f"the {modality} template is from an older version; re-enrol it.")
     anchor = payload["vector"]
-    threshold = modalities.default_threshold(modality)
+    threshold = modalities.default_threshold(modality) - margin
     added, refused = [], []
     for path in paths:
         try:

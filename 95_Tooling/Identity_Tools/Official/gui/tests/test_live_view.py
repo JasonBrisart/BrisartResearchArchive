@@ -94,7 +94,15 @@ class RightHandTablesTests(unittest.TestCase):
     def test_picking_up_lists_the_face_and_each_part(self):
         rows = live_view.parts_rows(self.TRACKED[:1], {1: self.KNOWN}, 640, 480, False)
         self.assertEqual(rows[0], ("person 1", "face", "face", "Jason 87%"))
-        self.assertEqual({r[1] for r in rows[1:]}, {"eyes", "left iris", "right iris", "left ear", "right ear"})
+        self.assertEqual(rows[1:], [])                                  # no part read: none listed
+        seen = dict(self.KNOWN, regions=[
+            {"region": "eyes", "modality": "periocular", "decision": "match", "best": {"label": "Jason", "percent": 80}},
+            {"region": "left ear", "modality": "ear", "decision": "no_reading", "best": None},
+            {"region": "left iris", "modality": "iris", "decision": "not_enrolled", "best": None}])
+        rows = live_view.parts_rows(self.TRACKED[:1], {1: seen}, 640, 480, False)
+        self.assertEqual([r[1:] for r in rows[1:]], [("eyes", "periocular", "Jason 80%"),
+                                                    ("left iris", "iris", "none enrolled")])
+        self.assertEqual(live_view.part_caption(seen["regions"][0]), "eyes: Jason 80%")
 
     def test_waiting_captions(self):
         self.assertEqual(live_view.waiting_caption(3, False), "person 3 -- identifying...")

@@ -20,6 +20,13 @@ Public interface:
   still followed: a box near where a face was last time keeps that face's
   number and moves smoothly; a face missed by a search keeps its box for
   up to KEEP_FRAMES searches, so boxes stay on screen instead of blinking.
+- find_eyes(frame, box) -> ((x, y), (x, y)) or None; face_from_eyes(eyes,
+  width, height) -> face box; eyes_near(frame, box); class SteadyEyes;
+  gray_picture(frame) -> 8-bit gray bytes (checked frame's own, or made
+  from its colour), kept on the frame.
+- An eye is a dark iris-sized spot brighter on both sides and below; of
+  the eight strongest, the level, face-centred pair is taken -- shadows
+  and hair at the face's edge (bright on one side only) are not eyes.
 
 Communication / relationships
 -----------------------------
@@ -336,7 +343,7 @@ def _face_extent(mask, x0, y0, x1, y1):
     return lefts[len(lefts) // 5], top, rights[-1 - len(rights) // 5], bottom
 
 
-def _gray(frame: dict):
+def gray_picture(frame: dict):
     """8-bit gray picture, one byte per pixel: the checked frame's own gray
     samples, else made from its colour samples; None when neither works.
     Kept on the frame so the eyes of several faces share one conversion."""
@@ -360,50 +367,77 @@ def _gray(frame: dict):
 
 def find_eyes(frame: dict, box: tuple):
     """((x, y), (x, y)) -- the centres of the two eyes inside a face box, in
-    picture pixels, left one first -- or None when there are not two
-    eye-like dark spots at the same height. Each half of the face's upper
-    band (20%-60% of its height) is searched for its darkest eye-sized
-    patch, which must be clearly darker than the face around it."""
+    picture pixels, left one first -- or None. An eye is an iris-sized patch
+    darker than the skin or eye-white on both sides of it and below it; a
+    shadow or hair at the edge of the face is bright on one side only and
+    does not count. Of the eight strongest such spots in the face's band
+    from 15% to 60% of its height, the pair chosen is the one that is level
+    (within 12% of their spacing), 25-60% of the face width apart, and
+    centred on the face."""
     width, height = frame.get("width", 0), frame.get("height", 0)
+    gray = gray_picture(frame)
+    if gray is None:
+        return None
     left, top, right, bottom = (int(v) for v in box)
     w, h = right - left, bottom - top
     if w < 24 or h < 24:
         return None
-    gray = _gray(frame)
-    if gray is None:
-        return None
-    step = max(1, w // 60)
-    y0, y1 = top + int(h * 0.20), top + int(h * 0.60)
-    ys = range(max(0, y0), min(height, y1), step)
-    xs = range(max(0, left), min(width, right), step)
-    if len(ys) < 4 or len(xs) < 8:
-        return None
+    step = max(1, w // 80)
+    y0, y1 = top + int(h * 0.15), top + int(h * 0.60)
+    ys = list(range(max(0, y0), min(height, y1), step))
+    xs = list(range(max(0, left), min(width, right), step))
     rows = [[gray[y * width + x] for x in xs] for y in ys]
-    cols, nrows = len(xs), len(rows)
-    integral = [[0] * (cols + 1) for _ in range(nrows + 1)]
-    for r in range(nrows):
-        run = 0
-        for c in range(cols):
-            run += rows[r][c]
-            integral[r + 1][c + 1] = integral[r][c + 1] + run
-    ew, eh = max(2, int(cols * 0.08)), max(2, int(cols * 0.05))     # about an iris
-    mean = integral[nrows][cols] / (nrows * cols)
-    found = []
-    for c0, c1 in ((int(cols * 0.12), cols // 2), (cols // 2, int(cols * 0.88))):
-        best = None
-        for r in range(0, nrows - eh + 1):
-            for c in range(c0, max(c0 + 1, c1 - ew + 1)):
-                total = (integral[r + eh][c + ew] - integral[r][c + ew] - integral[r + eh][c] + integral[r][c])
-                if best is None or total < best[0]:
-                    best = (total, r, c)
-        if best is None or best[0] / (ew * eh) > mean - 25:
-            return None                                  # nothing clearly darker: not an eye
-        found.append((xs[0] + (best[2] + ew / 2) * step, ys[0] + (best[1] + eh / 2) * step))
-    (lx, ly), (rx, ry) = found
-    apart = rx - lx
-    if not 0.25 * w <= apart <= 0.75 * w or abs(ly - ry) > 0.25 * apart:
+    R, C = len(rows), len(xs)
+    if R < 6 or C < 12:
         return None
-    return (int(lx), int(ly)), (int(rx), int(ry))
+    I = [[0] * (C + 1) for _ in range(R + 1)]
+    for r in range(R):
+        run = 0
+        for c in range(C):
+            run += rows[r][c]
+            I[r + 1][c + 1] = I[r][c + 1] + run
+    def mean(r0, c0, r1, c1):
+        r0, c0, r1, c1 = max(0, r0), max(0, c0), min(R, r1), min(C, c1)
+        if r1 <= r0 or c1 <= c0:
+            return None
+        return (I[r1][c1] - I[r0][c1] - I[r1][c0] + I[r0][c0]) / ((r1 - r0) * (c1 - c0))
+    ew = max(2, int(C * 0.07)); eh = max(2, int(C * 0.05))
+    cands = []
+    for r in range(0, R - eh + 1):
+        for c in range(0, C - ew + 1):
+            inner = mean(r, c, r + eh, c + ew)
+            # brighter on both sides (sclera, skin) and above-below ring
+            lft = mean(r, c - ew, r + eh, c); rgt = mean(r, c + ew, r + eh, c + 2 * ew)
+            below = mean(r + eh, c, r + 2 * eh, c + ew)
+            if lft is None or rgt is None or below is None:
+                continue
+            score = min(lft, rgt) - inner + 0.5 * (below - inner)   # dark spot with brightness both sides
+            cands.append((score, r + eh / 2, c + ew / 2))
+    cands.sort(reverse=True)
+    picked = []
+    for sc, r, c in cands:
+        if sc < 12:
+            break
+        if all(abs(r - pr) > eh or abs(c - pc) > ew for _, pr, pc in picked):
+            picked.append((sc, r, c))
+        if len(picked) >= 8:
+            break
+    mid = C / 2
+    best = None
+    for i, (s1, r1, c1) in enumerate(picked):
+        for s2, r2, c2 in picked[i + 1:]:
+            (sa, ra, ca), (sb, rb, cb) = sorted(((s1, r1, c1), (s2, r2, c2)), key=lambda t: t[2])
+            apart = cb - ca
+            if not 0.25 * C <= apart <= 0.6 * C or abs(ra - rb) > 0.12 * apart:
+                continue
+            sym = abs((ca + cb) / 2 - mid) / C                     # midpoint near the face's middle
+            total = sa + sb - 60 * sym - 6 * abs(ra - rb)
+            if best is None or total > best[0]:
+                best = (total, (ca, ra), (cb, rb))
+    if best is None:
+        return None
+    to_px = lambda c, r: (int(xs[0] + c * step), int(ys[0] + r * step))
+    return to_px(*best[1]), to_px(*best[2])
 
 
 def face_from_eyes(eyes, width: int, height: int) -> tuple:
