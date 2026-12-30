@@ -1,6 +1,6 @@
 # Level H — Module 5: Building a Review Process
 
-**Duration:** 3.5 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 **Artifact:** Review protocol and reviewer brief
 
 ## Objective
@@ -16,7 +16,7 @@ Participants construct a review process for work on the framework that reviews t
 
 ---
 
-## 2. Build — Protocol Architecture (55 min)
+## 2. Build — Protocol Architecture (50 min)
 
     REVIEWER BRIEF — what every reviewer is told
 
@@ -52,6 +52,12 @@ Participants construct a review process for work on the framework that reviews t
 
 ---
 
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
 ## 3. Contest — Can You Review Fairly on Work You Have a Stake In? (45 min)
 
 - **Participant A:** Anyone sufficiently expert to review this work is inside the small community around it and cannot be disinterested.
@@ -62,7 +68,7 @@ Participants construct a review process for work on the framework that reviews t
 
 ---
 
-## 4. Apply — Draft Both Documents (50 min)
+## 4. Apply — Draft Both Documents (45 min)
 
 Participants write the reviewer brief and the review protocol, then test them:
 

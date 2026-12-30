@@ -1,6 +1,6 @@
 # Band B — Day 6: When the Guess Is Wrong
 
-**Duration:** 35-40 min
+**Duration:** 45 minutes
 **Materials:** Index cards with a repeating pattern
 
 ---
@@ -11,7 +11,7 @@ Students observe that a broken prediction is not instantly deleted, and often re
 
 ---
 
-## 1. Hook — The Pattern Break (8 min)
+## 1. Hook — The Pattern Break (10 min)
 
 Hold up index cards one at a time in a clear pattern.
 
@@ -34,7 +34,7 @@ Before card 6, ask again: **"What's next?"**
 
 ---
 
-## 2. Name — What Breaking Actually Does (8 min)
+## 2. Name — What Breaking Actually Does (10 min)
 
 **Say:**
 > "Most people think being wrong erases the prediction. It doesn't work like that."
@@ -74,7 +74,7 @@ Run three rounds, then swap roles.
 
 ---
 
-## 4. Compare — The Return Rate (6 min)
+## 4. Compare — The Return Rate (5 min)
 
 Tally the class: how many old predictions came back at least partly?
 
@@ -90,7 +90,7 @@ Accept any reasoning. Steer toward: one break isn't always enough to replace som
 
 ---
 
-## 5. Carry — Forward (3 min)
+## 5. Carry — Forward (5 min)
 
 **Say:**
 > "Last idea: some of these stick around for days and some are gone in a second. Next time we find out what decides that."
@@ -99,7 +99,7 @@ Accept any reasoning. Steer toward: one break isn't always enough to replace som
 
 ## Assessment
 
-Administer **Quiz 2** at the start of Day 7.
+**Quiz 2** runs in its own check period after this lesson (see the band calendar).
 
 ## Homework
 

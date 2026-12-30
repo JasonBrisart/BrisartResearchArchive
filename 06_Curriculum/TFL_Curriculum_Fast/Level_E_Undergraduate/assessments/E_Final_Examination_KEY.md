@@ -1,6 +1,6 @@
 # Level E — Final Examination ANSWER KEY AND RUBRIC
 
-**Total: 100 points**
+**When:** Inside Session 14 (5 setup, 65 exam, 5 close) · **Duration:** 65 minutes · **Points:** 100 · **Weight:** 40% of course grade
 
 ---
 
@@ -126,16 +126,6 @@ Valid rejections: developmental trajectories · identity formation · narrative 
 
 ---
 
-## Grade Bands
-
-*Applies only if both gates are met.*
-
-| Points | Level |
-|---|---|
-| 87-100 | Secure — ready for Level F |
-| 73-86 | Proficient |
-| 60-72 | Developing |
-| Below 60 | Not yet proficient |
 
 ## Re-Assessment
 
@@ -148,3 +138,14 @@ Valid rejections: developmental trajectories · identity formation · narrative 
 ## Never Scored
 
 Whether any prediction described was correct · whether the student's conclusion favors or opposes the framework · writing style, spelling, or length · choice of claim or example · whether a proposed study would be practical to run
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 85-100 | Secure (85% and above) |
+| 65-84 | Developing (65-84%) |
+| 45-64 | Emerging (45-64%) |
+| 0-44 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

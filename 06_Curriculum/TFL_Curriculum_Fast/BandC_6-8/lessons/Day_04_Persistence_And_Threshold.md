@@ -1,6 +1,6 @@
 # Band C — Day 4: Persistence and the Threshold
 
-**Duration:** 45 min
+**Duration:** 50 minutes
 **Materials:** Chart paper
 
 ---
@@ -11,13 +11,7 @@ Students understand `E(t)` as a persistence gate with a threshold.
 
 ---
 
-## 1. Quiz 1 (10 min)
-
-Administer Quiz 1.
-
----
-
-## 2. Hook — What Survived? (5 min)
+## 1. Hook — What Survived? (5 min)
 
 **Say:**
 > "Without looking at notes — what do you remember predicting yesterday?"
@@ -29,7 +23,7 @@ Some survive. Most don't.
 
 ---
 
-## 3. Name — The Persistence Condition (12 min)
+## 2. Name — The Persistence Condition (20 min)
 
 Write the relation:
 
@@ -61,7 +55,7 @@ If E(t) does not exceed the threshold:
 
 ---
 
-## 4. Work — Threshold Sorting (13 min)
+## 3. Work — Threshold Sorting (20 min)
 
 Students list eight recent predictions and sort them.
 
@@ -77,7 +71,7 @@ Students usually find the pattern holds with occasional exceptions. Both results
 
 ---
 
-## 5. Carry (5 min)
+## 4. Carry (5 min)
 
 **Say:**
 > "Tomorrow is the most important session in this band. We're going to test whether being *right* has anything to do with what you just charted."
@@ -85,6 +79,8 @@ Students usually find the pattern holds with occasional exceptions. Both results
 ---
 
 ## Instructor Notes
+
+- Quiz 1 runs in its own check period after this lesson (see the band calendar). Nothing was removed from the quiz.
 
 - Write `θ` on the board and name it: "theta." Students handle Greek letters fine once named.
 - Do not let the discussion drift into what sets the threshold. That varies by domain, individual, and context and is outside Band C.

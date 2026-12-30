@@ -1,6 +1,6 @@
 # Band D — Day 12: Final Assessment
 
-**Duration:** 50 min
+**Duration:** 50 minutes
 
 ---
 
@@ -20,7 +20,7 @@ Students demonstrate integrated command of the formal system.
 
 ---
 
-## 2. Final Examination (42 min)
+## 2. Final Examination (40 min)
 
 Administer the **Band D Final Examination**.
 
@@ -37,7 +37,7 @@ Sim(t+1) = Sim(t), if E(t) > θ_persistence
 
 ---
 
-## 3. Close (3 min)
+## 3. Close (5 min)
 
 **Say:**
 > "You started this band being able to describe the loop. You're finishing it able to specify it, measure it, test it, and say what would prove it wrong."

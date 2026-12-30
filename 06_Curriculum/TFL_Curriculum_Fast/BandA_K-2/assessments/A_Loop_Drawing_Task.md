@@ -1,7 +1,7 @@
 # Band A Final Task: Draw the Loop
 
-**When:** End of Day 6
-**Duration:** 5-8 minutes
+**When:** Check period after Day 6 · **Duration:** 10 minutes · **Scoring:** Secure / Developing / Not yet (observation record, not graded)
+
 **Materials:** Paper, crayons or pencils
 
 ---

@@ -3,8 +3,8 @@
 **Unit title:** The Loop That Never Stops
 
 **Sessions:** 8
-**Session length:** 30-40 minutes
-**Suggested pacing:** Two to three weeks
+**Session length:** 45 minutes
+**Suggested pacing:** Three weeks at four 45-minute blocks per week
 
 ---
 
@@ -47,7 +47,7 @@ Days 3 and 4 are the load-bearing sessions. Do not compress them.
 
 None. Band B assumes no prior TFL instruction.
 
-If students completed Band A, Day 1 can be shortened to 15 minutes and the time moved to Day 3.
+If students completed Band A, Day 1's Work stage can be shortened and the time moved to Day 3's Work stage; keep both lessons at 45 minutes.
 
 ## What Carries Into Band C
 
@@ -62,12 +62,12 @@ Band C renames these with formal variables and adds the persistence threshold.
 
 ## Assessment Summary
 
-| Instrument | Weight | When |
-|---|---|---|
-| Homework sets (3) | 30% | After Days 2, 4, 6 |
-| Quiz 1 — the parts | 15% | After Day 3 |
-| Quiz 2 — carry-forward | 15% | After Day 6 |
-| Unit task — loop trace | 40% | Day 8 |
+| Instrument | Points | Time | When | Weight |
+|---|---|---|---|---|
+| Homework sets (3) | 12 each | 20 min each | After Days 2, 4, 6; due 2 lessons later | 30% (10% each) |
+| Quiz 1 | 10 | 10 min | Check period after Day 3 | 15% |
+| Quiz 2 | 10 | 10 min | Check period after Day 6 | 15% |
+| Unit task | 40 | 30 min | Check period after Day 8 | 40% |
 
 ## Standing Classroom Rule
 
@@ -81,3 +81,25 @@ State on Day 1 and repeat every session:
 - Chart paper and markers
 - One small object to pass (Day 4)
 - Index cards with a repeating pattern (Day 6)
+
+## School calendar
+
+Every slot is one 45-minute class period. Lessons and check periods are the same length, so the unit drops straight into a timetable. This calendar is shared with SST Fast.
+
+**Default:** 4 periods per week (Mon-Thu). **Total:** 11 periods across 3 weeks (12 slots, 1 spare).
+
+| Period | Week | Content |
+|---:|---:|---|
+| 1 | 1 | Day 1 |
+| 2 | 1 | Day 2 |
+| 3 | 1 | Day 3 |
+| 4 | 1 | Check: Quiz 1 |
+| 5 | 2 | Day 4 |
+| 6 | 2 | Day 5 |
+| 7 | 2 | Day 6 |
+| 8 | 2 | Check: Quiz 2 |
+| 9 | 3 | Day 7 |
+| 10 | 3 | Day 8 |
+| 11 | 3 | Check: Unit task |
+
+**Check periods** (45 min): quiz periods: 5 setup, 10 quiz, 2 micro-lessons x 10, 5 feedback, 5 close. Unit-task period: 5 setup, 30 task, 10 micro-lesson. Micro-lessons in a check period are chosen from the band's `micro_lessons/` folder to reteach whatever the quiz shows is weakest.

@@ -1,6 +1,6 @@
 # Band C — Day 1: Naming the System
 
-**Duration:** 45 min
+**Duration:** 50 minutes
 **Materials:** Chart paper, notebooks
 
 ---
@@ -11,7 +11,7 @@ Students map plain-language descriptions onto the five formal variables.
 
 ---
 
-## 1. Hook — Describe It Without the Words (7 min)
+## 1. Hook — Describe It Without the Words (10 min)
 
 **Say:**
 > "Something happened to you in the last ten seconds. Describe exactly what went into it. You can't use the word 'think.'"
@@ -68,7 +68,7 @@ F(t):       ___________________________
 
 ---
 
-## 4. Compare — The Vague Sim Problem (6 min)
+## 4. Compare — The Vague Sim Problem (5 min)
 
 Put two student examples on the board — one with a specific `Sim(t)`, one vague.
 
@@ -80,7 +80,7 @@ Put two student examples on the board — one with a specific `Sim(t)`, one vagu
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Tomorrow: how fast this runs. It's faster than you'd guess."

@@ -1,8 +1,6 @@
 # Band B — Homework Set 3
 
-**Assign after:** Day 6
-**Due:** Day 8
-**Points:** 12
+**Assign after:** Day 6 · **Due:** Day 8 · **Time:** 20 minutes · **Points:** 12 · **Weight:** 10% of band grade
 
 ---
 
@@ -70,3 +68,14 @@ _________________________________________________
 | 1 | 5 | Both events complete, including the return question |
 | 2 | 5 | Four entries marked R/W; answer states no |
 | 3 | 2 | Explains that mattering drives sticking, not correctness |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 11-12 | Secure (85% and above) |
+| 8-10 | Developing (65-84%) |
+| 6-7 | Emerging (45-64%) |
+| 0-5 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

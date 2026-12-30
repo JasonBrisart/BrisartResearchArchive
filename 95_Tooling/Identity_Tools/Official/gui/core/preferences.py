@@ -23,7 +23,7 @@ Communication / relationships
 Depends on: common/atomic_io.py (atomic_write_json).
 Standard library: json, os, pathlib.
 Imported by: gui/tabs/tab_hardware.py, gui/tabs/tab_vault.py,
-gui/widgets/dialogs.py.
+gui/widgets/dialogs.py, gui/widgets/live_view.py.
 Covered by tests: gui/tests/test_preferences.py.
 
 Settings / parameters
@@ -32,8 +32,8 @@ Settings / parameters
   BRISART_IDENTITY_PREFERENCES.
 - DEFAULTS: include_network False, connect_automatically False,
   address_devices [], save_folder "", camera_source "", vault_path ""
-  (the built-in vault file). Live View has no remembered settings: it is
-  automatic.
+  (the built-in vault file), camera_width/camera_height/camera_fps 0 (the
+  camera's best; Live View's Camera picture choice).
 - MAX_ADDRESS_DEVICES = 50; text values up to 400 characters.
 
 Edge cases
@@ -68,9 +68,11 @@ KINDS = ("frame", "line", "card", "samples")
 MAX_ADDRESS_DEVICES = 50
 MAX_TEXT = 400
 BOOLEANS = ("include_network", "connect_automatically")
+NUMBERS = {"camera_width": (0, 16384), "camera_height": (0, 16384), "camera_fps": (0, 240)}
 TEXTS = ("save_folder", "camera_source", "vault_path")
 DEFAULTS = {"include_network": False, "connect_automatically": False, "address_devices": [],
-            "save_folder": "", "camera_source": "", "vault_path": ""}
+            "save_folder": "", "camera_source": "", "vault_path": "", "camera_width": 0, "camera_height": 0,
+            "camera_fps": 0}
 
 
 def path() -> Path:
@@ -89,6 +91,12 @@ def _clean(raw) -> dict:
     for key in BOOLEANS:
         if isinstance(raw.get(key), bool):
             values[key] = raw[key]
+    for key, (low, high) in NUMBERS.items():
+        value = raw.get(key)
+        if isinstance(value, int) and not isinstance(value, bool) and low <= value <= high:
+            values[key] = value
+    if (values["camera_width"] == 0) != (values["camera_height"] == 0):
+        values["camera_width"] = values["camera_height"] = 0
     for key in TEXTS:
         values[key] = _text(raw.get(key, ""))
     devices = raw.get("address_devices")

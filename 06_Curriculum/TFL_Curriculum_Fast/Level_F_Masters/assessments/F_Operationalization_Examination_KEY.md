@@ -1,6 +1,6 @@
 # Level F — Operationalization Examination ANSWER KEY AND RUBRIC
 
-**Total: 80 points**
+**When:** Its own 150-minute weekly meeting after Session 6 (5 setup, 90 exam, 10 break, 40 worked-solution debrief, 5 close) · **Duration:** 90 minutes · **Points:** 80 · **Weight:** 20% of course grade
 
 ---
 
@@ -65,14 +65,6 @@
 
 ---
 
-## Grade Bands
-
-| Points | Level |
-|---|---|
-| 70-80 | Secure — ready for design work |
-| 58-69 | Proficient |
-| 46-57 | Developing |
-| Below 46 | Remediate Sessions 2-4 before Session 8 |
 
 ## Diagnostic Patterns
 
@@ -85,3 +77,14 @@
 ## Never Scored
 
 The student's stance on the framework · choice of study topic · writing style · practicality of funding
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 68-80 | Secure (85% and above) |
+| 52-67 | Developing (65-84%) |
+| 36-51 | Emerging (45-64%) |
+| 0-35 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

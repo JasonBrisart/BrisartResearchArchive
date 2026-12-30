@@ -1,6 +1,6 @@
 # Band D — Day 4: The Persistence Gate
 
-**Duration:** 50 min
+**Duration:** 50 minutes
 
 ---
 
@@ -10,11 +10,7 @@ Students explain why affective intensity is structurally separated from integrat
 
 ---
 
-## 1. Quiz 1 (10 min)
-
----
-
-## 2. Hook — Resolve the Day 2 Question (5 min)
+## 1. Hook — Resolve the Day 2 Question (5 min)
 
 **Say:**
 > "Two days ago you noticed `E(t)` is missing from the integration function. Here's where it lives instead."
@@ -27,7 +23,7 @@ Sim(t+1) = Sim(t),  if  E(t) > θ_persistence
 
 ---
 
-## 3. Name — Exclusive Gating (14 min)
+## 2. Name — Exclusive Gating (20 min)
 
 Write the constraint as explicitly as possible:
 
@@ -63,7 +59,7 @@ It cannot produce unbounded escalation.
 
 ---
 
-## 4. Work — The Structural Argument (16 min)
+## 3. Work — The Structural Argument (20 min)
 
 Students write a formal argument.
 
@@ -77,7 +73,7 @@ This is a genuine architectural argument, not a comprehension check.
 
 ---
 
-## 5. Compare — The Cost (5 min)
+## 4. Compare — The Cost (5 min)
 
 Collect responses on (b).
 
@@ -88,3 +84,7 @@ Strong answers note: the modification would let the model absorb results that cu
 ## Homework
 
 Assign **Homework Set 2**.
+
+## Instructor Notes
+
+- Quiz 1 now runs in its own check period before this lesson (see the band calendar). Nothing was removed from the quiz.

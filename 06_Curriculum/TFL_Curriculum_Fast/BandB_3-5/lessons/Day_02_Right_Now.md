@@ -1,6 +1,6 @@
 # Band B — Day 2: Right Now
 
-**Duration:** 30-40 min
+**Duration:** 45 minutes
 **Materials:** Chart paper, notebooks
 
 ---
@@ -11,7 +11,7 @@ Students understand that noticing, remembering, and expecting combine into a sin
 
 ---
 
-## 1. Hook — The Ambiguous Thing (6 min)
+## 1. Hook — The Ambiguous Thing (5 min)
 
 Show something partially obscured, or describe an ambiguous sound.
 
@@ -30,7 +30,7 @@ Collect written guesses. Read several aloud.
 
 ---
 
-## 2. Name — Right Now (8 min)
+## 2. Name — Right Now (10 min)
 
 Write **RIGHT NOW** on the chart, below the three parts.
 
@@ -53,7 +53,7 @@ Return to the hook:
 
 ---
 
-## 3. Work — Build a Right Now (16 min)
+## 3. Work — Build a Right Now (20 min)
 
 Students pick one specific moment from earlier today and reconstruct it.
 
@@ -75,7 +75,7 @@ The last line is the hard one. Model it first:
 
 ---
 
-## 4. Compare — Two Students, Same Moment (7 min)
+## 4. Compare — Two Students, Same Moment (5 min)
 
 Find two students who chose the same moment (lunch, an assembly, the morning bell).
 
@@ -89,7 +89,7 @@ Put both reconstructions side by side.
 
 ---
 
-## 5. Carry — Forward (3 min)
+## 5. Carry — Forward (5 min)
 
 **Say:**
 > "So we have right now. Tomorrow: what happens to it when the next moment arrives. Most people guess wrong about this one."

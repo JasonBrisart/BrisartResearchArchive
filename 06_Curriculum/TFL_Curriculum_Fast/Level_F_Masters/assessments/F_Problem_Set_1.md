@@ -1,6 +1,6 @@
 # Level F — Problem Set 1
 
-**Assign after:** Session 3 · **Due:** Session 5 · **Points:** 25
+**Assign after:** Session 3 · **Due:** Session 5 · **Points:** 25 · **Weight:** 5% of course grade
 
 ---
 
@@ -49,3 +49,14 @@ For your `E(t)` instrument:
 | 1 | 8 | All seven lines concrete; `Sim(t)` stateable and checkable; `E(t)` measured not assumed |
 | 2 | 9 | Protocol complete; all three worked examples present — the unscoreable example is required |
 | 3 | 8 | (c) names a genuine alternative; an answer that cannot produce one indicates a circular design |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 22-25 | Secure (85% and above) |
+| 17-21 | Developing (65-84%) |
+| 12-16 | Emerging (45-64%) |
+| 0-11 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

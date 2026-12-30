@@ -1,6 +1,6 @@
 # Band D — Quiz 2 ANSWER KEY
 
-**Total: 20 points**
+**When:** Check period after Day 8 · **Duration:** 15 minutes · **Points:** 20 · **Weight:** 5% of band grade
 
 ---
 
@@ -72,3 +72,14 @@ No
 | Q4 | Day 6, Guarantee Set |
 | Q5, Q7 | Day 7, Testability Constraint |
 | Q6 | Micro-Lesson D3 (Alternative Attack) |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 17-20 | Secure (85% and above) |
+| 13-16 | Developing (65-84%) |
+| 9-12 | Emerging (45-64%) |
+| 0-8 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

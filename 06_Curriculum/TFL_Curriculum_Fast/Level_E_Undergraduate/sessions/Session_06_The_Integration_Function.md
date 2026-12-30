@@ -1,6 +1,6 @@
 # Level E — Session 6: The Integration Function
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 
 ## Objective
 
@@ -8,7 +8,7 @@ Students read, decode, and reason with the integration relation, including condi
 
 ---
 
-## 1. Frame — What's Missing (8 min)
+## 1. Frame — What's Missing (10 min)
 
 Point at the board.
 
@@ -64,7 +64,7 @@ Assigned positions:
 
 ---
 
-## 4. Apply — Weight Cases (17 min)
+## 4. Apply — Weight Cases (15 min)
 
 | Case | w1 | w2 | w3 | Dominant | Expected system behavior |
 |---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 # Level H — Module 7: Licensing, Publication, and Derivative Work
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 **Artifact:** Compliance checklist
 
 ## Objective
@@ -16,7 +16,7 @@ Participants determine what rights their intended work requires and build a chec
 
 ---
 
-## 2. Build — What the Terms Actually Govern (50 min)
+## 2. Build — What the Terms Actually Govern (45 min)
 
 Work from the licensing documents directly. Participants read; the instructor does not paraphrase.
 
@@ -50,7 +50,7 @@ Work from the licensing documents directly. Participants read; the instructor do
 
 ---
 
-## 3. Contest — Does This Affect the Scientific Question? (45 min)
+## 3. Contest — Does This Affect the Scientific Question?, part 1 (20 min)
 
 - **Participant A:** Independent validation gated behind a subscription is a structural problem for the framework's credibility. Validation that must be paid for is not fully independent.
 - **Participant B:** The terms govern use, not findings. A subscribed lab can publish a refutation, and the framework's author has no control over the result.
@@ -62,7 +62,19 @@ This is a legitimate open issue and the seminar should not resolve it artificial
 
 ---
 
-## 4. Apply — The Compliance Checklist (55 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 4. Contest — Does This Affect the Scientific Question?, part 2 (25 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 5. Apply — The Compliance Checklist (50 min)
 
     COMPLIANCE CHECKLIST
 
@@ -90,7 +102,7 @@ This is a legitimate open issue and the seminar should not resolve it artificial
 
 ---
 
-## 5. Propagate (10 min)
+## 6. Propagate (10 min)
 
 **Say:**
 > "Final module: your whole portfolio, defended. Bring all six artifacts."

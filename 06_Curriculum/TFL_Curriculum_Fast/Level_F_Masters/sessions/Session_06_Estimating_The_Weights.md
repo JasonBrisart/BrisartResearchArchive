@@ -1,6 +1,6 @@
 # Level F — Session 6: Estimating the Weights
 
-**Duration:** 100 min
+**Duration:** 140 minutes of instruction + one 10-minute break (one 150-minute weekly meeting)
 
 ## Objective
 
@@ -8,7 +8,7 @@ Students determine what estimating `w1`-`w3` would require and decide honestly w
 
 ---
 
-## 1. Frame — Parameters Are Not Decoration (12 min)
+## 1. Frame — Parameters Are Not Decoration (10 min)
 
 Point at the integration relation.
 
@@ -53,7 +53,15 @@ Most do. The persistence gate in particular is untouched. That is worth discover
 
 ---
 
-## 4. Apply — Estimation Feasibility Statement (28 min)
+## Break (10 min)
+
+Required. Not counted in stage time.
+
+---
+
+## 4. Apply — Estimation Feasibility Statement (70 min)
+
+**Includes 40 minutes of supervised design lab:** after the activity below, students work on their own study design with instructor consultation. Each student leaves with one written revision to their design log.
 
     Can this design estimate w1, w2, w3?     Yes / No / Partially
     If no, why:

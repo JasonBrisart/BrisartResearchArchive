@@ -1,8 +1,6 @@
 # Band B — Homework Set 2
 
-**Assign after:** Day 4
-**Due:** Day 6
-**Points:** 12
+**Assign after:** Day 4 · **Due:** Day 6 · **Time:** 20 minutes · **Points:** 12 · **Weight:** 10% of band grade
 
 ---
 
@@ -66,3 +64,14 @@ _________________________________________________
 | 1 | 6 | Four rows; rows 2-4 inherit from the row above |
 | 2 | 3 | Identifies Row 3; explains it starts from nothing |
 | 3 | 3 | Any reasoning noting the chain was done deliberately/on purpose |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 11-12 | Secure (85% and above) |
+| 8-10 | Developing (65-84%) |
+| 6-7 | Emerging (45-64%) |
+| 0-5 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

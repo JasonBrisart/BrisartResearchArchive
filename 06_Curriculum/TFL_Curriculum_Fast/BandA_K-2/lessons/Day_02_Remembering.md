@@ -1,7 +1,7 @@
 # Band A — Day 2: Remembering
 
 **Grades:** K-2
-**Duration:** 20-25 minutes
+**Duration:** 30 minutes
 **Materials:** Chart paper from Day 1, markers
 
 ---
@@ -16,7 +16,7 @@ Each student can name one thing they remember and say what it makes them expect.
 
 ---
 
-## 1. Hook — The Missing Middle (4 min)
+## 1. Hook — The Missing Middle (5 min)
 
 **Say, without introduction:**
 > "Ready, set..."
@@ -92,7 +92,7 @@ This is the day's load-bearing idea.
 
 ---
 
-## 5. Carry — One Sentence Forward (2 min)
+## 5. Carry — One Sentence Forward (5 min)
 
 **Say:**
 > "Remembering gives you your guesses. Next time, we're going to say the guesses out loud *before* we find out."

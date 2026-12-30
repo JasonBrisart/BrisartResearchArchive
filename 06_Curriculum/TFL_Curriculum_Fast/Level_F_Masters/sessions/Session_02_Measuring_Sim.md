@@ -1,6 +1,6 @@
 # Level F — Session 2: Measuring Sim(t)
 
-**Duration:** 100 min
+**Duration:** 140 minutes of instruction + one 10-minute break (one 150-minute weekly meeting)
 
 ## Objective
 
@@ -8,7 +8,7 @@ Students design prespecified, contamination-resistant instruments for capturing 
 
 ---
 
-## 1. Frame — The Hardest Measurement (12 min)
+## 1. Frame — The Hardest Measurement (10 min)
 
 **Say:**
 > "Simulation content is the variable the framework most depends on and the one hardest to get honestly. Everything you'll be tempted to do contaminates it."
@@ -49,7 +49,15 @@ Students design prespecified, contamination-resistant instruments for capturing 
 
 ---
 
-## 4. Apply — Build the Instrument (28 min)
+## Break (10 min)
+
+Required. Not counted in stage time.
+
+---
+
+## 4. Apply — Build the Instrument (70 min)
+
+**Includes 40 minutes of supervised design lab:** after the activity below, students work on their own study design with instructor consultation. Each student leaves with one written revision to their design log.
 
 Students draft a complete `Sim(t)` capture protocol.
 

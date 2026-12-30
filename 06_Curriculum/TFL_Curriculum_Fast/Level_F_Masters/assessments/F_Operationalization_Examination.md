@@ -1,7 +1,6 @@
 # Level F — Operationalization Examination
 
-**Administer:** After Session 6 · **Duration:** 90 min · **Points:** 80
-**Weight:** 20% of course grade
+**When:** Its own 150-minute weekly meeting after Session 6 (5 setup, 90 exam, 10 break, 40 worked-solution debrief, 5 close) · **Duration:** 90 minutes · **Points:** 80 · **Weight:** 20% of course grade
 
 **Name:** ______________________
 

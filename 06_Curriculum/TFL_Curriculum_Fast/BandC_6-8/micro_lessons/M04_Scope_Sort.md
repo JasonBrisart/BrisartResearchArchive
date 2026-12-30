@@ -1,6 +1,6 @@
 # Micro-Lesson C4: Scope Sort
 
-**Duration:** 6 minutes
+**Duration:** 10 minutes
 **Band:** C (6-8)
 **Materials:** Index cards (optional)
 

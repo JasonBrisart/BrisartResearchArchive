@@ -1,7 +1,7 @@
 # Level G — Critique Paper
 
-**Due:** Seminar 7 · **Points:** 100 · **Weight:** 30%
-**Length:** 4000-6000 words
+**Assign after:** Seminar 3 · **Due:** Draft Seminar 7, final Seminar 9 · **Points:** 100 · **Weight:** 30% of course grade
+**Length:** 5000-7000 words
 
 ---
 
@@ -110,3 +110,14 @@ Whether the critique favours or damages the framework · which qualifying form i
 ## Licensing Reminder
 
 Work beyond reading and studying the published framework — including extension, implementation, testing, validation, and publication of derivative research — is governed by terms maintained in the BrisartLicensing repository and requires appropriate rights. Confirm your position before submitting this work anywhere.
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 85-100 | Secure (85% and above) |
+| 65-84 | Developing (65-84%) |
+| 45-64 | Emerging (45-64%) |
+| 0-44 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

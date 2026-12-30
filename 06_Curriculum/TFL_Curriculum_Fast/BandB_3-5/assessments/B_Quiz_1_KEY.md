@@ -1,6 +1,6 @@
 # Band B — Quiz 1 ANSWER KEY
 
-**Total: 10 points**
+**When:** Check period after Day 3 · **Duration:** 10 minutes · **Points:** 10 · **Weight:** 15% of band grade
 
 ---
 
@@ -64,3 +64,14 @@ Sample full-credit answers:
 |---|---|
 | Q3 or Q4 | Micro-Lesson B1 (Purple Elephant) |
 | Q5 | Day 1, Compare step — different memories, different expectations |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 9-10 | Secure (85% and above) |
+| 7-8 | Developing (65-84%) |
+| 5-6 | Emerging (45-64%) |
+| 0-4 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

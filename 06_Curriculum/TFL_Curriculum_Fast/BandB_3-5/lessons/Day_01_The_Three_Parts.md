@@ -1,6 +1,6 @@
 # Band B — Day 1: The Three Parts
 
-**Duration:** 30-40 min
+**Duration:** 45 minutes
 **Materials:** Chart paper, notebooks
 
 ---
@@ -28,7 +28,7 @@ Collect two answers. Steer toward: *I've been in that hallway before.*
 
 ---
 
-## 2. Name — Three Parts (8 min)
+## 2. Name — Three Parts (10 min)
 
 Write the three words on chart paper with definitions.
 
@@ -66,7 +66,7 @@ Fill four rows about right now, in this room, in the next few minutes.
 
 ---
 
-## 4. Compare — Same Room, Different Rows (7 min)
+## 4. Compare — Same Room, Different Rows (10 min)
 
 Collect three students' rows on the board.
 
@@ -80,7 +80,7 @@ Steer toward: different memories produce different expectations.
 
 ---
 
-## 5. Carry — Forward (3 min)
+## 5. Carry — Forward (5 min)
 
 **Say:**
 > "Tomorrow: what happens when all three of these get combined into one thing."

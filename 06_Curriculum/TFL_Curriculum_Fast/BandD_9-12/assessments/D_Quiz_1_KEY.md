@@ -1,6 +1,6 @@
 # Band D — Quiz 1 ANSWER KEY
 
-**Total: 20 points**
+**When:** Check period after Day 3 · **Duration:** 15 minutes · **Points:** 20 · **Weight:** 5% of band grade
 
 ---
 
@@ -67,3 +67,14 @@ Full credit: given fixed inputs **and** fixed parameter values, `F(t)` is unique
 | Q1, Q5 | Micro-Lesson D1 (Equation Walk) |
 | Q4 | Micro-Lesson D2 (Threshold Direction) |
 | Q3, Q6 | Day 1 and Day 2, Name steps |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 17-20 | Secure (85% and above) |
+| 13-16 | Developing (65-84%) |
+| 9-12 | Emerging (45-64%) |
+| 0-8 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

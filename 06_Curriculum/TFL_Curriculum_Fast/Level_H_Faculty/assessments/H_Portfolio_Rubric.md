@@ -1,6 +1,6 @@
 # Level H — Portfolio Rubric
 
-**Total: 100 points**
+**Assign after:** Module 1 · **Due:** Module 8 (portfolio of 8 components) · **Points:** 100 · **Weight:** 100% of level result
 
 ---
 
@@ -31,15 +31,15 @@ Accuracy means: original, formally specified, falsifiable in principle, not inde
 
 ---
 
-## 2. Supervision Plan (20 points)
+## 2. Supervision Plan (15 points)
 
 | Pts | Criteria |
 |---|---|
-| 18-20 | All six obligations addressed; hedged design produces value under refutation; exit path preserves accumulated work; licensing confirmed before derivative work |
-| 14-17 | Obligations addressed; hedging or exit path thin |
-| 9-13 | Informed entry present but student risk not structurally mitigated |
-| 4-8 | Obligations listed without mechanism |
-| 0-3 | Absent |
+| 13-15 | All six obligations addressed; hedged design produces value under refutation; exit path preserves accumulated work; licensing confirmed before derivative work |
+| 10-13 | Obligations addressed; hedging or exit path thin |
+| 6-10 | Informed entry present but student risk not structurally mitigated |
+| 3-6 | Obligations listed without mechanism |
+| 0-2 | Absent |
 
 A plan that **declines to supervise**, with reasons and stated conditions for revisiting, is scored on the same scale and can reach full marks.
 
@@ -57,15 +57,15 @@ A plan that **declines to supervise**, with reasons and stated conditions for re
 
 ---
 
-## 4. Syllabus (20 points)
+## 4. Syllabus (15 points)
 
 | Pts | Criteria |
 |---|---|
-| 18-20 | Disclosure in writing; outcomes phrased as competences surviving refutation; opposition scheduled on the calendar; falsification-before-advocacy as policy; gates stated; scope in the grading scheme; standards alignment in institutional language |
-| 14-17 | Six of seven elements strong |
-| 9-13 | Outcomes phrased as framework knowledge — the standard first-draft failure |
-| 4-8 | Disclosure verbal only, or opposition unscheduled |
-| 0-3 | Not defensible to a curriculum committee |
+| 13-15 | Disclosure in writing; outcomes phrased as competences surviving refutation; opposition scheduled on the calendar; falsification-before-advocacy as policy; gates stated; scope in the grading scheme; standards alignment in institutional language |
+| 10-13 | Six of seven elements strong |
+| 6-10 | Outcomes phrased as framework knowledge — the standard first-draft failure |
+| 3-6 | Disclosure verbal only, or opposition unscheduled |
+| 0-2 | Not defensible to a curriculum committee |
 
 ---
 
@@ -94,6 +94,18 @@ A plan that **declines to supervise**, with reasons and stated conditions for re
 
 ---
 
+
+## 7. Compliance Checklist (10 points)
+
+| Pts | Criteria |
+|---|---|
+| 9-10 | Licence terms read and recorded; attribution form correct; derivative work labelled as derivative; the checklist can be run by someone other than the author |
+| 6-8 | Complete; one item relies on the author's memory rather than a recorded source |
+| 3-5 | Terms summarized but not checked against the actual licence |
+| 0-2 | Absent, or asserts permissions that were never granted |
+
+---
+
 ## 7. Compliance Checklist (included in defense score)
 
 Must be present and complete. An absent or materially inaccurate checklist caps the portfolio at 70 regardless of other scores.
@@ -111,16 +123,6 @@ Must be present and complete. An absent or materially inaccurate checklist caps 
 
 ---
 
-## Grade Bands
-
-*Applies only if both gates are met.*
-
-| Points | Level |
-|---|---|
-| 87-100 | Secure — ready to steward this work institutionally |
-| 73-86 | Proficient |
-| 60-72 | Developing |
-| Below 60 | Not yet proficient |
 
 ## Re-Assessment
 
@@ -139,3 +141,14 @@ Must be present and complete. An absent or materially inaccurate checklist caps 
 - Writing polish beyond intelligibility
 
 **A portfolio recommending limited institutional engagement, or none, is a complete and passing artifact when its reasoning and procedures are sound.**
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 85-100 | Secure (85% and above) |
+| 65-84 | Developing (65-84%) |
+| 45-64 | Emerging (45-64%) |
+| 0-44 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

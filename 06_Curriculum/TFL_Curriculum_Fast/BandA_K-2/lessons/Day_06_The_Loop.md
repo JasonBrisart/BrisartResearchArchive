@@ -1,7 +1,7 @@
 # Band A — Day 6: The Loop
 
 **Grades:** K-2
-**Duration:** 25 minutes
+**Duration:** 30 minutes
 **Materials:** Chart paper, one small object to pass, drawing paper
 
 ---
@@ -16,7 +16,7 @@ Each student can act out or draw the cycle and indicate that it starts again.
 
 ---
 
-## 1. Hook — All Four Words (3 min)
+## 1. Hook — All Four Words (5 min)
 
 Point at the chart with all four words.
 
@@ -28,7 +28,7 @@ Point at the chart with all four words.
 
 ---
 
-## 2. Name — The Circle (6 min)
+## 2. Name — The Circle (5 min)
 
 Draw a large circle on chart paper. Place the words around it:
 
@@ -82,7 +82,7 @@ The next student must **repeat what they heard** before adding their own.
 
 ---
 
-## 4. Compare — Does It Ever Stop? (4 min)
+## 4. Compare — Does It Ever Stop? (5 min)
 
 **Ask:**
 > "When does the circle stop?"
@@ -99,11 +99,11 @@ They will all have an answer.
 
 ---
 
-## 5. Carry — Final Drawing (2 min)
+## 5. Carry — Final Drawing (5 min)
 
 Students draw their own loop with arrows and the words they remember.
 
-Collect these. They are the Band A assessment artifact.
+Keep these as a warm-up. The assessed drawing (A_Loop_Drawing_Task) runs in its own check period after this lesson.
 
 ---
 

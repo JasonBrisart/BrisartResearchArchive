@@ -1,6 +1,6 @@
 # Band D — Final Examination ANSWER KEY AND RUBRIC
 
-**Total: 80 points**
+**When:** Inside Day 12 (5 setup, 40 exam, 5 close) · **Duration:** 40 minutes · **Points:** 80 · **Weight:** 40% of band grade
 
 ---
 
@@ -113,18 +113,6 @@ Valid rejections include: developmental trajectories, identity formation, narrat
 
 ---
 
-## Grade Bands
-
-*Applies only if both gates are met.*
-
-| Points | Level |
-|---|---|
-| 70-80 | Secure — full command of the formal system |
-| 58-69 | Proficient |
-| 46-57 | Developing |
-| Below 46 | Not yet proficient |
-
----
 
 ## Re-Assessment
 
@@ -142,3 +130,14 @@ Valid rejections include: developmental trajectories, identity formation, narrat
 - Choice of study topic
 - Writing style, spelling, length
 - Whether the proposed study would be practical to run
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 68-80 | Secure (85% and above) |
+| 52-67 | Developing (65-84%) |
+| 36-51 | Emerging (45-64%) |
+| 0-35 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

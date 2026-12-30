@@ -1,6 +1,6 @@
 # Level F — Session 4: Measuring Persistence
 
-**Duration:** 100 min
+**Duration:** 140 minutes of instruction + one 10-minute break (one 150-minute weekly meeting)
 
 ## Objective
 
@@ -8,14 +8,14 @@ Students define a persistence criterion in advance and specify sampling adequate
 
 ---
 
-## 1. Frame — Two Decisions Made Before Data (12 min)
+## 1. Frame — Two Decisions Made Before Data (10 min)
 
 **Say:**
 > "Persistence looks like the easy measurement — did it stick or not. It is not. Two decisions determine everything, and both must be made before you collect anything: what counts as persisting, and how often you look."
 
 ---
 
-## 2. Build — Criterion and Sampling (32 min)
+## 2. Build — Criterion and Sampling (35 min)
 
 **The criterion problem.**
 
@@ -56,7 +56,15 @@ Recall from Level E: persistence is carry-forward across windows under threshold
 
 ---
 
-## 4. Apply — Persistence Protocol (26 min)
+## Break (10 min)
+
+Required. Not counted in stage time.
+
+---
+
+## 4. Apply — Persistence Protocol (65 min)
+
+**Includes 40 minutes of supervised design lab:** after the activity below, students work on their own study design with instructor consultation. Each student leaves with one written revision to their design log.
 
 Students complete criterion and sampling specification, then trade for audit.
 

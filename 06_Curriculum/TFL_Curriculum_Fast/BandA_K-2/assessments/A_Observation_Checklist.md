@@ -1,5 +1,7 @@
 # Band A Observation Checklist
 
+**When:** During Day 6 and its check period · **Scoring:** Secure / Developing / Not yet (observation record, not graded)
+
 Band A uses observation rather than written testing. Complete one row per student across the unit.
 
 ---

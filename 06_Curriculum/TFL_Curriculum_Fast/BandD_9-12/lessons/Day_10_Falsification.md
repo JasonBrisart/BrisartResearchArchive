@@ -1,6 +1,6 @@
 # Band D — Day 10: Falsification
 
-**Duration:** 50 min
+**Duration:** 50 minutes
 
 ---
 
@@ -10,7 +10,7 @@ Students state falsification conditions for specific TFL claims.
 
 ---
 
-## 1. Hook — The Unfalsifiable Claim (7 min)
+## 1. Hook — The Unfalsifiable Claim (5 min)
 
 Write:
 
@@ -26,7 +26,7 @@ None. It's circular.
 
 ---
 
-## 2. Name — What Falsification Requires (12 min)
+## 2. Name — What Falsification Requires (10 min)
 
 Write the structure:
 
@@ -54,7 +54,7 @@ conditions, with ambiguity and repetition controlled.
 
 ---
 
-## 3. Work — Four Falsification Conditions (21 min)
+## 3. Work — Four Falsification Conditions (20 min)
 
 Students write conditions for four claims.
 
@@ -76,7 +76,7 @@ FALSIFIED IF: ____________________________
 
 ---
 
-## 4. Compare — Strongest and Weakest (8 min)
+## 4. Compare — Strongest and Weakest (10 min)
 
 Put two student conditions side by side — one specific, one vague.
 
@@ -88,7 +88,7 @@ Put two student conditions side by side — one specific, one vague.
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Tomorrow: the other half. Where the framework doesn't apply at all."

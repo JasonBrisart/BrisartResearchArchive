@@ -1,6 +1,6 @@
 # Level E — Session 5: Identifiable Simulation
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 
 ## Objective
 
@@ -17,7 +17,7 @@ Name the student who raised the confabulation objection.
 
 ---
 
-## 2. Build — The Identifiability Rule (22 min)
+## 2. Build — The Identifiability Rule (20 min)
 
 Write two statements:
 
@@ -59,7 +59,7 @@ Assigned position:
 
 ---
 
-## 4. Apply — The Sharpening Exercise (18 min)
+## 4. Apply — The Sharpening Exercise (20 min)
 
 **Part A (8 min):** Students write five deliberately vague expectation statements from their own recent experience.
 

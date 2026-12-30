@@ -1,6 +1,6 @@
 # Level F — Session 9: Prespecification and Analysis Plans
 
-**Duration:** 100 min
+**Duration:** 140 minutes of instruction + one 10-minute break (one 150-minute weekly meeting)
 
 ## Objective
 
@@ -8,7 +8,7 @@ Students produce a written analysis plan that fixes every consequential decision
 
 ---
 
-## 1. Frame — Flexibility Is the Enemy (12 min)
+## 1. Frame — Flexibility Is the Enemy (10 min)
 
 **Say:**
 > "Every undecided detail is a place where the result can be chosen rather than observed. Today you remove them. This is also what converts your falsification condition from a sentence into something that can actually fire."
@@ -49,7 +49,15 @@ Connect explicitly to the framework:
 
 ---
 
-## 4. Apply — Write the Plan (28 min)
+## Break (10 min)
+
+Required. Not counted in stage time.
+
+---
+
+## 4. Apply — Write the Plan (70 min)
+
+**Includes 40 minutes of supervised design lab:** after the activity below, students work on their own study design with instructor consultation. Each student leaves with one written revision to their design log.
 
 Students complete a full analysis plan against the checklist, then peer-audit with three questions:
 

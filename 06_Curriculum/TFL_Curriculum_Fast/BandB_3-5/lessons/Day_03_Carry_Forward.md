@@ -1,6 +1,6 @@
 # Band B — Day 3: Carry Forward
 
-**Duration:** 35-40 min
+**Duration:** 45 minutes
 **Materials:** Chart paper
 
 ---
@@ -41,7 +41,7 @@ Most hands.
 
 ---
 
-## 2. Name — Carry Forward (8 min)
+## 2. Name — Carry Forward (10 min)
 
 Write **CARRY FORWARD** on the chart.
 
@@ -66,7 +66,7 @@ Write that sentence on the chart. Leave it up for the rest of the unit.
 
 ---
 
-## 3. Work — The Inheritance Trace (16 min)
+## 3. Work — The Inheritance Trace (15 min)
 
 Students trace one thing across four moments.
 
@@ -87,7 +87,7 @@ Students trace one thing across four moments.
 
 ---
 
-## 4. Compare — Find the Broken Chain (8 min)
+## 4. Compare — Find the Broken Chain (10 min)
 
 Put an intentionally broken trace on the board — one where row 3 inherits nothing from row 2.
 
@@ -101,7 +101,7 @@ Let students find it.
 
 ---
 
-## 5. Carry — Forward (3 min)
+## 5. Carry — Forward (5 min)
 
 **Say:**
 > "Tomorrow we're going to do this with our bodies instead of on paper, and you'll feel how much work carrying forward actually takes."
@@ -110,7 +110,7 @@ Let students find it.
 
 ## Assessment
 
-Administer **Quiz 1** at the start of Day 4, or at the end of this session if time allows.
+**Quiz 1** runs in its own check period after this lesson (see the band calendar).
 
 ## Instructor Notes
 

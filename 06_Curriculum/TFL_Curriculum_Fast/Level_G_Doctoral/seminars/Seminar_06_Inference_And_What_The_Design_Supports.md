@@ -1,6 +1,6 @@
 # Level G — Seminar 6: Inference and What the Design Supports
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 
 ## Objective
 
@@ -15,7 +15,7 @@ Participants distinguish what a result licenses from what its author will want t
 
 ---
 
-## 2. Build — The Inference Ladder (50 min)
+## 2. Build — The Inference Ladder (45 min)
 
 Write the ladder and work each rung against a hypothetical result.
 
@@ -50,7 +50,7 @@ Write the ladder and work each rung against a hypothetical result.
 
 ---
 
-## 3. Contest — Where Does the Ceiling Sit? (50 min)
+## 3. Contest — Where Does the Ceiling Sit?, part 1 (20 min)
 
 - **Participant A:** Rung 3 is too conservative. Cumulative reasoning is how fields progress, and refusing to make mechanism claims makes research uninterpretable.
 - **Participant B (assigned):** Rung 3 is generous. Given a single unreplicated study on an unvalidated framework, Rung 2 is the honest ceiling.
@@ -60,7 +60,19 @@ Write the ladder and work each rung against a hypothetical result.
 
 ---
 
-## 4. Apply — Ladder Your Own Result (45 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 4. Contest — Where Does the Ceiling Sit?, part 2 (25 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 5. Apply — Ladder Your Own Result (45 min)
 
 Participants write the ladder for their own anticipated result, both directions.
 
@@ -76,7 +88,7 @@ Participants write the ladder for their own anticipated result, both directions.
 
 ---
 
-## 5. Propagate (15 min)
+## 6. Propagate (15 min)
 
 Critique papers due at Seminar 7. Distribute the workshop protocol.
 

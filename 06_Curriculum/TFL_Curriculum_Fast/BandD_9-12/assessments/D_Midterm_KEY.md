@@ -1,6 +1,6 @@
 # Band D — Midterm ANSWER KEY AND RUBRIC
 
-**Total: 60 points**
+**When:** Check period after Day 6 · **Duration:** 40 minutes · **Points:** 60 · **Weight:** 25% of band grade
 
 ---
 
@@ -92,16 +92,6 @@ No (1). Conditions (1 each): congruence between `Sim(t)` and `Input(t)`; contrad
 
 ---
 
-## Grade Bands
-
-| Points | Level |
-|---|---|
-| 52-60 | Secure |
-| 42-51 | Developing |
-| 33-41 | Emerging |
-| Below 33 | Re-teach Days 2-6 before Day 7 |
-
----
 
 ## Diagnostic Patterns
 
@@ -110,3 +100,14 @@ No (1). Conditions (1 each): congruence between `Sim(t)` and `Input(t)`; contrad
 | Weak on Q4 | Micro-Lesson D1 before Day 7 |
 | Weak on Q6 | Micro-Lesson D2 |
 | Propagation scored 0-5 | Re-run Day 5 trace work |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 51-60 | Secure (85% and above) |
+| 39-50 | Developing (65-84%) |
+| 27-38 | Emerging (45-64%) |
+| 0-26 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

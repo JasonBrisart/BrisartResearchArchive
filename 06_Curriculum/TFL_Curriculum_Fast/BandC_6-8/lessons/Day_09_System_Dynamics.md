@@ -1,6 +1,6 @@
 # Band C — Day 9: System Dynamics
 
-**Duration:** 45 min
+**Duration:** 50 minutes
 **Materials:** Chart paper
 
 ---
@@ -11,14 +11,14 @@ Students identify three characteristic system behaviors over time.
 
 ---
 
-## 1. Hook — Sort Yesterday's Data (6 min)
+## 1. Hook — Sort Yesterday's Data (5 min)
 
 **Say:**
 > "Day 7 you found three patterns — persistent, recurrent, resolved. Today those get proper names and causes."
 
 ---
 
-## 2. Name — Three Dynamics (14 min)
+## 2. Name — Three Dynamics (15 min)
 
 Write all three:
 
@@ -44,7 +44,7 @@ ESCALATION
 
 ---
 
-## 3. Work — Dynamic Identification (17 min)
+## 3. Work — Dynamic Identification (20 min)
 
 Students classify eight scenarios.
 
@@ -66,7 +66,7 @@ Then students supply two scenarios of their own, one for each of two different d
 
 ---
 
-## 4. Compare — The Missing Piece (6 min)
+## 4. Compare — The Missing Piece (5 min)
 
 **Ask:**
 > "What would turn a sustained recurrence into a rapid resolution?"
@@ -78,7 +78,7 @@ Answers: resolving input arrives, or `E(t)` decays below threshold.
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Last session: what this model is *not* for. That's assessed."

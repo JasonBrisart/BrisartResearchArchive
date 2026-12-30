@@ -1,17 +1,17 @@
 # Band C — Day 10: Scope and Assembly
 
-**Duration:** 45 min
-**Materials:** Chart paper, unit test
+**Duration:** 50 minutes
+**Materials:** Chart paper
 
 ---
 
 ## Objective
 
-Students state what TFL does not model and complete the unit test.
+Students state what TFL does not model and apply the scope test to new claims. The unit test follows in its own check period.
 
 ---
 
-## 1. Hook — The Over-Application Trap (6 min)
+## 1. Hook — The Over-Application Trap (5 min)
 
 Read four claims. Students vote inside/outside the model.
 
@@ -29,7 +29,7 @@ Answers: 1 inside, 2 outside, 3 inside, 4 outside.
 
 ---
 
-## 2. Name — The Boundaries (12 min)
+## 2. Name — The Boundaries (15 min)
 
 Write the exclusions:
 
@@ -61,13 +61,30 @@ Is it about years, identity,
 
 ---
 
-## 3. Work — Unit Test (25 min)
+## 3. Work — Scope Sort (25 min)
 
-Administer the **Band C Unit Test**.
+Pairs apply the scope test from the Name step to eight claims. For each, they write **inside** or **outside** and the line of the scope test that decided it.
+
+```
+1. "TFL explains why the second clap surprised me less."
+2. "TFL explains why I chose my career."
+3. "TFL explains why the paused song felt unfinished."
+4. "TFL explains how the hippocampus stores memories."
+5. "TFL explains why the class laughed together."
+6. "TFL explains why I expected the next word in a sentence."
+7. "TFL explains why my taste in music changed since childhood."
+8. "TFL can tell whether someone is anxious."
+```
+
+Answers: 1 inside, 2 outside (identity, years), 3 inside, 4 outside (neural circuits), 5 outside (group dynamics), 6 inside, 7 outside (developmental), 8 outside (diagnostic).
+
+Discuss only the items where pairs disagree.
+
+The **Band C Unit Test** runs in its own check period after this lesson (see the band calendar).
 
 ---
 
-## 4. Carry (2 min)
+## 4. Carry (5 min)
 
 **Say:**
 > "Band D takes the two equations behind all of this and makes you design a study that could prove the whole thing wrong."

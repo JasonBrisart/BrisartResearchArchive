@@ -1,6 +1,6 @@
 # Micro-Lesson B3: Pattern Break
 
-**Duration:** 7 minutes
+**Duration:** 10 minutes
 **Band:** B (3-5)
 **Materials:** Index cards, or clapping
 

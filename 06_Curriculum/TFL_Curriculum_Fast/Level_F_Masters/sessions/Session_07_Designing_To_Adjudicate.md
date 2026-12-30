@@ -1,6 +1,6 @@
 # Level F — Session 7: Designing to Adjudicate
 
-**Duration:** 100 min
+**Duration:** 140 minutes of instruction + one 10-minute break (one 150-minute weekly meeting)
 
 ## Objective
 
@@ -8,14 +8,14 @@ Students build a design in which TFL and its three rivals make different predict
 
 ---
 
-## 1. Frame — Consistency Is Not Evidence (12 min)
+## 1. Frame — Consistency Is Not Evidence (10 min)
 
 **Say:**
 > "In Level E your own data fit the framework and also fit two rivals. A result consistent with everything discriminates nothing. Today you build the condition where they disagree."
 
 ---
 
-## 2. Build — The Six Requirements (32 min)
+## 2. Build — The Six Requirements (35 min)
 
     AN ADJUDICATING DESIGN REQUIRES:
 
@@ -53,7 +53,15 @@ Work the discriminating condition explicitly:
 
 ---
 
-## 4. Apply — Full Design Draft (26 min)
+## Break (10 min)
+
+Required. Not counted in stage time.
+
+---
+
+## 4. Apply — Full Design Draft (65 min)
+
+**Includes 40 minutes of supervised design lab:** after the activity below, students work on their own study design with instructor consultation. Each student leaves with one written revision to their design log.
 
     RESEARCH QUESTION:
 

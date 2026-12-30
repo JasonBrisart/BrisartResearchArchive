@@ -1,6 +1,6 @@
 # Micro-Lesson B4: Stuck Versus Right
 
-**Duration:** 6 minutes
+**Duration:** 10 minutes
 **Band:** B (3-5)
 **Materials:** Board or chart paper
 

@@ -1,6 +1,6 @@
 # Level F — Session 10: Scope Enforcement in Design
 
-**Duration:** 100 min
+**Duration:** 140 minutes of instruction + one 10-minute break (one 150-minute weekly meeting)
 
 ## Objective
 
@@ -8,14 +8,14 @@ Students apply scope boundaries to research designs, including their own, and re
 
 ---
 
-## 1. Frame — The Attractive Invalid Study (12 min)
+## 1. Frame — The Attractive Invalid Study (10 min)
 
 **Say:**
 > "At Level E scope was about examples. Here it's about studies, which is harder, because an invalid study can be methodologically excellent. Rigor does not rescue a design that falls outside what the framework models."
 
 ---
 
-## 2. Build — Design-Level Rejection Criteria (28 min)
+## 2. Build — Design-Level Rejection Criteria (30 min)
 
 Review the exclusion set, then apply it to research proposals specifically.
 
@@ -34,7 +34,7 @@ Review the exclusion set, then apply it to research proposals specifically.
 
 ---
 
-## 3. Contest — The Hardest Case (28 min)
+## 3. Contest — The Hardest Case (30 min)
 
 Present a genuinely borderline design and let the room work it:
 
@@ -47,7 +47,15 @@ Arguments both ways: two weeks exceeds short timescale; but if identifiable simu
 
 ---
 
-## 4. Apply — Reject Your Own Idea (27 min)
+## Break (10 min)
+
+Required. Not counted in stage time.
+
+---
+
+## 4. Apply — Reject Your Own Idea (65 min)
+
+**Includes 40 minutes of supervised design lab:** after the activity below, students work on their own study design with instructor consultation. Each student leaves with one written revision to their design log.
 
 Each student writes a formal rejection of an invalid variant of *their own* design.
 

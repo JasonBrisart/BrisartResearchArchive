@@ -2,7 +2,7 @@
 
 **Seminar title:** Adjudicating an Unvalidated Framework
 **Meetings:** 10
-**Length:** 3 hours
+**Length:** 180 minutes (170 instruction + one 10-minute break)
 **Typical placement:** 600/700-level doctoral seminar
 **Enrollment:** 8-15. Above fifteen this stops functioning as a seminar; split the section.
 
@@ -47,8 +47,8 @@ Minimum: two substantial readings per seminar from Seminar 3 onward, selected by
 
 | Instrument | Weight | When |
 |---|---|---|
-| Seminar contribution | 10% | Continuous |
-| Critique paper | 30% | Seminar 7 |
+| Seminar contribution | 10% | Each seminar (written item submitted before the meeting) |
+| Critique paper | 30% | Draft Seminar 7, final Seminar 9 |
 | Referee report | 20% | Seminar 9 |
 | Adjudication proposal and defense | 40% | Seminar 10 |
 
@@ -76,3 +76,13 @@ Students finishing Level G should be able to:
 - Distinguish what a design supports from what its author claims
 - Produce referee-quality review
 - Build a proposal that would move an open question
+
+## Calendar and workload
+
+**Calendar:** One 3-hour seminar per week (170 instruction + 10 break). 10 seminars = one 10-week quarter, or weeks 1-10 of a semester with the remaining weeks for written work.
+
+**Contact time:** 10 x 170 = 1,700 instruction minutes, about 2.3 credit-hours of contact time at a 750-minute credit convention. If you award credit, check outside work against your institution's credit policy. A common federal convention is about two hours of outside work per hour of instruction.
+
+## Seminar contribution (10%, shared standard)
+
+Scored from evidence, not impressions. Each seminar the participant submits one written item before the meeting: an objection, a source check, or a specification question tied to a manuscript section (1 point per seminar, 10 seminars). A missed item can be made up once within a week. Speaking frequency, confidence, and agreement with the framework are never scored.

@@ -1,7 +1,6 @@
 # Level E — Final Examination
 
-**Administer:** Session 14 · **Duration:** 62 min · **Points:** 100
-**Weight:** 40% of course grade
+**When:** Inside Session 14 (5 setup, 65 exam, 5 close) · **Duration:** 65 minutes · **Points:** 100 · **Weight:** 40% of course grade
 
 **Name:** ______________________
 

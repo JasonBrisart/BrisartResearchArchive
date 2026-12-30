@@ -1,6 +1,6 @@
 # Level I — Convening 3: Multi-Institution Replication
 
-**Duration:** Full day
+**Duration:** 360 minutes of instruction (6 hours) + 75 minutes of breaks (about 7 hours 15 minutes on site)
 **Artifact:** Consortium protocol
 
 ## Objective
@@ -10,7 +10,7 @@ comparable and interpretable replication record.
 
 ---
 
-## 1. Frame — Comparable or Merely Numerous (45 min)
+## 1. Frame — Comparable or Merely Numerous (35 min)
 
 **Say:**
 
@@ -20,7 +20,7 @@ comparable and interpretable replication record.
 
 ---
 
-## 2. Build — What Must Be Held Common (120 min)
+## 2. Build — What Must Be Held Common, part 1 (55 min)
 
     LOCKED ACROSS SITES
       The claim under test
@@ -49,7 +49,19 @@ comparable and interpretable replication record.
 
 ---
 
-## 3. Contest — Standardization Versus Adoption (90 min)
+## Morning break (15 min)
+
+Not counted in stage time.
+
+---
+
+## 3. Build — What Must Be Held Common, part 2 (45 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 4. Contest — Standardization Versus Adoption, part 1 (45 min)
 
 - **Participant A:** Loose common elements produce a record too heterogeneous to
   aggregate. Standardize the implementation.
@@ -64,7 +76,19 @@ comparable and interpretable replication record.
 
 ---
 
-## 4. Apply — Draft the Protocol (150 min)
+## Lunch (45 min)
+
+Not counted in stage time. Do not schedule working lunches.
+
+---
+
+## 5. Contest — Standardization Versus Adoption, part 2 (30 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 6. Apply — Draft the Protocol, part 1 (60 min)
 
     CONSORTIUM PROTOCOL
 
@@ -94,7 +118,19 @@ Peer test: could an unaffiliated institution join using this document alone?
 
 ---
 
-## 5. Propagate (30 min)
+## Afternoon break (15 min)
+
+Not counted in stage time.
+
+---
+
+## 7. Apply — Draft the Protocol, part 2 (65 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 8. Propagate (25 min)
 
 **Say:**
 

@@ -1,6 +1,6 @@
 # Level E — Problem Set 2
 
-**Assign after:** Session 7 · **Due:** Session 9 · **Points:** 25
+**Assign after:** Session 7 · **Due:** Session 9 · **Points:** 25 · **Weight:** 6% of course grade
 
 ---
 
@@ -52,3 +52,14 @@ The framework states `E(t)` is bounded within a finite range and cannot produce 
 | 2 | 8 | Threshold direction correct in both rows; three outcomes listed |
 | 3 | 7 | (b) identifies reduced falsifiability — the modification would absorb currently contradicting results |
 | 4 | 4 | (a) cites unfalsifiability or runaway fitting; (b) names a possible observation |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 22-25 | Secure (85% and above) |
+| 17-21 | Developing (65-84%) |
+| 12-16 | Emerging (45-64%) |
+| 0-11 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

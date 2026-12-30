@@ -1,7 +1,7 @@
 # Band A — Day 1: Noticing
 
 **Grades:** K-2
-**Duration:** 20-25 minutes
+**Duration:** 30 minutes
 **Materials:** Chart paper, markers
 
 ---
@@ -16,7 +16,7 @@ By the end, each student can name at least one thing they noticed in the room.
 
 ---
 
-## 1. Hook — The Frozen Question (4 min)
+## 1. Hook — The Frozen Question (5 min)
 
 Before saying anything about the unit, stop the class mid-transition.
 
@@ -35,7 +35,7 @@ Pause and let that sit.
 
 ---
 
-## 2. Name — Noticing (6 min)
+## 2. Name — Noticing (5 min)
 
 **Say:**
 > "Today we're going to practice one word. The word is **notice**."
@@ -59,7 +59,7 @@ Write six to eight student answers on the chart under NOTICE.
 
 ---
 
-## 3. Work — The Noticing Hunt (8 min)
+## 3. Work — The Noticing Hunt (10 min)
 
 Students move around the room (or stay seated and turn) and find three things they can notice with three different senses.
 
@@ -95,7 +95,7 @@ Students will say yes.
 
 ---
 
-## 5. Carry — One Sentence Forward (2 min)
+## 5. Carry — One Sentence Forward (5 min)
 
 **Say:**
 > "Here's the thing to hold onto until next time. When I asked about the hallway, you all had a guess. You didn't decide to guess. It was just there."

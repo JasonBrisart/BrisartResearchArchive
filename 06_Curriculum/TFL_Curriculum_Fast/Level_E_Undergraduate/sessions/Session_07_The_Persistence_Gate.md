@@ -1,6 +1,6 @@
 # Level E — Session 7: The Persistence Gate
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 
 ## Objective
 
@@ -10,7 +10,7 @@ Students explain why affective intensity is structurally separated from integrat
 
 ---
 
-## 1. Frame — Resolving the Absence (8 min)
+## 1. Frame — Resolving the Absence (10 min)
 
 **Say:**
 > "Two sessions ago you noticed `E(t)` is missing from the integration function. Here is where it lives instead."
@@ -65,7 +65,7 @@ Below threshold, three outcomes:
 
 ---
 
-## 3. Contest — The Gate Is Wrong (22 min)
+## 3. Contest — The Gate Is Wrong (20 min)
 
 The most important Contest phase in Level E. Assign in advance.
 
@@ -106,7 +106,7 @@ Strong answers on (b) note that the modification lets the framework absorb resul
 
 ## Assessment
 
-Administer **Problem Set 2** and the **Midterm Examination** after this session.
+Assign **Problem Set 2** after this session. The **Midterm Examination** runs in its own meeting after Session 8.
 
 ## Instructor Notes
 

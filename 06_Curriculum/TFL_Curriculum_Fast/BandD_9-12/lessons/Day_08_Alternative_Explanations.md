@@ -1,6 +1,6 @@
 # Band D — Day 8: Alternative Explanations
 
-**Duration:** 50 min
+**Duration:** 50 minutes
 
 ---
 
@@ -10,7 +10,7 @@ Students articulate three competing accounts and explain what each predicts.
 
 ---
 
-## 1. Hook — Explain This Without TFL (8 min)
+## 1. Hook — Explain This Without TFL (10 min)
 
 Present a result:
 
@@ -26,7 +26,7 @@ Students will produce: uncertainty, stress, habit.
 
 ---
 
-## 2. Name — The Three Alternatives (14 min)
+## 2. Name — The Three Alternatives (15 min)
 
 Write all three with their distinct predictions:
 
@@ -63,7 +63,7 @@ TFL
 
 ---
 
-## 3. Work — Differential Predictions (18 min)
+## 3. Work — Differential Predictions (15 min)
 
 Students build the comparison table for one scenario.
 
@@ -82,7 +82,7 @@ That condition is the seed of Day 9's design.
 
 ---
 
-## 4. Compare — The Discriminating Condition (8 min)
+## 4. Compare — The Discriminating Condition (5 min)
 
 Collect proposed discriminating conditions.
 
@@ -90,7 +90,7 @@ Strong candidates typically involve: low ambiguity + high intensity + novel cont
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Tomorrow you design the study that actually distinguishes them."
@@ -103,4 +103,4 @@ Assign **Homework Set 4**.
 
 ## Assessment
 
-Administer **Quiz 2** at the start of Day 9.
+**Quiz 2** runs in its own check period after this lesson (see the band calendar).

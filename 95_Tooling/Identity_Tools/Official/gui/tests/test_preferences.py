@@ -69,12 +69,16 @@ class PreferencesTests(unittest.TestCase):
         if sys.platform != "win32":
             self.assertEqual(stat.S_IMODE(os.stat(self.file).st_mode), 0o600)
 
-    def test_vault_file_survives_a_restart_and_old_live_view_settings_are_dropped(self):
-        preferences.update(vault_path="D:/lab/vault.json", live_continuous=True, camera_fps=60)
+    def test_vault_file_and_camera_mode_survive_a_restart(self):
+        preferences.update(vault_path="D:/lab/vault.json", camera_width=1280, camera_height=720, camera_fps=30,
+                           live_continuous=True)
         loaded = preferences.load()
-        self.assertEqual(loaded["vault_path"], "D:/lab/vault.json")
-        self.assertNotIn("live_continuous", loaded)                  # Live View is automatic now
-        self.assertNotIn("camera_fps", loaded)
+        self.assertEqual([loaded[k] for k in ("vault_path", "camera_width", "camera_height", "camera_fps")],
+                         ["D:/lab/vault.json", 1280, 720, 30])
+        self.assertNotIn("live_continuous", loaded)                  # settings Live View no longer has
+        preferences.update(camera_fps=999, camera_width=640, camera_height=0)
+        loaded = preferences.load()                                  # out of range or half a size: camera best
+        self.assertEqual((loaded["camera_fps"], loaded["camera_width"], loaded["camera_height"]), (0, 0, 0))
 
     def test_damaged_and_edited_files_are_cleaned(self):
         os.makedirs(os.path.dirname(self.file))

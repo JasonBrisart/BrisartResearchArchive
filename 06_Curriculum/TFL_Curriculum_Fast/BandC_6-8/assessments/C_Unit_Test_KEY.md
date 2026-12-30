@@ -1,6 +1,6 @@
 # Band C — Unit Test ANSWER KEY AND RUBRIC
 
-**Total: 50 points**
+**When:** Check period after Day 10 · **Duration:** 40 minutes · **Points:** 50 · **Weight:** 50% of band grade
 
 ---
 
@@ -99,16 +99,6 @@ Full credit names an exclusion — long-term consolidation, identity formation, 
 
 ---
 
-## Grade Bands
-
-| Points | Level |
-|---|---|
-| 43-50 | Secure — ready for Band D |
-| 34-42 | Developing |
-| 25-33 | Emerging |
-| Below 25 | Re-teach Days 4-6 |
-
----
 
 ## Diagnostic Patterns
 
@@ -125,3 +115,14 @@ Full credit names an exclusion — long-term consolidation, identity formation, 
 - Whether any student prediction was correct
 - Handwriting, spelling, length
 - Choice of example
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 43-50 | Secure (85% and above) |
+| 33-42 | Developing (65-84%) |
+| 23-32 | Emerging (45-64%) |
+| 0-22 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

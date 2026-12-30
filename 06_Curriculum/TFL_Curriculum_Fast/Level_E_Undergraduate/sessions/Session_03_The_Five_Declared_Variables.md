@@ -1,6 +1,6 @@
 # Level E — Session 3: The Five Declared Variables
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 
 ## Objective
 
@@ -8,7 +8,7 @@ Students map plain-language description onto formal notation and state the exclu
 
 ---
 
-## 1. Frame — Naming Without Adding (8 min)
+## 1. Frame — Naming Without Adding (10 min)
 
 **Say:**
 > "Notation is not content. Everything we name today you already experienced in Session 2. The reason to formalize is that vague terms cannot be measured and unmeasurable claims cannot be wrong."
@@ -57,7 +57,7 @@ Attention is the productive case — partially absorbable as what gets sampled i
 
 ---
 
-## 4. Apply — Component Mapping (17 min)
+## 4. Apply — Component Mapping (15 min)
 
 Students map three real moments to all five components.
 

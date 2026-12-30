@@ -1,8 +1,6 @@
 # Band B — Homework Set 1
 
-**Assign after:** Day 2
-**Due:** Day 4
-**Points:** 10
+**Assign after:** Day 2 · **Due:** Day 4 · **Time:** 20 minutes · **Points:** 12 · **Weight:** 10% of band grade
 
 ---
 
@@ -12,7 +10,7 @@ You are **never** graded on whether your prediction was correct. You are graded 
 
 ---
 
-## Part 1 — The Three Parts (4 points)
+## Part 1 — The Three Parts (6 points: 2 per row)
 
 Find three moments outside of school. For each, fill in all three columns.
 
@@ -67,3 +65,14 @@ _________________________________________________
 | 1 | 4 | Three complete rows that connect across |
 | 2 | 4 | All five lines filled; final line is combined, not a list |
 | 3 | 2 | Answer refers to different memories |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 11-12 | Secure (85% and above) |
+| 8-10 | Developing (65-84%) |
+| 6-7 | Emerging (45-64%) |
+| 0-5 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

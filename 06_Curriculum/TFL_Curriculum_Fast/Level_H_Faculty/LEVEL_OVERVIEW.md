@@ -2,7 +2,7 @@
 
 **Workshop title:** Supervising, Teaching, and Reviewing Work on an Unvalidated Framework
 **Meetings:** 8 modules
-**Length:** 3-4 hours each
+**Length:** 180 minutes each (170 instruction + one 10-minute break)
 **Format:** One-week intensive, or monthly across an academic year
 **Participants:** 6-20
 
@@ -40,11 +40,12 @@ Participants who have not completed Level G should read the full specification a
 | Artifact | Weight |
 |---|---|
 | Disclosure protocol | 10% |
-| Supervision plan | 20% |
+| Supervision plan | 15% |
 | Scope-enforcement procedure | 15% |
-| Syllabus | 20% |
+| Syllabus | 15% |
 | Review protocol | 15% |
 | Program memo | 10% |
+| Compliance checklist | 10% |
 | Portfolio defense | 10% |
 
 **Gate requirement:** The portfolio does not pass without a disclosure protocol and a scope-enforcement procedure, both executable by someone other than the author.
@@ -63,3 +64,9 @@ Scope discipline is weighted most heavily at this level because faculty are the 
 2. Disclosure is non-negotiable and is assessed.
 3. Clinical, diagnostic, and individual-assessment applications are rejected, and participants must be able to enforce that rejection on others.
 4. Participants are not asked to endorse the framework, and a participant who considers it unpromising can complete every artifact honestly.
+
+## Calendar and workload
+
+**Calendar:** One 3-hour module per month, September to April (8 months), aligned with a faculty development year. Alternative: a one-week intensive with two modules per day on four days.
+
+**Contact time:** Professional development; not designed as a credit-bearing course. If you award credit, check outside work against your institution's credit policy. A common federal convention is about two hours of outside work per hour of instruction.

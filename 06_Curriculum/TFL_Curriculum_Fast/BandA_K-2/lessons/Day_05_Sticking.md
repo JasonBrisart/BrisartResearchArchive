@@ -1,7 +1,7 @@
 # Band A — Day 5: Sticking
 
 **Grades:** K-2
-**Duration:** 20-25 minutes
+**Duration:** 30 minutes
 **Materials:** Chart paper, drawing paper, crayons
 
 ---
@@ -74,7 +74,7 @@ All three are usable. Reflect them back:
 
 ---
 
-## 4. Compare — Different Things Stuck (4 min)
+## 4. Compare — Different Things Stuck (5 min)
 
 Hold up two or three drawings (with permission).
 
@@ -88,7 +88,7 @@ No.
 
 ---
 
-## 5. Carry — One Sentence Forward (2 min)
+## 5. Carry — One Sentence Forward (5 min)
 
 **Say:**
 > "Next time is our last one. We're going to put all our words together and see how they go in a circle."

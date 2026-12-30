@@ -1,6 +1,6 @@
 # Micro-Lesson D4: Falsification Drill
 
-**Duration:** 8 minutes
+**Duration:** 10 minutes
 **Band:** D (9-12)
 
 ---

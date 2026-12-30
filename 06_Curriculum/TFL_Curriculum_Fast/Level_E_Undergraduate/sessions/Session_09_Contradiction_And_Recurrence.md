@@ -1,6 +1,6 @@
 # Level E — Session 9: Contradiction and Recurrence
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 **Materials:** Shape cards for multi-break trials
 
 ## Objective
@@ -9,7 +9,7 @@ Students distinguish revision, suppression, persistence, and recurrence, and rec
 
 ---
 
-## 1. Frame — What Being Wrong Does (8 min)
+## 1. Frame — What Being Wrong Does (10 min)
 
 **Say:**
 > "Intuition says contradiction deletes a prediction. The framework says something weaker and stranger. We'll test it in the room."
@@ -48,7 +48,7 @@ Note the framework defines recurrence in terms of reappearance of identified con
 
 ---
 
-## 3. Contest — Can You Tell Them Apart? (22 min)
+## 3. Contest — Can You Tell Them Apart? (20 min)
 
 Pose the problem rather than assigning positions:
 

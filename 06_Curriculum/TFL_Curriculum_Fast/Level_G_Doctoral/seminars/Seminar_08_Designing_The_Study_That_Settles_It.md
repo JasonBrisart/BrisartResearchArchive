@@ -1,6 +1,6 @@
 # Level G — Seminar 8: Designing the Study That Settles It
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 
 ## Objective
 
@@ -15,7 +15,7 @@ Participants construct an adjudication proposal capable of moving an open questi
 
 ---
 
-## 2. Build — Proposal Architecture (55 min)
+## 2. Build — Proposal Architecture (50 min)
 
     1. THE OPEN QUESTION
        Stated as a question, not a hypothesis.
@@ -54,7 +54,13 @@ Participants construct an adjudication proposal capable of moving an open questi
 
 ---
 
-## 3. Contest — Proposal Triage (55 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 3. Contest — Proposal Triage (50 min)
 
 Participants present in five minutes. The room assigns each proposal to one of three verdicts:
 

@@ -1,6 +1,6 @@
 # Level G — Seminar 9: Referee Practice
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 
 ## Objective
 
@@ -22,7 +22,7 @@ Write the standard:
 
 ---
 
-## 2. Build — The Review Structure (45 min)
+## 2. Build — The Review Structure (40 min)
 
     SUMMARY
       The manuscript's claim, in the reviewer's words.
@@ -58,7 +58,7 @@ Write the standard:
 
 ---
 
-## 3. Apply — Blind Review (70 min)
+## 3. Apply — Blind Review, part 1 (25 min)
 
 Each participant reviews two manuscripts — either anonymized proposals from the seminar or instructor-supplied specimens.
 
@@ -66,7 +66,19 @@ Written, to the structure above, in session. No discussion during.
 
 ---
 
-## 4. Contest — Calibration (35 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 4. Apply — Blind Review, part 2 (40 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 5. Contest — Calibration (35 min)
 
 Two reviews of the same manuscript read aloud anonymously, selected for divergence.
 
@@ -80,7 +92,7 @@ Two reviews of the same manuscript read aloud anonymously, selected for divergen
 
 ---
 
-## 5. Propagate (10 min)
+## 6. Propagate (10 min)
 
 **Say:**
 > "Final meeting: you defend. Your Seminar 1 standing objection comes back with you."

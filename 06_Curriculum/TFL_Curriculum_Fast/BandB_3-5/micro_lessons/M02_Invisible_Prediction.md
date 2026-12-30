@@ -1,6 +1,6 @@
 # Micro-Lesson B2: The Invisible Prediction
 
-**Duration:** 6 minutes
+**Duration:** 10 minutes
 **Band:** B (3-5)
 **Materials:** A chair
 

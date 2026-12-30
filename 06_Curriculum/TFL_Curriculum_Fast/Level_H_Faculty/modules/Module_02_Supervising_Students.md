@@ -1,6 +1,6 @@
 # Level H — Module 2: Supervising Students on Unvalidated Work
 
-**Duration:** 3.5 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 **Artifact:** Supervision plan
 
 ## Objective
@@ -9,14 +9,14 @@ Participants build a supervision plan that protects students working on a framew
 
 ---
 
-## 1. Frame — The Student Bears the Risk (25 min)
+## 1. Frame — The Student Bears the Risk (20 min)
 
 **Say:**
 > "You have tenure, a position, or a trajectory that survives this framework being wrong. A doctoral student who builds four years on it may not. That asymmetry is the central ethical fact of supervising here."
 
 ---
 
-## 2. Build — Six Supervisory Obligations (55 min)
+## 2. Build — Six Supervisory Obligations (45 min)
 
 **Obligation 1 — Informed entry.** The student knows the status before committing, in writing, with the risk named.
 
@@ -35,7 +35,7 @@ Participants build a supervision plan that protects students working on a framew
 
 ---
 
-## 3. Contest — Should Students Work on This at All? (50 min)
+## 3. Contest — Should Students Work on This at All?, part 1 (20 min)
 
 - **Participant A:** Doctoral students should not be exposed to a single-author unvalidated framework. The career risk is not theirs to take on a supervisor's interest.
 - **Participant B:** Students routinely work on contested and emerging ideas. The obligation is informed consent and hedged design, not prohibition.
@@ -45,7 +45,19 @@ Participants build a supervision plan that protects students working on a framew
 
 ---
 
-## 4. Apply — Build the Plan (55 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 4. Contest — Should Students Work on This at All?, part 2 (25 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 5. Apply — Build the Plan (45 min)
 
     SUPERVISION PLAN
 
@@ -76,7 +88,7 @@ Participants build a supervision plan that protects students working on a framew
 
 ---
 
-## 5. Propagate (15 min)
+## 6. Propagate (15 min)
 
 **Say:**
 > "Next: scope enforcement. Your students will propose the clinical study. All of them, eventually."

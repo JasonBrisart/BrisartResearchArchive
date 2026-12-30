@@ -1,6 +1,6 @@
 # Level E — Session 14: Final Assessment
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 
 ## Objective
 
@@ -8,7 +8,7 @@ Students demonstrate integrated command of the framework, its alternatives, its 
 
 ---
 
-## 1. Orientation (8 min)
+## 1. Orientation (5 min)
 
 Restate the disclosure one final time.
 
@@ -23,7 +23,7 @@ Restate the disclosure one final time.
 
 ---
 
-## 2. Final Examination (62 min)
+## 2. Final Examination (65 min)
 
 Administer the **Level E Final Examination**.
 

@@ -1,6 +1,6 @@
 # Level E — Session 8: Persistence Is Not Accuracy
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 **Materials:** Student prediction logs from Session 2
 
 ## Objective
@@ -9,14 +9,14 @@ Students test the independence claim against their own prospectively collected d
 
 ---
 
-## 1. Frame — Your Own Data (8 min)
+## 1. Frame — Your Own Data (10 min)
 
 **Say:**
 > "Six weeks ago you started recording predictions before outcomes. Today that log does work. This is the only session where you're testing the framework on data you generated under controlled conditions rather than reconstructing from memory."
 
 ---
 
-## 2. Build — Two Independent Properties (18 min)
+## 2. Build — Two Independent Properties (15 min)
 
 Write:
 
@@ -59,7 +59,7 @@ Question 4 is the adult addition and the most important item. Target answers: sm
 
 ---
 
-## 4. Contest — Interpreting the Class Tally (19 min)
+## 4. Contest — Interpreting the Class Tally (20 min)
 
 Pool class totals across all four cells on the board.
 

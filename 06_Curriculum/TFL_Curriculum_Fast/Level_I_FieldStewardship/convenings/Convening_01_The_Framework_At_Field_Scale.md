@@ -1,6 +1,6 @@
 # Level I — Convening 1: The Framework at Field Scale
 
-**Duration:** Full day
+**Duration:** 360 minutes of instruction (6 hours) + 75 minutes of breaks (about 7 hours 15 minutes on site)
 **Artifact:** Field position statement
 
 ## Objective
@@ -10,7 +10,7 @@ requires, and which of those functions currently have no owner.
 
 ---
 
-## 1. Frame — Nobody's Job (60 min)
+## 1. Frame — Nobody's Job (50 min)
 
 Deliver the disclosure. Then the premise:
 
@@ -25,7 +25,7 @@ State the terminal position of the package:
 
 ---
 
-## 2. Build — The Five Field Functions (120 min)
+## 2. Build — The Five Field Functions, part 1 (40 min)
 
     VERSION AUTHORITY
       Which document governs when two disagree, and who says so.
@@ -53,7 +53,19 @@ finding rather than a failure of the room.
 
 ---
 
-## 3. Contest — Is Field Governance Premature? (90 min)
+## Morning break (15 min)
+
+Not counted in stage time.
+
+---
+
+## 3. Build — The Five Field Functions, part 2 (65 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 4. Contest — Is Field Governance Premature?, part 1 (25 min)
 
 - **Participant A:** Governance instruments for an unvalidated single-author
   framework are disproportionate. Build them if and when a literature exists.
@@ -68,7 +80,19 @@ finding rather than a failure of the room.
 
 ---
 
-## 4. Apply — Field Position Statement (120 min)
+## Lunch (45 min)
+
+Not counted in stage time. Do not schedule working lunches.
+
+---
+
+## 5. Contest — Is Field Governance Premature?, part 2 (50 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 6. Apply — Field Position Statement, part 1 (40 min)
 
     FIELD POSITION STATEMENT
 
@@ -91,7 +115,19 @@ does not state its limits will exceed them.
 
 ---
 
-## 5. Propagate (30 min)
+## Afternoon break (15 min)
+
+Not counted in stage time.
+
+---
+
+## 7. Apply — Field Position Statement, part 2 (65 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 8. Propagate (25 min)
 
 **Say:**
 

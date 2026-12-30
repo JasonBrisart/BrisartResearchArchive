@@ -13,12 +13,13 @@ Depends on: biometrics.engine.face_finder. Standard library: unittest.
 
 Settings / parameters
 ---------------------
-Pictures are drawn 640x360 BGRA: a blue-gray background darkening to the left with skin-coloured
-ellipses for faces.
+Pictures are drawn 640x360 BGRA: a blue-gray background darkening to the left with shaded skin-coloured
+ellipses with dark eyes and mouth for faces, and flat skin-coloured walls.
 
 Edge cases
 ----------
-No faces; a long thin skin-coloured strip (an arm) is not a face; gray frames.
+No faces; a long thin skin-coloured strip (an arm) is not a face; a flat
+skin-coloured wall with face proportions is not a face; gray frames.
 
 Known limitations
 -----------------
@@ -36,15 +37,23 @@ SKIN = (120, 150, 210)      # B, G, R
 BACK = (140, 110, 90)
 
 
-def picture(faces=(), strips=(), width=640, height=360):
+def picture(faces=(), strips=(), walls=(), width=640, height=360):
     row = b"".join(bytes(int(c * (0.35 + 0.65 * x / width)) for c in BACK) + b"\0" for x in range(width))
     raw = bytearray(row * height)                       # a dark-to-light background, so frames are not flat
     for cx, cy, rx, ry in faces:
         for y in range(max(0, cy - ry), min(height, cy + ry)):
             for x in range(max(0, cx - rx), min(width, cx + rx)):
-                if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1:
-                    raw[(y * width + x) * 4:(y * width + x) * 4 + 3] = bytes(SKIN)
-    for x0, y0, x1, y1 in strips:
+                d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+                if d <= 1:
+                    shade = 1.0 - 0.25 * d                  # rounded, lit from the front
+                    colour = bytes(int(c * shade) for c in SKIN)
+                    for fx, fy, frx, fry in ((cx - rx // 2.5, cy - ry // 4, rx // 5, ry // 10),
+                                             (cx + rx // 2.5, cy - ry // 4, rx // 5, ry // 10),
+                                             (cx, cy + ry // 2, rx // 3, ry // 12)):   # eyes and mouth
+                        if ((x - fx) / max(1, frx)) ** 2 + ((y - fy) / max(1, fry)) ** 2 <= 1:
+                            colour = bytes((40, 40, 50))
+                    raw[(y * width + x) * 4:(y * width + x) * 4 + 3] = colour
+    for x0, y0, x1, y1 in tuple(strips) + tuple(walls):
         for y in range(y0, y1):
             for x in range(x0, x1):
                 raw[(y * width + x) * 4:(y * width + x) * 4 + 3] = bytes(SKIN)
@@ -52,6 +61,12 @@ def picture(faces=(), strips=(), width=640, height=360):
 
 
 class FaceFinderTests(unittest.TestCase):
+    def test_a_flat_skin_coloured_wall_is_not_a_face(self):
+        boxes = ff.find_faces(picture([(330, 200, 40, 52)], walls=[(20, 20, 140, 170)]))
+        self.assertEqual(len(boxes), 1)                              # the face, not the beige wall
+        l, t, r, b = boxes[0]
+        self.assertTrue(l <= 330 <= r and t <= 200 <= b)
+
     def test_every_face_is_found_anywhere(self):
         faces = [(80, 100, 35, 45), (330, 220, 40, 52), (560, 120, 30, 40), (200, 300, 25, 33)]
         boxes = ff.find_faces(picture(faces))

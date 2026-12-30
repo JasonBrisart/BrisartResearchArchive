@@ -3,8 +3,8 @@
 **Unit title:** Guessing What Comes Next
 
 **Sessions:** 6
-**Session length:** 20-25 minutes
-**Suggested pacing:** Two weeks, three sessions per week
+**Session length:** 30 minutes
+**Suggested pacing:** Three weeks at three 30-minute slots per week (Mon/Wed/Fri)
 
 ---
 
@@ -74,3 +74,27 @@ Band B starts from these and adds **right now** and **carry forward**.
 - One small object to pass (Day 6)
 
 Total prep: about five minutes per session.
+
+## School calendar
+
+Every slot is one 30-minute class period. Lessons and check periods are the same length, so the unit drops straight into a timetable. This calendar is shared with SST Fast.
+
+**Default:** 3 periods per week (Mon/Wed/Fri). **Total:** 7 periods across 3 weeks (9 slots, 2 spare for catch-up).
+
+| Period | Week | Content |
+|---:|---:|---|
+| 1 | 1 | Day 1 |
+| 2 | 1 | Day 2 |
+| 3 | 1 | Day 3 |
+| 4 | 2 | Day 4 |
+| 5 | 2 | Day 5 |
+| 6 | 2 | Day 6 |
+| 7 | 3 | Check: drawing task |
+
+**Check periods** (30 min): 5 setup, 10 drawing task, 2 micro-lessons x 5, 5 close. Micro-lessons in a check period are chosen from the band's `micro_lessons/` folder to reteach whatever the quiz shows is weakest.
+
+**Kindergarten:** run each 30-minute slot as two 15-minute sittings on the same day (Hook, Name and Work first; Compare and Carry later). Open each sitting with something children handle or move. Grades 1-2 run the lesson in one sitting.
+
+## Assessment (shared standard)
+
+Band A is not graded. The teacher keeps an observation checklist (Secure / Developing / Not yet for each skill) during Day 6, then runs the 10-minute loop drawing task in the check period after Day 6. The home activity is optional and nothing is returned.

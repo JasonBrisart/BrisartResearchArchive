@@ -1,6 +1,6 @@
 # Level H — Module 6: Research Programs and Their Failure Modes
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 **Artifact:** Program memo
 
 ## Objective
@@ -16,7 +16,7 @@ Participants design a multi-year line of work whose value does not depend on the
 
 ---
 
-## 2. Build — Five Program Failure Modes (50 min)
+## 2. Build — Five Program Failure Modes (45 min)
 
 **Failure 1 — Single-point dependency.** Every project assumes the framework is correct. One refutation ends the program and everyone in it.
 *Structural fix:* adjudication designs throughout, which produce results either way.
@@ -38,7 +38,7 @@ Participants design a multi-year line of work whose value does not depend on the
 
 ---
 
-## 3. Contest — Is a Program Warranted Yet? (45 min)
+## 3. Contest — Is a Program Warranted Yet?, part 1 (20 min)
 
 - **Participant A:** Committing a lab to a program before any independent validation exists is premature. Run one adjudicating study, then decide.
 - **Participant B:** One study cannot settle it. Programs are how frameworks get properly examined, and a hedged program is the responsible vehicle.
@@ -48,7 +48,19 @@ Participants design a multi-year line of work whose value does not depend on the
 
 ---
 
-## 4. Apply — The Program Memo (55 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 4. Contest — Is a Program Warranted Yet?, part 2 (25 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 5. Apply — The Program Memo (50 min)
 
     PROGRAM MEMO
 
@@ -71,7 +83,7 @@ Participants design a multi-year line of work whose value does not depend on the
 
 ---
 
-## 5. Propagate (10 min)
+## 6. Propagate (10 min)
 
 **Say:**
 > "Next: licensing. The practical constraint most of you have not yet checked."

@@ -1,6 +1,6 @@
 # Band D — Day 7: Operationalization
 
-**Duration:** 50 min
+**Duration:** 50 minutes
 
 ---
 
@@ -10,7 +10,7 @@ Students link each variable and parameter to a measurable observable.
 
 ---
 
-## 1. Hook — The Unmeasurable Study (7 min)
+## 1. Hook — The Unmeasurable Study (5 min)
 
 Present a flawed proposal:
 
@@ -26,7 +26,7 @@ Students should identify: `Sim(t)` content never specified, `E(t)` never measure
 
 ---
 
-## 2. Name — The Testability Constraint (12 min)
+## 2. Name — The Testability Constraint (10 min)
 
 Write it:
 
@@ -72,7 +72,7 @@ Window length → defined as: _______________
 
 ---
 
-## 4. Compare — Peer Audit (9 min)
+## 4. Compare — Peer Audit (10 min)
 
 Students exchange maps and audit.
 
@@ -85,7 +85,7 @@ Return with written feedback on each.
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "You can now measure it. Tomorrow: three other explanations that would produce the same data."

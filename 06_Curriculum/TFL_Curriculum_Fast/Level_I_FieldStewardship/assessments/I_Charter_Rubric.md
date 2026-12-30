@@ -1,6 +1,6 @@
 # Level I — Governance Charter Rubric
 
-**Total: 100 points**
+**Assign after:** Convening 1 · **Due:** Convening 6 (charter of 6 components) · **Points:** 100 · **Weight:** 100% of level result
 
 ---
 
@@ -107,16 +107,6 @@ is a single point of failure holding the field's record.
 
 ---
 
-## Grade Bands
-
-*Applies only if both gates are met.*
-
-| Points | Level |
-|---|---|
-| 87-100 | Secure — charter is adoptable as written |
-| 73-86 | Proficient |
-| 60-72 | Developing |
-| Below 60 | Not yet proficient |
 
 ## Re-Assessment
 
@@ -135,3 +125,14 @@ is a single point of failure holding the field's record.
 
 **A charter recommending against coordinated field-level examination is a
 complete and passing artifact when its reasoning and instruments are sound.**
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 85-100 | Secure (85% and above) |
+| 65-84 | Developing (65-84%) |
+| 45-64 | Emerging (45-64%) |
+| 0-44 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

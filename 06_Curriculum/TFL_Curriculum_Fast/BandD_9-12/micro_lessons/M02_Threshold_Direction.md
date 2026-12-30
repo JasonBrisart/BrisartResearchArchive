@@ -1,6 +1,6 @@
 # Micro-Lesson D2: Threshold Direction
 
-**Duration:** 5 minutes
+**Duration:** 10 minutes
 **Band:** D (9-12)
 
 ---

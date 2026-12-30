@@ -1,0 +1,46 @@
+# Review Games: Computational Foundations
+
+## Outcome
+Audit scales, update mappings, selection rules, and stability assumptions.
+
+## Activity
+Use fictional claim cards and evidence cards. Learners match a claim only to evidence that actually supports it, leaving unmatched claims visible. Award points for justified matches, justified rejections, and justified unknowns, never for social conformity or correct guesses.
+
+## Released vocabulary
+- **role simulation:** SST’s proposed representation of a role and expected response.
+- **feedback:** response information; distinguish available, sampled, and interpreted.
+- **indicator:** a proposed measurement of a construct, not the construct itself.
+- **scope:** the conclusions a record can and cannot support.
+
+## Practice case 1: Predicted Versus Observed Feedback
+On a declared toy 0–4 acknowledgment scale, prediction 3 and observation 1 give error -2.
+
+Task: Calculate errors for prediction/observation pairs 1/3, 3/1, and 2/2. State an inference the calculation cannot support.
+
+Evidence: __________
+Reasoning: __________
+Unknown or limit: __________
+
+## Practice case 2: Interpret the Prediction-Error Equation
+Toy errors +2 and -2 have mean signed error 0 and mean absolute error 2.
+
+Task: Explain the cancellation and specify an additional summary with a limitation.
+
+Evidence: __________
+Reasoning: __________
+Unknown or limit: __________
+
+## Practice case 3: Specify a Rival Explanation
+SST and a simple rating-update model predict the same next rating in the current task.
+
+Task: Find a manipulation producing different declared predictions, or explain why the task cannot discriminate.
+
+Evidence: __________
+Reasoning: __________
+Unknown or limit: __________
+
+## Self-check and recovery
+The record separates facts from interpretations, includes a new application, and leaves a genuine unknown open. If not, use the reteaching activity before another case. Keep the original response.
+
+## Scope
+Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.

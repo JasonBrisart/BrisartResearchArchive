@@ -1,6 +1,6 @@
 # Band C — Day 6: Contradiction
 
-**Duration:** 45 min
+**Duration:** 50 minutes
 **Materials:** Index cards with patterns
 
 ---
@@ -11,7 +11,7 @@ Students observe that contradiction drives revision or suppression rather than i
 
 ---
 
-## 1. Hook — The Pattern Trial (8 min)
+## 1. Hook — The Pattern Trial (10 min)
 
 Run a clean pattern-break trial.
 
@@ -27,7 +27,7 @@ Typical result: prediction of "circle" drops after the square, then climbs back.
 
 ---
 
-## 2. Name — What Contradiction Does (12 min)
+## 2. Name — What Contradiction Does (10 min)
 
 Write the definition:
 
@@ -71,7 +71,7 @@ Pool the class numbers.
 
 ---
 
-## 4. Compare — The Count (8 min)
+## 4. Compare — The Count (10 min)
 
 **Ask:**
 > "How many contradictions did it take?"
@@ -83,7 +83,7 @@ Answers will cluster above one.
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Tomorrow: why the old prediction came back at all. It has a name."
@@ -92,7 +92,7 @@ Answers will cluster above one.
 
 ## Assessment
 
-Administer **Quiz 2** at the start of Day 7.
+**Quiz 2** runs in its own check period after Day 7 (see the band calendar).
 
 ## Instructor Notes
 

@@ -1,6 +1,6 @@
 # Level E — Session 4: The Temporal Window
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 
 ## Objective
 
@@ -8,7 +8,7 @@ Students distinguish update rate from content duration and evaluate the window s
 
 ---
 
-## 1. Frame — A Number Worth Questioning (8 min)
+## 1. Frame — A Number Worth Questioning (10 min)
 
 Write: `TEMPORAL WINDOW ≈ 100-300 ms`
 
@@ -17,7 +17,7 @@ Write: `TEMPORAL WINDOW ≈ 100-300 ms`
 
 ---
 
-## 2. Build — What Happens Inside a Window (22 min)
+## 2. Build — What Happens Inside a Window (20 min)
 
 Write the execution order:
 
@@ -40,7 +40,7 @@ Write: `update rate ≠ content duration`
 
 ---
 
-## 3. Contest — Defend the Interval (22 min)
+## 3. Contest — Defend the Interval (20 min)
 
 Assigned in advance. Two students argue:
 
@@ -58,7 +58,7 @@ Most claims require only discreteness. That is worth discovering.
 
 ---
 
-## 4. Apply — Window Estimation and Its Limits (18 min)
+## 4. Apply — Window Estimation and Its Limits (20 min)
 
 Students estimate window counts at 200 ms for four events of their choosing, then answer:
 

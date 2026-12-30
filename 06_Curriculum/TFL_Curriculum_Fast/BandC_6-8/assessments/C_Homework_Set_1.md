@@ -1,6 +1,6 @@
 # Band C — Homework Set 1
 
-**Assign after:** Day 2 · **Due:** Day 4 · **Points:** 15
+**Assign after:** Day 2 · **Due:** Day 4 · **Time:** 25 minutes · **Points:** 15 · **Weight:** 5% of band grade
 
 ---
 
@@ -74,3 +74,14 @@ E(t) does NOT: __________________________________
 | 1 | 6 | Both moments complete; `Sim(t)` specific and checkable |
 | 2 | 5 | Four estimates reasonable; explains update rate ≠ content duration |
 | 3 | 4 | States persistence gating; states it does not build the prediction or judge accuracy |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 13-15 | Secure (85% and above) |
+| 10-12 | Developing (65-84%) |
+| 7-9 | Emerging (45-64%) |
+| 0-6 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

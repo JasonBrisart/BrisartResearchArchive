@@ -1,6 +1,6 @@
 # Band C — Day 2: The Temporal Window
 
-**Duration:** 45 min
+**Duration:** 50 minutes
 **Materials:** Timer with second hand
 
 ---
@@ -11,7 +11,7 @@ Students understand the update interval and distinguish it from the duration of 
 
 ---
 
-## 1. Hook — How Fast? (6 min)
+## 1. Hook — How Fast? (5 min)
 
 **Say:**
 > "How many times per second do you think your experience updates?"
@@ -28,7 +28,7 @@ Demonstrate: tap the desk about five times per second.
 
 ---
 
-## 2. Name — The Window (12 min)
+## 2. Name — The Window (15 min)
 
 Write:
 
@@ -80,7 +80,7 @@ Students write a short answer.
 
 ---
 
-## 4. Compare — Where It Changed (8 min)
+## 4. Compare — Where It Changed (10 min)
 
 Collect examples where a prediction changed mid-event.
 
@@ -94,7 +94,7 @@ There is no exact answer. The point is recognizing that change happens **across*
 
 ---
 
-## 5. Carry (4 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Tomorrow: a rule about what counts as a real simulation. Some of what you wrote yesterday won't qualify."

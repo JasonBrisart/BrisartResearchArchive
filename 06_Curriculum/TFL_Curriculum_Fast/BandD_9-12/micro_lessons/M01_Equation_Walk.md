@@ -1,6 +1,6 @@
 # Micro-Lesson D1: Equation Walk
 
-**Duration:** 8 minutes
+**Duration:** 10 minutes
 **Band:** D (9-12)
 
 ---

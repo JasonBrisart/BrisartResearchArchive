@@ -1,6 +1,6 @@
 # Level G — Seminar 10: Defense
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 
 ## Objective
 
@@ -26,9 +26,9 @@ Restate the gate:
 
 ---
 
-## 2. Defenses (100 min)
+## 2. Defenses, part 1 (60 min)
 
-Each participant: 8 minutes presenting, 8 minutes defending.
+Each participant: 8 minutes presenting, 8 minutes defending. One panel holds 6 participants in the 105-minute block; use parallel panels beyond that.
 
 **Presentation covers, in order:**
 
@@ -49,7 +49,19 @@ Each participant: 8 minutes presenting, 8 minutes defending.
 
 ---
 
-## 3. Close (35 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 3. Defenses, part 2 (45 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 4. Close (40 min)
 
 Collect proposals.
 

@@ -1,6 +1,6 @@
 # Band D — Day 3: Weights and Behavior
 
-**Duration:** 50 min
+**Duration:** 50 minutes
 
 ---
 
@@ -10,7 +10,7 @@ Students predict system behavior from parameter changes.
 
 ---
 
-## 1. Hook — Predict Before Computing (6 min)
+## 1. Hook — Predict Before Computing (5 min)
 
 **Say:**
 > "`w2` doubles. Everything else holds. What changes?"
@@ -22,7 +22,7 @@ Take predictions before any analysis.
 
 ---
 
-## 2. Name — The Control Parameters (12 min)
+## 2. Name — The Control Parameters (10 min)
 
 Write the full parameter set:
 
@@ -85,7 +85,7 @@ This is the most common Band D reversal error. Address it directly:
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Tomorrow: the question from Day 2. Why `E(t)` isn't in the integration function."
@@ -94,4 +94,4 @@ This is the most common Band D reversal error. Address it directly:
 
 ## Assessment
 
-Administer **Quiz 1** at the start of Day 4.
+**Quiz 1** runs in its own check period after this lesson (see the band calendar).

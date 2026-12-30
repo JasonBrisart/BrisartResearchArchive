@@ -1,6 +1,6 @@
 # Band D — Day 9: Adjudication
 
-**Duration:** 50 min
+**Duration:** 50 minutes
 
 ---
 
@@ -10,11 +10,7 @@ Students design a study capable of distinguishing TFL from alternatives.
 
 ---
 
-## 1. Quiz 2 (10 min)
-
----
-
-## 2. Name — Design Requirements (10 min)
+## 1. Name — Design Requirements (10 min)
 
 Write what an adjudicating design requires:
 
@@ -32,7 +28,7 @@ Write what an adjudicating design requires:
 
 ---
 
-## 3. Work — Study Design (23 min)
+## 2. Work — Study Design (30 min)
 
 Students draft a complete design.
 
@@ -64,13 +60,17 @@ The four prediction lines must **differ from each other**. Identical predictions
 
 ---
 
-## 4. Compare — Design Critique (5 min)
+## 3. Compare — Design Critique (5 min)
 
 Take one design and critique it as a class against the six requirements.
 
 ---
 
-## 5. Carry (2 min)
+## 4. Carry (5 min)
 
 **Say:**
 > "Tomorrow: the requirement most people skip. What result would make you abandon the model."
+
+## Instructor Notes
+
+- Quiz 2 now runs in its own check period before this lesson (see the band calendar). Nothing was removed from the quiz.

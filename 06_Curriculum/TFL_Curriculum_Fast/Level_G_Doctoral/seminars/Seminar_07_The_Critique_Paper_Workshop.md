@@ -1,6 +1,6 @@
 # Level G — Seminar 7: The Critique Paper Workshop
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 
 ## Objective
 
@@ -21,7 +21,7 @@ Three qualifying forms:
 
 ---
 
-## 2. Workshop — Round One (65 min)
+## 2. Workshop — Round One (60 min)
 
 Papers distributed in advance and read before the meeting.
 
@@ -41,7 +41,13 @@ Four papers workshopped, fifteen minutes each.
 
 ---
 
-## 3. Workshop — Round Two (55 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 3. Workshop — Round Two (50 min)
 
 Remaining papers, same protocol.
 

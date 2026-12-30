@@ -1,6 +1,6 @@
 # Level E — Session 12: Scope and Invalid Application
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 
 ## Objective
 
@@ -26,7 +26,7 @@ Valid: 1 and 3. Invalid: 2, 4, 5, 6.
 
 ---
 
-## 2. Build — The Rejection Criteria (22 min)
+## 2. Build — The Rejection Criteria (20 min)
 
     NOT DEFINED TO MODEL
       long-term memory consolidation
@@ -74,7 +74,7 @@ Let the room argue. Productive resolution: it depends on whether identifiable si
 
 ---
 
-## 4. Apply — Formal Rejection Writing (18 min)
+## 4. Apply — Formal Rejection Writing (20 min)
 
 Three invalid proposals, each rejected formally.
 

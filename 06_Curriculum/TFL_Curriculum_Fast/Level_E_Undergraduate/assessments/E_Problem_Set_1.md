@@ -1,6 +1,6 @@
 # Level E — Problem Set 1
 
-**Assign after:** Session 4 · **Due:** Session 6 · **Points:** 25
+**Assign after:** Session 4 · **Due:** Session 6 · **Points:** 25 · **Weight:** 6% of course grade
 
 ## Reminder
 You are never graded on whether a prediction was correct, or on whether you conclude the framework is right.
@@ -57,3 +57,14 @@ In three sentences, state TFL's current epistemic status accurately, without ove
 | 2 | 7 | (b) distinguishes update rate from content duration; (c) correctly separates interval-dependent from discreteness-dependent claims |
 | 3 | 6 | States exclusive persistence gating; states it neither builds the prediction nor indicates accuracy |
 | 4 | 4 | Specified and falsifiable in principle; not independently validated; neither claim inflated |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 22-25 | Secure (85% and above) |
+| 17-21 | Developing (65-84%) |
+| 12-16 | Emerging (45-64%) |
+| 0-11 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

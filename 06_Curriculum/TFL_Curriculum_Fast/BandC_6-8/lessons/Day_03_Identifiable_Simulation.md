@@ -1,6 +1,6 @@
 # Band C — Day 3: Simulation Must Be Identifiable
 
-**Duration:** 45 min
+**Duration:** 50 minutes
 **Materials:** Notebooks, chart paper
 
 ---
@@ -11,7 +11,7 @@ Students learn that `Sim(t)` requires stateable content, and that vague feelings
 
 ---
 
-## 1. Hook — Two Statements (6 min)
+## 1. Hook — Two Statements (5 min)
 
 Write both on the board:
 
@@ -30,7 +30,7 @@ Let them argue. Then resolve.
 
 ---
 
-## 2. Name — The Identifiability Rule (12 min)
+## 2. Name — The Identifiability Rule (15 min)
 
 **Say:**
 > "`Sim(t)` is a specific hypothesis about what comes next. Simulation content must be identifiable — you have to be able to state what it was."
@@ -51,7 +51,7 @@ No  → this model doesn't apply
 
 ---
 
-## 3. Work — The Sharpening Exercise (16 min)
+## 3. Work — The Sharpening Exercise (15 min)
 
 **Part A (8 min)** — Students write five vague statements about expectations they've had. Deliberately vague.
 
@@ -70,7 +70,7 @@ Checkable? Yes / No
 
 ---
 
-## 4. Compare — The Unsharpenable Ones (8 min)
+## 4. Compare — The Unsharpenable Ones (10 min)
 
 Collect statements students could not sharpen.
 
@@ -82,7 +82,7 @@ Collect statements students could not sharpen.
 
 ---
 
-## 5. Carry (3 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Tomorrow: what decides whether a simulation survives into the next window. It's `E(t)`, and it works differently than people assume."

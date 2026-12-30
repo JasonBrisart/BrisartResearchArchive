@@ -1,17 +1,17 @@
 # Band B — Day 8: The Whole Loop
 
-**Duration:** 35-40 min
-**Materials:** Chart paper, unit task handout
+**Duration:** 45 minutes
+**Materials:** Chart paper
 
 ---
 
 ## Objective
 
-Students assemble all five parts into a complete loop and complete the unit task.
+Students assemble all five parts into a complete loop and rehearse a full trace. The unit task follows in its own check period.
 
 ---
 
-## 1. Hook — Build It From Memory (6 min)
+## 1. Hook — Build It From Memory (5 min)
 
 **Say:**
 > "Notebooks closed. Someone give me the first part."
@@ -33,7 +33,7 @@ Target:
 
 ---
 
-## 2. Name — The Five Ideas (6 min)
+## 2. Name — The Five Ideas (5 min)
 
 Number them on the chart:
 
@@ -50,19 +50,21 @@ Number them on the chart:
 
 ---
 
-## 3. Work — Unit Task (20 min)
+## 3. Work — Practice Trace (25 min)
 
-Administer the **Unit Task: Loop Trace**.
+Pairs trace one practice moment through all five ideas before the unit task. Use a shared moment, not a personal one:
 
-Students work individually. Circulate but do not supply content.
+> "The class hears the fire-drill bell during reading time."
+
+Each pair writes one line per idea from the Name step, in order. The second student checks that each line hands something to the next line.
+
+Circulate but do not supply content.
 
 **Prompts you may give:**
 - "Where did that expectation come from?"
 - "What did the previous moment hand you?"
 
-**Prompts you may not give:**
-- Any suggestion of what to write
-- Confirmation that an answer is correct
+The **Unit Task: Loop Trace** runs in its own check period after this lesson (see the band calendar). This practice is the rehearsal for it.
 
 ---
 
@@ -75,7 +77,7 @@ With permission, put one completed trace on the board.
 
 ---
 
-## 5. Carry — Beyond the Unit (3 min)
+## 5. Carry — Beyond the Unit (5 min)
 
 **Say:**
 > "It's running right now. It was running before this unit and it doesn't stop when the unit ends. The only difference is that now you can see it."

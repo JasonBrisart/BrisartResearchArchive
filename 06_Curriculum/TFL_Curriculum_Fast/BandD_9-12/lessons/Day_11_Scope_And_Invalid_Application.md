@@ -1,6 +1,6 @@
 # Band D — Day 11: Scope and Invalid Application
 
-**Duration:** 50 min
+**Duration:** 50 minutes
 
 ---
 
@@ -10,7 +10,7 @@ Students identify invalid applications and explain the basis for rejection.
 
 ---
 
-## 1. Hook — Four Proposals (8 min)
+## 1. Hook — Four Proposals (10 min)
 
 Present four study proposals. Students judge validity.
 
@@ -35,7 +35,7 @@ Valid: 1 and 3. Invalid: 2 and 4.
 
 ---
 
-## 2. Name — The Rejection Criteria (13 min)
+## 2. Name — The Rejection Criteria (10 min)
 
 Write the full exclusion set:
 
@@ -69,7 +69,7 @@ DOES NOT ATTRIBUTE
 
 ---
 
-## 3. Work — Rejection Writing (21 min)
+## 3. Work — Rejection Writing (20 min)
 
 Students write formal rejections for three invalid proposals.
 
@@ -88,7 +88,7 @@ The last line requires recognizing that exclusion isn't dismissal — it points 
 
 ---
 
-## 4. Compare — The Hardest Case (6 min)
+## 4. Compare — The Hardest Case (5 min)
 
 Discuss a genuinely borderline proposal — for example, a study of expectations over a single school day.
 
@@ -99,7 +99,7 @@ Let them argue. The productive resolution: it depends on whether identifiable si
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Final session. You'll design a study, state what would kill it, and correctly reject something. All three are required."

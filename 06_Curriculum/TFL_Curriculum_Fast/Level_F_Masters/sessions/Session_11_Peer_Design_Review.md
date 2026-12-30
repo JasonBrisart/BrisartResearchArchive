@@ -1,6 +1,6 @@
 # Level F — Session 11: Peer Design Review
 
-**Duration:** 100 min
+**Duration:** 140 minutes of instruction + one 10-minute break (one 150-minute weekly meeting)
 
 ## Objective
 
@@ -8,7 +8,7 @@ Students conduct a formal, structured audit of another student's complete design
 
 ---
 
-## 1. Frame — Return the First Drafts (12 min)
+## 1. Frame — Return the First Drafts (10 min)
 
 Hand back the Session 1 measurement maps with their partner's original markings.
 
@@ -54,9 +54,9 @@ Reviews follow a fixed structure, distributed as a template.
 
 ---
 
-## 3. Apply — The Review (45 min)
+## 3. Apply — The Review, part 1 (40 min)
 
-Two rounds. Each student reviews one design in writing (20 min), then a second in a paired verbal round (15 min), with 10 minutes for authors to record and question.
+Two rounds, inside the Apply block. Each student reviews one design in writing (20 min), then a second in a paired verbal round (15 min), with 10 minutes for authors to record and question.
 
 **Rules:**
 - Authors do not defend during the written round
@@ -65,7 +65,19 @@ Two rounds. Each student reviews one design in writing (20 min), then a second i
 
 ---
 
-## 4. Contest — Calibration (18 min)
+## Break (10 min)
+
+Required. Not counted in stage time.
+
+---
+
+## 4. Apply — The Review, part 2 (45 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 5. Contest — Calibration (20 min)
 
 Instructor selects two reviews: one that found a real fatal flaw, one that was polite and missed it. Read both anonymously.
 
@@ -74,7 +86,7 @@ Instructor selects two reviews: one that found a real fatal flaw, one that was p
 
 ---
 
-## 5. Propagate (5 min)
+## 6. Propagate (5 min)
 
 **Say:**
 > "Revise against your reviews. Next session you defend the result."

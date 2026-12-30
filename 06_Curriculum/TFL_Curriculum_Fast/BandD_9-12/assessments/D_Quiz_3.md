@@ -1,6 +1,6 @@
 # Band D — Quiz 3: Falsification and Scope
 
-**After:** Day 11 · **Duration:** 12 min · **Points:** 20
+**When:** Check period after Day 11 · **Duration:** 15 minutes · **Points:** 20 · **Weight:** 5% of band grade
 
 ---
 

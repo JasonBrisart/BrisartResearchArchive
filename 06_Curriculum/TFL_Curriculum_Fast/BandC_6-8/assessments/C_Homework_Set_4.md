@@ -1,6 +1,6 @@
 # Band C — Homework Set 4
 
-**Assign after:** Day 9 · **Due:** Day 10 · **Points:** 15
+**Assign after:** Day 9 · **Due:** Day 10 · **Time:** 25 minutes · **Points:** 15 · **Weight:** 5% of band grade
 
 ---
 
@@ -69,3 +69,14 @@ _________________________________________________
 | 1 | 6 | A = rapid resolution, B = sustained recurrence, C = escalation; conditions correct |
 | 2 | 4 | Both scenarios genuinely match their dynamic |
 | 3 | 5 | Rows 2, 4, 5 marked OUTSIDE; explanation cites timescale, group level, or neural implementation |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 13-15 | Secure (85% and above) |
+| 10-12 | Developing (65-84%) |
+| 7-9 | Emerging (45-64%) |
+| 0-6 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

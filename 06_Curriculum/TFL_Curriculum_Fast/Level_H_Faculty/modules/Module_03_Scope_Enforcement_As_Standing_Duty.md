@@ -1,6 +1,6 @@
 # Level H — Module 3: Scope Enforcement as a Standing Duty
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 **Artifact:** Scope-enforcement procedure
 
 ## Objective
@@ -19,7 +19,7 @@ Participants build a procedure that stops invalid applications reliably, includi
 
 ---
 
-## 2. Build — The Enforcement Hierarchy (50 min)
+## 2. Build — The Enforcement Hierarchy (45 min)
 
 **Tier 1 — Structural prevention.** Scope rejection is a required section in every artifact your lab or course produces. The invalid proposal never gets written because the form demands its own boundary check.
 
@@ -40,7 +40,7 @@ Participants build a procedure that stops invalid applications reliably, includi
 
 ---
 
-## 3. Contest — Is Blanket Rejection Too Rigid? (45 min)
+## 3. Contest — Is Blanket Rejection Too Rigid?, part 1 (20 min)
 
 - **Participant A:** A total clinical prohibition prevents legitimate exploratory work that might eventually establish a valid application.
 - **Participant B:** The framework supplies no diagnostic criteria and no therapeutic mechanism. There is nothing to explore from within the framework; establishing such content would be building a different framework.
@@ -50,7 +50,19 @@ Participants build a procedure that stops invalid applications reliably, includi
 
 ---
 
-## 4. Apply — Write the Procedure (55 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 4. Contest — Is Blanket Rejection Too Rigid?, part 2 (25 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 5. Apply — Write the Procedure (50 min)
 
     SCOPE-ENFORCEMENT PROCEDURE
 
@@ -79,7 +91,7 @@ Peer audit against one test: could a colleague apply this to a proposal you have
 
 ---
 
-## 5. Propagate (10 min)
+## 6. Propagate (10 min)
 
 **Say:**
 > "Next: the syllabus. Same discipline, applied to a whole course."

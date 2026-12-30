@@ -1,6 +1,6 @@
 # Micro-Lesson C3: Threshold Walk
 
-**Duration:** 7 minutes
+**Duration:** 10 minutes
 **Band:** C (6-8)
 **Materials:** Board
 

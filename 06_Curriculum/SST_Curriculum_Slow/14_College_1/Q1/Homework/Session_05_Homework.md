@@ -1,0 +1,37 @@
+# Session 5 Homework: More Than One Interpretation - Repair
+
+**14_College_1** · Quarter 1 · **Points: 5**
+
+Learner code: __________  Date set: ________  Due: ________
+
+Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+
+## 1. Recall *(1 point)*
+
+Recall the distinction from memory: What else could explain the response? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+
+## 2. The task *(2 points)*
+
+Write three explanations for a delayed fictional reply and an observation that could distinguish two. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+
+Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+
+## 3. Explain it *(1 point)*
+
+Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+
+## 4. Carry forward *(1 point)*
+
+Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+
+## How this is marked
+
+| Element | Points |
+|---|---|
+| Attempted and handed in | 2 |
+| Initial record preserved before revision or reveal where applicable | 1 |
+| Reasoning shown rather than asserted | 2 |
+| Total | 5 |
+
+You may revise and resubmit once. Do not score whether the prediction came true.
+

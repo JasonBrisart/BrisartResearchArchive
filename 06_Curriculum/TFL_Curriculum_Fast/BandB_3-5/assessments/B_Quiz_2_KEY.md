@@ -1,10 +1,10 @@
 # Band B — Quiz 2 ANSWER KEY
 
-**Total: 12 points**
+**When:** Check period after Day 6 · **Duration:** 10 minutes · **Points:** 10 · **Weight:** 15% of band grade
 
 ---
 
-**1.** (3 points)
+**1.** (2 points)
 
 Full credit for any answer stating that being wrong **does not instantly erase** a prediction, and that it can return.
 
@@ -12,9 +12,9 @@ Sample full-credit answers:
 - "It doesn't get deleted right away. It came back even after the square."
 - "One wrong time isn't enough to change it."
 
-**2 points:** Says the prediction came back, without the point about deletion.
+**1 point:** Says the prediction came back, without the point about deletion.
 
-**1 point:** Describes the activity without drawing a conclusion.
+**0 points:** Describes the activity without drawing a conclusion.
 
 ---
 
@@ -27,7 +27,7 @@ Incorrect: b
 
 ---
 
-**3.** (3 points)
+**3.** (2 points)
 
 Full credit requires **yes** plus the surprise test.
 
@@ -67,3 +67,14 @@ Accept: how important it was, how strongly it hit me, how much I cared about it.
 | Q4 or Q5 | Micro-Lesson B4 (Stuck Versus Right) — highest priority |
 
 Q4 and Q5 test the central distinction of the curriculum. If more than a third of the class misses either, re-teach before the unit task.
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 9-10 | Secure (85% and above) |
+| 7-8 | Developing (65-84%) |
+| 5-6 | Emerging (45-64%) |
+| 0-4 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

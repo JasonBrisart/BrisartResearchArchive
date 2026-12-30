@@ -1,6 +1,7 @@
 # Level F — Final Study Design
 
-**Due and defended:** Session 12 · **Points:** 100 · **Weight:** 45% of course grade
+**Assign after:** Session 9 · **Due:** Session 12 (written design 70, oral defense 30) · **Points:** 100 · **Weight:** 45% of course grade
+**Length:** 3000-4500 words plus appendices
 
 ---
 
@@ -100,16 +101,6 @@ All ten prespecified items.
 
 ---
 
-## Grade Bands
-
-*Applies only if the executability gate is met.*
-
-| Points | Level |
-|---|---|
-| 87-100 | Secure — ready for Level G |
-| 73-86 | Proficient |
-| 60-72 | Developing |
-| Below 60 | Not yet proficient |
 
 ## Re-Assessment
 
@@ -120,3 +111,14 @@ Gate failure permits one revision within two weeks, addressing every clarificati
 Whether the design would vindicate or refute the framework · topic selection · funding feasibility · sample size ambition · writing polish beyond intelligibility
 
 **A design whose author expects it to refute TFL is scored identically to one expecting support. Several of the strongest submissions each term are of the first kind.**
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 85-100 | Secure (85% and above) |
+| 65-84 | Developing (65-84%) |
+| 45-64 | Emerging (45-64%) |
+| 0-44 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

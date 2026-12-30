@@ -1,6 +1,6 @@
 # Band D — Day 2: The Integration Function
 
-**Duration:** 50 min
+**Duration:** 50 minutes
 
 ---
 
@@ -10,7 +10,7 @@ Students read, decode, and apply the integration relation.
 
 ---
 
-## 1. Hook — What's Missing? (6 min)
+## 1. Hook — What's Missing? (5 min)
 
 Write:
 
@@ -33,7 +33,7 @@ Three, plus `F(t)` as output. Four total.
 
 ---
 
-## 2. Name — Reading the Relation (14 min)
+## 2. Name — Reading the Relation (15 min)
 
 Decode it term by term.
 
@@ -85,7 +85,7 @@ Students then work four cases:
 
 ---
 
-## 4. Compare — Case C (8 min)
+## 4. Compare — Case C (5 min)
 
 Focus on the simulation-dominant case.
 
@@ -99,7 +99,7 @@ Steer toward: prediction-driven interpretation, input mattering less, expectatio
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Tomorrow: what happens to system behavior when these weights shift."

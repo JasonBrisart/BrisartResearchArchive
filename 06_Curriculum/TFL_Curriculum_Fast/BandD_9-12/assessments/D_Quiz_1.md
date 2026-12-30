@@ -1,6 +1,6 @@
 # Band D — Quiz 1: Structure and Weights
 
-**After:** Day 3 · **Duration:** 12 min · **Points:** 20
+**When:** Check period after Day 3 · **Duration:** 15 minutes · **Points:** 20 · **Weight:** 5% of band grade
 
 ---
 

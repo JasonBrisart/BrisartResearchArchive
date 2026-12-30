@@ -1,5 +1,7 @@
 # Band A Home Activity
 
+**When:** Sent home after Day 6 · **Time:** 10 minutes · **Scoring:** Not graded; nothing is returned
+
 **Format:** Oral. No writing required. No return submission.
 
 ---

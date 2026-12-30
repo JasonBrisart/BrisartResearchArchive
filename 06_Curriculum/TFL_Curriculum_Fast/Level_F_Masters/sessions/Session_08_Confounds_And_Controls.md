@@ -1,6 +1,6 @@
 # Level F — Session 8: Confounds and Controls
 
-**Duration:** 100 min
+**Duration:** 140 minutes of instruction + one 10-minute break (one 150-minute weekly meeting)
 
 ## Objective
 
@@ -58,7 +58,15 @@ Designers may not defend during the attack. They take notes and respond at the e
 
 ---
 
-## 4. Apply — Confound Table (25 min)
+## Break (10 min)
+
+Required. Not counted in stage time.
+
+---
+
+## 4. Apply — Confound Table (65 min)
+
+**Includes 40 minutes of supervised design lab:** after the activity below, students work on their own study design with instructor consultation. Each student leaves with one written revision to their design log.
 
     | Confound | Present in my design? | Control specified | Residual risk |
 

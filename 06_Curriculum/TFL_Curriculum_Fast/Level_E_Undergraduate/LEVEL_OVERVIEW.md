@@ -48,12 +48,12 @@ Students arriving from K-12 Band D may place into Session 4 or Session 6 using t
 
 ## Assessment Summary
 
-| Instrument | Weight | When |
-|---|---|---|
-| Problem sets (4) | 24% | After Sessions 4, 7, 10, 12 |
-| Midterm examination | 20% | After Session 7 |
-| Critique memo | 16% | After Session 11 |
-| Final examination | 40% | Session 14 |
+| Instrument | Points | Time | When | Weight |
+|---|---|---|---|---|
+| Problem sets (4) | 25 each | outside class | After Sessions 4, 7, 10, 12; due 2 sessions later | 24% (6% each) |
+| Midterm examination | 60 | 65 min | Own meeting after Session 8 | 20% |
+| Critique memo | 40 | outside class | Session 11, due Session 13 | 16% |
+| Final examination | 100 | 65 min | Inside Session 14 | 40% |
 
 **Gate requirement:** The final does not pass without a stated falsification condition naming an observation that could actually occur.
 
@@ -81,3 +81,9 @@ Students finishing Level E should be able to:
 - Correctly reject an invalid application and name the boundary
 
 Level F begins from these and adds measurement at research scale.
+
+## Calendar and workload
+
+**Calendar:** Two 75-minute meetings per week (Tue/Thu), 150 minutes per week, the standard load of a 3-credit course. 14 sessions plus the midterm meeting = 15 meetings, run as an 8-week half-semester term (16 slots, 1 spare). The final runs inside Session 14.
+
+**Contact time:** 14 x 75 = 1,050 instruction minutes, about 1.4 credit-hours of contact time at a 750-minute credit convention. If you award credit, check outside work against your institution's credit policy. A common federal convention is about two hours of outside work per hour of instruction.

@@ -2,7 +2,7 @@
 
 **Course title:** Operationalizing and Testing a Formal Cognitive Framework
 **Meetings:** 12
-**Length:** 100 minutes (seminar plus design lab)
+**Length:** one 150-minute weekly meeting (140 instruction, including 40 minutes of design lab, plus a 10-minute break)
 **Typical placement:** 400/500-level
 
 ---
@@ -44,12 +44,12 @@ Level E or placement. One research methods course. No advanced statistics requir
 
 ## Assessment Summary
 
-| Instrument | Weight | When |
-|---|---|---|
-| Problem sets (4) | 20% | After Sessions 3, 5, 8, 10 |
-| Operationalization examination | 20% | After Session 6 |
-| Peer review report | 15% | Session 11 |
-| Final study design | 45% | Session 12 |
+| Instrument | Points | Time | When | Weight |
+|---|---|---|---|---|
+| Problem sets (4) | 25 each | outside class | After Sessions 3, 5, 8, 10; due 2 sessions later | 20% (5% each) |
+| Operationalization examination | 80 | 90 min | Own weekly meeting after Session 6 | 20% |
+| Peer review report | 40 | outside class | Due Session 11 | 15% |
+| Final study design and defense | 100 (70 + 30) | outside class + defense | Due and defended Session 12 | 45% |
 
 **Gate requirement:** The final design does not pass without a measurement map another person could execute without asking clarifying questions.
 
@@ -77,3 +77,9 @@ Students finishing Level F should be able to:
 - Conduct a formal design audit of someone else's work
 
 Level G begins from a design that survives audit and adds original critique, adjudication at literature scale, and referee-quality review.
+
+## Calendar and workload
+
+**Calendar:** One 150-minute meeting per week, the standard weekly load of a 3-credit graduate course. 12 sessions plus the exam week = 13 weeks of a 15-week semester; the 2 spare weeks go to final-design revision before Session 12.
+
+**Contact time:** 12 x 140 = 1,680 instruction minutes, about 2.2 credit-hours of contact time at a 750-minute credit convention. If you award credit, check outside work against your institution's credit policy. A common federal convention is about two hours of outside work per hour of instruction.

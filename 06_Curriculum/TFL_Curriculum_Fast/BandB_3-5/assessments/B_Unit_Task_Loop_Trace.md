@@ -1,9 +1,6 @@
 # Band B — Unit Task: The Loop Trace
 
-**Administer:** Day 8
-**Duration:** 20 minutes
-**Points:** 40
-**Weight:** 40% of band grade
+**When:** Check period after Day 8 · **Duration:** 30 minutes · **Points:** 40 · **Weight:** 40% of band grade
 
 ---
 
@@ -103,3 +100,5 @@ _________________________________________________
 ## Reminder
 
 Your prediction being wrong costs you **nothing**. Leaving it blank costs you points.
+
+Scored with `B_Unit_Task_RUBRIC.md` (40 points).

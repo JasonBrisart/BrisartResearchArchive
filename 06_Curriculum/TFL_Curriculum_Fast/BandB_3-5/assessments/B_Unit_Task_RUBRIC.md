@@ -1,6 +1,6 @@
 # Band B — Unit Task Rubric
 
-**Total: 40 points**
+**When:** Check period after Day 8 · **Duration:** 30 minutes · **Points:** 40 · **Weight:** 40% of band grade
 
 ---
 
@@ -65,16 +65,6 @@ The final line is the load-bearing item. A student who says "yes, because I was 
 
 ---
 
-## Grade Bands
-
-| Points | Level |
-|---|---|
-| 34-40 | Secure |
-| 26-33 | Developing |
-| 18-25 | Emerging |
-| Below 18 | Revisit Days 3-4 and 7 |
-
----
 
 ## What Is Never Scored
 
@@ -82,3 +72,14 @@ The final line is the load-bearing item. A student who says "yes, because I was 
 - Spelling, handwriting, neatness
 - Length beyond what the lines require
 - How interesting the chosen event was
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 34-40 | Secure (85% and above) |
+| 26-33 | Developing (65-84%) |
+| 18-25 | Emerging (45-64%) |
+| 0-17 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

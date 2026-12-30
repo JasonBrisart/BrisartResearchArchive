@@ -1,6 +1,6 @@
 # Level F — Problem Set 3
 
-**Assign after:** Session 8 · **Due:** Session 10 · **Points:** 25
+**Assign after:** Session 8 · **Due:** Session 10 · **Points:** 25 · **Weight:** 5% of course grade
 
 ---
 
@@ -48,3 +48,14 @@ List six reasons this cannot adjudicate TFL against its rivals.
 | 1 | 9 | Four accounts distinct; discriminating condition identified or honestly reported absent |
 | 2 | 10 | All seven rows; controls concrete; residual risk acknowledged rather than dismissed |
 | 3 | 6 | Retrospective persistence; no prespecified `Sim(t)`; ambiguity uncontrolled; arousal unmeasured separately; repetition uncounted; no prespecified criterion |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 22-25 | Secure (85% and above) |
+| 17-21 | Developing (65-84%) |
+| 12-16 | Emerging (45-64%) |
+| 0-11 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

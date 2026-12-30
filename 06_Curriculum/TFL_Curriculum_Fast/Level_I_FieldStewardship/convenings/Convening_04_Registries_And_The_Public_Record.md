@@ -1,6 +1,6 @@
 # Level I — Convening 4: Registries, Prespecification, and the Public Record
 
-**Duration:** Full day
+**Duration:** 360 minutes of instruction (6 hours) + 75 minutes of breaks (about 7 hours 15 minutes on site)
 **Artifact:** Registry specification
 
 ## Objective
@@ -10,7 +10,7 @@ and nulls recoverable.
 
 ---
 
-## 1. Frame — Prespecification Without Infrastructure (45 min)
+## 1. Frame — Prespecification Without Infrastructure (35 min)
 
 **Say:**
 
@@ -20,7 +20,7 @@ and nulls recoverable.
 
 ---
 
-## 2. Build — Minimum Registry Fields (120 min)
+## 2. Build — Minimum Registry Fields, part 1 (55 min)
 
     PER REGISTERED STUDY
       Claim under test, stated as a claim
@@ -59,7 +59,19 @@ and nulls recoverable.
 
 ---
 
-## 3. Contest — Does a Registry Suppress Exploration? (90 min)
+## Morning break (15 min)
+
+Not counted in stage time.
+
+---
+
+## 3. Build — Minimum Registry Fields, part 2 (45 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 4. Contest — Does a Registry Suppress Exploration?, part 1 (45 min)
 
 - **Participant A:** Registration burden deters the exploratory work that
   produces new questions.
@@ -74,7 +86,19 @@ and nulls recoverable.
 
 ---
 
-## 4. Apply — Draft the Specification (150 min)
+## Lunch (45 min)
+
+Not counted in stage time. Do not schedule working lunches.
+
+---
+
+## 5. Contest — Does a Registry Suppress Exploration?, part 2 (30 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 6. Apply — Draft the Specification, part 1 (60 min)
 
     REGISTRY SPECIFICATION
 
@@ -102,7 +126,19 @@ point of failure holding the field's record.
 
 ---
 
-## 5. Propagate (30 min)
+## Afternoon break (15 min)
+
+Not counted in stage time.
+
+---
+
+## 7. Apply — Draft the Specification, part 2 (65 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 8. Propagate (25 min)
 
 **Say:**
 

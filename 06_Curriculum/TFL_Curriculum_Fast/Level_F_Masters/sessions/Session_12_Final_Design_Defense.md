@@ -1,6 +1,6 @@
 # Level F — Session 12: Final Design Defense
 
-**Duration:** 100 min
+**Duration:** 140 minutes of instruction + one 10-minute break (one 150-minute weekly meeting)
 
 ## Objective
 
@@ -19,9 +19,9 @@ Restate the disclosure. Then the gate:
 
 ---
 
-## 2. Defenses (75 min)
+## 2. Defenses, part 1 (60 min)
 
-Each student presents for 6 minutes, then takes 4 minutes of questions.
+Each student presents for 6 minutes, then takes 4 minutes of questions. One panel holds 11 defenses in the 115-minute block; use parallel panels beyond that.
 
 **Presentation must cover, in order:**
 
@@ -44,7 +44,19 @@ Each student presents for 6 minutes, then takes 4 minutes of questions.
 
 ---
 
-## 3. Close (15 min)
+## Break (10 min)
+
+Required. Not counted in stage time.
+
+---
+
+## 3. Defenses, part 2 (55 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 4. Close (15 min)
 
 Collect final designs.
 

@@ -1,6 +1,6 @@
 # Level F — Problem Set 2
 
-**Assign after:** Session 5 · **Due:** Session 7 · **Points:** 25
+**Assign after:** Session 5 · **Due:** Session 7 · **Points:** 25 · **Weight:** 5% of course grade
 
 ---
 
@@ -43,3 +43,14 @@ Then: at this interval, can your design distinguish persistence from recurrence?
 | 1 | 8 | All four specified; partial-match rule present; post-hoc vulnerability identified honestly |
 | 2 | 8 | Interval justified; recurrence detectability reasoned rather than asserted |
 | 3 | 9 | Claim scale declared; final line names real excluded conclusions, not generic modesty |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 22-25 | Secure (85% and above) |
+| 17-21 | Developing (65-84%) |
+| 12-16 | Emerging (45-64%) |
+| 0-11 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

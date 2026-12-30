@@ -1,6 +1,6 @@
 # Level E — Session 2: Prediction as Continuous Process
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 **Materials:** Audio source; index cards with high-contrast shapes
 
 ## Objective

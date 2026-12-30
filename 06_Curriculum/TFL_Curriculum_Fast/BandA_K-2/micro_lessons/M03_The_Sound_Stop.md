@@ -1,6 +1,6 @@
 # Micro-Lesson A3: The Sound Stop
 
-**Duration:** 6 minutes
+**Duration:** 5 minutes
 **Band:** A (K-2)
 **Materials:** Any audio source, or instructor voice
 **Use as:** Standalone demonstration of engineered mismatch

@@ -1245,7 +1245,9 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   is identified there.
   Tested on drawn pictures only. The eye, iris and ear boxes are still
   placed by face proportions inside each box (KI-051).
-- **Tried / Ruled out:** A sliding search with the face extractor costs one
+- **Tried / Ruled out:** 1.38.0 rejects flat skin-coloured areas, which
+  stops plain beige walls. Patterned or shadowed skin-toned backgrounds
+  can still pass. A sliding search with the face extractor costs one
   extraction per position in pure Python, far too slow for live video.
 - **Next step:** Record misses and false boxes on the Surface camera in
   ordinary office light and with two or three people.

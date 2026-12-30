@@ -1,6 +1,6 @@
 # Level F — Session 1: The Testability Constraint
 
-**Duration:** 100 min
+**Duration:** 140 minutes of instruction + one 10-minute break (one 150-minute weekly meeting)
 
 ## Objective
 
@@ -73,7 +73,15 @@ Note this genuinely is an open question about the framework, not a rhetorical se
 
 ---
 
-## 4. Apply — First Draft Measurement Map (25 min)
+## Break (10 min)
+
+Required. Not counted in stage time.
+
+---
+
+## 4. Apply — First Draft Measurement Map (65 min)
+
+**Includes 40 minutes of supervised design lab:** after the activity below, students work on their own study design with instructor consultation. Each student leaves with one written revision to their design log.
 
 Students draft a map for a study they would like to run. No constraints on topic yet.
 

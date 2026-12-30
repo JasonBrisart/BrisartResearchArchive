@@ -1,7 +1,8 @@
 # Level H — Artifact Templates
 
-Blank templates for the six portfolio artifacts. Distribute at Module 1.
+**When:** Completed across Modules 1-7 · **Scoring:** Scored through `H_Portfolio_Rubric.md` (100 points)
 
+Blank templates for the six portfolio artifacts. Distribute at Module 1.
 Every template is governed by one standard: **a colleague must be able to execute it without asking the author anything.**
 
 ---

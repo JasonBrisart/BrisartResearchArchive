@@ -1,7 +1,7 @@
 # Band A — Day 3: Expecting
 
 **Grades:** K-2
-**Duration:** 20-25 minutes
+**Duration:** 30 minutes
 **Materials:** Familiar picture book, chart paper
 
 ---
@@ -16,7 +16,7 @@ Each student commits to a prediction before finding out, and can say why.
 
 ---
 
-## 1. Hook — Check Yesterday's Prediction (3 min)
+## 1. Hook — Check Yesterday's Prediction (5 min)
 
 If a student made a prediction on Day 2, check it now.
 
@@ -50,7 +50,7 @@ Point to the chart.
 
 ---
 
-## 3. Work — The Story Stop (12 min)
+## 3. Work — The Story Stop (10 min)
 
 Read a familiar picture book aloud. Stop at four or five points.
 
@@ -72,7 +72,7 @@ All three are memory-driven. Say so:
 
 ---
 
-## 4. Compare — Different Guesses, Same Story (4 min)
+## 4. Compare — Different Guesses, Same Story (5 min)
 
 **Say:**
 > "Did everybody guess the same thing?"
@@ -87,7 +87,7 @@ Let students work on it. Steer toward:
 
 ---
 
-## 5. Carry — One Sentence Forward (2 min)
+## 5. Carry — One Sentence Forward (5 min)
 
 **Say:**
 > "You're getting good at guessing. Next time, I'm going to break one on purpose."

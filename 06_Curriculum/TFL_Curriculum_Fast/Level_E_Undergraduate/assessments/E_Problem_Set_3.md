@@ -1,6 +1,6 @@
 # Level E — Problem Set 3
 
-**Assign after:** Session 10 · **Due:** Session 12 · **Points:** 25
+**Assign after:** Session 10 · **Due:** Session 12 · **Points:** 25 · **Weight:** 6% of course grade
 
 ---
 
@@ -49,3 +49,14 @@ Then: what measurement property is required to distinguish them?
 | 2 | 7 | Four guarantees; convergence answered "no" with three conditions; (c) cites falsifiability |
 | 3 | 6 | Honest reporting; (c) names two rivals — credit regardless of which way the data fell |
 | 4 | 4 | Revision and suppression, not deletion; recurrence requires sampling fast enough to detect absence |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 22-25 | Secure (85% and above) |
+| 17-21 | Developing (65-84%) |
+| 12-16 | Emerging (45-64%) |
+| 0-11 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

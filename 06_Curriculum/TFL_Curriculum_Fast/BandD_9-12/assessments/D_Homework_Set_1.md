@@ -1,6 +1,6 @@
 # Band D — Homework Set 1
 
-**Assign after:** Day 2 · **Due:** Day 4 · **Points:** 20
+**Assign after:** Day 2 · **Due:** Day 4 · **Time:** 30 minutes · **Points:** 20 · **Weight:** 4% of band grade
 
 ---
 
@@ -67,3 +67,14 @@ _________________________________________________
 | 1 | 6 | Both analyzed; cost stated in terms of falsifiability or unbounded fitting |
 | 2 | 6 | All four terms correct; identifies `E(t)` and its exclusive gating role |
 | 3 | 8 | All four dominants correct; behavior descriptions consistent; Case A identified |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 17-20 | Secure (85% and above) |
+| 13-16 | Developing (65-84%) |
+| 9-12 | Emerging (45-64%) |
+| 0-8 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

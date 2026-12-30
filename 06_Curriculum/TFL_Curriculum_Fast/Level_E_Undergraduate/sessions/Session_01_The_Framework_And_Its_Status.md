@@ -1,6 +1,6 @@
 # Level E — Session 1: The Framework and Its Status
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 
 ## Objective
 
@@ -8,7 +8,7 @@ Students understand what TFL claims, what its epistemic status is, and why that 
 
 ---
 
-## 1. Frame — The Uncomfortable Opening (12 min)
+## 1. Frame — The Uncomfortable Opening (10 min)
 
 Write both relations on the permanent board before students arrive. Say nothing about them yet.
 
@@ -65,7 +65,7 @@ Have each student write their strongest objection on an index card, name attache
 
 ---
 
-## 4. Apply — The First Trace (13 min)
+## 4. Apply — The First Trace (15 min)
 
 Individually, students reconstruct one moment from the past hour using the five components in plain language only. No notation yet.
 

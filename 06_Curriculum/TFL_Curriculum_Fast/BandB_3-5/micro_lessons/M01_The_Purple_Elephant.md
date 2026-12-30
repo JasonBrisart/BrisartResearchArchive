@@ -1,6 +1,6 @@
 # Micro-Lesson B1: The Purple Elephant
 
-**Duration:** 5 minutes
+**Duration:** 10 minutes
 **Band:** B (3-5)
 **Materials:** None
 

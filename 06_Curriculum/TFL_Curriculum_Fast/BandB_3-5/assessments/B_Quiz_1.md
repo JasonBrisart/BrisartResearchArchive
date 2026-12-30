@@ -1,8 +1,6 @@
 # Band B — Quiz 1: The Parts
 
-**Administer after:** Day 3
-**Duration:** 8-10 minutes
-**Points:** 10
+**When:** Check period after Day 3 · **Duration:** 10 minutes · **Points:** 10 · **Weight:** 15% of band grade
 
 ---
 

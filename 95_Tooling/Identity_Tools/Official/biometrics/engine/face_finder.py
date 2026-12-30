@@ -78,19 +78,36 @@ def _skin_mask(frame):
     if sampled is None:
         return None
     w, h, rgb = sampled
-    mask = []
+    mask, luma = [], []
     for y in range(h):
         row = rgb[y * w * 3:(y + 1) * w * 3]
-        line = bytearray(w)
+        line, lum = bytearray(w), bytearray(w)
         for i, (r, g, b) in enumerate(zip(row[0::3], row[1::3], row[2::3])):
-            if 77 * r + 150 * g + 29 * b <= 40 * 256:
+            lum[i] = (77 * r + 150 * g + 29 * b) >> 8
+            if lum[i] <= 40:
                 continue
             cb = (-43 * r - 85 * g + 128 * b) // 256 + 128
             cr = (128 * r - 107 * g - 21 * b) // 256 + 128
             if 77 <= cb <= 127 and 133 <= cr <= 173:
                 line[i] = 1
         mask.append(line)
+        luma.append(lum)
+    _skin_mask.luma = luma
     return mask, step
+
+
+def _looks_like_a_face(mask, luma, x0, y0, x1, y1):
+    """A face has structure: darker eyes, brows and mouth inside the skin
+    region, and visible texture. A wall or door of skin colour is flat."""
+    skin = [luma[y][x] for y in range(y0, y1) for x in range(x0, x1) if mask[y][x]]
+    if len(skin) < 12:
+        return False
+    mean = sum(skin) / len(skin)
+    spread = (sum((v - mean) ** 2 for v in skin) / len(skin)) ** 0.5
+    upper = y0 + max(1, (y1 - y0) * 3 // 4)                 # eyes, brows, nose, mouth
+    inner = [(x, y) for y in range(y0, upper) for x in range(x0 + (x1 - x0) // 8, x1 - (x1 - x0) // 8)]
+    dark = sum(1 for x, y in inner if not mask[y][x] and luma[y][x] < mean - 25)
+    return spread >= 9 and dark >= max(2, len(inner) * 0.02)
 
 
 def _blobs(mask):
@@ -129,6 +146,8 @@ def find_faces(frame: dict, max_faces: int = MAX_FACES):
         bh = min(bh, int(bw * 1.3) + 1)                      # face, not face and neck
         if not 0.7 <= bh / bw <= 2.6 or count < 0.35 * bw * bh:
             continue
+        if not _looks_like_a_face(mask, _skin_mask.luma, x0, y0, x1, y0 + bh):
+            continue                                         # flat skin-coloured background
         cx, cy = (x0 + x1) / 2 * step, (y0 + bh / 2) * step
         box_w = bw * step * 1.05                             # the face itself, a little margin
         box_h = max(bh * step * 1.1, box_w * 1.2)

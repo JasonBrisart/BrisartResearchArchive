@@ -1,6 +1,6 @@
 # Band D — Homework Set 3
 
-**Assign after:** Day 6 · **Due:** Day 8 · **Points:** 20
+**Assign after:** Day 6 · **Due:** Day 8 · **Time:** 30 minutes · **Points:** 20 · **Weight:** 4% of band grade
 
 ---
 
@@ -75,3 +75,14 @@ _________________________________________________
 | 1 | 10 | Five cycles; inheritance explicit in 2-5; persistence answers consistent with stated `E(t)` |
 | 2 | 6 | Three guarantees; each violation names an observation |
 | 3 | 4 | Congruence, contradiction-driven update, affective decay; (b) cites falsifiability |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 17-20 | Secure (85% and above) |
+| 13-16 | Developing (65-84%) |
+| 9-12 | Emerging (45-64%) |
+| 0-8 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

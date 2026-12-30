@@ -1,6 +1,6 @@
 # Level G — Seminar 2: Specification Audit
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 
 ## Objective
 
@@ -21,7 +21,7 @@ Three categories, written on the board:
 
 ---
 
-## 2. Build — Sorting the Gaps (55 min)
+## 2. Build — Sorting the Gaps (50 min)
 
 Collect the three gaps each participant brought. Sort them live into the three categories.
 
@@ -42,7 +42,13 @@ Predictable results:
 
 ---
 
-## 3. Contest — Are Gaps Fatal or Ordinary? (50 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 3. Contest — Are Gaps Fatal or Ordinary? (45 min)
 
 - **Participant A (assigned defender this week):** Every framework at this stage has open parameters. The gaps are ordinary and the framework's virtue is that closure prevents filling them opportunistically.
 - **Participant B:** Gaps in the *threshold* specifically are not ordinary. `θ_persistence` carries the framework's central claim; leaving it undetermined means the claim cannot be quantitatively evaluated.

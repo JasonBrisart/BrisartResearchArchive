@@ -1,6 +1,6 @@
 # Micro-Lesson C1: Sharpen the Sim
 
-**Duration:** 8 minutes
+**Duration:** 10 minutes
 **Band:** C (6-8)
 **Materials:** None
 

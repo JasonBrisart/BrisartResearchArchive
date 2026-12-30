@@ -1,6 +1,6 @@
 # Level E — Midterm ANSWER KEY AND RUBRIC
 
-**Total: 60 points**
+**When:** Its own 75-minute meeting after Session 8 (5 setup, 65 exam, 5 close) · **Duration:** 65 minutes · **Points:** 60 · **Weight:** 20% of course grade
 
 ---
 
@@ -71,14 +71,6 @@
 
 ---
 
-## Grade Bands
-
-| Points | Level |
-|---|---|
-| 52-60 | Secure |
-| 42-51 | Proficient |
-| 33-41 | Developing |
-| Below 33 | Re-teach Sessions 5-7 before Session 9 |
 
 ## Diagnostic Patterns
 
@@ -91,3 +83,14 @@
 ## Never Scored
 
 Whether any prediction was correct · the student's stance on the framework · writing style · choice of example
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 51-60 | Secure (85% and above) |
+| 39-50 | Developing (65-84%) |
+| 27-38 | Emerging (45-64%) |
+| 0-26 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

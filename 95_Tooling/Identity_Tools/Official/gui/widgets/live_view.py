@@ -30,14 +30,16 @@ STRENGTHEN_SECONDS. Everything made, strengthened or refused is written to
 the activity list. The picture and controls column scrolls (scroll bar,
 mouse wheel, or dragging an empty spot), and the dividers between the
 picture, the results, the table and the activity list can be dragged.
-Demo mode and Automatic profiles start off.
+Automatic profiles start off. All controls -- Restart Camera, Automatic
+profiles and the Camera picture resolution and frame rate (remembered,
+applied by reopening the camera) -- are on the right, above the results.
 
-Demo mode shows everything -- every face, the face-part boxes,
-names and percentages, identified continuously -- and saves nothing.
-Outside demo mode, automatic profiles are created or strengthened only
-while a vault is unlocked on the Vault tab (vault_unlocked); with the vault
-locked Live View identifies and says once in the activity list that
-nothing is being saved.
+Everything is always shown -- every face, the face-part boxes, names and
+percentages. Automatic profiles are created or strengthened only while a
+vault is unlocked on the Vault tab (vault_unlocked); with the vault locked
+Live View identifies and says once in the activity list that nothing is
+being saved. With the biometrics keyring locked, faces are boxed and
+labelled "face -- unlock the keyring".
 
 Public interface:
 - colour_ppm(frame, max_width) -> colour preview for RGB/BGR(A) frames, or
@@ -285,12 +287,14 @@ class LiveViewWindow(tk.Toplevel):
         self._last_identify = 0.0
         self._photo = None
         self._scale = 1
-        self._reader = FrameReader(source)
+        from gui.core import preferences
+        self._reader = FrameReader(source, max_fps=preferences.load()["camera_fps"])
         self._collectors = {}                 # box number -> UnknownFaceCollector
         self._not_now = {}                    # box number -> time.monotonic() until which it is left alone
         self._shown = {"people": [], "empty": []}
         from biometrics.engine.face_finder import Tracker
         self._tracker, self._tracked, self._tracked_size, self._found_at = Tracker(), [], None, -1e9
+        self._waiting_caption = "checking..."
         self._build()
         self.protocol("WM_DELETE_WINDOW", self.close)
         self._start_reader()
@@ -312,13 +316,14 @@ class LiveViewWindow(tk.Toplevel):
         ttk.Label(left, text="Every face in the picture is found and followed.").pack(anchor="w", pady=(4, 0))
         self.status = ttk.Label(left, text="Starting the camera...")
         self.status.pack(anchor="w")
-        ttk.Button(left, text="Restart Camera", command=self._start_reader).pack(anchor="w", pady=(6, 0))
-        self.demo = tk.BooleanVar(value=False)              # never remembered: each window starts out of demo
-        self._check(left, "Demo mode (show everything, save nothing)", self.demo, self._switch_demo)
-        self.auto_profiles = tk.BooleanVar(value=profile_storage.load()["enabled"])
-        self._check(left, "Automatic profiles (make a profile for anyone not recognised)", self.auto_profiles,
-                    self._switch_auto)
 
+        controls = ttk.Frame(right, padding=(8, 0, 0, 0))     # every control sits on the right
+        ttk.Button(controls, text="Restart Camera", command=self._start_reader).pack(anchor="w")
+        self.auto_profiles = tk.BooleanVar(value=profile_storage.load()["enabled"])
+        self._check(controls, "Automatic profiles (make a profile for anyone not recognised; saved only "
+                              "while a vault is unlocked)", self.auto_profiles, self._switch_auto)
+        from gui.core import preferences
+        self._build_camera_settings(controls, preferences.load())
         top = ttk.Frame(right, padding=(8, 0, 0, 0))
         self.decision = ttk.Label(top, text="Waiting for the first identification...",
                                   font=("TkDefaultFont", 11, "bold"), wraplength=380, justify="left")
@@ -341,7 +346,7 @@ class LiveViewWindow(tk.Toplevel):
         self.activity.configure(yscrollcommand=activity_scroll.set)
         activity_scroll.pack(side="right", fill="y")
         self.activity.pack(fill="both", expand=True)
-        for pane, weight in ((top, 0), (middle, 3), (bottom, 2)):
+        for pane, weight in ((controls, 0), (top, 0), (middle, 3), (bottom, 2)):
             right.add(pane, weight=weight)
 
     @staticmethod
@@ -373,15 +378,52 @@ class LiveViewWindow(tk.Toplevel):
         inner.outer = outer
         return inner
 
-    def _switch_demo(self):
-        self._clear_collectors()
-        self._log("demo mode on: every box, every face part, identified continuously; nothing is saved"
-                  if self.demo.get() else "demo mode off")
+    def _build_camera_settings(self, parent, remembered):
+        from hardware.cameras import system_cameras
+        box = ttk.LabelFrame(parent, text="Camera picture", padding=6)
+        box.pack(fill="x", pady=(6, 0))
+        sizes = ["Camera best"] + [f"{w}x{h}" for w, h in system_cameras.STANDARD_SIZES]
+        current = (f"{remembered['camera_width']}x{remembered['camera_height']}"
+                   if remembered["camera_width"] else "Camera best")
+        if current not in sizes:
+            sizes.append(current)
+        self.size_choice = tk.StringVar(value=current)
+        rates = ["Camera best", "5", "10", "15", "24", "30", "60"]
+        self.rate_choice = tk.StringVar(value=str(remembered["camera_fps"]) if remembered["camera_fps"]
+                                        else "Camera best")
+        row = ttk.Frame(box)
+        row.pack(fill="x")
+        ttk.Label(row, text="Resolution").pack(side="left")
+        ttk.Combobox(row, textvariable=self.size_choice, values=sizes, state="readonly", width=12).pack(
+            side="left", padx=4)
+        ttk.Label(row, text="Frames/s").pack(side="left", padx=(6, 0))
+        ttk.Combobox(row, textvariable=self.rate_choice, values=rates, state="readonly", width=11).pack(
+            side="left", padx=4)
+        ttk.Button(row, text="Apply", command=self.apply_camera_settings).pack(side="left", padx=4)
+
+    def apply_camera_settings(self):
+        """Remember the chosen resolution and frame rate and reopen the camera in that mode."""
+        from gui.core import preferences
+        from hardware.cameras import system_cameras
+        choice, rate = self.size_choice.get(), self.rate_choice.get()
+        width, height = (0, 0) if choice == "Camera best" else (int(v) for v in choice.split("x"))
+        fps = 0 if rate == "Camera best" else int(rate)
+        preferences.update(camera_width=width, camera_height=height, camera_fps=fps)
+        system_cameras.set_mode(width, height, fps)
+        self._reader.stop()
+        try:
+            system_cameras.release(system_cameras.parse_source(self.source))
+        except Exception:                                   # noqa: BLE001 - not a built-in camera; restart only
+            pass
+        self._reader = FrameReader(self.source, max_fps=fps)
+        self._reader.start()
+        self._tracker, self._tracked, self._tracked_size = type(self._tracker)(), [], None
+        self._log(f"camera set to {choice}, {rate} frames per second; reopening")
 
     def save_allowed(self) -> bool:
-        """Profiles are created or strengthened only outside demo mode and
-        while a vault is unlocked on the Vault tab."""
-        return not self.demo.get() and bool(self.vault_unlocked())
+        """Everything is always shown; profiles are created or strengthened
+        only while a vault is unlocked on the Vault tab."""
+        return bool(self.vault_unlocked())
 
     def _switch_auto(self):
         from gui.widgets import auto_profiles_window
@@ -403,7 +445,7 @@ class LiveViewWindow(tk.Toplevel):
             result = live_identify.identify_people(frame, records, key, regions=regions, boxes=boxes)
             result["made"], result["ask"], result["status"] = [], None, {}
             if not can_save:
-                settings = None                             # demo mode or no open vault: look, never save
+                settings = None                             # no open vault: show everything, save nothing
             if settings and settings["enabled"] and settings["strengthen"]:
                 result["made"] += self._strengthen(frame, result["people"], records, key, store, settings)
             if settings and settings["enabled"] and not self._asking:
@@ -522,7 +564,7 @@ class LiveViewWindow(tk.Toplevel):
                 if track_id == GRAY_SLOT:
                     continue                                # nothing shown until a face is identified there
                 self.canvas.create_rectangle(left, top, right, bottom, outline=EMPTY, width=1, dash=(4, 4))
-                self.canvas.create_text(left + 2, top - 2, text="checking...", fill=EMPTY, anchor="sw",
+                self.canvas.create_text(left + 2, top - 2, text=self._waiting_caption, fill=EMPTY, anchor="sw",
                                         font=("TkDefaultFont", 8))
                 continue
             colour, caption = box_style(person)
@@ -568,8 +610,8 @@ class LiveViewWindow(tk.Toplevel):
         settings = profile_storage.load()                  # the switch may have changed in the other window
         if self.auto_profiles.get() != settings["enabled"]:
             self.auto_profiles.set(settings["enabled"])
-        demo, can_save = self.demo.get(), self.save_allowed()
-        if settings["enabled"] and not demo and not can_save and not self._said_locked:
+        can_save = self.save_allowed()
+        if settings["enabled"] and not can_save and not self._said_locked:
             self._said_locked = True
             self._log("automatic profiles are on but nothing is saved until a vault is unlocked on the Vault tab")
         elif can_save:
@@ -585,6 +627,7 @@ class LiveViewWindow(tk.Toplevel):
         if self._stop.is_set():
             return
         self.table.delete(*self.table.get_children())
+        self._waiting_caption = "face -- unlock the keyring" if "error" in result else "checking..."
         if "error" in result:
             self.decision.configure(text=result["error"])
             self._log(result["error"])

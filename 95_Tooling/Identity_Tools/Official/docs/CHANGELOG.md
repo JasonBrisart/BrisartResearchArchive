@@ -4,6 +4,40 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.38.0] - 2026-12-30 - Official Live View Ignores Skin-Coloured Walls, Gets Its Camera Picture Back, and Drops Demo Mode
+
+This release stops Live View from boxing walls and doors, brings back the resolution and frame-rate controls, and removes Demo mode, in Official only. The face finder in 1.37.0 accepted any face-sized area of skin colour, so a beige wall behind a person got its own "checking..." box. A candidate now has to look like a face: visible texture across the skin, and darker eye, brow and mouth areas inside its upper three quarters. Flat areas of skin colour are rejected.
+
+Live View no longer has a separate Demo mode. Every box, percentage and result is always shown. Data is saved only while a vault is unlocked on the Vault tab, and nothing is saved otherwise. Restart Camera, Automatic profiles and the restored Camera picture panel are on the right side with the results. When identification fails because the biometrics keyring is locked, the box says so instead of staying on "checking...".
+
+Saved files, vault and template formats, and the command line are unchanged. Preference files from 1.37.0 load as they are. The camera opens at its best mode until a resolution or frame rate is chosen.
+
+### Added
+
+- **`gui/widgets/live_view.py`:** the Camera picture panel (`_build_camera_settings()`), on the right side: Resolution (Camera best or one of `system_cameras.STANDARD_SIZES`), Frames/s (Camera best, 5, 10, 15, 24, 30, 60) and Apply. `apply_camera_settings()` saves the choice, calls `system_cameras.set_mode()`, releases the camera, opens a new `FrameReader` at the chosen rate, and resets face tracking.
+- **`biometrics/engine/face_finder.py`:** `_looks_like_a_face()` -- a candidate needs a brightness spread of at least 9 across its skin, and at least 2% of the pixels in its upper three quarters must be darker non-skin features, ignoring the outer eighth on each side. `_skin_mask()` now keeps the brightness of the sampled pixels for this check.
+- **Tests:** `biometrics/tests/test_face_finder.py` gains a test showing that a flat, face-proportioned skin-coloured wall beside a face is not boxed, while the face is. Its test faces are now shaded and have dark eyes and a mouth. `gui/tests/test_preferences.py` checks that the camera width, height and frame rate survive a restart, and that out-of-range values or half-specified sizes fall back to the camera's best.
+
+### Changed
+
+- **`gui/widgets/live_view.py`:** `save_allowed()` depends only on whether a vault is unlocked. Restart Camera and Automatic profiles moved to the right-side pane. A face whose identification returns an error is labelled `face -- unlock the keyring`.
+- **`gui/core/preferences.py`:** `camera_width`, `camera_height` and `camera_fps` are saved again and validated. Sizes up to 16384, frame rates up to 240, and a size must have both width and height. Otherwise the camera's best is used.
+- **`gui/tabs/tab_hardware.py`:** applies the saved camera mode when the Hardware tab starts. A mode the camera layer rejects is ignored.
+- **`gui/tests/test_live_view.py`:** saving tests no longer use Demo mode. A locked vault shows everything and saves nothing.
+- **Documentation:** headers of every touched file.
+
+### Removed
+
+- **`gui/widgets/live_view.py`:** Demo mode and its switch.
+
+### Tests
+
+The fast suite ran 1022 tests without `97_Encryption` beside `95_Tooling`. 65 were skipped because tkinter is unavailable here, so the desktop tests did not run. The errors and the `test_encryption_link` failures all came from the missing `97_Encryption` folder. The face finder tests (6) and the unknown-faces tests (7) pass when run on their own. `apply_camera_settings()` was also checked with stub tkinter and a mocked camera. It saved 1280x720 at 30 frames per second, set the camera mode, released camera 0 and reopened the reader at 30 frames per second.
+
+Not run: the full suite with `97_Encryption` present; the desktop tests; Live View on the Surface camera or a real display; face finding on real faces, lighting and backgrounds (KI-053). The test faces are drawn ellipses, not photographs.
+
+---
+
 ## [1.37.0] - 2026-12-30 - Official Live View Boxes on the Faces Themselves, Colour From Every Camera, and No Settings
 
 This release fixes why Live View still showed three fixed "checking..." boxes on a colour webcam, and makes Live View fully automatic, in Official only. A camera frame, once checked, keeps its colour picture in `raw_samples` and a gray copy in `samples`; 1.36.0's face finder and colour preview read `samples`, saw no colour, and fell back to the three fixed boxes and a gray picture on every camera. Both now read the camera's own colour samples, for RGB, BGRA and YUV (YUY2, YUYV, UYVY, NV12, NV21) cameras, so faces are found and followed and the preview is in colour.

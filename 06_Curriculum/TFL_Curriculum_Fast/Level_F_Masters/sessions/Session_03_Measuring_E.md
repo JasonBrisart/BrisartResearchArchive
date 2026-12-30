@@ -1,6 +1,6 @@
 # Level F — Session 3: Measuring E(t)
 
-**Duration:** 100 min
+**Duration:** 140 minutes of instruction + one 10-minute break (one 150-minute weekly meeting)
 
 ## Objective
 
@@ -8,7 +8,7 @@ Students measure affective intensity in a way that separates it from general aro
 
 ---
 
-## 1. Frame — The Circularity Trap, Operationalized (12 min)
+## 1. Frame — The Circularity Trap, Operationalized (10 min)
 
 **Say:**
 > "Level E showed you the circular version: it persisted because it mattered, and if it didn't persist it didn't matter. Today you'll discover how easy it is to build that circle into a measurement without noticing."
@@ -48,7 +48,15 @@ The framework specifies `E(t)` as bounded. An unbounded scale permits the runawa
 
 ---
 
-## 4. Apply — The Intensity Protocol and Its Self-Audit (28 min)
+## Break (10 min)
+
+Required. Not counted in stage time.
+
+---
+
+## 4. Apply — The Intensity Protocol and Its Self-Audit (70 min)
+
+**Includes 40 minutes of supervised design lab:** after the activity below, students work on their own study design with instructor consultation. Each student leaves with one written revision to their design log.
 
 Students draft the protocol, then audit their own against three questions:
 

@@ -1,6 +1,6 @@
 # Level E — Session 13: Falsification
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 **Materials:** Session 1 index cards, returned
 
 ## Objective
@@ -9,7 +9,7 @@ Students state falsification conditions meeting all four requirements, and evalu
 
 ---
 
-## 1. Frame — Return the Cards (12 min)
+## 1. Frame — Return the Cards (10 min)
 
 Hand back the Session 1 objection cards.
 
@@ -55,7 +55,7 @@ Model one:
 
 ---
 
-## 3. Contest — Strongest and Weakest (18 min)
+## 3. Contest — Strongest and Weakest (20 min)
 
 Students draft one condition each. Put two on the board side by side — one specific, one vague.
 

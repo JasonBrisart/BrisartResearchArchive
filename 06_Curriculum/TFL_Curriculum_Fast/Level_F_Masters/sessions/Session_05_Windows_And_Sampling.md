@@ -1,6 +1,6 @@
 # Level F — Session 5: Windows and Sampling
 
-**Duration:** 100 min
+**Duration:** 140 minutes of instruction + one 10-minute break (one 150-minute weekly meeting)
 
 ## Objective
 
@@ -8,7 +8,7 @@ Students select and defend a unit of observation appropriate to their design.
 
 ---
 
-## 1. Frame — You Will Not Observe a 200 ms Window (12 min)
+## 1. Frame — You Will Not Observe a 200 ms Window (10 min)
 
 **Say:**
 > "The framework specifies windows of 100-300 ms. Almost none of you can observe at that resolution. What follows from that?"
@@ -55,7 +55,15 @@ Then the underspecification point, carried from Level E:
 
 ---
 
-## 4. Apply — Resolution Declaration (28 min)
+## Break (10 min)
+
+Required. Not counted in stage time.
+
+---
+
+## 4. Apply — Resolution Declaration (70 min)
+
+**Includes 40 minutes of supervised design lab:** after the activity below, students work on their own study design with instructor consultation. Each student leaves with one written revision to their design log.
 
 Students add to their protocol:
 

@@ -1,6 +1,6 @@
 # Level G — Seminar 5: Measurement at Publication Standard
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 
 ## Objective
 
@@ -15,7 +15,7 @@ Participants evaluate measurement against the standard an actual reviewer would 
 
 ---
 
-## 2. Build — Five Reviewer Objections (55 min)
+## 2. Build — Five Reviewer Objections (50 min)
 
 **Objection 1 — Construct validity of `Sim(t)`.**
 "The authors measure stated expectations. They infer predictive simulations. What licenses that inference?"
@@ -37,7 +37,13 @@ Participants evaluate measurement against the standard an actual reviewer would 
 
 ---
 
-## 3. Contest — Live Review (55 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 3. Contest — Live Review (50 min)
 
 Participants submit a Level F design or a current draft. Three are reviewed live, assigned in advance, each for fifteen minutes.
 

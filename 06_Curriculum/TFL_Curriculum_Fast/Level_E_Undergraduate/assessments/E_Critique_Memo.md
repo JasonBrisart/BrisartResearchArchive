@@ -1,7 +1,6 @@
 # Level E — Critique Memo
 
-**Assigned:** Session 11 · **Due:** Session 13 · **Points:** 40
-**Weight:** 16% of course grade
+**Assign after:** Session 11 · **Due:** Session 13 · **Points:** 40 · **Weight:** 16% of course grade
 **Length:** 1200-1800 words
 
 ---
@@ -102,3 +101,14 @@ A memo scoring 0-2 on the falsification condition does not pass regardless of to
 ## Never Scored
 
 Which conclusion is reached · length beyond the range · writing polish · topic selection among the acceptable claims
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 34-40 | Secure (85% and above) |
+| 26-33 | Developing (65-84%) |
+| 18-25 | Emerging (45-64%) |
+| 0-17 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

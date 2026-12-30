@@ -1,8 +1,6 @@
 # Band B — Quiz 2: Carry-Forward and Sticking
 
-**Administer after:** Day 6
-**Duration:** 10 minutes
-**Points:** 12
+**When:** Check period after Day 6 · **Duration:** 10 minutes · **Points:** 10 · **Weight:** 15% of band grade
 
 ---
 
@@ -12,7 +10,7 @@
 
 **1.** In class, we showed four circles and then a square. Right after the square, most people still predicted circle.
 
-What does that show about what happens when a prediction is proven wrong? (3 points)
+What does that show about what happens when a prediction is proven wrong? (2 points)
 
 ```
 _________________________________________________
@@ -35,7 +33,7 @@ d) come back anyway
 
 **3.** You sit in a chair. It holds you. You are not surprised.
 
-Did you make a prediction about that chair? Explain how you know. (3 points)
+Did you make a prediction about that chair? Explain how you know. (2 points)
 
 ```
 _________________________________________________

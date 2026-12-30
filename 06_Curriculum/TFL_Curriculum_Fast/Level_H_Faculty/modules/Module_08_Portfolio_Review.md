@@ -1,6 +1,6 @@
 # Level H — Module 8: Portfolio Review
 
-**Duration:** 4 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 **Artifact:** Defended portfolio
 
 ## Objective
@@ -9,7 +9,7 @@ Participants defend a complete, executable set of stewardship artifacts.
 
 ---
 
-## 1. Frame — The Executability Test (20 min)
+## 1. Frame — The Executability Test (15 min)
 
 Restate the gate:
 
@@ -20,7 +20,7 @@ Restate the gate:
 
 ---
 
-## 2. Blind Execution Test (75 min)
+## 2. Blind Execution Test (60 min)
 
 Before any defense, artifacts are tested rather than described.
 
@@ -38,9 +38,15 @@ Each performer reports where the documents failed them.
 
 ---
 
-## 3. Defenses (100 min)
+## Break (10 min)
 
-Each participant: 8 minutes presenting the portfolio's logic, 8 minutes defending.
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 3. Defenses (75 min)
+
+Each participant: 8 minutes presenting the portfolio's logic, 8 minutes defending. One panel holds 4 participants in the 75-minute block; use parallel panels beyond that.
 
 **Presentation covers:**
 
@@ -61,7 +67,7 @@ Each participant: 8 minutes presenting the portfolio's logic, 8 minutes defendin
 
 ---
 
-## 4. Close (25 min)
+## 4. Close (20 min)
 
 **Final discussion:**
 

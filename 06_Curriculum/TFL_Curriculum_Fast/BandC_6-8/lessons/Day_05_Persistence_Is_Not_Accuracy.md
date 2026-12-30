@@ -1,6 +1,6 @@
 # Band C — Day 5: Persistence Is Not Accuracy
 
-**Duration:** 45 min
+**Duration:** 50 minutes
 **Materials:** Chart paper, notebooks
 
 ---
@@ -13,7 +13,7 @@ Students demonstrate from their own data that persistence and correctness are in
 
 ---
 
-## 1. Hook — The Confidence Poll (6 min)
+## 1. Hook — The Confidence Poll (5 min)
 
 **Say:**
 > "Think of a prediction you were really confident about. Hands up if you were right."
@@ -70,7 +70,7 @@ Each entry needs one line of description.
 
 ---
 
-## 4. Compare — Class Totals (7 min)
+## 4. Compare — Class Totals (10 min)
 
 Tally the class across all four boxes on the board.
 
@@ -84,7 +84,7 @@ All four will have substantial entries.
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Next: what being wrong actually does to a simulation. Also not what you'd guess."

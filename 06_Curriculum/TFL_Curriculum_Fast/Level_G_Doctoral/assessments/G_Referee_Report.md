@@ -1,6 +1,6 @@
 # Level G — Referee Report
 
-**Due:** Seminar 9 · **Points:** 100 · **Weight:** 20%
+**Assign after:** Seminar 8 · **Due:** Seminar 9 (50 points per manuscript) · **Points:** 100 · **Weight:** 20% of course grade
 
 ---
 
@@ -87,3 +87,14 @@ Your two reports are compared against the instructor's independent review and ag
 ## Never Scored
 
 Whether your verdict matches the instructor's · tone, provided criticism is specific and located · whether you would personally pursue this research
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 85-100 | Secure (85% and above) |
+| 65-84 | Developing (65-84%) |
+| 45-64 | Emerging (45-64%) |
+| 0-44 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

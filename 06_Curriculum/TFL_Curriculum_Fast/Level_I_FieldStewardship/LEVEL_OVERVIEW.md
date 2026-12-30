@@ -2,7 +2,7 @@
 
 **Convening title:** Governing the Examination of an Unvalidated Framework
 **Meetings:** 6 convenings
-**Length:** Full day each
+**Length:** 360 minutes of instruction each, plus 75 minutes of breaks (15 morning, 45 lunch, 15 afternoon)
 **Format:** Quarterly across one year, or a two-week residential
 **Participants:** 8-24, drawn from multiple institutions
 
@@ -108,3 +108,9 @@ institutions, funders, or publishers.
 Participants should leave clear that governance is a service function, not
 ownership, and that the framework's licensing terms are separate from and
 unaffected by any governance instrument produced here.
+
+## Calendar and workload
+
+**Calendar:** One full-day convening every two months for one year (6 convenings). Alternative: a two-week residential with one convening every other weekday.
+
+**Contact time:** Professional development; not designed as a credit-bearing course. If you award credit, check outside work against your institution's credit policy. A common federal convention is about two hours of outside work per hour of instruction.

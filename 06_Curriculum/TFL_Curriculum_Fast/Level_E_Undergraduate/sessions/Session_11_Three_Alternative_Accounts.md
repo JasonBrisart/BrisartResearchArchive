@@ -1,6 +1,6 @@
 # Level E — Session 11: Three Alternative Accounts
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 
 ## Objective
 

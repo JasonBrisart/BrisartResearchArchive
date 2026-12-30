@@ -1,6 +1,6 @@
 # Level G — Seminar 3: Adjudication Against Your Own Literature
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 
 ## Objective
 
@@ -15,7 +15,7 @@ Participants replace the package's three generic rivals with the actual competin
 
 ---
 
-## 2. Build — Constructing the Comparison (60 min)
+## 2. Build — Constructing the Comparison (55 min)
 
 Each participant presents their two field-specific rivals in eight minutes:
 
@@ -33,7 +33,13 @@ Each participant presents their two field-specific rivals in eight minutes:
 
 ---
 
-## 3. Contest — Is TFL Redundant? (50 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 3. Contest — Is TFL Redundant? (45 min)
 
 The serious challenge at doctoral level.
 

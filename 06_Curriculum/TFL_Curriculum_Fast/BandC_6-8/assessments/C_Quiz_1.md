@@ -1,6 +1,6 @@
 # Band C — Quiz 1: Variables and the Window
 
-**After:** Day 3 · **Duration:** 10 min · **Points:** 15
+**When:** Check period after Day 4 · **Duration:** 15 minutes · **Points:** 15 · **Weight:** 15% of band grade
 
 ---
 

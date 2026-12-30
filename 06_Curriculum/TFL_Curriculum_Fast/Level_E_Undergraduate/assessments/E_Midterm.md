@@ -1,7 +1,6 @@
 # Level E — Midterm Examination
 
-**Administer:** After Session 7 · **Duration:** 60 min · **Points:** 60
-**Weight:** 20% of course grade
+**When:** Its own 75-minute meeting after Session 8 (5 setup, 65 exam, 5 close) · **Duration:** 65 minutes · **Points:** 60 · **Weight:** 20% of course grade
 
 **Name:** ______________________
 

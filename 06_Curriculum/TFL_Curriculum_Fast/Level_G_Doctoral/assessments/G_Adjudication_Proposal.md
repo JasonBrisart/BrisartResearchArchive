@@ -1,7 +1,7 @@
 # Level G — Adjudication Proposal and Defense
 
-**Due and defended:** Seminar 10 · **Points:** 100 · **Weight:** 40%
-**Length:** 5000-8000 words
+**Assign after:** Seminar 8 · **Due:** Seminar 10 (written proposal 70, oral defense 30) · **Points:** 100 · **Weight:** 40% of course grade
+**Length:** 5000-7000 words
 
 ---
 
@@ -87,16 +87,6 @@ A proposal whose author cannot defend the fair-operationalization choice in item
 
 ---
 
-## Grade Bands
-
-*Applies only if both gates are met.*
-
-| Points | Level |
-|---|---|
-| 87-100 | Secure — proposal would survive external review |
-| 73-86 | Proficient |
-| 60-72 | Developing |
-| Below 60 | Not yet proficient |
 
 ## Re-Assessment
 
@@ -115,3 +105,14 @@ Whether the proposal is expected to support or refute the framework · choice of
 ## Licensing Reminder
 
 Testing, validation, and publication of derivative research on Brisart Frameworks require rights beyond the free grant. Confirm your position before pursuing this proposal outside the seminar.
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 85-100 | Secure (85% and above) |
+| 65-84 | Developing (65-84%) |
+| 45-64 | Emerging (45-64%) |
+| 0-44 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

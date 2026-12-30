@@ -1,6 +1,6 @@
 # Level E — Session 10: Variable Closure and Its Cost
 
-**Duration:** 75 min
+**Duration:** 75 minutes
 
 ## Objective
 
@@ -8,7 +8,7 @@ Students state the closure constraint and evaluate the trade of explanatory reac
 
 ---
 
-## 1. Frame — Return to Session 3 (8 min)
+## 1. Frame — Return to Session 3 (10 min)
 
 **Say:**
 > "In Session 3 you proposed sixth variables. I deferred the cost question. Today it gets answered."
@@ -17,7 +17,7 @@ Put the original student proposals back on the board.
 
 ---
 
-## 2. Build — Closure (22 min)
+## 2. Build — Closure (20 min)
 
     VARIABLE CLOSURE
 
@@ -59,7 +59,7 @@ Note that guarantee 5 is stated as a *conditional* guarantee, which is why it do
 
 ---
 
-## 3. Contest — Is Closure Principled or Convenient? (22 min)
+## 3. Contest — Is Closure Principled or Convenient? (20 min)
 
 - **Student A:** Closure is methodologically principled — the standard defense of parsimony.
 - **Student B:** Closure is convenient. It excludes exactly the variables that would complicate the framework's central claim, and the boundary is drawn by the author.
@@ -71,7 +71,7 @@ Generally not — which weakens B, though students should notice that arousal is
 
 ---
 
-## 4. Apply — The Absorption Exercise (18 min)
+## 4. Apply — The Absorption Exercise (20 min)
 
 Four proposed variables, each analyzed:
 

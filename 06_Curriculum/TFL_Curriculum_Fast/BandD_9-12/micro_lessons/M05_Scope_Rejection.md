@@ -1,6 +1,6 @@
 # Micro-Lesson D5: Scope Rejection
 
-**Duration:** 7 minutes
+**Duration:** 10 minutes
 **Band:** D (9-12)
 
 ---

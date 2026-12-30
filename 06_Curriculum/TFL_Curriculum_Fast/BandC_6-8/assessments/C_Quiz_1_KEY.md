@@ -1,6 +1,6 @@
 # Band C — Quiz 1 ANSWER KEY
 
-**Total: 15 points**
+**When:** Check period after Day 4 · **Duration:** 15 minutes · **Points:** 15 · **Weight:** 15% of band grade
 
 ---
 
@@ -75,3 +75,14 @@ Affective intensity functions exclusively as a persistence gate and does not con
 | Q3 | Day 2 — update rate vs. content duration |
 | Q4 | Micro-Lesson C1 (Sharpen the Sim) |
 | Q6 | Micro-Lesson C3 (Threshold Walk) — high priority |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 13-15 | Secure (85% and above) |
+| 10-12 | Developing (65-84%) |
+| 7-9 | Emerging (45-64%) |
+| 0-6 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

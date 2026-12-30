@@ -1,6 +1,6 @@
 # Level I — Convening 6: Charter Review
 
-**Duration:** Full day
+**Duration:** 360 minutes of instruction (6 hours) + 75 minutes of breaks (about 7 hours 15 minutes on site)
 **Artifact:** Defended governance charter
 
 ## Objective
@@ -9,7 +9,7 @@ Participants defend a complete, adoptable governance charter.
 
 ---
 
-## 1. Frame — The Adoption Test (45 min)
+## 1. Frame — The Adoption Test (35 min)
 
 Restate the gate:
 
@@ -25,7 +25,7 @@ Restate the gate:
 
 ---
 
-## 2. Blind Adoption Test (150 min)
+## 2. Blind Adoption Test, part 1 (55 min)
 
 Charters are exchanged between participants from different institutions.
 
@@ -46,7 +46,19 @@ Each reports where the document failed them.
 
 ---
 
-## 3. Defenses (180 min)
+## Morning break (15 min)
+
+Not counted in stage time.
+
+---
+
+## 3. Blind Adoption Test, part 2 (65 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 4. Defenses, part 1 (25 min)
 
 Fifteen minutes presenting, fifteen defending.
 
@@ -69,7 +81,31 @@ Fifteen minutes presenting, fifteen defending.
 
 ---
 
-## 4. Close (75 min)
+## Lunch (45 min)
+
+Not counted in stage time. Do not schedule working lunches.
+
+---
+
+## 5. Defenses, part 2 (90 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## Afternoon break (15 min)
+
+Not counted in stage time.
+
+---
+
+## 6. Defenses, part 3 (30 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 7. Close (60 min)
 
 Collect charters.
 
@@ -106,3 +142,5 @@ Participants completing Level I should be able to:
 - Specify a registry that makes prespecification verifiable and nulls recoverable
 - Specify in advance how the programme concludes, in each of three ways
 - Preserve a record that remains interpretable after their own involvement ends
+
+**Capacity:** the Defenses block is 145 minutes. At 30 minutes per charter, one panel holds 4 charters; use parallel panels beyond that.

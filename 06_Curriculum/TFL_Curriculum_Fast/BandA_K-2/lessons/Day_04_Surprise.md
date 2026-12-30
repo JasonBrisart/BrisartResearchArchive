@@ -1,7 +1,7 @@
 # Band A — Day 4: Surprise
 
 **Grades:** K-2
-**Duration:** 20-25 minutes
+**Duration:** 30 minutes
 **Materials:** Audio source or noisemaker, chart paper
 
 ---
@@ -79,7 +79,7 @@ That question converts a reaction into a reported prediction.
 
 ---
 
-## 4. Compare — Nobody Was Surprised By Everything (3 min)
+## 4. Compare — Nobody Was Surprised By Everything (5 min)
 
 **Ask:**
 > "Was anybody surprised by all three?"
@@ -94,7 +94,7 @@ Some yes, some no.
 
 ---
 
-## 5. Carry — One Sentence Forward (2 min)
+## 5. Carry — One Sentence Forward (5 min)
 
 **Say:**
 > "Some of these you'll have forgotten by tomorrow. And some of them — I bet somebody is still thinking about the song. We'll find out next time."

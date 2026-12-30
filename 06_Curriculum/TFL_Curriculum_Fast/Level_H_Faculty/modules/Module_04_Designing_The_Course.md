@@ -1,6 +1,6 @@
 # Level H — Module 4: Designing the Course
 
-**Duration:** 4 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 **Artifact:** Syllabus for a chosen level
 
 ## Objective
@@ -16,7 +16,7 @@ Participants produce a defensible syllabus for a level they intend to teach, app
 
 ---
 
-## 2. Build — What Makes It Defensible (55 min)
+## 2. Build — What Makes It Defensible (45 min)
 
 **Element 1 — Disclosure in writing.** Not a verbal convention. On the document.
 
@@ -37,7 +37,7 @@ Participants produce a defensible syllabus for a level they intend to teach, app
 
 ---
 
-## 3. Contest — Approval Simulation (60 min)
+## 3. Contest — Approval Simulation, part 1 (20 min)
 
 Participants pair. Each presents their syllabus for ten minutes to a partner playing curriculum committee, who must raise:
 
@@ -53,13 +53,25 @@ Swap roles.
 
 ---
 
-## 4. Apply — Revise (55 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 4. Contest — Approval Simulation, part 2 (30 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 5. Apply — Revise (45 min)
 
 Participants revise against committee feedback in session, focusing on outcomes phrasing and standards alignment.
 
 ---
 
-## 5. Propagate (10 min)
+## 6. Propagate (10 min)
 
 **Say:**
 > "Next: review processes. You've built how it's taught; now build how work on it gets judged."

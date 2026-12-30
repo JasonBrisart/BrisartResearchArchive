@@ -1,6 +1,6 @@
 # Level H — Module 1: Institutional Position and Disclosure
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 **Artifact:** Disclosure protocol
 
 ## Objective
@@ -20,7 +20,7 @@ State the premise:
 
 ---
 
-## 2. Build — Where Disclosure Has to Live (50 min)
+## 2. Build — Where Disclosure Has to Live (45 min)
 
 Work through each context participants actually control:
 
@@ -44,6 +44,12 @@ Work through each context participants actually control:
 
 ---
 
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
 ## 3. Contest — Does Disclosure Cost Credibility? (45 min)
 
 - **Participant A:** Prominent disclosure invites dismissal. Reviewers and chairs stop reading at "unvalidated."
@@ -54,7 +60,7 @@ Work through each context participants actually control:
 
 ---
 
-## 4. Apply — Draft the Protocol (50 min)
+## 4. Apply — Draft the Protocol (45 min)
 
     DISCLOSURE PROTOCOL
 

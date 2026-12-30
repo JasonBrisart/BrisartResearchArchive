@@ -1,6 +1,6 @@
 # Band B — Day 4: The Chain
 
-**Duration:** 30-35 min
+**Duration:** 45 minutes
 **Materials:** One small object to pass
 
 ---
@@ -11,13 +11,7 @@ Students physically demonstrate inheritance and experience the effort it require
 
 ---
 
-## 1. Quiz 1 (8 min)
-
-Administer Quiz 1 if not given on Day 3.
-
----
-
-## 2. Hook — Set Up the Chain (3 min)
+## 1. Hook — Set Up the Chain (5 min)
 
 Students form a circle. Hold up the object.
 
@@ -26,7 +20,7 @@ Students form a circle. Hold up the object.
 
 ---
 
-## 3. Work — The Carry-Forward Chain (15 min)
+## 2. Work — The Carry-Forward Chain (25 min)
 
 **Round 1 — Simple chain**
 
@@ -55,7 +49,7 @@ When the chain reaches them, the disruption is obvious.
 
 ---
 
-## 4. Compare — Why It Got Harder (6 min)
+## 3. Compare — Why It Got Harder (10 min)
 
 **Ask:**
 > "Why did the chain get harder as it went?"
@@ -71,7 +65,7 @@ Let them speculate. Accept any reasonable answer. The productive one:
 
 ---
 
-## 5. Carry — Forward (3 min)
+## 4. Carry — Forward (5 min)
 
 **Say:**
 > "Next time: what happens when your expectation turns out to be exactly right. Here's a hint — you usually don't notice at all."
@@ -83,6 +77,8 @@ Let them speculate. Accept any reasonable answer. The productive one:
 Assign **Homework Set 2**.
 
 ## Instructor Notes
+
+- Quiz 1 now runs in its own check period before this lesson (see the band calendar). Nothing was removed from the quiz.
 
 - The chain breaking is a feature. Do not rescue it too early.
 - For large classes, run two chains of 8-10 students in parallel.

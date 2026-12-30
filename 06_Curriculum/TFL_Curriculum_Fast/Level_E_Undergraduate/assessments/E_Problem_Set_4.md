@@ -1,6 +1,6 @@
 # Level E — Problem Set 4
 
-**Assign after:** Session 12 · **Due:** Session 14 · **Points:** 25
+**Assign after:** Session 12 · **Due:** Session 14 · **Points:** 25 · **Weight:** 6% of course grade
 
 ---
 
@@ -58,3 +58,14 @@ Consider: *"Predictions persist when they matter; if they didn't persist, they d
 | 2 | 8 | A: developmental trajectory. B: no diagnostic criteria or therapeutic mechanisms; identified as misuse |
 | 3 | 4 | No prespecified `Sim(t)`; `E(t)` not measured; no defined window; no prespecified criterion; retrospective |
 | 4 | 4 | (a) no possible contradicting result; (b) threshold, measured intensity, identifiable content |
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 22-25 | Secure (85% and above) |
+| 17-21 | Developing (65-84%) |
+| 12-16 | Emerging (45-64%) |
+| 0-11 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

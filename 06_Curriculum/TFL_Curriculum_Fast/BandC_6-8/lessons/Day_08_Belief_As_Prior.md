@@ -1,6 +1,6 @@
 # Band C — Day 8: Belief as a Prior
 
-**Duration:** 45 min
+**Duration:** 50 minutes
 **Materials:** Chart paper
 
 ---
@@ -11,7 +11,7 @@ Students understand `Belief(t)` as a stable structure that biases retrieval and 
 
 ---
 
-## 1. Hook — The Ambiguous Input (7 min)
+## 1. Hook — The Ambiguous Input (5 min)
 
 Present something genuinely ambiguous — a partial image, an unclear sound, an incomplete sentence.
 
@@ -26,7 +26,7 @@ Steer toward: what each person already thought was likely.
 
 ---
 
-## 2. Name — Belief as Constraint (12 min)
+## 2. Name — Belief as Constraint (15 min)
 
 Write:
 
@@ -56,7 +56,7 @@ Belief(t) ──constrains──→ Sim(t)
 
 ---
 
-## 3. Work — Belief Tracing (16 min)
+## 3. Work — Belief Tracing (20 min)
 
 Students trace one ambiguous situation.
 
@@ -77,7 +77,7 @@ The last line is the analytical work.
 
 ---
 
-## 4. Compare — Same Input, Different Priors (7 min)
+## 4. Compare — Same Input, Different Priors (5 min)
 
 Pair two students whose beliefs differed on the hook.
 
@@ -88,7 +88,7 @@ Walk both traces side by side.
 
 ---
 
-## 5. Carry (3 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Next: what the whole system looks like over time. There are three shapes it makes."

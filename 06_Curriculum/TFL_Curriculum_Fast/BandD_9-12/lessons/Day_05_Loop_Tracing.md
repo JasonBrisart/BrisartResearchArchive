@@ -1,6 +1,6 @@
 # Band D — Day 5: Loop Tracing
 
-**Duration:** 50 min
+**Duration:** 50 minutes
 
 ---
 
@@ -63,7 +63,7 @@ CYCLE n
 
 ---
 
-## 4. Compare — Break the Trace (8 min)
+## 4. Compare — Break the Trace (5 min)
 
 Put a trace on the board with cycle 4 inheriting nothing.
 
@@ -74,7 +74,7 @@ Students should cite: cross-window effects occur only through explicit propagati
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Tomorrow: what the architecture guarantees — and what it explicitly refuses to guarantee."

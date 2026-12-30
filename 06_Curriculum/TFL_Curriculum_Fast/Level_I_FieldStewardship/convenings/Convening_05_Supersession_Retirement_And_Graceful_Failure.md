@@ -1,6 +1,6 @@
 # Level I — Convening 5: Supersession, Retirement, and Graceful Failure
 
-**Duration:** Full day
+**Duration:** 360 minutes of instruction (6 hours) + 75 minutes of breaks (about 7 hours 15 minutes on site)
 **Artifact:** Retirement policy
 
 ## Objective
@@ -11,7 +11,7 @@ destroying the record.
 
 ---
 
-## 1. Frame — The Convening Nobody Schedules (45 min)
+## 1. Frame — The Convening Nobody Schedules (35 min)
 
 **Say:**
 
@@ -26,7 +26,7 @@ destroying the record.
 
 ---
 
-## 2. Build — Three Endings (120 min)
+## 2. Build — Three Endings, part 1 (55 min)
 
     SUPERSESSION
       A better-specified successor accounts for the same phenomena.
@@ -61,7 +61,19 @@ Then the conditions:
 
 ---
 
-## 3. Contest — Can a Body Retire Something It Does Not Own? (90 min)
+## Morning break (15 min)
+
+Not counted in stage time.
+
+---
+
+## 3. Build — Three Endings, part 2 (45 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 4. Contest — Can a Body Retire Something It Does Not Own?, part 1 (45 min)
 
 - **Participant A:** A governance body cannot retire a framework it did not
   author. The policy is theatre.
@@ -76,7 +88,19 @@ Then the conditions:
 
 ---
 
-## 4. Apply — Draft the Policy (150 min)
+## Lunch (45 min)
+
+Not counted in stage time. Do not schedule working lunches.
+
+---
+
+## 5. Contest — Can a Body Retire Something It Does Not Own?, part 2 (30 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 6. Apply — Draft the Policy, part 1 (60 min)
 
     RETIREMENT POLICY
 
@@ -108,7 +132,19 @@ Then the conditions:
 
 ---
 
-## 5. Propagate (30 min)
+## Afternoon break (15 min)
+
+Not counted in stage time.
+
+---
+
+## 7. Apply — Draft the Policy, part 2 (65 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 8. Propagate (25 min)
 
 **Say:**
 

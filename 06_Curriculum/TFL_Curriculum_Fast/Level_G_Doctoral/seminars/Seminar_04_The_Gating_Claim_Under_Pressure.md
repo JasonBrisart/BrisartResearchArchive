@@ -1,6 +1,6 @@
 # Level G — Seminar 4: The Gating Claim Under Pressure
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 
 ## Objective
 
@@ -22,7 +22,7 @@ Write the claim in its strongest form:
 
 ---
 
-## 2. Build — What the Claim Commits To (50 min)
+## 2. Build — What the Claim Commits To (45 min)
 
 Work out the entailments explicitly:
 
@@ -43,7 +43,7 @@ This is a genuinely hard question and the seminar should not resolve it cheaply.
 
 ---
 
-## 3. Contest — Structured Attack (60 min)
+## 3. Contest — Structured Attack, part 1 (20 min)
 
 Three assigned groups, twenty minutes each including response.
 
@@ -58,7 +58,19 @@ Three assigned groups, twenty minutes each including response.
 
 ---
 
-## 4. Apply — The Deciding Design Sketch (40 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 4. Contest — Structured Attack, part 2 (35 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 5. Apply — The Deciding Design Sketch (40 min)
 
 Individually:
 
@@ -73,7 +85,7 @@ The fourth line is the graded item and the hard part.
 
 ---
 
-## 5. Propagate (10 min)
+## 6. Propagate (10 min)
 
 **Say:**
 > "Next: measurement at the standard a reviewer would actually apply. Bring your Level F design if you have one."

@@ -1,6 +1,6 @@
 # Band B — Day 5: When the Guess Is Right
 
-**Duration:** 30-35 min
+**Duration:** 45 minutes
 **Materials:** Notebooks
 
 ---
@@ -30,7 +30,7 @@ Let them agree.
 
 ---
 
-## 2. Name — Matching (8 min)
+## 2. Name — Matching (10 min)
 
 Write on the chart:
 
@@ -69,7 +69,7 @@ The third line is the reasoning. Model it:
 
 ---
 
-## 4. Compare — The Surprise Test (7 min)
+## 4. Compare — The Surprise Test (10 min)
 
 Collect three student examples. For each, ask the class:
 
@@ -82,7 +82,7 @@ Yes → the prediction was real.
 
 ---
 
-## 5. Carry — Forward (3 min)
+## 5. Carry — Forward (5 min)
 
 **Say:**
 > "Tomorrow: what actually happens when a prediction gets broken. It's not what most people think."

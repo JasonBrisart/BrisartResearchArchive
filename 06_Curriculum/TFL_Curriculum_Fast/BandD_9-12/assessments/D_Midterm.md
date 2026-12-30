@@ -1,7 +1,6 @@
 # Band D — Midterm Examination
 
-**Administer:** After Day 6 · **Duration:** 45 min · **Points:** 60
-**Weight:** 25% of band grade
+**When:** Check period after Day 6 · **Duration:** 40 minutes · **Points:** 60 · **Weight:** 25% of band grade
 
 ---
 

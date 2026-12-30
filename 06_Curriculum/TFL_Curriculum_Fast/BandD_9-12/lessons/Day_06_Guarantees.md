@@ -1,6 +1,6 @@
 # Band D — Day 6: Guarantees
 
-**Duration:** 50 min
+**Duration:** 50 minutes
 
 ---
 
@@ -10,7 +10,7 @@ Students state what the architecture commits to and where those commitments stop
 
 ---
 
-## 1. Hook — Guarantee or Not? (6 min)
+## 1. Hook — Guarantee or Not? (5 min)
 
 Read four claims. Students vote.
 
@@ -25,7 +25,7 @@ Answers: 1 no, 2 yes, 3 no, 4 yes.
 
 ---
 
-## 2. Name — The Guarantee Set (16 min)
+## 2. Name — The Guarantee Set (15 min)
 
 Write the core commitments:
 
@@ -70,7 +70,7 @@ Resolution occurs only under:
 
 ---
 
-## 3. Work — Guarantee Mapping (18 min)
+## 3. Work — Guarantee Mapping (15 min)
 
 Students map each guarantee to a testable consequence.
 
@@ -90,7 +90,7 @@ The violation column is the valuable one — it converts guarantees into falsifi
 
 ---
 
-## 4. Compare — The Strongest Violation (8 min)
+## 4. Compare — The Strongest Violation (10 min)
 
 Collect the clearest violation conditions.
 
@@ -99,7 +99,7 @@ Collect the clearest violation conditions.
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Tomorrow: the requirement that makes all of this real. Every parameter has to connect to something you can actually measure."

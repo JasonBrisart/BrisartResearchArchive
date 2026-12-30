@@ -1,7 +1,6 @@
 # Band D — Final Examination
 
-**Administer:** Day 12 · **Duration:** 42 min · **Points:** 80
-**Weight:** 40% of band grade
+**When:** Inside Day 12 (5 setup, 40 exam, 5 close) · **Duration:** 40 minutes · **Points:** 80 · **Weight:** 40% of band grade
 
 ---
 

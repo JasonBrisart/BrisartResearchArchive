@@ -1,6 +1,6 @@
 # Band C — Unit Test
 
-**Administer:** Day 10 · **Duration:** 25-30 min · **Points:** 50
+**When:** Check period after Day 10 · **Duration:** 40 minutes · **Points:** 50 · **Weight:** 50% of band grade
 
 ---
 

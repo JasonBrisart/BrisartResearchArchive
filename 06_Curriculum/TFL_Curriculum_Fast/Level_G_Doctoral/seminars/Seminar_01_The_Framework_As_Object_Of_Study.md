@@ -1,6 +1,6 @@
 # Level G — Seminar 1: The Framework as Object of Study
 
-**Duration:** 3 hours
+**Duration:** 170 minutes of instruction + one 10-minute break (180 minutes total)
 
 ## Objective
 
@@ -26,7 +26,7 @@ Deliver the disclosure without hedging.
 
 ---
 
-## 2. Build — The Specification, Read Closely (60 min)
+## 2. Build — The Specification, Read Closely (55 min)
 
 Work through the full specification as a text, not as content to absorb.
 
@@ -50,7 +50,13 @@ Collect the second list on the board. It typically includes: the derivation of t
 
 ---
 
-## 3. Contest — Is This Worth a Semester? (45 min)
+## Break (10 min)
+
+Required. Stand, leave the room, no screens. Not counted in stage time. Do not drop it to recover time; shorten the next stage instead.
+
+---
+
+## 3. Contest — Is This Worth a Semester? (40 min)
 
 Assign in advance. Genuinely open question; do not resolve it.
 

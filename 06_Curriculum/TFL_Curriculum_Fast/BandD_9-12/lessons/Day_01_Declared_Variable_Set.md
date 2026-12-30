@@ -1,6 +1,6 @@
 # Band D — Day 1: The Declared Variable Set
 
-**Duration:** 50 min
+**Duration:** 50 minutes
 
 ---
 
@@ -10,7 +10,7 @@ Students understand variable closure — that the system is fully defined by its
 
 ---
 
-## 1. Hook — Add a Variable (8 min)
+## 1. Hook — Add a Variable (10 min)
 
 **Say:**
 > "Here's the system: `Input(t)`, `Minfo(t)`, `Sim(t)`, `E(t)`, `F(t)`. Propose a sixth variable that would make it better."
@@ -24,7 +24,7 @@ Write them all on the board.
 
 ---
 
-## 2. Name — Closure (14 min)
+## 2. Name — Closure (15 min)
 
 Write the constraint:
 
@@ -54,7 +54,7 @@ Some can be partially absorbed — attention affecting what gets sampled as `Inp
 
 ---
 
-## 3. Work — The Absorption Exercise (18 min)
+## 3. Work — The Absorption Exercise (15 min)
 
 Students take four proposed variables and attempt to express each through the declared set.
 
@@ -73,7 +73,7 @@ The final line is the analytical work. Expected answers: reduced falsifiability,
 
 ---
 
-## 4. Compare — The Cost Argument (8 min)
+## 4. Compare — The Cost Argument (5 min)
 
 Collect the strongest "what would it cost" answers.
 
@@ -82,7 +82,7 @@ Collect the strongest "what would it cost" answers.
 
 ---
 
-## 5. Carry (2 min)
+## 5. Carry (5 min)
 
 **Say:**
 > "Tomorrow: the relation that combines three of those five. Note which one is missing from it."

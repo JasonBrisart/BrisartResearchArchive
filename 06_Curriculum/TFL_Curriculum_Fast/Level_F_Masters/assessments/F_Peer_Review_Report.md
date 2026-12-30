@@ -1,6 +1,6 @@
 # Level F — Peer Review Report
 
-**Due:** Session 11 · **Points:** 40 · **Weight:** 15% of course grade
+**Assign after:** Session 10 · **Due:** Session 11 · **Points:** 40 · **Weight:** 15% of course grade
 
 ---
 
@@ -102,3 +102,14 @@ A review that recommends "executable as written" for a design with an unspecifie
 ## Never Scored
 
 Whether the reviewed design is good · the relationship between reviewer and author · tone, provided criticisms are specific and attached to sections
+
+## Grade Bands (shared standard)
+
+| Points | Band |
+|---|---|
+| 34-40 | Secure (85% and above) |
+| 26-33 | Developing (65-84%) |
+| 18-25 | Emerging (45-64%) |
+| 0-17 | Not yet (below 45%): reteach, then reassess with a new case |
+
+A failed gate requirement overrides the band. Bands are instructional conventions, not validated cut scores.

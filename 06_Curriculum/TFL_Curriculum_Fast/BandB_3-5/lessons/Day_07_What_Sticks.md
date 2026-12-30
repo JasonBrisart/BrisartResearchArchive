@@ -1,6 +1,6 @@
 # Band B — Day 7: What Sticks
 
-**Duration:** 30-35 min
+**Duration:** 45 minutes
 **Materials:** Notebooks, chart paper
 
 ---
@@ -11,13 +11,7 @@ Students distinguish predictions that persist from predictions that fade, and se
 
 ---
 
-## 1. Quiz 2 (8 min)
-
-Administer Quiz 2.
-
----
-
-## 2. Hook — Cold Recall (5 min)
+## 1. Hook — Cold Recall (5 min)
 
 Without reviewing anything:
 
@@ -34,7 +28,7 @@ Tally what survives and what doesn't.
 
 ---
 
-## 3. Name — Sticking (7 min)
+## 2. Name — Sticking (10 min)
 
 Write on the chart:
 
@@ -54,7 +48,7 @@ What does NOT decide it:  whether it was right
 
 ---
 
-## 4. Work — The Two-Column Sort (12 min)
+## 3. Work — The Two-Column Sort (20 min)
 
 Students sort their own recent predictions.
 
@@ -72,7 +66,7 @@ The answer is no. Students discover it from their own data.
 
 ---
 
-## 5. Compare — Class Tally (5 min)
+## 4. Compare — Class Tally (5 min)
 
 Count the class totals:
 
@@ -90,7 +84,7 @@ All four boxes will have entries.
 
 ---
 
-## 6. Carry — Forward (2 min)
+## 5. Carry — Forward (5 min)
 
 **Say:**
 > "Last session: we put the whole loop together."
@@ -98,6 +92,8 @@ All four boxes will have entries.
 ---
 
 ## Instructor Notes
+
+- Quiz 2 now runs in its own check period before this lesson (see the band calendar). Nothing was removed from the quiz.
 
 - Keep "mattered" as the term. Avoid "emotion," "feelings," "important."
 - If a student offers a personally distressing example, acknowledge briefly and redirect to a school or game example. Do not analyze. See `SCOPE_AND_BOUNDARIES.md`.

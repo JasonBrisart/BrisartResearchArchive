@@ -1,6 +1,6 @@
 # Level I — Convening 2: Version Authority and Canon Governance
 
-**Duration:** Full day
+**Duration:** 360 minutes of instruction (6 hours) + 75 minutes of breaks (about 7 hours 15 minutes on site)
 **Artifact:** Version authority policy
 
 ## Objective
@@ -11,7 +11,7 @@ versions.
 
 ---
 
-## 1. Frame — The Silent Failure (45 min)
+## 1. Frame — The Silent Failure (35 min)
 
 **Say:**
 
@@ -21,7 +21,7 @@ versions.
 
 ---
 
-## 2. Build — What a Version Authority Policy Must Fix (120 min)
+## 2. Build — What a Version Authority Policy Must Fix, part 1 (55 min)
 
     THE GOVERNING DOCUMENT
       Named explicitly. For this curriculum and for any body
@@ -56,7 +56,19 @@ versions.
 
 ---
 
-## 3. Contest — Who Holds Authority? (90 min)
+## Morning break (15 min)
+
+Not counted in stage time.
+
+---
+
+## 3. Build — What a Version Authority Policy Must Fix, part 2 (45 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 4. Contest — Who Holds Authority?, part 1 (45 min)
 
 - **Participant A:** Version authority properly rests with the framework's author.
   A governance body asserting it is overreach.
@@ -71,7 +83,19 @@ versions.
 
 ---
 
-## 4. Apply — Draft the Policy (150 min)
+## Lunch (45 min)
+
+Not counted in stage time. Do not schedule working lunches.
+
+---
+
+## 5. Contest — Who Holds Authority?, part 2 (30 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 6. Apply — Draft the Policy, part 1 (60 min)
 
     VERSION AUTHORITY POLICY
 
@@ -104,7 +128,19 @@ citation dispute and reports whether it resolved without the author present.
 
 ---
 
-## 5. Propagate (30 min)
+## Afternoon break (15 min)
+
+Not counted in stage time.
+
+---
+
+## 7. Apply — Draft the Policy, part 2 (65 min)
+
+Continue the work from the previous part after the break. Use the first minutes to restate where each group stopped.
+
+---
+
+## 8. Propagate (25 min)
 
 **Say:**
 
