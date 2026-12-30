@@ -160,5 +160,26 @@ class VaultUnlockThrottleTests(unittest.TestCase):
         self._clear_attempts()
 
 
+    def test_unlock_with_the_master_key_and_refuse_another(self):
+        self._clear_attempts()
+        key = self.service.master_key
+        service = VaultService(self.vault_path)
+        self.assertEqual(service.unlock_with_master_key(key), key)
+        self.assertTrue(service.is_unlocked)
+        other = VaultService(self.vault_path)
+        with self.assertRaises(VaultServiceError):
+            other.unlock_with_master_key(bytes(len(key)))
+        self.assertFalse(other.is_unlocked)
+        self.assertNotIn(attempt_store.ATTEMPT_STATE_FIELD, load_state(self.vault_path))  # not a failed guess
+
+    def test_unlock_with_the_master_key_respects_the_lock_out(self):
+        self._force_locked_out()
+        try:
+            with self.assertRaises(VaultServiceError) as caught:
+                VaultService(self.vault_path).unlock_with_master_key(self.service.master_key)
+            self.assertIn("too many", str(caught.exception))
+        finally:
+            self._clear_attempts()
+
 if __name__ == "__main__":
     unittest.main()

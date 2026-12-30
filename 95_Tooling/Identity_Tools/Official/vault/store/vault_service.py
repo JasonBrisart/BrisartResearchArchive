@@ -10,7 +10,8 @@ Public interface:
 - needs_encryption_migration(path) -- Report, without unlocking, whether the
   vault at ``path`` still holds anything in the previous encryption.
 - class VaultService. Public methods: create, unlock,
-  unlock_with_recovery_code, migrate_encryption, lock, is_unlocked, upsert,
+  unlock_with_recovery_code, unlock_with_master_key (face unlock),
+  master_key, migrate_encryption, lock, is_unlocked, upsert,
   batch_upsert, upsert_file_bytes, upsert_file, get_file_bytes, get_file,
   delete, delete_records, get, get_summary, list_records, find_by_label,
   change_passphrase,
@@ -254,6 +255,35 @@ class VaultService:
         self._master_key = master_key
         self._audit("unlocked")
         return master_key
+
+    def unlock_with_master_key(self, master_key: bytes, how: str = "face") -> bytes:
+        """Unlock with a master key held elsewhere (face unlock keeps a copy
+        sealed under the biometrics key). The attempt lock-out applies; a key
+        that is not this vault's does not count as a failed guess, since it
+        only means the face-unlock setup is out of date."""
+        state = load_state(self.path)
+        try:
+            attempt_store.check_and_get_state(state)
+        except AttemptLockedOut as exc:
+            raise VaultServiceError(
+                "unlock refused: too many recent failed attempts; retry in "
+                f"{exc.retry_after_seconds:.0f} second(s).") from exc
+        from crypto.keyring import Keyring
+        keyring = Keyring(state["keyring"])
+        try:
+            keyring.unlock_with_master_key(master_key)
+        except Bsr2IntegrationError as exc:
+            raise VaultServiceError(f"{how} unlock failed: set it up again ({exc})") from exc
+        self._keyring = keyring
+        self._master_key = keyring.master_key
+        self._audit(f"unlocked ({how})")
+        return self._master_key
+
+    @property
+    def master_key(self) -> bytes:
+        if self._master_key is None:
+            raise VaultServiceError("the vault is locked.")
+        return self._master_key
 
     def migrate_encryption(self, passphrase: str) -> dict:
         """Unlock with ``passphrase`` and move the whole vault to the current

@@ -84,14 +84,18 @@ because another program (Windows Hello, a video call) is holding it.
 ### After connecting: Live View
 
 Select a connected camera and press **Live View**. The window shows the
-camera picture with a face guide box and, beside it, every enrolled
-identity with its face match as a percentage, best first, and one decision
-line: who it is, that nobody matches (with the closest profile), or that
-two profiles are too close to tell apart. It identifies every 2 seconds
-while "Identify continuously" is on, or on **Identify Now**. The
-Biometrics keyring must be unlocked. The face must fill the guide box,
-front facing; faces enrolled with the Camera button are cut from the same
-box, so enrol that way for the best results. The percentage is the face
+camera picture with up to three boxes side by side. Each box with a face in
+it is identified on its own and drawn in that person's colour with their
+profile name and match percentage; someone not recognised is red, a face
+too close to two profiles amber, and an empty box a thin grey outline.
+Beside the picture is one row per person. It identifies every 2 seconds
+while "Identify continuously" is on, or on **Identify Now**; "Look for up
+to three people" off uses only the middle box. The Biometrics keyring must
+be unlocked. Each face must fill its box, front facing; faces enrolled with
+the Camera button are cut from the middle box, so enrol that way for the
+best results. With automatic profiles on, someone who keeps appearing and
+matches nobody becomes a new profile (Live View asks first unless asking is
+turned off in Biometrics > Automatic Profiles). The percentage is the face
 matcher's similarity, and the decision uses the face threshold -- the same
 checks as a normal face verification, including the photo/screen screen.
 

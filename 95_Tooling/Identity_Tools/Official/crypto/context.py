@@ -13,6 +13,8 @@ Public interface:
 - package_context(package_id)
 - key_slot_context(package_id, identity_id)
 - keyring_context(wrapper)
+- face_unlock_context(vault_id, identity_id) -- a vault master key sealed for
+  face unlock, bound to that vault and the one identity allowed to use it.
 
 Design notes:
 
@@ -117,3 +119,5 @@ def key_slot_context(package_id, identity_id):
     return _join("ibp-key-slot", _clean("package_id", package_id), _clean("identity_id", identity_id))
 def keyring_context(wrapper):
     return _join("keyring-wrapper", _clean("wrapper", wrapper))
+def face_unlock_context(vault_id, identity_id):
+    return _join("face-unlock", _clean("vault_id", vault_id), _clean("identity_id", identity_id))

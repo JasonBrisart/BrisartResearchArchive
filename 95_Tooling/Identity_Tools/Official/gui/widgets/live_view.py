@@ -4,41 +4,57 @@ File: gui/widgets/live_view.py
 Purpose
 -------
 The Live View window: what happens after a camera is connected. It shows
-the camera picture with a guide box for the face, and next to it every
-enrolled identity with its face match as a percentage, best first, plus a
-plain decision line -- who it is, that nobody matches, or that two people
-match too closely to tell apart. Identification runs every few seconds
-while "Identify continuously" is on, or once per Identify Now. With "Make
-profiles for unknown faces" on (off each time the window opens), a face
-that matches nobody is handed to auto_profiles.UnknownFaceCollector, which
-makes a new numbered profile once enough crops of it agree.
+the camera picture with up to three boxes side by side. Each box that has a
+face in it is identified on its own and drawn in that person's colour with
+their profile name and match percentage; a person nobody recognises is red,
+a too-close-to-call face amber, and an empty box a thin grey outline that
+shows where to stand. Next to the picture, one row per person found.
+Identification runs every few seconds while "Identify continuously" is on,
+or once per Identify Now.
+
+With automatic profiles on (the same switch as Biometrics > Automatic
+Profiles; turning it on shows the storage notice first), a face that keeps
+appearing in a box and matches nobody becomes a new numbered profile:
+Live View asks first while "Ask before creating or saving profiles" is on,
+and a No leaves that box alone for NOT_NOW_SECONDS.
 
 Public interface:
 - class LiveViewWindow(tk.Toplevel)(master, source, name, identity_source)
   - ``source`` is a frame device source the Brisart Auto Detector can read
     (``camera:N``, ``tcp://...``).
-  - ``identity_source()`` returns ``(records, master_key, store)`` or raises
-    ValueError with the reason (for example, the keyring is locked).
+  - ``identity_source()`` returns ``(records, master_key, store)`` -- every
+    profile to identify against and the store new automatic profiles go
+    to -- or raises ValueError with the reason (the keyring is locked).
 - preview_ppm(width, height, pixels, max_width) -> (w, h, PGM bytes) for a
   Tk photo, shrunk by whole-pixel steps.
-- DECISION_TEXT -- decision -> display sentence.
+- DECISION_TEXT -- decision -> display sentence; decision_line(result).
+- box_style(result) -> (colour, caption) for one person's box.
+- colour_for(identity_id) -> the colour that profile is always drawn in.
+- SLOT_NAMES -- box position names for one, or three, boxes.
+- class FrameReader(source) -- start(), stop(), .latest, .error: the
+  background camera reader Live View and face unlock share.
 
 Communication / relationships
 -----------------------------
 Depends on (project modules):
 - hardware.connectors.loader, contracts (reading frames)
-- biometrics.engine.live_identify (guide box, identification)
-- biometrics.engine.auto_profiles (UnknownFaceCollector)
-Standard library: threading, time, tkinter.
-Imported by: gui/tabs/tab_hardware.py.
-Covered by tests: gui/tests/test_live_view.py (preview_ppm and the
-decision lines without a display; the window needs a display).
+- biometrics.engine.live_identify (boxes, identification)
+- biometrics.engine.auto_profiles (UnknownFaceCollector, apply)
+- biometrics.engine.profile_storage (the automatic-profile switches)
+- gui.widgets.auto_profiles_window (ask_to_enable, disable)
+Standard library: hashlib, threading, time, tkinter.
+Imported by: gui/tabs/tab_hardware.py, gui/widgets/face_unlock.py
+(FrameReader, preview_ppm).
+Covered by tests: gui/tests/test_live_view.py (preview, decision lines,
+box colours and captions without a display; the window needs a display).
 
 Settings / parameters
 ---------------------
 - PREVIEW_WIDTH = 480 -- preview size in screen pixels (at most).
 - IDENTIFY_SECONDS = 2.0 -- pause between identifications when continuous.
 - POLL_MS = 80 -- how often the window takes the newest frame.
+- NOT_NOW_SECONDS = 60 -- how long a box is left alone after "No".
+- PALETTE -- ten profile colours; UNKNOWN red, UNSURE amber, EMPTY grey.
 
 Edge cases
 ----------
@@ -49,14 +65,20 @@ Edge cases
   and the reader stops; Restart Camera tries again.
 - A locked keyring or no enrolled faces is shown in the decision line
   instead of results; the preview keeps running.
+- The same profile best-matching two boxes is shown only in the box that
+  scores higher; the other is amber "same as ...".
+- While a "create a profile?" question is open, no other is asked.
 - Closing the window removes any unknown-face crops still being collected.
 - Closing the window stops both threads. The camera itself stays
   connected; Disconnect in the Hardware tab closes it.
 
 Known limitations
 -----------------
-- Face only. The face must fill the guide box, front facing; there is no
-  face finder that moves the box.
+- Face only, in fixed boxes: there is no face finder, so each face must
+  be inside one box, front facing and filling most of it. Two people in one
+  box, or one face across two boxes, are not handled.
+- Each face present costs one identification against every profile, so
+  three people take about three times as long as one.
 - The preview rate depends on the computer: frames are converted in pure
   Python, a few per second at 1280x720.
 - The percentage is the matcher's similarity, not a probability; see
@@ -69,21 +91,28 @@ Examples
     LiveViewWindow(root, "camera:0", "Surface Camera Front", biometrics_tab.identity_source)
 """
 
+import hashlib
 import threading
 import time
 import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 from biometrics.engine import live_identify
 
 PREVIEW_WIDTH = 480
 IDENTIFY_SECONDS = 2.0
 POLL_MS = 80
+NOT_NOW_SECONDS = 60
+PALETTE = ("#2e7d32", "#1565c0", "#6a1b9a", "#00838f", "#ad1457", "#ef6c00", "#5d4037", "#558b2f",
+           "#283593", "#00695c")
+UNKNOWN, UNSURE, EMPTY = "#d32f2f", "#f9a825", "#9e9e9e"
+SLOT_NAMES = {1: ("middle",), 3: ("left", "middle", "right")}
 DECISION_TEXT = {
     "match": "Identified: {label} ({percent}% match)",
     "ambiguous": "Too close to call between {label} and {second} -- not identified",
     "no_match": "No enrolled profile matches (closest: {label}, {percent}%)",
     "no_faces_enrolled": "No identity has a face enrolled yet",
+    "duplicate": "Same profile as another box ({label}, {percent}%) -- not counted twice",
 }
 
 
@@ -101,22 +130,88 @@ def decision_line(result: dict) -> str:
                                                     second=second)
 
 
+def colour_for(identity_id: str) -> str:
+    return PALETTE[hashlib.sha256(identity_id.encode("utf-8")).digest()[0] % len(PALETTE)]
+
+
+def box_style(result: dict) -> tuple:
+    best = result.get("best") or {}
+    decision = result["decision"]
+    if decision == "match":
+        return colour_for(best["identity_id"]), f"{best['label']} {best['percent']}%"
+    if decision == "ambiguous":
+        return UNSURE, "not sure"
+    if decision == "duplicate":
+        return UNSURE, f"same as {best.get('label', '')}"
+    if any("presentation_attack" in r for r in result.get("results", [])):
+        return UNKNOWN, "photo/screen?"
+    return UNKNOWN, f"unknown ({best['percent']}%)" if best else "unknown"
+
+
+class FrameReader:
+    """Reads checked frames from a camera source on a background thread and
+    keeps only the newest: .latest is (frame, time) or None, .error the
+    reason the camera stopped or None. start() again after an error
+    restarts it; stop() ends it. Shared by Live View and face unlock."""
+
+    def __init__(self, source):
+        self.source = source
+        self.latest, self.error = None, None
+        self._stop = threading.Event()
+        self._thread = None
+
+    def start(self):
+        if self._thread is not None and self._thread.is_alive():
+            return
+        self.error = None
+        self._stop.clear()
+        self._thread = threading.Thread(target=self._run, daemon=True)
+        self._thread.start()
+
+    def stop(self):
+        self._stop.set()
+
+    def _run(self):
+        from hardware.connectors import contracts, loader
+        try:
+            connector = loader.load("brisart-stream", {"source": self.source}, kind="frame")
+            guard = contracts.BoundaryGuard("frame")
+            connector.open()
+        except Exception as exc:                            # noqa: BLE001 - shown in the window
+            self.error = str(exc)
+            return
+        try:
+            while not self._stop.is_set():
+                try:
+                    self.latest = (guard.accept(connector.read_frame()), time.monotonic())
+                except contracts.ConnectorError as exc:
+                    if "blank or nearly uniform" in str(exc):
+                        continue                            # a dark moment, not a failure
+                    raise
+        except Exception as exc:                            # noqa: BLE001 - shown in the window
+            self.error = str(exc)
+        finally:
+            try:
+                connector.close()
+            except Exception:                               # noqa: BLE001 - closing must not hide the error
+                pass
+
+
 class LiveViewWindow(tk.Toplevel):
     def __init__(self, master, source, name, identity_source):
         super().__init__(master)
         self.title(f"Live View -- {name}")
         self.source, self.identity_source = source, identity_source
-        self._latest = None                   # (frame, time) from the reader thread
-        self._error = None
         self._stop = threading.Event()
         self._identifying = False
+        self._asking = False
         self._last_identify = 0.0
         self._photo = None
         self._scale = 1
-        self._reader = None
-        from biometrics.engine.auto_profiles import UnknownFaceCollector
-        self._collector = UnknownFaceCollector()
-        self._box_colour, self._box_text = "#f2c037", ""
+        self._reader = FrameReader(source)
+        self._collectors = {}                 # box number -> UnknownFaceCollector
+        self._not_now = {}                    # box number -> time.monotonic() until which it is left alone
+        self._shown = {"people": [], "empty": []}
         self._build()
         self.protocol("WM_DELETE_WINDOW", self.close)
         self._start_reader()
@@ -124,13 +219,14 @@ class LiveViewWindow(tk.Toplevel):
 
     # ------------------------------------------------------------ layout
     def _build(self):
+        from biometrics.engine import profile_storage
         body = ttk.Frame(self, padding=10)
         body.pack(fill="both", expand=True)
         left = ttk.Frame(body)
         left.pack(side="left", fill="y")
         self.canvas = tk.Canvas(left, width=PREVIEW_WIDTH, height=270, background="black", highlightthickness=0)
         self.canvas.pack()
-        ttk.Label(left, text="Face the camera and fill the box.").pack(anchor="w", pady=(4, 0))
+        ttk.Label(left, text="Each person faces the camera inside one box.").pack(anchor="w", pady=(4, 0))
         self.status = ttk.Label(left, text="Starting the camera...")
         self.status.pack(anchor="w")
         controls = ttk.Frame(left)
@@ -139,64 +235,64 @@ class LiveViewWindow(tk.Toplevel):
         ttk.Checkbutton(controls, text="Identify continuously", variable=self.continuous).pack(side="left")
         ttk.Button(controls, text="Identify Now", command=self.identify_now).pack(side="left", padx=6)
         ttk.Button(controls, text="Restart Camera", command=self._start_reader).pack(side="left")
-        self.auto_profiles = tk.BooleanVar(value=False)
-        ttk.Checkbutton(left, text="Make profiles for unknown faces (stores a face template of anyone "
-                                   "who is not recognised)", variable=self.auto_profiles).pack(anchor="w", pady=(6, 0))
+        self.several = tk.BooleanVar(value=True)
+        ttk.Checkbutton(left, text="Look for up to three people", variable=self.several).pack(anchor="w", pady=(6, 0))
+        self.auto_profiles = tk.BooleanVar(value=profile_storage.load()["enabled"])
+        ttk.Checkbutton(left, text="Automatic profiles (make a profile for anyone not recognised)",
+                        variable=self.auto_profiles, command=self._switch_auto).pack(anchor="w")
 
         right = ttk.Frame(body, padding=(12, 0, 0, 0))
         right.pack(side="left", fill="both", expand=True)
         self.decision = ttk.Label(right, text="Waiting for the first identification...",
-                                  font=("TkDefaultFont", 11, "bold"), wraplength=360)
+                                  font=("TkDefaultFont", 11, "bold"), wraplength=380)
         self.decision.pack(anchor="w", pady=(0, 6))
-        columns = ("identity", "match", "result")
+        columns = ("box", "identity", "match", "result")
         self.table = ttk.Treeview(right, columns=columns, show="headings", height=12)
-        for col, width, title in zip(columns, (190, 70, 110), ("Identity", "Match", "Result")):
+        for col, width, title in zip(columns, (60, 170, 60, 130), ("Box", "Profile", "Match", "Result")):
             self.table.heading(col, text=title)
-            self.table.column(col, width=width, anchor="w" if col == "identity" else "center")
+            self.table.column(col, width=width, anchor="w" if col in ("box", "identity") else "center")
         self.table.pack(fill="both", expand=True)
-        self.table.tag_configure("pass", foreground="#1a7f37")
-        self.table.tag_configure("fail", foreground="#555555")
-        self.table.tag_configure("attack", foreground="#b3261e")
+
+    def _switch_auto(self):
+        from gui.widgets import auto_profiles_window
+        if self.auto_profiles.get():
+            self.auto_profiles.set(auto_profiles_window.ask_to_enable(self))
+        else:
+            auto_profiles_window.disable(self)
+            self._clear_collectors()
 
     # ------------------------------------------------------------ threads
     def _start_reader(self):
-        if self._reader is not None and self._reader.is_alive():
-            return
-        self._error = None
-        self._reader = threading.Thread(target=self._read_frames, daemon=True)
         self._reader.start()
 
-    def _read_frames(self):
-        from hardware.connectors import contracts, loader
-        try:
-            connector = loader.load("brisart-stream", {"source": self.source}, kind="frame")
-            guard = contracts.BoundaryGuard("frame")
-            connector.open()
-        except Exception as exc:                            # noqa: BLE001 - shown in the window
-            self._error = str(exc)
-            return
-        try:
-            while not self._stop.is_set():
-                try:
-                    self._latest = (guard.accept(connector.read_frame()), time.monotonic())
-                except contracts.ConnectorError as exc:
-                    if "blank or nearly uniform" in str(exc):
-                        continue                            # a dark moment, not a failure
-                    raise
-        except Exception as exc:                            # noqa: BLE001 - shown in the window
-            self._error = str(exc)
-        finally:
-            try:
-                connector.close()
-            except Exception:                               # noqa: BLE001 - closing must not hide the error
-                pass
-
-    def _identify(self, frame, make_profiles):
+    def _identify(self, frame, people, settings):
+        from biometrics.engine import auto_profiles
+        from biometrics.engine.auto_profiles import UnknownFaceCollector
         try:
             records, key, store = self.identity_source()
-            result = live_identify.identify(frame, records, key)
-            if make_profiles:
-                result["made"] = self._collector.offer(frame, result, records, key, store)
+            result = live_identify.identify_people(frame, records, key, people)
+            result["made"], result["ask"] = [], None
+            if settings and settings["enabled"] and not self._asking:
+                ids = [r["identity_id"] for r in records]
+                present = {p["slot"] for p in result["people"]}
+                for slot in list(self._collectors):
+                    if slot not in present:
+                        self._collectors.pop(slot).clear()
+                for person in result["people"]:
+                    slot = person["slot"]
+                    if self._not_now.get(slot, 0) > time.monotonic():
+                        continue
+                    collector = self._collectors.setdefault(slot, UnknownFaceCollector())
+                    planned = collector.offer(frame, person, ids, person["box"])
+                    if planned is None:
+                        continue
+                    if settings["ask_each"]:
+                        result["ask"] = (slot, planned, store, key, records)
+                        self._asking = True
+                        break
+                    result["made"] += auto_profiles.apply(planned, store, key, records)
+                    self._collectors.pop(slot).clear()
+                    ids += [p["identity_id"] for p in planned["people"]]
         except Exception as exc:                            # noqa: BLE001 - shown in the window
             result = {"error": str(exc)}
         self.after(0, lambda: self._show_result(result))
@@ -205,9 +301,9 @@ class LiveViewWindow(tk.Toplevel):
     def _tick(self):
         if self._stop.is_set():
             return
-        latest = self._latest
-        if self._error:
-            self.status.configure(text=f"Camera stopped: {self._error}")
+        latest = self._reader.latest
+        if self._reader.error:
+            self.status.configure(text=f"Camera stopped: {self._reader.error}")
         elif latest is not None:
             self._draw(latest[0])
             self.status.configure(text=f"{latest[0]['width']}x{latest[0]['height']} -- live")
@@ -224,20 +320,32 @@ class LiveViewWindow(tk.Toplevel):
         self.canvas.configure(width=w, height=h)
         self.canvas.delete("all")
         self.canvas.create_image(0, 0, image=self._photo, anchor="nw")
-        left, top, right, bottom = (v / self._scale for v in live_identify.guide_box(frame["width"], frame["height"]))
-        colour = self._box_colour
-        self.canvas.create_rectangle(left, top, right, bottom, outline=colour, width=3)
-        if self._box_text:
-            self.canvas.create_text(left + 4, top - 4, text=self._box_text, fill=colour, anchor="sw",
-                                    font=("TkDefaultFont", 10, "bold"))
+        people = 3 if self.several.get() else 1
+        found = {tuple(p["box"]): p for p in self._shown["people"]}
+        for box in live_identify.slots(frame["width"], frame["height"], people):
+            left, top, right, bottom = (v / self._scale for v in box)
+            person = found.get(tuple(box))
+            if person is None:
+                self.canvas.create_rectangle(left, top, right, bottom, outline=EMPTY, width=1, dash=(4, 4))
+                continue
+            colour, caption = box_style(person)
+            self.canvas.create_rectangle(left, top, right, bottom, outline=colour, width=3)
+            self.canvas.create_rectangle(left, top - 18, left + 8 + 7 * len(caption), top, fill=colour, outline=colour)
+            self.canvas.create_text(left + 4, top - 2, text=caption, fill="white", anchor="sw",
+                                    font=("TkDefaultFont", 9, "bold"))
 
     def identify_now(self):
-        latest = self._latest
+        from biometrics.engine import profile_storage
+        latest = self._reader.latest
         if latest is None or self._identifying:
             return
         self._identifying = True
         self._last_identify = time.monotonic()
-        threading.Thread(target=self._identify, args=(latest[0], self.auto_profiles.get()), daemon=True).start()
+        settings = profile_storage.load()                  # the switch may have changed in the other window
+        if self.auto_profiles.get() != settings["enabled"]:
+            self.auto_profiles.set(settings["enabled"])
+        threading.Thread(target=self._identify, args=(latest[0], 3 if self.several.get() else 1, settings),
+                         daemon=True).start()
 
     def _show_result(self, result):
         self._identifying = False
@@ -247,24 +355,66 @@ class LiveViewWindow(tk.Toplevel):
         self.table.delete(*self.table.get_children())
         if "error" in result:
             self.decision.configure(text=result["error"])
-            self._box_colour, self._box_text = "#f2c037", ""
+            self._shown = {"people": [], "empty": []}
             return
-        self.decision.configure(text=decision_line(result) + (f"\nNew profile: {result['made']}"
-                                                               if result.get("made") else ""))
-        for row in result["results"]:
-            attack = "presentation_attack" in row
-            outcome = "photo/screen?" if attack else ("passes" if row["matched"] else "below threshold")
-            self.table.insert("", "end", values=(row["label"], f"{row['percent']}%", outcome),
-                              tags=("attack" if attack else "pass" if row["matched"] else "fail",))
-        best = result["best"]
-        if result["decision"] == "match":
-            self._box_colour, self._box_text = "#1a7f37", f"{best['label']} {best['percent']}%"
-        elif result["decision"] == "ambiguous":
-            self._box_colour, self._box_text = "#f2c037", "not sure"
+        self._shown = result
+        names = SLOT_NAMES[3 if len(result["people"]) + len(result["empty"]) == 3 else 1]
+        for person in result["people"]:
+            colour, _ = box_style(person)
+            tag = f"c{colour}"
+            self.table.tag_configure(tag, foreground=colour)
+            best = person["best"] or {}
+            self.table.insert("", "end", values=(names[person["slot"]], best.get("label", "-"),
+                                                 f"{best.get('percent', 0)}%", person["decision"].replace("_", " ")),
+                              tags=(tag,))
+        if not result["people"]:
+            text = "No face in any box."
+        elif len(result["people"]) == 1:
+            text = decision_line(result["people"][0])
         else:
-            self._box_colour, self._box_text = "#b3261e", "no match" if best else ""
+            known = sum(1 for p in result["people"] if p["decision"] == "match")
+            text = f"{len(result['people'])} people in view: {known} identified."
+        if result.get("made"):
+            text += "\nSaved: " + "; ".join(result["made"])
+        self.decision.configure(text=text)
+        if result.get("ask"):
+            self._ask_to_save(names, *result["ask"])
+
+    def _ask_to_save(self, names, slot, planned, store, key, records):
+        from biometrics.engine import auto_profiles, profile_storage
+        label = planned["people"][0]["label"]
+        where = profile_storage.location(profile_storage.load())
+        yes = messagebox.askyesno(
+            "Automatic Profiles", f"The person in the {names[slot]} box is not recognised.\n\n"
+                                  f"Create {label} for them? Their face template is stored, sealed, in {where}.",
+            parent=self)
+        collector = self._collectors.pop(slot, None)
+        if not yes:
+            self._not_now[slot] = time.monotonic() + NOT_NOW_SECONDS
+            if collector:
+                collector.clear()
+            self._asking = False
+            return
+
+        def save():
+            try:
+                lines = auto_profiles.apply(planned, store, key, records)
+            except Exception as exc:                        # noqa: BLE001 - shown in the window
+                lines = [f"{label} not saved: {exc}"]
+            finally:
+                if collector:
+                    collector.clear()
+            self.after(0, lambda: (self.decision.configure(text="Saved: " + "; ".join(lines)),
+                                   setattr(self, "_asking", False)))
+        threading.Thread(target=save, daemon=True).start()
+
+    def _clear_collectors(self):
+        for collector in self._collectors.values():
+            collector.clear()
+        self._collectors = {}
 
     def close(self):
         self._stop.set()
-        self._collector.clear()
+        self._reader.stop()
+        self._clear_collectors()
         self.destroy()

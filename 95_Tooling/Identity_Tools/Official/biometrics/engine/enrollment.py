@@ -18,6 +18,11 @@ Public interface:
   Convenience wrapper: create an identity and enroll several modalities at
   once.
 - MAX_CAPTURES -- Most captures one template can hold (5).
+- add_captures(record, modality, paths, master_key) -> (record, added,
+  refused) -- strengthen an existing template with further captures of the
+  same person: each must pass the same checks as enrolment and match the
+  template's first (enrolment) capture; the first capture is always kept
+  and the newest others fill the remaining MAX_CAPTURES - 1 places.
 
 Design notes:
 
@@ -54,7 +59,7 @@ Depends on (project modules):
 - biometrics.identity.device_key (biometrics/identity/device_key.py)
 - biometrics.identity.identity_record (biometrics/identity/identity_record.py)
 - crypto.context (crypto/context.py)
-- crypto.envelope (crypto/envelope.py)
+- crypto.envelope (crypto/envelope.py) -- seal_json, and open_json for add_captures
 - crypto.rng (crypto/rng.py)
 Standard library: none.
 Imported by:
@@ -108,6 +113,9 @@ Known limitations
   heuristic.
 - Several captures cost one comparison per pair at enrolment and one per
   capture at every verification, and enlarge the sealed template.
+- add_captures() checks new captures against the first enrolment capture
+  only, so a profile cannot drift step by step towards someone else, but a
+  poor first capture also limits what can be added.
 - Security rests on BSR2, a custom research construction that has not been
   independently audited (see docs/SECURITY.md); do not treat it as a
   replacement for vetted, audited cryptography.
@@ -137,7 +145,7 @@ from biometrics.features.liveness import LivenessError, assess_liveness
 from biometrics.identity import device_key
 from biometrics.identity.identity_record import new_record, set_template
 from crypto.context import template_context
-from crypto.envelope import seal_json
+from crypto.envelope import open_json, seal_json
 from crypto.rng import new_generator
 
 
@@ -314,3 +322,51 @@ def enroll_identity(
                                  allow_low_quality=allow_low_quality,
                                  skip_attack_check=skip_attack_check)
     return record
+
+
+def add_captures(record: dict, modality: str, paths, master_key: bytes,
+                 allow_low_quality: bool = False, skip_attack_check: bool = False) -> tuple:
+    """Strengthen an enrolled template with more captures of the same person.
+
+    Returns (new record, number added, [(path, reason), ...] refused). Each
+    capture passes the enrolment checks and must match the template's first
+    capture at the modality's threshold; comparing with the first capture,
+    never with ones added later, keeps the template anchored to the person
+    who enrolled. The first capture stays; the newest others are kept up to
+    MAX_CAPTURES in all. A template from an older feature version is not
+    touched (re-enrol it instead).
+    """
+    templates = record.get("templates", {})
+    if modality not in templates:
+        raise EnrollmentError(f"{record.get('identity_id')} has no {modality} template to strengthen.")
+    context = template_context(record["identity_id"], modality)
+    try:
+        payload = open_json(master_key, templates[modality], context)
+    except Exception as exc:                                # noqa: BLE001 - wrong key or damaged template
+        raise EnrollmentError(f"cannot open the {modality} template: {exc}") from exc
+    if payload.get("template_version", 1) != modalities.template_version(modality):
+        raise EnrollmentError(f"the {modality} template is from an older version; re-enrol it.")
+    anchor = payload["vector"]
+    threshold = modalities.default_threshold(modality)
+    added, refused = [], []
+    for path in paths:
+        try:
+            if modality == "video":
+                _require_video_liveness(path, False)
+            _screen_capture(modality, path, allow_low_quality, skip_attack_check)
+            vector = modalities.extract_from_path(modality, path)
+        except (EnrollmentError, OSError, ValueError) as exc:
+            refused.append((str(path), str(exc)))
+            continue
+        score = modalities.compare(modality, anchor, vector)
+        if score < threshold:
+            refused.append((str(path), f"does not match the enrolled capture "
+                                       f"(score {score:.3f}, threshold {threshold:.3f})"))
+            continue
+        added.append(vector)
+    if not added:
+        return record, 0, refused
+    extras = (list(payload.get("extra_vectors", [])) + added)[-(MAX_CAPTURES - 1):]
+    payload = dict(payload, extra_vectors=extras)
+    envelope = seal_json(master_key, payload, context, new_generator(f"enrollment-{modality}"))
+    return set_template(record, modality, envelope), len(added), refused

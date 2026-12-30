@@ -7,7 +7,10 @@ Runs the camera path of automatic profiles with several people, using the
 real face extractor and matcher: two unknown people stand in front of a
 stand-in camera in turn; each becomes a new numbered profile after three
 agreeing crops, is recognised afterwards, and a third person who never
-stood there is not matched to either.
+stood there is not matched to either. Then three people stand side by side
+in one frame: each box is identified on its own, empty boxes are left out,
+the same profile is not counted in two boxes, and two strangers in two
+boxes become two profiles at once.
 
 Communication / relationships
 -----------------------------
@@ -18,14 +21,16 @@ Standard library: glob, os, random, tempfile, unittest, unittest.mock.
 Settings / parameters
 ---------------------
 Faces from sample_generator are drawn into the guide box of 400x300
-frames. Sealing is replaced by an in-memory store that keeps plain
+frames, or into chosen boxes of 640x300 frames (three boxes across) on a
+flat background. Sealing is replaced by an in-memory store that keeps plain
 vectors, so no keyring or encryption library is needed; extraction,
 grouping and scoring are the real ones.
 
 Edge cases
 ----------
 A recognised face clears the collected crops; a photo/screen flag is never
-collected; crops are removed after a profile is made.
+collected; crops are removed after a profile is made; an empty box is not
+identified; one person shown in two boxes.
 
 Known limitations
 -----------------
@@ -48,19 +53,40 @@ from biometrics.engine import modalities, verification
 from biometrics.samples import sample_generator as g
 
 
-def face_frame(seed, capture):
+def _face(seed, capture):
     rng = random.Random(f"{seed}|{capture}")
-    face = g.generate_face_pixels(seed, offset=(rng.randint(-2, 2), rng.randint(-2, 2)),
+    return g.generate_face_pixels(seed, offset=(rng.randint(-2, 2), rng.randint(-2, 2)),
                                   light=rng.uniform(-0.2, 0.2)) if capture else g.generate_face_pixels(seed)
-    width, height = 400, 300
-    left, top, right, bottom = li.guide_box(width, height)
+
+
+def _paint(pixels, width, box, face):
+    left, top, right, bottom = box
     bw, bh, size = right - left, bottom - top, face["width"]
-    pixels = bytearray(((x * 3 + y) % 200) + 20 for y in range(height) for x in range(width))
     for y in range(bh):
         for x in range(bw):
             pixels[(top + y) * width + left + x] = face["pixels"][(y * size // bh) * size + x * size // bw]
+
+
+def _frame(width, height, pixels):
     return {"width": width, "height": height, "bit_depth": 8, "samples": bytes(pixels), "spectrum": "visible",
             "timestamp_us": 1, "illuminator_on": None, "tag": None}
+
+
+def face_frame(seed, capture):
+    width, height = 400, 300
+    pixels = bytearray(((x * 3 + y) % 200) + 20 for y in range(height) for x in range(width))
+    _paint(pixels, width, li.guide_box(width, height), _face(seed, capture))
+    return _frame(width, height, pixels)
+
+
+def group_frame(people, capture=0):
+    """people: one seed or None per box, left to right."""
+    width, height = 640, 300
+    pixels = bytearray([120]) * (width * height)
+    for seed, box in zip(people, li.slots(width, height)):
+        if seed:
+            _paint(pixels, width, box, _face(seed, capture))
+    return _frame(width, height, pixels)
 
 
 class Store:
@@ -101,11 +127,18 @@ class UnknownFaceTests(unittest.TestCase):
         self.collector = ap.UnknownFaceCollector()
         self.addCleanup(self.collector.clear)
 
+    def save(self, planned, collector):
+        records = self.store.list_records()
+        lines = ap.apply(planned, self.store, b"k" * 32, records)
+        collector.clear()
+        return lines
+
     def show(self, seed, capture):
         frame = face_frame(seed, capture)
         records = self.store.list_records()
         result = li.identify(frame, records, b"k" * 32)
-        return result, self.collector.offer(frame, result, records, b"k" * 32, self.store)
+        planned = self.collector.offer(frame, result, self.store.list_identity_ids())
+        return result, self.save(planned, self.collector) if planned else None
 
     def test_two_strangers_become_two_profiles_and_are_recognised(self):
         made = []
@@ -132,11 +165,45 @@ class UnknownFaceTests(unittest.TestCase):
     def test_known_face_clears_and_attacks_are_never_kept(self):
         self.show("dana", 0)
         self.assertEqual(len(self.collector.pending), 1)
-        self.collector.offer(face_frame("dana", 1), {"decision": "match", "results": []}, [], b"k", self.store)
+        self.collector.offer(face_frame("dana", 1), {"decision": "match", "results": []}, [])
         self.assertEqual(self.collector.pending, [])
         flagged = {"decision": "no_match", "results": [{"presentation_attack": {"is_attack": True}}]}
-        self.assertIsNone(self.collector.offer(face_frame("dana", 2), flagged, [], b"k", self.store))
+        self.assertIsNone(self.collector.offer(face_frame("dana", 2), flagged, []))
         self.assertEqual(self.collector.pending, [])
+        self.assertEqual(self.store.records, {})                            # offer() never saves
+
+    def test_several_people_in_one_frame(self):
+        for seed in ("erin", "finn"):
+            for capture in range(3):
+                self.show(seed, capture)
+        names = {r["identity_id"]: r["label"] for r in self.store.list_records()}
+        result = li.identify_people(group_frame(["erin", None, "finn"], 5), self.store.list_records(), b"k" * 32)
+        self.assertEqual(len(result["empty"]), 1)
+        found = {p["slot"]: p for p in result["people"]}
+        self.assertEqual(sorted(found), [0, 2])
+        self.assertEqual({p["decision"] for p in found.values()}, {"match"})
+        self.assertNotEqual(found[0]["best"]["identity_id"], found[2]["best"]["identity_id"])
+        self.assertEqual({names[p["best"]["identity_id"]] for p in found.values()}, {"Profile 1", "Profile 2"})
+
+        twice = li.identify_people(group_frame(["erin", "gwen", "erin"], 6), self.store.list_records(), b"k" * 32)
+        decisions = sorted(p["decision"] for p in twice["people"])
+        self.assertEqual(decisions, ["duplicate", "match", "no_match"])
+
+    def test_two_strangers_side_by_side_become_two_profiles(self):
+        collectors = {}
+        made = []
+        for capture in range(3):
+            frame = group_frame(["hana", None, "ivan"], capture)
+            result = li.identify_people(frame, self.store.list_records(), b"k" * 32)
+            for person in result["people"]:
+                collector = collectors.setdefault(person["slot"], ap.UnknownFaceCollector())
+                self.addCleanup(collector.clear)
+                planned = collector.offer(frame, person, self.store.list_identity_ids(), person["box"])
+                if planned:
+                    made += self.save(planned, collector)
+        self.assertEqual(len(made), 2)
+        result = li.identify_people(group_frame(["hana", None, "ivan"], 7), self.store.list_records(), b"k" * 32)
+        self.assertEqual([p["decision"] for p in result["people"]], ["match", "match"])
 
 
 if __name__ == "__main__":

@@ -11,7 +11,12 @@ Public interface:
 - class VaultTab(ttk.Frame) -- Init/unlock/lock a vault, create/view/delete
   JSON records, and encrypt/decrypt arbitrary files, folders, or drives
   -- any combination, any size, large content stored as fixed-size sealed
-  chunks.
+  chunks. VaultTab(master, identity_source=None): with the Biometrics tab's
+  identity_source, "Unlock with Face" opens the vault when the camera sees
+  the person face unlock was set up for, and "Face Unlock Setup..." sets it
+  up (vault unlocked by passphrase, person picked, then confirmed at the
+  camera) or turns it off (biometrics/engine/biometric_unlock.py,
+  gui/widgets/face_unlock.py).
 
 Design notes:
 
@@ -99,8 +104,9 @@ class VaultTab(ttk.Frame):
     encrypt/decrypt arbitrary files, folders, or drives -- any combination,
     any size, large content stored as fixed-size sealed chunks."""
 
-    def __init__(self, master):
+    def __init__(self, master, identity_source=None):
         super().__init__(master, padding=12)
+        self.identity_source = identity_source
         self.service = None
         self.vault_path = vault_settings.VAULT_FILE
         self._build_widgets()
@@ -118,7 +124,9 @@ class VaultTab(ttk.Frame):
         actions.pack(fill="x", pady=(0, 8))
         ttk.Button(actions, text="Init Vault", command=self._init_vault).pack(side="left")
         ttk.Button(actions, text="Unlock", command=self._unlock).pack(side="left", padx=4)
+        ttk.Button(actions, text="Unlock with Face", command=self._unlock_with_face).pack(side="left", padx=4)
         ttk.Button(actions, text="Lock", command=self._lock).pack(side="left", padx=4)
+        ttk.Button(actions, text="Face Unlock Setup...", command=self._face_unlock_setup).pack(side="left", padx=4)
         ttk.Button(actions, text="Refresh", command=self._refresh_list).pack(side="left", padx=4)
         self._status_label = ttk.Label(actions, text="locked")
         self._status_label.pack(side="right")
@@ -299,6 +307,99 @@ class VaultTab(ttk.Frame):
             "Migrating vault to the new encryption..." if migrate
             else "Unlocking vault (this runs a slow key derivation)...",
         )
+
+    # -- face unlock -- #
+    def _face_source(self):
+        if self.identity_source is None:
+            raise ValueError("Face unlock needs the Biometrics tab.")
+        return self.identity_source()
+
+    def _unlock_with_face(self):
+        from biometrics.engine import biometric_unlock
+        from gui.widgets.face_unlock import FaceUnlockWindow, camera_source
+        if not vault_exists(self.vault_path):
+            messagebox.showerror(APP_TITLE, "No vault file exists at this path yet.", parent=self)
+            return
+        who = biometric_unlock.status(self.vault_path)
+        if who is None:
+            messagebox.showinfo(APP_TITLE, "Face unlock is not set up for this vault. Unlock with the passphrase, "
+                                           "then use Face Unlock Setup...", parent=self)
+            return
+        try:
+            self._face_source()
+        except ValueError as exc:
+            messagebox.showerror(APP_TITLE, str(exc), parent=self)
+            return
+        source = camera_source()
+        if source is None:
+            messagebox.showerror(APP_TITLE, "No camera was found on this computer.", parent=self)
+            return
+        path = self.vault_path
+
+        def passed(biometrics_key):
+            def work():
+                service = VaultService(path, audit_dir=vault_settings.AUDIT_DIR)
+                service.unlock_with_master_key(biometric_unlock.open_key(path, biometrics_key))
+                return service
+
+            def on_success(service):
+                self.service = service
+                self._status_label.configure(text=f"unlocked (face: {who['label']})")
+                self._refresh_list()
+                self._refresh_file_list()
+            run_in_background(self, work, on_success,
+                              lambda exc: messagebox.showerror(APP_TITLE, f"Unlock failed: {exc}", parent=self),
+                              "Unlocking vault...")
+        vault_settings.ensure_data_dirs()
+        FaceUnlockWindow(self, source, self._face_source, who["identity_id"], who["label"], passed)
+
+    def _face_unlock_setup(self):
+        from biometrics.engine import biometric_unlock
+        from gui.widgets.face_unlock import FaceUnlockWindow, camera_source, choose_identity
+        current = biometric_unlock.status(self.vault_path)
+        if current is not None and messagebox.askyesno(
+                APP_TITLE, f"Face unlock is set up for {current['label']}. Turn it off for this vault?\n\n"
+                           "No keeps it and lets you set it up for someone else.", parent=self):
+            biometric_unlock.disable(self.vault_path)
+            messagebox.showinfo(APP_TITLE, "Face unlock is off for this vault. The passphrase still unlocks it.",
+                                parent=self)
+            return
+        if self.service is None or not self.service.is_unlocked:
+            messagebox.showerror(APP_TITLE, "Unlock the vault with its passphrase first.", parent=self)
+            return
+        try:
+            records, _key, _store = self._face_source()
+        except ValueError as exc:
+            messagebox.showerror(APP_TITLE, str(exc), parent=self)
+            return
+        picked = choose_identity(self, records)
+        if picked is None:
+            if not any("face" in r.get("templates", {}) for r in records):
+                messagebox.showerror(APP_TITLE, "Nobody has a face enrolled. Enrol a face with the Camera button "
+                                                "on the Biometrics tab first.", parent=self)
+            return
+        source = camera_source()
+        if source is None:
+            messagebox.showerror(APP_TITLE, "No camera was found on this computer.", parent=self)
+            return
+        if not messagebox.askokcancel(
+                APP_TITLE, f"{picked[1]} will be able to open this vault by looking at the camera while the "
+                           "biometrics keyring is unlocked.\n\nA face is not a secret: a good photo or video of "
+                           f"{picked[1]} could also pass. The passphrase and recovery code keep working.\n\n"
+                           f"Next, {picked[1]} looks at the camera to confirm.", parent=self):
+            return
+        service, path = self.service, self.vault_path
+
+        def confirmed(biometrics_key):
+            try:
+                biometric_unlock.enable(path, service.master_key, picked[0], picked[1], biometrics_key)
+            except Exception as exc:                        # noqa: BLE001 - shown to the user
+                messagebox.showerror(APP_TITLE, f"Face unlock was not set up: {exc}", parent=self)
+                return
+            messagebox.showinfo(APP_TITLE, f"Face unlock is on: {picked[1]} can now use Unlock with Face.",
+                                parent=self)
+        FaceUnlockWindow(self, source, self._face_source, picked[0], picked[1], confirmed,
+                         title="Confirm Face Unlock")
 
     def _lock(self):
         if self.service is not None:

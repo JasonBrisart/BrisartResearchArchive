@@ -7,9 +7,11 @@ Tests automatic profiles with several people: unlabelled, shuffled photos,
 voice recordings and video clips of synthetic people are sorted into one
 profile per person; files of enrolled people are filed under their
 profiles; unknown people get new numbered profiles only when automatic
-profile making is on; folders link a person's photo, voice and video; and
-apply() enrols new profiles, adds missing modalities and never changes
-existing templates.
+profile making is on; folders, including modality sub-folders, link a
+person's photo, voice, video, iris and fingerprint captures; the modality
+of a file comes from its suffix and name; and apply() enrols new profiles,
+adds missing modalities, strengthens existing templates only when asked
+and never touches a profile whose storing is off.
 
 Communication / relationships
 -----------------------------
@@ -25,7 +27,8 @@ grouping is tested without a keyring; apply() uses stand-in enrolment.
 
 Edge cases
 ----------
-Unreadable and unknown files, automatic profiles off, a folder matching two
+Unreadable and unknown files, a CSV without a modality word, modality words
+that name another kind of file, automatic profiles off, a folder matching two
 profiles (conflict), numbering after existing auto profiles.
 
 Known limitations
@@ -146,32 +149,90 @@ class AutoProfileTests(unittest.TestCase):
         rows = {r["path"]: r for r in ap.plan([bad, note])["rows"]}
         self.assertEqual(rows[bad]["decision"], "unreadable")
         self.assertIn("not a photo", rows[note]["reason"])
+        unnamed = os.path.join(self.tmp.name, "readings.csv")
+        open(unnamed, "w").close()
+        self.assertIn("modality in its file or folder name", ap.plan([unnamed])["rows"][0]["reason"])
 
-    def test_apply_enrols_new_and_adds_missing_but_never_rewrites(self):
+    def _apply(self, **options):
         plan_result = {"people": [
             {"identity_id": "auto-0001", "label": "Profile 1", "new": True,
              "files": {"face": [f"f{i}.pgm" for i in range(7)]}},
             {"identity_id": "id-a", "label": "A", "new": False, "files": {"face": ["x.pgm"], "voice": ["y.wav"]}},
         ], "rows": []}
         records = [{"identity_id": "id-a", "label": "A", "templates": {"face": {"sealed": 1}}}]
-        saved, enrolled = [], []
+        saved, calls = [], []
         store = mock.Mock(save=lambda r: saved.append(r))
 
         def fake_identity(identity_id, label, key, sources):
-            enrolled.append((identity_id, {m: len(p) for m, p in sources.items()}))
+            calls.append((identity_id, {m: len(p) for m, p in sources.items()}))
             return {"identity_id": identity_id, "label": label, "templates": dict.fromkeys(sources, {})}
 
         def fake_modality(record, modality, paths, key):
-            enrolled.append((record["identity_id"], modality))
+            calls.append((record["identity_id"], modality))
             return dict(record, templates=dict(record["templates"], **{modality: {"new": 1}}))
+
+        def fake_add(record, modality, paths, key):
+            calls.append((record["identity_id"], "strengthen", modality))
+            return dict(record, templates=dict(record["templates"], **{modality: {"stronger": 1}})), 1, []
         with mock.patch.object(ap.enrollment, "enroll_identity", fake_identity), \
-                mock.patch.object(ap.enrollment, "enroll_modality", fake_modality):
-            lines = ap.apply(plan_result, store, b"k" * 32, records)
-        self.assertIn(("auto-0001", {"face": 5}), enrolled)                 # at most MAX_CAPTURES
-        self.assertIn(("id-a", "voice"), enrolled)
-        self.assertNotIn(("id-a", "face"), enrolled)                        # existing template untouched
+                mock.patch.object(ap.enrollment, "enroll_modality", fake_modality), \
+                mock.patch.object(ap.enrollment, "add_captures", fake_add):
+            lines = ap.apply(plan_result, store, b"k" * 32, records, **options)
+        return calls, saved, lines
+
+    def test_apply_enrols_new_and_adds_missing_without_strengthening(self):
+        calls, saved, lines = self._apply()
+        self.assertIn(("auto-0001", {"face": 5}), calls)                    # at most MAX_CAPTURES
+        self.assertIn(("id-a", "voice"), calls)
+        self.assertNotIn(("id-a", "strengthen", "face"), calls)             # existing template untouched
         self.assertEqual(saved[-1]["templates"]["face"], {"sealed": 1})
         self.assertTrue(any("added voice" in line for line in lines))
+
+    def test_apply_strengthens_when_asked(self):
+        calls, saved, lines = self._apply(strengthen=True)
+        self.assertIn(("id-a", "strengthen", "face"), calls)
+        self.assertEqual(saved[-1]["templates"]["face"], {"stronger": 1})
+        self.assertTrue(any("strengthened with 1 face" in line for line in lines))
+
+    def test_a_paused_profile_gets_nothing(self):
+        calls, saved, lines = self._apply(strengthen=True, paused=["id-a"])
+        self.assertFalse([c for c in calls if c[0] == "id-a"])
+        self.assertEqual([r["identity_id"] for r in saved], ["auto-0001"])
+        self.assertTrue(any("storing is off" in line for line in lines))
+
+    def test_modality_from_suffix_and_names(self):
+        cases = {"x/p/a.png": "face", "x/Ana/iris/1.png": "iris", "x/Ana/eyes/1.bmp": "iris",
+                 "x/Ana/fingerprints/r1.pgm": "fingerprint", "x/Ana/Palm Vein/1.png": "palm_vein",
+                 "x/finger_vein_3.png": "finger_vein", "x/Ana/hands/1.pgm": "hand_geometry",
+                 "x/Ana/voice/1.wav": "voice", "x/eyes/1.wav": "voice", "x/Ana/walking.brvid": "gait",
+                 "x/Ana/clip.brvid": "video", "x/Ana/keystroke.csv": "keystroke", "x/Ana/ecg/1.csv": "ecg",
+                 "x/Ana/notes.csv": None, "x/Ana/notes.txt": None, "x/eyeball/1.png": "face"}
+        for path, modality in cases.items():
+            self.assertEqual(ap.modality_for(path), modality, path)
+        self.assertEqual(ap.modality_for("x/p/a.png", "ear"), "ear")
+
+    def test_person_folder_skips_modality_folders(self):
+        root = os.path.abspath("lab")
+        for path in ("lab/Ana/iris/1.png", "lab/Ana/Palm Vein/1.png", "lab/Ana/1.png"):
+            self.assertEqual(ap.person_folder(path), os.path.join(root, "Ana"))
+
+    def test_face_iris_and_fingerprint_link_through_person_folders(self):
+        writers = {"face": g.write_face_capture, "iris": g.write_iris_capture,
+                   "fingerprints": g.write_fingerprint_capture}
+        with tempfile.TemporaryDirectory() as tmp:
+            truth = {}
+            for person in range(3):
+                for folder, writer in writers.items():
+                    os.makedirs(os.path.join(tmp, f"person{person}", folder))
+                    for capture in range(3):
+                        path = os.path.join(tmp, f"person{person}", folder, f"{capture}.pgm")
+                        writer(path, f"link-{person}", capture)
+                        truth[path] = person
+            result = ap.plan(sorted(truth), create=True, group_by_folder=True)
+        self.assertEqual(len(result["people"]), 3)
+        for person in result["people"]:
+            self.assertEqual(set(person["files"]), {"face", "iris", "fingerprint"})
+            self.assertEqual(len({truth[p] for ps in person["files"].values() for p in ps}), 1)
 
     def test_auto_ids(self):
         self.assertTrue(ap.is_auto("auto-0003"))

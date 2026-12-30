@@ -23,6 +23,8 @@ Public interface:
 - Keyring.unlock_with_passphrase(passphrase) /
   Keyring.unlock_with_recovery_code(code) -- Unwrap, cache, and return the
   master key.
+- Keyring.unlock_with_master_key(key) -- Accept a master key held elsewhere
+  (face unlock) after checking it against the keyring's check value.
 - Keyring.is_unlocked, Keyring.master_key -- Properties.
 - Keyring.lock() -- Drop the cached master key.
 - Keyring.change_passphrase(new_passphrase) -- Re-wrap under a new passphrase.
@@ -542,6 +544,20 @@ class Keyring:
     def unlock_with_recovery_code(self, recovery_code: str) -> bytes:
         """Unwrap and cache the master key using the recovery code."""
         self._master_key = self._unwrap(_WRAPPER_RECOVERY, _normalize_recovery_code(recovery_code))
+        return self._master_key
+
+    def unlock_with_master_key(self, master_key: bytes) -> bytes:
+        """Accept a master key obtained elsewhere (face unlock keeps a sealed
+        copy) after checking it against the keyring's check value; no KDF
+        runs. KeyringAuthenticationError when it is not this keyring's key."""
+        bsr2 = encryption.require()
+        check = self._view["master_key_check"]
+        if (not isinstance(master_key, (bytes, bytearray)) or len(master_key) != MASTER_KEY_BYTES
+                or not bsr2.primitives.constant_time_equal(
+                    _check_value(bsr2, check["mac"], bytes(master_key)),
+                    bsr2.primitives.hex_decode(check["value"]))):
+            raise KeyringAuthenticationError("unlock failed: the key does not belong to this keyring.")
+        self._master_key = bytes(master_key)
         return self._master_key
 
     @property

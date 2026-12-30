@@ -4,8 +4,9 @@ File: gui/tests/test_live_view.py
 Purpose
 -------
 Checks the Live View window's display helpers: the preview image is a valid
-binary PGM no wider than the preview, and every identification decision
-reads as the right sentence.
+binary PGM no wider than the preview, every identification decision reads
+as the right sentence, each profile always gets the same box colour, and
+unknown, unsure and repeated faces get their own colours and captions.
 
 Communication / relationships
 -----------------------------
@@ -17,7 +18,8 @@ None.
 
 Edge cases
 ----------
-Frames narrower than the preview, odd sizes, decisions with one result.
+Frames narrower than the preview, odd sizes, decisions with one result, a
+flagged photo/screen.
 
 Known limitations
 -----------------
@@ -61,3 +63,30 @@ class LiveViewHelperTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipIf(live_view is None, "requires tkinter")
+class BoxStyleTests(unittest.TestCase):
+    def person(self, decision, who="auto-0001", percent=92, **extra):
+        best = {"identity_id": who, "label": "Profile 1", "percent": percent}
+        return dict({"decision": decision, "best": best, "results": [best]}, **extra)
+
+    def test_each_profile_keeps_its_colour(self):
+        colour, caption = live_view.box_style(self.person("match"))
+        self.assertEqual(colour, live_view.colour_for("auto-0001"))
+        self.assertIn(colour, live_view.PALETTE)
+        self.assertEqual(caption, "Profile 1 92%")
+        colours = {live_view.colour_for(f"auto-{n:04d}") for n in range(1, 40)}
+        self.assertGreater(len(colours), 5)
+        self.assertFalse(colours & {live_view.UNKNOWN, live_view.UNSURE, live_view.EMPTY})
+
+    def test_unknown_unsure_and_repeated(self):
+        self.assertEqual(live_view.box_style(self.person("no_match", percent=40)), (live_view.UNKNOWN, "unknown (40%)"))
+        self.assertEqual(live_view.box_style({"decision": "no_faces_enrolled", "best": None, "results": []}),
+                         (live_view.UNKNOWN, "unknown"))
+        self.assertEqual(live_view.box_style(self.person("ambiguous"))[0], live_view.UNSURE)
+        self.assertEqual(live_view.box_style(self.person("duplicate")), (live_view.UNSURE, "same as Profile 1"))
+        flagged = self.person("no_match")
+        flagged["results"][0]["presentation_attack"] = {"is_attack": True}
+        self.assertEqual(live_view.box_style(flagged), (live_view.UNKNOWN, "photo/screen?"))
+        self.assertIn("another box", live_view.decision_line(self.person("duplicate")))

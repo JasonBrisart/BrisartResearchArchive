@@ -402,50 +402,98 @@ removes its badges.
 
 ## Live identification
 
-`engine/live_identify.py` scores the face inside a camera frame's guide box
-(a centred 3:4 box) against the face template of every enrolled identity,
+`engine/live_identify.py` scores the face inside each box of a camera frame
+against the face template of every enrolled identity and automatic profile,
 through `verification.verify_modality` -- the same template opening,
-photo/screen screen, replay refusal and threshold as `verify`. Results come
-back best first with a whole-number percentage, and the decision is a match,
-no match, too close to call (two passing scores within 0.03), or nothing
-enrolled. The desktop's Hardware > Live View shows it. There is no face
-finder, so the face must fill the guide box; the percentage is the matcher's
-similarity, not a probability, and 1:N identification makes a wrong match
-more likely as more people are enrolled.
+photo/screen screen, replay refusal and threshold as `verify`. A wide frame
+has three boxes side by side (the middle one is the guide box that faces
+are enrolled from); a 4:3 frame has three smaller ones. A box is identified
+only when it shows face-like detail, so up to three people are identified
+at once, each on their own. When one profile best matches two boxes, only
+the higher-scoring box keeps it. Results come back best first with a
+whole-number percentage, and each box's decision is a match, no match, too
+close to call (two passing scores within 0.03), or nothing enrolled. The
+desktop's Hardware > Live View draws each person's box in that profile's
+own colour. There is no face finder, so each face must fill one box; the
+percentage is the matcher's similarity, not a probability, and 1:N
+identification makes a wrong match more likely as more people are enrolled.
 
 ## Automatic profiles
 
-`engine/auto_profiles.py` sorts unlabelled photos, WAV recordings and video
-clips into profiles. Within each kind of capture it joins the files (and
-the enrolled profiles) whose average similarity, every member against every
-member, stays at or above a grouping threshold; enrolled profiles are never
-joined together. Files that match an enrolled profile are filed under it;
-with automatic profile making on, each remaining person becomes a new
-profile `auto-0001` "Profile 1", `auto-0002` "Profile 2", and so on. A photo
-and a voice recording have nothing in common to compare, so they are linked
-into one profile only when they sit in the same folder and "one folder per
-person" is chosen. Files too close to two profiles are left unsure; a
+`engine/auto_profiles.py` sorts unlabelled captures into profiles. Which
+biometric a file holds comes from its suffix and, because many biometrics
+are read from the same kind of file, from a word in its name or in the two
+folders above it: `Ana/iris/1.png` is an iris, `Ana/fingerprints/r1.png` a
+fingerprint, `Ana/Palm Vein/2.bmp` a palm vein, `Ana/keystroke.csv`
+keystroke timings. Photos without such a word are faces (or the image
+modality chosen), WAV files voice and `.brvid` clips video; CSV recordings
+need the word.
+
+Within each biometric it joins the files (and the profiles) whose average
+similarity, every member against every member, stays at or above a grouping
+threshold; profiles are never joined together. Files that match a profile
+are filed under it; with automatic profile making on, each remaining person
+becomes a new profile `auto-0001` "Profile 1", `auto-0002` "Profile 2", and
+so on. Different biometrics have nothing in common to compare, so they are
+linked into one profile only through a person's folder, with "one folder per
+person" chosen; modality sub-folders (`Ana/iris`, `Ana/voice`) count as
+Ana's folder. Files too close to two profiles are left unsure; a person's
 folder that matches two profiles is a conflict; neither is filed.
 
+Profiles get stronger as more of a person's captures are taken in:
+`enrollment.add_captures()` adds matched files to the existing template,
+after the usual capture checks, only when they match the template's first
+(enrolment) capture -- never one added later -- so a profile cannot drift
+step by step towards someone else. The first capture always stays, and the
+newest others fill the remaining places up to five.
+
+`engine/profile_storage.py` keeps what the user allowed: automatic profiles
+on or off (off until turned on, after a notice), asking before saving,
+strengthening, one folder per person, syncing linked folders when the
+keyring is unlocked, the storage folder (`data/auto_profiles` unless
+chosen), the linked folders, and the profiles whose storing is off.
+Automatic profiles are kept in their own store in the storage folder.
+Turning automatic profiles off, or storing off for one person, stops new
+data being written and deletes nothing. A sync reads only linked files it
+has not taken in before (recognised by their contents).
+
     biometrics auto-profiles captures/ --create --by-folder --dry-run
-    biometrics auto-profiles captures/ --create --by-folder
+    biometrics auto-profiles captures/ --create --by-folder --strengthen
+    biometrics auto-profiles --sync
     biometrics auto-profiles --purge
 
-New profiles are enrolled with the usual capture checks (up to five
-captures each). Existing profiles only gain modalities they lack; their
-templates are never changed, so automatic filing cannot drift a profile
-towards someone else. In the desktop, Biometrics > Auto Profiles... shows
-the plan before anything is saved, and Delete Auto Profiles removes every
-`auto-` profile. Live View can also make profiles from the camera (see
-`UnknownFaceCollector`).
+In the desktop, Biometrics > Automatic Profiles... has the switches, the
+storage folder, the linked folders with Sync Now, and every automatic
+profile with Storing On/Off, Rename and Delete. Live View makes a profile
+for a face that keeps appearing in one box and matches nobody, asking first
+unless asking is turned off.
 
 On synthetic people (sample_generator), four to ten people with three or
 four captures each were grouped with no person split and no two people
-mixed, for face, voice and video. Face groups at 0.85 rather than its 0.93
-verification threshold, which split people. These thresholds have not been
-checked on real people. Automatic profiles store biometric templates of
+mixed, for face, voice and video; three people's face, iris and fingerprint
+folders were linked into three profiles. Face groups at 0.85 rather than its
+0.93 verification threshold, which split people. These thresholds have not
+been checked on real people. Automatic profiles store biometric templates of
 whoever is in the files or in front of the camera, so use them only where
 the people involved have agreed to it.
+
+## Face unlock for the vault
+
+`engine/biometric_unlock.py` lets one enrolled person open a vault by
+looking at the camera. Setting it up needs the vault unlocked with its
+passphrase and the biometrics keyring unlocked; the vault's master key is
+then sealed under the biometrics master key, bound to that vault and that
+person, in `data/face_unlock.json`. Unlocking needs the biometrics keyring
+unlocked too, and then three camera checks in a row in which that person --
+and nobody else too close to call -- matches with at least 0.02 to spare
+over the face threshold, from a picture that changes between checks.
+
+A face is not a secret. A good photo, video or mask of the person can pass
+the camera checks; the photo/screen screen only catches regular screen and
+print patterns. What protects the vault on disk is still the passphrase,
+through the biometrics keyring: without it the sealed copy cannot be
+opened. Face unlock saves typing the vault passphrase; the passphrase and
+recovery code keep working, and it can be turned off at any time.
 
 ## Iris, face and periocular input
 

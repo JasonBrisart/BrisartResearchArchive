@@ -18,10 +18,20 @@ are never joined. Averaging over all members, rather than taking the single
 best pair, keeps one look-alike capture from pulling two people together.
 A photo and a voice recording carry nothing in common, so different
 modalities are linked only through folders: with group_by_folder, all
-files in one folder are taken to be one person.
+files in one person's folder are taken to be one person, including
+modality sub-folders (Ana/iris/..., Ana/voice/...).
+
+Which modality a file holds comes from its suffix and, for the many
+modalities read from the same kind of file, a modality word in its name or
+in the two folders above it: "iris" or "eyes", "fingerprints", "palm vein",
+"keystroke", "ecg", and so on.
 
 Public interface:
-- SUFFIX_MODALITY -- file suffix -> modality (images go to image_modality).
+- SUFFIX_MODALITY -- file suffix -> kind of file ("image", "voice",
+  "video", "recording" for CSV); FILE_KIND -- modality -> kind of file;
+  NAME_HINTS -- modality words looked for in names.
+- modality_for(path, image_modality="face") -> modality or None.
+- person_folder(path) -> the folder standing for one person.
 - CLUSTER_THRESHOLDS -- modality -> grouping threshold where it differs
   from the modality's verification threshold.
 - cluster_threshold(modality) -> float.
@@ -35,24 +45,28 @@ Public interface:
   "label", "percent", "reason"}, where decision is "matched", "new",
   "unmatched" (automatic profiles off), "unsure", "conflict" or
   "unreadable".
-- apply(plan_result, store, master_key, records) -> list of report lines:
-  new profiles are enrolled (up to enrollment.MAX_CAPTURES captures per
-  modality); a modality an existing profile lacks is added to it; existing
-  templates are never changed.
+- apply(plan_result, store, master_key, records, strengthen=False,
+  paused=()) -> list of report lines: new profiles are enrolled (up to
+  enrollment.MAX_CAPTURES captures per modality); a modality an existing
+  profile lacks is added to it; with strengthen, matched files are added to
+  existing templates through enrollment.add_captures; profiles whose id is
+  in paused are left exactly as they are.
 - is_auto(identity_id) -> bool; AUTO_PREFIX = "auto-".
 - class UnknownFaceCollector(captures=PROFILE_CAPTURES) -- offer(frame,
-  result, records, master_key, store) after each live identification;
-  returns the report when it made a profile, else None; clear().
+  result, existing_ids, box=None) after each live identification of one
+  box; returns a one-person plan once an unknown face is steady, else None.
+  The caller asks or saves with apply(), then calls clear().
 
 Communication / relationships
 -----------------------------
 Depends on: biometrics.engine.modalities, enrollment, live_identify
-(AMBIGUITY_MARGIN); biometrics.identity.identity_record; crypto.context,
+(AMBIGUITY_MARGIN, guide_box, crop); hardware.connectors.contracts;
+biometrics.codecs.pgm; biometrics.identity.identity_record; crypto.context,
 crypto.envelope (opening templates).
 Standard library: os, pathlib, shutil, tempfile.
-Imported by: biometrics/app.py (auto-profiles), gui/tabs/tab_biometrics.py
-(Auto Profiles...), gui/widgets/live_view.py (automatic profiles from the
-camera).
+Imported by: biometrics/app.py (auto-profiles), biometrics/engine/
+profile_storage.py (linked-folder sync), gui/widgets/auto_profiles_window.py,
+gui/widgets/live_view.py (automatic profiles from the camera).
 Covered by tests: biometrics/tests/test_auto_profiles.py.
 
 Settings / parameters
@@ -70,7 +84,9 @@ Settings / parameters
 Edge cases
 ----------
 - A file that cannot be read or has an unknown suffix is reported as
-  unreadable and skipped.
+  unreadable and skipped; so is a CSV file without a modality word.
+- A modality word that names a different kind of file ("eyes" on a WAV
+  file) is ignored.
 - A file whose average match to two enrolled profiles is above threshold
   and within live_identify.AMBIGUITY_MARGIN of each other is "unsure" and
   filed nowhere.
@@ -90,8 +106,11 @@ Known limitations
   seconds to a minute, hundreds take much longer in pure Python.
 - Faces must be front-facing crops, as for enrolment; a whole camera frame
   is not searched for a face.
-- Existing profiles are not updated with new captures, so a profile cannot
-  drift towards someone else through automatic filing.
+- Strengthening compares each new capture with the template's first
+  capture, so a profile cannot drift step by step towards someone else;
+  it also means a poor first capture limits what can be added.
+- A file of a modality nobody has enrolled can only be linked to a known
+  person through a person folder.
 
 Examples
 --------
@@ -112,8 +131,66 @@ from biometrics.identity.identity_record import has_modality
 
 AUTO_PREFIX = "auto-"
 IMAGE_SUFFIXES = (".pgm", ".pbm", ".ppm", ".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff")
-SUFFIX_MODALITY = dict({s: "image" for s in IMAGE_SUFFIXES}, **{".wav": "voice", ".brvid": "video", ".avi": "video"})
+SUFFIX_MODALITY = dict({s: "image" for s in IMAGE_SUFFIXES},
+                       **{".wav": "voice", ".brvid": "video", ".avi": "video", ".csv": "recording"})
+# Which kind of file each modality is read from.
+FILE_KIND = {"face": "image", "iris": "image", "fingerprint": "image", "ear": "image", "palmprint": "image",
+             "hand_geometry": "image", "periocular": "image", "finger_vein": "image", "palm_vein": "image",
+             "knuckle": "image", "voice": "voice", "video": "video", "gait": "video",
+             "signature": "recording", "keystroke": "recording", "dna": "recording", "saliva": "recording",
+             "breath": "recording", "ecg": "recording"}
+# Words in a file or folder name that say which modality it holds; joined names are checked first.
+NAME_HINTS = (("finger_vein", ("finger_vein", "fingervein")), ("palm_vein", ("palm_vein", "palmvein")),
+              ("hand_geometry", ("hand_geometry", "handgeometry")), ("periocular", ("periocular",)),
+              ("fingerprint", ("fingerprint", "fingerprints")), ("palmprint", ("palmprint", "palmprints")),
+              ("fingerprint", ("finger", "fingers", "thumb", "thumbs", "print", "prints")),
+              ("palmprint", ("palm", "palms")), ("hand_geometry", ("hand", "hands")),
+              ("iris", ("iris", "irises", "eye", "eyes")), ("face", ("face", "faces", "portrait", "portraits")),
+              ("ear", ("ear", "ears")), ("knuckle", ("knuckle", "knuckles")),
+              ("voice", ("voice", "voices", "speech")), ("gait", ("gait", "walk", "walking")),
+              ("video", ("video", "videos", "clip", "clips")), ("signature", ("signature", "signatures")),
+              ("keystroke", ("keystroke", "keystrokes", "typing")), ("dna", ("dna", "str")),
+              ("saliva", ("saliva",)), ("breath", ("breath",)), ("ecg", ("ecg", "ekg", "heart")))
 CLUSTER_THRESHOLDS = {"face": 0.85}
+
+
+def modality_for(path, image_modality: str = "face"):
+    """The modality a file holds, or None.
+
+    The file name and the two folders above it are searched for a modality
+    word ("iris", "fingerprints", "palm vein", ...); a word naming a modality
+    read from a different kind of file is ignored. Without one, photos are
+    image_modality, WAV files voice and clips video; CSV recordings need the
+    word, since signature, keystroke, DNA, saliva, breath and ECG
+    recordings are all CSV."""
+    path = Path(path)
+    kind = SUFFIX_MODALITY.get(path.suffix.lower())
+    if kind is None:
+        return None
+    for name in [path.stem] + list(reversed(path.parent.parts[-2:])):
+        joined = "_".join(name.lower().replace("-", " ").replace(".", " ").replace("_", " ").split())
+        tokens = set(joined.split("_"))
+        for modality, words in NAME_HINTS:
+            if FILE_KIND[modality] == kind and any(
+                    (f"_{word}_" in f"_{joined}_") if "_" in word else word in tokens for word in words):
+                return modality
+    return {"image": image_modality, "voice": "voice", "video": "video"}.get(kind)
+
+
+_HINT_WORDS = {word for _, words in NAME_HINTS for word in words} | set(FILE_KIND)
+
+
+def person_folder(path) -> str:
+    """The folder that stands for one person: the file's folder, or the
+    nearest folder above it when that folder is only named after a modality
+    (Ana/iris/1.png and Ana/voice/1.wav are both Ana)."""
+    folder = os.path.dirname(os.path.abspath(path))
+    while os.path.basename(folder).lower().replace(" ", "_").replace("-", "_") in _HINT_WORDS:
+        parent = os.path.dirname(folder)
+        if parent == folder:
+            break
+        folder = parent
+    return folder
 
 
 def cluster_threshold(modality: str) -> float:
@@ -143,11 +220,6 @@ def known_profiles(records, master_key) -> list:
             known.append({"identity_id": record["identity_id"], "label": record.get("label", record["identity_id"]),
                           "vectors": vectors})
     return known
-
-
-def _modality_for(path, image_modality):
-    found = SUFFIX_MODALITY.get(Path(path).suffix.lower())
-    return image_modality if found == "image" else found
 
 
 def _group(modality, items, known):
@@ -213,14 +285,16 @@ def plan(paths, known=(), create=True, group_by_folder=False, image_modality="fa
     rows, items = [], {}
     for count, path in enumerate(paths, 1):
         path = str(path)
-        modality = _modality_for(path, image_modality)
+        modality = modality_for(path, image_modality)
         row = {"path": path, "modality": modality or "", "decision": "unreadable", "label": "", "percent": 0,
                "reason": ""}
         rows.append(row)
         if progress:
             progress(count, len(paths), path)
         if modality is None:
-            row["reason"] = "not a photo, WAV recording or video clip"
+            row["reason"] = ("a CSV recording needs the modality in its file or folder name (signature, keystroke, "
+                             "dna, saliva, breath or ecg)" if Path(path).suffix.lower() == ".csv"
+                             else "not a photo, WAV recording, CSV recording or video clip")
             continue
         try:
             vector = modalities.extract_from_path(modality, path)
@@ -268,7 +342,7 @@ def plan(paths, known=(), create=True, group_by_folder=False, image_modality="fa
     if group_by_folder:
         by_folder = {}
         for row_index, group in file_group.items():
-            by_folder.setdefault(os.path.dirname(os.path.abspath(rows[row_index]["path"])), []).append(group)
+            by_folder.setdefault(person_folder(rows[row_index]["path"]), []).append(group)
         for groups in by_folder.values():
             for group in groups[1:]:
                 union(groups[0], group)
@@ -316,8 +390,13 @@ def plan(paths, known=(), create=True, group_by_folder=False, image_modality="fa
     return {"people": people, "rows": rows}
 
 
-def apply(plan_result, store, master_key, records) -> list:
+def apply(plan_result, store, master_key, records, strengthen=False, paused=()) -> list:
+    """Save a plan. New people are enrolled; an existing profile gains any
+    modality it lacks and, with strengthen, its existing templates take the
+    matched files as further captures (enrollment.add_captures). Profiles in
+    paused get nothing new. Returns one report line per person."""
     by_id = {r["identity_id"]: r for r in records}
+    paused = set(paused)
     lines = []
     for person in plan_result["people"]:
         label = person["label"]
@@ -345,19 +424,29 @@ def apply(plan_result, store, master_key, records) -> list:
         if record is None:
             lines.append(f"{label}: profile no longer exists; files not filed")
             continue
-        added = []
+        filed = sum(len(p) for p in person["files"].values())
+        if person["identity_id"] in paused:
+            lines.append(f"{label}: {filed} file(s) matched; storing is off for this profile, nothing saved")
+            continue
+        added, stronger = [], []
         for modality, paths in person["files"].items():
-            if has_modality(record, modality):
-                continue
             try:
-                record = enrollment.enroll_modality(record, modality, paths[:enrollment.MAX_CAPTURES], master_key)
-                added.append(modality)
+                if not has_modality(record, modality):
+                    record = enrollment.enroll_modality(record, modality, paths[:enrollment.MAX_CAPTURES],
+                                                        master_key)
+                    added.append(modality)
+                elif strengthen:
+                    record, count, refused = enrollment.add_captures(record, modality, paths, master_key)
+                    if count:
+                        stronger.append(f"{count} {modality}")
+                    for path, reason in refused:
+                        lines.append(f"{label}: {os.path.basename(path)} not added to {modality} -- {reason}")
             except (enrollment.EnrollmentError, ValueError, OSError) as exc:
                 lines.append(f"{label}: {modality} not added -- {exc}")
-        if added:
+        if added or stronger:
             store.save(record)
-        filed = sum(len(p) for p in person["files"].values())
-        lines.append(f"{label}: {filed} file(s) matched" + (f"; added {', '.join(added)}" if added else ""))
+        lines.append(f"{label}: {filed} file(s) matched" + (f"; added {', '.join(added)}" if added else "")
+                     + (f"; strengthened with {', '.join(stronger)}" if stronger else ""))
     return lines
 
 
@@ -365,23 +454,26 @@ PROFILE_CAPTURES = 3
 
 
 class UnknownFaceCollector:
-    """Turns a face the camera keeps seeing, that matches nobody, into a profile.
+    """Notices a face the camera keeps seeing that matches nobody.
 
-    offer() is given each live_identify result with its frame. A crop of an
-    unrecognised face is kept in an owner-only temporary folder; once the
-    last PROFILE_CAPTURES crops group as one person, a new numbered profile
-    is enrolled from them. A recognised or too-close-to-call face clears
-    the kept crops (someone known is in front of the camera); a
-    photo/screen flag is never kept."""
+    offer() is given one live_identify result (for one box) with its frame.
+    A crop of an unrecognised face is kept in an owner-only temporary
+    folder; once the last PROFILE_CAPTURES crops group as one person,
+    offer() returns a plan for one new numbered profile, which the caller
+    shows or saves with apply() and then clear(). A recognised or
+    too-close-to-call face clears the kept crops (someone known is in front
+    of the camera); a photo/screen flag is never kept. Nothing is saved
+    here."""
 
     def __init__(self, captures: int = PROFILE_CAPTURES):
         self.captures = captures
         self.pending, self.folder = [], None
 
-    def offer(self, frame, result, records, master_key, store):
+    def offer(self, frame, result, existing_ids, box=None):
         import tempfile
         from biometrics.codecs import pgm
         from biometrics.engine import live_identify
+        from hardware.connectors import contracts
         if any("presentation_attack" in r for r in result.get("results", [])):
             return None
         if result["decision"] not in ("no_match", "no_faces_enrolled"):
@@ -390,23 +482,31 @@ class UnknownFaceCollector:
         if self.folder is None:
             self.folder = tempfile.mkdtemp(prefix="brisart-unknown-")
             os.chmod(self.folder, 0o700)
-        w, h, pixels = live_identify.face_crop(frame)
-        path = os.path.join(self.folder, f"face_{len(self.pending) + 1:04d}_{os.urandom(4).hex()}.pgm")
+        box = box or live_identify.guide_box(frame["width"], frame["height"])
+        w, h, pixels = live_identify.crop(frame["width"], frame["height"], contracts.eight_bit(frame), box)
+        path = os.path.join(self.folder, f"face_{os.urandom(6).hex()}.pgm")
         pgm.write_pgm(path, w, h, pixels)
-        self.pending = (self.pending + [path])[-self.captures:]
+        self.pending.append(path)
+        while len(self.pending) > self.captures:
+            _remove(self.pending.pop(0))
         if len(self.pending) < self.captures:
             return None
-        result_plan = plan(self.pending, [], create=True, existing_ids=store.list_identity_ids())
+        result_plan = plan(self.pending, [], create=True, existing_ids=existing_ids)
         steady = [p for p in result_plan["people"] if len(p["files"].get("face", [])) >= self.captures]
         if not steady:
             return None                                  # not one steady face yet; keep the newest crops
         result_plan["people"] = steady[:1]
-        lines = apply(result_plan, store, master_key, records)
-        self.clear()
-        return "; ".join(lines)
+        return result_plan
 
     def clear(self):
         import shutil
         if self.folder is not None:
             shutil.rmtree(self.folder, ignore_errors=True)
         self.pending, self.folder = [], None
+
+
+def _remove(path):
+    try:
+        os.remove(path)
+    except OSError:
+        pass

@@ -115,6 +115,27 @@ class LiveIdentifyTests(unittest.TestCase):
                 li.identify(frame(), [record("ana")], b"k" * 32)
         self.assertEqual(set(glob.glob(os.path.join(tempfile.gettempdir(), "brisart-live-*"))), before)
 
+    def test_slots_sit_side_by_side_inside_the_frame(self):
+        wide = li.slots(1280, 720)
+        self.assertEqual(len(wide), 3)
+        self.assertEqual(wide[1], li.guide_box(1280, 720))                 # the middle box is the guide box
+        narrow = li.slots(640, 480)
+        self.assertEqual(len(narrow), 3)
+        for boxes, (w, h) in ((wide, (1280, 720)), (narrow, (640, 480))):
+            for (l1, t1, r1, b1), (l2, _, _, _) in zip(boxes, boxes[1:]):
+                self.assertEqual(r1, l2)                                    # edge to edge, no overlap
+            for left, top, right, bottom in boxes:
+                self.assertTrue(0 <= left < right <= w and 0 <= top < bottom <= h)
+                self.assertLessEqual(abs(3 * (bottom - top) - 4 * (right - left)), 4)   # portrait 3:4
+        self.assertEqual(li.slots(100, 100), [li.guide_box(100, 100)])
+        self.assertEqual(li.slots(1280, 720, people=1), [li.guide_box(1280, 720)])
+
+    def test_an_empty_box_is_not_identified(self):
+        flat = dict(frame(), samples=bytes([128]) * (640 * 480))
+        with mock.patch.object(verification, "verify_modality", side_effect=AssertionError("must not run")):
+            result = li.identify_people(flat, [record("ana")], b"k" * 32)
+        self.assertEqual((result["people"], len(result["empty"])), ([], 3))
+
     def test_percent_is_clamped(self):
         self.assertEqual([li.percent(v) for v in (-0.2, 0.0, 0.456, 1.0, 1.3)], [0, 0, 46, 100, 100])
 

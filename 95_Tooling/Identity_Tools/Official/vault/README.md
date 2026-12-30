@@ -53,6 +53,19 @@ another route to the same master key; it is not a lower-privilege credential.
 If neither the passphrase nor recovery code is available, this implementation
 provides no additional recovery route.
 
+## Face unlock
+
+In the desktop, a vault can also be opened with **Unlock with Face**, after
+**Face Unlock Setup...** (vault unlocked by passphrase, one enrolled person
+picked and confirmed at the camera). It needs the biometrics keyring
+unlocked, because the copy of the vault key it uses is sealed under the
+biometrics master key (`biometrics/engine/biometric_unlock.py`).
+`VaultService.unlock_with_master_key()` checks that key against the
+keyring's check value, respects the attempt lock-out, and records
+"unlocked (face)" in the audit log. A face can be copied by a good photo or
+video, so face unlock is a convenience on top of the passphrase, not a
+replacement; running Face Unlock Setup... again turns it off.
+
 ## Attempt limiting
 
 Passphrase and recovery-code unlocks share persisted attempt state.

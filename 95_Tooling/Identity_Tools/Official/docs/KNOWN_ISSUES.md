@@ -983,6 +983,8 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Next step:** Run Live View on Windows with two enrolled people and
   record the percentages for each person and for someone not enrolled; then
   decide whether a face finder is needed.
+- **Update (1.31.0):** Live View now uses up to three fixed boxes side by
+  side, one person each; what that does and does not cover is KI-045.
 
 ---
 
@@ -1004,10 +1006,113 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   more, which can split people, and look-alikes can be joined.
 - **Tried / Ruled out:** Single-best-pair grouping split some people and
   mixed others in video; average grouping, which is used, did neither on
-  the synthetic sets. Existing profiles are never updated automatically, so
-  a wrong filing does not change a template.
+  the synthetic sets. Since 1.31.0 matched files can strengthen existing
+  profiles; each must match the profile's first enrolment capture, so a
+  wrong filing adds a capture only when it already passes the modality's
+  verification threshold against that person.
 - **Next step:** Run the dry run on a labelled real set, count split and
   mixed people, and adjust CLUSTER_THRESHOLDS per modality from that.
+
+---
+
+## KI-045: Live View boxes are fixed, so faces must be placed in them
+
+- **Reported date:** 2026-12-29
+- **Severity:** Medium
+- **Environment:** Official 1.31.0; the desktop's Hardware > Live View.
+- **Component:** `biometrics/engine/live_identify.py` (`slots`,
+  `has_face`, `identify_people`)
+- **Steps to Reproduce:**
+  1. Connect a camera, unlock the keyring and open Live View.
+  2. Have two people stand close together, or one person between two boxes.
+- **Expected behavior:** Every face in the picture gets its own box,
+  wherever it is.
+- **Actual behavior:** There are at most three fixed boxes. Two faces in
+  one box, or one face across two boxes, are not identified correctly;
+  `has_face()` checks for face-like detail, so a busy background can be
+  scored (it normally scores below every threshold and shows as unknown).
+  On synthetic faces, three boxes were told apart, empty boxes were left
+  out and the same person in two boxes was counted once; real faces have
+  not been tried.
+- **Tried / Ruled out:** Enrolment cuts the middle box, so the middle box
+  and enrolment see a face the same way. A sliding search over the whole
+  picture would cost one full identification per position in pure Python.
+- **Next step:** Run Live View with two or three real people on Windows,
+  record which boxes find them, then decide whether a face finder is worth
+  its cost.
+
+---
+
+## KI-046: Encryption migration does not cover the automatic-profile store
+
+- **Reported date:** 2026-12-29
+- **Severity:** Low
+- **Environment:** Official 1.31.0; automatic profiles in their own store.
+- **Component:** `biometrics/identity/encryption_migration.py`,
+  `biometrics/engine/profile_storage.py`
+- **Steps to Reproduce:**
+  1. Create automatic profiles, then unlock with a keyring that needs an
+     encryption migration.
+- **Expected behavior:** Automatic profiles are migrated with the enrolled
+  identities.
+- **Actual behavior:** The migration walks only the enrolled-identities
+  store. Automatic profiles are sealed with the same key and the current
+  encryption, so nothing needs migrating today; a future migration would
+  leave them on the old format, and profiles whose templates cannot be
+  opened are left out of matching (not deleted).
+- **Tried / Ruled out:** No migration is pending for templates sealed by
+  1.31.0.
+- **Next step:** Pass the automatic-profile store to the migration
+  together with the identities store before the next encryption change.
+
+---
+
+## KI-047: Vault face unlock can be passed with a photo or video of the person
+
+- **Reported date:** 2026-12-29
+- **Severity:** High
+- **Environment:** Official 1.32.0; Vault tab > Unlock with Face.
+- **Component:** `biometrics/engine/biometric_unlock.py`,
+  `gui/widgets/face_unlock.py`
+- **Steps to Reproduce:**
+  1. Set up face unlock for a person and unlock the biometrics keyring.
+  2. Hold a good printed photo or a phone video of that person in front of
+     the camera and press Unlock with Face.
+- **Expected behavior:** Only the live person opens the vault.
+- **Actual behavior:** Not tested with a real photo. The photo/screen
+  screen catches regular screen and print patterns only (KI-021); the
+  changing-picture check stops a still image fed in as frames, not a photo
+  moved in front of the camera or a video. The thresholds are calibrated on
+  synthetic faces (KI-013).
+- **Tried / Ruled out:** Face unlock cannot open the vault on its own: the
+  vault key it uses is sealed under the biometrics master key, so the
+  biometrics passphrase is still needed each session; anyone who could
+  pass with a photo must also be at the unlocked computer.
+- **Next step:** Try printed photos and phone videos of an enrolled person
+  on the Surface camera and record which pass; then decide on a liveness
+  step (for example a blink or head turn on request) before face unlock is
+  used anywhere the vault matters.
+
+---
+
+## KI-048: Face unlock was not run with the encryption library or on a display
+
+- **Reported date:** 2026-12-29
+- **Severity:** Medium
+- **Environment:** Official 1.32.0.
+- **Component:** `crypto/keyring.py` (`unlock_with_master_key`),
+  `vault/store/vault_service.py`, `gui/tabs/tab_vault.py`
+- **Steps to Reproduce:**
+  1. Run `python tests/run_tests.py --slow` with `97_Encryption` present.
+- **Expected behavior:** The two face-unlock vault tests pass.
+- **Actual behavior:** Unknown: the development environment had no
+  `97_Encryption`, so sealing the vault key, opening it and
+  `unlock_with_master_key()` against a real keyring did not run; the
+  rules were tested with stand-in sealing and the window with stand-in
+  widgets.
+- **Tried / Ruled out:** -
+- **Next step:** Run the slow suite with the encryption tree, then set up
+  and use face unlock on the Surface.
 
 ---
 

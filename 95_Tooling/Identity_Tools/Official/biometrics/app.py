@@ -276,12 +276,16 @@ Commands (each takes the options listed under it):
 - inspect -- show a non-secret summary of one identity.
   - identity_id: the identity's id.
 - delete -- delete an enrolled identity.
-- auto-profiles PATH... -- sort unlabelled photos, WAV recordings and video
-  clips (files or folders) into enrolled profiles and, with --create, new
-  numbered profiles; --by-folder treats each folder as one person;
-  --dry-run shows the plan without saving; --purge deletes every automatic
-  profile (auto-NNNN).
-  - identity_id: the identity's id.
+- auto-profiles PATH... -- sort unlabelled photos, WAV/CSV recordings and
+  video clips (files or folders) into profiles; which modality a file holds
+  comes from its suffix and a modality word in its name or folder
+  (auto_profiles.modality_for). With --create, people nobody enrolled get
+  new numbered profiles in the automatic-profile store
+  (profile_storage); --by-folder treats each person's folder as one person;
+  --strengthen adds matched files to existing templates; --sync sorts the
+  new files in the linked folders with the saved settings (automatic
+  profiles must be on); --dry-run shows the plan without saving; --purge
+  deletes every automatic profile (auto-NNNN) in both stores.
 - attach -- attach an arbitrary file (any extension, or none) to an identity.
   - identity_id: the identity's id.
   - file_path (positional).
@@ -685,33 +689,54 @@ def _expand(paths) -> list:
 
 
 def command_auto_profiles(args) -> int:
-    from biometrics.engine import auto_profiles
+    from biometrics.engine import auto_profiles, profile_storage
     keyring = _load_or_create_keyring()
     master_key = _unlock_keyring(keyring)
     store = _store()
+    values = profile_storage.load()
+    auto_store = profile_storage.open_store(values)
     if args.purge:
-        gone = [i for i in store.list_identity_ids() if auto_profiles.is_auto(i)]
-        for identity_id in gone:
-            store.delete(identity_id)
-        print(f"deleted {len(gone)} automatic profile(s).")
+        gone = 0
+        for target in (store, auto_store):
+            for identity_id in target.list_identity_ids():
+                if auto_profiles.is_auto(identity_id):
+                    target.delete(identity_id)
+                    gone += 1
+        profile_storage.forget_files(profile_storage.update(paused=[]))
+        print(f"deleted {gone} automatic profile(s).")
         return 0
-    paths = _expand(args.paths)
-    if not paths:
-        raise AppError("no photos, WAV recordings or video clips were given.")
-    records = store.list_records()
-    result = auto_profiles.plan(
-        paths, auto_profiles.known_profiles(records, master_key), create=args.create,
-        group_by_folder=args.by_folder, image_modality=args.image_modality,
-        existing_ids=store.list_identity_ids(),
-        progress=lambda n, total, path: print(f"reading {n}/{total}: {path}", file=sys.stderr))
+    records = store.list_records() + auto_store.list_records()
+    ids = [r["identity_id"] for r in records]
+    progress = lambda n, total, path: print(f"reading {n}/{total}: {path}", file=sys.stderr)  # noqa: E731
+    if args.sync:
+        if not values["enabled"]:
+            raise AppError("automatic profiles are off; turn them on in Biometrics > Automatic Profiles.")
+        paths, result = profile_storage.plan_sync(values, records, master_key, ids, progress=progress)
+    else:
+        paths = _expand(args.paths)
+        if not paths:
+            raise AppError("no photos, recordings or video clips were given.")
+        result = auto_profiles.plan(
+            paths, auto_profiles.known_profiles(records, master_key), create=args.create,
+            group_by_folder=args.by_folder, image_modality=args.image_modality, existing_ids=ids,
+            progress=progress)
     for row in result["rows"]:
         target = f"{row['label']} ({row['percent']}%)" if row["label"] else ""
-        print(f"{row['decision']:<10} {row['modality'] or '-':<8} {target:<22} {row['path']}"
+        print(f"{row['decision']:<10} {row['modality'] or '-':<13} {target:<22} {row['path']}"
               + (f"  -- {row['reason']}" if row["reason"] else ""))
     if args.dry_run:
         print(f"dry run: {len(result['people'])} profile(s) would be used or made; nothing saved.")
         return 0
-    for line in auto_profiles.apply(result, store, master_key, records):
+    if args.sync:
+        lines = profile_storage.apply_sync(values, result, auto_store, master_key, records)
+    else:
+        main_ids = set(store.list_identity_ids())
+        lines = []
+        for person in result["people"]:                     # existing people stay in the store they are in
+            target = store if person["identity_id"] in main_ids else auto_store
+            lines += auto_profiles.apply({"people": [person], "rows": []}, target, master_key, records,
+                                         strengthen=args.strengthen, paused=values["paused"])
+    for line in lines:
         print(line)
     return 0
 
@@ -1920,13 +1945,17 @@ def build_parser() -> argparse.ArgumentParser:
     list_command.set_defaults(handler=command_list)
 
     auto = subparsers.add_parser("auto-profiles", help="sort unlabelled captures into profiles automatically.")
-    auto.add_argument("paths", nargs="*", help="files or folders of photos, WAV recordings and video clips.")
+    auto.add_argument("paths", nargs="*", help="files or folders of photos, WAV/CSV recordings and video clips.")
     auto.add_argument("--create", action="store_true",
                       help="make a new numbered profile for each person nobody has enrolled.")
     auto.add_argument("--by-folder", action="store_true", help="treat each folder as one person.")
     auto.add_argument("--image-modality", default="face",
                       help="modality photos are read as (default face).")
     auto.add_argument("--dry-run", action="store_true", help="show the plan; save nothing.")
+    auto.add_argument("--strengthen", action="store_true",
+                      help="add matched files to the existing profiles' templates as further captures.")
+    auto.add_argument("--sync", action="store_true",
+                      help="sort the new files in the linked folders, using the saved automatic-profile settings.")
     auto.add_argument("--purge", action="store_true", help="delete every automatic profile (auto-NNNN).")
     auto.set_defaults(handler=command_auto_profiles)
 

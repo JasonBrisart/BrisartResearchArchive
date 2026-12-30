@@ -1,0 +1,106 @@
+"""
+File: biometrics/tests/test_add_captures.py
+
+Purpose
+-------
+Checks enrollment.add_captures, which strengthens an enrolled template with
+further captures: captures of the same person are added, someone else's
+are refused, the first (enrolment) capture always stays first, the
+template never holds more than MAX_CAPTURES, and a template from an older
+feature version is left alone.
+
+Communication / relationships
+-----------------------------
+Depends on: biometrics.engine.enrollment, modalities,
+biometrics.samples.sample_generator. Sealing is replaced by a stand-in that
+passes the payload through, so these tests run without the encryption
+tree. Standard library: os, tempfile, unittest, unittest.mock.
+
+Settings / parameters
+---------------------
+None.
+
+Edge cases
+----------
+More captures than fit; a capture of another person; an old template.
+
+Known limitations
+-----------------
+- Synthetic faces only; sealing and opening are not exercised here (they
+  are covered by the enrolment and verification tests).
+
+Examples
+--------
+python -m unittest biometrics.tests.test_add_captures
+"""
+import os
+import tempfile
+import unittest
+from unittest import mock
+
+from biometrics.engine import enrollment, modalities
+from biometrics.samples import sample_generator as g
+
+
+class AddCaptureTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.paths = {}
+        for person in ("ana", "ben"):
+            for capture in range(7):
+                path = os.path.join(cls.tmp.name, f"{person}_{capture}.pgm")
+                g.write_face_capture(path, f"add-{person}", capture)
+                cls.paths[(person, capture)] = path
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def setUp(self):
+        patches = [mock.patch.object(enrollment, "open_json", lambda key, envelope, context: envelope),
+                   mock.patch.object(enrollment, "seal_json", lambda key, payload, context, rng: payload),
+                   mock.patch.object(enrollment, "new_generator", lambda label: None),
+                   mock.patch.object(enrollment, "set_template",
+                                     lambda record, m, env: dict(record, templates=dict(record["templates"], **{m: env})))]
+        for patch in patches:
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.anchor = modalities.extract_from_path("face", self.paths[("ana", 0)])
+        self.record = {"identity_id": "ana", "label": "Ana", "templates": {"face": {
+            "modality": "face", "vector": self.anchor, "template_version": modalities.template_version("face")}}}
+
+    def test_same_person_is_added_and_the_first_capture_stays(self):
+        new = [self.paths[("ana", c)] for c in range(1, 7)]
+        record, added, refused = enrollment.add_captures(self.record, "face", new, b"k" * 32)
+        self.assertEqual((added, refused), (6, []))
+        payload = record["templates"]["face"]
+        self.assertEqual(payload["vector"], self.anchor)
+        self.assertEqual(len(payload["extra_vectors"]), enrollment.MAX_CAPTURES - 1)
+        newest = modalities.extract_from_path("face", self.paths[("ana", 6)])
+        self.assertEqual(payload["extra_vectors"][-1], newest)
+        self.assertNotIn("extra_vectors", self.record["templates"]["face"])      # input not changed
+
+    def test_someone_else_is_refused(self):
+        record, added, refused = enrollment.add_captures(
+            self.record, "face", [self.paths[("ben", 1)], self.paths[("ana", 1)]], b"k" * 32)
+        self.assertEqual(added, 1)
+        self.assertEqual(refused[0][0], self.paths[("ben", 1)])
+        self.assertIn("does not match", refused[0][1])
+        self.assertEqual(len(record["templates"]["face"]["extra_vectors"]), 1)
+
+    def test_nothing_added_leaves_the_record_alone(self):
+        record, added, _ = enrollment.add_captures(self.record, "face", [self.paths[("ben", 2)]], b"k" * 32)
+        self.assertEqual(added, 0)
+        self.assertIs(record, self.record)
+
+    def test_old_template_and_missing_modality_are_refused(self):
+        old = {"identity_id": "ana", "templates": {"face": dict(self.record["templates"]["face"], template_version=0)}}
+        with self.assertRaises(enrollment.EnrollmentError):
+            enrollment.add_captures(old, "face", [self.paths[("ana", 1)]], b"k" * 32)
+        with self.assertRaises(enrollment.EnrollmentError):
+            enrollment.add_captures(self.record, "voice", [self.paths[("ana", 1)]], b"k" * 32)
+
+
+if __name__ == "__main__":
+    unittest.main()

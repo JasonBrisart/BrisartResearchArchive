@@ -67,19 +67,30 @@ data.
 `gui/widgets/dialogs.py` contains reusable dialogs; the Enroll and Verify
 dialog has a Camera button for image modalities.
 
+`gui/widgets/face_unlock.py` is the camera window for vault face unlock
+(Vault tab > Unlock with Face, and the confirmation step of Face Unlock
+Setup...), and the picker for the person face unlock is set up for.
+
 `gui/widgets/live_view.py` is the Live View window opened from the Hardware
-tab: camera picture, face guide box, every enrolled identity's match, and
-"Make profiles for unknown faces" (off each time it opens).
+tab: camera picture with up to three boxes, each person's box in their
+profile's colour with name and match percentage (unknown red, unsure amber,
+empty grey), one row per person, and the automatic-profiles switch. Its
+FrameReader is the camera reader face unlock uses too.
+
+`gui/widgets/auto_profiles_window.py` is the Automatic Profiles window
+(Biometrics tab): the switches and storage notice, the storage folder, the
+linked folders with Sync Now, and every automatic profile with Storing
+On/Off, Rename and Delete.
 
 `gui/widgets/path_panel.py` contains the file, folder, and drive-root selection
 panel.
 
 ### Application tabs
 
-- `tab_vault.py`: record and file/bundle workflows.
-- `tab_biometrics.py`: enrollment, verification, attachments, and Auto
-  Profiles... (sort a folder of captures into profiles, with the plan shown
-  before saving) and Delete Auto Profiles.
+- `tab_vault.py`: record and file/bundle workflows, Unlock with Face and
+  Face Unlock Setup...
+- `tab_biometrics.py`: enrollment, verification, attachments, and
+  Automatic Profiles... (`widgets/auto_profiles_window.py`).
 - `tab_packages.py`: recipient-bound package workflows.
 - `tab_hardware.py`: the Brisart Auto Detector -- when Scan for Devices is
   pressed, finds this computer's cameras, Brisart Stream devices (optionally
