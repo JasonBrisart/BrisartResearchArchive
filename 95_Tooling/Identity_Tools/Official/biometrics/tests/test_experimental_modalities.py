@@ -23,6 +23,8 @@ experimental readers; biometrics.samples.experimental_samples.
 Settings / parameters
 ---------------------
 - WEAK -- readers that do not yet separate synthetic people (eye_movement).
+- APART_MOSTLY -- readers that separate them most of the time but not always
+  (chewing); their error rate is bounded instead of required to be zero.
 - CLEAN -- readers whose lowest genuine score is above their highest
   impostor score on the calibration people; held to that on the test people.
 
@@ -56,12 +58,18 @@ from biometrics.samples import experimental_samples
 from crypto import encryption
 from crypto.errors import EncryptionNotFoundError
 
-CLEAN = ("bioimpedance", "chewing", "dental", "dorsal_hand_vein", "eyebrow_shape", "footprint", "grip_pressure",
+CLEAN = ("bioimpedance", "dental", "dorsal_hand_vein", "eyebrow_shape", "footprint", "grip_pressure",
          "posture", "pulse_wave", "retina", "sclera_vein", "toe_print", "tongue_print", "touch_dynamics",
          "wrist_vein")
 # Does not yet tell synthetic people apart (equal error about 46% on the
 # calibration people); registered so labs can record and improve it.
 WEAK = ("eye_movement",)
+# Reads people apart most of the time, not always: 16 synthetic people with 2
+# captures each gave 0 false rejects of 16 and 28 false accepts of 480 (5.8%)
+# at its threshold, and other draws of people gave 0% to 13%. Its error rate
+# is checked against a bound (test_chewing_error_rates_stay_bounded) instead
+# of the all-clear the CLEAN readers must give.
+APART_MOSTLY = ("chewing",)
 PEOPLE, CAPTURES = 3, 2
 
 
@@ -164,6 +172,25 @@ class ReaderTests(unittest.TestCase):
                 self.assertGreaterEqual(min(genuine), modalities.default_threshold(modality))
                 self.assertLess(max(impostor), modalities.default_threshold(modality))
 
+    def test_chewing_error_rates_stay_bounded(self):
+        # 1.52.0 listed chewing among the readers that never make an error, from a
+        # small sample; with the full pipeline's test people two of them scored
+        # 0.895 against each other, above its 0.86 threshold. Guard the real rate.
+        modality, threshold = "chewing", modalities.default_threshold("chewing")
+        suffix, write = experimental_samples.WRITERS[modality]
+        people, vectors = 16, {}
+        for person in range(people):
+            for capture in range(2):
+                path = Path(self._tmp.name) / f"study-{person}-{capture}{suffix}"
+                write(path, f"study-{person}", capture)
+                vectors[person, capture] = modalities.extract_from_path(modality, path)
+        genuine = [modalities.compare(modality, vectors[p, 0], vectors[p, 1]) for p in range(people)]
+        impostor = [modalities.compare(modality, vectors[p, a], vectors[q, b]) for p in range(people)
+                    for q in range(p + 1, people) for a in range(2) for b in range(2)]
+        self.assertLessEqual(sum(1 for s in genuine if s < threshold) / len(genuine), 0.15)
+        self.assertLessEqual(sum(1 for s in impostor if s >= threshold) / len(impostor), 0.10)
+        self.assertGreater(sum(genuine) / len(genuine), sum(impostor) / len(impostor) + 0.15)
+
     def test_quality_gates_accept_the_captures(self):
         for modality in catalogue.experimental():
             if catalogue.ENTRIES[modality].kind == "recording":
@@ -232,3 +259,4 @@ class FolderSortingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -40,7 +40,9 @@ Public interface:
   connections), outcome_rate (right / trials), seconds.
 - run_many(modalities, trials, seed=0, workers=1, on_result=None) -> list
   of results, one per modality; with workers > 1 each modality's trials are
-  split into equal parts run in separate processes (each part has its own
+  split into equal parts run in separate "spawn" processes (the start
+  method is fixed, because the default differs between Python versions and
+  systems; each part has its own
   seed, derived from ``seed`` and the part number) and the counts added.
 - report_line(result) -- one line of text for a result.
 
@@ -431,7 +433,7 @@ def run_many(modalities, trials: int, seed: int = 0, workers: int = 1, on_result
     pool = None
     if workers > 1:
         import multiprocessing
-        pool = multiprocessing.Pool(workers)
+        pool = multiprocessing.get_context("spawn").Pool(workers)   # the same on every system and Python
     try:
         for modality in modalities:
             if pool is None:
@@ -454,3 +456,4 @@ def report_line(result: dict) -> str:
     return (f"{result['modality']:<18} {result['trials']:>9} trials  connected {result['connection_rate']:7.2%}  "
             f"correct links delivered {result['correct_connection_rate']:7.2%}  broken refused "
             f"{result['refused_broken']:>7}  wrong {result['wrong']}  silent corruption {result['silent_corruption']}")
+

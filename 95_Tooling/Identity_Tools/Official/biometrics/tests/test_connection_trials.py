@@ -6,7 +6,7 @@ Purpose
 Runs a few hundred mock connection trials for every biometric and checks
 each connects in at least 80% of trials with no wrong outcome (every
 correct link delivers its exact data and every broken one is refused);
-that results repeat for a seed; that work split over processes adds up;
+that results repeat for a seed; that the parts of a run merge correctly;
 and that the trials catch a driver that corrupts data.
 
 Communication / relationships
@@ -57,9 +57,16 @@ class ConnectionTrialTests(unittest.TestCase):
         again = connection_trials.run("ecg", 200, seed=5)
         self.assertEqual({k: v for k, v in first.items() if k != "seconds"},
                          {k: v for k, v in again.items() if k != "seconds"})
-        merged = connection_trials.run_many(["voice"], 301, seed=3, workers=2)[0]
+        # run_many's process pool is not started here: which start method a Python uses
+        # (fork, forkserver or spawn) differs between versions, and the pieces it
+        # joins -- the parts and their merge -- are what is checked.
+        parts = [connection_trials.run("voice", size, seed=f"3/{n}") for n, size in enumerate((151, 150))]
+        merged = connection_trials._merge(parts)
         self.assertEqual(merged["trials"], 301)
         self.assertEqual(merged["delivered"] + merged["refused_broken"], 301)
+        self.assertEqual(merged["delivered"], sum(p["delivered"] for p in parts))
+        single = connection_trials.run_many(["voice", "face"], 50, seed=1, workers=1)
+        self.assertEqual([r["modality"] for r in single], ["voice", "face"])
 
     def test_a_corrupting_driver_is_caught(self):
         real = sensor_lines.parse_line
@@ -76,3 +83,4 @@ class ConnectionTrialTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

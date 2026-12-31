@@ -4,6 +4,25 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.53.1] - 2026-12-30 - Official Chewing Reader Claim Corrected and Process-Independent Trial Tests
+
+This release corrects what the tests claim about the chewing pattern and makes the connection-trial tests independent of how a Python starts worker processes, in Official only.
+
+1.52.0 and 1.53.0 listed the chewing pattern among the readers that keep synthetic people fully apart. That came from a small sample. With the people the pipeline tests use, two of them scored 0.895 against each other, above the reader's 0.86 threshold, and the full test suite with the linked encryption library failed on it. The reader, its templates and its threshold are unchanged; what changes is the claim. Measured on 16 synthetic people with 2 captures each, chewing made no false rejects in 16 genuine comparisons and 28 false accepts in 480 impostor comparisons (5.8%) at 0.86, and other draws of people gave 0% to 13% false accepts, so it separates people most of the time, not always. It stays experimental with its small fusion weight.
+
+Records, templates, thresholds, capture plans and the other readers are unchanged. LTS-2028 is not affected.
+
+### Changed
+- `biometrics/tests/test_experimental_modalities.py`: chewing is no longer in `CLEAN`, the readers that must keep every synthetic person apart. It is in the new `APART_MOSTLY` group and checked by `test_chewing_error_rates_stay_bounded`: over 16 people with 2 captures each, at most 15% false rejects and 10% false accepts at its threshold, and genuine scores averaging at least 0.15 above impostor scores.
+- `biometrics/tests/test_connection_trials.py`: the test of `run_many()` no longer starts a process pool, because the default start method differs between Python versions and systems. It checks that a seeded run repeats, that parts of a run merge to the right totals, and that `run_many()` runs several biometrics in order with one worker.
+- `biometrics/capture/connection_trials.py`: `run_many()` with `workers` above 1 always uses the `spawn` start method, so `connection-trials --workers N` behaves the same on every system and Python version.
+
+### Tests
+- The fast suite with the linked `97_Encryption/v4` ran 1,105 tests before this change with one failure, the chewing check above, and 76 skips (desktop tests that need a display). After it the chewing, experimental-modality and connection-trial tests pass; `connection-trials --workers 2` was run on voice and face (2,000 trials each, no wrong outcome).
+- Not run: the desktop tests that need a display (`test_capture_dialog`, `test_tab_hardware` and the other Tk tests) and Python 3.14; the suite was run on Python 3.12.
+
+---
+
 ## [1.53.0] - 2026-12-30 - Official Connection Trials for Every Biometric, Stricter Sensor Lines, and Plain Row Names
 
 This release measures how reliably each biometric's connection code delivers data, fixes the two ways the sensor-lines driver could accept bad data that the measurement found, and removes the asterisk from experimental rows, in Official only.
@@ -5105,3 +5124,4 @@ logging, not confidentiality. Factor hashes are unsalted single-pass SHA-256,
 which is fine for a workflow demo and not a secure credential store; a
 production version needs a slow salted KDF such as Argon2 or scrypt, along with
 protected biometric templates and liveness detection.
+
