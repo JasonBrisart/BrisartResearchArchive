@@ -39,7 +39,7 @@ ResizeAreaTests:
 - Averages exactly on an even shrink; a uniform image stays uniform;
   enlarging repeats pixels; bad sizes are refused.
 RegistrationTests:
-- Every list of modalities names the same nineteen; ear and periocular
+- Every list of modalities names the same fifty; ear and periocular
   templates are version 2.
 
 Known limitations
@@ -186,7 +186,7 @@ class ResizeAreaTests(unittest.TestCase):
 class RegistrationTests(unittest.TestCase):
     def test_every_list_names_the_same_modalities(self):
         names = set(modalities.supported_modalities())
-        self.assertEqual(len(names), 19)
+        self.assertEqual(len(names), 50)
         self.assertEqual(names, set(sample_generator.SAMPLE_FILES))
         self.assertEqual(names, set(sample_generator.CAPTURE_FILES))
         self.assertEqual(names, set(identity_record.SUPPORTED_MODALITIES))

@@ -49,6 +49,7 @@ import unittest
 from pathlib import Path
 
 from biometrics.codecs import pgm, video, wave_tools
+from biometrics.engine import catalogue
 from biometrics.features import capture_quality
 from biometrics.samples import sample_generator
 
@@ -80,8 +81,7 @@ class CaptureQualityTests(unittest.TestCase):
             with self.subTest(modality=modality):
                 report = capture_quality.assess(modality, path)
                 self.assertTrue(report["acceptable"], report["problems"])
-                self.assertEqual(report["checked"], modality not in (
-                    "signature", "keystroke", "dna", "saliva", "breath", "ecg"))
+                self.assertEqual(report["checked"], modality not in catalogue.with_kind("recording"))
 
     def test_a_blurred_face_fails_sharpness(self):
         face = sample_generator.generate_face_pixels("blurry")
@@ -129,7 +129,7 @@ class CaptureQualityTests(unittest.TestCase):
             capture_quality.assess("face", path)
 
     def test_unknown_modality_is_not_checked(self):
-        report = capture_quality.assess("retina", self.folder / "missing.pgm")
+        report = capture_quality.assess("wing_print", self.folder / "missing.pgm")
         self.assertEqual((report["checked"], report["acceptable"]), (False, True))
 
 

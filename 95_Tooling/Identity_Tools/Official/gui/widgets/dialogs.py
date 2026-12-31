@@ -41,8 +41,9 @@ Communication / relationships
 -----------------------------
 Depends on (project modules):
 - crypto.encryption (crypto/encryption.py) -- MIGRATION_NOTICE
-- gui.core.constants (gui/core/constants.py)
-- biometrics.engine.modalities (biometrics/engine/modalities.py)
+- gui.core.constants (gui/core/constants.py) -- file-picker filters
+- gui.widgets.catalogue_filter -- the Show / Area / Sort / Search bar
+- biometrics.engine.modalities, biometrics.engine.catalogue
 - gui.core.preferences, hardware.connectors.auto_detector (Camera button)
 Standard library: json, os, tempfile, tkinter.
 Imported by:
@@ -93,8 +94,12 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, scrolledtext, ttk
 
 from crypto import encryption
-from gui.core.constants import _MODALITY_FILETYPES
+from gui.core.constants import KIND_FILETYPES, _MODALITY_FILETYPES
+from gui.widgets import catalogue_filter
+from biometrics.engine import catalogue
 from biometrics.engine import modalities as bio_modalities
+
+PATH_LIST_HEIGHT = 320     # pixels of modality rows shown before the list scrolls
 
 def migration_prompt(issues_recovery_code: bool) -> str:
     """The text of the OK/Cancel migration question."""
@@ -256,7 +261,9 @@ class ModalityPathDialog(tk.Toplevel):
     fields (identity id, label, ...) plus a file path with a Browse button
     for every registered modality (biometrics.engine.modalities), so a
     new modality added there appears here automatically without editing the
-    GUI.
+    GUI. The rows sit in a scrolling list under the catalogue filter bar
+    (Show / Area / Sort / Search) and under body-area or file-kind headings;
+    a file chosen in a row the filter hides is still used.
     """
 
     def __init__(self, parent, title, extra_fields, defaults=None, include_any_match=False):
@@ -278,22 +285,39 @@ class ModalityPathDialog(tk.Toplevel):
             self._field_entries[key] = entry
             row += 1
         self._path_entries = {}
+        self._path_rows, self._path_headings = {}, {}
+        files = ttk.LabelFrame(body, text=f"Files -- {len(catalogue.ENTRIES)} biometrics", padding=6)
+        files.grid(row=row, column=0, columnspan=4, sticky="nsew", pady=(8, 4))
+        row += 1
+        self._path_filter = catalogue_filter.CatalogueFilter(files, on_change=self._show_path_rows)
+        self._path_filter.pack(fill="x")
+        holder = ttk.Frame(files)
+        holder.pack(fill="both", expand=True, pady=(4, 0))
+        canvas = tk.Canvas(holder, height=PATH_LIST_HEIGHT, highlightthickness=0)
+        scroll = ttk.Scrollbar(holder, orient="vertical", command=canvas.yview)
+        canvas.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        canvas.pack(side="left", fill="both", expand=True)
+        rows_frame = ttk.Frame(canvas)
+        canvas.create_window((0, 0), window=rows_frame, anchor="nw")
+        rows_frame.bind("<Configure>", lambda _e: canvas.configure(scrollregion=canvas.bbox("all"),
+                                                                   width=rows_frame.winfo_reqwidth()))
+        self._path_rows_frame = rows_frame
         for modality in bio_modalities.supported_modalities():
-            filetypes = _MODALITY_FILETYPES.get(modality, [])
-            ttk.Label(body, text=modality.replace("_", " ").title()).grid(row=row, column=0, sticky="w", pady=4)
-            entry = ttk.Entry(body, width=32)
-            entry.grid(row=row, column=1, sticky="ew", pady=4)
-            ttk.Button(
-                body, text="Browse...",
-                command=lambda e=entry, ft=filetypes: self._browse(e, ft),
-            ).grid(row=row, column=2, padx=(4, 0))
+            filetypes = _MODALITY_FILETYPES.get(modality) or KIND_FILETYPES[catalogue.ENTRIES[modality].kind]
+            entry = ttk.Entry(rows_frame, width=32)
+            widgets = [ttk.Label(rows_frame, text=catalogue_filter.row_label(modality)), entry,
+                       ttk.Button(rows_frame, text="Browse...",
+                                  command=lambda e=entry, ft=filetypes: self._browse(e, ft))]
             if any("*.pgm" in pattern for _, pattern in filetypes):
-                ttk.Button(
-                    body, text="Camera",
-                    command=lambda e=entry, m=modality: self._from_camera(e, m),
-                ).grid(row=row, column=3, padx=(4, 0))
+                widgets.append(ttk.Button(rows_frame, text="Camera",
+                                          command=lambda e=entry, m=modality: self._from_camera(e, m)))
             self._path_entries[modality] = entry
-            row += 1
+            self._path_rows[modality] = tuple(widgets)
+        rows_frame.columnconfigure(1, weight=1)
+        ttk.Label(files, text="Files chosen for rows the filter hides are still used.",
+                  wraplength=560, justify="left").pack(fill="x", pady=(4, 0))
+        self._show_path_rows()
         self._rule_var = tk.StringVar(value="all")
         if include_any_match:
             for value, text in (
@@ -312,6 +336,10 @@ class ModalityPathDialog(tk.Toplevel):
         self.protocol("WM_DELETE_WINDOW", self._on_cancel)
         self.grab_set()
         self.wait_window(self)
+
+    def _show_path_rows(self):
+        catalogue_filter.place_rows(self._path_rows_frame, self._path_rows, self._path_filter.ids(),
+                                    self._path_filter.selection()["sort"], 1, self._path_headings)
 
     def _browse(self, entry, filetypes):
         chosen = filedialog.askopenfilename(

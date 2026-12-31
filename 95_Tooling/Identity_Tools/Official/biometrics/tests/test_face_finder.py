@@ -107,12 +107,6 @@ class FaceFinderTests(unittest.TestCase):
             self.assertEqual(steady.update(moved), still)
         self.assertEqual(steady.update(moved), moved)                       # it kept saying so: follow
 
-    def test_nose_and_mouth_sit_below_the_eyes(self):
-        from biometrics.engine import live_identify
-        marks = dict(live_identify.landmark_boxes(((280, 160), (360, 160)), 640, 480))
-        self.assertTrue(marks["nose"][0] < 320 < marks["nose"][2] and 160 < marks["nose"][1])
-        self.assertLess(marks["nose"][3], marks["mouth"][3])
-
     def test_eyes_are_found_where_they_are_drawn_and_the_box_is_built_on_them(self):
         cx, cy, rx, ry = 320, 180, 55, 72
         frame = picture([(cx, cy, rx, ry)])
@@ -138,8 +132,8 @@ class FaceFinderTests(unittest.TestCase):
         for name, (x, y) in (("left iris", eyes[0]), ("right iris", eyes[1])):
             l, t, r, b = parts[name]
             self.assertTrue(l < x < r and t < y < b, name)
-        self.assertLess(parts["left ear"][2], parts["eyes"][0])          # ears beside the face, not on it
-        self.assertGreater(parts["right ear"][0], parts["eyes"][2])
+        self.assertLess(parts["left ear"][2], parts["brows & eyelids"][0])          # ears beside the face, not on it
+        self.assertGreater(parts["right ear"][0], parts["brows & eyelids"][2])
 
     def test_a_face_on_cream_pillows_is_one_box_on_the_face(self):
         # 1.40.0 joined pale skin and cream pillows into one area and boxed both

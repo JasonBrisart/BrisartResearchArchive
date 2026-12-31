@@ -54,6 +54,7 @@ shows only what is still outstanding.
 | [KI-044](#ki-044-automatic-profile-grouping-is-calibrated-on-synthetic-people-only) | Automatic profile grouping is calibrated on synthetic people only | Medium | Open: Official only |
 | [KI-049](#ki-049-brvid003-does-not-import-other-video-files-and-large-frames-are-slow-in-pure-python) | BRVID003 does not import other video files, and large frames are slow in pure Python | Medium | Open: Official only |
 | [KI-053](#ki-053-live-view-finds-faces-by-skin-colour) | Live View finds faces by skin colour | Medium | Open: Official only |
+| [KI-054](#ki-054-the-thirty-experimental-readers-are-tuned-on-synthetic-people-only-and-eye-movement-does-not-separate-them) | The thirty experimental readers are tuned on synthetic people only, and eye movement does not separate them | Medium | Open: Official only; needs real captures |
 | [KI-051](#ki-051-eye-iris-and-ear-boxes-are-placed-by-face-proportions-and-iris-rarely-reads-from-a-webcam) | Eye, iris and ear boxes are placed by face proportions, and iris rarely reads from a webcam | Medium | Open: Official only |
 | [KI-052](#ki-052-camera-resolution-and-frame-rate-choices-were-not-run-on-physical-cameras) | Camera resolution and frame-rate choices were not run on physical cameras | Medium | Open: Official only |
 | [KI-050](#ki-050-automatic-profiles-and-live-strengthening-were-not-run-on-a-real-camera) | Automatic profiles and live strengthening were not run on a real camera | Medium | Open: Official only |
@@ -432,7 +433,9 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Environment:** Official 1.11.0 and later writing `iris` or `face`,
   Official 1.12.0 and later writing `ear`, `palmprint`, `hand_geometry`,
   `gait`, `signature`, `keystroke`, `dna`, `saliva` or `breath`, and Official
-  1.13.0 and later writing `periocular`, `finger_vein` or `palm_vein`; read
+  1.13.0 and later writing `periocular`, `finger_vein` or `palm_vein`, and
+  Official 1.51.0 and later writing any of the thirty experimental
+  modalities; read
   by LTS-2028 1.3.x, LTS-2028 1.4.x, Official 1.10.10 and earlier, (for the
   1.12.0 modalities) Official 1.11.0, and (for the 1.13.0 modalities)
   Official 1.12.0. All platforms.
@@ -1251,6 +1254,42 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   extraction per position in pure Python, far too slow for live video.
 - **Next step:** Record misses and false boxes on the Surface camera in
   ordinary office light and with two or three people.
+
+---
+
+## KI-054: The thirty experimental readers are tuned on synthetic people only, and eye movement does not separate them
+
+- **Reported date:** 2026-12-30
+- **Severity:** Medium
+- **Environment:** Official 1.51.0; all platforms; command line and desktop.
+- **Component:** `biometrics/features/experimental_image_features.py`,
+  `biometrics/features/experimental_signal_features.py`,
+  `biometrics/engine/modalities.py` (`DEFAULT_THRESHOLDS`)
+- **Steps to Reproduce:**
+  1. Enrol any experimental modality (listed by "Show: Experimental
+     readers" in the desktop lists, or `modalities.is_experimental()` true) from a real
+     device capture, then verify with a second capture of the same person
+     and with captures of other people.
+- **Expected behavior:** Error rates in line with that modality's published
+  research.
+- **Actual behavior:** Unknown. Every threshold was set on 8 synthetic
+  people x 3 captures and checked on 3 different synthetic people. Fourteen
+  readers separate them completely (toe print, footprint, tongue print,
+  teeth, eyebrow shape, retina, eye-white veins, back-of-hand and wrist
+  veins, posture, pulse wave, grip pressure, bioimpedance, touch); the others
+  sit at an equal-error rate of about 2-8%, and eye movement does not
+  separate them (about 46%, chance). Texture readers need the body part
+  cropped and the same way up each time; clip readers use fixed bands of
+  the frame for the eyes, mouth and skin; the face-pulse reader uses
+  brightness, not the green channel.
+- **Tried / Ruled out:** Eye movement was rebuilt twice (rhythm spectrum,
+  then jump statistics); the synthetic clips are 32 x 24 pixels at 10 frames
+  a second, too coarse for saccades, so the result may say more about the
+  samples than the reader. Combined-score weights for experimental readers
+  are 0.25 (eye movement 0.1) so none can carry a decision alone.
+- **Next step:** Record real captures for each modality a lab has the
+  device for, run `evaluate` on them, and replace the threshold; until then
+  do not use an experimental modality to unlock anything.
 
 ---
 

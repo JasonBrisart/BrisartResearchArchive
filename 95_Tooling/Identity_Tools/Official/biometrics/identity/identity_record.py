@@ -37,7 +37,7 @@ Design notes:
 
 An identity record is the persisted unit for one enrolled person: an id, a
 human-readable label, a device binding, zero or more sealed biometric templates
-keyed by modality (the nineteen names in SUPPORTED_MODALITIES), and zero
+keyed by modality (the fifty names in SUPPORTED_MODALITIES), and zero
 or more sealed FILE ATTACHMENTS keyed by filename -- an arbitrary raw file of
 any kind, any extension, or no extension at all, completely independent of the
 voice/fingerprint/video modality system. Template payloads AND attachment
@@ -72,7 +72,8 @@ Settings / parameters
 ---------------------
 - SUPPORTED_MODALITIES -- voice, fingerprint, video, iris, face, ear,
   palmprint, hand_geometry, gait, signature, keystroke, dna, saliva, breath,
-  periocular, finger_vein, palm_vein. validate_record() refuses a record
+  periocular, finger_vein, palm_vein, knuckle, ecg, and the thirty
+  experimental modalities added in 1.51.0 (see biometrics.engine.catalogue). validate_record() refuses a record
   holding any other name, which is why a record with a 1.12.0 or 1.13.0
   modality cannot be opened by earlier releases
   (docs/KNOWN_ISSUES.md, KI-023).
@@ -139,6 +140,38 @@ SUPPORTED_MODALITIES = (
     "ear", "palmprint", "hand_geometry", "gait", "signature", "keystroke",
     "dna", "saliva", "breath", "periocular", "finger_vein", "palm_vein",
     "knuckle", "ecg",
+    # experimental readers added in 1.51.0
+    "bioimpedance",
+    "blink_pattern",
+    "body_odor",
+    "body_shape",
+    "brainwave",
+    "dental",
+    "dorsal_hand_vein",
+    "ear_echo",
+    "eye_movement",
+    "eyebrow_shape",
+    "face_blood_flow",
+    "face_thermal",
+    "footprint",
+    "grip_pressure",
+    "heart_sound",
+    "lip_motion",
+    "chewing",
+    "lip_print",
+    "marks_and_tattoos",
+    "mouse_dynamics",
+    "nail_bed",
+    "posture",
+    "pulse_wave",
+    "retina",
+    "sclera_vein",
+    "skin_spectrum",
+    "skin_texture",
+    "toe_print",
+    "tongue_print",
+    "touch_dynamics",
+    "wrist_vein",
 )
 RECORD_FORMAT = "brisart-identity-tools/biometrics-identity/v1"
 

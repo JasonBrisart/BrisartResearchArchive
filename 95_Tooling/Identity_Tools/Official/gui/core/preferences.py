@@ -20,7 +20,8 @@ Public interface:
 
 Communication / relationships
 -----------------------------
-Depends on: common/atomic_io.py (atomic_write_json).
+Depends on: biometrics/engine/catalogue.py (the order of SCAN_PARTS),
+common/atomic_io.py (atomic_write_json).
 Standard library: json, os, pathlib.
 Imported by: gui/tabs/tab_hardware.py, gui/tabs/tab_vault.py,
 gui/widgets/dialogs.py, gui/widgets/live_view.py.
@@ -30,7 +31,8 @@ Settings / parameters
 ---------------------
 - File: ~/.brisart/identity_tools/desktop.json, or the path in
   BRISART_IDENTITY_PREFERENCES.
-- SCAN_PARTS -- every biometric modality, as listed under Live View's
+- SCAN_PARTS -- every biometric modality (biometrics.engine.catalogue, in
+  body-area order), as listed under Live View's
   "Scan for"; scan_parts keeps the ones ticked, all by default, in that
   order; unknown names are dropped.
 - device_limit -- how many devices the Hardware tab keeps connected at
@@ -67,6 +69,7 @@ import json
 import os
 from pathlib import Path
 
+from biometrics.engine import catalogue
 from common.atomic_io import atomic_write_json
 
 MAX_DEVICE_LIMIT = 9999         # the highest device limit that can be typed; 0 means unlimited
@@ -76,9 +79,7 @@ MAX_TEXT = 400
 BOOLEANS = ("include_network", "connect_automatically")
 NUMBERS = {"camera_width": (0, 16384), "camera_height": (0, 16384), "camera_fps": (0, 240),
            "device_limit": (0, MAX_DEVICE_LIMIT)}
-SCAN_PARTS = ("face", "periocular", "iris", "ear", "fingerprint", "palmprint", "hand_geometry", "knuckle",
-              "finger_vein", "palm_vein", "signature", "gait", "video", "voice", "keystroke", "ecg", "breath",
-              "saliva", "dna")   # every modality, in the order Live View lists them
+SCAN_PARTS = tuple(catalogue.view())   # every modality, by body area as Live View lists them
 TEXTS = ("save_folder", "camera_source", "vault_path")
 DEFAULTS = {"include_network": False, "connect_automatically": False, "address_devices": [],
             "save_folder": "", "camera_source": "", "vault_path": "", "camera_width": 0, "camera_height": 0,

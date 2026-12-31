@@ -70,7 +70,7 @@ from pathlib import Path
 from unittest import mock
 
 from biometrics import app
-from biometrics.engine import enrollment, modalities, verification
+from biometrics.engine import catalogue, enrollment, modalities, verification
 from biometrics.identity import identity_record
 from biometrics.samples import body_samples, record_samples, sample_generator
 
@@ -167,17 +167,13 @@ class ModalityListTests(unittest.TestCase):
     def test_write_samples_writes_one_file_per_modality(self):
         with tempfile.TemporaryDirectory() as folder:
             written = sample_generator.write_samples(folder, "seed")
-            self.assertEqual(
-                sorted(path.name for path in written),
-                ["seed_breath.csv", "seed_dna.csv", "seed_ear.pgm", "seed_ecg.csv", "seed_face.pgm",
-                 "seed_finger_vein.pgm", "seed_fingerprint.pgm", "seed_gait.brvid",
-                 "seed_hand_geometry.pgm", "seed_iris.pgm", "seed_keystroke.csv",
-                 "seed_knuckle.pgm", "seed_palm_vein.pgm", "seed_palmprint.pgm", "seed_periocular.pgm",
-                 "seed_saliva.csv", "seed_signature.csv", "seed_video.brvid", "seed_voice.wav"],
-            )
+            from biometrics.engine import catalogue
+            # one sample per catalogue entry, named after its id
+            self.assertEqual(sorted(path.name.split(".")[0][len("seed_"):] for path in written),
+                             sorted(catalogue.ids()))
             self.assertTrue(all(path.stat().st_size > 0 for path in written))
             with self.assertRaises(sample_generator.SampleGeneratorError):
-                sample_generator.write_samples(folder, "seed", ["retina"])
+                sample_generator.write_samples(folder, "seed", ["no_such_modality"])
 
 
 class CommandLineTests(unittest.TestCase):
@@ -201,7 +197,7 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual([name for name, _help in app.MODALITY_OPTIONS], [
             "voice", "fingerprint", "video", "iris", "face", "ear", "palmprint", "hand_geometry",
             "gait", "signature", "keystroke", "dna", "saliva", "breath",
-            "periocular", "finger_vein", "palm_vein", "knuckle", "ecg"])
+            "periocular", "finger_vein", "palm_vein", "knuckle", "ecg"] + catalogue.experimental())
         self.assertEqual(sorted(name for name, _help in app.MODALITY_OPTIONS),
                          modalities.supported_modalities())
         args = parser.parse_args(["verify", "x", "--hand-geometry", "h.pgm", "--dna", "d.csv"])

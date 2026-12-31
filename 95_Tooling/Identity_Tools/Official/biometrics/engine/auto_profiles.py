@@ -131,7 +131,7 @@ Examples
 import os
 from pathlib import Path
 
-from biometrics.engine import enrollment, modalities
+from biometrics.engine import catalogue, enrollment, modalities
 from biometrics.engine.live_identify import AMBIGUITY_MARGIN
 from biometrics.identity.identity_record import has_modality
 
@@ -145,8 +145,31 @@ FILE_KIND = {"face": "image", "iris": "image", "fingerprint": "image", "ear": "i
              "knuckle": "image", "voice": "voice", "video": "video", "gait": "video",
              "signature": "recording", "keystroke": "recording", "dna": "recording", "saliva": "recording",
              "breath": "recording", "ecg": "recording"}
+FILE_KIND.update({m: {"sound": "voice"}.get(e.kind, e.kind) for m, e in catalogue.ENTRIES.items()
+                  if e.status == catalogue.EXPERIMENTAL})
 # Words in a file or folder name that say which modality it holds; joined names are checked first.
-NAME_HINTS = (("finger_vein", ("finger_vein", "fingervein")), ("palm_vein", ("palm_vein", "palmvein")),
+# Experimental modalities first, so "toe print" or "lip motion" is not read as a fingerprint or a face.
+_EXPERIMENTAL_HINTS = (
+    ("toe_print", ("toe_print", "toeprint", "toe", "toes")), ("footprint", ("footprint", "sole", "foot", "feet")),
+    ("lip_print", ("lip_print", "lipprint")), ("tongue_print", ("tongue_print", "tongue")),
+    ("nail_bed", ("nail_bed", "nailbed", "nail", "nails")),
+    ("dorsal_hand_vein", ("dorsal_hand_vein", "hand_vein", "handvein")), ("wrist_vein", ("wrist_vein", "wrist")),
+    ("retina", ("retina", "fundus")), ("sclera_vein", ("sclera_vein", "sclera")),
+    ("eyebrow_shape", ("eyebrow_shape", "eyebrow", "eyebrows")), ("face_thermal", ("face_thermal", "thermal")),
+    ("skin_texture", ("skin_texture", "skin")), ("dental", ("dental", "teeth", "tooth", "bite")),
+    ("marks_and_tattoos", ("marks_and_tattoos", "tattoo", "tattoos", "scar", "scars", "mark", "marks")),
+    ("body_shape", ("body_shape", "body", "silhouette")), ("posture", ("posture", "stance")),
+    ("blink_pattern", ("blink_pattern", "blink", "blinks")), ("eye_movement", ("eye_movement", "gaze", "saccade")),
+    ("chewing", ("chewing", "chew", "eating")), ("lip_motion", ("lip_motion", "lips", "lip")),
+    ("face_blood_flow", ("face_blood_flow", "rppg", "pulse")),
+    ("heart_sound", ("heart_sound", "heart", "stethoscope", "pcg")), ("ear_echo", ("ear_echo", "echo")),
+    ("pulse_wave", ("pulse_wave", "ppg", "pulse")), ("brainwave", ("brainwave", "eeg", "brain")),
+    ("grip_pressure", ("grip_pressure", "grip")), ("bioimpedance", ("bioimpedance", "impedance")),
+    ("skin_spectrum", ("skin_spectrum", "reflectance")), ("mouse_dynamics", ("mouse_dynamics", "mouse")),
+    ("touch_dynamics", ("touch_dynamics", "touch", "swipe", "swipes")),
+    ("body_odor", ("body_odor", "body_odour", "odor", "odour", "scent")),
+)
+NAME_HINTS = _EXPERIMENTAL_HINTS + (("finger_vein", ("finger_vein", "fingervein")), ("palm_vein", ("palm_vein", "palmvein")),
               ("hand_geometry", ("hand_geometry", "handgeometry")), ("periocular", ("periocular",)),
               ("fingerprint", ("fingerprint", "fingerprints")), ("palmprint", ("palmprint", "palmprints")),
               ("fingerprint", ("finger", "fingers", "thumb", "thumbs", "print", "prints")),

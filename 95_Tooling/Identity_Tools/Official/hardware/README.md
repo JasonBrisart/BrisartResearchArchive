@@ -235,6 +235,9 @@ no such trust.
 | `http-camera` | Network cameras that serve an `http://` snapshot or Motion-JPEG URL; `--camera URL` |
 | `keyboard` | USB barcode/QR scanners in keyboard mode; `scan --port stdin` |
 | `serial` | Virtual-COM or RS-232 scanners; `scan --port COM3` |
+| `openbci-cyton` | OpenBCI Cyton EEG board through its USB dongle: starts and stops streaming, decodes the 33-byte packets, converts to microvolts; `port`, `seconds`, `channels` (`1-8`) |
+| `sensor-lines` | Any sensor that sends lines of numbers over a serial port or `tcp://HOST:PORT` (pulse, ECG front ends, pressure grips, electronic noses, impedance analysers, spectrometers): `port`, `baud`, `modality`, `columns`, `rate`, `seconds`, or `until=end` (a scan must finish with an `end` line; one that stops early is refused) or `until=quiet` (for instruments with no end line), `start`, `stop`, `time_unit` |
+| `microphone` | The computer's sound input (built-in or USB microphone, USB stethoscope, earbud microphone) through winmm on Windows or ALSA on Linux; `modality`, `rate`, `seconds`, `device`, `click` (plays clicks for the ear-canal echo) |
 | `synthetic-camera`, `synthetic-scanner`, `synthetic-card`, `synthetic-recorder` | Fakes for trying every command; not hardware |
 
 Every connection is Identity Tools' own Python: no outside program, driver
@@ -251,6 +254,25 @@ files, and a Linux pseudo-terminal standing in for a serial scanner. No
 physical device was connected (KI-036); test with your own devices before
 relying on them.
 
+## Sensor drivers
+
+`hardware/sensors/` and `hardware/audio/` hold Brisart's own drivers for
+the non-camera biometrics. Each is a SampleSource connector, so everything
+it reads passes the same boundary checks as any other device. The
+biometrics side decides which driver a biometric uses and how long to
+record (its capture plan); `record OUT --modality NAME` with no
+`--connector` uses that driver:
+
+```text
+python cli.py biometrics record brain.csv --modality brainwave --connector-arg port=COM5
+python cli.py biometrics record pulse.csv --modality pulse_wave --connector-arg port=COM4
+python cli.py biometrics record heart.wav --modality heart_sound
+python cli.py biometrics record brain.csv --modality brainwave --how
+```
+
+A device that speaks a binary protocol other than the Cyton's needs its
+own driver or a lab connector.
+
 ## Architecture
 
 ```text
@@ -266,7 +288,7 @@ hardware/
 │   ├── reference.py            # keyboard source and synthetic fakes
 │   ├── conformance.py          # connector-check
 │   ├── http_camera.py          # network cameras: HTTP snapshot and MJPEG
-│   └── serial_port.py          # serial-port scanners
+│   └── serial_port.py          # serial-port scanners; raw ports for sensor drivers
 ├── barcode/
 │   └── barcode_scanner.py      # decode_scan: AIM identifier, GS1 check digits
 ├── infrared/
@@ -274,6 +296,11 @@ hardware/
 ├── cameras/
 │   ├── system_cameras.py       # this computer's cameras: Windows, macOS, Linux
 │   └── folder_watch.py         # devices that save images to a folder
+├── sensors/
+│   ├── openbci_cyton.py        # OpenBCI Cyton EEG: packets, microvolts, start/stop
+│   └── sensor_lines.py         # sensors that send lines of numbers (serial or TCP)
+├── audio/
+│   └── sound_card.py           # microphone recording (winmm, ALSA), ear-echo clicks
 ├── tests/
 │   ├── test_connectors.py
 │   ├── test_pixel_formats.py
@@ -281,6 +308,8 @@ hardware/
 │   ├── test_stream_discovery.py
 │   ├── test_system_cameras.py
 │   ├── test_scanners.py
+│   ├── test_sensors.py
+│   ├── test_sound_card.py
 │   └── test_cameras.py
 └── exceptions.py               # HardwareError, DeviceConnectionError
 ```
@@ -290,7 +319,11 @@ hardware/
 The tests above cover the connector contracts, every pixel format, Brisart
 Streams of every record type over files and loopback sockets, the loader and conformance kit,
 the Brisart Auto Detector with a stand-in camera, and the barcode, serial,
-infrared, network-camera and folder paths, using synthetic sources, a pseudo-terminal and a local HTTP test server. None of
+infrared, network-camera and folder paths, the Cyton and sensor-lines
+drivers (packets and lines through stand-in ports and a loopback socket)
+and the microphone driver's structures, using synthetic sources, a
+pseudo-terminal and a local HTTP test server. The winmm and ALSA calls,
+and every sensor driver against a physical device, are untested. None of
 it has been validated against physical devices in this repository's test
 suite. Before deployment, run `connector-check` against the lab's connector
 or stream with its real camera, exercise disconnections and malformed

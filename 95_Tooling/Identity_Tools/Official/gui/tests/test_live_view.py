@@ -55,8 +55,8 @@ class LiveViewHelperTests(unittest.TestCase):
         self.assertEqual(data, b"P6\n2 1\n255\n" + bytes([30, 20, 10]) * 2)          # BGRA -> RGB
         self.assertIsNone(live_view.colour_ppm({"pixel_format": "yuy2", "width": 4, "height": 2, "samples": b""}))
         jason = {"identity_id": "j", "label": "Jason", "percent": 80}
-        self.assertEqual(live_view.region_caption({"region": "eyes", "decision": "match", "best": jason}),
-                         "eyes: Jason 80%")
+        self.assertEqual(live_view.region_caption({"region": "brows & eyelids", "decision": "match", "best": jason}),
+                         "brows & eyelids: Jason 80%")
         self.assertEqual(live_view.region_caption({"region": "left iris", "decision": "no_reading", "best": None}),
                          "left iris: no reading")
 
@@ -96,13 +96,13 @@ class RightHandTablesTests(unittest.TestCase):
         self.assertEqual(rows[0], ("person 1", "face", "face", "Jason 87%"))
         self.assertEqual(rows[1:], [])                                  # no part read: none listed
         seen = dict(self.KNOWN, regions=[
-            {"region": "eyes", "modality": "periocular", "decision": "match", "best": {"label": "Jason", "percent": 80}},
+            {"region": "brows & eyelids", "modality": "periocular", "decision": "match", "best": {"label": "Jason", "percent": 80}},
             {"region": "left ear", "modality": "ear", "decision": "no_reading", "best": None},
             {"region": "left iris", "modality": "iris", "decision": "not_enrolled", "best": None}])
         rows = live_view.parts_rows(self.TRACKED[:1], {1: seen}, 640, 480, False)
-        self.assertEqual([r[1:] for r in rows[1:]], [("eyes", "periocular", "Jason 80%"),
+        self.assertEqual([r[1:] for r in rows[1:]], [("brows & eyelids", "periocular", "Jason 80%"),
                                                     ("left iris", "iris", "none enrolled")])
-        self.assertEqual(live_view.part_caption(seen["regions"][0]), "eyes: Jason 80%")
+        self.assertEqual(live_view.part_caption(seen["regions"][0]), "brows & eyelids: Jason 80%")
 
     def test_waiting_captions(self):
         self.assertEqual(live_view.waiting_caption(3, False), "person 3 -- identifying...")

@@ -11,15 +11,20 @@ without editing Identity Tools. A connector is named by a spec:
   ``synthetic-recorder`` (reference fakes for trying the commands),
   ``http-camera`` (network cameras' snapshot and MJPEG URLs),
   ``brisart-stream`` (Brisart Stream records from a lab's own program, for
-  every kind) and
-  ``serial`` (serial-port scanners);
+  every kind),
+  ``serial`` (serial-port scanners), and the sensor drivers
+  ``openbci-cyton`` (EEG, hardware/sensors/openbci_cyton.py),
+  ``sensor-lines`` (sensors that send lines of numbers,
+  hardware/sensors/sensor_lines.py) and ``microphone`` (the computer's
+  sound input, hardware/audio/sound_card.py);
 - ``path/to/my_connector.py:ClassName`` -- a lab's own file;
 - ``package.module:ClassName`` -- an importable module.
 
 Arguments come as ``key=value`` strings; values that look like whole numbers
 or decimals become numbers (except those with a leading zero, such as
 ``04``, which stay text), ``true``/``false`` become booleans. Values of the
-keys in TEXT_KEYS (url, user, password, port, path, source, uids, codes)
+keys in TEXT_KEYS (url, user, password, port, path, source, uids, codes,
+kind, columns, start, stop, channels, device, modality, until, time_unit)
 always stay text, so a password such as ``1e5`` is not turned into a number.
 
 Public interface:
@@ -36,7 +41,8 @@ hardware/cameras/system_cameras.py and auto_detector.py for brisart-stream
 sources. Standard
 library: importlib, pathlib.
 Imported by: biometrics/app.py (capture, scan, read-card, record, badge,
-verify, connector-check), hardware/connectors/auto_detector.py.
+verify, connector-check), hardware/connectors/auto_detector.py,
+biometrics/capture/acquire.py (connector_for).
 Covered by tests: hardware/tests/test_connectors.py.
 
 Settings / parameters
@@ -79,10 +85,14 @@ BUILT_IN = {
     "http-camera": ("hardware.connectors.http_camera", "HttpCameraFrameSource"),
     "brisart-stream": ("hardware.connectors.brisart_stream", None),     # class chosen by kind
     "serial": ("hardware.connectors.serial_port", "SerialPortLineSource"),
+    "openbci-cyton": ("hardware.sensors.openbci_cyton", "CytonSampleSource"),
+    "sensor-lines": ("hardware.sensors.sensor_lines", "SensorLineSampleSource"),
+    "microphone": ("hardware.audio.sound_card", "MicrophoneSampleSource"),
 }
 
 
-TEXT_KEYS = frozenset({"url", "user", "password", "port", "path", "source", "uids", "codes", "kind"})
+TEXT_KEYS = frozenset({"url", "user", "password", "port", "path", "source", "uids", "codes", "kind", "columns",
+                       "start", "stop", "channels", "device", "modality", "until", "time_unit"})
 
 
 def parse_args(pairs) -> dict:

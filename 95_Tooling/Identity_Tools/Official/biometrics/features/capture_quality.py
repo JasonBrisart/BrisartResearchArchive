@@ -16,6 +16,8 @@ Public interface:
 - assess_image_pixels(modality, width, height, pixels) -- The image checks on
   decoded pixels.
 - IMAGE_MODALITIES / AUDIO_MODALITIES / VIDEO_MODALITIES -- Which checks run
+  (the experimental picture, sound and clip modalities of 1.51.0 included;
+  CSV recordings are checked by their readers, not here)
   for which modality.
 
 Images (fingerprint, iris, face, ear, palmprint, hand geometry, periocular,
@@ -95,9 +97,13 @@ from biometrics.codecs import image_loader, video, wave_tools
 IMAGE_MODALITIES = (
     "fingerprint", "iris", "face", "ear", "palmprint", "hand_geometry",
     "periocular", "finger_vein", "palm_vein", "knuckle",
+    "toe_print", "footprint", "lip_print", "tongue_print", "nail_bed", "dorsal_hand_vein", "wrist_vein",
+    "retina", "sclera_vein", "eyebrow_shape", "face_thermal", "skin_texture", "dental", "marks_and_tattoos",
+    "body_shape", "posture",
 )
-AUDIO_MODALITIES = ("voice",)
-VIDEO_MODALITIES = ("video", "gait")
+AUDIO_MODALITIES = ("voice", "heart_sound", "ear_echo")
+VIDEO_MODALITIES = ("video", "gait", "blink_pattern", "eye_movement", "lip_motion", "face_blood_flow",
+                    "chewing")
 
 MIN_IMAGE_SIDE = 32
 MIN_CONTRAST_SD = 8.0
@@ -107,6 +113,7 @@ MIN_SHARPNESS = {
 }
 REBLUR_RADIUS = 2
 MIN_AUDIO_SECONDS = 0.5
+SHORT_AUDIO_SECONDS = {"ear_echo": 0.05}     # one click's echo is a fraction of a second
 MIN_AUDIO_RMS = 0.01
 MAX_AUDIO_CLIPPED = 0.01
 MIN_VIDEO_FRAMES = 4
@@ -198,9 +205,10 @@ def _assess_audio(modality: str, path) -> dict:
     rms = math.sqrt(sum(s * s for s in samples) / len(samples)) / full_scale if samples else 0.0
     clipped = (sum(1 for s in samples if abs(s) >= full_scale - 1) / len(samples)) if samples else 0.0
     problems = []
-    if seconds < MIN_AUDIO_SECONDS:
+    shortest = SHORT_AUDIO_SECONDS.get(modality, MIN_AUDIO_SECONDS)
+    if seconds < shortest:
         problems.append(f"the recording is {seconds:.2f} s; at least "
-                        f"{MIN_AUDIO_SECONDS} s is needed.")
+                        f"{shortest} s is needed.")
     if rms < MIN_AUDIO_RMS:
         problems.append(f"the recording is too quiet (RMS {rms:.4f} of full scale, "
                         f"needs {MIN_AUDIO_RMS}).")

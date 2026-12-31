@@ -3,7 +3,8 @@
 Research-grade, local enrollment and verification for nineteen modalities:
 voice, fingerprint, video, iris, face, periocular, ear, palmprint, finger
 vein, palm vein, knuckle print, hand geometry, gait, signature, keystroke
-rhythm, ECG heartbeat, DNA profiles, saliva spectra and breath recordings. Enrolment checks each capture
+rhythm, ECG heartbeat, DNA profiles, saliva spectra and breath recordings,
+plus thirty-one experimental readers (see below), fifty in all. Enrolment checks each capture
 for quality and, for camera images, for screen and print patterns; several
 captures can be enrolled per modality; verification can decide on a weighted
 combination of modalities; and `evaluate` measures error rates on a lab's own
@@ -36,6 +37,21 @@ trained biometric model or a cloud recognition service.
 | Saliva | CSV spectrum: `wavenumber_cm1,intensity` | Background-removed, standardised spectrum from 450 to 1750 cm-1 |
 | Breath | CSV electronic-nose recording: `time_s` then one column per sensor | Shape of the response pattern across 4 to 32 sensors, each sensor's response fitted with its drift removed (since 1.21.0; re-enrol breath) |
 | ECG | CSV single-lead recording: `time_s,ecg_mv`, 100 to 2000 Hz, 6 to 300 s | Average heartbeat (70 points, 10 ms apart) from the beats that agree with the median beat, plus mean RR interval |
+
+### Experimental modalities
+
+Thirty-one more readers are registered as experimental. Their thresholds are set on
+synthetic people only and their weight in combined decisions is small.
+They are listed by body area in `biometrics/engine/catalogue.py`:
+eyebrow shape, face heat map, lip print, tongue print, teeth and bite, lip
+movement, chewing pattern, scars, marks and tattoos, retina, eye-white veins, eye
+movement, blink pattern, nail bed, grip pressure, toe prints, footprint,
+back-of-hand and wrist veins, face pulse, pulse wave, body proportions,
+posture, skin texture, heart sounds, brainwaves, bioimpedance, ear-canal
+echo, body odour, skin spectrum, mouse movement and touch and swipe. The
+chewing pattern (1.52.0) reads a BRVID clip of someone eating: chewing rate
+and the shape of one chew, which side of the jaw works harder, how regular
+the chews are and how much of the clip is pauses.
 
 Supported input formats are narrower than all possible WAV, PNG, or video
 encodings. The codec modules define the accepted variants.
@@ -399,6 +415,46 @@ looks the identity up from the badge before checking biometrics. Badge codes
 are stored only as keyed hashes in `data/badges.json`; a badge chooses who is
 being checked and never verifies anyone by itself. Deleting an identity
 removes its badges.
+
+## Capturing each biometric
+
+Every biometric has a capture plan (`biometrics/capture/plans.py`): what
+the person does, the device, the connector Identity Tools drives, and what
+the capture must contain. `record OUT --modality NAME` runs the plan
+(`biometrics/capture/acquire.py`) and keeps the file only if the
+modality's reader and the quality checks accept it; `--how` prints the
+plan. The desktop's Hardware tab has the same thing as **Capture
+Biometric...**.
+
+| Method | Biometrics | How Identity Tools captures it |
+| --- | --- | --- |
+| Picture | face, ears, iris, fingerprints, veins, prints and the other images | Several frames from the camera or reader; the sharpest is kept; near-infrared and thermal plans refuse frames of another spectrum |
+| Clip | face video, gait, blinks, eye and lip movement, chewing, face pulse | Seconds x frames a second from the camera, with its timestamps |
+| Recording | EEG, pulse wave, ECG, grip pressure, breath, body odour, touch | The sensor driver for the device (OpenBCI Cyton for EEG, lines of numbers for the rest); length and sample rate checked |
+| Sweep | bioimpedance, skin spectrum, saliva | The instrument's scan, read until it ends |
+| Sound | voice, heart sounds, ear-canal echo | The computer's sound input; the ear echo plays clicks while recording |
+| On screen | mouse movement, signature, typing rhythm | Recorded in the Capture Biometric window itself |
+| Import | DNA | The genetic analyser's STR export, checked by the reader |
+
+`connection-trials` runs mock device sessions through each biometric's
+driver and boundary checks (`biometrics/capture/connection_trials.py`):
+90% are correct links with everyday noise (data in random-sized pieces,
+start-up banners, mixed line ends and separators), which must deliver the
+exact data sent; 10% are broken links (a cable pulled mid-record, the
+wrong record type, a silent or frozen device, the wrong camera spectrum,
+the wrong number of values, a muted microphone, a corrupt export), which
+must be refused. It reports, per biometric, the share of trials that
+connected and any wrong outcome, and exits with code 1 if a biometric
+connects in less than `--min-rate` (0.8) or takes wrong data. Use
+`--workers` to spread a long run over the processor's cores:
+
+```text
+python cli.py biometrics connection-trials --trials 1000000 --workers 12
+```
+
+The drivers are described in [hardware/README.md](../hardware/README.md).
+They follow the devices' published formats but have not been run against
+physical devices here.
 
 ## Live identification
 

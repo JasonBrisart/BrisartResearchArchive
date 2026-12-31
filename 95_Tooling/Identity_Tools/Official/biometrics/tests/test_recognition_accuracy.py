@@ -136,7 +136,7 @@ class TemplateVersionTests(unittest.TestCase):
 
     def test_an_unknown_modality_is_refused(self):
         with self.assertRaises(modalities.UnsupportedModalityError):
-            modalities.template_version("retina")
+            modalities.template_version("wing_print")
 
 
 if __name__ == "__main__":

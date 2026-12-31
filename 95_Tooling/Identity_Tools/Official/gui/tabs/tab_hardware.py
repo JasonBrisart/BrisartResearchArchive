@@ -15,7 +15,9 @@ Public interface:
 - class HardwareTab(ttk.Frame) -- Scan for Devices, Connect, Disconnect,
   Connect by Address..., Forget Device, one read button whose label
   follows the selected device (Read Scan, Read Card, Record...; cameras
-  have Live View instead of a still capture), Connect All, and Live View for a connected camera (gui/widgets/live_view.py:
+  have Live View instead of a still capture), Capture Biometric... (any
+  biometric, captured the way its plan says: gui/widgets/capture_dialog.py),
+  Connect All, and Live View for a connected camera (gui/widgets/live_view.py:
   the picture, a face guide box and every enrolled identity's match).
   ``identity_source`` (from the Biometrics tab) supplies enrolled records,
   the unlocked key and the identity store to Live View; ``vault_unlocked``
@@ -31,6 +33,7 @@ Depends on (project modules):
 - gui.core.preferences (gui/core/preferences.py)
 - gui.widgets.dialogs (gui/widgets/dialogs.py)
 - gui.widgets.live_view (gui/widgets/live_view.py)
+- gui.widgets.capture_dialog (gui/widgets/capture_dialog.py)
 - hardware.connectors.auto_detector (hardware/connectors/auto_detector.py)
 Standard library: os, tkinter.
 Imported by:
@@ -137,6 +140,7 @@ class HardwareTab(ttk.Frame):
         self.live_button = ttk.Button(top, text="Live View", command=self.live_view, state="disabled")
         self.live_button.pack(side="left", padx=4)
         ttk.Button(top, text="Forget Device", command=self.forget).pack(side="right")
+        ttk.Button(top, text="Capture Biometric...", command=self.capture_biometric).pack(side="right", padx=4)
         ttk.Button(top, text="Connect by Address...", command=self.connect_by_address).pack(side="right", padx=4)
 
         options = ttk.Frame(self)
@@ -402,6 +406,17 @@ class HardwareTab(ttk.Frame):
             self._remember_addresses()
         self._refresh_tree()
         self._note(f"{row['name']}: forgotten.")
+
+    def capture_biometric(self):
+        """Open the Capture Biometric window (gui/widgets/capture_dialog.py) on the last save folder."""
+        from gui.widgets.capture_dialog import CaptureDialog
+        folder = self._prefs["save_folder"]
+
+        def saved(path, modality):
+            self._prefs = preferences.update(save_folder=os.path.dirname(path))
+            self._note(f"{modality}: saved {path}")
+
+        CaptureDialog(self, folder=folder if folder and os.path.isdir(folder) else None, on_saved=saved)
 
     def read(self):
         row = self._selected()

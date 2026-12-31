@@ -15,6 +15,10 @@ Public interface:
 - class SerialLineSource -- ``readline(limit)`` over an opened port; a line
   ends at CR or LF, and empty lines are skipped.
 - open_line_source(port, baud=9600) -- stdin wrapper or SerialLineSource.
+- open_port(port, baud, writable=True) -- A raw port for sensor drivers
+  (hardware/sensors): ``read(size, timeout=1.0)`` returns what arrived
+  within ``timeout`` seconds (b"" if nothing), ``write(data)`` sends bytes
+  such as a start command, ``close()``.
 - windows_settings(baud) -- The DCB and COMMTIMEOUTS applied on Windows.
 - class SerialPortLineSource(LineSource) -- The connector: ``--connector
   serial --connector-arg port=COM3 [--connector-arg baud=9600]``, or
@@ -27,6 +31,7 @@ Depends on: hardware.connectors.contracts, hardware.exceptions. Standard
 library: ctypes, os, re, sys, pathlib; termios/tty on Linux and macOS;
 winreg on Windows.
 Imported by: hardware/connectors/loader.py (built-in name ``serial``);
+hardware/sensors/openbci_cyton.py and sensor_lines.py (open_port);
 biometrics/app.py (devices), hardware/connectors/auto_detector.py (find).
 Covered by tests: hardware/tests/test_scanners.py (with a pseudo-terminal
 standing in for the port on Linux).
@@ -66,6 +71,7 @@ Examples
 import ctypes
 import os
 import re
+import select
 import sys
 from ctypes import wintypes
 from pathlib import Path
@@ -126,12 +132,13 @@ def windows_settings(baud: int) -> tuple:
 class _WindowsPort:
     """A COM port opened with CreateFileW; ``read(1)`` waits until a byte arrives."""
 
-    def __init__(self, port: str, baud: int):
+    def __init__(self, port: str, baud: int, writable: bool = False):
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
         kernel32.CreateFileW.restype = wintypes.HANDLE
         kernel32.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, wintypes.LPVOID,
                                          wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
-        handle = kernel32.CreateFileW("\\\\.\\" + port.upper(), 0x80000000, 0, None, 3, 0, None)
+        access = 0x80000000 | (0x40000000 if writable else 0)       # GENERIC_READ [| GENERIC_WRITE]
+        handle = kernel32.CreateFileW("\\\\.\\" + port.upper(), access, 0, None, 3, 0, None)
         if handle in (None, wintypes.HANDLE(-1).value):
             raise SerialPortError(f"cannot open {port} (Windows error {ctypes.get_last_error()}); "
                                   f"is the scanner plugged in and the port free?")
@@ -146,15 +153,26 @@ class _WindowsPort:
             self.close()
             raise SerialPortError(f"{port} could not be configured (Windows error {error}).")
 
-    def read(self, size: int = 1) -> bytes:
+    def read(self, size: int = 1, timeout=None) -> bytes:
+        """Wait for at least one byte; with ``timeout`` (seconds), give up and return b"" after it."""
+        import time
         buffer = ctypes.create_string_buffer(size)
         got = wintypes.DWORD(0)
+        deadline = None if timeout is None else time.monotonic() + timeout
         while self._h is not None:
             if not self._k.ReadFile(self._h, buffer, size, ctypes.byref(got), None):
                 raise SerialPortError(f"reading the port failed (Windows error {ctypes.get_last_error()}).")
             if got.value:
                 return buffer.raw[:got.value]
+            if deadline is not None and time.monotonic() >= deadline:
+                return b""
         return b""
+
+    def write(self, data: bytes) -> None:
+        sent = wintypes.DWORD(0)
+        if self._h is None or not self._k.WriteFile(self._h, data, len(data), ctypes.byref(sent), None) \
+                or sent.value != len(data):
+            raise SerialPortError(f"writing to the port failed (Windows error {ctypes.get_last_error()}).")
 
     def close(self) -> None:
         if self._h is not None:
@@ -226,6 +244,51 @@ def open_line_source(port: str, baud: int = 9600):
         os.close(fd)
         raise SerialPortError(f"cannot configure {port}: {exc}") from exc
     return SerialLineSource(os.fdopen(fd, "rb", buffering=0))
+
+
+class _PosixPort:
+    """A raw port on Linux or macOS; reads wait with select() so they can time out."""
+
+    def __init__(self, fd: int):
+        self._fd = fd
+
+    def read(self, size: int = 1, timeout=None) -> bytes:
+        if self._fd is None:
+            return b""
+        ready, _, _ = select.select([self._fd], [], [], timeout)
+        return os.read(self._fd, size) if ready else b""
+
+    def write(self, data: bytes) -> None:
+        view = memoryview(data)
+        while view:
+            view = view[os.write(self._fd, view):]
+
+    def close(self) -> None:
+        if self._fd is not None:
+            os.close(self._fd)
+            self._fd = None
+
+
+def open_port(port: str, baud: int = 115200, writable: bool = True):
+    """A raw serial port for a sensor driver: read(size, timeout), write(data), close()."""
+    if baud not in BAUD_RATES:
+        raise SerialPortError(f"baud must be one of {BAUD_RATES}.")
+    if sys.platform.startswith("win"):
+        if not re.fullmatch(r"COM\d{1,3}", port, re.IGNORECASE):
+            raise SerialPortError("on Windows, give the port as COM1 to COM999.")
+        return _WindowsPort(port, baud, writable)
+    if not re.fullmatch(r"/dev/(tty[\w.]+|cu\.[\w.\-]+|pts/\d+)", port):
+        raise SerialPortError("give the port as /dev/ttyACM0, /dev/ttyUSB0 or similar.")
+    try:
+        fd = os.open(port, (os.O_RDWR if writable else os.O_RDONLY) | os.O_NOCTTY)
+    except OSError as exc:
+        raise SerialPortError(f"cannot open {port}: {exc}") from exc
+    try:
+        _configure_posix(fd, baud)
+    except (OSError, SerialPortError) as exc:
+        os.close(fd)
+        raise SerialPortError(f"cannot configure {port}: {exc}") from exc
+    return _PosixPort(fd)
 
 
 def list_serial_ports() -> list:

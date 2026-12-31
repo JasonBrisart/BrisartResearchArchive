@@ -96,6 +96,8 @@ Depends on (project modules):
 - biometrics.features.capture_quality, presentation_attack
   (biometrics/features/)
 - biometrics.engine.modalities (biometrics/engine/modalities.py)
+- biometrics.capture.acquire, plans, connection_trials (biometrics/capture/; record,
+  connection-trials)
 - biometrics.engine.verification (biometrics/engine/verification.py)
 - biometrics.engine.attachments (biometrics/engine/attachments.py)
 - biometrics.engine.bulk_attachments (biometrics/engine/bulk_attachments.py)
@@ -118,7 +120,7 @@ Settings / parameters
 ---------------------
 - KEYRING_FILE_NAME = "keyring.json"
 - MAX_CHUNK_MB = 15
-- MODALITY_OPTIONS -- (modality, help) for the nineteen modality options of
+- MODALITY_OPTIONS -- (modality, help) for the fifty modality options of
   enroll, verify and quality, in the order --help lists them. _flag() turns a name
   into its option: an underscore becomes a hyphen, so hand_geometry is
   --hand-geometry (stored as args.hand_geometry).
@@ -129,7 +131,7 @@ Commands (each takes the options listed under it):
   - --modalities: one or more of breath, dna, ear, ecg, face, finger_vein,
     fingerprint, gait, hand_geometry, iris, keystroke, knuckle, palm_vein,
     palmprint, periocular, saliva, signature, video, voice; default is all
-    nineteen. Files are named <seed>_<modality> with .wav, .pgm, .brvid or .csv.
+    fifty. Files are named <seed>_<modality> with .wav, .pgm, .brvid or .csv.
   - --output-dir: optional; default is the samples folder from
     biometrics/config/settings.py (data/samples).
 - record-video -- generate a synthetic video capture file.
@@ -216,12 +218,12 @@ Commands (each takes the options listed under it):
     calibration file.
 - make-dataset -- write a synthetic data set in the evaluate layout.
   - output_dir (positional; must be new or empty), --modalities (default
-    all nineteen), --people (10), --captures (3), --seed, --no-attacks.
+    all fifty), --people (10), --captures (3), --seed, --no-attacks.
 - check-dataset -- re-hash a data set against its manifest; exits 1 on any
   missing or changed file.
 - benchmark -- error rates on synthetic people: each modality alone, every
   decision rule and clearance level together, and the attack screen.
-  - --modalities (any of the nineteen; default BENCHMARK_DEFAULT_MODALITIES,
+  - --modalities (any of the fifty; default BENCHMARK_DEFAULT_MODALITIES,
     the six fast ones),
     --people (20), --captures (3), --seed, --target-far (0.001),
     --no-attacks, --report-json, --calibration-out.
@@ -257,10 +259,21 @@ Commands (each takes the options listed under it):
 - read-card -- read one card through --stream SOURCE or --connector SPEC
   (--connector-arg, --tag-key-file). Prints the UID, technology and data
   length as JSON.
-- record OUTPUT --modality NAME (--stream SOURCE | --connector SPEC) -- save one recording
-  (keystroke, signature, breath, ECG and the other CSV modalities) from a
-  sample connector, then run that modality's reader on it; a recording the
-  reader refuses is deleted. --connector-arg, --tag-key-file.
+- record OUTPUT --modality NAME [--stream SOURCE | --connector SPEC] --
+  capture any biometric the way its plan says (biometrics/capture/plans.py,
+  run by biometrics/capture/acquire.py): pictures, clips, sensor
+  recordings, sweeps and sounds. Without --stream or --connector the
+  plan's own connector is used (openbci-cyton for EEG, sensor-lines for
+  pulse, ECG, grip and the electronic nose, microphone for voice, heart
+  sounds and ear echo, the camera for the rest), with --connector-arg
+  overriding its settings (port=COM5, seconds=30). The capture is kept
+  only if the modality's reader and the quality checks accept it.
+  --how prints the plan instead. --tag-key-file.
+- connection-trials [--modality NAME ...] [--trials N] [--workers W]
+  [--seed S] [--min-rate R] [--report-json PATH] -- mock connection trials
+  through each biometric's driver (biometrics/capture/connection_trials.py);
+  exit code 1 if any biometric connects in less than R (0.8) of its trials
+  or has any wrong outcome.
 - connector-check SPEC -- run the conformance checks on a connector
   (brisart-stream with --connector-arg source=... kind=frame|line|card|samples):
   --reads (5), --connector-arg, --tag-key-file, --report-json. Exit code 0
@@ -401,7 +414,8 @@ from biometrics.engine import (attempt_guard, benchmark, enrollment, evaluation,
                                modalities, verification)
 from biometrics.engine import attachments as attachment_engine
 from biometrics.engine import bulk_attachments
-from biometrics.features import capture_quality, presentation_attack
+from biometrics.engine import catalogue
+from biometrics.features import capture_quality, experimental_signal_features, presentation_attack
 from biometrics.identity import encryption_migration, keyring_access
 from biometrics.identity.identity_record import public_summary
 from biometrics.identity.identity_store import IdentityStore, IdentityStoreError
@@ -551,6 +565,13 @@ MODALITY_OPTIONS = (
     ("knuckle", "path to a PGM/PNG crop of one finger's middle knuckle, finger lying across."),
     ("ecg", "path to a time_s,ecg_mv CSV single-lead ECG of at least 6 seconds."),
 )
+_KIND_HELP = {"image": "a PGM/PNG/JPEG picture", "sound": "a WAV recording", "video": "a BRVID clip"}
+MODALITY_OPTIONS += tuple(
+    (m, f"(experimental) path to "
+        + (f"a {experimental_signal_features.COLUMNS[m]} CSV" if catalogue.ENTRIES[m].kind == "recording"
+           else _KIND_HELP[catalogue.ENTRIES[m].kind])
+        + f" of {catalogue.ENTRIES[m].reads}.")
+    for m in catalogue.experimental())
 
 
 def _flag(modality: str) -> str:
@@ -1380,28 +1401,52 @@ def command_read_card(args) -> int:
 
 
 def command_record(args) -> int:
-    from biometrics.engine import modalities
-    connector = (_stream(args.stream, "samples") if args.stream else
-                 _connector(args.connector, args.connector_arg, "samples"))
-    recording = _read_items(connector, "samples", 1, _tag_key(args))[0]
-    if recording["modality"] != args.modality:
-        raise AppError(f"the connector recorded {recording['modality']!r}, not {args.modality!r}.")
-    text = ",".join(recording["columns"]) + "\n" + "".join(
-        ",".join(str(v) for v in row) + "\n" for row in recording["rows"])
-    output = Path(args.output)
+    """Capture one biometric the way its plan says (biometrics/capture/plans.py)."""
+    from biometrics.capture import acquire, plans
+    if args.modality not in plans.PLANS:
+        raise AppError(f"unknown modality {args.modality!r}; expected one of {', '.join(sorted(plans.PLANS))}.")
+    if args.how:
+        print("\n".join(plans.how(args.modality)))
+        return 0
+    if not args.output:
+        raise AppError("give the output file, or --how to see how this biometric is captured.")
+    method = plans.plan(args.modality).method
+    kind = "frame" if method in ("picture", "clip") else "samples"
     try:
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(text, encoding="utf-8")
-        modalities.extract_from_path(args.modality, output)
-    except (OSError, ValueError) as exc:
-        try:
-            output.unlink()
-        except OSError:
-            pass
-        raise AppError(f"the recording is not a usable {args.modality} capture: {exc}") from exc
-    print(f"recorded {len(recording['rows'])} rows of {args.modality} -> {args.output} "
-          f"(checked by the {args.modality} reader).")
+        if args.stream:
+            connector = _stream(args.stream, kind)
+        elif args.connector:
+            connector = _connector(args.connector, args.connector_arg, kind)
+        else:
+            from hardware.connectors import loader
+            connector = acquire.connector_for(args.modality, loader.parse_args(args.connector_arg))
+        summary = acquire.acquire(args.modality, connector, args.output, _tag_key(args),
+                                  progress=lambda text: print(text, flush=True))
+    except (acquire.CaptureError, ValueError) as exc:
+        raise AppError(str(exc)) from exc
+    print(f"recorded {args.modality} -> {summary['path']} ({summary['detail']}; checked by the "
+          f"{args.modality} reader and the quality checks).")
     return 0
+
+
+def command_connection_trials(args) -> int:
+    """Mock connection trials for each biometric's driver (biometrics/capture/connection_trials.py)."""
+    from biometrics.capture import connection_trials, plans
+    names = args.modality or sorted(plans.PLANS)
+    unknown = [m for m in names if m not in plans.PLANS]
+    if unknown:
+        raise AppError(f"unknown modality: {', '.join(unknown)}.")
+    if args.trials < 1 or args.workers < 1:
+        raise AppError("--trials and --workers must be at least 1.")
+    results = connection_trials.run_many(names, args.trials, args.seed, args.workers,
+                                         on_result=lambda r: print(connection_trials.report_line(r), flush=True))
+    failing = [r["modality"] for r in results
+               if r["connection_rate"] < args.min_rate or r["silent_corruption"] or r["wrong"]]
+    if args.report_json:
+        atomic_write_json(args.report_json, {"min_rate": args.min_rate, "results": results})
+    print(f"{len(results) - len(failing)} of {len(results)} biometrics connected at {args.min_rate:.0%} or more "
+          f"with no wrong outcome." + (f" Below: {', '.join(failing)}." if failing else ""))
+    return 1 if failing else 0
 
 
 def command_connector_check(args) -> int:
@@ -1771,15 +1816,29 @@ def build_parser() -> argparse.ArgumentParser:
     read_card.set_defaults(handler=command_read_card)
 
     record = subparsers.add_parser(
-        "record", help="record a signature, keystroke, breath, ECG ... capture through a samples connector.")
-    record.add_argument("output", help="output .csv in the modality's layout.")
+        "record", help="capture any biometric from its device, the way its capture plan says (--how shows it).")
+    record.add_argument("output", nargs="?", help="output file (.pgm, .brvid, .csv or .wav, by the plan).")
     record.add_argument("--modality", required=True)
-    record_source = record.add_mutually_exclusive_group(required=True)
-    record_source.add_argument("--stream", help="read the recording from " + STREAM_HELP)
-    record_source.add_argument("--connector", help="samples connector: built-in name or file.py:Class.")
+    record.add_argument("--how", action="store_true", help="print how this biometric is captured and stop.")
+    record_source = record.add_mutually_exclusive_group()
+    record_source.add_argument("--stream", help="read from " + STREAM_HELP)
+    record_source.add_argument("--connector", help="connector: built-in name or file.py:Class (default: the "
+                                                   "plan's connector, with --connector-arg overriding its "
+                                                   "settings).")
     record.add_argument("--connector-arg", action="append", default=[], metavar="KEY=VALUE")
     record.add_argument("--tag-key-file", default=None, help="require an HMAC tag made with this key.")
     record.set_defaults(handler=command_record)
+
+    trials = subparsers.add_parser("connection-trials",
+                                   help="run mock connection trials through every biometric's driver.")
+    trials.add_argument("--modality", action="append", default=[], help="a biometric (repeat; default all).")
+    trials.add_argument("--trials", type=int, default=10000, help="trials per biometric (default 10000).")
+    trials.add_argument("--seed", default="0")
+    trials.add_argument("--workers", type=int, default=1, help="processes to use (default 1).")
+    trials.add_argument("--min-rate", type=float, default=0.8,
+                        help="least share of trials that must connect (default 0.8).")
+    trials.add_argument("--report-json", default=None)
+    trials.set_defaults(handler=command_connection_trials)
 
     check = subparsers.add_parser("connector-check", help="run the connector test kit on a connector.")
     check.add_argument("spec", help="built-in name or path/to/file.py:ClassName.")

@@ -8,6 +8,11 @@ Per-modality dispatch table: feature extraction, comparison, and thresholds.
 Public interface:
 - class UnsupportedModalityError(ValueError) -- Raised when a modality name has
   no registered extractor.
+- is_experimental(modality) -- True for the experimental readers (thirty added
+  in 1.51.0, chewing in 1.52.0)
+  (biometrics.features.experimental_image_features and
+  experimental_signal_features), whose thresholds come from synthetic
+  captures only.
 - supported_modalities() -- List every modality name with a registered
   extractor, sorted.
 - extract_from_path(modality, path) -- Extract a feature vector for
@@ -29,10 +34,13 @@ Design notes:
 name, how do I turn raw input into a template, and how do I compare two
 templates?" without hardcoding a chain of if/elif branches for each
 modality. This module is the single place that answers that question: each
-of the seventeen modalities is one entry in _MODALITIES, built by
+of the established modalities is one entry in _MODALITIES, built by
 _entry_for() from its feature module's extractor, compare() and
 FEATURE_VECTOR_LENGTH; finger_vein and palm_vein, which share
-vein_features.py, are written out directly.
+vein_features.py, are written out directly. The thirty-one experimental readers
+are added from their modules' READERS tables. At import the registry is
+checked against biometrics.engine.catalogue, which names, labels and groups
+every modality, so the two cannot drift apart.
 
 The modalities fall into three groups by what they read:
 - Images, audio and video: voice (WAV); fingerprint, iris, face,
@@ -51,6 +59,9 @@ research/reference implementation, not a tuned production biometric system.
 Communication / relationships
 -----------------------------
 Depends on (project modules):
+- biometrics.engine.catalogue (the list of modalities this registry must match)
+- biometrics.features.experimental_image_features and
+  experimental_signal_features (the thirty-one experimental readers)
 - biometrics.features.breath_features, dna_features, ear_features,
   face_features, fingerprint_features, gait_features,
   hand_geometry_features, iris_features, keystroke_features,
@@ -74,14 +85,16 @@ Settings / parameters
 - DEFAULT_THRESHOLDS -- voice 0.85, fingerprint 0.80, video 0.75, iris 0.72,
   face 0.93, ear 0.79, palmprint 0.42, hand_geometry 0.32, gait 0.56,
   signature 0.45, keystroke 0.50, dna 0.95, saliva 0.92, breath 0.88,
-  periocular 0.89, finger_vein 0.83, palm_vein 0.70, knuckle 0.43, ecg 0.82.
+  periocular 0.89, finger_vein 0.83, palm_vein 0.70, knuckle 0.43, ecg 0.82;
+  the thirty-one experimental thresholds are listed in the table with how they
+  were set.
   Scores are on each module's own scale, so the numbers are not comparable
   across modalities. The 1.12.0, 1.13.0, 1.19.0 and 1.21.0 thresholds were chosen on
   one set of synthetic subjects and measured on another (see
   docs/CHANGELOG.md); dna 0.95 tolerates one differing locus in twenty.
 - TEMPLATE_VERSIONS -- voice 2, fingerprint 2, ear 2 and periocular 2 (area
   resizing since 1.19.0), face 2 and breath 2 (new extractors in 1.21.0),
-  every other modality 1.
+  every other modality (and every experimental one) 1.
   Raised whenever an extractor changes what its values mean. Enrolment
   stores it with the template; verification refuses a template of another
   version, which catches a change that keeps the template length. Templates
@@ -95,11 +108,16 @@ Edge cases
 ----------
 - _entry() raises UnsupportedModalityError: "unsupported modality {...};
   expected one of {...}."
+- Importing raises RuntimeError if the registry and the catalogue disagree.
 
 Known limitations
 -----------------
 - identity_record.SUPPORTED_MODALITIES repeats the registry's names because
   the identity layer does not import the engine; a test keeps the two equal.
+- Experimental thresholds come from synthetic people. eye_movement does not
+  separate them (equal error about 46%); blink_pattern, brainwave,
+  heart_sound and lip_motion sit near 8%. Measure on real captures before
+  relying on any of them.
 
 Examples
 --------
@@ -138,6 +156,8 @@ from biometrics.features import (
     video_features,
     voice_features,
 )
+from biometrics.features import experimental_image_features, experimental_signal_features
+from biometrics.engine import catalogue
 
 DEFAULT_THRESHOLDS = {
     "voice": 0.85,
@@ -159,6 +179,40 @@ DEFAULT_THRESHOLDS = {
     "palm_vein": 0.70,
     "knuckle": 0.43,
     "ecg": 0.82,
+    # Experimental (1.51.0): set on 8 synthetic people x 3 captures -- the
+    # midpoint between the lowest genuine and highest impostor score where
+    # they separate, else the equal-error point. Not measured on real people.
+    "bioimpedance": 0.98,
+    "blink_pattern": 0.81,
+    "body_odor": 0.84,
+    "body_shape": 0.46,
+    "brainwave": 0.79,
+    "dental": 0.63,
+    "dorsal_hand_vein": 0.70,
+    "ear_echo": 0.90,
+    "eye_movement": 0.79,
+    "eyebrow_shape": 0.53,
+    "face_blood_flow": 0.96,
+    "face_thermal": 0.77,
+    "footprint": 0.51,
+    "grip_pressure": 0.85,
+    "heart_sound": 0.71,
+    "lip_motion": 0.82,
+    "chewing": 0.86,
+    "lip_print": 0.40,
+    "marks_and_tattoos": 0.55,
+    "mouse_dynamics": 0.96,
+    "nail_bed": 0.54,
+    "posture": 0.67,
+    "pulse_wave": 0.93,
+    "retina": 0.59,
+    "sclera_vein": 0.59,
+    "skin_spectrum": 0.93,
+    "skin_texture": 0.44,
+    "toe_print": 0.42,
+    "tongue_print": 0.67,
+    "touch_dynamics": 0.88,
+    "wrist_vein": 0.64,
 }
 
 TEMPLATE_VERSIONS = {
@@ -182,6 +236,7 @@ TEMPLATE_VERSIONS = {
     "knuckle": 1,
     "ecg": 1,
 }
+TEMPLATE_VERSIONS.update({m: 1 for m in catalogue.experimental()})
 
 
 class UnsupportedModalityError(ValueError):
@@ -219,6 +274,12 @@ _MODALITIES = {
     "knuckle": _entry_for(knuckle_features, knuckle_features.extract_from_image),
     "ecg": _entry_for(ecg_features, ecg_features.extract_from_file),
 }
+for _readers in (experimental_image_features.READERS, experimental_signal_features.READERS):
+    for _name, (_extract, _compare, _length) in _readers.items():
+        _MODALITIES[_name] = {"extract_from_path": _extract, "compare": _compare, "vector_length": _length,
+                              "experimental": True}
+if set(_MODALITIES) != set(catalogue.ENTRIES):
+    raise RuntimeError("the modality registry and biometrics.engine.catalogue list different modalities.")
 
 
 def supported_modalities() -> list:
@@ -255,6 +316,11 @@ def region_scores(modality: str, vector_a: list, vector_b: list):
     """Per-region similarity for modalities that score regions (face), else None."""
     scorer = _entry(modality).get("region_scores")
     return scorer(vector_a, vector_b) if scorer is not None else None
+
+
+def is_experimental(modality: str) -> bool:
+    """True for a reader added in 1.51.0 whose threshold is set from synthetic captures only."""
+    return bool(_entry(modality).get("experimental"))
 
 
 def default_threshold(modality: str) -> float:

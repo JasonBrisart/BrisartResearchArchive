@@ -96,8 +96,8 @@ class LiveIdentifyTests(unittest.TestCase):
             result = li.identify_people(frame(), [jason], b"k" * 32, people=1, regions=True)
         person, = result["people"]
         regions = {r["region"]: r for r in person["regions"]}
-        self.assertEqual(set(regions), {"eyes", "left iris", "right iris", "left ear", "right ear"})
-        self.assertEqual((regions["eyes"]["decision"], regions["eyes"]["best"]["percent"]), ("match", 81))
+        self.assertEqual(set(regions), {"brows & eyelids", "left iris", "right iris", "left ear", "right ear"})
+        self.assertEqual((regions["brows & eyelids"]["decision"], regions["brows & eyelids"]["best"]["percent"]), ("match", 81))
         self.assertEqual(regions["left iris"]["decision"], "not_enrolled")       # nobody enrolled an iris
         self.assertEqual(regions["right ear"]["best"]["label"], "Jason")
         self.assertEqual(sorted(set(calls)), ["ear", "face", "periocular"])
@@ -137,7 +137,7 @@ class LiveIdentifyTests(unittest.TestCase):
                 mock.patch.object(face_finder, "find_eyes", lambda f, b: EYES):
             result = li.identify_people(frame(), [], b"k" * 32, people=1, regions=True)
         decisions = {r["region"]: r["decision"] for r in result["people"][0]["regions"]}
-        self.assertEqual(decisions["eyes"], "not_enrolled")
+        self.assertEqual(decisions["brows & eyelids"], "not_enrolled")
         self.assertEqual(decisions["left iris"], "no_reading")
 
     def test_iris_boxes_are_small_and_centred_on_each_eye(self):
@@ -146,25 +146,25 @@ class LiveIdentifyTests(unittest.TestCase):
         self.assertEqual(((left[0] + left[2]) // 2, (left[1] + left[3]) // 2), (280, 220))
         self.assertLessEqual(left[2] - left[0], 32)
 
-    def test_outlines_stay_inside_their_box(self):
-        box = (100, 50, 180, 90)
-        for shape in ("oval", "almond", "nose", "lips"):
-            pts = li.shape_points(shape, box)
-            xs, ys = pts[0::2], pts[1::2]
-            self.assertTrue(len(xs) >= 6 and min(xs) >= 99.9 and max(xs) <= 180.1
-                            and min(ys) >= 49.9 and max(ys) <= 90.1, shape)
+    def test_ovals_and_arcs_stay_on_their_ellipse(self):
+        whole = li.oval_points((100, 50, 180, 90))
+        xs, ys = whole[0::2], whole[1::2]
+        self.assertTrue(min(xs) >= 99.9 and max(xs) <= 180.1 and min(ys) >= 49.9 and max(ys) <= 90.1)
+        right_half = li.oval_points((100, 50, 180, 90), 0.75, 1.25)
+        self.assertTrue(min(right_half[0::2]) >= 139.9)                 # only the outer curve
 
-    def test_lip_waves_move_with_the_phase_and_mouth_motion_measures_change(self):
-        first, second = li.lip_waves((0, 0, 40, 20), 0.0), li.lip_waves((0, 0, 40, 20), 1.0)
-        self.assertEqual(len(first), 3)
-        self.assertNotEqual(first, second)
-        self.assertEqual(li.mouth_motion(bytes(8), bytes(8)), 0.0)
-        self.assertEqual(li.mouth_motion(bytes(8), bytes([20] * 8)), 20.0)
-        self.assertEqual(li.mouth_motion(None, bytes(8)), 0.0)
-
-    def test_each_eye_gets_its_own_outline(self):
-        left, right = li.eye_outlines(EYES, 640, 480)
-        self.assertLess(left[2], right[0])
+    def test_nose_and_lip_lines_follow_what_was_found(self):
+        nose = {"left": (310, 290), "right": (340, 290), "tip": (325, 280)}
+        moved = {k: (x + 20, y) for k, (x, y) in nose.items()}
+        bridge, base = li.nose_lines(nose, EYES)
+        self.assertEqual(li.nose_lines(moved, EYES)[1][0], base[0] + 20)    # the nostrils moved with the nose
+        flat = {"line": [(290, 330), (330, 330), (370, 330)], "middle": (330, 330), "open": 0}
+        smile = {"line": [(290, 318), (330, 330), (370, 318)], "middle": (330, 330), "open": 0}
+        self.assertEqual(len(li.lip_lines(flat, EYES)), 3)
+        self.assertEqual(li.lip_lines(flat, EYES)[0][1], 330)            # a corner of a flat mouth
+        self.assertEqual(li.lip_lines(smile, EYES)[0][1], 318)           # a smile lifts it
+        opened = dict(flat, open=10)
+        self.assertGreater(max(li.lip_lines(opened, EYES)[2][1::2]), max(li.lip_lines(flat, EYES)[2][1::2]))
 
     def test_guide_box_is_portrait_centred_and_inside(self):
         for w, h in ((1280, 720), (640, 480), (100, 1000), (2000, 50), (1, 1)):

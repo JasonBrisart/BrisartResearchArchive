@@ -4,6 +4,163 @@ All notable changes to BrisartIdentityTools are recorded here.
 
 ---
 
+## [1.53.0] - 2026-12-30 - Official Connection Trials for Every Biometric, Stricter Sensor Lines, and Plain Row Names
+
+This release measures how reliably each biometric's connection code delivers data, fixes the two ways the sensor-lines driver could accept bad data that the measurement found, and removes the asterisk from experimental rows, in Official only.
+
+Records, templates, thresholds, readers and capture plans are unchanged. The sensor-lines driver now refuses two inputs it used to accept: a scan that stops before its `end` line, and a line whose number of values differs from the first line's. Instruments that send no end line use the new `until=quiet`. LTS-2028 is not affected.
+
+### Added
+- `biometrics/capture/connection_trials.py`: `run(modality, trials, seed)` sends mock device sessions through the driver each biometric's plan uses, with the same boundary checks as a capture: camera pictures and clips as Brisart Stream frame records, the OpenBCI Cyton driver, the sensor-lines driver, the microphone driver (its winmm or ALSA call replaced by the mock device), touch as Brisart Stream recordings, the on-screen mouse, signature and typing recorders, and the DNA reader's text parser. 90% of trials (`CORRECT_SHARE`) are correct links with everyday noise -- data in random-sized pieces, start-up banners, CR, LF and CRLF line ends, mixed separators, auto-repeated keys, out-of-order pointer events -- and must deliver exactly the data sent. The rest are broken links -- a cable pulled mid-record, a bad or wrong record type, a silent, frozen or garbled device, a camera of the wrong spectrum, a lossy EEG link, a line with the wrong number of values, a muted microphone, too few pointer events, a corrupt DNA export -- and must be refused. Results give the share that connected, the share of correct links delivered, broken links refused, wrong outcomes and silent corruption. `run_many()` spreads trials over processes.
+- `biometrics/app.py`: `connection-trials [--modality NAME ...] [--trials N] [--workers W] [--seed S] [--min-rate R] [--report-json PATH]`; exit code 1 if a biometric connects in less than R (default 0.8) of its trials or has any wrong outcome.
+- `hardware/sensors/sensor_lines.py`: `until=quiet`, the earlier end-of-scan behaviour, for instruments that send no end line.
+
+### Changed
+- `hardware/sensors/sensor_lines.py`: with `until=end`, a scan that goes quiet before its `end` line is refused ("stopped ... without its end line") instead of being kept as if complete. The first line of numbers now fixes how many values each line carries; a later line with one value too many was read as a device timestamp and accepted, and is now refused with its line number.
+- `gui/widgets/catalogue_filter.py`: `row_label()` returns the plain name; `EXPERIMENTAL_MARK` and `EXPERIMENTAL_NOTE` are removed. Live View's "Scan for", the Biometrics enroll and verify dialog and the Capture Biometric window list every biometric without an asterisk or note; "Show: Experimental readers" still lists the experimental ones.
+- `docs/KNOWN_ISSUES.md` (KI-054), `biometrics/README.md`, `hardware/README.md`: updated for the above.
+
+### Tests
+- `biometrics/tests/test_connection_trials.py` (3): 300 trials for each of the 50 biometrics, each connecting in at least 80% with every correct link delivered and no wrong outcome; a seed repeats; work split over two processes adds up; a driver made to round its values is caught as silent corruption.
+- `biometrics/tests/test_acquire.py`: every plan's suggested connector is now built; the 34 that search this computer for a camera or stream report that none is attached.
+- Before the fixes, 2,000-trial runs found broken links accepted for bioimpedance, saliva and skin spectrum (scans cut short) and for pulse wave, ECG, grip pressure, breath and body odour (a line with one value too many). After them, a run of 1,400,000 trials -- 100,000 each for bioimpedance, blink pattern, body odour, body proportions and brainwaves, 20,000 each for the other 45 biometrics -- had every biometric connecting in 89.53% (tongue_print) to 90.32% (palmprint) of trials, every correct link delivered, every broken link refused, and no wrong outcome or silent corruption.
+- Full suite under pytest: 807 passed, 77 skipped, 693 subtests passed. Every one of the 239 failures and 40 setup errors stops at the missing `97_Encryption/v4` or, for 3 link tests, at the tree not sitting inside its `95_Tooling` archive folder.
+- Not run: 1,000,000 trials per biometric (about 50 million in all, several hours on one core here; `connection-trials --trials 1000000 --workers N` runs it); any driver against a physical device; the desktop window on a display.
+
+---
+
+## [1.52.0] - 2026-12-30 - Official Capture Plans and Brisart Drivers for Every Biometric, and the Chewing Pattern
+
+This release gives every biometric a way to be captured from its device, in Official only. Each of the fifty biometrics now has a capture plan -- what the person does, the device, the connector Identity Tools drives, and what the capture must contain -- and one command and one desktop window run it. Brisart's own drivers are added for the devices that had none: an OpenBCI Cyton EEG board, sensors that send lines of numbers over a serial port or the network, and the computer's microphone. Mouse movement, signatures and typing rhythm are recorded by Identity Tools itself. The chewing pattern, read from a clip of someone eating, is added as the thirty-first experimental biometric.
+
+Records, templates, thresholds and the readers of the forty-nine existing biometrics are unchanged, and existing identities open as before. An identity enrolled with the chewing pattern cannot be opened by an older release (KI-023). The `record` command keeps its options and now captures any biometric, not only CSV recordings; `--stream` and `--connector` are no longer required, and without them the plan's own connector is used. Its output line is worded differently. LTS-2028 is not affected.
+
+### Added
+- `biometrics/capture/plans.py`: `PLANS`, one capture plan per catalogue entry (the module refuses to import if they differ), with method (`picture`, `clip`, `recording`, `sweep`, `sound`, `on_screen` or `import`), the steps the person and operator follow, the suggested connector and its settings, the spectrum a camera must have (near-infrared for the four vein biometrics, thermal for the face heat map), seconds, frames a second, least sample rate and CSV columns. `how()` prints a plan; `connector_text()` gives its connector as one editable line.
+- `biometrics/capture/acquire.py`: `acquire(modality, connector, output)` runs a plan. Pictures keep the sharpest of several frames (reduced to at most 1280 pixels a side); clips keep the camera's timestamps; recordings are checked for modality, columns and sample rate and written with the plan's column names; sounds become 16-bit WAV at the rate their timestamps give. Every item passes `BoundaryGuard` first, and the capture is kept only if the modality's reader and `capture_quality.assess()` accept it; otherwise nothing is left at the output path. `connector_for()` builds the plan's connector, gives the sensor drivers the plan's length, and applies overrides.
+- `biometrics/capture/behaviour_recorder.py`: `PointerRecorder` (mouse movement as `t_ms,x,y,buttons`; signature as pen-down strokes with `pressure` 1 and 0 at each lift), `KeystrokeRecorder` (`key,down_ms,up_ms`, ignoring auto-repeat and keys released without a press), `key_name()`, `TARGETS` and `PHRASE`. Each save is checked by the reader and deleted if refused.
+- `hardware/sensors/openbci_cyton.py`: `CytonSampleSource` (built-in connector `openbci-cyton`) opens the dongle's port at 115200 baud, stops any running stream, starts streaming with `b`, decodes the 33-byte packets (`decode_packets()`: header 0xA0, sample number, eight 24-bit channels, footer 0xCn), converts counts to microvolts at the default gain of 24, keeps the chosen channels (`parse_channels()`), places each sample by its sample number so dropped packets keep their real spacing, refuses a recording with more than 5% lost, and sends `s` on close.
+- `hardware/sensors/sensor_lines.py`: `SensorLineSampleSource` (built-in `sensor-lines`) reads lines of numbers from a serial port or `tcp://HOST:PORT`, skips banner lines, adds time from `rate` or the computer's clock when the device sends none, converts device milliseconds, stops after `seconds` or, for sweeps, at an `end` line or when the device goes quiet, sends optional `start` and `stop` commands, and refuses a line with the wrong number of values by its line number. `parse_line()` is public.
+- `hardware/audio/sound_card.py`: `MicrophoneSampleSource` (built-in `microphone`) records 16-bit mono through winmm on Windows or ALSA on Linux, for voice, heart sounds and the ear-canal echo, playing `click_train()` through the sound output for the echo. Silence is refused; other systems are told to import a WAV file.
+- `hardware/connectors/serial_port.py`: `open_port(port, baud, writable)` gives drivers a raw port with timed reads and writes; the Windows port can be opened for writing and its `read()` takes a timeout.
+- `gui/widgets/capture_dialog.py`: the **Capture Biometric...** window on the Hardware tab: the fifty biometrics under the Show / Area / Sort / Search bar, the chosen one's plan, an editable Connector box, a save folder, and Capture (from the device, on a background thread), Start Recording (a pad with ten targets to click, a box to sign in with a Done button, or the phrase to type) or Import File... (DNA). Files are named `<biometric>-<n>` and never overwrite.
+- The chewing pattern: `experimental_signal_features.extract_chewing()` reads the left and right halves of the jaw band of a BRVID clip and describes the chewing rate and the shape of one chew (`periodic_profile`, 0.5-3 Hz), which side moves more, how regular the chews are, and the share of the clip spent pausing; `experimental_samples.write_chewing()` makes synthetic eaters with their own pace, favoured side and swallowing pauses. It is registered in the catalogue (Face & head, video, camera), the identity record, capture-quality video checks, fusion (weight 0.25, face group), folder-name hints (`chewing`, `chew`, `eating`) and `--chewing` for `enroll`, `verify` and `quality`. Threshold 0.86, at the equal-error point on 8 synthetic people x 3 captures.
+- `hardware/connectors/loader.py`: built-in names `openbci-cyton`, `sensor-lines` and `microphone`; `columns`, `start`, `stop`, `channels`, `device`, `modality`, `until` and `time_unit` always stay text.
+
+### Changed
+- `biometrics/app.py`: `record OUTPUT --modality NAME` captures any biometric through `acquire`; without `--stream` or `--connector` it uses the plan's connector with `--connector-arg` overriding its settings, and `--how` prints the plan. A refused capture leaves no file and exits with code 2.
+- `gui/tabs/tab_hardware.py`: a Capture Biometric... button opens the new window on the last save folder and remembers where captures are saved.
+- `biometrics/README.md` and `hardware/README.md`: the experimental biometrics, capture plans and sensor drivers are described.
+
+### Tests
+- `hardware/tests/test_sensors.py` (12): Cyton packets built byte by byte, with junk, a bad footer and split packets; microvolt scaling and sign; channel choices; a five-second recording through a stand-in port and the boundary, with the start and stop commands; a two-sample gap kept and a large loss refused; a silent board reported; sensor lines with banner lines, rate-added time, device milliseconds, an `end`-terminated sweep, a wrong value count, bad settings, and a sensor on a loopback TCP socket.
+- `hardware/tests/test_sound_card.py` (5): the click train, 16-bit conversion, the WAVEFORMATEX and WAVEHDR layouts, argument limits, the recording's shape with the platform call replaced, and silence refused.
+- `biometrics/tests/test_acquire.py` (10): every biometric has a plan whose method matches its catalogue kind and whose connector is built in; plan columns match the readers' files; the suggested connectors build. Stand-in devices capture face, toe print, palm vein (near-infrared) and face heat map (thermal) pictures; chewing, blink and lip-movement clips; pulse, bioimpedance, skin spectrum, grip, body odour and ECG recordings; EEG through the Cyton driver end to end; and voice, heart-sound and ear-echo sounds -- each accepted by its reader. A visible frame for a near-infrared plan, the wrong modality, a 50 Hz ECG and a 16 x 16 face are refused and leave no file.
+- `biometrics/tests/test_behaviour_recorder.py` (4): mouse movement, signature and typing saves are read by their readers; merging, time order, auto-repeat and stray releases.
+- `gui/tests/test_capture_dialog.py` (3): skipped where Tk has no display, as here. Against a stand-in tkinter the window listed 50 biometrics, showed the EEG plan, saved a pulse recording from the synthetic recorder, refused a wrong modality and a malformed Connector box, and saved typing, signature and mouse-movement recordings from generated events.
+- `test_experimental_modalities.py`: 50 entries, 31 experimental, 46 that need their own device; chewing joins the readers that keep the synthetic people fully apart. `test_new_modalities_119.py`: 50 names.
+- Chewing on 6 synthetic people not used to set the threshold, 2 captures each: no false rejects in 6, no false accepts in 60. Synthetic only.
+- Full suite under pytest: 804 passed, 71 skipped, 604 subtests passed. Every one of the 239 failures and 40 setup errors stops at the missing `97_Encryption/v4` or, for 3 link tests, at the tree not sitting inside its `95_Tooling` archive folder.
+- Not run: any driver against a physical device -- no Cyton board, serial sensor, sound card, near-infrared or thermal camera was connected; the winmm and ALSA calls; the desktop window on a display; the chewing pattern on real people.
+
+---
+
+## [1.51.0] - 2026-12-30 - Official Thirty Experimental Biometrics and a Filterable Catalogue
+
+This release gives the thirty planned identifiers working readers and replaces the long single list of biometrics with one catalogue that can be filtered and sorted, in Official only.
+
+Each of the thirty can now be enrolled, verified, fused, sample-generated and quality-checked like the nineteen established modalities, from a picture, WAV recording, BRVID clip or CSV recording. They are marked experimental: their thresholds were set on synthetic people, not measured on real captures, and their combined-score weights are kept small. Fourteen separate the synthetic people completely; eye movement does not separate them at all (KI-054). Live View still reads only the face, brows and eyelids, iris and pupil, and ears from the camera; the other forty-five are read from files on the Biometrics tab.
+
+Records, templates and thresholds of the nineteen established modalities are unchanged, and existing identities open as before. An identity enrolled with an experimental modality cannot be opened by an older release (KI-023). LTS-2028 is not affected.
+
+### Added
+- `biometrics/engine/catalogue.py`: one entry per biometric (49) with its label, body area (`CATEGORIES`: Face & head, Eyes, Hands & fingers, Feet, Veins & blood flow, Body, Body signals, Chemistry, Voice & behaviour), file kind, what it reads, the device that captures it, whether it is established or experimental, and whether Live View reads it from the camera. `view(show, category, sort, text)` filters and orders the list; `grouped()` puts it under headings. The engine registry, identity record, preferences, file pickers, folder sorting and both desktop lists take their names from here, and `modalities.py` refuses to import if its registry and the catalogue disagree.
+- `biometrics/features/experimental_image_features.py`: a texture reader (soft gradient-direction histograms over a grid of cells plus a coarse brightness grid, after local normalisation) for toe prints, footprints, lip and tongue prints, nail beds, back-of-hand, wrist, retina and eye-white veins, eyebrow shape, face heat maps, skin texture, teeth, and scars, marks and tattoos; and a silhouette reader (body width and centre in 32 bands, divided by height) for body proportions and posture.
+- `biometrics/features/experimental_signal_features.py`: readers for blink pattern, eye movement, lip movement and face pulse (BRVID clips); heart sounds and ear-canal echo (WAV); and pulse wave, EEG, grip pressure, bioimpedance, skin spectrum, mouse movement and touch (CSV). `periodic_profile()` describes a repeating signal by its rate and the size and phase of each harmonic relative to the first, so the shape of a beat is compared whatever moment the recording started; `welch_bands()` gives averaged band powers for EEG and grip tremor. Body odour uses the existing electronic-nose reader (`breath_features`). `COLUMNS` lists each CSV's expected header. Every comparer is wrapped by `guarded()`: templates of different lengths, non-numbers, non-finite or overflowing values score 0.0 and scores stay in [0, 1].
+- `biometrics/samples/experimental_samples.py`: deterministic synthetic captures for all thirty, added to `sample_generator.SAMPLE_FILES` and `CAPTURE_FILES`, so `make-samples`, `make-dataset`, `benchmark` and `evaluate` cover them.
+- `biometrics/engine/modalities.py`: `is_experimental()`. Thirty thresholds, each set on 8 synthetic people x 3 captures at the midpoint between the lowest genuine and highest impostor score where they separate, otherwise at the equal-error point.
+- `gui/widgets/catalogue_filter.py`: a filter bar -- Show (everything, read from this camera, needs its own device or file, established, experimental, or one file kind), Area, Sort (by body area, by name, by file kind, established first), Search and Clear, with a "showing N of 49" count -- and `place_rows()`, which lays rows out under headings and hides filtered rows without losing their ticks or chosen files. Experimental readers carry an asterisk and a note.
+- `biometrics/app.py`: thirty `--<modality>` options for `enroll` and `verify`, with help naming each file format.
+- `gui/core/constants.py`: `KIND_FILETYPES`, file-picker filters by kind for modalities with no entry of their own.
+- `docs/KNOWN_ISSUES.md`: KI-054.
+
+### Changed
+- `gui/widgets/live_view.py`: "Scan for" lists all 49 under the filter bar, grouped by body area, with "Tick shown" and "Untick shown". The "Planned" panel is gone. Captions and the capture line take labels from the catalogue.
+- `gui/widgets/dialogs.py`: `ModalityPathDialog` (Biometrics enroll and verify) puts the 49 file rows in a scrolling list under the same filter bar and headings. A file chosen in a row the filter hides is still used, and the dialog says so.
+- `biometrics/engine/fusion.py`: weights of 0.25 for the experimental modalities (eye movement 0.1). Eyebrow shape, face heat, face pulse, blinks, lip and eye movement join the face source group; back-of-hand veins and nail beds join the hand group; body proportions and posture form a body-silhouette group, so readings from one capture are not counted as independent evidence.
+- `biometrics/features/capture_quality.py`: the experimental picture, sound and clip modalities get the image, audio and video checks. Ear-canal echo needs 0.05 s of sound, not 0.5 s (`SHORT_AUDIO_SECONDS`).
+- `biometrics/engine/auto_profiles.py`: folder and file names choose the experimental modalities ("toe prints", "eeg", "teeth", "tattoo", "mouse", ...), checked before the general words so "toe print" is not read as a fingerprint and "lips" in a clip is lip movement.
+- `gui/core/preferences.py`: `SCAN_PARTS` follows the catalogue's body-area order. A saved "Scan for" choice from an earlier release keeps its ticks; the thirty new entries start unticked there until ticked.
+- `biometrics/identity/identity_record.py`: `SUPPORTED_MODALITIES` names all 49.
+
+### Removed
+- `modalities.PLANNED`; the thirty identifiers are registered modalities now.
+
+### Tests
+- `biometrics/tests/test_experimental_modalities.py` (14): the catalogue names the registry's 49 and filters, sorts, groups and refuses unknown choices; every experimental template has its registered length and matches itself; re-captures of each synthetic person score above other people on average for every reader but eye movement; the fourteen clean readers keep 3 new synthetic people fully apart with every genuine score at or above the threshold and every impostor score below it; the quality checks accept every picture, sound and clip; flat and tiny pictures, non-numeric, short, backwards and empty CSVs and too-short clips are refused; folder names choose the right modality. The enrol-verify-reject test of the fourteen through the real pipeline is skipped where the 97_Encryption folder is absent, as it was here.
+- Updated for 49 modalities: `test_new_modalities_119.py`, `test_new_modalities_flow.py`, `test_capture_quality.py` (CSV modalities from the catalogue; an unknown modality is now `wing_print`), `test_recognition_accuracy.py`, `gui/tests/test_preferences.py` (body-area order). `test_fuzzing.py` now covers the thirty comparers and passes.
+- Full suite (`tests/run_tests.py`) without the linked 97_Encryption folder: 1,071 tests, 757 passed, 68 skipped. All 246 that did not pass need that folder: 241 stop with `EncryptionNotFoundError`, and 5 in `crypto/tests/test_encryption_link.py` check its layout. No other test fails.
+- Held-out check on 6 synthetic people not used to set thresholds, 2 captures each (6 genuine and 60 impostor comparisons per reader): 20 of the 30 readers made no errors. False rejects / false accepts: blink pattern 1/11, body odour 0/3, body proportions 0/9, brainwaves 2/11, eye movement 3/16, face heat map 0/4, heart sounds 0/8, lip movement 2/6, mouse movement 1/0, skin texture 0/4, toe prints 0/2.
+- The same suite under pytest: 773 passed, 68 skipped, 513 subtests passed; every one of the 238 failures and 40 setup errors stops at the missing `97_Encryption/v4` or, for 3 link tests, at the tree not sitting inside its `95_Tooling` archive folder.
+- Against a stand-in tkinter the filter bar was driven through Live View and the enroll dialog: 49 rows, "Read from this camera" shows 4, Feet by name shows 2, a search with no match shows "Nothing matches.", Tick/Untick shown changes only the rows shown, and a file in a hidden row is still returned.
+- Not run: the desktop window on a display; any real capture device for the thirty new modalities; the enrol-verify test above.
+
+---
+
+## [1.50.0] - 2026-12-30 - Official Thin Live Lines, Brows and Eyelids Followed, and 30 Planned Identifiers
+
+This release turns Live View's overlay into thin lines drawn only through what is found on the face each frame, follows the eyebrows and upper eyelids, names the periocular part "Brows & eyelids", and lists 30 more ways to identify someone as planned identifiers, in Official only.
+
+It includes 1.49.0 (nose, lips and pupils found on the face), which had not yet been applied to the source tree. The stored modality id stays `periocular`, so existing profiles and templates keep working; only the name shown changes. Records, thresholds and the matcher are unchanged. The 30 planned identifiers have no readers: they cannot be enrolled or matched, and the window says so. LTS-2028 is not affected.
+
+### Added
+- `biometrics/engine/face_landmarks.py`: `find_brow()` and `find_lid()` follow each eyebrow and each upper eyelid across the eye, so a raised brow or a squint moves its line. `_dark_line()` is the shared line follower now also used by `find_mouth()`. `BROW_REACH` and `LID_REACH` set how far across the eye they look.
+- `biometrics/engine/modalities.py`: `PLANNED`, 30 identifiers with what each reads and what captures it, from toe prints, footprints, lip and tongue prints, nail beds, hand, wrist and eye-white veins, retina, eye movement, blinks, face heat and face pulse, through body odour, skin spectrum and texture, heart sounds, pulse wave, brainwaves and bioimpedance, to teeth, ear-canal echo, lip movement, mouse, touch and grip, body proportions, posture, and scars, marks and tattoos. Each moves into the registered modalities once its extractor is written.
+- `gui/widgets/live_view.py`: a "Planned" panel under "Scan for" lists them, greyed out.
+- `biometrics/engine/live_identify.py`: `oval_points()` (all or part of an ellipse, used for the face and the outer curve of each ear), `nose_lines()` and `lip_lines()` (open lines in place of closed outlines).
+
+### Changed
+- `gui/widgets/live_view.py`: `_draw_person()` draws every part as a 1-pixel line. The face is a fine oval with a small name tag; the brows and lids, the iris rings and pupil dots, the ear curves, the nose bridge and nostril curve, and the lip line with both lip edges are drawn only where they were found this frame. The thick almonds, closed outlines and large captions are gone; one small caption is shown per kind of part. `_find_marks()` also finds the brows and lids.
+- The periocular part is shown as "Brows & eyelids" (was "Eye area") in "Scan for", captions, the "Picking up" table and saved picture names (`live-brows_&_eyelids-NN.pgm`).
+
+### Removed
+- `live_identify.shape_points()`, `PART_SHAPES`, `eye_outlines()`, `nose_outline()` and `lip_outline()`, replaced by the line functions above.
+
+### Tests
+- `biometrics/tests/test_face_landmarks.py`: `BrowAndLidTests` (3): a brow found and followed when raised 10 pixels, the upper lid found above the pupil, no brow on a plain face; 9 pass in all.
+- `biometrics/tests/test_live_identify.py`: ovals and ear arcs stay on their ellipse; the nose and lip lines follow what was found.
+- Against a stand-in tkinter the 14 Live View tests pass. A drawing run found the pupils, brows, lids, nose and mouth and drew 13 lines, all 1 pixel wide. Finding them took about 30 ms per face per search.
+- Not run: a real camera, the desktop window. Brows, lids, nostrils and the lip line are found by darkness; a beard, glasses, fringe or poor light on a real face can hide them, and then no line is drawn.
+
+---
+
+## [1.49.0] - 2026-12-30 - Official Nose, Lips and Pupils Found on the Face
+
+This release makes Live View's nose and lip outlines follow the person's real nose and mouth instead of sitting where a fixed face proportion puts them, marks each pupil, and renames the eye-area part, in Official only.
+
+In 1.48.0 the nose and mouth outlines were placed from the eyes alone, so a face turned to one side, a smile or an open mouth left them where an average face would have them. They are now drawn through what is found in each frame. Records, templates, thresholds and the matcher are unchanged; the nose, lips and pupils are drawn, not identified. LTS-2028 is not affected.
+
+### Added
+- `biometrics/engine/face_landmarks.py`: `find_pupil()` (the darkest small spot near each eye), `find_nose()` (the two nostrils, clearly darker than the area round them, and the tip above them), `find_mouth()` (the dark line between the lips followed column by column, its corners, its middle and how far the lips are apart), and `smooth()`. Nothing is returned for a nose or mouth that cannot be seen, so nothing is guessed.
+- `biometrics/engine/live_identify.py`: `nose_outline()` (bridge to tip and round each nostril) and `lip_outline()` (upper lip with its bow along the found line, lower lip dropped by the opening; the corners are the line's own ends, so a smile lifts them).
+- `gui/widgets/live_view.py`: `_find_marks()` finds the landmarks for each face at each search and moves the drawn ones half way to them. `_draw()` draws the nose and lip outlines from them, the line between the lips itself, and a dot on each pupil inside its iris circle.
+- `biometrics/tests/test_face_landmarks.py` (6 tests).
+
+### Changed
+- The periocular part is named "eye area" (was "eyes") in captions, the "Picking up" table and saved picture names (`live-eye_area-NN.pgm`); "Scan for" shows "Iris & pupil".
+
+### Removed
+- `live_identify.landmark_boxes()`, `lip_waves()`, `mouth_motion()` and `SPEAKING_CHANGE`, and `live_view._watch_mouth()`: the fixed nose and mouth placement and the drawn waves are replaced by the found lip line.
+- `gui/widgets/auto_profiles_window.py` and `gui/tests/test_auto_profiles_window.py`, again present in the source tree.
+
+### Tests
+- `biometrics/tests/test_face_landmarks.py`: nostrils found and followed when the nose moves 20 pixels, the lip line followed with a smile lifting the corners by about 10 pixels, an open mouth measured, the pupil found at the dark centre, nothing found on a plain face, smoothing.
+- `biometrics/tests/test_live_identify.py`: the nose and lip outlines move with what was found; the old wave and mouth-motion test is removed. `test_face_finder.py` drops the fixed nose-and-mouth test.
+- Against a stand-in tkinter the 14 Live View tests pass. A drawing run produced the nose and lip outlines, the lip line and both pupil dots. Finding the landmarks took about 20 ms per face per search.
+- Not run: a real camera, the desktop window. The synthetic faces have clean features; a beard, moustache or poor light on a real face can hide the lip line or nostrils.
+
+---
+
 ## [1.48.0] - 2026-12-30 - Official Multiple Devices, Every Biometric under Scan For, Outlines Instead of Boxes, and Capture Counts
 
 This release lets the Hardware tab keep many devices connected under a limit you set, lists every biometric under Live View's "Scan for", draws parts as outlines with moving lines on the lips while someone talks, shows how many captures each part holds and how many pictures are being taken, and removes the camera still-capture button, in Official only.

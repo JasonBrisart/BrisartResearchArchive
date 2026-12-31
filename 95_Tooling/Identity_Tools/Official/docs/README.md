@@ -8,11 +8,16 @@ application areas:
 
 - **Vault:** local JSON records with sealed payloads, plus file and bundle
   storage.
-- **Biometrics:** research-grade matching for nineteen modalities -- voice,
-  fingerprint, video, iris, face regions, periocular, ear, palmprint, finger
-  vein, palm vein, knuckle print, hand geometry, gait, signature, keystroke
-  rhythm, ECG heartbeat, DNA profiles, saliva spectra and breath
-  recordings -- with sealed templates,
+- **Biometrics:** research-grade matching for nineteen established
+  modalities -- voice, fingerprint, video, iris, face regions, periocular,
+  ear, palmprint, finger vein, palm vein, knuckle print, hand geometry, gait,
+  signature, keystroke rhythm, ECG heartbeat, DNA profiles, saliva spectra
+  and breath recordings -- and thirty experimental ones (prints of the toes,
+  feet, lips and tongue, nail beds, retina and other vessels, eye and lip
+  movement, blinks, face heat and pulse, heart sounds, pulse wave, EEG,
+  bioimpedance, teeth, ear-canal echo, body shape and posture, skin, marks,
+  body odour, mouse, touch and grip), organised by body area in one
+  filterable list -- with sealed templates,
   capture checks, several captures per template, combined-score decisions,
   error-rate evaluation and file attachments.
 - **Packages:** symmetric, recipient-bound payload encryption with custody

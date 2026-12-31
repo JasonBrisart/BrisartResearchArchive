@@ -16,14 +16,12 @@ a face box are identified with their own modality in the same pass.
 
 Public interface:
 - REGIONS, region_boxes(face_box, width, height, eyes=None) (on the eyes
-  when given, see eye_region_boxes); landmark_boxes(eyes, width, height)
-  (nose and mouth, drawn only); PART_COLOURS -- the colour of each kind
+  when given, see eye_region_boxes); PART_COLOURS -- the colour of each kind
   of part; part_found(modality, w, h, pixels) -- whether that part's own
-  reader can read a crop; shape_points(shape, box) -- the outline drawn
-  for a part instead of a rectangle ("oval", "almond", "nose", "lips");
-  eye_outlines(eyes, width, height) -- one almond per eye; lip_waves(box,
-  phase) -- moving lines across the lips while they move;
-  mouth_motion(before, after) -- how much the mouth crop changed;
+  reader can read a crop; oval_points(box, start, end) -- part or all
+  of an ellipse, drawn as a thin line (the face, the curve of an ear);
+  nose_lines(nose, eyes) and lip_lines(mouth, eyes) -- thin open lines
+  drawn through the nostrils and lip line face_landmarks found this frame;
   identify_regions(frame,
   gray, face_box, records, master_key) -- the face parts checked with their
   own modality; identify_people(..., regions=True) adds them per person.
@@ -170,7 +168,7 @@ def slots(width: int, height: int, people: int = MAX_PEOPLE) -> list:
 # Parts of a face box checked as their own modality: (name, modality, left, top, right, bottom)
 # as fractions of the face box; ears reach a little outside it and are clipped to the picture.
 REGIONS = (
-    ("eyes", "periocular", 0.08, 0.24, 0.92, 0.52),
+    ("brows & eyelids", "periocular", 0.08, 0.24, 0.92, 0.52),
     ("left iris", "iris", 0.20, 0.30, 0.44, 0.48),
     ("right iris", "iris", 0.56, 0.30, 0.80, 0.48),
     ("left ear", "ear", -0.12, 0.30, 0.14, 0.72),
@@ -185,7 +183,7 @@ def eye_region_boxes(eyes, width: int, height: int) -> list:
     (lx, ly), (rx, ry) = eyes
     d = max(8.0, ((rx - lx) ** 2 + (ry - ly) ** 2) ** 0.5)
     cx, cy = (lx + rx) / 2, (ly + ry) / 2
-    raw = (("eyes", "periocular", lx - 0.35 * d, cy - 0.22 * d, rx + 0.35 * d, cy + 0.22 * d),
+    raw = (("brows & eyelids", "periocular", lx - 0.35 * d, cy - 0.22 * d, rx + 0.35 * d, cy + 0.22 * d),
            ("left iris", "iris", lx - 0.15 * d, ly - 0.11 * d, lx + 0.15 * d, ly + 0.11 * d),
            ("right iris", "iris", rx - 0.15 * d, ry - 0.11 * d, rx + 0.15 * d, ry + 0.11 * d),
            ("left ear", "ear", cx - 1.40 * d, cy, cx - 1.12 * d, cy + 0.75 * d),
@@ -198,19 +196,7 @@ def eye_region_boxes(eyes, width: int, height: int) -> list:
     return found
 
 
-def landmark_boxes(eyes, width: int, height: int) -> list:
-    """(name, box) for the nose and mouth, placed from the eyes: drawn so
-    the whole face is marked, not identified on their own."""
-    (lx, ly), (rx, ry) = eyes
-    d = max(8.0, ((rx - lx) ** 2 + (ry - ly) ** 2) ** 0.5)
-    cx, cy = (lx + rx) / 2, (ly + ry) / 2
-    raw = (("nose", cx - 0.2 * d, cy + 0.3 * d, cx + 0.2 * d, cy + 0.8 * d),
-           ("mouth", cx - 0.42 * d, cy + 0.95 * d, cx + 0.42 * d, cy + 1.22 * d))
-    return [(name, (int(max(0, x0)), int(max(0, y0)), int(min(width, x1)), int(min(height, y1))))
-            for name, x0, y0, x1, y1 in raw]
-
-
-# The colour each kind of part is drawn in, so the eye area, irises, ears,
+# The colour each kind of part is drawn in, so the brows & eyelids, irises, ears,
 # nose and mouth can be told apart at a glance (the face box keeps the
 # profile's own colour).
 PART_COLOURS = {"periocular": "#a3e635", "iris": "#facc15", "ear": "#fb923c",
@@ -230,67 +216,54 @@ def part_found(modality: str, w: int, h: int, pixels: bytes) -> bool:
     return True
 
 
-# The outline each part is drawn with, instead of a rectangle.
-PART_SHAPES = {"face": "oval", "periocular": "almond", "iris": "oval", "ear": "oval",
-               "nose": "nose", "mouth": "lips"}
-SPEAKING_CHANGE = 9.0      # mean gray change of the mouth crop that counts as the lips moving
-
-
-def shape_points(shape: str, box: tuple, steps: int = 24) -> list:
-    """Flat [x0, y0, x1, y1, ...] tracing ``shape`` inside ``box``, for a
-    smoothed canvas polygon. oval: an ellipse; almond: an eye's lens shape,
-    pointed at both corners; nose: bridge, wings and tip; lips: the upper
-    lip with its bow, then the lower lip's curve."""
+def oval_points(box: tuple, start: float = 0.0, end: float = 1.0, steps: int = 32) -> list:
+    """Flat points along the ellipse inside ``box``, from ``start`` to
+    ``end`` (fractions of a turn, 0 = rightmost point, 0.25 = bottom), for
+    a thin line: the whole face, or just the outer curve of an ear."""
     import math
     left, top, right, bottom = box
-    w, h = max(1.0, right - left), max(1.0, bottom - top)
-    cx, cy = left + w / 2, top + h / 2
-    if shape == "almond":
-        upper = [(left + w * i / steps, cy - h / 2 * math.sin(math.pi * i / steps)) for i in range(steps + 1)]
-        lower = [(left + w * i / steps, cy + h / 2 * math.sin(math.pi * i / steps)) for i in range(steps, -1, -1)]
-        pts = upper + lower[1:-1]
-    elif shape == "nose":
-        pts = [(cx, top), (cx - w * 0.12, top + h * 0.55), (left, bottom - h * 0.2), (cx - w * 0.2, bottom),
-               (cx, bottom - h * 0.08), (cx + w * 0.2, bottom), (right, bottom - h * 0.2),
-               (cx + w * 0.12, top + h * 0.55)]
-    elif shape == "lips":
-        pts = [(left, cy), (left + w * 0.3, top), (cx, top + h * 0.22), (right - w * 0.3, top), (right, cy),
-               (right - w * 0.25, bottom), (cx, bottom), (left + w * 0.25, bottom)]
-    else:
-        pts = [(cx + w / 2 * math.cos(2 * math.pi * i / steps), cy + h / 2 * math.sin(2 * math.pi * i / steps))
-               for i in range(steps)]
-    return [round(v, 1) for point in pts for v in point]
+    cx, cy, rx, ry = (left + right) / 2, (top + bottom) / 2, (right - left) / 2, (bottom - top) / 2
+    n = max(2, int(steps * (end - start)))
+    return [round(v, 1) for i in range(n + 1)
+            for v in (cx + rx * math.cos(2 * math.pi * (start + (end - start) * i / n)),
+                      cy + ry * math.sin(2 * math.pi * (start + (end - start) * i / n)))]
 
 
-def eye_outlines(eyes, width: int, height: int) -> list:
-    """An almond box on each eye, sized from the distance between them."""
+def _eye_distance(eyes):
     (lx, ly), (rx, ry) = eyes
-    d = max(8.0, ((rx - lx) ** 2 + (ry - ly) ** 2) ** 0.5)
-    return [(max(0, x - 0.3 * d), max(0, y - 0.13 * d), min(width, x + 0.3 * d), min(height, y + 0.13 * d))
-            for x, y in ((lx, ly), (rx, ry))]
+    return max(8.0, ((rx - lx) ** 2 + (ry - ly) ** 2) ** 0.5)
 
 
-def lip_waves(box: tuple, phase: float, lines: int = 3, steps: int = 16) -> list:
-    """Wavy lines across the lips, shifted by ``phase`` each frame, drawn
-    while the mouth is moving (talking)."""
-    import math
-    left, top, right, bottom = box
-    w, h = max(1.0, right - left), max(1.0, bottom - top)
-    waves = []
-    for k in range(lines):
-        base = top + h * (k + 1) / (lines + 1)
-        waves.append([round(v, 1) for i in range(steps + 1)
-                      for v in (left + w * i / steps,
-                                base + h * 0.12 * math.sin(4 * math.pi * i / steps + phase + k))])
-    return waves
+def nose_lines(nose: dict, eyes) -> list:
+    """Two open lines for a nose found this frame: the bridge from between
+    the eyes down to the tip, and the nostril curve from one wing under the
+    tip to the other. Each is a flat [x0, y0, x1, y1, ...]."""
+    d = _eye_distance(eyes)
+    (lx, ly), (rx, ry) = eyes
+    (nlx, nly), (nrx, nry), (tx, ty) = nose["left"], nose["right"], nose["tip"]
+    bridge = [((lx + rx) / 2, (ly + ry) / 2 + 0.15 * d), (tx, ty)]
+    base = [(nlx - 0.1 * d, nly - 0.04 * d), (nlx, nly + 0.06 * d), (tx, ty + 0.14 * d),
+            (nrx, nry + 0.06 * d), (nrx + 0.1 * d, nry - 0.04 * d)]
+    return [_flat(bridge), _flat(base)]
 
 
-def mouth_motion(before: bytes, after: bytes) -> float:
-    """Mean absolute change between two same-size gray crops of the mouth;
-    0.0 when they cannot be compared."""
-    if not before or not after or len(before) != len(after):
-        return 0.0
-    return sum(abs(a - b) for a, b in zip(before, after)) / len(after)
+def lip_lines(mouth: dict, eyes) -> list:
+    """Three open lines for lips found this frame: the line between the lips
+    as found, the edge of the upper lip with its bow, and the edge of the
+    lower lip dropped by the opening. The corners are the found line's own
+    ends, so a smile lifts all three."""
+    d = _eye_distance(eyes)
+    line, gap = mouth["line"], mouth.get("open", 0)
+    mx = mouth["middle"][0]
+    half = max(1.0, (line[-1][0] - line[0][0]) / 2)
+    bulge = [1 - (abs(x - mx) / half) ** 2 for x, _ in line]
+    upper = [(x, y - 0.1 * d * b - (0.025 * d if abs(x - mx) < 0.07 * d else 0)) for (x, y), b in zip(line, bulge)]
+    lower = [(x, y + gap + 0.13 * d * b) for (x, y), b in zip(line, bulge)]
+    return [_flat(line), _flat(upper), _flat(lower)]
+
+
+def _flat(points) -> list:
+    return [round(v, 1) for p in points for v in p]
 
 
 def region_boxes(face_box: tuple, width: int, height: int, eyes=None) -> list:

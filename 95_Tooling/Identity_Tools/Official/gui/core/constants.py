@@ -41,8 +41,9 @@ Settings / parameters
   Netpbm images for fingerprint,
   iris, face, periocular, ear, palmprint, finger_vein, palm_vein, knuckle and
   hand_geometry; BRVID for video and gait; CSV
-  for signature, keystroke, dna, saliva, breath and ecg. A modality with no entry
-  gets no filter.
+  for signature, keystroke, dna, saliva, breath and ecg.
+- KIND_FILETYPES -- Filters by file kind (image, sound, video, recording)
+  for the experimental modalities, which have no entry of their own.
 
 Edge cases
 ----------
@@ -114,6 +115,14 @@ _MODALITY_FILETYPES = {
     "palm_vein": [("Palm-vein images", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
     "knuckle": [("Knuckle crops", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
     "ecg": [("ECG recordings", "*.csv")],
+}
+# Filters for a modality with no entry above (the experimental ones), by the
+# kind of file biometrics.engine.catalogue says it is read from.
+KIND_FILETYPES = {
+    "image": [("Pictures", "*.jpg *.jpeg *.png *.bmp *.tif *.tiff *.pgm *.pbm *.ppm")],
+    "sound": [("WAV audio", "*.wav")],
+    "video": [("BRVID clips", "*.brvid")],
+    "recording": [("CSV recordings", "*.csv")],
 }
 
 

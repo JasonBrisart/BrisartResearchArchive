@@ -34,7 +34,7 @@ Public interface:
   A synthetic front-facing face crop, likewise.
 - SAMPLE_FILES / write_samples(output_dir, seed, modalities=None) -- File
   suffix and writer per modality, and one call that writes
-  ``<seed>_<modality><suffix>`` for each requested modality (all nineteen by
+  ``<seed>_<modality><suffix>`` for each requested modality (all fifty by
   default); used by the CLI's make-samples and the desktop's Make Samples.
 - write_iris_capture(path, seed, capture=0) / write_face_capture(path, seed,
   capture=0) -- Repeat captures of an eye or face, varied the way a second
@@ -51,7 +51,8 @@ Public interface:
   clip of the synthetic person's face moving slightly, as a live head does;
   later clips are framed and lit differently.
 - CAPTURE_FILES -- File suffix and writer(path, seed, capture) for all
-  nineteen modalities; used by biometrics/engine/benchmark.py and
+  fifty modalities (the thirty-one experimental ones from
+  biometrics.samples.experimental_samples); used by biometrics/engine/benchmark.py and
   biometrics/samples/dataset.py.
 
 The capture generators for fingerprint, voice and video are separate from
@@ -162,7 +163,7 @@ import random
 from pathlib import Path
 
 from biometrics.codecs import pgm, video, wave_tools
-from biometrics.samples import body_samples, record_samples
+from biometrics.samples import body_samples, experimental_samples, record_samples
 
 DEFAULT_IMAGE_SIZE = 128
 DEFAULT_SAMPLE_RATE = 8000
@@ -483,6 +484,7 @@ SAMPLE_FILES = {
     "knuckle": (".pgm", body_samples.write_knuckle_sample),
     "ecg": (".csv", record_samples.write_ecg_sample),
 }
+SAMPLE_FILES.update(experimental_samples.WRITERS)
 
 
 # ---------------------------------------------------------------- repeat captures
@@ -705,6 +707,7 @@ CAPTURE_FILES = {
     "knuckle": (".pgm", body_samples.write_knuckle_sample),
     "ecg": (".csv", record_samples.write_ecg_sample),
 }
+CAPTURE_FILES.update(experimental_samples.WRITERS)
 
 
 def write_samples(output_dir, seed: str, modalities=None) -> list:

@@ -110,7 +110,7 @@ class PreferencesTests(unittest.TestCase):
 class ScanPartsTests(unittest.TestCase):
     def test_every_part_is_scanned_by_default_and_unknown_names_are_dropped(self):
         self.assertEqual(preferences._clean(None)["scan_parts"], list(preferences.SCAN_PARTS))
-        self.assertEqual(preferences._clean({"scan_parts": ["ear", "bogus", "iris"]})["scan_parts"], ["iris", "ear"])
+        self.assertEqual(preferences._clean({"scan_parts": ["ear", "bogus", "iris"]})["scan_parts"], ["ear", "iris"])
         self.assertEqual(preferences._clean({"scan_parts": []})["scan_parts"], [])
 
 
