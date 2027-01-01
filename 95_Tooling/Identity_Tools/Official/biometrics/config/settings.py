@@ -14,6 +14,8 @@ biometrics/engine/modalities.py (DEFAULT_THRESHOLDS).
 
 Public interface:
 - ensure_data_dirs()
+- ATTEMPT_FILE_NAME -- Name of the verification attempt record inside
+  DATA_DIR, shared by the command line and the desktop.
 
 Communication / relationships
 -----------------------------
@@ -23,11 +25,13 @@ Standard library: pathlib.
 Imported by:
 - biometrics/app.py
 - gui/tabs/tab_biometrics.py
-Covered by tests: no test file imports this module directly.
+Covered by tests: biometrics/tests/test_verify_command.py (ATTEMPT_FILE_NAME).
 
 Settings / parameters
 ---------------------
 - APP_NAME = "Biometrics" -- tool name. Not read by other modules.
+- ATTEMPT_FILE_NAME = "verification_attempts.json" -- in DATA_DIR; read and
+  written by biometrics/engine/attempt_guard.py.
 - APP_VERSION = __version__ -- re-exported ecosystem version from version.py.
   Not read by other modules.
 - DATA_DIR = Path("data") -- root of all biometrics runtime data, relative to
@@ -79,6 +83,7 @@ IDENTITY_DIR = DATA_DIR / "identities"
 TEMPLATE_DIR = DATA_DIR / "templates"
 REPORT_DIR = DATA_DIR / "reports"
 SAMPLE_DIR = DATA_DIR / "samples"
+ATTEMPT_FILE_NAME = "verification_attempts.json"
 
 TEMPLATE_WIDTH = 64
 TEMPLATE_HEIGHT = 64

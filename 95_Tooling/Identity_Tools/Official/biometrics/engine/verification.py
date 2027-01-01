@@ -13,8 +13,19 @@ Public interface:
   a record's stored template for ``modality``.
 - verify_identity(record, probe_sources, master_key, thresholds=None,
   require_all=True, allow_static=False, use_fusion=False,
-  skip_attack_check=False) -- Verify several modalities at once, by the
+  skip_attack_check=False, calibration=None, clearance="standard",
+  reject_replays=False) -- Verify several modalities at once, by the
   all-must-match, any-may-match or combined-score rule.
+- verify_guarded(guard, record, probe_sources, master_key, **options) --
+  verify_identity() behind an attempt guard: the attempt is charged first, an
+  identity over its limit is refused, and above standard clearance (or with
+  reject_replays) a probe file presented before is refused without being
+  compared. The one entry point the command line and the desktop use.
+- is_replay(modality, stored_vectors, probe_vector, scores) -- Whether a
+  probe is a stored capture or a copy altered too little to be a new one.
+- REPLAY_SCORE, REPLAY_EXEMPT, NEAR_COPY_EXEMPT -- The score at or above which
+  a probe counts as a replay, the modalities exempt from the check, and the
+  modalities checked for an exact copy only.
 
 Design notes:
 
@@ -64,19 +75,34 @@ Depends on (project modules):
 - crypto.context (crypto/context.py)
 - crypto.envelope (crypto/envelope.py)
 - crypto.errors (crypto/errors.py)
-Standard library: none.
+Standard library: math.
 Imported by:
 - biometrics/app.py
+- biometrics/engine/spoof_trials.py (is_replay, REPLAY_SCORE)
 - gui/tabs/tab_biometrics.py
-Covered by tests: biometrics/tests/test_liveness.py,
+Covered by tests: biometrics/tests/test_attempt_guard.py,
+biometrics/tests/test_verify_command.py, biometrics/tests/test_spoof_trials.py,
+biometrics/tests/test_liveness.py,
 biometrics/tests/test_multimodal_flow.py,
 biometrics/tests/test_sealed_biometrics_flow.py,
 biometrics/tests/test_enrolment_checks_flow.py.
 
 Settings / parameters
 ---------------------
-No module-level constants. Tunable defaults are exposed as
-keyword arguments:
+- REPLAY_SCORE = 0.998 -- A probe scoring this or more against a stored
+  capture is refused as a replay. In the 1.54.0 trials (6 synthetic people x
+  3 captures, fifty modalities), two different captures of one person scored
+  at most 0.9949 against each other for forty-seven of the readers (finger
+  vein 0.9976, face 0.99987; DNA is exempt), and the smallest alteration of a
+  stored capture -- a brightness step, a few nudged samples, the decimals of
+  a table nudged in the seventh place -- scored at least 0.9990.
+- REPLAY_EXEMPT = ("dna",) -- One person's allele calls repeat exactly.
+- NEAR_COPY_EXEMPT = ("face", "finger_vein") -- Refused as replays only when
+  the features equal a stored capture's exactly: their genuine recaptures
+  score (up to 0.99987 and 0.9976 in the trials) too close to an altered
+  copy's for any line to separate them.
+
+Tunable defaults are exposed as keyword arguments:
 - verify_modality(threshold=None)
 - verify_modality(allow_static=False)
 - verify_identity(thresholds=None)
@@ -88,9 +114,10 @@ keyword arguments:
   any other level makes the combined decision decide.
 - verify_modality / verify_identity(skip_attack_check=False)
 - verify_modality / verify_identity(reject_replays=False) -- refuse a probe
-  whose features equal a stored capture's exactly (``"replayed": True``,
-  score 0). Always on above the standard clearance level. DNA is exempt
-  (REPLAY_EXEMPT): one person's allele calls repeat exactly.
+  whose features equal a stored capture's, or score REPLAY_SCORE (0.998) or
+  more against it (``"replayed": True``, score 0). Always on above the
+  standard clearance level. DNA is exempt (REPLAY_EXEMPT): one person's
+  allele calls repeat exactly.
 
 Edge cases
 ----------
@@ -125,6 +152,18 @@ Edge cases
   before any probe is read.
 - verify_identity() raises VerificationError: "at least one probe source is
   required."
+- verify_modality() raises VerificationError: "the {...} comparison for {...}
+  produced {...}, which is not a score between 0 and 1; refusing to decide on
+  it." for a NaN, infinite, out-of-range, boolean or non-numeric score.
+- verify_identity() raises VerificationError above ``standard`` clearance if
+  allow_static or skip_attack_check is set, or a threshold for a probed
+  modality is below its default (or not a finite number): the checks a
+  clearance level relies on cannot be switched off or loosened there. A
+  higher threshold is always allowed.
+- verify_guarded() raises attempt_guard.LockedOut while the identity is
+  locked (nothing is compared), VerificationError as verify_identity does
+  (the attempt stays counted), and OSError for a probe file it cannot read
+  (before anything is counted).
 - _check_video_liveness(): translates LivenessError into VerificationError;
   other exceptions may still propagate.
 - _check_video_liveness(): translates video_codec.VideoFormatError into
@@ -143,6 +182,15 @@ Known limitations
   establish that a moving probe is a live person rather than a replay.
 - Tracked in docs/KNOWN_ISSUES.md: KI-001: Video liveness threshold is
   uncalibrated against real camera hardware
+- The replay check catches a stored capture and copies altered only a
+  little. A copy altered more (a larger brightness change, a re-encode, a
+  crop) that still scores as a match is not a replay to this check; the
+  spoof-trials command reports how much alteration gets through (KI-055).
+- A score of REPLAY_SCORE or more between two different captures of one
+  person would be refused as a replay. None did in the synthetic trials
+  outside the two readers in NEAR_COPY_EXEMPT; real captures were not tried,
+  and two webcam frames taken a moment apart may score higher than any
+  synthetic recapture did. Face and finger vein get no near-copy check at all.
 - Security rests on BSR2, a custom research construction that has not been
   independently audited (see docs/SECURITY.md); do not treat it as a
   replacement for vetted, audited cryptography.
@@ -200,6 +248,24 @@ def _check_video_liveness(probe_path, allow_static: bool) -> dict:
 # identical from one sample to the next, so an exact match proves nothing.
 REPLAY_EXEMPT = ("dna",)
 
+# A copy of a stored capture altered by one brightness step, a few nudged
+# samples or a rounded last digit is not exactly the stored numbers, yet it
+# scores 1.0 (at least 0.9990 across the modalities in the 1.54.0 trials).
+# Two different synthetic captures of one person scored at most 0.9949 against
+# each other there, for every reader but face and finger vein (below).
+# Comparing only for exact equality, as 1.53.1 did, let such copies through;
+# this line sits between the two.
+REPLAY_SCORE = 0.998
+
+# Readers whose genuine recaptures score so close to 1.0 that no line separates
+# them from an altered copy: in the 1.54.0 trials (6 people x 3 captures) face
+# recaptures scored up to 0.99987 while a copy with noise of one grey level
+# scored 0.99980, and finger vein recaptures up to 0.9976, 0.0004 under
+# REPLAY_SCORE. A line here would turn real people away, so these two are
+# refused as replays only when their features equal a stored capture's exactly
+# (KI-055).
+NEAR_COPY_EXEMPT = ("face", "finger_vein")
+
 
 def _same_vector(a: list, b: list) -> bool:
     if len(a) != len(b):
@@ -208,6 +274,24 @@ def _same_vector(a: list, b: list) -> bool:
         return all(float(x) == float(y) for x, y in zip(a, b))
     except (TypeError, ValueError, OverflowError):
         return False
+
+
+def is_replay(modality: str, stored_vectors: list, probe_vector: list, scores: list) -> bool:
+    """Whether the probe is a stored capture, or a copy of one altered too little to be a new capture."""
+    if modality in REPLAY_EXEMPT:
+        return False
+    if any(_same_vector(vector, probe_vector) for vector in stored_vectors):
+        return True
+    return modality not in NEAR_COPY_EXEMPT and max(scores) >= REPLAY_SCORE
+
+
+def _valid_scores(modality: str, identity_id: str, scores: list) -> None:
+    for score in scores:
+        if (isinstance(score, bool) or not isinstance(score, (int, float))
+                or not math.isfinite(score) or not 0.0 <= score <= 1.0):
+            raise VerificationError(
+                f"the {modality} comparison for {identity_id!r} produced {score!r}, which is "
+                f"not a score between 0 and 1; refusing to decide on it.")
 
 
 def verify_modality(
@@ -324,10 +408,11 @@ def verify_modality(
             f"compared with the current {modality} features ({exc}); it was "
             f"probably created by an earlier version, so enrol {modality} again."
         ) from exc
-    if (reject_replays and modality not in REPLAY_EXEMPT
-            and any(_same_vector(vector, probe_vector) for vector in stored_vectors)):
-        # Two real captures never extract to exactly the same numbers; a probe
-        # that does is the enrolment file (or a copy of it) presented again.
+    _valid_scores(modality, record["identity_id"], scores)
+    if reject_replays and is_replay(modality, stored_vectors, probe_vector, scores):
+        # Two real captures never extract to the same numbers or score this
+        # high against each other; a probe that does is the enrolment file
+        # (or a copy of it, even one altered slightly) presented again.
         return {"modality": modality, "score": 0.0, "threshold": threshold,
                 "matched": False, "replayed": True, "captures": len(stored_vectors)}
     best = max(range(len(scores)), key=lambda i: scores[i])
@@ -348,6 +433,24 @@ def verify_modality(
     if attack_result is not None:
         result["presentation_attack"] = attack_result
     return result
+
+
+def _refuse_weakening(probe_sources, thresholds, allow_static, skip_attack_check) -> None:
+    """Above ``standard`` clearance the checks that make the level mean something cannot be loosened."""
+    if allow_static:
+        raise VerificationError("allow_static turns the video liveness gate off; it cannot be "
+                                "used above standard clearance.")
+    if skip_attack_check:
+        raise VerificationError("skip_attack_check turns the presentation-attack screen off; it "
+                                "cannot be used above standard clearance.")
+    for modality, value in thresholds.items():
+        if modality in probe_sources and modality in modalities.DEFAULT_THRESHOLDS:
+            default = modalities.default_threshold(modality)
+            if (isinstance(value, bool) or not isinstance(value, (int, float))
+                    or not math.isfinite(value) or value < default):
+                raise VerificationError(
+                    f"the {modality} threshold {value!r} is below the default {default}; above "
+                    f"standard clearance a threshold can only be raised.")
 
 
 def verify_identity(
@@ -390,6 +493,8 @@ def verify_identity(
     if not probe_sources:
         raise VerificationError("at least one probe source is required.")
     thresholds = thresholds or {}
+    if clearance != "standard":
+        _refuse_weakening(probe_sources, thresholds, allow_static, skip_attack_check)
     results = []
     for modality, probe_path in probe_sources.items():
         results.append(
@@ -421,3 +526,38 @@ def verify_identity(
         "decision": decision,
         "fusion": combined,
     }
+
+
+def verify_guarded(guard, record: dict, probe_sources: dict, master_key: bytes, **options) -> dict:
+    """verify_identity() behind an attempt guard: counted, locked out, and refusing repeated files.
+
+    The attempt is charged before the probe is judged (AttemptGuard.begin),
+    so starting many verifications at once, or stopping one after it has
+    shown its score, gains nothing. Raises attempt_guard.LockedOut while the
+    identity is locked, VerificationError as verify_identity does (the
+    attempt stays counted), and OSError if a probe file cannot be read
+    (before anything is counted).
+
+    ``options`` are verify_identity's keyword arguments. Above ``standard``
+    clearance, or with reject_replays, a probe file presented before for
+    this identity is refused without comparing it: the result then has
+    ``"replayed_files"`` (the modalities), ``"matched"`` False, no per-modality
+    results and ``"fusion"`` None. Every other result carries ``"guard"``: the
+    failure count, lockout time and lockout count after this attempt.
+    """
+    identity_id = record["identity_id"]
+    digests = guard.probe_digests(master_key, probe_sources)
+    guard.begin(identity_id)
+    reject = bool(options.get("reject_replays")) or options.get("clearance", "standard") != "standard"
+    repeated = guard.repeated(identity_id, digests) if reject else []
+    if repeated:
+        state = guard.finish(identity_id, False, digests)
+        return {"identity_id": identity_id, "results": [], "matched": False, "decision": "replayed_file",
+                "fusion": None, "replayed_files": repeated, "guard": state}
+    try:
+        result = verify_identity(record, probe_sources, master_key, **options)
+    except VerificationError:
+        guard.finish(identity_id, False, digests)
+        raise
+    result["guard"] = guard.finish(identity_id, result["matched"], digests)
+    return result

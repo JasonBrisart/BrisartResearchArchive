@@ -13,6 +13,7 @@ Public interface:
   arguments, missing files).
 - command_make_samples(args)
 - command_fuzz(args) -- Fuzz readers and matchers; exit 1 on findings.
+- command_spoof_trials(args) -- Try to fool each reader; exit 1 on defects.
 - command_unlock(args) -- Clear an identity's failed-attempt lockout.
 - command_make_dataset(args) / command_check_dataset(args) -- Write a
   synthetic data set, and check one against its manifest
@@ -90,8 +91,8 @@ Depends on (project modules):
   (biometrics/identity/encryption_migration.py)
 - biometrics.config.settings (biometrics/config/settings.py)
 - biometrics.engine.enrollment (biometrics/engine/enrollment.py)
-- biometrics.engine.attempt_guard, benchmark, evaluation, fusion, fuzzing
-  (biometrics/engine/)
+- biometrics.engine.attempt_guard, benchmark, evaluation, fusion, fuzzing,
+  spoof_trials, verification (biometrics/engine/)
 - biometrics.samples.dataset, sample_generator (biometrics/samples/)
 - biometrics.features.capture_quality, presentation_attack
   (biometrics/features/)
@@ -193,16 +194,23 @@ Commands (each takes the options listed under it):
   - --calibration FILE: use calibrated likelihood-ratio fusion.
   - --reject-replays (flag; always on above standard clearance): refuse a
     probe file presented before for this identity, or one whose features
-    equal an enrolment capture's exactly.
-  Every verify is counted by biometrics/engine/attempt_guard.py: after 5
-  failures in 15 minutes the identity is locked out for 15 minutes, doubling
-  on each further lockout up to a day. The state is ATTEMPT_FILE_NAME in the
-  data folder.
+    equal an enrolment capture's, or score 0.998 or more against it (a copy
+    altered too little to be a new capture).
+  Every verify goes through verification.verify_guarded and is counted by
+  biometrics/engine/attempt_guard.py before it is judged: after 5 attempts
+  without a match in 15 minutes the identity is locked out for 15 minutes,
+  doubling on each further lockout up to a day. The state is
+  settings.ATTEMPT_FILE_NAME in the data folder, shared with the desktop.
 - unlock -- clear an identity's lockout; asks for the keyring passphrase.
 - fuzz -- feed damaged and random input to every reader, quality check,
   attack screen and compare() (biometrics/engine/fuzzing.py); exits 1 if
   anything fails the wrong way. --modalities, --iterations (200), --seed,
   --time-limit (5 s), --workers (1; one modality per process), --report-json.
+- spoof-trials -- try to fool every reader the way a person holding a
+  captured sample would (biometrics/engine/spoof_trials.py): the enrolled
+  capture and altered copies of it, blends of two people, empty and foreign
+  probes, and screen and print attacks. --modalities, --people (6),
+  --captures (3), --seed, --workers (1), --report-json; exits 1 on defects.
 - quality -- check captures without enrolling; the same modality options as
   enroll. Prints OK or PROBLEM with the measures for each file; exits 1 if
   any file has a problem.
@@ -411,7 +419,7 @@ from pathlib import Path
 
 from biometrics.config import settings
 from biometrics.engine import (attempt_guard, benchmark, enrollment, evaluation, fusion, fuzzing,
-                               modalities, verification)
+                               modalities, spoof_trials, verification)
 from biometrics.engine import attachments as attachment_engine
 from biometrics.engine import bulk_attachments
 from biometrics.engine import catalogue
@@ -664,6 +672,24 @@ def command_fuzz(args) -> int:
     return 0 if not report["findings"] else 1
 
 
+def command_spoof_trials(args) -> int:
+    """Try to fool each reader with replays, morphs, empty and foreign probes; exit 1 on defects."""
+    names = args.modalities or None
+    print(f"trying to fool {', '.join(names) if names else 'all modalities'} with {args.people} "
+          f"synthetic people x {args.captures} captures ...", flush=True)
+    try:
+        report = spoof_trials.run(names, people=args.people, captures=args.captures,
+                                  seed=args.seed, workers=args.workers)
+    except spoof_trials.SpoofTrialError as exc:
+        raise AppError(str(exc)) from exc
+    for line in spoof_trials.summary_lines(report):
+        print(line)
+    if args.report_json:
+        atomic_write_json(args.report_json, report)
+        print(f"wrote {args.report_json}")
+    return 0 if not report["defects"] else 1
+
+
 def command_enroll(args) -> int:
     modality_sources = _modality_sources(args)
     keyring = _load_or_create_keyring()
@@ -752,28 +778,25 @@ def command_auto_profiles(args) -> int:
     return 0
 
 
-ATTEMPT_FILE_NAME = "verification_attempts.json"
-
 # Fast modalities a plain ``benchmark`` run uses; images and gait can be added
 # with --modalities at about a second per capture.
 BENCHMARK_DEFAULT_MODALITIES = ("keystroke", "signature", "hand_geometry", "breath", "saliva", "dna")
 
 
 def _attempt_guard() -> attempt_guard.AttemptGuard:
-    return attempt_guard.AttemptGuard(settings.DATA_DIR / ATTEMPT_FILE_NAME)
+    return attempt_guard.AttemptGuard(settings.DATA_DIR / settings.ATTEMPT_FILE_NAME)
 
 
-def _record_attempt(guard, identity_id: str, matched: bool, digests: dict) -> None:
-    try:
-        state = guard.record(identity_id, matched, digests)
-    except attempt_guard.LockedOut as exc:
-        raise AppError(str(exc)) from exc
-    if not matched:
-        left = attempt_guard.MAX_FAILURES - state["failures"]
-        if state["failures"] == 0:
-            print(f"too many failed attempts: {identity_id!r} is now locked out.")
-        elif left <= 2:
-            print(f"warning: {left} more failed attempt(s) will lock {identity_id!r} out.")
+def _warn_about_attempts(identity_id: str, result: dict) -> None:
+    """Tell the user how many failed attempts are left before the identity locks."""
+    if result["matched"]:
+        return
+    state = result["guard"]
+    left = attempt_guard.MAX_FAILURES - state["failures"]
+    if state["failures"] == 0:
+        print(f"too many failed attempts: {identity_id!r} is now locked out.")
+    elif left <= 2:
+        print(f"warning: {left} more failed attempt(s) will lock {identity_id!r} out.")
 
 
 def command_unlock(args) -> int:
@@ -809,34 +832,27 @@ def command_verify(args) -> int:
             calibration = fusion.load_calibration(args.calibration)
         except fusion.FusionError as exc:
             raise AppError(str(exc)) from exc
-    guard = _attempt_guard()
-    try:
-        guard.check(args.identity_id)
-        digests = guard.probe_digests(master_key, probe_sources)
-    except attempt_guard.LockedOut as exc:
-        raise AppError(str(exc)) from exc
-    except OSError as exc:
-        raise AppError(f"cannot read a probe: {exc}") from exc
     reject_replays = args.reject_replays or args.clearance != "standard"
-    repeated = guard.repeated(args.identity_id, digests) if reject_replays else []
-    if repeated:
-        _record_attempt(guard, args.identity_id, False, digests)
-        print(f"REPLAYED PROBE: the same {', '.join(repeated)} file was presented before "
-              f"for {args.identity_id!r}; a new capture is needed.")
-        print("overall: NO MATCH")
-        return 1
     try:
-        result = verification.verify_identity(
-            record, probe_sources, master_key, require_all=not args.any_match,
+        result = verification.verify_guarded(
+            _attempt_guard(), record, probe_sources, master_key, require_all=not args.any_match,
             allow_static=args.allow_static, use_fusion=args.fusion,
             skip_attack_check=args.skip_attack_check,
             calibration=calibration, clearance=args.clearance,
             reject_replays=reject_replays,
         )
-    except verification.VerificationError as exc:
-        _record_attempt(guard, args.identity_id, False, digests)
+    except attempt_guard.LockedOut as exc:
         raise AppError(str(exc)) from exc
-    _record_attempt(guard, args.identity_id, result["matched"], digests)
+    except OSError as exc:
+        raise AppError(f"cannot read a probe or save the attempt record: {exc}") from exc
+    except verification.VerificationError as exc:
+        raise AppError(str(exc)) from exc
+    _warn_about_attempts(args.identity_id, result)
+    if result.get("replayed_files"):
+        print(f"REPLAYED PROBE: the same {', '.join(result['replayed_files'])} file was presented "
+              f"before for {args.identity_id!r}; a new capture is needed.")
+        print("overall: NO MATCH")
+        return 1
     report = report_writer.build_verification_report(result)
     report_writer.write_report(settings.REPORT_DIR, report)
     for modality_result in result["results"]:
@@ -849,8 +865,8 @@ def command_verify(args) -> int:
             )
             continue
         if modality_result.get("replayed"):
-            print(f"{modality_result['modality']}: REPLAYED (the probe's features equal a "
-                  f"stored capture's exactly)")
+            print(f"{modality_result['modality']}: REPLAYED (the probe is a stored "
+                  f"capture, or a copy altered too little to be a new one)")
             continue
         attack = modality_result.get("presentation_attack")
         if attack is not None and attack["is_attack"]:
@@ -1715,6 +1731,24 @@ def build_parser() -> argparse.ArgumentParser:
                       help="fuzz this many modalities at once in separate processes (default 1).")
     fuzz.add_argument("--report-json", default=None, help="write every finding as JSON here.")
     fuzz.set_defaults(handler=command_fuzz)
+
+    spoof = subparsers.add_parser(
+        "spoof-trials", help="try to fool every reader with replays, altered copies, morphs, empty and "
+                             "foreign probes and screen attacks; report defects.",
+    )
+    spoof.add_argument("--modalities", nargs="+", default=None, choices=sorted(sample_generator.CAPTURE_FILES),
+                       help="modalities to try (default: all).")
+    spoof.add_argument("--people", type=int, default=6,
+                       help=f"synthetic people per modality, {spoof_trials.MIN_PEOPLE} to "
+                            f"{spoof_trials.MAX_PEOPLE} (default 6).")
+    spoof.add_argument("--captures", type=int, default=3,
+                       help=f"captures per person, {spoof_trials.MIN_CAPTURES} to "
+                            f"{spoof_trials.MAX_CAPTURES} (default 3).")
+    spoof.add_argument("--seed", default="spoof", help="seed for the synthetic people and alterations.")
+    spoof.add_argument("--workers", type=int, default=1,
+                       help="try this many modalities at once in separate processes (default 1).")
+    spoof.add_argument("--report-json", default=None, help="write the full report as JSON here.")
+    spoof.set_defaults(handler=command_spoof_trials)
 
     unlock = subparsers.add_parser(
         "unlock", help="clear an identity's lockout after failed verifications (needs the passphrase).",

@@ -163,25 +163,67 @@ whole verification under fusion at any level.
 
 ## Repeated attempts and replayed probes
 
-Every `verify` on the command line is counted per identity. Five failures
-within 15 minutes lock that identity out for 15 minutes; each further lockout
-before a successful verification doubles, up to a day. A successful
-verification clears the count. `python cli.py biometrics unlock <id>` clears
-a lockout and asks for the keyring passphrase. This limits guessing and
-hill-climbing (nudging a probe and keeping changes that raise the score).
-The count lives in `data/verification_attempts.json`; a damaged file locks
-every identity until `unlock` rather than silently starting over.
+Every `verify`, on the command line and in the desktop, is counted per
+identity, and counted before it is judged: the attempt is written down as a
+failure first and erased if it matches. Five attempts without a match within
+15 minutes lock that identity out for 15 minutes; the sixth is refused. Each
+further lockout before a successful verification doubles, up to a day. A
+successful verification clears the count. `python cli.py biometrics unlock
+<id>` clears a lockout and asks for the keyring passphrase. Because the count
+comes first, starting many verifications at once, or stopping one after it
+has printed its score, gains nothing: this limits guessing and hill-climbing
+(nudging a probe and keeping changes that raise the score). The count lives in
+`data/verification_attempts.json`, guarded by a lock file beside it. A damaged
+file, a time or count in it that is not a number, or a lock that cannot be
+taken locks the identity until `unlock` rather than silently starting over.
 
 `--reject-replays`, always on at `elevated` and `high` clearance, refuses:
 
 - a probe file presented before for that identity (the tool remembers a
   keyed fingerprint of the last 200 probe files, never the files);
-- a probe whose features equal a stored enrolment capture's exactly, which
-  real captures never do. DNA is exempt: one person's allele calls repeat.
+- a probe whose features equal a stored enrolment capture's, or that scores
+  0.998 or more against it. In the synthetic trials two different captures of
+  one person scored at most 0.9949 against each other, and a stored capture
+  with one brightness step added, a few samples nudged or the decimals of a
+  table nudged in the seventh place scored 0.9990 or more. DNA is exempt: one
+  person's allele calls repeat. Face and finger vein are refused only for an
+  exact copy, because their genuine recaptures scored 0.99987 and 0.9976,
+  too close to an altered copy for a line to separate them (KI-055).
+
+At `elevated` and `high` clearance the checks the level relies on cannot be
+loosened: `--allow-static`, `--skip-attack-check` and a `--threshold` below a
+modality's default are refused. A score that is not a number from 0 to 1 is
+refused at every level.
 
 Someone with write access to the data folder can delete the count; this
-protects the tool's own entry points, not the files. The desktop does not
-use either check yet (KI-034).
+protects the tool's own entry points, not the files. The desktop counts and
+locks out, but does not offer clearance levels or replay refusal (KI-031,
+KI-034).
+
+## Trying to fool the readers
+
+`python cli.py biometrics spoof-trials` plays the part of someone holding a
+captured sample. For each modality it makes synthetic people and then tries:
+the enrolled capture presented again, and copies of it altered a little more
+each time (brightness steps and noise for pictures and video, nudged samples
+and gain for audio, nudged numbers for tables); a blend of two people
+presented against each of them; an empty probe; a capture of another
+modality in the same file type; and, for the screened camera modalities, a
+screen replay, a halftone print, a wide-spacing grid, and a grid over only a
+quarter of an enlarged picture. It also checks that no genuine recapture is
+refused as a replay, that no score leaves 0 to 1, and that a capture scores
+at least 0.999 against itself.
+
+Findings come in two kinds. A **defect** is a trial that must never succeed
+and makes the command exit 1: an exact or barely altered replay that is not
+refused, a genuine capture refused as a replay, an empty or foreign probe that
+matches, a screen attack the screen misses. A **measurement** is a number to
+read and not a fault: the zero-effort false-accept rate, how many blends score
+above the threshold, and the smallest alteration that still passes as a fresh
+capture. `--modalities`, `--people` (default 6), `--captures` (default 3),
+`--seed`, `--workers` and `--report-json` are available. Everything is
+synthetic: a clean run shows the code handles these tricks on generated data,
+not that a real camera or scanner is hard to fool (KI-036, KI-055, KI-056).
 
 ## Fuzzing the readers and matchers
 

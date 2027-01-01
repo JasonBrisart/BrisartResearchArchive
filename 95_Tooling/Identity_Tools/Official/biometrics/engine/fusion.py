@@ -107,8 +107,13 @@ Edge cases
 - fuse() raises FusionError for an empty result list or an unknown level.
 - With a calibration that lacks one of the results' modalities, fuse()
   raises FusionError naming it, rather than mixing two scales.
-- A score outside [0, 1] is clamped before its margin is taken; a threshold
-  of exactly 1.0 gives a margin of 0 at a perfect score and below.
+- fuse() raises FusionError for a result whose score is not a number from 0
+  to 1, or whose threshold is not a number above 0 and at most 1 (NaN,
+  infinity, a boolean, None, out of range). Before 1.54.0 a NaN score was
+  clamped to a perfect one by margin() and matched; an infinite or
+  out-of-range one was silently clamped. margin() itself still clamps, for
+  callers that pass it a score directly; a threshold of exactly 1.0 gives a
+  margin of 0 at a perfect score and below.
 - load_calibration() raises FusionError for a missing file, the wrong format,
   or a non-finite or non-positive number.
 - save_calibration() keeps entries already in the file for other modalities.
@@ -339,6 +344,24 @@ def save_calibration(path, entries: dict) -> None:
         raise
 
 
+def _check_result(result: dict) -> None:
+    """Refuse a score or threshold that is not a number in range.
+
+    margin() clamps with min() and max(), which return their first argument
+    when the other is NaN, so a NaN score used to come out as a perfect one
+    and an infinite or out-of-range one was silently clamped.
+    """
+    for field in ("score", "threshold"):
+        value = result.get(field)
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) or not 0.0 <= value <= 1.0):
+            raise FusionError(f"the {result.get('modality')!r} result has a {field} of "
+                              f"{value!r}, which is not a number from 0 to 1.")
+    if result["threshold"] <= 0.0:
+        raise FusionError(f"the {result.get('modality')!r} result has a threshold of 0; "
+                          "every score would pass it.")
+
+
 def _blocked(result: dict) -> bool:
     if result.get("replayed"):
         return True
@@ -361,6 +384,7 @@ def fuse(results: list, calibration: dict = None, clearance: str = "standard") -
     weights, members, blocked = {}, {}, []
     for result in results:
         modality = result["modality"]
+        _check_result(result)
         if calibration is not None and calibration:
             entry = calibration.get(modality)
             if entry is None:

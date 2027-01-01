@@ -63,7 +63,9 @@ Depends on (project modules):
 - gui.widgets.path_panel (gui/widgets/path_panel.py)
 - biometrics.config.settings (biometrics/config/settings.py)
 - biometrics.engine.enrollment (biometrics/engine/enrollment.py)
-- biometrics.engine.verification (biometrics/engine/verification.py)
+- biometrics.engine.attempt_guard, verification (biometrics/engine/; Verify
+  goes through verification.verify_guarded, so it is counted and locked out
+  like the command line's)
 - biometrics.engine.attachments (biometrics/engine/attachments.py)
 - biometrics.engine.bulk_attachments (biometrics/engine/bulk_attachments.py)
 - biometrics.identity.keyring_access (biometrics/identity/keyring_access.py)
@@ -91,12 +93,20 @@ Edge cases
   BiometricsTab._refresh_list(), BiometricsTab._remove_selected_attachment(),
   BiometricsTab._verify(): catches IdentityStoreError and handles it in place;
   it does not propagate to the caller.
+- BiometricsTab._verify(): an identity over its attempt limit
+  (attempt_guard.LockedOut) and a VerificationError reach the error dialog
+  through the background runner's error callback. Every desktop verify counts
+  as an attempt, as on the command line.
 - _save_new_keyring(): lets AtomicWriteError propagate; the create branch of
   _ensure_keyring() reports it as "Could not create keyring" through its error
   callback, and no partially written keyring.json is left behind.
 
 Known limitations
 -----------------
+- The desktop verifies at standard clearance with replay refusal off, as
+  the command line does by default, so it counts and locks out repeated
+  failures but never refuses a repeated probe file (KI-031). Verify was not
+  run on a display in 1.54.0.
 - The attachment list hides only the internal <bundle>.chunkN entries of a
   bundle that has a manifest (KI-007, fixed in 1.3.15, 1.4.6, and 1.10.6 as
   LTS-2028-1.3-COR-18). A plain attachment and a bundle that share a display
@@ -132,6 +142,7 @@ from gui.widgets.dialogs import (
 )
 from gui.widgets.path_panel import PathSelectionPanel
 from biometrics.config import settings as biometrics_settings
+from biometrics.engine import attempt_guard
 from biometrics.engine import enrollment as bio_enrollment
 from biometrics.engine import verification as bio_verification
 from biometrics.engine import attachments as bio_attachment_engine
@@ -494,11 +505,18 @@ class BiometricsTab(ttk.Frame):
             return
 
         def work():
-            return bio_verification.verify_identity(record, sources, master_key,
-                                                    require_all=not any_match, use_fusion=use_fusion)
+            guard = attempt_guard.AttemptGuard(
+                biometrics_settings.DATA_DIR / biometrics_settings.ATTEMPT_FILE_NAME)
+            return bio_verification.verify_guarded(guard, record, sources, master_key,
+                                                   require_all=not any_match, use_fusion=use_fusion)
 
         def on_success(result):
             lines = [f"Identity: {result['identity_id']}", ""]
+            if result.get("replayed_files"):
+                lines.append(f"REPLAYED PROBE: the same {', '.join(result['replayed_files'])} file "
+                             "was presented before; a new capture is needed.")
+                TextViewDialog(self, "Verification Result", "\n".join(lines))
+                return
             for modality_result in result["results"]:
                 attack = modality_result.get("presentation_attack")
                 if attack is not None and attack["is_attack"]:

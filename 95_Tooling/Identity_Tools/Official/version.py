@@ -27,7 +27,7 @@ Covered by tests: tests/test_cli_dispatcher.py.
 
 Settings / parameters
 ---------------------
-- __version__ = "1.53.1" -- the release version of this tree.
+- __version__ = "1.54.0" -- the release version of this tree.
 
 Edge cases
 ----------
@@ -54,5 +54,5 @@ Examples
     import version
 """
 
-__version__ = "1.53.1"
+__version__ = "1.54.0"
 

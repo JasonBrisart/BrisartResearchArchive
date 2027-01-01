@@ -41,7 +41,7 @@ shows only what is still outstanding.
 | [KI-030](#ki-030-calibrated-fusion-assumes-normal-score-models-and-the-shipped-workflow-fits-them-on-synthetic-people) | Calibrated fusion assumes normal score models, and the shipped workflow fits them on synthetic people | Medium | Open: Official only; needs real captures |
 | [KI-031](#ki-031-clearance-levels-and-calibrated-fusion-are-command-line-only) | Clearance levels and calibrated fusion are command-line only | Low | Open: Official only |
 | [KI-032](#ki-032-fingerprint-matching-drops-for-some-fingers-turned-more-than-about-5-degrees) | Fingerprint matching drops for some fingers turned more than about 5 degrees | Medium | Partly fixed in Official 1.16.0 |
-| [KI-034](#ki-034-the-desktop-does-not-lock-out-repeated-failures-or-refuse-replayed-probes) | The desktop does not lock out repeated failures or refuse replayed probes | Medium | Open: Official only |
+| [KI-034](#ki-034-the-desktop-does-not-refuse-replayed-probes) | The desktop does not refuse replayed probes | Medium | Open: Official only |
 | [KI-035](#ki-035-heic-webp-and-some-tiff-photos-are-not-read) | HEIC, WebP and some TIFF photos are not read | Low | Open: Official only |
 | [KI-036](#ki-036-cameras-and-scanners-were-not-tested-on-physical-devices) | Cameras and scanners were not tested on physical devices | Medium | Open: Official only |
 | [KI-037](#ki-037-the-desktop-has-no-camera-photo-import-or-badge-controls) | The desktop has no camera, photo import or badge controls | Low | Open: Official only |
@@ -55,6 +55,9 @@ shows only what is still outstanding.
 | [KI-049](#ki-049-brvid003-does-not-import-other-video-files-and-large-frames-are-slow-in-pure-python) | BRVID003 does not import other video files, and large frames are slow in pure Python | Medium | Open: Official only |
 | [KI-053](#ki-053-live-view-finds-faces-by-skin-colour) | Live View finds faces by skin colour | Medium | Open: Official only |
 | [KI-054](#ki-054-the-thirty-experimental-readers-are-tuned-on-synthetic-people-only-and-eye-movement-does-not-separate-them) | The thirty experimental readers are tuned on synthetic people only, and eye movement does not separate them | Medium | Open: Official only; needs real captures |
+| [KI-055](#ki-055-the-replay-check-catches-a-stored-capture-and-slightly-altered-copies-only) | The replay check catches a stored capture and slightly altered copies only | Medium | Open: Official only |
+| [KI-056](#ki-056-the-spoof-trials-use-synthetic-people-and-synthetic-attacks-only) | The spoof trials use synthetic people and synthetic attacks only | Medium | Open: Official only |
+| [KI-057](#ki-057-the-attack-screen-misses-faint-patterns-and-covers-eight-modalities-only) | The attack screen misses faint patterns and covers eight modalities only | Medium | Open: Official only |
 | [KI-051](#ki-051-eye-iris-and-ear-boxes-are-placed-by-face-proportions-and-iris-rarely-reads-from-a-webcam) | Eye, iris and ear boxes are placed by face proportions, and iris rarely reads from a webcam | Medium | Open: Official only |
 | [KI-052](#ki-052-camera-resolution-and-frame-rate-choices-were-not-run-on-physical-cameras) | Camera resolution and frame-rate choices were not run on physical cameras | Medium | Open: Official only |
 | [KI-050](#ki-050-automatic-profiles-and-live-strengthening-were-not-run-on-a-real-camera) | Automatic profiles and live strengthening were not run on a real camera | Medium | Open: Official only |
@@ -744,27 +747,33 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 
 ---
 
-## KI-034: The desktop does not lock out repeated failures or refuse replayed probes
+## KI-034: The desktop does not refuse replayed probes
 
 - **Reported date:** 2026-12-28
-- **Severity:** Medium (the command line's protection can be bypassed from
+- **Severity:** Medium (the command line's replay refusal can be bypassed from
   the desktop)
-- **Environment:** Official 1.16.0 and later; the desktop interface.
+- **Environment:** Official 1.16.0 and later; the desktop interface. Narrowed
+  in 1.54.0: the desktop now counts attempts and locks out.
 - **Component:** `gui/tabs/tab_biometrics.py`
 - **Steps to Reproduce:**
-  1. Fail `verify` five times for one identity on the command line; it is
-     locked out.
-  2. Verify the same identity in the desktop.
-- **Expected behavior:** The same lockout, and the same replay refusal at
-  elevated and high clearance.
-- **Actual behavior:** The desktop calls verification directly and neither
-  checks nor records attempts. It does not offer clearance levels either
-  (KI-031).
-- **Tried / Ruled out:** Not attempted in 1.16.0: the desktop tests cannot
-  run in the development environment without Tk.
-- **Next step:** Call `attempt_guard.AttemptGuard` around the desktop's
-  verification as `command_verify` does, with desktop tests on a machine
-  with Tk.
+  1. Verify an identity in the desktop with a capture that matches.
+  2. Verify it again with the same file, or with a copy of it altered by one
+     brightness step.
+- **Expected behavior:** The same replay refusal as `verify --reject-replays`,
+  at the levels that switch it on.
+- **Actual behavior:** Since 1.54.0 the desktop verifies through
+  `verification.verify_guarded`, so every attempt is counted before it is
+  judged and an identity is locked out after five attempts without a match,
+  on the same `verification_attempts.json` the command line uses. It still
+  verifies at standard clearance with replay refusal off, so a repeated
+  probe file is accepted again. It offers no clearance levels either
+  (KI-031). Before 1.54.0 it neither checked nor recorded attempts.
+- **Tried / Ruled out:** The guarded path is covered by
+  `biometrics/tests/test_attempt_guard.py` and the command line's use of it
+  by `biometrics/tests/test_verify_command.py`. The desktop dialog itself
+  was not run: the development environment has no Tk.
+- **Next step:** Add a replay-refusal choice and a clearance level to the
+  verify dialog, with desktop tests on a machine with Tk.
 
 ## KI-035: HEIC, WebP and some TIFF photos are not read
 
@@ -1290,6 +1299,97 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
 - **Next step:** Record real captures for each modality a lab has the
   device for, run `evaluate` on them, and replace the threshold; until then
   do not use an experimental modality to unlock anything.
+
+## KI-055: The replay check catches a stored capture and slightly altered copies only
+
+- **Reported date:** 2027-01-01
+- **Severity:** Medium
+- **Environment:** Official 1.54.0; all platforms; `verify --reject-replays`
+  and every verification above `standard` clearance.
+- **Component:** `biometrics/engine/verification.py` (`is_replay`,
+  `REPLAY_SCORE`)
+- **Steps to Reproduce:**
+  1. Enrol a capture, then present a copy of that file altered more than a
+     brightness step, a few nudged samples or a rounded last digit: a larger
+     brightness change, noise, gain, a re-encode or a crop.
+  2. Verify with `--reject-replays`.
+- **Expected behavior:** Any copy of a stored capture is refused.
+- **Actual behavior:** A probe is refused when it scores 0.998 or more against
+  a stored capture or extracts to the same numbers. In the synthetic trials
+  two different captures of one person scored at most 0.9949 against each
+  other, and the smallest alterations scored 0.9990 or more, so the line sits
+  between them. A copy altered enough to score below 0.998 but still above
+  the modality's threshold passes as a new capture; `spoof-trials` reports
+  the smallest alteration that does this for each modality. In the 1.54.0
+  run that was 21 of the 49 modalities it applies to (for the keystroke
+  table, nudging every number by 1e-2). Face and finger vein get only the
+  exact-copy check: their genuine recaptures scored 0.99987 and 0.9976, and a
+  face copy with noise of one grey level scored 0.99980, so no line
+  separates them and a noisy copy of an enrolled face or finger-vein picture
+  passes as a new capture.
+- **Tried / Ruled out:** Exact equality, the 1.53.1 check, refused only
+  copies whose features stayed identical (a brightness step on a face) and
+  missed the smallest alteration of heart sound and saliva. Lowering the
+  line below 0.998 would start to refuse genuine recaptures: the 0.9949
+  comes from synthetic people whose captures vary less than real ones, and
+  two webcam frames taken a moment apart may score higher still.
+- **Next step:** Run `spoof-trials` and `evaluate` on consented real captures
+  from the lab's own devices and set the line from those; add a signal-level
+  check (for example a fingerprint of the raw file's fine structure) for
+  re-encoded or cropped copies.
+
+## KI-056: The spoof trials use synthetic people and synthetic attacks only
+
+- **Reported date:** 2027-01-01
+- **Severity:** Medium
+- **Environment:** Official 1.54.0; all platforms.
+- **Component:** `biometrics/engine/spoof_trials.py`
+- **Steps to Reproduce:**
+  1. Run `python cli.py biometrics spoof-trials` and read "0 defect(s)".
+- **Expected behavior:** A clean run means the readers are hard to fool.
+- **Actual behavior:** It means the readers handled these tricks on generated
+  data: replayed and altered copies, blends of two synthetic people, empty
+  and foreign files, and axis-aligned screen and print patterns. No real
+  camera, scanner, microphone, print, mask or skilled attacker was involved.
+  In the 1.54.0 trials a blend of two people scored above the modality's
+  threshold against both of them for palmprint and knuckle (6 of 6), lip
+  print and skin texture (5 of 6), toe print and heart sound (4 of 6) and
+  several others, because those readers' synthetic captures are similar
+  enough to each other that an average still looks like both; whether real
+  captures behave the same way is unknown.
+- **Tried / Ruled out:** Morphs are reported as a measurement, not a defect,
+  because no threshold was set on real morphs.
+- **Next step:** Collect consented real captures and real attack samples (a
+  phone screen, a printed photo, a recorded voice) with the lab's own
+  devices, and run the same trials on them.
+
+## KI-057: The attack screen misses faint patterns and covers eight modalities only
+
+- **Reported date:** 2027-01-01
+- **Severity:** Medium
+- **Environment:** Official 1.54.0; all platforms; the camera modalities.
+- **Component:** `biometrics/features/presentation_attack.py`
+- **Steps to Reproduce:**
+  1. Take a genuine periocular picture and draw a faint regular grid on it at
+     a spacing of 9 to 12 pixels (taking 35% off each line pixel).
+  2. Run `quality --periocular picture.pgm`.
+- **Expected behavior:** The picture is flagged.
+- **Actual behavior:** It scores 0.38 to 0.42, below the 0.45 threshold, and
+  passes. A dark grid at spacing 9 to 12 scores 0.55 or more and is flagged,
+  as is a grid over only part of an enlarged picture (1.54.0). Only iris,
+  face, ear, palmprint, periocular, finger vein, palm vein and knuckle are
+  screened; the other image modalities are not, because their synthetic
+  genuine captures score up to 0.64 on this measure, too close to the
+  threshold to screen without turning real people away.
+- **Tried / Ruled out:** Searching spacings up to 16 (from 8) and five
+  squares instead of one, in 1.54.0, closed the wide-spacing and off-centre
+  evasions the trials found. A lower threshold would catch fainter grids
+  but would start to flag the genuine captures of the modalities the screen
+  does not cover today (up to 0.64), which is why they are left out.
+- **Next step:** Measure the screen on real screen replays, prints and real
+  genuine captures, choose a threshold from those, and add a second,
+  independent check (for example a frequency-domain one) rather than lowering
+  this one.
 
 ---
 
